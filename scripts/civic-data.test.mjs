@@ -102,7 +102,8 @@ test("表決の列は会期ごとの並び順で既存議員IDに対応し、議
   const members = new Set(db.peopleData.people.map(item => item.id));
   // 会期ごとに列数・議長の列が違う。公式PDFの列順をそのまま持つ
   const expected = {
-    "r07-1t": [39, "yuichi_watanabe"], "r07-3t": [37, "yuichi_watanabe"], "r07-4t": [37, "yuichi_watanabe"],
+    "r07-1t": [39, "yuichi_watanabe"], "r07-2t": [37, "yuichi_watanabe"],
+    "r07-3t": [37, "yuichi_watanabe"], "r07-4t": [37, "yuichi_watanabe"],
     "r08-1t": [37, "yuichi_watanabe"],
     "r08-2t": [37, "yuichi_watanabe"], "r08-3t": [37, "yuichi_watanabe"]
   };
@@ -136,6 +137,26 @@ test("令和8年第3回定例会の表決24件を公式PDFの記号どおりに�
   assert.deepEqual(split, ["r08-3t:第106号議案"]);
   assert.equal(votes["r08-3t:第106号議案"].symbols, "〇〇〇〇〇〇〇〇〇〇〇〇〇〇〇長〇〇〇〇〇〇〇××××〇〇〇〇〇×〇×〇×");
   assert.ok(votes["r08-3t:議員提出第3号議案"]);
+});
+
+test("令和7年第2回定例会の表決30件を公式PDFの記号どおりに収録する", () => {
+  const { votes, voteSessions } = context.window.SHINAGAWA_CIVIC_SOURCES;
+  const session = Object.keys(votes).filter(id => id.startsWith("r07-2t:"));
+  assert.equal(session.length, 30);
+  // 第82号（乳児等通園支援）、第91・92号（勝島人道橋）、第97号（教育委員の任命同意）が割れた
+  const split = session.filter(id => votes[id].type === "split").sort();
+  assert.deepEqual(split, ["r07-2t:第82号議案", "r07-2t:第91号議案", "r07-2t:第92号議案", "r07-2t:第97号議案"]);
+  for (const id of session) assert.ok(!votes[id].symbols.includes("✕"), id);
+  // おぎのあやか議員はこの会期では無所属の29列目。未来は7人
+  const roster = voteSessions["r07-2t"].roster;
+  assert.deepEqual({ ...roster[28] }, { group: "無所属", memberId: "ayaka_ogino" });
+  assert.equal(roster.filter(item => item.group === "未来").length, 7);
+  // 欠席者はいない
+  for (const id of session) assert.ok(!votes[id].symbols.includes("欠"), id);
+  assert.equal(votes["r07-2t:第91号議案"].symbols, "〇〇〇〇〇〇〇長〇〇〇〇〇〇〇〇〇〇〇〇〇〇××××〇〇〇〇〇〇×〇×〇〇");
+  // 第97号は共産4人と中塚議員だけが反対
+  assert.equal([...votes["r07-2t:第97号議案"].symbols].filter(symbol => symbol === "×").length, 5);
+  assert.equal(civic.memberVote(votes["r07-2t:第97号議案"], "ryo_nakatsuka"), "×");
 });
 
 test("令和7年第3回定例会の表決21件を公式PDFの記号どおりに収録する", () => {

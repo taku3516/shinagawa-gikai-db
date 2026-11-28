@@ -119,6 +119,34 @@ window.SHINAGAWA_CIVIC_SOURCES = {
     })
   });
 
+  // 令和7年第2回：1頁・37列。おぎのあやかは無所属の29列目で、未来は7人。欠席者なし。公式PDFは反対を「✕」で表しているが「×」で持つ
+  addVoteSession("r07-2t", {
+    name: "令和7年第2回定例会", file: "r07_02t_s.pdf", checkedAt: "2026-11-29",
+    groups: [
+      ["自民", "hideo_ishida masato_enoshita arata_koshiba emiko_sawada mari_seo naoko_nishimura kazumasa_matsuzawa yuichi_watanabe"],
+      ["未来", "takahiro_okura kengo_kimura takeshi_tanaka tsutsui_yosuke masanori_fujiwara yoshihiro_matsunaga yasuyuki_yamamoto"],
+      ["公明", "hiroo_akutsu takako_konno yoshihiro_tsukamoto shinichiro_tsuru saeko_niizuma masaharu_yukita hiroki_wakabayashi"],
+      ["共産", "taisaku_ando chihiro_ishida hiroko_suzuki toshifumi_nodate"],
+      ["維新", "mao_seraku tokihiro_matsumoto"],
+      ["無所属", "ayaka_ogino yukihiro_sugai shinji_takahashi nobuaki_takahashi ryo_nakatsuka takako_nishimoto satoshi_yanagisawa yukari_yokoyama yumiko_yoshida"]
+    ],
+    common: "〇〇〇〇〇〇〇長〇〇〇〇〇〇〇〇〇〇〇〇〇〇〇〇〇〇〇〇〇〇〇〇〇〇〇〇〇",
+    // 公式表の行順：第72〜96号、第71号（補正予算）、第97〜100号（人事）
+    rows: (() => {
+      // 共産4人と、無所属の中塚・やなぎさわが反対
+      const opposed = "〇〇〇〇〇〇〇長〇〇〇〇〇〇〇〇〇〇〇〇〇〇××××〇〇〇〇〇〇×〇×〇〇";
+      const split = {
+        "第82号議案": opposed, "第91号議案": opposed, "第92号議案": opposed,
+        "第97号議案": "〇〇〇〇〇〇〇長〇〇〇〇〇〇〇〇〇〇〇〇〇〇××××〇〇〇〇〇〇×〇〇〇〇"
+      };
+      return [
+        ...Array.from({ length: 25 }, (_, index) => `第${72 + index}号議案`),
+        "第71号議案",
+        ...Array.from({ length: 4 }, (_, index) => `第${97 + index}号議案`)
+      ].map(number => [number, 1, split[number]]);
+    })()
+  });
+
   // 令和7年第3回：1頁・37列。列の並びは令和7年第4回と同じ。公式PDFは反対を「✕」で表しているが「×」で持つ
   addVoteSession("r07-3t", {
     name: "令和7年第3回定例会", file: "r07_03t_s.pdf", checkedAt: "2026-11-28",
