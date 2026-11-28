@@ -96,8 +96,10 @@ window.SHINAGAWA_CIVIC_SOURCES = {
     }
   }
 
+  // 令和7年第1回：4頁・39列。木村健悟と松本ときひろは原則欠席だが、表決の日によって出欠が違う
+  // （補正予算の第1〜4号は石田ちひろが欠席して松本が出席、議員提出第1号は全員出席）
   addVoteSession("r07-1t", {
-    name: "令和7年第1回定例会", file: "r07_01t_s.pdf", checkedAt: "2026-11-25",
+    name: "令和7年第1回定例会", file: "r07_01t_s.pdf", checkedAt: "2026-11-29",
     groups: [
       ["自民", "hideo_ishida masato_enoshita arata_koshiba emiko_sawada mari_seo nobuaki_takahashi naoko_nishimura kazumasa_matsuzawa yuichi_watanabe"],
       ["公明", "hiroo_akutsu takako_konno yoshihiro_tsukamoto shinichiro_tsuru saeko_niizuma masaharu_yukita hiroki_wakabayashi"],
@@ -108,15 +110,34 @@ window.SHINAGAWA_CIVIC_SOURCES = {
       ["無所属", "x-ishida-shingo ayaka_ogino shinji_takahashi takeshi_tanaka ryo_nakatsuka takako_nishimoto satoshi_yanagisawa yukari_yokoyama"]
     ],
     common: "〇〇〇〇〇〇〇〇長〇〇〇〇〇〇〇〇欠〇〇〇〇〇〇〇〇〇〇〇〇欠〇〇〇〇〇〇〇〇",
-    rows: Array.from({ length: 21 }, (_, index) => {
-      const number = 10 + index;
+    // 公式表の行順。1頁：第10〜30号、2頁：第31〜34号・第52〜62号・第35〜40号・第63号、
+    // 3頁：第41〜51号、予算（第1〜7号）、4頁：予算（第8・9号）、人事（第64〜66号）、議員提出
+    rows: (() => {
+      // 共産4人と中塚議員が反対
+      const opposed = "〇〇〇〇〇〇〇〇長〇〇〇〇〇〇〇〇欠〇〇〇〇××××〇〇〇〇欠〇〇〇〇×〇〇〇";
+      // 補正予算の日：石田ちひろが欠席し、松本ときひろが出席
+      const supplementary = "〇〇〇〇〇〇〇〇長〇〇〇〇〇〇〇〇欠〇〇〇〇×欠××〇〇〇〇〇〇〇〇〇×〇〇〇";
       const split = {
-        10: "〇〇〇〇〇〇〇〇長〇〇〇〇〇〇〇〇欠〇〇〇〇××××〇〇〇〇欠〇〇〇〇×〇×〇",
-        12: "〇〇〇〇〇〇〇〇長〇〇〇〇〇〇〇〇欠〇〇〇〇××××〇〇〇〇欠〇〇〇〇×〇×〇",
-        30: "〇〇〇〇〇〇〇〇長〇〇〇〇〇〇〇〇欠〇〇〇〇××××〇〇〇〇欠〇〇〇〇×〇〇〇"
+        "第10号議案": "〇〇〇〇〇〇〇〇長〇〇〇〇〇〇〇〇欠〇〇〇〇××××〇〇〇〇欠〇〇〇〇×〇×〇",
+        "第12号議案": "〇〇〇〇〇〇〇〇長〇〇〇〇〇〇〇〇欠〇〇〇〇××××〇〇〇〇欠〇〇〇〇×〇×〇",
+        "第30号議案": opposed, "第58号議案": opposed, "第48号議案": opposed,
+        "第1号議案": "〇〇〇〇〇〇〇〇長〇〇〇〇〇〇〇〇欠〇〇〇〇×欠××〇〇〇〇〇〇〇〇〇××〇〇",
+        "第2号議案": supplementary, "第3号議案": supplementary, "第4号議案": supplementary,
+        "第5号議案": "〇〇〇〇〇〇〇〇長〇〇〇〇〇〇〇〇欠〇〇〇〇〇〇〇〇〇〇〇〇欠〇〇〇〇××〇〇",
+        "第6号議案": "〇〇〇〇〇〇〇〇長〇〇〇〇〇〇〇〇欠〇〇〇〇〇〇〇〇〇〇〇〇欠〇〇〇〇×〇〇〇",
+        "第7号議案": opposed, "第8号議案": opposed,
+        "議員提出第1号議案": "〇〇〇〇〇〇〇〇長〇〇〇〇〇〇〇〇〇〇〇〇〇〇〇〇〇〇〇〇〇〇〇〇〇〇×〇〇〇"
       };
-      return [`第${number}号議案`, 1, split[number]];
-    })
+      const numbers = values => values.map(value => `第${value}号議案`);
+      const range = (from, to) => Array.from({ length: to - from + 1 }, (_, index) => from + index);
+      const pages = [
+        numbers(range(10, 30)),
+        numbers([...range(31, 34), ...range(52, 62), ...range(35, 40), 63]),
+        numbers([...range(41, 51), ...range(1, 7)]),
+        [...numbers([8, 9, 64, 65, 66]), "議員提出第1号議案", "議員提出第2号議案", "議員提出第3号議案"]
+      ];
+      return pages.flatMap((page, index) => page.map(number => [number, index + 1, split[number]]));
+    })()
   });
 
   // 令和7年第2回：1頁・37列。おぎのあやかは無所属の29列目で、未来は7人。欠席者なし。公式PDFは反対を「✕」で表しているが「×」で持つ

@@ -137,7 +137,7 @@
       return;
     }
     const initial = params.get("year") === "all" ? "all" : yearId;
-    root.innerHTML = `<p>${matrix ? esc(voteSessionIds.map(id => data.voteSessions[id].name).join("・")) + "の公式表決資料を収録しています（令和7年第1回は1頁のみ）。会派別の数値は表決時に所属していた議員の票の内訳です。全会一致の絞り込みは表決した全員が賛成の議案を表示します。" : "会期ごとの議案、議決結果、公式資料を確認できます。"}</p>
+    root.innerHTML = `<p>${matrix ? esc(voteSessionIds.map(id => data.voteSessions[id].name).join("・")) + "の公式表決資料を収録しています。会派別の数値は表決時に所属していた議員の票の内訳です。全会一致の絞り込みは表決した全員が賛成の議案を表示します。" : "会期ごとの議案、議決結果、公式資料を確認できます。"}</p>
       <form class="civic-controls">
       ${select("year", "暦年", [["all", "全収録年"], ...available.map(year => [year.id, year.label])], initial)}
       ${select("meeting", "会議", [""])}

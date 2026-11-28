@@ -139,6 +139,30 @@ test("令和8年第3回定例会の表決24件を公式PDFの記号どおりに�
   assert.ok(votes["r08-3t:議員提出第3号議案"]);
 });
 
+test("令和7年第1回定例会の表決69件を公式PDFの4頁すべてから収録する", () => {
+  const { votes } = context.window.SHINAGAWA_CIVIC_SOURCES;
+  const session = Object.keys(votes).filter(id => id.startsWith("r07-1t:"));
+  assert.equal(session.length, 69);
+  assert.deepEqual([1, 2, 3, 4].map(page => session.filter(id => votes[id].page === page).length), [21, 22, 18, 8]);
+  assert.equal(session.filter(id => votes[id].type === "split").length, 14);
+  // 区長提出の第1〜3号（令和6年度補正予算）と議員提出の第1〜3号は別の表決
+  assert.equal(votes["r07-1t:第1号議案"].locator, "3頁 第1号議案");
+  assert.equal(votes["r07-1t:議員提出第1号議案"].locator, "4頁 議員提出第1号議案");
+  // 補正予算（第1〜4号）の日は、共産の石田ちひろ議員が欠席し、ふだん欠席の松本議員が出席
+  for (const number of [1, 2, 3, 4]) {
+    const vote = votes[`r07-1t:第${number}号議案`];
+    assert.equal(civic.memberVote(vote, "chihiro_ishida"), "欠", number);
+    assert.equal(civic.memberVote(vote, "tokihiro_matsumoto"), "〇", number);
+  }
+  // 令和7年度一般会計予算（第5号）は共産4人が賛成し、無所属の中塚・西本議員が反対
+  const budget = votes["r07-1t:第5号議案"];
+  for (const member of ["taisaku_ando", "chihiro_ishida", "hiroko_suzuki", "toshifumi_nodate"]) assert.equal(civic.memberVote(budget, member), "〇", member);
+  assert.equal(civic.memberVote(budget, "ryo_nakatsuka"), "×");
+  assert.equal(civic.memberVote(budget, "takako_nishimoto"), "×");
+  // 議員提出第1号（選択的夫婦別姓の意見書）は欠席者がなく、中塚議員だけが反対
+  assert.equal(votes["r07-1t:議員提出第1号議案"].symbols, "〇〇〇〇〇〇〇〇長〇〇〇〇〇〇〇〇〇〇〇〇〇〇〇〇〇〇〇〇〇〇〇〇〇〇×〇〇〇");
+});
+
 test("令和7年第2回定例会の表決30件を公式PDFの記号どおりに収録する", () => {
   const { votes, voteSessions } = context.window.SHINAGAWA_CIVIC_SOURCES;
   const session = Object.keys(votes).filter(id => id.startsWith("r07-2t:"));
