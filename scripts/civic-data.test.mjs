@@ -101,7 +101,12 @@ test("表決の列は会期ごとの並び順で既存議員IDに対応し、議
   const { votes, voteSessions } = context.window.SHINAGAWA_CIVIC_SOURCES;
   const members = new Set(db.peopleData.people.map(item => item.id));
   // 会期ごとに列数・議長の列が違う。公式PDFの列順をそのまま持つ
-  const expected = { "r07-1t": [39, "yuichi_watanabe"], "r08-3t": [37, "yuichi_watanabe"] };
+  const expected = {
+    "r07-1t": [39, "yuichi_watanabe"], "r07-2t": [37, "yuichi_watanabe"],
+    "r07-3t": [37, "yuichi_watanabe"], "r07-4t": [37, "yuichi_watanabe"],
+    "r08-1t": [37, "yuichi_watanabe"],
+    "r08-2t": [37, "yuichi_watanabe"], "r08-3t": [37, "yuichi_watanabe"]
+  };
   for (const [sessionId, [columns, chair]] of Object.entries(expected)) {
     const session = voteSessions[sessionId];
     assert.ok(session, sessionId);
@@ -132,6 +137,130 @@ test("令和8年第3回定例会の表決24件を公式PDFの記号どおりに�
   assert.deepEqual(split, ["r08-3t:第106号議案"]);
   assert.equal(votes["r08-3t:第106号議案"].symbols, "〇〇〇〇〇〇〇〇〇〇〇〇〇〇〇長〇〇〇〇〇〇〇××××〇〇〇〇〇×〇×〇×");
   assert.ok(votes["r08-3t:議員提出第3号議案"]);
+});
+
+test("令和7年第1回定例会の表決69件を公式PDFの4頁すべてから収録する", () => {
+  const { votes } = context.window.SHINAGAWA_CIVIC_SOURCES;
+  const session = Object.keys(votes).filter(id => id.startsWith("r07-1t:"));
+  assert.equal(session.length, 69);
+  assert.deepEqual([1, 2, 3, 4].map(page => session.filter(id => votes[id].page === page).length), [21, 22, 18, 8]);
+  assert.equal(session.filter(id => votes[id].type === "split").length, 14);
+  // 区長提出の第1〜3号（令和6年度補正予算）と議員提出の第1〜3号は別の表決
+  assert.equal(votes["r07-1t:第1号議案"].locator, "3頁 第1号議案");
+  assert.equal(votes["r07-1t:議員提出第1号議案"].locator, "4頁 議員提出第1号議案");
+  // 補正予算（第1〜4号）の日は、共産の石田ちひろ議員が欠席し、ふだん欠席の松本議員が出席
+  for (const number of [1, 2, 3, 4]) {
+    const vote = votes[`r07-1t:第${number}号議案`];
+    assert.equal(civic.memberVote(vote, "chihiro_ishida"), "欠", number);
+    assert.equal(civic.memberVote(vote, "tokihiro_matsumoto"), "〇", number);
+  }
+  // 令和7年度一般会計予算（第5号）は共産4人が賛成し、無所属の中塚・西本議員が反対
+  const budget = votes["r07-1t:第5号議案"];
+  for (const member of ["taisaku_ando", "chihiro_ishida", "hiroko_suzuki", "toshifumi_nodate"]) assert.equal(civic.memberVote(budget, member), "〇", member);
+  assert.equal(civic.memberVote(budget, "ryo_nakatsuka"), "×");
+  assert.equal(civic.memberVote(budget, "takako_nishimoto"), "×");
+  // 議員提出第1号（選択的夫婦別姓の意見書）は欠席者がなく、中塚議員だけが反対
+  assert.equal(votes["r07-1t:議員提出第1号議案"].symbols, "〇〇〇〇〇〇〇〇長〇〇〇〇〇〇〇〇〇〇〇〇〇〇〇〇〇〇〇〇〇〇〇〇〇〇×〇〇〇");
+});
+
+test("令和7年第2回定例会の表決30件を公式PDFの記号どおりに収録する", () => {
+  const { votes, voteSessions } = context.window.SHINAGAWA_CIVIC_SOURCES;
+  const session = Object.keys(votes).filter(id => id.startsWith("r07-2t:"));
+  assert.equal(session.length, 30);
+  // 第82号（乳児等通園支援）、第91・92号（勝島人道橋）、第97号（教育委員の任命同意）が割れた
+  const split = session.filter(id => votes[id].type === "split").sort();
+  assert.deepEqual(split, ["r07-2t:第82号議案", "r07-2t:第91号議案", "r07-2t:第92号議案", "r07-2t:第97号議案"]);
+  for (const id of session) assert.ok(!votes[id].symbols.includes("✕"), id);
+  // おぎのあやか議員はこの会期では無所属の29列目。未来は7人
+  const roster = voteSessions["r07-2t"].roster;
+  assert.deepEqual({ ...roster[28] }, { group: "無所属", memberId: "ayaka_ogino" });
+  assert.equal(roster.filter(item => item.group === "未来").length, 7);
+  // 欠席者はいない
+  for (const id of session) assert.ok(!votes[id].symbols.includes("欠"), id);
+  assert.equal(votes["r07-2t:第91号議案"].symbols, "〇〇〇〇〇〇〇長〇〇〇〇〇〇〇〇〇〇〇〇〇〇××××〇〇〇〇〇〇×〇×〇〇");
+  // 第97号は共産4人と中塚議員だけが反対
+  assert.equal([...votes["r07-2t:第97号議案"].symbols].filter(symbol => symbol === "×").length, 5);
+  assert.equal(civic.memberVote(votes["r07-2t:第97号議案"], "ryo_nakatsuka"), "×");
+});
+
+test("令和7年第3回定例会の表決21件を公式PDFの記号どおりに収録する", () => {
+  const { votes } = context.window.SHINAGAWA_CIVIC_SOURCES;
+  const session = Object.keys(votes).filter(id => id.startsWith("r07-3t:"));
+  assert.equal(session.length, 21);
+  // 第105号（地区計画の建築物制限）と第110〜112号（新総合庁舎の工事契約）だけ賛否が割れた
+  const split = session.filter(id => votes[id].type === "split").sort();
+  assert.deepEqual(split, ["r07-3t:第105号議案", "r07-3t:第110号議案", "r07-3t:第111号議案", "r07-3t:第112号議案"]);
+  // この会期も公式PDFは反対を「✕」で表す。データでは「×」にそろえる
+  for (const id of session) assert.ok(!votes[id].symbols.includes("✕"), id);
+  assert.equal(votes["r07-3t:第110号議案"].symbols, "〇〇〇〇〇〇〇長〇〇欠〇〇〇〇〇〇〇〇〇〇〇〇××××〇〇〇〇〇×〇×〇×");
+  // 新総合庁舎の3件だけ木村健悟議員が欠席。ほかの18件は表決参加者全員が出席
+  assert.equal(civic.memberVote(votes["r07-3t:第112号議案"], "kengo_kimura"), "欠");
+  assert.equal(civic.memberVote(votes["r07-3t:第105号議案"], "kengo_kimura"), "〇");
+  assert.equal(session.filter(id => votes[id].symbols.includes("欠")).length, 3);
+  assert.equal(votes["r07-3t:議員提出第4号議案"].type, "unanimous");
+});
+
+test("令和7年第4回定例会の表決24件を公式PDFの2頁の記号どおりに収録する", () => {
+  const { votes } = context.window.SHINAGAWA_CIVIC_SOURCES;
+  const session = Object.keys(votes).filter(id => id.startsWith("r07-4t:"));
+  assert.equal(session.length, 24);
+  assert.equal(session.filter(id => votes[id].type === "split").length, 13);
+  assert.equal(votes["r07-4t:第142号議案"].page, 1);
+  assert.equal(votes["r07-4t:第143号議案"].page, 2);
+  // この会期の公式PDFは反対を「✕」（U+2715）で表す。データでは他の会期と同じ「×」にそろえる
+  for (const id of session) assert.ok(!votes[id].symbols.includes("✕"), id);
+  // 第134号（議員報酬）は未来のおぎの・筒井・藤原議員も反対
+  const pay = votes["r07-4t:第134号議案"];
+  assert.equal(pay.symbols, "〇〇〇〇〇〇〇長〇×欠〇××〇〇〇欠〇〇〇〇〇×××××××〇欠×〇×〇×");
+  for (const member of ["ayaka_ogino", "tsutsui_yosuke", "masanori_fujiwara"]) assert.equal(civic.memberVote(pay, member), "×", member);
+  // こんの孝子議員は全件欠席
+  for (const id of session) assert.equal(civic.memberVote(votes[id], "takako_konno"), "欠", id);
+  // 補正予算（第121号）は中塚議員だけが反対
+  assert.equal(civic.memberVote(votes["r07-4t:第121号議案"], "ryo_nakatsuka"), "×");
+  assert.equal([...votes["r07-4t:第121号議案"].symbols].filter(symbol => symbol === "×").length, 1);
+  assert.ok(votes["r07-4t:議員提出第5号議案"]);
+});
+
+test("令和8年第1回定例会の表決57件を公式PDFの3頁の記号どおりに収録する", () => {
+  const { votes, voteSessions } = context.window.SHINAGAWA_CIVIC_SOURCES;
+  const session = Object.keys(votes).filter(id => id.startsWith("r08-1t:"));
+  assert.equal(session.length, 57);
+  // 区長提出の第1号・第2号（補正予算）と議員提出の第1号・第2号は別の表決
+  assert.notEqual(votes["r08-1t:第2号議案"].symbols, votes["r08-1t:議員提出第2号議案"].symbols);
+  assert.equal(votes["r08-1t:第2号議案"].locator, "3頁 第2号議案");
+  assert.equal(votes["r08-1t:第10号議案"].page, 1);
+  assert.equal(votes["r08-1t:第49号議案"].page, 2);
+  assert.equal(session.filter(id => votes[id].type === "split").length, 22);
+  // 西本たか子議員はこの会期では無所属の34列目。木村健悟議員は全件欠席
+  const roster = voteSessions["r08-1t"].roster;
+  assert.deepEqual({ ...roster[33] }, { group: "無所属", memberId: "takako_nishimoto" });
+  for (const id of session) assert.equal(civic.memberVote(votes[id], "kengo_kimura"), "欠", id);
+  // 第17号は須貝議員だけが反対。第5号（令和8年度一般会計予算）は西本議員だけが反対
+  assert.equal(civic.memberVote(votes["r08-1t:第17号議案"], "yukihiro_sugai"), "×");
+  assert.equal([...votes["r08-1t:第17号議案"].symbols].filter(symbol => symbol === "×").length, 1);
+  assert.equal(civic.memberVote(votes["r08-1t:第5号議案"], "takako_nishimoto"), "×");
+  assert.equal([...votes["r08-1t:第5号議案"].symbols].filter(symbol => symbol === "×").length, 1);
+  // 否決された議員提出第2号は、共産4人などが賛成し、多数が反対
+  assert.equal(votes["r08-1t:議員提出第2号議案"].symbols, "×××××××長××欠××××××××××××〇〇〇〇××〇××〇×〇×〇");
+});
+
+test("令和8年第2回定例会の表決25件を公式PDFの記号どおりに収録する", () => {
+  const { votes, voteSessions } = context.window.SHINAGAWA_CIVIC_SOURCES;
+  const session = Object.keys(votes).filter(id => id.startsWith("r08-2t:"));
+  assert.equal(session.length, 25);
+  // 第60号（特別区税条例）と第66号（地区計画の建築物制限）が割れた。共産4人と無所属3人が反対
+  const split = session.filter(id => votes[id].type === "split").sort();
+  assert.deepEqual(split, ["r08-2t:第60号議案", "r08-2t:第66号議案"]);
+  const opposed = "〇〇〇〇〇〇〇〇〇〇〇〇〇〇欠〇長〇〇〇〇〇〇〇××××〇〇〇〇〇××〇×";
+  assert.equal(votes["r08-2t:第60号議案"].symbols, opposed);
+  assert.equal(votes["r08-2t:第66号議案"].symbols, opposed);
+  // 第3回と違い、西村直子議員は自民（自民党・無所属の会）の列。この会期は全件欠席
+  const roster = voteSessions["r08-2t"].roster;
+  assert.deepEqual({ ...roster[14] }, { group: "自民", memberId: "naoko_nishimura" });
+  for (const id of session) assert.equal(civic.memberVote(votes[id], "naoko_nishimura"), "欠", id);
+  // 補正予算（第59号）と人事案件（第83号）も表に載っている
+  assert.equal(votes["r08-2t:第59号議案"].type, "unanimous");
+  assert.equal(votes["r08-2t:第83号議案"].type, "unanimous");
 });
 
 test("議員ごとの賛否は会期の並び順から引き、会期をまたいでも列がずれない", () => {
