@@ -1,0 +1,207 @@
+#!/usr/bin/env python3
+"""品川区議会の「議長交際費の支出状況」から data/gicho-kosaihi.js を作る。
+
+公式ページは年度ごとに1ページで、3か月ごとの表（table.kosaihi）が並ぶ。
+最新年度は /about/role/spending、過去年度は /about/role/spending/r7 のように年号数字で引ける。
+
+使い方:
+    python3 scripts/prepare_gicho_kosaihi.py              # 公式サイトから取得
+    python3 scripts/prepare_gicho_kosaihi.py --from-dir D # 保存済み HTML（r8.html など）を読む
+
+区分名は公式の表記のまま持つ（令和5年度以前などは「儀礼(お祝い)」「儀礼(香典等)」の区分）。
+各表の合計行と、区分別の行を足した数字が合わなければ止める。
+"""
+
+from __future__ import annotations
+
+import argparse
+import html
+import json
+import re
+import sys
+import time
+import unicodedata
+import urllib.request
+from datetime import date
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+OUTPUT = ROOT / "data" / "gicho-kosaihi.js"
+BASE_URL = "https://gikai.city.shinagawa.tokyo.jp/about/role/spending"
+STANDARDS_URL = "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/spending.pdf"
+USER_AGENT = "shinagawa-gikai-db (+https://taku3516.github.io/shinagawa-gikai-db/)"
+# 始まりの月 → 年度内の何番目の3か月か
+QUARTER_BY_START = {4: 1, 7: 2, 10: 3, 1: 4}
+
+CAPTION_RE = re.compile(r"令和(\d+)年度.*?\(令和(\d+)年(\d+)月[～~〜](?:令和\d+年)?(\d+)月\)")
+ROW_RE = re.compile(
+    r"<tr>\s*<th>(.*?)</th>\s*<td[^>]*>(.*?)</td>\s*<td[^>]*>(.*?)</td>\s*<td[^>]*>(.*?)</td>\s*</tr>", re.S)
+
+
+def text(fragment: str) -> str:
+    """タグを外し、実体参照を1回だけ戻し、空白（全角を含む）を1つにまとめる。"""
+    plain = html.unescape(re.sub(r"<[^>]+>", "", fragment))
+    return re.sub(r"[\s　]+", " ", plain).strip()
+
+
+def number(fragment: str) -> int:
+    digits = re.sub(r"\D", "", unicodedata.normalize("NFKC", text(fragment)))
+    return int(digits) if digits else 0
+
+
+def parse_caption(caption: str) -> tuple[str, str, str, str, int]:
+    """表の見出しから (年度ID, 年度名, 期間ID, 期間名, 始まりの月) を返す。"""
+    normalized = unicodedata.normalize("NFKC", text(caption))
+    match = CAPTION_RE.search(normalized)
+    if not match:
+        raise ValueError(f"表の見出しを読めません: {normalized}")
+    fiscal, _, start, end = (int(value) for value in match.groups())
+    if int(start) not in QUARTER_BY_START:
+        raise ValueError(f"3か月の区切りではありません: {normalized}")
+    year_id = f"r{fiscal:02d}"
+    return year_id, f"令和{fiscal}年度", f"{year_id}-q{QUARTER_BY_START[start]}", f"{start}月〜{end}月", start
+
+
+def split_notes(cell: str, count: int) -> list[str]:
+    """備考欄を1項目ずつに分ける。
+
+    <br> は項目の区切りにも、1項目の折り返しにも使われている。
+    「・」で始まる行がある欄では、「・」の無い行を前の項目の続きとみなす。
+    「・」が無い欄で件数が1件なら、全体で1項目とする。
+    """
+    lines = [text(line) for line in re.split(r"<br\s*/?>", cell)]
+    lines = [line for line in lines if line]
+    if not lines:
+        return []
+    if any(line.startswith("・") for line in lines):
+        notes: list[str] = []
+        for line in lines:
+            if line.startswith("・") or not notes:
+                notes.append(line.lstrip("・").strip())
+            else:
+                notes[-1] = f"{notes[-1]} {line}"
+        return notes
+    if count == 1:
+        return [" ".join(lines)]
+    return lines
+
+
+def parse_tables(page: str) -> list[dict]:
+    """1ページ分の表を、期間ごとの辞書にする（並びはページの順）。"""
+    periods = []
+    for table in re.findall(r'<table class="kosaihi">(.*?)</table>', page, re.S):
+        caption = re.search(r"<caption>(.*?)</caption>", table, re.S)
+        if not caption:
+            raise ValueError("見出しの無い表があります")
+        year_id, year_label, period_id, label, _ = parse_caption(caption.group(1))
+        breakdown, total = [], None
+        for category, count, amount, notes in ROW_RE.findall(table):
+            name = unicodedata.normalize("NFKC", text(category))
+            entry = {"category": name, "count": number(count), "amount": number(amount)}
+            if name == "合計":
+                total = entry
+                continue
+            entry["notes"] = split_notes(notes, entry["count"])
+            breakdown.append(entry)
+        if total is None or not breakdown:
+            raise ValueError(f"{period_id}: 合計行か区分の行がありません")
+        for key in ("count", "amount"):
+            summed = sum(entry[key] for entry in breakdown)
+            if summed != total[key]:
+                raise ValueError(f"{period_id}: 区分の{key}の和 {summed} が合計行 {total[key]} と違います")
+        periods.append({"yearId": year_id, "yearLabel": year_label, "id": period_id, "label": label,
+                        "count": total["count"], "amount": total["amount"], "breakdown": breakdown})
+    return periods
+
+
+def build_years(pages: list[tuple[str, str]]) -> list[dict]:
+    """(公式URL, HTML) の組から、新しい年度順の fiscalYears を作る。"""
+    years: dict[str, dict] = {}
+    for url, page in pages:
+        for period in parse_tables(page):
+            year = years.setdefault(period["yearId"], {
+                "id": period["yearId"], "label": period["yearLabel"], "complete": False,
+                "sourceUrl": url, "periods": []})
+            if year["sourceUrl"] != url:
+                raise ValueError(f"{year['id']} が2つのページに載っています: {year['sourceUrl']} / {url}")
+            if any(existing["id"] == period["id"] for existing in year["periods"]):
+                raise ValueError(f"{period['id']} が重複しています")
+            year["periods"].append({key: period[key] for key in ("id", "label", "count", "amount", "breakdown")})
+    for year in years.values():
+        year["periods"].sort(key=lambda period: period["id"])
+        year["complete"] = any(period["id"].endswith("-q4") for period in year["periods"])
+    return sorted(years.values(), key=lambda year: year["id"], reverse=True)
+
+
+def categories(years: list[dict]) -> list[str]:
+    """使われている区分名を、新しい年度から出てきた順に並べる。"""
+    seen: list[str] = []
+    for year in years:
+        for period in year["periods"]:
+            for row in period["breakdown"]:
+                if row["category"] not in seen:
+                    seen.append(row["category"])
+    return seen
+
+
+def fetch(url: str) -> str:
+    request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+    with urllib.request.urlopen(request, timeout=30) as response:
+        return response.read().decode("utf-8")
+
+
+def load_pages(from_dir: Path | None) -> list[tuple[str, str]]:
+    """最新ページと、そこから張られた過去年度ページを読む。"""
+    if from_dir:
+        latest = (from_dir / "latest.html") if (from_dir / "latest.html").exists() else None
+        pages = []
+        for path in sorted(from_dir.glob("*.html")):
+            suffix = "" if path == latest else f"/{path.stem}"
+            pages.append((BASE_URL + suffix, path.read_text(encoding="utf-8")))
+        return pages
+    latest_page = fetch(BASE_URL)
+    pages = [(BASE_URL, latest_page)]
+    for suffix in sorted(set(re.findall(r"/about/role/spending/(r\d+)", latest_page)), reverse=True):
+        time.sleep(2)
+        pages.append((f"{BASE_URL}/{suffix}", fetch(f"{BASE_URL}/{suffix}")))
+    return pages
+
+
+def render(years: list[dict], checked_at: str) -> str:
+    dataset = {
+        "id": "gicho",
+        "title": "議長交際費",
+        "holder": "品川区議会議長",
+        "description": "議長が議会を代表して外部と交際するために支出する経費です。品川区議会は3か月ごとに、"
+                       "支出項目別の件数・金額と内容（備考）を公開しています。区分の呼び方は時期によって違い、"
+                       "公式の表記のまま載せています。",
+        "officialUrl": BASE_URL,
+        "officialLabel": "品川区議会の議長交際費ページ",
+        "standards": {"label": "品川区議会議長交際費支出基準（PDF）", "url": STANDARDS_URL},
+        "periodUnit": "quarter",
+        "categories": categories(years),
+        "checkedAt": checked_at,
+        "fiscalYears": years,
+    }
+    body = json.dumps(dataset, ensure_ascii=False, indent=2)
+    return ("// 品川区議会議長交際費の支出状況（表示は gicho-kosaihi.html と kosaihi-page.js）\n"
+            "// scripts/prepare_gicho_kosaihi.py が公式ページから作る。手で直さないこと。\n"
+            "// 書式は data/kucho-kosaihi.js と共通。docs/data-schema.md の「交際費」を参照。\n"
+            "window.SHINAGAWA_KOSAIHI = window.SHINAGAWA_KOSAIHI || {};\n"
+            f"window.SHINAGAWA_KOSAIHI.gicho = {body};\n")
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--from-dir", type=Path, help="保存済みHTMLのフォルダ（最新ページは latest.html、過去は r7.html など）")
+    parser.add_argument("--checked-at", default=date.today().isoformat())
+    args = parser.parse_args()
+    years = build_years(load_pages(args.from_dir))
+    OUTPUT.write_text(render(years, args.checked_at), encoding="utf-8")
+    periods = sum(len(year["periods"]) for year in years)
+    print(f"{OUTPUT.relative_to(ROOT)}: {len(years)}年度・{periods}期間を書き出しました")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -41,14 +41,37 @@ test("交際費のデータは同じ書式で、公式ページと単位を持�
       for (const period of year.periods) {
         // 区分別の内訳がある期間は、内訳の合計が期間の件数・金額と一致する
         if (!period.breakdown?.length) continue;
+        // 区分名は公式の表記のまま持ち、使う名前はすべて categories に載せる
+        for (const row of period.breakdown) assert.ok(dataset.categories.includes(row.category), `${period.id} ${row.category}`);
         assert.equal(period.breakdown.reduce((sum, row) => sum + row.count, 0), period.count, period.id);
         assert.equal(period.breakdown.reduce((sum, row) => sum + row.amount, 0), period.amount, period.id);
       }
     }
   }
   assert.equal(data.gicho.periodUnit, "quarter");
-  assert.deepEqual(Array.from(data.gicho.categories), ["接遇", "儀礼", "会費", "その他"]);
   assert.equal(data.kucho.periodUnit, "month");
+});
+
+test("議長交際費は公式公開分の令和4〜8年度を新しい順に持つ", () => {
+  const { SHINAGAWA_KOSAIHI: data } = loadKosaihi();
+  const years = data.gicho.fiscalYears;
+  assert.deepEqual(Array.from(years, year => year.id), ["r08", "r07", "r06", "r05", "r04"]);
+  // 年度末（1〜3月）まで公開済みの年度だけが complete
+  for (const year of years) {
+    assert.equal(year.complete, year.periods.some(period => period.id.endsWith("-q4")), year.id);
+    assert.match(year.sourceUrl, /^https:\/\/gikai\.city\.shinagawa\.tokyo\.jp\/about\/role\/spending/);
+    // 期間は4〜6月から順に並べる
+    const order = Array.from(year.periods, period => period.id.slice(-2));
+    assert.deepEqual(order, [...order].sort(), year.id);
+  }
+  assert.equal(years[0].complete, false);
+  // 令和8年度4〜6月は公式の合計行で10件・120,800円
+  const r08q1 = years[0].periods.find(period => period.id === "r08-q1");
+  assert.deepEqual([r08q1.count, r08q1.amount], [10, 120800]);
+  // 区分の呼び方は時期で違う（旧: 儀礼(お祝い)・儀礼(香典等) ／ 新: 接遇・儀礼・会費・その他）
+  for (const name of ["接遇", "儀礼", "会費", "その他", "儀礼(お祝い)", "儀礼(香典等)", "接遇経費"]) {
+    assert.ok(data.gicho.categories.includes(name), name);
+  }
 });
 
 test("年度の集計は期間の件数・金額を足し、未公開の月があれば途中と分かる", () => {
