@@ -37,6 +37,7 @@
       const initial = year.initial?.detail?.match(/^一般会計 ([\d,]+)円$/)?.[1];
       const initialYen = budget ?? (initial ? Number(initial.replace(/,/g, "")) : null);
       const settlement = year.settlement;
+      const account = settlement?.accountBasis || "一般会計";
       /** @param {number|undefined} amount @param {{count: number}|undefined} residents @returns {number|null} */
       const inSelectedUnit = (amount, residents) => {
         if (!Number.isFinite(amount)) return null;
@@ -44,6 +45,9 @@
       };
       /** @param {number|null|undefined} value @returns {string} */
       const formatting = value => money(inSelectedUnit(value, pop));
+      /** @param {number|undefined} amount @param {string|undefined} summary @returns {string} */
+      const settledAmount = (amount, summary) =>
+        Number.isFinite(amount) ? formatting(amount) : perPerson ? missing : esc(summary);
       /** @param {"income"|"spending"} type @returns {string[]} */
       const charts = type => {
         const priorAmounts = new Map(prior?.[type]);
@@ -61,8 +65,9 @@
         ${terms([
           ["一般会計当初予算", initialYen === null && !perPerson ? esc(year.initial?.amount) : formatting(initialYen)],
           ["決算審査時の予算現額", formatting(settlement?.budgetCurrentYen)],
-          [`決算・歳入（${settlement?.accountBasis || "一般会計"}）`, settlement?.revenueYen ? formatting(settlement.revenueYen) : perPerson ? missing : esc(settlement?.revenue)],
-          [`決算・歳出（${settlement?.accountBasis || "一般会計"}）`, settlement?.expenditureYen ? formatting(settlement.expenditureYen) : perPerson ? missing : esc(settlement?.expenditure)]
+          [`決算・歳入（${account}）`, settledAmount(settlement?.revenueYen, settlement?.revenue)],
+          [`決算・歳出（${account}）`, settledAmount(settlement?.expenditureYen, settlement?.expenditure)],
+          [`実質収支（${account}）`, settledAmount(settlement?.realBalanceYen, settlement?.realBalance)]
         ])}
         ${breakdown ? `<div class="civic-grid"><section><h3>当初予算・歳入</h3>${list(charts("income"))}</section><section><h3>当初予算・歳出</h3>${list(charts("spending"))}</section></div>${sources(breakdown.sources)}` : "<p>この年度の款別比較は未収録です。</p>"}
         ${sources([...(year.initial?.links || []), ...(settlement?.links || []), ...settlement?.amountSource ? [settlement.amountSource] : []])}
