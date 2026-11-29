@@ -43,7 +43,12 @@
     if (!vote) return voteLinks.length ? sources(voteLinks) : "";
     const label = vote.type === "split" ? "賛成・反対の票を確認" : "表決参加者が全員賛成";
     const source = data.voteSessions[vote.session].source;
-    return `<p>${label}</p>${sources([{ ...source, url: source.url + "#page=" + vote.page, locator: vote.locator }])}${voteBreakdown(vote)}`;
+    const evidence = sources([{ ...source, url: source.url + "#page=" + vote.page, locator: vote.locator }]);
+    if (!vote.stages) return `<p>${label}</p>${evidence}${voteBreakdown(vote)}`;
+    // 修正案と原案のように2回以上採決した議案は、段階ごとに内訳を出す
+    const stageNames = vote.stages.map(stage => stage.stage).join("と");
+    return `<p>${label}（${esc(stageNames)}の${vote.stages.length}回採決）</p>${evidence}`
+      + vote.stages.map(stage => `<h4>${esc(stage.stage)}の採決</h4>${voteBreakdown(stage)}`).join("");
   }
 
   /** 予算議案なら、その年度・会計の事業（事業ごとの記録）への案内。評価シートを収録した年度だけ。

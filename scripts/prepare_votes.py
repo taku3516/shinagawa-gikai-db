@@ -37,6 +37,7 @@ import sys
 import time
 import unicodedata
 import urllib.request
+from collections import Counter
 from dataclasses import dataclass, field
 from datetime import date
 from pathlib import Path
@@ -73,6 +74,8 @@ BILL_PATTERN = re.compile(r"第([0-9]+)号議案")
 CHAIR_TEXT = "議長は表決に加わりません。、"
 # 議長も表決に加わる議案の注記（地方自治法の特別多数議決）
 VOTING_CHAIR_PATTERN = re.compile(r"議長を含む")
+# 採決の段階（議決結果の欄）。1つの議案番号に記号の行が2行以上あるときだけ使う
+STAGE_PATTERN = re.compile(r"(修正案|原案)(?:可決|否決)?")
 # 議案でない議決（議案台帳に載らない）。表に行があっても取り込まない
 NON_BILL_PATTERN = re.compile(r"議員派遣の件")
 MEETING_PATTERN = re.compile(r"^r\d\d-\d[tr]$")
@@ -153,6 +156,7 @@ class TableRow:
     symbols: list[str]   # 列ごとの記号。空欄は ""
     unknown: list[tuple[int, str]] = field(default_factory=list)  # 記号でない文字（列, 文字）。議長の欄の縦書き以外は誤り
     text: str = ""       # 議案番号の行の文字（件名や欄内の注記を含む）
+    stage: str = ""      # 1つの議案を2回以上採決した行の段階（「修正案」「原案」）。普通の行は空
 
 
 @dataclass
@@ -334,42 +338,58 @@ def parse_page(page: Page, page_number: int) -> Table:
 
     # 議案番号：表の左側の文字を高さでまとめ、行ごとに「第N号議案」を探す
     label_lines: list[tuple[float, str, str]] = []
+    stage_lines: list[tuple[float, str]] = []
     for cluster in _clusters([(g.cy, g) for g in glyphs if g.cx < left and g.cy < header_bottom], 1.5):
         line = sorted(cluster, key=lambda g: g.x0)
         text = unicodedata.normalize("NFKC", "".join(g.text for g in line))
         match = BILL_PATTERN.search(text)
+        cy = statistics.mean(g.cy for g in line)
         if text.startswith("※"):  # 欄外の注記（例:「※第31号議案…の議決後、議長選挙が行われ」）
             continue
         if match:
-            label_lines.append((statistics.mean(g.cy for g in line), f"第{int(match.group(1))}号議案", text))
+            label_lines.append((cy, f"第{int(match.group(1))}号議案", text))
         elif NON_BILL_PATTERN.search(text):
-            label_lines.append((statistics.mean(g.cy for g in line), "", text))
+            label_lines.append((cy, "", text))
+        else:
+            stage = STAGE_PATTERN.fullmatch(re.sub(r"\s+", "", text))
+            if stage:
+                stage_lines.append((cy, stage.group(1)))
 
     table = Table(names=names, groups=groups, group_names=parse_legend(glyphs))
     row_ys = sorted((statistics.mean(g.cy for g in c), c) for c in row_clusters)
     row_pitch = statistics.median(b[0] - a[0] for a, b in zip(row_ys, row_ys[1:])) if len(row_ys) > 1 else 30.0
-    used: set[int] = set()
+    assignments: list[tuple[float, list[Glyph], int]] = []
     for y, cluster in sorted(row_ys, key=lambda pair: -pair[0]):
         nearest = sorted(range(len(label_lines)), key=lambda i: abs(label_lines[i][0] - y))
         if not nearest or abs(label_lines[nearest[0]][0] - y) > row_pitch * 0.6:
             raise VoteTableError(f"{page_number}頁の高さ {y:.0f} の行に議案番号がありません")
-        if nearest[0] in used:
-            raise VoteTableError(f"{page_number}頁の議案番号 {label_lines[nearest[0]][1]} が2行に当たります")
-        used.add(nearest[0])
+        assignments.append((y, cluster, nearest[0]))
+    rows_per_label = Counter(label for _, _, label in assignments)
+    stages_seen: dict[int, set[str]] = {}
+    for y, cluster, label in assignments:
+        number = label_lines[label][1]
+        stage = ""
+        if rows_per_label[label] > 1:
+            # 1つの議案番号に記号の行が2行以上：修正案と原案の採決など。議決結果の欄の段階で区別する
+            near = [s for s in stage_lines if abs(s[0] - y) <= row_pitch * 0.5]
+            stage = min(near, key=lambda s: abs(s[0] - y))[1] if near else ""
+            if not stage or stage in stages_seen.setdefault(label, set()):
+                raise VoteTableError(f"{page_number}頁の議案番号 {number} が2行に当たり、採決の段階（修正案・原案）で区別できません")
+            stages_seen[label].add(stage)
         symbols = ["" for _ in cols]
         for glyph in cluster:
             index = col_of(glyph.cx)
             if symbols[index]:
-                raise VoteTableError(f"{page_number}頁 {label_lines[nearest[0]][1]} の{index + 1}列目に記号が2つあります")
+                raise VoteTableError(f"{page_number}頁 {number} の{index + 1}列目に記号が2つあります")
             symbols[index] = SYMBOLS[glyph.text]
         # 記号の行にある記号でない文字は控えておく。議長の列が決まってから、それ以外の列にあれば誤りにする
         unknown = [(col_of(g.cx), g.text) for g in in_table if abs(g.cy - y) <= 1.5 and g.text not in SYMBOLS]
-        if not label_lines[nearest[0]][1]:
+        if not number:
             table.skipped.append(f"{page_number}頁 議員派遣の件")
             continue
-        table.rows.append(TableRow(label_lines[nearest[0]][1], page_number, y, symbols, unknown, label_lines[nearest[0]][2]))
-    if len(used) != len(label_lines):
-        missing = [label_lines[i][1] for i in range(len(label_lines)) if i not in used]
+        table.rows.append(TableRow(number, page_number, y, symbols, unknown, label_lines[label][2], stage))
+    if len(rows_per_label) != len(label_lines):
+        missing = [label_lines[i][1] for i in range(len(label_lines)) if i not in rows_per_label]
         raise VoteTableError(f"{page_number}頁に記号の行の無い議案番号があります: {missing}")
 
     # 種別の欄の「議員提出」（縦書き）の高さ。区長提出と同じ番号がある議案の区別に使う
@@ -497,7 +517,11 @@ def match_bills(rows: list[TableRow], ledger: list[dict], member_marker: dict[in
     taken: set[str] = set()
     result: list[str] = []
     member_block = False
+    staged: dict[str, str] = {}  # 2回以上採決した議案の、表の番号 → 結び付けた台帳の番号
     for row in rows:
+        if row.stage and row.number in staged:
+            result.append(staged[row.number])
+            continue
         mayor, member = row.number, "議員提出" + row.number
         marker = member_marker.get(row.page)
         below_marker = marker is not None and row.cy <= marker + 1
@@ -513,6 +537,8 @@ def match_bills(rows: list[TableRow], ledger: list[dict], member_marker: dict[in
         member_block = member_block or choice == member
         taken.add(choice)
         result.append(ledger_keys[choice])
+        if row.stage:
+            staged[row.number] = ledger_keys[choice]
     return result
 
 
@@ -524,7 +550,7 @@ class Session:
     checked_at: str
     groups: list[tuple[str, list[str]]]
     group_names: dict[str, str]
-    rows: list[tuple[str, int, str]]  # (議案番号, 頁, 記号列)
+    rows: list[tuple]                 # (議案番号, 頁, 記号列[, 採決の段階])
     unmatched: list[str]              # 台帳にあるが表に無い議案（決算の認定など）
 
 
@@ -554,7 +580,7 @@ def build_session(meeting: dict, pdf: Path, url: str, checked_at: str,
                 raise VoteTableError(f"会派 {group} の列が離れて並んでいます")
             groups.append((group, [member_id]))
 
-    rows = [(number, row.page, symbols) for number, row, symbols in zip(numbers, table.rows, marks)]
+    rows = [(number, row.page, symbols, row.stage) for number, row, symbols in zip(numbers, table.rows, marks)]
     used = set(numbers)
     unmatched = [bill["number"] for bill in ledger if normalize_name(bill["number"]) not in used]
     file = url.rsplit("/", 1)[-1]
@@ -658,20 +684,29 @@ OUTPUT_HEADER = [
 OUTPUT_LINE = re.compile(r'^  add\("(r\d\d-\d[tr])", (\{.*\})\);$')
 
 
+def row_entry(row: tuple, common: str) -> list:
+    """1行分の書き出し。[番号, 頁]、記号が共通と違えば [番号, 頁, 記号列]、
+    採決の段階があれば [番号, 頁, 記号列（共通と同じなら null）, 段階]。"""
+    number, page, symbols = row[0], row[1], row[2]
+    stage = row[3] if len(row) > 3 else ""
+    if stage:
+        return [number, page, None if symbols == common else symbols, stage]
+    return [number, page] if symbols == common else [number, page, symbols]
+
+
 def session_line(session: Session) -> str:
     """1会期分の行。共通の記号列を1本持ち、違う行だけ記号を書く。"""
     # いちばん多い記号列。同じ数なら表で先に出るものにする（実行ごとに出力が変わらないように）
     counts: dict[str, int] = {}
-    for _, _, symbols in session.rows:
-        counts[symbols] = counts.get(symbols, 0) + 1
+    for row in session.rows:
+        counts[row[2]] = counts.get(row[2], 0) + 1
     common = max(counts, key=lambda symbols: counts[symbols])
     payload = {
         "name": session.name, "file": session.file, "checkedAt": session.checked_at,
         "groups": [[group, " ".join(members)] for group, members in session.groups],
         "groupNames": session.group_names,
         "common": common,
-        "rows": [[number, page] if symbols == common else [number, page, symbols]
-                 for number, page, symbols in session.rows],
+        "rows": [row_entry(row, common) for row in session.rows],
     }
     return f"  add({json.dumps(session.id)}, {json.dumps(payload, ensure_ascii=False, separators=(',', ':'))});"
 

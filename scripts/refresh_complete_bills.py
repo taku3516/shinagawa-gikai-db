@@ -32,6 +32,8 @@ ROOT = Path(__file__).resolve().parents[1]
 BILLS_START = "  year.bills = "
 BILLS_END = ";\n  year.petitions = "
 OFFICIAL_LIST_LABEL = "公式の議案一覧を見る"
+# 件名に残ってはいけないファイル情報（例: 「(.doc.41KB)」）
+FILE_INFO = re.compile(r"\.(?:pdf|docx?|xlsx?)\b", re.I)
 
 
 class RefreshError(Exception):
@@ -104,6 +106,10 @@ def merge_meeting_bills(current: list[dict], meeting_id: str, official: list[dic
             if fields != {"title"} or not bill["title"].startswith(item["title"]):
                 raise RefreshError(f"{meeting_id} {bill['number']}: 件名に題名を補う以外の変更があります"
                                    f"（{sorted(fields)}）。読み取りの誤りを疑い、書きません")
+            if FILE_INFO.search(bill["title"]):
+                # 件名欄に資料が2つ以上並ぶと、ファイル情報や添付の名前まで件名に混ざる
+                raise RefreshError(f"{meeting_id} {bill['number']}: 補った件名にファイル情報が残っています"
+                                   f"（{bill['title']}）。書きません")
             if bill["number"] not in report.changed:
                 report.changed.append(bill["number"])
 

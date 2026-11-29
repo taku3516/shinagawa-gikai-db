@@ -49,6 +49,13 @@ class MergeTest(unittest.TestCase):
         with self.assertRaises(rb.RefreshError):
             rb.merge_meeting_bills(current, "r04-3t", [bill("r04-3t", "第70号 議案", "別の条例")])
 
+    def test_補った件名にファイル情報が残るなら止める(self) -> None:
+        # 令和2年第3回臨時会の第99号は件名欄に資料が2つ並び「…条例(.doc.41KB) 区長の意見」と読めてしまう
+        current = [bill("r02-3r", "第99号議案")]
+        official = [bill("r02-3r", "第99号議案", "区民投票条例(.doc.41KB) 区長の意見")]
+        with self.assertRaises(rb.RefreshError):
+            rb.merge_meeting_bills(current, "r02-3r", official)
+
     def test_台帳の書式を崩さずに読み書きできる(self) -> None:
         bills = [bill("r04-3t", "第70号 議案", "条例")]
         source = "/* 見出し */\n(() => {\n  year.bills = " + rb.dump(bills) + ";\n  year.petitions = [];\n})();\n"

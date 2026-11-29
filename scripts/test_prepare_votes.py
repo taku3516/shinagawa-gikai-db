@@ -83,6 +83,22 @@ class PageTest(unittest.TestCase):
         self.assertEqual(table.rows[1].symbols[:4], ["〇", "×", "〇", ""])
         self.assertEqual(table.rows[1].symbols[-1], "〇")
 
+    def test_one_bill_voted_twice_reads_the_stage_of_each_row(self) -> None:
+        # 令和2年第3回臨時会の第99号議案は、修正案と原案の2回採決。議案番号は2行の間に1つだけで、
+        # 議決結果の欄に「修正案」「原案」と書いてある
+        page = synthetic_page([("", "〇×〇 〇〇〇〇〇〇〇〇"), ("", "×〇〇 〇〇〇〇〇〇〇〇")])
+        page.glyphs.extend(glyph(char, 200 + offset * 8, (ROW_YS[0] + ROW_YS[1]) / 2) for offset, char in enumerate("第99号議案"))
+        page.glyphs.extend(glyph(char, 340 + offset * 8, ROW_YS[0] + 2) for offset, char in enumerate("修正案"))
+        page.glyphs.extend(glyph(char, 340 + offset * 8, ROW_YS[1] + 2) for offset, char in enumerate("原案"))
+        table = pv.parse_page(page, 1)
+        self.assertEqual([(row.number, row.stage) for row in table.rows], [("第99号議案", "修正案"), ("第99号議案", "原案")])
+
+    def test_one_bill_on_two_rows_without_stages_is_an_error(self) -> None:
+        page = synthetic_page([("", "〇×〇 〇〇〇〇〇〇〇〇"), ("", "×〇〇 〇〇〇〇〇〇〇〇")])
+        page.glyphs.extend(glyph(char, 200 + offset * 8, (ROW_YS[0] + ROW_YS[1]) / 2) for offset, char in enumerate("第99号議案"))
+        with self.assertRaises(pv.VoteTableError):
+            pv.parse_page(page, 1)
+
     def test_unknown_mark_in_a_cell_is_an_error(self) -> None:
         # 読めない字は頁では控えるだけ。議長の列が決まった時点で、それ以外の列にあれば誤り
         rows = [("第1号議案", "〇〇〇 〇〇〇〇〇〇〇〇"), ("第2号議案", "〇?〇 〇〇〇〇〇〇〇〇")]
@@ -153,6 +169,10 @@ class MatchTest(unittest.TestCase):
         rows = [self.row("第56号議案"), self.row("第57号議案")]
         self.assertEqual(pv.match_bills(rows, ledger, {}), ["第56号", "第57号"])
 
+    def test_stages_of_one_bill_share_the_ledger_number(self) -> None:
+        rows = [pv.TableRow("第99号議案", 1, 500, [], stage="修正案"), pv.TableRow("第99号議案", 1, 470, [], stage="原案")]
+        self.assertEqual(pv.match_bills(rows, [{"number": "第99号議案"}], {}), ["第99号議案", "第99号議案"])
+
     def test_number_missing_from_the_ledger_is_an_error(self) -> None:
         with self.assertRaises(pv.VoteTableError):
             pv.match_bills([self.row("第9号議案")], self.ledger, {})
@@ -200,6 +220,16 @@ class OutputTest(unittest.TestCase):
         session = pv.Session("r01-1r", "会期", "a.pdf", "2026-11-29", [("自民", ["a", "b", "c"])], {"自民": "自民党"},
                              [("第1号議案", 1, "×長〇"), ("第2号議案", 1, "〇長〇")], [])
         self.assertIn('"common":"×長〇"', pv.session_line(session))
+
+    def test_stage_is_written_after_the_marks(self) -> None:
+        # 段階のある行は [番号, 頁, 記号列（共通と同じなら null）, 段階]
+        session = pv.Session("r02-3r", "会期", "a.pdf", "2026-11-29", [("自民", ["a", "b", "c"])], {"自民": "自民党"},
+                             [("第99号議案", 1, "×長〇", "修正案"), ("第99号議案", 1, "〇長〇", "原案"),
+                              ("第100号議案", 1, "〇長〇")], [])
+        line = pv.session_line(session)
+        self.assertIn('["第99号議案",1,"×長〇","修正案"]', line)
+        self.assertIn('["第99号議案",1,null,"原案"]', line)
+        self.assertIn('["第100号議案",1]', line)
 
     def test_first_run_without_existing_file(self) -> None:
         self.assertEqual(sorted(pv.parse_output(pv.merge_output("", [self.session("r01-1r")]))), ["r01-1r"])

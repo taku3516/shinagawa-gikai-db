@@ -89,12 +89,24 @@ window.SHINAGAWA_CIVIC_SOURCES = {
       name, roster, chairColumn, groupNames,
       source: { label: `${name} 議案と各議員の賛否の状況`, url: votePdf + file, checkedAt }
     };
-    for (const [number, page, symbols = common] of rows) {
-      civic.votes[`${sessionId}:${number}`] = {
-        session: sessionId, page, symbols,
-        type: symbols.includes("×") ? "split" : "unanimous",
-        locator: `${page}頁 ${number}`
+    // 行は [番号, 頁, 記号列?, 採決の段階?]。記号列が省略・null なら共通の記号列。
+    // 1つの議案を修正案と原案のように2回以上採決したときは、同じ番号の行が段階つきで並ぶ。
+    // 表決（votes[議案ID]）は最後の採決とし、段階ごとの表決を stages に持つ
+    for (const [number, page, symbols, stage] of rows) {
+      const marks = symbols ?? common;
+      const vote = {
+        session: sessionId, page, symbols: marks,
+        type: marks.includes("×") ? "split" : "unanimous",
+        locator: `${page}頁 ${number}` + (stage ? `（${stage}）` : "")
       };
+      const id = `${sessionId}:${number}`;
+      if (!stage) {
+        civic.votes[id] = vote;
+        continue;
+      }
+      const stages = [...(civic.votes[id]?.stages || []), { ...vote, stage }];
+      // どれかの段階で割れていれば、議案として「賛否が割れた」に入れる
+      civic.votes[id] = { ...vote, stages, type: stages.some(item => item.type === "split") ? "split" : "unanimous" };
     }
   }
   civic.addVoteSession = addVoteSession;

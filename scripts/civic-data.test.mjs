@@ -121,9 +121,8 @@ test("自動取り込みは議員別の賛否が公開された令和元年第1�
   assert.ok(ids.includes("r01-1r"));
   assert.ok(ids.includes("r03-2t"));
   assert.ok(ids.includes("r06-4t"));
-  // 令和元年〜令和8年の45会期のうち、修正案と原案の2回採決がある令和2年第3回臨時会だけは取り込んでいない
-  assert.equal(ids.length, 44);
-  assert.ok(!ids.includes("r02-3r"));
+  // 令和元年〜令和8年の45会期すべて（修正案と原案の2回採決がある令和2年第3回臨時会を含む）
+  assert.equal(ids.length, 45);
   // 議案台帳の抜けを補った会期（行の開きタグの抜け・「議　　案」の空白・「第57号」の書き方）
   for (const id of ["r01-2t", "r03-1r", "r04-1t", "r04-3t", "r08-1r"]) assert.ok(ids.includes(id), id);
   for (const [id, session] of Object.entries(voteSessions)) {
@@ -134,6 +133,39 @@ test("自動取り込みは議員別の賛否が公開された令和元年第1�
     }
   }
   assert.equal(voteSessions["r08-3t"].groupNames["自民"], "品川区議会自民党・無所属の会");
+});
+
+test("1つの議案を修正案と原案の2回採決した表決は、最後の採決を表決とし、段階ごとにも持つ", () => {
+  // 別の領域で登録して、実データの表決には混ぜない
+  const sandbox = createContext({ window: {} });
+  runInContext(readFileSync(new URL("../data/civic-sources.js", import.meta.url), "utf8"), sandbox);
+  const sources = sandbox.window.SHINAGAWA_CIVIC_SOURCES;
+  sources.addVoteSession("r99-1r", {
+    name: "試しの臨時会", file: "t.pdf", checkedAt: "2026-11-29",
+    groups: [["自民", "a b c"]], groupNames: { 自民: "自民党" }, common: "〇長〇",
+    rows: [["第99号議案", 1, "×長〇", "修正案"], ["第99号議案", 1, null, "原案"], ["第100号議案", 1]]
+  });
+  const vote = sources.votes["r99-1r:第99号議案"];
+  assert.equal(vote.symbols, "〇長〇");
+  assert.equal(vote.locator, "1頁 第99号議案（原案）");
+  assert.deepEqual(Array.from(vote.stages, stage => `${stage.stage}:${stage.symbols}:${stage.type}`),
+    ["修正案:×長〇:split", "原案:〇長〇:unanimous"]);
+  // どれかの段階で割れていれば、議案として「賛否が割れた」に入れる
+  assert.equal(vote.type, "split");
+  assert.equal(sources.votes["r99-1r:第100号議案"].stages, undefined);
+});
+
+test("令和2年第3回臨時会の第99号議案は、修正案と原案のどちらも公式PDFの記号どおりに収録する", () => {
+  const { votes } = context.window.SHINAGAWA_CIVIC_SOURCES;
+  const vote = votes["r02-3r:第99号議案"];
+  assert.ok(vote);
+  assert.deepEqual(Array.from(vote.stages, stage => stage.stage), ["修正案", "原案"]);
+  assert.equal(vote.symbols, vote.stages[1].symbols);
+  for (const stage of vote.stages) {
+    assert.equal(stage.session, "r02-3r");
+    assert.equal([...stage.symbols].filter(symbol => symbol === "長").length, 1);
+  }
+  assert.equal(vote.type, "split");
 });
 
 test("表決の列は会期ごとの並び順で既存議員IDに対応し、議長の扱いと賛否の分類が一致する", () => {
