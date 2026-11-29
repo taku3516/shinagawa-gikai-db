@@ -1,8 +1,8 @@
 // 品川区議会DB データファイル（年度ごとの予算・決算。議会の暦年データとは別軸）
 window.SHINAGAWA_DB = window.SHINAGAWA_DB || { site: null, years: {} };
 window.SHINAGAWA_DB.fiscalData = {
-  "updatedAt": "2026-11-25",
-  "note": "予算・決算は「年度」（4月〜翌年3月）の情報です。議会の情報（暦年）と対象期間が異なります。金額・内容は品川区公式サイトからの転記で、正確な情報は必ずリンク先の公式資料を確認してください。　決算額（歳入・歳出総額と実質収支）は品川区監査委員の決算審査意見書によります。　平成年度の決算額は総務省の決算カード（普通会計）によるもので、令和元年度以降の一般会計の数値とは会計の範囲が異なります。",
+  "updatedAt": "2026-11-29",
+  "note": "予算・決算は「年度」（4月〜翌年3月）の情報です。議会の情報（暦年）と対象期間が異なります。一般会計の決算額は品川区監査委員の決算審査意見書、普通会計の決算額は総務省の決算カードによります。平成29・30年度のお金の見える化には、会計範囲の異なる両方の金額を掲載しています。",
   "fiscalYears": [
     {
       "id": "fy-r08",
@@ -836,6 +836,16 @@ window.SHINAGAWA_DB.fiscalData = {
         "expenditure": "1,665億3万円",
         "realBalance": "51億8,798万円の黒字",
         "accountBasis": "普通会計",
+        "generalAccount": {
+          "budgetCurrentYen": 175992789000,
+          "revenueYen": 172068424182,
+          "expenditureYen": 166880435850,
+          "realBalanceYen": 5187988332,
+          "amountSource": {
+            "label": "令和3年度決算審査意見書 第2表・第4表（平成30年度欄）",
+            "url": "https://www.city.shinagawa.tokyo.jp/_res/projects/default_project/_page_/001/007/081/hpg00002415001_16.pdf#page=10"
+          }
+        },
         "amountSource": {
           "label": "総務省 市町村決算カード（東京都・品川区）",
           "url": "https://www.soumu.go.jp/iken/zaisei/card.html",
@@ -904,6 +914,16 @@ window.SHINAGAWA_DB.fiscalData = {
         "expenditure": "1,619億7,168万円",
         "realBalance": "62億181万円の黒字",
         "accountBasis": "普通会計",
+        "generalAccount": {
+          "budgetCurrentYen": 170826658000,
+          "revenueYen": 168544778964,
+          "expenditureYen": 162342966332,
+          "realBalanceYen": 6201812632,
+          "amountSource": {
+            "label": "令和3年度決算審査意見書 第2表・第4表（平成29年度欄）",
+            "url": "https://www.city.shinagawa.tokyo.jp/_res/projects/default_project/_page_/001/007/081/hpg00002415001_16.pdf#page=10"
+          }
+        },
         "amountSource": {
           "label": "総務省 市町村決算カード（東京都・品川区）",
           "url": "https://www.soumu.go.jp/iken/zaisei/card.html",

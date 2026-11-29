@@ -37,7 +37,9 @@
       const initial = year.initial?.detail?.match(/^一般会計 ([\d,]+)円$/)?.[1];
       const initialYen = budget ?? (initial ? Number(initial.replace(/,/g, "")) : null);
       const settlement = year.settlement;
-      const account = settlement?.accountBasis || "一般会計";
+      const general = settlement?.generalAccount;
+      const displayedSettlement = general || settlement;
+      const account = displayedSettlement?.accountBasis || "一般会計";
       /** @param {number|undefined} amount @param {{count: number}|undefined} residents @returns {number|null} */
       const inSelectedUnit = (amount, residents) => {
         if (!Number.isFinite(amount)) return null;
@@ -64,13 +66,19 @@
         ${pop ? `<p>${link(pop.date + "時点の人口 " + pop.count.toLocaleString("ja-JP") + "人", pop.url)}</p>` : ""}
         ${terms([
           ["一般会計当初予算", initialYen === null && !perPerson ? esc(year.initial?.amount) : formatting(initialYen)],
-          ["決算審査時の予算現額", formatting(settlement?.budgetCurrentYen)],
-          [`決算・歳入（${account}）`, settledAmount(settlement?.revenueYen, settlement?.revenue)],
-          [`決算・歳出（${account}）`, settledAmount(settlement?.expenditureYen, settlement?.expenditure)],
-          [`実質収支（${account}）`, settledAmount(settlement?.realBalanceYen, settlement?.realBalance)]
+          [general ? "決算審査時の予算現額（一般会計）" : "決算審査時の予算現額", formatting(displayedSettlement?.budgetCurrentYen)],
+          [`決算・歳入（${account}）`, settledAmount(displayedSettlement?.revenueYen, displayedSettlement?.revenue)],
+          [`決算・歳出（${account}）`, settledAmount(displayedSettlement?.expenditureYen, displayedSettlement?.expenditure)],
+          [`実質収支（${account}）`, settledAmount(displayedSettlement?.realBalanceYen, displayedSettlement?.realBalance)],
+          ...(general ? [
+            ["決算・歳入（普通会計）", settledAmount(settlement.revenueYen, settlement.revenue)],
+            ["決算・歳出（普通会計）", settledAmount(settlement.expenditureYen, settlement.expenditure)],
+            ["実質収支（普通会計）", settledAmount(settlement.realBalanceYen, settlement.realBalance)]
+          ] : [])
         ])}
         ${breakdown ? `<div class="civic-grid"><section><h3>当初予算・歳入</h3>${list(charts("income"))}</section><section><h3>当初予算・歳出</h3>${list(charts("spending"))}</section></div>${sources(breakdown.sources)}` : "<p>この年度の款別比較は未収録です。</p>"}
-        ${sources([...(year.initial?.links || []), ...(settlement?.links || []), ...settlement?.amountSource ? [settlement.amountSource] : []])}
+        ${sources([...(year.initial?.links || []), ...(settlement?.links || []),
+          ...settlement?.amountSource ? [settlement.amountSource] : [], ...general ? [general.amountSource] : []])}
         <p>${link("事業別に資料を探す", "jigyo.html")}</p>`;
     };
     form.addEventListener("change", render);

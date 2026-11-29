@@ -52,12 +52,24 @@
     },
     finance: {
       label: "予算・決算", sources: ["fiscal"],
-      rows: () => db.fiscalData.fiscalYears.map(item => ({ ...record(item.id, item.label + " 予算・決算", item.label,
-        "yosan-kessan.html#" + item.id, sourceUrl(item.initial?.links) || sourceUrl(item.settlement?.links), db.fiscalData.updatedAt, item.settlement?.status),
-        initial: item.initial?.amount || null, revenue: item.settlement?.revenue || null, expenditure: item.settlement?.expenditure || null,
-        account: item.settlement?.accountBasis || "一般会計", budgetCurrentYen: item.settlement?.budgetCurrentYen ?? null,
-        revenueYen: item.settlement?.revenueYen ?? null, expenditureYen: item.settlement?.expenditureYen ?? null,
-        settlementSource: item.settlement?.amountSource?.url || null }))
+      rows: () => db.fiscalData.fiscalYears.map(item => {
+        const settlement = item.settlement;
+        const account = settlement?.accountBasis || "一般会計";
+        const general = account === "一般会計" ? settlement : settlement?.generalAccount;
+        return {
+          ...record(item.id, item.label + " 予算・決算", item.label, "yosan-kessan.html#" + item.id,
+            sourceUrl(item.initial?.links) || sourceUrl(settlement?.links), db.fiscalData.updatedAt, settlement?.status),
+          initial: item.initial?.amount || null, revenue: settlement?.revenue || null, expenditure: settlement?.expenditure || null,
+          account, budgetCurrentYen: settlement?.budgetCurrentYen ?? null,
+          revenueYen: settlement?.revenueYen ?? null, expenditureYen: settlement?.expenditureYen ?? null,
+          settlementSource: settlement?.amountSource?.url || null,
+          generalBudgetCurrentYen: general?.budgetCurrentYen ?? null,
+          generalRevenueYen: general?.revenueYen ?? null,
+          generalExpenditureYen: general?.expenditureYen ?? null,
+          generalRealBalanceYen: general?.realBalanceYen ?? null,
+          generalSettlementSource: general?.amountSource?.url || null
+        };
+      })
     },
     seimu: {
       label: "政務活動費", sources: ["seimu"],
