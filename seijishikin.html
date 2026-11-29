@@ -268,7 +268,7 @@
             <dt>設立届出日</dt><dd>${esc(formatDate(org.registeredOn))}</dd>
           </dl>` : ""}
           <div class="card-actions">
-            ${org.dissolvedReportSource ? `<a class="card-link" href="${esc(org.dissolvedReportSource)}" target="_blank" rel="noopener">2025年分（解散分）の公式掲載元 ↗</a>` : ""}
+            ${org.reportIndex ? `<a class="card-link" href="${esc(org.reportIndex.url)}" target="_blank" rel="noopener">${esc(org.reportIndex.label)} ↗</a>` : ""}
             ${(org.reports && org.reports.length)
               ? org.reports.map(r => `<a class="card-link card-link--official" href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.year)}の収支報告書 ↗</a>
                 ${r.sourceUrl ? `<a class="card-link" href="${esc(r.sourceUrl)}" target="_blank" rel="noopener" aria-label="${esc(r.year)}の公式掲載元">掲載元 ↗</a>` : ""}`).join("")

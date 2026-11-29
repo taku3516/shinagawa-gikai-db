@@ -157,15 +157,22 @@ test("2025年分の政治資金報告書は団体ごとに公式PDFと掲載元�
   assert.equal(party.reports[1].year, "2024年分");
 });
 
-test("解散分で確認した5団体に東京都の公式掲載元をひも付ける", () => {
+test("解散分と訂正公表の索引で確認した7団体に東京都の公式掲載元をひも付ける", () => {
   load("data/seijishikin.js");
   const { organizations, sources } = context.window.SHINAGAWA_SEIJISHIKIN;
-  const matches = organizations.filter(org => org.dissolvedReportSource);
+  const matches = organizations.filter(org => org.reportIndex);
   assert.deepEqual(Array.from(matches, org => org.id), [
-    "party-02", "party-08", "other-010", "other-076", "other-080"
+    "party-02", "party-06", "party-08", "other-006", "other-010", "other-076", "other-080"
   ]);
   for (const org of matches) {
-    assert.ok(org.dissolvedReportSource.startsWith(sources.dissolvedTokyoReports.url + "/"), org.id);
+    const { url, label } = org.reportIndex;
+    if (["party-06", "other-006"].includes(org.id)) {
+      assert.ok(url.startsWith(sources.latestTokyoReports.url + "/"), org.id);
+      assert.match(label, /2025年分（訂正あり）/, org.id);
+    } else {
+      assert.ok(url.startsWith(sources.dissolvedTokyoReports.url + "/"), org.id);
+      assert.match(label, /2025年分（解散分）/, org.id);
+    }
     assert.ok(!org.reports.some(report => report.year === "2025年分"), org.id);
   }
 });
