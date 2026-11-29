@@ -22,7 +22,9 @@
         id: `jimujigyo-${project.id}`,
         category: "gyosei",
         type: "事業ごとの記録",
+        // 絞り込みは数値の year で、結果の見出しは実施年度（令和○年度）で出す
         year,
+        yearLabel: year ? data.fiscalYear : "",
         title: project.name || "名称未設定",
         meta: [
           project.department,

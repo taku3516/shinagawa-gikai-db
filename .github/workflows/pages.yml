@@ -44,7 +44,7 @@ jobs:
       - name: 議会・区政データの整合性を検査
         run: |
           python3 -m unittest scripts.test_prepare_votes
-          node --test scripts/civic-data.test.mjs scripts/jimujigyo-search.test.mjs scripts/public-comment-council.test.mjs scripts/public-comment-jigyo.test.mjs scripts/public-comment-links.test.mjs scripts/public-comment-search.test.mjs scripts/public-comment-feed.test.mjs
+          node --test scripts/civic-data.test.mjs scripts/jimujigyo-search.test.mjs scripts/seimu-search.test.mjs scripts/public-comment-council.test.mjs scripts/public-comment-jigyo.test.mjs scripts/public-comment-links.test.mjs scripts/public-comment-search.test.mjs scripts/public-comment-feed.test.mjs
       - name: 新着RSSと収録件数を生成
         run: node scripts/build_civic_feeds.mjs _site
       - name: 公開ファイルをアップロード

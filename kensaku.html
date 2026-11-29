@@ -370,6 +370,7 @@
   <script src="civic-content.js"></script>
   <script src="civic-data.js"></script>
   <script src="kensaku-jimujigyo.js"></script>
+  <script src="kensaku-seimu.js"></script>
   <script src="data/civic-sources.js"></script>
 
   <script>
@@ -935,46 +936,8 @@
       });
     }
 
-    const expenseData = window.SHINAGAWA_SEIMU || { fiscalYears: [] };
-    for (const fiscalYear of expenseData.fiscalYears || []) {
-      for (const period of fiscalYear.periods || []) {
-        const periodLabel = period.label === "通年" ? "" : `（${period.label}）`;
-        const year = Number(fiscalYear.year) || null;
-        addItem({
-          id: `expense-summary-${period.id}`,
-          category: "expenses",
-          type: "政務活動費収支一覧",
-          year,
-          title: `${fiscalYear.label}${periodLabel} 政務活動費収支一覧`,
-          meta: [fiscalYear.label, period.label, `${period.recipients.length}会派・議員`].filter(Boolean).join("／"),
-          body: "会派・議員への交付額、支出額、調査研究費・研修費・会議費・資料費・広報活動費・事務費・人件費の内訳を確認できる公式資料です。",
-          source: "品川区議会",
-          primary: ["政務活動費", "政活費", "収支一覧"].concat(period.recipients.map(recipient => recipient.name)),
-          tags: ["政務活動費", "収支一覧"],
-          links: [
-            { type: "internal", label: "政務活動費ページで見る", url: `seimu.html?year=${fiscalYear.id}#seimu-${period.id}` },
-            { type: "official", label: period.summaryDocument.label, url: period.summaryDocument.url },
-            { type: "official", label: "公式の年度ページ", url: period.sourceUrl }
-          ]
-        });
-
-        for (const recipient of period.recipients || []) {
-          addItem({
-            id: `expense-${recipient.id}`,
-            category: "expenses",
-            type: "政務活動費収支報告",
-            year,
-            title: recipient.name,
-            meta: [fiscalYear.label, period.label, recipient.kind, "政務活動費"].filter(Boolean).join("／"),
-            body: `${recipient.name}が品川区議会へ提出した政務活動の概要と収支報告書です。`,
-            source: "品川区議会",
-            primary: [recipient.name, "政務活動費", "政活費", "収支報告書"],
-            tags: ["政務活動費", "収支報告", recipient.kind],
-            links: [{ type: "internal", label: "政務活動費ページで見る", url: `seimu.html?year=${fiscalYear.id}#seimu-${recipient.id}` }].concat(recipient.documents || [])
-          });
-        }
-      }
-    }
+    // 政務活動費。項目づくりは kensaku-seimu.js（scripts/seimu-search.test.mjs で確認）
+    for (const item of window.SHINAGAWA_SEIMU_SEARCH.items(window.SHINAGAWA_SEIMU)) addItem(item);
 
     const politicalFundData = window.SHINAGAWA_SEIJISHIKIN || { organizations: [], categories: [], sources: {} };
     const politicalFundCategoryLabels = Object.fromEntries((politicalFundData.categories || []).map(item => [item.id, item.label]));
