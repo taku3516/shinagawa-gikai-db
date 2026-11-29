@@ -681,6 +681,25 @@ test("請願の事後対応は既存台帳の案件だけを参照する", () =>
   for (const item of sessions) assert.ok(item.start <= item.end);
 });
 
+test("請願の事後対応は意見書・予算化・事業実施の日付と出典を区別する", () => {
+  load("data/civic-sources.js");
+  const { petitionFollowup } = context.window.SHINAGAWA_CIVIC_SOURCES;
+  const samples = [
+    ["p-r05-s11", "議会からの意見書", "2023-10-24", "/pass/16714.html"],
+    ["p-r06-s11", "議会からの意見書", "2024-10-25", "/pass/18180.html"],
+    ["p-r06-s15", "予算化", "2025-08-27", "/313_P6-7.pdf"],
+    ["p-h29-s18", "行政による対応", "2018-01-15", "/267.pdf#page=21"],
+    ["p-r03-c56", "事業実施", "2022-04-20", "/20220421202815.html"]
+  ];
+  for (const [id, stage, date, source] of samples) {
+    const entry = petitionFollowup[id]?.find(item => item.stage === stage);
+    assert.ok(entry, id);
+    assert.equal(entry.date, date, id);
+    assert.ok(entry.source.url.endsWith(source), id);
+  }
+  assert.ok(Object.keys(petitionFollowup).length >= 14);
+});
+
 test("事業評価シートの予算現額・決算額から公式の執行率を再計算できる", () => {
   const { projects } = context.window.SHINAGAWA_CIVIC_SOURCES;
   for (const project of projects) {
