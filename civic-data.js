@@ -9,14 +9,15 @@
     return String(value ?? "").normalize("NFKC").replace(/\s+/g, "").toLowerCase();
   }
 
-  /** @param {{meetingId: string, number: string, title?: string, summary?: string, links?: object[]}} bill @returns {string} */
+  /** @param {{meetingId: string, number: string, recordKey?: string, title?: string, summary?: string, links?: object[]}} bill @returns {string} */
   function billId(bill) {
     const number = normalize(bill.number);
-    const identity = number || "record-" + keyFor([bill.title, bill.summary, ...(bill.links || []).map(link => link.url)].map(normalize).join("|"));
+    // 番号の追補前に使われていた詳細URLとフォローを維持する。
+    const identity = bill.recordKey || number || "record-" + keyFor([bill.title, bill.summary, ...(bill.links || []).map(link => link.url)].map(normalize).join("|"));
     return `${bill.meetingId}:${identity}`;
   }
 
-  /** @param {{meetingId: string, number: string, title?: string, summary?: string, links?: object[]}} bill @returns {string} */
+  /** @param {{meetingId: string, number: string, recordKey?: string, title?: string, summary?: string, links?: object[]}} bill @returns {string} */
   function billUrl(bill) {
     return "gian.html?" + new URLSearchParams({ id: billId(bill) });
   }

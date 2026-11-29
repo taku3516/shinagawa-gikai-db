@@ -353,6 +353,36 @@ test("平成13・14年の臨時会の議案6件を会期と正式会議録に結
   assert.equal(new Set(audit.map(bill => bill.id)).size, 4);
 });
 
+test("平成14年第4回定例会に議案番号を補っても詳細URLと識別子を維持する", () => {
+  load("data/h14.js");
+  const rows = civic.bills().filter(bill => bill.meetingId === "h14-4t");
+  const expected = [
+    [63, "record-1fjrrc", "建設委員会"],
+    [64, "record-38rzo5", "建設委員会"],
+    [65, "record-sfnvtb", "街づくり特別委員会"],
+    [66, "record-ic4arx", "建設委員会"],
+    [67, "record-s8eha4", "総務委員会"],
+    [68, "record-x5k4dd", "総務委員会"],
+    [69, "record-14nv50q", "総務委員会"],
+    [70, "record-79nprf", "文教委員会"]
+  ];
+  assert.equal(rows.length, expected.length);
+  for (const [number, key, committee] of expected) {
+    const id = `h14-4t:${key}`;
+    const bill = rows.find(row => row.id === id);
+    assert.equal(bill.number, `第${number}号議案`, id);
+    assert.equal(new URL(civic.billUrl(bill), "https://example.invalid/").searchParams.get("id"), id);
+    assert.equal(bill.introducedOn, number < 69 ? "2002-11-22" : "2002-12-05");
+    assert.equal(bill.voteDate, "2002-12-05");
+    assert.equal(bill.referral, committee);
+    assert.equal(bill.result, "原案可決");
+    assert.ok(bill.links.some(link => link.url.endsWith("Id=48#one")));
+    assert.equal(bill.links.some(link => link.url.endsWith("Id=46#one")), number < 69);
+  }
+  assert.match(rows.find(bill => bill.number === "第65号議案").committeeResult, /11月27日.*賛成多数/);
+  assert.match(rows.find(bill => bill.number === "第70号議案").committeeResult, /休憩中/);
+});
+
 test("提出前の案文審議日を議案の提出日として表示しない", async () => {
   const url = new URLSearchParams({ id: "r07-3t:議員提出第4号議案" });
   const page = createContext({ window: {}, location: { search: "?" + url }, document: {}, URLSearchParams });
