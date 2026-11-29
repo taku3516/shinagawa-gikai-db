@@ -10,7 +10,7 @@
 | 事業 | 事業に付与した `id` | `projects`。出典で確認した経過・議案ID・関係資料を登録。名称・所管等の履歴を追加できる |
 | 予算・決算 | `fy-r07` 等の既存年度ID | `data/fiscal.js` と `budgets` を参照。金額は円、人口は人、基準日はISO日付 |
 | 政務活動費 | 正規化済みの年度・期間・報告主体ID | `data/seimu.js` と `data/seimu-summary.js` の交付先IDを結合し、政務活動費ページに会派・無所属議員ごとの費目集計を表示。政治資金は団体IDと対象年で別管理 |
-| 交際費 | 年度ID `r08`、期間ID `r08-q1`（議長・3か月ごと）や `r08-04`（区長・月ごと） | `data/gicho-kosaihi.js`（`scripts/prepare_gicho_kosaihi.py` で公式ページから生成。手で編集しない）と `data/kucho-kosaihi.js`。年度 → `periods`（件数・円額）→ `breakdown`（区分・件数・円額・備考 `notes`）の順に持ち、区分名は公式の表記のまま `categories` に列挙する。区分の和は期間の合計行と一致させる。`complete` は年度末の期間まで公開済みなら `true` |
+| 交際費 | 年度ID `r08`、期間ID `r08-q1`（議長・3か月ごと）や `r08-04`（区長・月ごと） | `data/gicho-kosaihi.js`（`scripts/prepare_gicho_kosaihi.py` で公式ページから生成）と `data/kucho-kosaihi.js`（`scripts/prepare_kucho_kosaihi.py` で年度ページと月別の明細PDFから生成）。どちらも手で編集しない。年度 → `periods`（件数・円額）→ `breakdown`（区分・件数・円額・備考 `notes`）の順に持ち、区分名は公式の表記のまま `categories` に列挙する。区長交際費は区分の欄が無いため `categories` は空で、期間ごとに1件ずつの明細 `items`（日・件名・円額）と明細PDF `document` を持つ。区分の和・明細の和は期間の合計行と一致させる。`complete` は年度末の期間まで公開済みなら `true` |
 | 地域 | `rekishiAreas` の既存地区ID、町会データの地域センター・町丁目表示名 | 地区別の歴史・町会を参照。記事の収録地名と催しの本文・場所の文字列照合は、関連候補として表示 |
 | ニュース | `data/news-items.js` の `id` | 既存収集をそのまま使用。記事の公開日と取得日を区別 |
 | 確認記録 | 対象ID | `reviews` でAI利用、人の確認日、訂正履歴を管理。機械による出典照合日と人の確認日を区別 |
