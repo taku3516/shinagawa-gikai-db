@@ -232,8 +232,9 @@
       elements.sourceLinks.innerHTML = [
         [data.sources.registry, "source-link source-link--primary"],
         [data.sources.tokyoReports, "source-link"],
+        [data.sources.latestTokyoReports, "source-link"],
         [data.sources.ministryReports, "source-link"]
-      ].map(([source, className]) => `<a class="${className}" href="${esc(source.url)}" target="_blank" rel="noopener">${esc(source.label)} ↗</a>`).join("");
+      ].filter(([source]) => source).map(([source, className]) => `<a class="${className}" href="${esc(source.url)}" target="_blank" rel="noopener">${esc(source.label)} ↗</a>`).join("");
 
       elements.category.innerHTML += data.categories.map(item =>
         `<option value="${esc(item.id)}">${esc(item.label)}（${categoryCounts[item.id]}）</option>`
@@ -267,7 +268,8 @@
           </dl>` : ""}
           <div class="card-actions">
             ${(org.reports && org.reports.length)
-              ? org.reports.map(r => `<a class="card-link card-link--official" href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.year)}の収支報告書 ↗</a>`).join("")
+              ? org.reports.map(r => `<a class="card-link card-link--official" href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.year)}の収支報告書 ↗</a>
+                ${r.sourceUrl ? `<a class="card-link" href="${esc(r.sourceUrl)}" target="_blank" rel="noopener" aria-label="${esc(r.year)}の公式掲載元">掲載元 ↗</a>` : ""}`).join("")
               : `<a class="card-link card-link--official" href="${esc(data.sources.tokyoReports.url)}" target="_blank" rel="noopener">東京都の報告書を探す ↗</a>`}
           </div>
         </article>`;
