@@ -306,6 +306,18 @@ window.SHINAGAWA_DB.years["h14"] = {
               "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=48#one"
             }
           ]
+        },
+        {
+          "date": "12月5日",
+          "title": "議案の採決",
+          "description": "第63〜70号を採決しました。第69・70号は当日の休憩中に委員会で審査しました。",
+          "links": [
+            {
+              "type": "minutes",
+              "label": "公式の本会議会議録を読む",
+              "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=48#one"
+            }
+          ]
         }
       ],
       "questionsSection": {
@@ -314,7 +326,7 @@ window.SHINAGAWA_DB.years["h14"] = {
       },
       "billsSection": {
         "title": "提出議案（全件）",
-        "lead": "公式ページ掲載の8件を省略せず掲載しています。"
+        "lead": "公式議案一覧の8件について、正式会議録で上程・付託・採決の日程を確認しています。"
       },
       "petitionsSection": {
         "title": "請願・陳情（全件）",
@@ -2381,9 +2393,9 @@ window.SHINAGAWA_DB.years["h14"] = {
     },
     {
       "meetingId": "h14-4t",
-      "number": "",
+      "number": "第65号議案",
       "proposer": "区長提出",
-      "title": "地区計画の区域内における建築物の制限に関する条例",
+      "title": "品川区地区計画の区域内における建築物の制限に関する条例",
       "summary": "地区計画制度が改められたことに伴い、建築基準法の特例に係る条例を１つの条例として整理するとともに、大崎駅西口地区における建築物について制限を定める。 そ の 他 付則において次の５条例を廃止する。 １． 東京都市計画東品川二丁目地区地区計画の区域内における建築物の制限に関する条例 ２． 品川区再開発地区計画の区域内における建築物の制限に関する条例 ３． 東京都市計画西大井駅周辺地区地区計画の区域内における建築物の制限に関する条例 ４． 東京都市計画西五反田三丁目地区地区計画の区域内における建築物の制限に関する条例 ５． 東京都市計画戸越一丁目地区地区計画の区域内における建築物の制限に関する条例",
       "tags": [
         "条例（新規）"
@@ -2394,14 +2406,29 @@ window.SHINAGAWA_DB.years["h14"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h14_04/h14_04t"
+        },
+        {
+          "type": "minutes",
+          "label": "11月22日の本会議会議録（上程・付託）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=46#one"
+        },
+        {
+          "type": "minutes",
+          "label": "12月5日の本会議会議録（委員長報告・採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=48#one"
         }
-      ]
+      ],
+      "recordKey": "record-sfnvtb",
+      "introducedOn": "2002-11-22",
+      "referral": "街づくり特別委員会",
+      "voteDate": "2002-12-05",
+      "committeeResult": "11月27日に街づくり特別委員会で審査し、賛成多数で原案を可決すべきと決定"
     },
     {
       "meetingId": "h14-4t",
-      "number": "",
+      "number": "第63号議案",
       "proposer": "区長提出",
-      "title": "区立公園条例",
+      "title": "品川区立公園条例の一部を改正する条例",
       "summary": "（仮称）品川区立品川中央公園における有料施設の使用料および使用区分を定める。 〔使用料の額〕 １． 庭球場 ２時間単位の使用につき １，４００円 （区外チームの使用料は、２倍の額） ２． 多目的広場 午前８時30分～午後０時30分 １０，４００円 午後０時30分～午後４時 ９，１００円 午後４時～午後７時 ７，８００円 午後７時～午後９時 ５，２００円 （区外チームの使用料は、２倍の額）",
       "tags": [
         "条例（一部改正）"
@@ -2412,14 +2439,29 @@ window.SHINAGAWA_DB.years["h14"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h14_04/h14_04t"
+        },
+        {
+          "type": "minutes",
+          "label": "11月22日の本会議会議録（上程・付託）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=46#one"
+        },
+        {
+          "type": "minutes",
+          "label": "12月5日の本会議会議録（委員長報告・採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=48#one"
         }
-      ]
+      ],
+      "recordKey": "record-1fjrrc",
+      "introducedOn": "2002-11-22",
+      "referral": "建設委員会",
+      "voteDate": "2002-12-05",
+      "committeeResult": "11月25日に建設委員会で審査し、全会一致で原案を可決すべきと決定"
     },
     {
       "meetingId": "h14-4t",
-      "number": "",
+      "number": "第64号議案",
       "proposer": "区長提出",
-      "title": "手数料条例",
+      "title": "品川区手数料条例の一部を改正する条例",
       "summary": "都市再生特別地区内の建築物の制限に係る許可申請手数料を定めるとともに、建築基準法の改正に伴い、同法の条項が移動したことから規定を整備する。 〔手数料の額〕 都市再生特別地区内の建築物に関する容積率、建ぺい率、高さまたは壁面の位置に関する制限緩和を受けるための許可申請手数料１６０，０００円",
       "tags": [
         "条例（一部改正）"
@@ -2430,14 +2472,29 @@ window.SHINAGAWA_DB.years["h14"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h14_04/h14_04t"
+        },
+        {
+          "type": "minutes",
+          "label": "11月22日の本会議会議録（上程・付託）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=46#one"
+        },
+        {
+          "type": "minutes",
+          "label": "12月5日の本会議会議録（委員長報告・採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=48#one"
         }
-      ]
+      ],
+      "recordKey": "record-38rzo5",
+      "introducedOn": "2002-11-22",
+      "referral": "建設委員会",
+      "voteDate": "2002-12-05",
+      "committeeResult": "11月25日に建設委員会で審査し、全会一致で原案を可決すべきと決定"
     },
     {
       "meetingId": "h14-4t",
-      "number": "",
+      "number": "第66号議案",
       "proposer": "区長提出",
-      "title": "区立従前居住者用住宅条例",
+      "title": "品川区立従前居住者用住宅条例の一部を改正する条例",
       "summary": "従前居住者用住宅（ソレイユ戸越）のより効果的な活用を図るため、入居対象者の拡充を図るとともに、使用者の死亡時に同居していた親族の使用の承継に関する規定を定める。",
       "tags": [
         "条例（一部改正）"
@@ -2448,14 +2505,29 @@ window.SHINAGAWA_DB.years["h14"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h14_04/h14_04t"
+        },
+        {
+          "type": "minutes",
+          "label": "11月22日の本会議会議録（上程・付託）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=46#one"
+        },
+        {
+          "type": "minutes",
+          "label": "12月5日の本会議会議録（委員長報告・採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=48#one"
         }
-      ]
+      ],
+      "recordKey": "record-ic4arx",
+      "introducedOn": "2002-11-22",
+      "referral": "建設委員会",
+      "voteDate": "2002-12-05",
+      "committeeResult": "11月25日に建設委員会で審査し、全会一致で原案を可決すべきと決定"
     },
     {
       "meetingId": "h14-4t",
-      "number": "",
+      "number": "第67号議案",
       "proposer": "区長提出",
-      "title": "区議会議員および区長の選挙における選挙運動の公費負担に関する条例",
+      "title": "品川区議会議員および品川区長の選挙における選挙運動の公費負担に関する条例の一部を改正する条例",
       "summary": "公職選挙法施行令が改正されたことに伴い、品川区議会議員および品川区長の選挙運動に係る公費負担の額を改める。 〔公費負担の額〕 １． 自動車の使用に係る公費負担額 （１）運送業者との運送契約の場合 ６０，２００円→６４，５００円 （２）運転手の雇用に関する契約の場合 １１，７００円→１２，５００円 ２． ポスターの作成に係る公費負担額 ５０１円99銭→５１０円48銭",
       "tags": [
         "条例（一部改正）"
@@ -2466,14 +2538,29 @@ window.SHINAGAWA_DB.years["h14"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h14_04/h14_04t"
+        },
+        {
+          "type": "minutes",
+          "label": "11月22日の本会議会議録（上程・付託）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=46#one"
+        },
+        {
+          "type": "minutes",
+          "label": "12月5日の本会議会議録（委員長報告・採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=48#one"
         }
-      ]
+      ],
+      "recordKey": "record-s8eha4",
+      "introducedOn": "2002-11-22",
+      "referral": "総務委員会",
+      "voteDate": "2002-12-05",
+      "committeeResult": "11月25日に総務委員会で審査し、全会一致で原案を可決すべきと決定"
     },
     {
       "meetingId": "h14-4t",
-      "number": "",
+      "number": "第69号議案",
       "proposer": "区長提出",
-      "title": "職員の給与に関する条例",
+      "title": "職員の給与に関する条例の一部を改正する条例",
       "summary": "特別区人事委員会勧告に基づき、職員の給料月額を平均で７，３９６円引き下げるため、給料表を改定するとともに、配偶者に係る扶養手当の額を｢１７，７００円｣から｢１６，２００円｣に改める。 期末・勤勉手当の支給月数を４年連続で引き下げ、年間４．７０月から４．６５月に改める。 なお、付則において、本年４月から12月までに支給した給与について、民間給与との均衡を図るため、３月期の期末手当を減額し、所要の調整を行う。",
       "tags": [
         "条例（一部改正）"
@@ -2484,14 +2571,24 @@ window.SHINAGAWA_DB.years["h14"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h14_04/h14_04t"
+        },
+        {
+          "type": "minutes",
+          "label": "12月5日の本会議会議録（上程・委員長報告・採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=48#one"
         }
-      ]
+      ],
+      "recordKey": "record-14nv50q",
+      "introducedOn": "2002-12-05",
+      "referral": "総務委員会",
+      "voteDate": "2002-12-05",
+      "committeeResult": "12月5日の本会議の休憩中に総務委員会で審査し、全会一致で原案を可決すべきと決定"
     },
     {
       "meetingId": "h14-4t",
-      "number": "",
+      "number": "第70号議案",
       "proposer": "区長提出",
-      "title": "幼稚園教育職員の給与に関する条例",
+      "title": "幼稚園教育職員の給与に関する条例の一部を改正する条例",
       "summary": "特別区人事委員会勧告に基づき、職員の給料月額を平均で７，３９６円引き下げるため、給料表を改定するとともに、配偶者に係る扶養手当の額を｢１７，７００円｣から｢１６，２００円｣に改める。 期末・勤勉手当の支給月数を４年連続で引き下げ、年間４．７０月から４．６５月に改める。 教育公務員特例法が改正されたことに伴い、本条例において同法を引用する規定を整備する。 なお、付則において、本年４月から12月までに支給した給与について、民間給与との均衡を図るため、３月期の期末手当を減額し、所要の調整を行う。",
       "tags": [
         "条例（一部改正）"
@@ -2502,12 +2599,22 @@ window.SHINAGAWA_DB.years["h14"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h14_04/h14_04t"
+        },
+        {
+          "type": "minutes",
+          "label": "12月5日の本会議会議録（上程・委員長報告・採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=48#one"
         }
-      ]
+      ],
+      "recordKey": "record-79nprf",
+      "introducedOn": "2002-12-05",
+      "referral": "文教委員会",
+      "voteDate": "2002-12-05",
+      "committeeResult": "12月5日の本会議の休憩中に文教委員会で審査し、全会一致で原案を可決すべきと決定"
     },
     {
       "meetingId": "h14-4t",
-      "number": "",
+      "number": "第68号議案",
       "proposer": "区長提出",
       "title": "特別区競馬組合規約の変更について",
       "summary": "特別区競馬組合の事務執行に地方公営企業法の規定を適用するため、同組合の規約を変更する。",
@@ -2520,8 +2627,23 @@ window.SHINAGAWA_DB.years["h14"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h14_04/h14_04t"
+        },
+        {
+          "type": "minutes",
+          "label": "11月22日の本会議会議録（上程・付託）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=46#one"
+        },
+        {
+          "type": "minutes",
+          "label": "12月5日の本会議会議録（委員長報告・採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=48#one"
         }
-      ]
+      ],
+      "recordKey": "record-x5k4dd",
+      "introducedOn": "2002-11-22",
+      "referral": "総務委員会",
+      "voteDate": "2002-12-05",
+      "committeeResult": "11月25日に総務委員会で審査し、全会一致で原案を可決すべきと決定"
     }
   ],
   "petitions": [
