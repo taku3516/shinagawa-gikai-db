@@ -62,6 +62,19 @@
     .report-meta { margin: 0 0 12px; color: var(--c-ink-soft); font-size: calc(13px * var(--fs)); line-height: 1.7; }
     .badge { display: inline-flex; margin-right: 5px; border-radius: 3px; background: var(--c-main-pale); padding: 3px 9px; color: var(--c-main-dark); font-size: calc(11px * var(--fs)); font-weight: 700; }
     .report-actions { display: flex; flex-wrap: wrap; gap: 7px; }
+    .source-link-plain { border-style: dashed; background: transparent; color: var(--c-ink-soft); font-weight: 400; }
+    .figures { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 12px 0; }
+    .figure { border: 1px solid var(--c-border); border-radius: 3px; background: var(--c-surface-sub); padding: 10px 12px; }
+    .figure dt { color: var(--c-ink-soft); font-size: calc(12px * var(--fs)); font-weight: 700; }
+    .figure dd { margin: 2px 0 0; font-size: calc(20px * var(--fs)); font-weight: 700; font-variant-numeric: tabular-nums; }
+    .figure .breakdown { display: block; margin-top: 4px; color: var(--c-ink-soft); font-size: calc(12px * var(--fs)); font-weight: 400; line-height: 1.7; }
+    .expense-details { margin: 0 0 12px; }
+    .expense-details summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; color: var(--c-main-dark); font-weight: 700; font-size: calc(13px * var(--fs)); }
+    .expense-table { width: 100%; max-width: 520px; border-collapse: collapse; font-size: calc(13px * var(--fs)); }
+    .expense-table th, .expense-table td { border-bottom: 1px solid var(--c-border); padding: 6px 8px; text-align: left; }
+    .expense-table td { text-align: right; font-variant-numeric: tabular-nums; }
+    .expense-table tfoot th, .expense-table tfoot td { font-weight: 700; }
+    .figure-note { margin: 0 0 12px; color: var(--c-ink-soft); font-size: calc(12px * var(--fs)); line-height: 1.7; }
     .empty {
       border: 1px dashed var(--c-border); border-radius: 3px; background: var(--c-card);
       padding: 34px 18px; color: var(--c-ink-soft); text-align: center; line-height: 1.8;
@@ -72,7 +85,7 @@
       .controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 640px) {
-      .difference-grid, .controls { grid-template-columns: 1fr; }
+      .difference-grid, .controls, .figures { grid-template-columns: 1fr; }
       .source-link, .report-link { min-height: 44px; }
     }
   </style>
@@ -183,6 +196,41 @@
         return list.find(item => item.id === id)?.label || id || "―";
       }
 
+      const expenseLabels = [
+        ["personnel", "人件費"], ["officeRent", "家屋費（選挙事務所費）"], ["venueRent", "家屋費（集合会場費）"],
+        ["transport", "交通費"], ["communication", "通信費"], ["printing", "印刷費"], ["advertising", "広告費"],
+        ["stationery", "文房具費"], ["food", "食料費"], ["misc", "雑費"]
+      ];
+
+      function yen(value) {
+        return `${Number(value).toLocaleString("ja-JP")}円`;
+      }
+
+      function sourceFor(id) {
+        return data.sources.find(source => source.id === id);
+      }
+
+      // 集計値は「収入」「支出」を並べ、公費負担を支出の内訳として示す。
+      // 公費負担は候補者の収入を経ないため、収入から支出計を引くと赤字に見える点を注記する
+      function figuresHtml(report) {
+        const f = report.figures;
+        if (!f) return "";
+        const source = sourceFor(report.dataSourceId);
+        return `<dl class="figures">
+            <div class="figure"><dt>収入計</dt><dd>${yen(f.income)}<span class="breakdown">寄附 ${yen(f.donations)}／その他の収入 ${yen(f.otherIncome)}</span></dd></div>
+            <div class="figure"><dt>支出計</dt><dd>${yen(f.expenseTotal)}<span class="breakdown">公費負担以外 ${yen(f.expenseNonPublic)}／公費負担 ${yen(f.publicFunding)}</span></dd></div>
+          </dl>
+          <details class="expense-details">
+            <summary>費目別の支出を見る</summary>
+            <table class="expense-table">
+              <thead><tr><th scope="col">費目</th><th scope="col">金額</th></tr></thead>
+              <tbody>${expenseLabels.map(([key, label]) => `<tr><th scope="row">${esc(label)}</th><td>${yen(f.expenses[key])}</td></tr>`).join("")}</tbody>
+              <tfoot><tr><th scope="row">支出計</th><td>${yen(f.expenseTotal)}</td></tr></tfoot>
+            </table>
+          </details>
+          <p class="figure-note">公費負担（ポスター・ビラ・選挙はがき等）は都が業者に直接支払うため、候補者の収入には入りません。${source ? `数字の出典: ${esc(source.label)}` : ""}</p>`;
+      }
+
       function reportHtml(report) {
         const links = [
           report.summaryUrl ? { label: "公式の要旨を読む ↗", url: report.summaryUrl } : null,
@@ -196,6 +244,7 @@
           <h2>${esc(report.candidateName)}</h2>
           <p class="report-meta">${esc(report.electionDate || "実施日確認中")}／${esc(report.electionName || labelFor(data.electionTypes, report.electionType))}</p>
           <div><span class="badge">${esc(labelFor(data.statuses, report.status))}</span><span class="badge">${esc(report.reportKind || "資料種別確認中")}</span></div>
+          ${figuresHtml(report)}
           ${report.note ? `<p>${esc(report.note)}</p>` : ""}
           <div class="report-actions">${links.map(link => `<a class="report-link" href="${esc(link.url)}" target="_blank" rel="noopener">${esc(link.label)}</a>`).join("")}<a class="report-link" href="${esc(rosterUrl)}">政治家名簿を見る</a></div>
         </article>`;
@@ -206,8 +255,9 @@
         return;
       }
 
-      elements.sourceLinks.innerHTML = data.sources.map(source =>
-        `<a class="source-link" href="${esc(source.url)}" target="_blank" rel="noopener">${esc(source.label)} ↗</a>`
+      elements.sourceLinks.innerHTML = data.sources.map(source => source.url
+        ? `<a class="source-link" href="${esc(source.url)}" target="_blank" rel="noopener">${esc(source.label)} ↗</a>`
+        : `<span class="source-link source-link-plain">${esc(source.label)}</span>`
       ).join("");
       elements.type.innerHTML = '<option value="all">すべての選挙</option>' + data.electionTypes.map(item => `<option value="${esc(item.id)}">${esc(item.label)}</option>`).join("");
       elements.status.innerHTML = '<option value="all">すべての公開状況</option>' + data.statuses.map(item => `<option value="${esc(item.id)}">${esc(item.label)}</option>`).join("");
@@ -222,7 +272,7 @@
 
       function render() {
         const query = normalize(elements.search.value);
-        const reports = data.reports.filter(report => {
+        const reports = data.reports.slice().sort((a, b) => String(b.electionDate).localeCompare(String(a.electionDate))).filter(report => {
           if (query && !normalize(report.candidateName).includes(query)) return false;
           if (elements.type.value !== "all" && report.electionType !== elements.type.value) return false;
           if (elements.year.value !== "all" && !String(report.electionDate || "").startsWith(elements.year.value)) return false;
