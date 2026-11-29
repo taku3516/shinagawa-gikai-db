@@ -297,6 +297,20 @@ def test_voice_label_is_stripped() -> None:
               "発言者ラベルとして弾かれている")
 
 
+def test_november_committees_have_their_own_meeting() -> None:
+    """第3回定例会の閉会後に開かれた委員会は、11月の委員会として探せる。"""
+    pc.configure_year(2026)
+    october = pc.meeting_id_for("2026-10-22", "議会運営委員会")
+    november = pc.meeting_id_for("2026-11-04", "総務委員会")
+    check("10月22日開催分は第3回定例会に残る", october == "r08-3t")
+    check("11月の委員会に会議IDを付ける", november == "r08-m11")
+    shells = pc.meeting_shells_for([
+        {"meetingId": october, "dateIso": "2026-10-22"},
+        {"meetingId": november, "dateIso": "2026-11-04"},
+    ])
+    check("11月分の見出しを生成する", [shell["id"] for shell in shells] == ["r08-m11"])
+
+
 def main() -> int:
     tests = [value for name, value in sorted(globals().items()) if name.startswith("test_")]
     for test in tests:

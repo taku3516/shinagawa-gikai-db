@@ -259,6 +259,8 @@ def meeting_id_for(iso_date: str, committee: str) -> str:
         return "r08-2t"
     if month <= 8:
         return "r08-m0708"
+    if month == 11:
+        return "r08-m11"
     return "r08-3t"
 
 
@@ -1049,10 +1051,10 @@ def process_document(document: dict, refresh: bool, write_fulltext: bool = True)
 
 def meeting_shells_for(sessions: list[dict]) -> list[dict]:
     """過年度の委員会を、既存の定例会とは別の開閉単位として月別に配置する。"""
-    if YEAR == 2026:
-        return []
     grouped: OrderedDict[str, list[dict]] = OrderedDict()
     for session in sessions:
+        if YEAR == 2026 and session["meetingId"] != "r08-m11":
+            continue
         grouped.setdefault(session["meetingId"], []).append(session)
     shells = []
     for meeting_id, items in grouped.items():
@@ -1080,8 +1082,7 @@ def meeting_shells_for(sessions: list[dict]) -> list[dict]:
             "id": meeting_id,
             "monthLabel": month_label,
             "name": name,
-            # 委員会は会議録の全文を掲載する（抜粋は横断検索の手がかりとして索引に残すだけ）。
-            "summary": f"{period}に開催された委員会{len(items)}会議の会議録を全文で掲載しています。",
+            "summary": f"{period}に開催された委員会{len(items)}会議の会議録を掲載しています。",
             "detailTitle": f"{YEAR_LABEL} {name}",
             "detailLead": "公式会議録の全文を、要約せずそのまま掲載しています。正式会議録が公開される前の会議は、校正原稿から質問・答弁を抜き出して掲載しています。",
             "events": [],
