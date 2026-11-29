@@ -460,9 +460,13 @@ window.SHINAGAWA_CIVIC_SOURCES = {
       stage: "事業実施", date: "2022-04-20",
       text: "区は大崎駅東口に区内初のコンテナ型喫煙所を開設した。",
       source: {
-        label: "しながわ写真ニュース 大崎駅東口のコンテナ型喫煙所開設",
-        url: "https://www.city.shinagawa.tokyo.jp/PC/shinagawaphotonews/shinagawaphotonews-2022/20220421202815.html",
-        locator: "本文冒頭の開設日と所在地"
+        label: "品川区の報道発表 大崎駅東口のコンテナ型喫煙所開設",
+        url: "https://prtimes.jp/main/html/rd/p/000000046.000087362.html",
+        locator: "開所日時と所在地"
+      },
+      relation: {
+        label: "品川区議会だより第294号（区民委員会の現地視察）",
+        url: "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/tayori/294/294.pdf"
       }
     }
   ];
