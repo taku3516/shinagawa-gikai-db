@@ -10,6 +10,9 @@
      2. ページ内の排他的な切り替え → .seg（枠で囲んだセグメント。2〜8個まで）
      3. ページ内の絞り込み        → .chips（件数付きチップ。0件でも押せる）
      4. 年・年度など値が多いもの   → .control-field の <select>
+        選択肢が7個以下の <select> は、site-chips.js が .chips の形で見せる
+        （.chips--select。<select> は値の受け渡しのために隠して残す）。
+        選択肢が8個以上になれば自動でドロップダウンに戻る
 
    囲みの有無が意味を持つ。枠で囲まれていれば「このページの中の操作」、
    囲まれていなければ「別のページへ行く」。この対応を崩さないこと。
@@ -193,4 +196,39 @@
   .field input {
     width: 100%;
   }
+}
+
+/* 選択肢が少ない <select> を site-chips.js がピルに置き換える。元の <select> は値の受け渡しのために残して隠す */
+.chips-source {
+  display: none !important;
+}
+
+/* 選択肢は最大7個なので、横に流さず折り返して全部見せる */
+.chips--select {
+  flex-wrap: wrap;
+  overflow-x: visible;
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* 「品川区 イベントカレンダー」など長い選択肢が、スマートフォンの幅で画面からはみ出さないようにする */
+.chips--select > button {
+  flex-shrink: 1;
+  max-width: 100%;
+  text-align: left;
+}
+
+/* 検索欄と並ぶ操作列（グリッド・横並び）では、ドロップダウン1つ分の幅に押し込まれるので1行を使う */
+:not(label) > .chips--select {
+  grid-column: 1 / -1;
+  flex-basis: 100%;
+}
+
+/* 見出しとドロップダウンを1つの枠に入れて格子状に並べるページでも、その枠ごと1行を使う。
+   対象は「label がドロップダウンを包む」形と「label の直後にドロップダウンが続く」形だけ
+   （ページ全体の格子に置かれた操作パネルまで広げないため）。格子の中にいない枠には効かない */
+label:has(> .chips--select),
+:has(> label + .chips-source + .chips--select) {
+  grid-column: 1 / -1;
+  flex-basis: 100%;
 }

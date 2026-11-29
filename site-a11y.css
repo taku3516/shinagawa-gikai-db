@@ -54,20 +54,26 @@
 }
 .a11y-group { margin: 0 0 18px; border: 0; padding: 0; }
 .a11y-group legend { margin-bottom: 8px; font-weight: 700; }
-.a11y-options { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+/* 選択肢はサイト共通のピルの形（site-controls.css の .chips）にそろえる */
+.a11y-options { display: flex; flex-wrap: wrap; gap: 6px; }
 .a11y-options label {
-  display: grid; place-items: center; min-height: 44px; border: 1px solid var(--c-border-strong);
-  border-radius: 3px; background: #fff; padding: 7px; text-align: center;
+  display: inline-flex; align-items: center; min-height: 40px; border: 1px solid var(--c-border-strong);
+  border-radius: 999px; background: #fff; padding: 7px 14px; text-align: center;
   font-size: calc(13px * var(--fs)); font-weight: 700; cursor: pointer;
 }
+.a11y-options label:hover { background: var(--c-main-pale); }
 .a11y-options label:has(input:checked) {
-  border: 3px solid var(--c-main); background: var(--c-main-pale); padding: 5px;
+  border-color: var(--c-main); background: var(--c-main); color: #ffffff;
 }
 .a11y-options input { position: absolute; opacity: 0; pointer-events: none; }
-.a11y-options--palette { grid-template-columns: 1fr; }
+.a11y-options--palette { flex-direction: column; align-items: stretch; }
 .a11y-options--palette label {
   display: flex; justify-content: flex-start; gap: 10px; text-align: left;
   background: var(--c-card);
+}
+/* 配色は丸い選択印を見せるので、塗りつぶさず枠で選択中を示す */
+.a11y-options--palette label:has(input:checked) {
+  border: 3px solid var(--c-main); background: var(--c-main-pale); color: var(--c-ink); padding: 5px 12px;
 }
 .a11y-options--palette input {
   position: static; opacity: 1; pointer-events: auto; margin: 0;

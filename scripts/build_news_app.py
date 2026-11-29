@@ -67,6 +67,7 @@ FILES = [
     "site-nav.css",
     "site-controls.css",
     "site-a11y.js",
+    "site-chips.js",
     "site-a11y.css",
     "site-mobile.css",
     "data/site.js",
