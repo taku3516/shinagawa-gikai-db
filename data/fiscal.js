@@ -170,6 +170,7 @@ window.SHINAGAWA_DB.fiscalData = {
         "realBalance": "76億8,733万円の黒字",
         "revenueYen": 247973497670,
         "expenditureYen": 239289123054,
+        "realBalanceYen": 7687330256,
         "budgetCurrentYen": 252363961660,
         "amountSource": {
           "label": "令和7年度各会計決算審査意見書",
@@ -322,14 +323,15 @@ window.SHINAGAWA_DB.fiscalData = {
         ],
         "revenueYen": 216444880703,
         "expenditureYen": 209700311574,
+        "realBalanceYen": 6606456469,
         "budgetCurrentYen": 221976361950,
         "revenue": "2,164億4,488万円",
         "expenditure": "2,097億31万円",
         "realBalance": "66億646万円の黒字",
         "amountSource": {
-          "label": "品川区監査委員 決算審査意見書（公式）",
-          "url": "https://www.city.shinagawa.tokyo.jp/kusei/kansa/1009678/1007081.html",
-          "note": "各会計決算審査意見書の「一般会計 決算の概況」より"
+          "label": "令和6年度各会計決算審査意見書",
+          "url": "https://www.city.shinagawa.tokyo.jp/_res/projects/default_project/_page_/001/007/081/reiwa6nendoshinagawakukessanshinsaikensho.pdf#page=10",
+          "note": "第2表（10頁）・第4表（12頁）"
         }
       }
     },
@@ -425,10 +427,14 @@ window.SHINAGAWA_DB.fiscalData = {
         "revenue": "2,005億2,931万円",
         "expenditure": "1,941億5,557万円",
         "realBalance": "58億9,419万円の黒字",
+        "revenueYen": 200529310414,
+        "expenditureYen": 194155568533,
+        "realBalanceYen": 5894192931,
+        "budgetCurrentYen": 204435938000,
         "amountSource": {
-          "label": "品川区監査委員 決算審査意見書（公式）",
-          "url": "https://www.city.shinagawa.tokyo.jp/kusei/kansa/1009678/1007081.html",
-          "note": "各会計決算審査意見書の「一般会計 決算の概況」より"
+          "label": "令和5年度各会計決算審査意見書",
+          "url": "https://www.city.shinagawa.tokyo.jp/_res/projects/default_project/_page_/001/007/081/hpg00002415001_18.pdf#page=10",
+          "note": "第2表（10頁）・第4表（12頁）"
         }
       }
     },

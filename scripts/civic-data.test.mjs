@@ -92,11 +92,21 @@ test("款別表示は対象年度と単位を切り替え、同じ款の前年�
   await context.window.SHINAGAWA_FINANCE.fiscal(root);
   assert.equal((result.innerHTML.match(/<progress\b/g) || []).length, 29);
   assert.match(result.innerHTML, /前年度比 -953,000,000円/);
+  assert.match(result.innerHTML, /実質収支（一般会計）<\/dt><dd>6,606,456,469円/);
+
+  form.values = { year: "fy-r05", unit: "total" };
+  listeners.change();
+  assert.match(result.innerHTML, /決算審査時の予算現額<\/dt><dd>204,435,938,000円/);
+  assert.match(result.innerHTML, /決算・歳入（一般会計）<\/dt><dd>200,529,310,414円/);
+  assert.match(result.innerHTML, /決算・歳出（一般会計）<\/dt><dd>194,155,568,533円/);
+  assert.match(result.innerHTML, /実質収支（一般会計）<\/dt><dd>5,894,192,931円/);
+  assert.match(result.innerHTML, /hpg00002415001_18\.pdf#page=10/);
 
   form.values = { year: "fy-r05", unit: "person" };
   listeners.change();
   assert.match(result.innerHTML, /2023-04-01時点の人口 406,362人/);
   assert.match(result.innerHTML, /特別区税 135,111円/);
+  assert.match(result.innerHTML, /実質収支（一般会計）<\/dt><dd>14,505円/);
   assert.match(result.innerHTML, /前年度比/);
   assert.doesNotMatch(result.innerHTML, /NaN/);
 
@@ -109,6 +119,7 @@ test("款別表示は対象年度と単位を切り替え、同じ款の前年�
   form.values.year = "fy-h28";
   listeners.change();
   assert.match(result.innerHTML, /款別比較は未収録/);
+  assert.match(result.innerHTML, /実質収支（普通会計）<\/dt><dd>未収録/);
 });
 
 test("政務活動費の費目別支出は公式資料の支出額に一致し、政務活動費ページの交付先に結び付く", () => {
