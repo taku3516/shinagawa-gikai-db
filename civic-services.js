@@ -56,7 +56,7 @@
 
   /** @param {HTMLElement} root @returns {Promise<void>} */
   async function statusPage(root) {
-    await Promise.all([civic.loadYears(), load(["members", "petitions", "fiscal", "gyosei", "seimu", "seijishikin", "events", "news-items", "public-comments", "shinatalk"])]);
+    await Promise.all([civic.loadYears(), load(["members", "petitions", "fiscal", "gyosei", "seimu", "seijishikin", "kucho-kosaihi", "gicho-kosaihi", "events", "news-items", "public-comments", "shinatalk"])]);
     const byYear = db.site.years.filter(meta => db.years[meta.id]).map(meta => db.years[meta.id]);
     const news = window.SHINAGAWA_NEWS;
     const petitions = window.SHINAGAWA_PETITIONS;
@@ -68,6 +68,14 @@
     // しなトークは年度で区切らないので、最も早い取り組みの開始月を対象範囲にする
     const talkSince = talk.items.map(item => item.start).filter(Boolean).sort()[0]?.replace(/^(\d{4})-0?(\d+)-.*$/, "$1年$2月");
     const count = new Intl.NumberFormat("ja-JP");
+    // 交際費は支出件数で数え、収録している年度の幅（令和5〜8年度など）を添える
+    const kosaihi = window.SHINAGAWA_KOSAIHI;
+    const kosaihiCard = (dataset, url) => {
+      const years = dataset.fiscalYears.map(year => Number(year.id.slice(1))).filter(Boolean);
+      const total = dataset.fiscalYears.flatMap(year => year.periods).reduce((sum, period) => sum + period.count, 0);
+      const span = years.length ? `（令和${Math.min(...years)}〜${Math.max(...years)}年度）` : "";
+      return [dataset.title || "", total, url, "支出件数" + span, null, dataset.checkedAt];
+    };
     const cards = [
       ["議案", civic.bills().length, "gian.html", byYear.filter(item => item.bills?.length).map(item => item.label).reverse().join("、"), null, null],
       ["請願・陳情", petitions.items.length, "seigan.html", "受理年は案件ごとに確認できます", null, null],
@@ -76,6 +84,8 @@
       ["事務事業評価", window.SHINAGAWA_GYOSEI.fiscalYears.length, "gyosei.html", "年度数", window.SHINAGAWA_GYOSEI.updatedAt, null],
       ["政務活動費", seimu.fiscalYears.length, "seimu.html", "年度数", null, seimu.checkedAt],
       ["政治資金", funding.organizations.length, "seijishikin.html", "団体数", null, funding.checkedAt],
+      kosaihiCard({ title: "区長交際費", ...kosaihi.kucho }, "kucho-kosaihi.html"),
+      kosaihiCard({ title: "議長交際費", ...kosaihi.gicho }, "gicho-kosaihi.html"),
       ["区の意見募集・結果", window.SHINAGAWA_PUBLIC_COMMENTS.items.length, "kumin-no-koe.html", "案件数（" + fiscalLabel(Math.min(...window.SHINAGAWA_PUBLIC_COMMENTS.items.map(item => item.fiscalYear))) + "以降）", null, window.SHINAGAWA_PUBLIC_COMMENTS.fetchedAt],
       ["しなトーク（区のオンライン意見交換）", talk.items.length, "kumin-no-koe.html#shinatalk", "取り組み数" + (talkSince ? "（" + talkSince + "以降に始まったもの）" : "") + "。パブリックコメントとは別に数える", null, talk.fetchedAt],
       ["ニュース", news.items.length, "https://shinagawakugiakidb.firebaseapp.com/news.html", null, null, fetched],

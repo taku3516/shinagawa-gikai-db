@@ -907,6 +907,7 @@ test("データ状況ページに、しなトークの件数・最も早い開�
       SHINAGAWA_CATALOG: { datasets: {}, dataset: () => null, load: async files => { requested.push(...files); } },
       SHINAGAWA_NEWS: { items: [], reports: [] }, SHINAGAWA_PETITIONS: { items: [] }, SHINAGAWA_GYOSEI: { fiscalYears: [] },
       SHINAGAWA_SEIMU: { fiscalYears: [] }, SHINAGAWA_SEIJISHIKIN: { organizations: [] }, SHINAGAWA_EVENTS: { events: [] },
+      SHINAGAWA_KOSAIHI: { kucho: { fiscalYears: [] }, gicho: { fiscalYears: [] } },
       SHINAGAWA_PUBLIC_COMMENTS: { items: [{ fiscalYear: 2019 }, { fiscalYear: 2026 }], fetchedAt: "2026-11-28" },
       SHINAGAWA_SHINATALK: { fetchedAt: "2026-11-27", items: [{ start: "2026-10-21" }, { start: "2025-09-01" }, { start: null }] }
     }
