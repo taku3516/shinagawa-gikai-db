@@ -69,10 +69,18 @@
   /** @param {object} bill @returns {string} */
   function billDetail(bill) {
     const configured = data.billDetails?.[bill.id] || {};
+    const timeline = configured.timeline || [];
+    /** @param {string} stage @param {boolean} [showLabel] @returns {string} */
+    const confirmedStage = (stage, showLabel = false) => {
+      return timeline.filter(item => item.stage === stage && !item.planned)
+        .map(item => showLabel ? `${item.date} ${item.label}` : item.date)
+        .join("／");
+    };
     const steps = [
-      ["提出", bill.proposer], ["上程", bill.introducedOn],
-      ["委員会付託", bill.referral], ["審査", bill.committeeResult],
-      ["表決", bill.voteDate], ["結果", bill.result]
+      ["提出", bill.proposer], ["上程", confirmedStage("上程") || bill.introducedOn],
+      ["委員会付託", confirmedStage("委員会付託", true) || configured.referral || bill.referral],
+      ["審査", confirmedStage("審査", true) || configured.committeeResult || bill.committeeResult],
+      ["表決", confirmedStage("表決") || bill.voteDate], ["結果", bill.result]
     ];
     const proof = bill.links || [];
     const original = proof.find(item => item.label.includes("PDF")) || proof[0];
@@ -87,7 +95,7 @@
     return `<p>${link("議案一覧", "gian.html?year=" + bill.yearId)} ／ ${link(bill.meeting?.name || "会議のまとめ", "kaigi.html?year=" + bill.yearId + "&meeting=" + bill.meetingId)}</p>
       <article>
       <h2>${esc(bill.title)}</h2>
-      ${terms([["議案番号", esc(bill.number)], ["提出者", esc(bill.proposer)], ["提出日", esc(configured.timeline?.find(item => item.label.includes("提出"))?.date || bill.submittedOn)], ["議決結果", annotate(bill.result || missing)]])}
+      ${terms([["議案番号", esc(bill.number)], ["提出者", esc(bill.proposer)], ["提出日", esc(confirmedStage("提出") || bill.submittedOn)], ["議決結果", annotate(bill.result || missing)]])}
       <p>${link("この議案をフォロー", "follow.html?" + new URLSearchParams({ kind: "議案", value: bill.id }))}</p>
       <h3>議案の概要</h3>
       ${configured.easy || configured.detail
@@ -106,7 +114,7 @@
         <p>${link("この会議の議案の賛否を比較", "sanpi.html?" + new URLSearchParams({ year: bill.yearId, meeting: bill.meetingId }))}</p>
       </section>
       <h3>案件別の時系列</h3>
-      ${list((configured.timeline || []).map(item => `${esc(item.date)} ${esc(item.planned ? "予定" : "実績")} ${link(item.label, item.url)}`), "案件別の日付は未収録")}
+      ${list(timeline.map(item => `${esc(item.date)} ${esc(item.planned ? "予定" : "実績")} ${link(item.label, item.url)}`), "案件別の日付は未収録")}
       <h3>関連資料</h3>${sources(configured.related)}
       <details><summary>同じ会議の議案（${sameSession.length}件）</summary>${list(sameSession.map(item => link(item.title, civic.billUrl(item))))}</details>
       <h3>公式資料・出典</h3>${sources([...proof, ...data.reviewedSources?.[bill.id] || []])}
