@@ -22,7 +22,8 @@
 
   /** @param {HTMLElement} root @returns {Promise<void>} */
   async function members(root) {
-    await Promise.all(["members", "former-members", "people", "speaker-members"].map(name => civic.loadScript("data/" + name + ".js")));
+    // votes は会派別・議員別の表決（公式PDFから生成した data/votes.js）
+    await Promise.all(["members", "former-members", "people", "speaker-members", "votes"].map(name => civic.loadScript("data/" + name + ".js")));
     const roster = [...db.membersData.members, ...db.formerMembersData.members];
     const names = nameIndex(db.peopleData.people);
     const years = db.site.years.filter(year => year.available);
@@ -79,8 +80,11 @@
           .filter(item => votes.votes[item.id] && (year === "all" || item.yearId === year))
           .map(item => ({ item, vote: votes.votes[item.id], code: civic.memberVote(votes.votes[item.id], member.id) }))
           .filter(entry => entry.code !== null);
-        const voteRows = voteHistory.map(({ item, code }) =>
-          link(item.title, civic.billUrl(item)) + "　" + (window.SHINAGAWA_LEGISLATION.voteNames[code] || "不明"));
+        const voteNames = window.SHINAGAWA_LEGISLATION.voteNames;
+        // 修正案と原案のように2回以上採決した議案は「修正案 反対・原案 反対」と段階ごとに並べる
+        const voteRows = voteHistory.map(({ item, vote, code }) => link(item.title, civic.billUrl(item)) + "　" + (vote.stages
+          ? vote.stages.map(stage => `${stage.stage} ${voteNames[civic.memberVote(stage, member.id)] || "不明"}`).join("・")
+          : voteNames[code] || "不明"));
         const voteSourceList = [...new Set(voteHistory.map(entry => entry.vote.session))]
           .map(id => votes.voteSessions[id].source);
         const parties = [...new Set(activities.map(item => [item.year, item.party].filter(Boolean).join(" ")))];

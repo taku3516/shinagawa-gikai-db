@@ -12,6 +12,7 @@ char_margin=1.0 を合わせた規則を写している。
 
 from __future__ import annotations
 
+import json
 import re
 import zlib
 from pathlib import Path
@@ -181,11 +182,44 @@ class Document:
             raise PdfError("オブジェクトが見つかりません")
         self.cache: dict[int, Any] = {}
         self.streams: dict[int, bytes] = {}
+        # オブジェクトストリーム（/Type /ObjStm）に圧縮されて入っているオブジェクト。
+        # 番号 → (中身, 開始, 終了)。本文を走査して見つかったものを優先する
+        self.compressed: dict[int, tuple[bytes, int, int]] = {}
+        for number, start in list(self.offsets.items()):
+            # そのオブジェクトの辞書（stream か endobj の手前まで）だけを見る。後ろの別のオブジェクトを拾わない
+            window = data[start:start + 512]
+            for marker in (b"stream", b"endobj"):
+                cut = window.find(marker)
+                if cut >= 0:
+                    window = window[:cut]
+            if b"/ObjStm" in window:
+                self._register_object_stream(number)
+
+    def _register_object_stream(self, number: int) -> None:
+        """オブジェクトストリームの見出し（番号と位置の組 N 個）を読み、中のオブジェクトを登録する。"""
+        head = self.get(number)
+        content = self.stream(Ref(number))
+        count, first = self.resolve(head.get("N")), self.resolve(head.get("First"))
+        if not isinstance(count, int) or not isinstance(first, int):
+            raise PdfError(f"オブジェクトストリーム {number} の N・First が読めません")
+        pairs = [int(v) for v in content[:first].split()]
+        if len(pairs) != count * 2:
+            raise PdfError(f"オブジェクトストリーム {number} の見出しが N={count} と合いません")
+        starts = [(pairs[i], first + pairs[i + 1]) for i in range(0, len(pairs), 2)]
+        for index, (inner, begin) in enumerate(starts):
+            end = starts[index + 1][1] if index + 1 < len(starts) else len(content)
+            if inner not in self.offsets:
+                self.compressed[inner] = (content, begin, end)
 
     def get(self, number: int) -> Any:
         """番号でオブジェクトを読む。ストリームなら辞書を返し、中身は stream() で読む。"""
         if number in self.cache:
             return self.cache[number]
+        if number not in self.offsets and number in self.compressed:
+            content, begin, end = self.compressed[number]
+            value = self._parse_dict_aware(content[begin:end])
+            self.cache[number] = value
+            return value
         start = self.offsets.get(number)
         if start is None:
             raise PdfError(f"オブジェクト {number} がありません")
@@ -280,26 +314,132 @@ def _ref_tokens(stream: Any):
 
 # ── フォント ──────────────────────────────────────
 
-class Font:
-    """Type0（Identity-H）フォント。CID→文字、CID→幅、ディセントを持つ。"""
+JAPAN1_TABLE = Path(__file__).resolve().parent / "pdf_cid_japan1.json"
+_japan1: Optional[dict[int, str]] = None
 
-    def __init__(self, doc: Document, font: dict[str, Any]) -> None:
-        if font.get("Subtype") != "Type0" or font.get("Encoding") != "Identity-H":
-            raise PdfError(f"未対応のフォント: {font.get('Subtype')} {font.get('Encoding')}")
-        self.unicode = parse_tounicode(doc.stream(font["ToUnicode"]).decode("latin1")) if "ToUnicode" in font else {}
-        descendant = doc.resolve(doc.resolve(font["DescendantFonts"])[0])
-        self.default_width = float(doc.resolve(descendant.get("DW", 1000)))
-        self.widths = parse_widths(doc.resolve(descendant.get("W", [])), doc)
-        descriptor = doc.resolve(descendant.get("FontDescriptor")) or {}
-        self.descent = float(doc.resolve(descriptor.get("Descent", 0)))
+
+def japan1_unicode() -> dict[int, str]:
+    """Adobe-Japan1 の CID → 文字（横書き）。ToUnicode の無いフォントの読み取りに使う。
+
+    Adobe CMap 資料から、品川区議会の表決PDFで使われている CID だけを抜き出した表
+    （pdf_cid_japan1.json）。表に無い CID は (cid:番号) のまま残る。
+    """
+    global _japan1
+    if _japan1 is None:
+        try:
+            table = json.loads(JAPAN1_TABLE.read_text(encoding="utf-8"))["cid2unicode"]
+        except (OSError, ValueError, KeyError) as error:
+            raise PdfError(f"{JAPAN1_TABLE.name} を読めません: {error}") from error
+        _japan1 = {int(cid): text for cid, text in table.items()}
+    return _japan1
+
+
+class Font:
+    """フォントの共通部分。符号→文字、符号→字幅、ディセント、縦書きかどうかを持つ。
+
+    字幅・ディセントは pdfminer.six と同じ規則で扱う（ディセントは正なら負に直す）。
+    """
+
+    vertical = False
+
+    def __init__(self, doc: Document, descriptor: dict[str, Any]) -> None:
+        descent = float(doc.resolve(descriptor.get("Descent", 0)))
+        self.descent = -descent if descent > 0 else descent
+        self.unicode: dict[int, str] = {}
+
+    def codes(self, raw: bytes) -> list[int]:
+        """文字列を符号の並びにする。"""
+        raise NotImplementedError
 
     def width(self, cid: int) -> float:
-        """字幅（1000分の1単位）。"""
-        return self.widths.get(cid, self.default_width)
+        """字幅（1000分の1単位。縦書きでは縦の字送り）。"""
+        raise NotImplementedError
 
     def text(self, cid: int) -> str:
-        """CIDに対応する文字。対応表に無ければ (cid:番号)。"""
+        """符号に対応する文字。対応表に無ければ (cid:番号)。"""
         return self.unicode.get(cid, f"(cid:{cid})")
+
+
+class CIDFont(Font):
+    """Type0 フォント（Identity-H／Identity-V）。2バイトの符号＝CID。"""
+
+    def __init__(self, doc: Document, font: dict[str, Any]) -> None:
+        encoding = font.get("Encoding")
+        if encoding not in ("Identity-H", "Identity-V"):
+            raise PdfError(f"未対応のフォント: Type0 {encoding}")
+        descendant = doc.resolve(doc.resolve(font["DescendantFonts"])[0])
+        super().__init__(doc, doc.resolve(descendant.get("FontDescriptor")) or {})
+        self.vertical = encoding == "Identity-V"
+        if self.vertical:
+            # 縦書き：W2 が無ければ全字が既定の縦送り。DW2 = [位置ベクトルの縦, 縦送り]
+            if "W2" in descendant:
+                raise PdfError("未対応のフォント: 縦書きの字幅表 W2")
+            dw2 = doc.resolve(descendant.get("DW2", [880, -1000]))
+            self.position_y, self.default_width = float(dw2[0]), float(dw2[1])
+            self.widths: dict[int, float] = {}
+        else:
+            self.default_width = float(doc.resolve(descendant.get("DW", 1000)))
+            self.widths = parse_widths(doc.resolve(descendant.get("W", [])), doc)
+        if "ToUnicode" in font:
+            self.unicode = parse_tounicode(doc.stream(font["ToUnicode"]).decode("latin1"))
+        else:
+            info = doc.resolve(descendant.get("CIDSystemInfo")) or {}
+            if doc.resolve(info.get("Ordering")) == b"Japan1":
+                self.unicode = japan1_unicode()
+
+    def codes(self, raw: bytes) -> list[int]:
+        return [(raw[i] << 8) | raw[i + 1] for i in range(0, len(raw) - 1, 2)]
+
+    def width(self, cid: int) -> float:
+        return self.widths.get(cid, self.default_width)
+
+
+class SimpleFont(Font):
+    """TrueType・Type1 の単純フォント。1バイトの符号。字幅は FirstChar からの Widths。"""
+
+    ENCODINGS = {"WinAnsiEncoding": "cp1252", "MacRomanEncoding": "mac_roman"}
+
+    def __init__(self, doc: Document, font: dict[str, Any]) -> None:
+        super().__init__(doc, doc.resolve(font.get("FontDescriptor")) or {})
+        if "Widths" not in font:
+            raise PdfError(f"未対応のフォント: {font.get('Subtype')} で字幅表 Widths がありません")
+        first = int(doc.resolve(font.get("FirstChar", 0)))
+        self.widths = {first + i: float(doc.resolve(w)) for i, w in enumerate(doc.resolve(font["Widths"]))}
+        descriptor = doc.resolve(font.get("FontDescriptor")) or {}
+        self.default_width = float(doc.resolve(descriptor.get("MissingWidth", 0)))
+        encoding = doc.resolve(font.get("Encoding"))
+        if isinstance(encoding, dict):
+            raise PdfError("未対応のフォント: 独自の符号表（Differences）")
+        if encoding is not None and encoding not in self.ENCODINGS:
+            raise PdfError(f"未対応のフォント: 符号 {encoding}")
+        codec = self.ENCODINGS.get(encoding)
+        for code in range(256):
+            if codec:
+                try:
+                    self.unicode[code] = bytes([code]).decode(codec)
+                except UnicodeDecodeError:
+                    continue
+            elif 0x20 <= code < 0x7F:
+                # 符号の指定が無ければ StandardEncoding。ASCII と違うのは引用符の2字だけ
+                self.unicode[code] = {0x27: "’", 0x60: "‘"}.get(code, chr(code))
+        if "ToUnicode" in font:
+            self.unicode.update(parse_tounicode(doc.stream(font["ToUnicode"]).decode("latin1")))
+
+    def codes(self, raw: bytes) -> list[int]:
+        return list(raw)
+
+    def width(self, cid: int) -> float:
+        return self.widths.get(cid, self.default_width)
+
+
+def make_font(doc: Document, font: dict[str, Any]) -> Font:
+    """フォントの辞書から読み取り用のフォントを作る。対応していない種類は理由を添えて止まる。"""
+    subtype = font.get("Subtype")
+    if subtype == "Type0":
+        return CIDFont(doc, font)
+    if subtype in ("TrueType", "Type1"):
+        return SimpleFont(doc, font)
+    raise PdfError(f"未対応のフォント: {subtype} {font.get('Encoding')}")
 
 
 def parse_widths(spec: list[Any], doc: Document) -> dict[int, float]:
@@ -365,8 +505,63 @@ class Glyph:
         return self.y1 - self.y0
 
 
+class Shape:
+    """図形（罫線など）1つ分の外接箱（左下原点）。部分路ごとに1つ。"""
+
+    __slots__ = ("x0", "y0", "x1", "y1")
+
+    def __init__(self, x0: float, y0: float, x1: float, y1: float) -> None:
+        self.x0, self.y0, self.x1, self.y1 = x0, y0, x1, y1
+
+
+class PageContent:
+    """頁の文字（描画順）と図形。"""
+
+    __slots__ = ("glyphs", "shapes")
+
+    def __init__(self, glyphs: list[Glyph], shapes: list[Shape]) -> None:
+        self.glyphs, self.shapes = glyphs, shapes
+
+
 def page_glyphs(doc: Document, page: dict[str, Any]) -> list[Glyph]:
     """頁の文字を描画順に並べて返す。"""
+    return page_content(doc, page).glyphs
+
+
+# 図形を塗る・線を引く命令。s・b・b* は部分路を閉じてから描く。n は描かずに捨てる
+PAINT_OPERATORS = {"S", "s", "f", "F", "f*", "B", "B*", "b", "b*"}
+CLOSE_BEFORE_PAINT = {"s", "b", "b*"}
+
+
+def _paint(path: list[tuple[str, list[float]]], ctm: Matrix) -> list[Shape]:
+    """パスを m ごとの部分路に分け、端点を座標変換した外接箱を返す（pdfminer.six と同じ分け方）。
+
+    曲線の制御点は箱に含めない。h（閉じる）は部分路の始点を指す。m で始まらないパスは描かない。
+    """
+    if not path or path[0][0] != "m":
+        return []
+    shapes: list[Shape] = []
+    subpaths: list[list[tuple[str, list[float]]]] = []
+    for segment in path:
+        if segment[0] == "m":
+            subpaths.append([])
+        subpaths[-1].append(segment)
+    for subpath in subpaths:
+        start = subpath[0][1][-2:]
+        points = [apply(ctm, *(start if op == "h" else args[-2:])) for op, args in subpath]
+        xs, ys = [p[0] for p in points], [p[1] for p in points]
+        shapes.append(Shape(min(xs), min(ys), max(xs), max(ys)))
+    return shapes
+
+
+def page_content(doc: Document, page: dict[str, Any]) -> PageContent:
+    """頁の描画命令を解釈し、文字の箱と図形の箱を返す。
+
+    文字の箱は pdfminer.six の LTChar と同じ式で求める。
+      ・横書き: 原点からディセント分下を下端に、字幅×大きさの幅、大きさの高さ
+      ・縦書き: 原点の左右に大きさの半分ずつ、上端は原点から (1000−位置ベクトルの縦)/1000×大きさ上、
+        高さは縦送り（既定 −1000）×大きさ。1字ごとに下へ送る
+    """
     resources = doc.resolve(page.get("Resources")) or {}
     font_dict = doc.resolve(resources.get("Font")) or {}
     fonts: dict[str, Font] = {}
@@ -375,6 +570,8 @@ def page_glyphs(doc: Document, page: dict[str, Any]) -> list[Glyph]:
     data = b"\n".join(doc.stream(ref) for ref in refs)
 
     glyphs: list[Glyph] = []
+    shapes: list[Shape] = []
+    path: list[tuple[str, list[float]]] = []
     ctm: Matrix = IDENTITY
     # q／Q で退避・復元するのは座標変換だけでなく、フォントや字間などの文字の状態も含む
     stack: list[tuple[Any, ...]] = []
@@ -390,10 +587,23 @@ def page_glyphs(doc: Document, page: dict[str, Any]) -> list[Glyph]:
         nonlocal tm
         if font is None:
             raise PdfError("フォント未指定のまま文字を描こうとしています")
-        for i in range(0, len(raw) - 1, 2):
-            cid = (raw[i] << 8) | raw[i + 1]
-            advance = font.width(cid) / 1000 * size * scale
+        for index, cid in enumerate(font.codes(raw)):
             matrix = multiply(tm, ctm)
+            if font.vertical:
+                # pdfminer.six の縦書き：字間は2字目から前に足し、語間は空白（32）の後に足す
+                if index:
+                    tm = multiply((1, 0, 0, 1, 0, char_space), tm)
+                    matrix = multiply(tm, ctm)
+                advance = font.width(cid) / 1000 * size * scale
+                vx = size * 0.5
+                vy = (1000 - font.position_y) / 1000 * size
+                x0, y0 = apply(matrix, -vx, vy + rise + advance)
+                x1, y1 = apply(matrix, -vx + size, vy + rise)
+                glyphs.append(Glyph(min(x0, x1), min(y0, y1), max(x0, x1), max(y0, y1), font.text(cid)))
+                shift = advance + (word_space if cid == 32 else 0)
+                tm = multiply((1, 0, 0, 1, 0, shift), tm)
+                continue
+            advance = font.width(cid) / 1000 * size * scale
             descent = font.descent / 1000 * size
             x0, y0 = apply(matrix, 0, descent + rise)
             x1, y1 = apply(matrix, advance, descent + rise + size)
@@ -415,12 +625,28 @@ def page_glyphs(doc: Document, page: dict[str, Any]) -> list[Glyph]:
             ctm, font, size, char_space, word_space, scale, leading, rise = stack.pop()
         elif op == "cm":
             ctm = multiply(tuple(float(v) for v in operands[-6:]), ctm)
+        elif op in ("m", "l", "c", "v", "y"):
+            path.append((op, [float(v) for v in operands]))
+        elif op == "re":
+            x, y, w, h = (float(v) for v in operands[-4:])
+            path.extend([("m", [x, y]), ("l", [x + w, y]), ("l", [x + w, y + h]), ("l", [x, y + h]), ("h", [])])
+        elif op == "h":
+            path.append(("h", []))
+        elif op in PAINT_OPERATORS:
+            if op in CLOSE_BEFORE_PAINT:
+                path.append(("h", []))
+            shapes.extend(_paint(path, ctm))
+            path = []
+        elif op == "n":
+            path = []
         elif op == "BT":
             tm = tlm = IDENTITY
         elif op == "Tf":
             name, size = operands[-2], float(operands[-1])
             if name not in fonts:
-                fonts[name] = Font(doc, doc.resolve(font_dict[name]))
+                if name not in font_dict:
+                    raise PdfError(f"頁の資源にフォント /{name} がありません")
+                fonts[name] = make_font(doc, doc.resolve(font_dict[name]))
             font = fonts[name]
         elif op == "Tc":
             char_space = float(operands[-1])
@@ -454,10 +680,12 @@ def page_glyphs(doc: Document, page: dict[str, Any]) -> list[Glyph]:
             for item in operands[-1]:
                 if isinstance(item, bytes):
                     show(item)
+                elif font is not None and font.vertical:
+                    tm = multiply((1, 0, 0, 1, 0, -float(item) / 1000 * size * scale), tm)
                 else:
                     tm = multiply((1, 0, 0, 1, -float(item) / 1000 * size * scale, 0), tm)
         operands = []
-    return glyphs
+    return PageContent(glyphs, shapes)
 
 
 def _voverlap(a: Glyph, b: Glyph) -> float:

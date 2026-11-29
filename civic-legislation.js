@@ -7,7 +7,8 @@
   const params = new URLSearchParams(location.search);
   const councilCalendar = "https://gikai.city.shinagawa.tokyo.jp/katsudou/result";
 
-  const voteNames = { "〇": "賛成", "×": "反対", "欠": "欠席", "－": "退席", "除": "除斥", "棄": "棄権", "長": "議長・表決不参加" };
+  const voteNames = { "〇": "賛成", "×": "反対", "欠": "欠席", "－": "退席", "除": "除斥", "棄": "棄権", "長": "議事進行・表決不参加" };
+  // 会派の正式名は会期ごとに公式PDFの凡例から持つ（略称の意味が年で変わるため）。これは凡例の無い場合の予備
   const groupNames = {
     自民: "品川区議会自民党・無所属の会", 公明: "品川区議会公明党",
     未来: "しながわ未来", 共産: "日本共産党品川区議団", 品改: "品川改革連合", 維新: "品川区議会日本維新の会"
@@ -19,6 +20,7 @@
     const groups = new Map();
     // 議員の活動ページは表決のあった年で開く
     const yearId = vote.session.split("-")[0];
+    const sessionGroupNames = data.voteSessions[vote.session]?.groupNames || {};
     civic.voteEntries(vote).forEach(({ group, memberId, symbol }) => {
       const result = voteNames[symbol] || "不明";
       const groupVotes = groups.get(group) || [];
@@ -29,7 +31,7 @@
       const totals = new Map();
       entries.forEach(entry => totals.set(entry.result, (totals.get(entry.result) || 0) + 1));
       const counts = [...totals].map(([label, count]) => label + count + "人").join("・");
-      const label = group === "無所属" ? "無所属議員の個人票" : groupNames[group] + "の所属議員";
+      const label = group === "無所属" ? "無所属議員の個人票" : (sessionGroupNames[group] || groupNames[group] || group) + "の所属議員";
       return `<details><summary>${esc(label)}${group === "無所属" ? "" : " 　" + esc(counts)}</summary>${list(entries.map(entry => link(entry.name, "giin-katsudo.html?" + new URLSearchParams({ id: entry.memberId, year: yearId })) + "　" + esc(entry.result)))}</details>`;
     }).join("");
   }
@@ -41,7 +43,12 @@
     if (!vote) return voteLinks.length ? sources(voteLinks) : "";
     const label = vote.type === "split" ? "賛成・反対の票を確認" : "表決参加者が全員賛成";
     const source = data.voteSessions[vote.session].source;
-    return `<p>${label}</p>${sources([{ ...source, url: source.url + "#page=" + vote.page, locator: vote.locator }])}${voteBreakdown(vote)}`;
+    const evidence = sources([{ ...source, url: source.url + "#page=" + vote.page, locator: vote.locator }]);
+    if (!vote.stages) return `<p>${label}</p>${evidence}${voteBreakdown(vote)}`;
+    // 修正案と原案のように2回以上採決した議案は、段階ごとに内訳を出す
+    const stageNames = vote.stages.map(stage => stage.stage).join("と");
+    return `<p>${label}（${esc(stageNames)}の${vote.stages.length}回採決）</p>${evidence}`
+      + vote.stages.map(stage => `<h4>${esc(stage.stage)}の採決</h4>${voteBreakdown(stage)}`).join("");
   }
 
   /** 予算議案なら、その年度・会計の事業（事業ごとの記録）への案内。評価シートを収録した年度だけ。
@@ -120,6 +127,8 @@
     const directId = matrix ? "" : params.get("id");
     const available = db.site.years.filter(year => year.available);
     const requested = directId ? directId.split(":")[0]?.split("-")[0] : params.get("year");
+    // 会派別・議員別の表決（公式PDFから生成した data/votes.js）は、議案と賛否のページでだけ読む
+    await civic.loadScript("data/votes.js");
     // 賛否の一覧は、表決を収録した最新の年を最初に開く
     const voteSessionIds = Object.keys(data.voteSessions).sort();
     const latestVoteYear = voteSessionIds.at(-1)?.split("-")[0];
@@ -137,7 +146,10 @@
       return;
     }
     const initial = params.get("year") === "all" ? "all" : yearId;
-    root.innerHTML = `<p>${matrix ? esc(voteSessionIds.map(id => data.voteSessions[id].name).join("・")) + "の公式表決資料を収録しています。会派別の数値は表決時に所属していた議員の票の内訳です。全会一致の絞り込みは表決した全員が賛成の議案を表示します。" : "会期ごとの議案、議決結果、公式資料を確認できます。"}</p>
+    const voteRange = voteSessionIds.length
+      ? `${data.voteSessions[voteSessionIds[0]].name}から${data.voteSessions[voteSessionIds.at(-1)].name}までの${voteSessionIds.length}会期`
+      : "";
+    root.innerHTML = `<p>${matrix ? esc(voteRange) + "の公式表決資料（議決議案と各議員の賛否の状況）を収録しています。会派別の数値は表決時に所属していた議員の票の内訳です。全会一致の絞り込みは表決した全員が賛成の議案を表示します。" : "会期ごとの議案、議決結果、公式資料を確認できます。"}</p>
       <form class="civic-controls">
       ${select("year", "暦年", [["all", "全収録年"], ...available.map(year => [year.id, year.label])], initial)}
       ${select("meeting", "会議", [""])}

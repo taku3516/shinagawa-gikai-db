@@ -98,5 +98,107 @@ class DocumentTest(unittest.TestCase):
             doc.stream(pdf_text.Ref(1))
 
 
+def build_pdf(content: bytes, font: bytes, extra: list[bytes] = (), compressed: bool = False) -> pdf_text.Document:
+    """1頁・1フォント（/F0）の小さなPDFを組み立てる。
+
+    オブジェクト 1〜3 は Catalog・Pages・Page、4 は内容、5 はフォント、6 以降は extra。
+    compressed なら、フォントの辞書をオブジェクトストリーム（ObjStm）に入れる。
+    """
+    stream = zlib.compress(content)
+    objects = [
+        b"<< /Type /Catalog /Pages 2 0 R >>",
+        b"<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+        b"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 600 800] /Resources << /Font << /F0 5 0 R >> >> /Contents 4 0 R >>",
+        b"<< /Filter /FlateDecode /Length %d >>\nstream\n" % len(stream) + stream + b"\nendstream",
+        font,
+        *extra,
+    ]
+    if compressed:
+        header = b"5 0 "
+        packed = zlib.compress(header + font)
+        objects[4] = b"<< /Type /ObjStm /N 1 /First %d /Filter /FlateDecode /Length %d >>\nstream\n" % (
+            len(header), len(packed)) + packed + b"\nendstream"
+        body = b"".join(b"%d 0 obj\n" % (i + 1) + obj + b"\nendobj\n" for i, obj in enumerate(objects) if i != 4)
+        body += b"%d 0 obj\n" % (len(objects) + 1) + objects[4] + b"\nendobj\n"
+    else:
+        body = b"".join(b"%d 0 obj\n" % (i + 1) + obj + b"\nendobj\n" for i, obj in enumerate(objects))
+    return pdf_text.Document(b"%PDF-1.5\n" + body + b"trailer\n<< /Root 1 0 R >>\n%%EOF")
+
+
+CMAP = zlib.compress(b"beginbfchar\n<0001> <8B70>\n<0002> <9577>\nendbfchar")
+CMAP_OBJECT = b"<< /Filter /FlateDecode /Length %d >>\nstream\n" % len(CMAP) + CMAP + b"\nendstream"
+
+
+class ObjectStreamTest(unittest.TestCase):
+    def test_オブジェクトストリームの中のフォントを読む(self) -> None:
+        # 令和2年以降の表決PDFの多くは、フォントの辞書などを圧縮したオブジェクトストリームに入れている
+        doc = build_pdf(b"BT /F0 10 Tf 1 0 0 1 100 700 Tm <0001> Tj ET",
+                        b"<< /Subtype /Type0 /Encoding /Identity-H /DescendantFonts [6 0 R] /ToUnicode 7 0 R >>",
+                        [b"<< /DW 1000 >>", CMAP_OBJECT], compressed=True)
+        self.assertEqual([g.text for g in pdf_text.page_glyphs(doc, doc.pages()[0])], ["議"])
+
+
+class VerticalFontTest(unittest.TestCase):
+    def test_縦書きの文字は下へ送り_箱は原点の左右に半分ずつ(self) -> None:
+        # 議員名の欄は縦書き（Identity-V）。既定の縦の字送りは -1000、位置ベクトルは (字の半分, 880)
+        doc = build_pdf(b"BT /F0 10 Tf 1 0 0 1 100 700 Tm <00010002> Tj ET",
+                        b"<< /Subtype /Type0 /Encoding /Identity-V /DescendantFonts [6 0 R] /ToUnicode 7 0 R >>",
+                        [b"<< /DW 1000 >>", CMAP_OBJECT])
+        first, second = pdf_text.page_glyphs(doc, doc.pages()[0])
+        self.assertEqual((first.text, second.text), ("議", "長"))
+        for glyph, top in ((first, 701.2), (second, 691.2)):
+            self.assertAlmostEqual(glyph.x0, 95)
+            self.assertAlmostEqual(glyph.x1, 105)
+            self.assertAlmostEqual(glyph.y1, top)
+            self.assertAlmostEqual(glyph.y0, top - 10)
+
+
+class SimpleFontTest(unittest.TestCase):
+    def test_WinAnsiの1バイト符号と字幅(self) -> None:
+        # 反対の「×」は WinAnsiEncoding の 0xD7。字幅は FirstChar からの Widths で引く
+        doc = build_pdf(b"BT /F0 10 Tf 1 0 0 1 100 700 Tm (\\327A) Tj ET",
+                        b"<< /Subtype /TrueType /Encoding /WinAnsiEncoding /FirstChar 65 "
+                        b"/Widths [500] /FontDescriptor 6 0 R >>",
+                        [b"<< /Descent 140 /MissingWidth 600 >>"])
+        times, letter = pdf_text.page_glyphs(doc, doc.pages()[0])
+        self.assertEqual((times.text, letter.text), ("×", "A"))
+        self.assertAlmostEqual(times.x1 - times.x0, 6)    # Widths に無い字は MissingWidth
+        self.assertAlmostEqual(letter.x1 - letter.x0, 5)
+        self.assertAlmostEqual(times.y0, 698.6)            # 正のディセントは負に直す（pdfminer と同じ）
+
+
+class Japan1Test(unittest.TestCase):
+    def test_ToUnicodeの無いAdobe_Japan1は対応表で文字にする(self) -> None:
+        # 令和元〜5年の一部のPDFは MS-PGothic を ToUnicode なしで埋め込んでいる
+        doc = build_pdf(b"BT /F0 10 Tf 1 0 0 1 100 700 Tm <02D3065E0BD5> Tj ET",
+                        b"<< /Subtype /Type0 /Encoding /Identity-H /DescendantFonts [6 0 R] >>",
+                        [b"<< /DW 1000 /CIDSystemInfo << /Registry (Adobe) /Ordering (Japan1) /Supplement 6 >> >>"])
+        self.assertEqual("".join(g.text for g in pdf_text.page_glyphs(doc, doc.pages()[0])), "○議長")
+
+    def test_対応表に無いCIDは番号で残す(self) -> None:
+        doc = build_pdf(b"BT /F0 10 Tf 1 0 0 1 100 700 Tm <FFFE> Tj ET",
+                        b"<< /Subtype /Type0 /Encoding /Identity-H /DescendantFonts [6 0 R] >>",
+                        [b"<< /DW 1000 /CIDSystemInfo << /Registry (Adobe) /Ordering (Japan1) /Supplement 6 >> >>"])
+        self.assertEqual([g.text for g in pdf_text.page_glyphs(doc, doc.pages()[0])], ["(cid:65534)"])
+
+
+class ShapeTest(unittest.TestCase):
+    def test_罫線は部分路ごとに座標変換した外接箱にする(self) -> None:
+        content = (b"q 1 0 0 1 10 20 cm 0 0 m 100 0 l S Q "
+                   b"0 0 50 0.5 re 0 10 50 0.5 re f "
+                   b"5 5 m 6 6 l n")
+        doc = build_pdf(content, b"<< /Subtype /Type0 /Encoding /Identity-H /DescendantFonts [6 0 R] >>", [b"<< >>"])
+        shapes = pdf_text.page_content(doc, doc.pages()[0]).shapes
+        self.assertEqual([(s.x0, s.y0, s.x1, s.y1) for s in shapes],
+                         [(10, 20, 110, 20), (0, 0, 50, 0.5), (0, 10, 50, 10.5)])
+
+
+class UnsupportedFontTest(unittest.TestCase):
+    def test_未対応のフォントは理由を添えて止まる(self) -> None:
+        doc = build_pdf(b"BT /F0 10 Tf 1 0 0 1 100 700 Tm (a) Tj ET", b"<< /Subtype /Type3 >>")
+        with self.assertRaisesRegex(pdf_text.PdfError, "Type3"):
+            pdf_text.page_glyphs(doc, doc.pages()[0])
+
+
 if __name__ == "__main__":
     unittest.main()

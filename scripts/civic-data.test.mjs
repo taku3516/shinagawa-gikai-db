@@ -43,6 +43,8 @@ test("CSVの構文と数式対策を適用し、ゼロと未収録を区別す�
 
 test("出典付き財政データの歳入・歳出は同じ年度の当初予算額に一致する", () => {
   load("data/civic-sources.js");
+  // 会派別・議員別の表決は、公式PDFから自動で取り込んだ別ファイルにある
+  load("data/votes.js");
   const { budgets } = context.window.SHINAGAWA_CIVIC_SOURCES;
   for (const rows of [budgets.income, budgets.spending]) {
     assert.equal(rows.reduce((sum, entry) => sum + entry[1], 0), 236914000000);
@@ -96,6 +98,76 @@ test("公式資料と結び付けた議案・事業IDが台帳に存在する", 
   }
 });
 
+test("自動取り込みの表決は、手で確かめた7会期とまったく同じになる", () => {
+  const { votes, voteSessions } = context.window.SHINAGAWA_CIVIC_SOURCES;
+  const fixture = JSON.parse(readFileSync(new URL("./fixtures/votes-hand-verified.json", import.meta.url), "utf8"));
+  for (const [sessionId, expected] of Object.entries(fixture.sessions)) {
+    const session = voteSessions[sessionId];
+    assert.ok(session, sessionId);
+    assert.equal(session.name, expected.name, sessionId);
+    assert.equal(session.source.url.split("/").pop(), expected.file, sessionId);
+    assert.deepEqual(Array.from(session.roster, item => `${item.group}:${item.memberId}`), expected.roster, sessionId);
+    assert.equal(session.chairColumn, expected.chairColumn, sessionId);
+    const actual = Object.fromEntries(Object.entries(votes)
+      .filter(([, vote]) => vote.session === sessionId)
+      .map(([id, vote]) => [id.slice(sessionId.length + 1), `${vote.page}|${vote.symbols}`]));
+    assert.deepEqual(actual, expected.votes, sessionId);
+  }
+});
+
+test("自動取り込みは議員別の賛否が公開された令和元年第1回臨時会から、公式PDFのある全会期を収録する", () => {
+  const { voteSessions } = context.window.SHINAGAWA_CIVIC_SOURCES;
+  const ids = Object.keys(voteSessions);
+  assert.ok(ids.includes("r01-1r"));
+  assert.ok(ids.includes("r03-2t"));
+  assert.ok(ids.includes("r06-4t"));
+  // 令和元年〜令和8年の45会期すべて（修正案と原案の2回採決がある令和2年第3回臨時会を含む）
+  assert.equal(ids.length, 45);
+  // 議案台帳の抜けを補った会期（行の開きタグの抜け・「議　　案」の空白・「第57号」の書き方）
+  for (const id of ["r01-2t", "r03-1r", "r04-1t", "r04-3t", "r08-1r"]) assert.ok(ids.includes(id), id);
+  for (const [id, session] of Object.entries(voteSessions)) {
+    assert.match(session.source.url, /^https:\/\/gikai\.city\.shinagawa\.tokyo\.jp\/wp-content\/themes\/shinagawakugikai\/pdf\/[\w.-]+\.pdf$/, id);
+    // 会派の略称は年によって意味が違う（令和元年の「自民」は品川区議会自民党）。正式名を会期ごとに持つ
+    for (const group of new Set(session.roster.map(item => item.group))) {
+      if (group !== "無所属") assert.ok(session.groupNames?.[group], `${id} ${group}`);
+    }
+  }
+  assert.equal(voteSessions["r08-3t"].groupNames["自民"], "品川区議会自民党・無所属の会");
+});
+
+test("1つの議案を修正案と原案の2回採決した表決は、最後の採決を表決とし、段階ごとにも持つ", () => {
+  // 別の領域で登録して、実データの表決には混ぜない
+  const sandbox = createContext({ window: {} });
+  runInContext(readFileSync(new URL("../data/civic-sources.js", import.meta.url), "utf8"), sandbox);
+  const sources = sandbox.window.SHINAGAWA_CIVIC_SOURCES;
+  sources.addVoteSession("r99-1r", {
+    name: "試しの臨時会", file: "t.pdf", checkedAt: "2026-11-29",
+    groups: [["自民", "a b c"]], groupNames: { 自民: "自民党" }, common: "〇長〇",
+    rows: [["第99号議案", 1, "×長〇", "修正案"], ["第99号議案", 1, null, "原案"], ["第100号議案", 1]]
+  });
+  const vote = sources.votes["r99-1r:第99号議案"];
+  assert.equal(vote.symbols, "〇長〇");
+  assert.equal(vote.locator, "1頁 第99号議案（原案）");
+  assert.deepEqual(Array.from(vote.stages, stage => `${stage.stage}:${stage.symbols}:${stage.type}`),
+    ["修正案:×長〇:split", "原案:〇長〇:unanimous"]);
+  // どれかの段階で割れていれば、議案として「賛否が割れた」に入れる
+  assert.equal(vote.type, "split");
+  assert.equal(sources.votes["r99-1r:第100号議案"].stages, undefined);
+});
+
+test("令和2年第3回臨時会の第99号議案は、修正案と原案のどちらも公式PDFの記号どおりに収録する", () => {
+  const { votes } = context.window.SHINAGAWA_CIVIC_SOURCES;
+  const vote = votes["r02-3r:第99号議案"];
+  assert.ok(vote);
+  assert.deepEqual(Array.from(vote.stages, stage => stage.stage), ["修正案", "原案"]);
+  assert.equal(vote.symbols, vote.stages[1].symbols);
+  for (const stage of vote.stages) {
+    assert.equal(stage.session, "r02-3r");
+    assert.equal([...stage.symbols].filter(symbol => symbol === "長").length, 1);
+  }
+  assert.equal(vote.type, "split");
+});
+
 test("表決の列は会期ごとの並び順で既存議員IDに対応し、議長の扱いと賛否の分類が一致する", () => {
   load("data/people.js");
   const { votes, voteSessions } = context.window.SHINAGAWA_CIVIC_SOURCES;
@@ -121,8 +193,10 @@ test("表決の列は会期ごとの並び順で既存議員IDに対応し、議
     assert.ok(session, billId);
     assert.ok(billId.startsWith(vote.session + ":"), billId);
     assert.equal(vote.symbols.length, session.roster.length, billId);
-    assert.equal(vote.symbols.indexOf("長"), session.chairColumn, billId);
-    assert.equal(vote.symbols.lastIndexOf("長"), session.chairColumn, billId);
+    // 議事を進行した人（表決に加わらない）は各行に1人。臨時会で議長選挙があると行によって替わる。
+    // 議長を含む出席議員の3分の2以上の賛成が要る議案（地方自治法の特別多数議決）だけは議長も表決に加わる
+    const presiding = [...vote.symbols].filter(symbol => symbol === "長").length;
+    assert.ok(presiding === 1 || billId === "r06-1t:第35号議案", billId);
     assert.ok(/^[〇×欠除－棄長]+$/.test(vote.symbols), billId);
     assert.equal(vote.type, vote.symbols.includes("×") ? "split" : "unanimous", billId);
   }
