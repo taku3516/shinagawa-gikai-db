@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import html
 import json
 import re
@@ -15,6 +16,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 SOURCE_URL = "https://gikai.city.shinagawa.tokyo.jp/katsudou/pass"
+DATA_PREFIX = "window.SHINAGAWA_RESOLUTIONS = "
 
 
 def clean(value: str) -> str:
@@ -36,10 +38,15 @@ def era_date(value: str) -> tuple[str, int | None]:
     return iso, year
 
 
-def slug(value: str) -> str:
-    normalized = unicodedata.normalize("NFKC", value).lower()
-    safe = re.sub(r"[^a-z0-9]+", "-", normalized).strip("-")
-    return safe[:48] or "item"
+def existing_ids(path: Path) -> dict[str, str]:
+    """公開済みの資料URLと識別子の対応を読み、既存のリンクを維持する。"""
+    if not path.exists():
+        return {}
+    source = path.read_text(encoding="utf-8")
+    _, _, payload = source.partition(DATA_PREFIX)
+    if not payload:
+        raise ValueError(f"{path} から既存の意見書・決議データを読み取れません。")
+    return {item["url"]: item["id"] for item in json.loads(payload.strip().removesuffix(";"))["items"]}
 
 
 class PassPageParser(HTMLParser):
@@ -124,17 +131,19 @@ def main() -> None:
 
     page = PassPageParser()
     page.feed(body)
-    seen: set[tuple[str, str, str, str]] = set()
+    if not page.items:
+        raise ValueError(f"{args.source} に意見書・決議の行を確認できません。")
+
+    output = Path(args.output)
+    previous_ids = existing_ids(output)
+    seen: set[str] = set()
     items: list[dict[str, object]] = []
-    counters: dict[str, int] = {}
     for item in page.items:
-        key = (str(item["meetingLabel"]), str(item["category"]), str(item["dateLabel"]), str(item["url"]))
-        if key in seen:
+        url = str(item["url"])
+        if url in seen:
             continue
-        seen.add(key)
-        prefix = f"{item['year'] or 'unknown'}-{slug(str(item['category']))}"
-        counters[prefix] = counters.get(prefix, 0) + 1
-        item["id"] = f"resolution-{prefix}-{counters[prefix]:03d}"
+        seen.add(url)
+        item["id"] = previous_ids.get(url) or "resolution-source-" + hashlib.sha256(url.encode("utf-8")).hexdigest()[:16]
         items.append(item)
 
     payload = {
@@ -143,11 +152,10 @@ def main() -> None:
         "count": len(items),
         "items": items,
     }
-    output = Path(args.output)
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(
         "// 品川区議会公式「意見書・決議等」から生成。scripts/prepare_resolutions.py で更新。\n"
-        f"window.SHINAGAWA_RESOLUTIONS = {json.dumps(payload, ensure_ascii=False, separators=(',', ':'))};\n",
+        f"{DATA_PREFIX}{json.dumps(payload, ensure_ascii=False, separators=(',', ':'))};\n",
         encoding="utf-8",
     )
     print(f"{output}: {len(items)}件を生成")
