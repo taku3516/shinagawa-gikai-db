@@ -18,7 +18,6 @@ import unicodedata
 import urllib.error
 import urllib.parse
 import urllib.request
-from dataclasses import dataclass
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -71,85 +70,90 @@ def display_name(value: str) -> str:
     return clean_text(value)
 
 
-@dataclass
-class Cell:
-    text: str
-    rowspan: int = 1
-    colspan: int = 1
-
-
 class ChokaiPageParser(HTMLParser):
-    """地域センターページの見出し、更新日、区域表を読む。"""
+    """地域センターページの見出し、更新日、町会・自治会の表を読む。
+
+    2026年10月のリニューアル後の表は「町会・自治会名」「地域」の2列で、
+    地域の欄は箇条書き（li）か段落（p）で1区域ずつ書かれる。
+    町会名の欄にはホームページへのリンクが並ぶことがあるため、リンクの文字は読まない。
+    """
+
+    _BLOCK_TAGS = {"li", "p", "br", "div"}
 
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
         self.heading = ""
         self.updated = ""
-        self.tables: list[list[list[Cell]]] = []
-        self._capture_heading = False
+        # 表の各行。1行はセルの並びで、1セルは (リンクを除いた文字, 区切りごとの文字の並び)
+        self.rows: list[list[tuple[str, list[str]]]] = []
+        self._heading_tag = ""
         self._heading_parts: list[str] = []
-        self._in_target_table = False
-        self._table_depth = 0
-        self._rows: list[list[Cell]] = []
-        self._row: list[Cell] | None = None
-        self._cell_attrs: dict[str, str] | None = None
-        self._cell_parts: list[str] = []
+        self._row: list[tuple[str, list[str]]] | None = None
+        self._cell_parts: list[str] | None = None
+        self._cell_blocks: list[str] = []
+        self._block_parts: list[str] = []
+        self._link_depth = 0
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
-        attr_map = {key: value or "" for key, value in attrs}
-        if tag == "h2" and not self.heading:
-            self._capture_heading = True
+        if tag in {"h1", "h2"} and not self.heading and not self._heading_tag:
+            self._heading_tag = tag
             self._heading_parts = []
-        if tag == "table":
-            if self._in_target_table:
-                self._table_depth += 1
-            elif "base-data" in attr_map.get("class", "").split():
-                self._in_target_table = True
-                self._table_depth = 1
-                self._rows = []
-        elif self._in_target_table and tag == "tr":
+        elif tag == "tr":
             self._row = []
-        elif self._in_target_table and tag in {"td", "th"} and self._row is not None:
-            self._cell_attrs = attr_map
+        elif tag in {"td", "th"} and self._row is not None:
             self._cell_parts = []
-        elif self._cell_attrs is not None and tag in {"br", "p", "div", "li"}:
-            self._cell_parts.append(" ")
+            self._cell_blocks = []
+            self._block_parts = []
+        elif tag == "a" and self._cell_parts is not None:
+            self._link_depth += 1
+        elif tag in self._BLOCK_TAGS and self._cell_parts is not None:
+            self._end_block()
 
     def handle_endtag(self, tag: str) -> None:
-        if tag == "h2" and self._capture_heading:
+        if tag == self._heading_tag:
             self.heading = clean_text("".join(self._heading_parts))
-            self._capture_heading = False
-        if self._in_target_table and tag in {"td", "th"} and self._cell_attrs is not None:
-            self._row = self._row or []
-            self._row.append(
-                Cell(
-                    text=clean_text("".join(self._cell_parts)),
-                    rowspan=max(1, int(self._cell_attrs.get("rowspan", "1") or "1")),
-                    colspan=max(1, int(self._cell_attrs.get("colspan", "1") or "1")),
-                )
-            )
-            self._cell_attrs = None
-            self._cell_parts = []
-        elif self._in_target_table and tag == "tr" and self._row is not None:
+            self._heading_tag = ""
+        elif tag == "a" and self._link_depth:
+            self._link_depth -= 1
+        elif tag in self._BLOCK_TAGS and self._cell_parts is not None:
+            self._end_block()
+        elif tag in {"td", "th"} and self._cell_parts is not None and self._row is not None:
+            self._end_block()
+            self._row.append((clean_text("".join(self._cell_parts)), self._cell_blocks))
+            self._cell_parts = None
+            self._link_depth = 0
+        elif tag == "tr" and self._row is not None:
             if self._row:
-                self._rows.append(self._row)
+                self.rows.append(self._row)
             self._row = None
-        elif self._in_target_table and tag == "table":
-            self._table_depth -= 1
-            if self._table_depth == 0:
-                self.tables.append(self._rows)
-                self._rows = []
-                self._in_target_table = False
 
     def handle_data(self, data: str) -> None:
-        if self._capture_heading:
+        if self._heading_tag:
             self._heading_parts.append(data)
-        if self._cell_attrs is not None:
+        if self._cell_parts is not None and not self._link_depth:
             self._cell_parts.append(data)
+            self._block_parts.append(data)
         if not self.updated:
             match = re.search(r"更新日[：:]\s*([^\r\n<]+)", data)
             if match:
                 self.updated = clean_text(match.group(1))
+
+    def _end_block(self) -> None:
+        text = clean_text("".join(self._block_parts))
+        if text:
+            self._cell_blocks.append(text)
+        self._block_parts = []
+
+
+def split_area(text: str) -> tuple[str, str]:
+    """「北品川1丁目1番～4番」を町丁目「北品川1丁目」と番地「1番～4番」に分ける。
+
+    区の表はすべての区域を町丁目から書く。読めない書き方は推測せずに止める。
+    """
+    match = re.match(r"^(\S+?\d+丁目)\s*(\S.*)$", clean_text(text))
+    if not match:
+        raise RuntimeError(f"町丁目と番地を読み取れない区域があります: {text}")
+    return match.group(1), match.group(2)
 
 
 class RegionLinkParser(HTMLParser):
@@ -212,45 +216,31 @@ class CenterParser(HTMLParser):
             match = re.search(r"((?:品川|大崎|大井|荏原|八潮)(?:第[一二三四五])?地域センター)", text)
             if not match:
                 continue
-            map_url = next((link for link in links if "wagmap.jp" in link and "mpx=" in link), "")
-            if not map_url:
-                continue
-            query = urllib.parse.parse_qs(urllib.parse.urlparse(map_url).query)
-            try:
-                result[match.group(1)] = {
-                    "lat": float(query["mpy"][0]),
-                    "lon": float(query["mpx"][0]),
-                    "officialMapUrl": map_url,
-                }
-            except (KeyError, ValueError):
-                continue
+            for link in links:
+                point = map_point(link)
+                if point:
+                    result[match.group(1)] = {"lat": point[0], "lon": point[1], "officialMapUrl": link}
+                    break
         return result
 
-def expand_rows(rows: list[list[Cell]]) -> list[list[str]]:
-    pending: dict[int, tuple[int, str]] = {}
-    expanded_rows: list[list[str]] = []
-    for cells in rows:
-        expanded = {column: text for column, (_, text) in pending.items()}
-        next_pending = {
-            column: (remaining - 1, text)
-            for column, (remaining, text) in pending.items()
-            if remaining > 1
-        }
-        column = 0
-        for cell in cells:
-            while column in expanded:
-                column += 1
-            for offset in range(cell.colspan):
-                current = column + offset
-                expanded[current] = cell.text
-                if cell.rowspan > 1:
-                    next_pending[current] = (cell.rowspan - 1, cell.text)
-            column += cell.colspan
-        pending = next_pending
-        if expanded:
-            expanded_rows.append([expanded.get(i, "") for i in range(max(expanded) + 1)])
-    return expanded_rows
 
+def map_point(url: str) -> tuple[float, float] | None:
+    """施設一覧の地図リンクから (緯度, 経度) を読む。読めなければ None。
+
+    リニューアル前は区の地図サービス（wagmap、mpy=緯度&mpx=経度）、
+    リニューアル後は Google マップ（?q=緯度,経度）へリンクしている。
+    """
+    parsed = urllib.parse.urlparse(url)
+    query = urllib.parse.parse_qs(parsed.query)
+    try:
+        if "wagmap.jp" in parsed.netloc and "mpx" in query and "mpy" in query:
+            return float(query["mpy"][0]), float(query["mpx"][0])
+        if parsed.netloc.endswith("google.com") and parsed.path.startswith("/maps") and "q" in query:
+            lat, lon = query["q"][0].split(",", 1)
+            return float(lat), float(lon)
+    except ValueError:
+        return None
+    return None
 
 def parse_csv_names(csv_text: str) -> dict[str, dict[str, str]]:
     rows = csv.DictReader(io.StringIO(csv_text.lstrip("\ufeff")))
@@ -270,14 +260,14 @@ def parse_region(page_text: str, url: str, csv_names: dict[str, dict[str, str]])
     parser.feed(page_text)
     region_name = re.sub(r"管内.*$", "", parser.heading).strip()
     associations: dict[str, dict] = {}
-    for table in parser.tables:
-        for row in expand_rows(table):
-            if len(row) < 3 or "町会・自治会名" in row[0]:
-                continue
-            raw_name, town, address_range = map(clean_text, row[:3])
-            if not raw_name or not town or not address_range:
-                continue
-            parsed_name = display_name(raw_name)
+    for row in parser.rows:
+        if len(row) < 2 or "町会・自治会名" in row[0][0]:
+            continue
+        raw_name, area_texts = row[0][0], row[1][1]
+        if not raw_name or not area_texts:
+            continue
+        parsed_name = display_name(raw_name)
+        for town, address_range in map(split_area, area_texts):
             canonical = csv_names.get(name_key(parsed_name), {})
             key = canonical.get("name") or parsed_name
             association = associations.setdefault(

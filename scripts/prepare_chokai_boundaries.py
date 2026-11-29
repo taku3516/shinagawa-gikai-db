@@ -63,6 +63,10 @@ def association_lookup(names: list[str]) -> dict[str, str]:
     # 公式Shapeと現行住所一覧で長音符の有無だけが異なる名称。
     if "シティーコープ八潮台自治会" in names:
         lookup[name_key("シティコープ八潮台自治会")] = "シティーコープ八潮台自治会"
+    # 2026年10月の区の住所一覧で、豊町六丁目町会の区域（豊町6丁目4〜21番・27〜31番）が
+    # そのまま戸越六丁目町会の欄に移った。公式Shapeは旧名のまま残っているため付け替える。
+    if "戸越六丁目町会" in names and "豊町六丁目町会" not in names:
+        lookup[name_key("豊町六丁目町会")] = "戸越六丁目町会"
     return lookup
 
 

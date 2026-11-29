@@ -25,6 +25,9 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: 読み取り処理を検査
+        run: python -m unittest scripts.test_prepare_chokai scripts.test_prepare_chokai_boundaries
+
       - name: 公式データを取得
         run: |
           python scripts/prepare_chokai.py

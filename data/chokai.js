@@ -10,12 +10,12 @@ window.SHINAGAWA_DB.chokai = {
     "credit": "町会名: 東京都オープンデータカタログ（CC BY 4.0）、住所区域・地域センター所在地: 品川区公式サイト"
   },
   "regionCount": 13,
-  "associationCount": 201,
+  "associationCount": 200,
   "regions": [
     {
       "name": "品川第一地域センター",
       "sourceUrl": "https://www.city.shinagawa.tokyo.jp/kurashi/community/1004639/1004641.html",
-      "sourceUpdated": "令和3年11月29日",
+      "sourceUpdated": "2026年10月1日",
       "associations": [
         {
           "name": "北品川一丁目町会",
@@ -347,15 +347,15 @@ window.SHINAGAWA_DB.chokai = {
         }
       ],
       "center": {
-        "lat": 35.61667356280331,
-        "lon": 139.73999819923185,
-        "officialMapUrl": "https://www2.wagmap.jp/shinagawa/Map?mps=10000&mid=43&mtp=pfm&mpx=139.73999819923185&mpy=35.61667356280331&gprj=3&mcl=-1,-1,-1,-1"
+        "lat": 35.6166735628033,
+        "lon": 139.739998199231,
+        "officialMapUrl": "https://www.google.com/maps?q=35.6166735628033,139.739998199231"
       }
     },
     {
       "name": "品川第二地域センター",
       "sourceUrl": "https://www.city.shinagawa.tokyo.jp/kurashi/community/1004639/1004642.html",
-      "sourceUpdated": "令和3年11月29日",
+      "sourceUpdated": "2026年11月6日",
       "associations": [
         {
           "name": "真交町会",
@@ -371,11 +371,11 @@ window.SHINAGAWA_DB.chokai = {
             },
             {
               "town": "南品川2丁目",
-              "range": "14番（1～7号、14～17号）"
+              "range": "14番（1～6号、14～17号、7号の一部）"
             },
             {
               "town": "南品川2丁目",
-              "range": "15番（1～10号、15～22号）"
+              "range": "15番（1～9号、15～22号、10号の一部）"
             }
           ]
         },
@@ -393,11 +393,11 @@ window.SHINAGAWA_DB.chokai = {
             },
             {
               "town": "南品川2丁目",
-              "range": "14番（8～13号）"
+              "range": "14番（8～13号、7号の一部）"
             },
             {
               "town": "南品川2丁目",
-              "range": "15番（11～14号）"
+              "range": "15番（11～14号、10号の一部）"
             },
             {
               "town": "南品川2丁目",
@@ -471,7 +471,7 @@ window.SHINAGAWA_DB.chokai = {
             },
             {
               "town": "南品川1丁目",
-              "range": "10番（17～18号）"
+              "range": "10番（16号の一部、17～18号）"
             },
             {
               "town": "南品川2丁目",
@@ -479,7 +479,11 @@ window.SHINAGAWA_DB.chokai = {
             },
             {
               "town": "南品川2丁目",
-              "range": "9番（1～2号）"
+              "range": "2番（13～15号）"
+            },
+            {
+              "town": "南品川2丁目",
+              "range": "9番（1～2号、3号の一部）"
             },
             {
               "town": "南品川4丁目",
@@ -541,7 +545,11 @@ window.SHINAGAWA_DB.chokai = {
           "areas": [
             {
               "town": "南品川2丁目",
-              "range": "2番～4番"
+              "range": "2番（1～10号）"
+            },
+            {
+              "town": "南品川2丁目",
+              "range": "3番～4番"
             },
             {
               "town": "南品川5丁目",
@@ -577,7 +585,7 @@ window.SHINAGAWA_DB.chokai = {
             },
             {
               "town": "東品川3丁目",
-              "range": "17番（1～14号、18～25号）"
+              "range": "17番（1～14号、18～26号）"
             },
             {
               "town": "東品川3丁目",
@@ -629,15 +637,15 @@ window.SHINAGAWA_DB.chokai = {
         }
       ],
       "center": {
-        "lat": 35.61134828841944,
-        "lon": 139.7412805898359,
-        "officialMapUrl": "https://www2.wagmap.jp/shinagawa/Map?mps=10000&mid=43&mtp=pfm&mpx=139.7412805898359&mpy=35.61134828841944&gprj=3&mcl=-1,-1,-1,-1"
+        "lat": 35.6113482884194,
+        "lon": 139.741280589835,
+        "officialMapUrl": "https://www.google.com/maps?q=35.6113482884194,139.741280589835"
       }
     },
     {
       "name": "大崎第一地域センター",
       "sourceUrl": "https://www.city.shinagawa.tokyo.jp/kurashi/community/1004639/1004643.html",
-      "sourceUpdated": "平成31年4月26日",
+      "sourceUpdated": "2026年10月1日",
       "associations": [
         {
           "name": "五反田一丁目町会",
@@ -817,7 +825,7 @@ window.SHINAGAWA_DB.chokai = {
             },
             {
               "town": "西五反田3丁目",
-              "range": "6番 （除 桜コート目黒の一画、3号～15号、38号）"
+              "range": "6番（除 桜コート目黒の一画、3号～15号、38号）"
             }
           ]
         },
@@ -887,7 +895,7 @@ window.SHINAGAWA_DB.chokai = {
           "areas": [
             {
               "town": "東五反田1丁目",
-              "range": "2番 （1号～2号、5号の一部、39号～46号）"
+              "range": "2番（1号～2号、5号の一部、39号～46号）"
             },
             {
               "town": "東五反田3丁目",
@@ -929,7 +937,7 @@ window.SHINAGAWA_DB.chokai = {
             },
             {
               "town": "上大崎1丁目",
-              "range": "15番 （1号～6号、18号、25号（一部）～26号（一部））"
+              "range": "15番（1号～6号、18号、25号（一部）～26号（一部））"
             },
             {
               "town": "上大崎1丁目",
@@ -941,7 +949,7 @@ window.SHINAGAWA_DB.chokai = {
             },
             {
               "town": "東五反田1丁目",
-              "range": "8番 （1号、2号、3号の一部）"
+              "range": "8番（1号、2号、3号の一部）"
             },
             {
               "town": "東五反田1丁目",
@@ -957,7 +965,7 @@ window.SHINAGAWA_DB.chokai = {
             },
             {
               "town": "東五反田4丁目",
-              "range": "7番 （1号～6号、31号～）"
+              "range": "7番（1号～6号、31号～）"
             },
             {
               "town": "東五反田4丁目",
@@ -983,7 +991,7 @@ window.SHINAGAWA_DB.chokai = {
             },
             {
               "town": "上大崎1丁目",
-              "range": "10番 （1号～7号、24号～43号）"
+              "range": "10番（1号～7号、24号～43号）"
             }
           ]
         },
@@ -1083,7 +1091,7 @@ window.SHINAGAWA_DB.chokai = {
             },
             {
               "town": "上大崎3丁目",
-              "range": "10番 （1号～14号、41号～）"
+              "range": "10番（1号～14号、41号～）"
             }
           ]
         },
@@ -1097,7 +1105,7 @@ window.SHINAGAWA_DB.chokai = {
             },
             {
               "town": "上大崎3丁目",
-              "range": "10番 （8号～40号）"
+              "range": "10番（8号～40号）"
             },
             {
               "town": "上大崎3丁目",
@@ -1127,7 +1135,7 @@ window.SHINAGAWA_DB.chokai = {
             },
             {
               "town": "西五反田3丁目",
-              "range": "5番 （除15号～17号）"
+              "range": "5番（除15号～17号）"
             }
           ]
         },
@@ -1179,7 +1187,7 @@ window.SHINAGAWA_DB.chokai = {
             },
             {
               "town": "東五反田5丁目",
-              "range": "2番 （1号～3号、5号（一部）、6号、11号）"
+              "range": "2番（1号～3号、5号（一部）、6号、11号）"
             },
             {
               "town": "東五反田5丁目",
@@ -1201,7 +1209,7 @@ window.SHINAGAWA_DB.chokai = {
             },
             {
               "town": "上大崎2丁目",
-              "range": "10番 （除 34号、43号、45号、 ＜34号［UR都市機構シティコート目黒］、 43号［ホーチキ別館］、45号［目黒プラザ］＞）"
+              "range": "10番（除 34号、43号、45号、＜34号［UR都市機構シティコート目黒］、43号［ホーチキ別館］、45号［目黒プラザ］＞）"
             }
           ]
         },
@@ -1245,7 +1253,7 @@ window.SHINAGAWA_DB.chokai = {
             },
             {
               "town": "西五反田7丁目",
-              "range": "19番 （1号～3号、11号～）"
+              "range": "19番（1号～3号、11号～）"
             },
             {
               "town": "西五反田7丁目",
@@ -1259,7 +1267,7 @@ window.SHINAGAWA_DB.chokai = {
           "areas": [
             {
               "town": "西五反田3丁目",
-              "range": "6番 （桜コート目黒の一画）"
+              "range": "6番（桜コート目黒の一画）"
             },
             {
               "town": "西五反田3丁目",
@@ -1303,19 +1311,19 @@ window.SHINAGAWA_DB.chokai = {
           "areas": [
             {
               "town": "荏原1丁目",
-              "range": "1番～2番 （桐ケ谷通りに接する部分）"
+              "range": "1番～2番（桐ケ谷通りに接する部分）"
             },
             {
               "town": "荏原1丁目",
-              "range": "5番～6番 （桐ケ谷通りに接する部分）"
+              "range": "5番～6番（桐ケ谷通りに接する部分）"
             },
             {
               "town": "荏原1丁目",
-              "range": "9番～10番 （桐ケ谷通りに接する部分）"
+              "range": "9番～10番（桐ケ谷通りに接する部分）"
             },
             {
               "town": "荏原1丁目",
-              "range": "13番～14番 （桐ケ谷通りに接する部分）"
+              "range": "13番～14番（桐ケ谷通りに接する部分）"
             },
             {
               "town": "西五反田5丁目",
@@ -1349,15 +1357,15 @@ window.SHINAGAWA_DB.chokai = {
           "areas": [
             {
               "town": "小山1丁目",
-              "range": "1番（1号～5号）、 （桐ケ谷通りに接する部分）"
+              "range": "1番（1号～5号）、（桐ケ谷通りに接する部分）"
             },
             {
               "town": "小山1丁目",
-              "range": "2番（1号）、 （桐ケ谷通りに接する部分）"
+              "range": "2番（1号）、（桐ケ谷通りに接する部分）"
             },
             {
               "town": "小山1丁目",
-              "range": "3番（3号～10号）、 （桐ケ谷通りに接する部分）"
+              "range": "3番（3号～10号）、（桐ケ谷通りに接する部分）"
             },
             {
               "town": "西五反田5丁目",
@@ -1470,14 +1478,14 @@ window.SHINAGAWA_DB.chokai = {
       ],
       "center": {
         "lat": 35.6279722307503,
-        "lon": 139.7164507397216,
-        "officialMapUrl": "https://www2.wagmap.jp/shinagawa/Map?mps=10000&mid=43&mtp=pfm&mpx=139.7164507397216&mpy=35.6279722307503&gprj=3&mcl=-1,-1,-1,-1"
+        "lon": 139.716450739721,
+        "officialMapUrl": "https://www.google.com/maps?q=35.6279722307503,139.716450739721"
       }
     },
     {
       "name": "大崎第二地域センター",
       "sourceUrl": "https://www.city.shinagawa.tokyo.jp/kurashi/community/1004639/1004644.html",
-      "sourceUpdated": "令和8年5月7日",
+      "sourceUpdated": "2026年10月1日",
       "associations": [
         {
           "name": "西品川三栄会",
@@ -1743,15 +1751,15 @@ window.SHINAGAWA_DB.chokai = {
         }
       ],
       "center": {
-        "lat": 35.616649087743234,
-        "lon": 139.72799143924152,
-        "officialMapUrl": "https://www2.wagmap.jp/shinagawa/Map?mps=10000&mid=43&mtp=pfm&mpx=139.72799143924152&mpy=35.616649087743234&gprj=3&mcl=-1,-1,-1,-1"
+        "lat": 35.6166490877432,
+        "lon": 139.727991439241,
+        "officialMapUrl": "https://www.google.com/maps?q=35.6166490877432,139.727991439241"
       }
     },
     {
       "name": "大井第一地域センター",
       "sourceUrl": "https://www.city.shinagawa.tokyo.jp/kurashi/community/1004639/1004645.html",
-      "sourceUpdated": "令和4年5月18日",
+      "sourceUpdated": "2026年10月1日",
       "associations": [
         {
           "name": "鮫洲曙町会",
@@ -2077,15 +2085,15 @@ window.SHINAGAWA_DB.chokai = {
         }
       ],
       "center": {
-        "lat": 35.59632925913339,
-        "lon": 139.7375436680793,
-        "officialMapUrl": "https://www2.wagmap.jp/shinagawa/Map?mps=10000&mid=43&mtp=pfm&mpx=139.7375436680793&mpy=35.59632925913339&gprj=3&mcl=-1,-1,-1,-1"
+        "lat": 35.5963292591333,
+        "lon": 139.737543668079,
+        "officialMapUrl": "https://www.google.com/maps?q=35.5963292591333,139.737543668079"
       }
     },
     {
       "name": "大井第二地域センター",
       "sourceUrl": "https://www.city.shinagawa.tokyo.jp/kurashi/community/1004639/1004646.html",
-      "sourceUpdated": "令和3年11月22日",
+      "sourceUpdated": "2026年10月1日",
       "associations": [
         {
           "name": "大井一丁目権現町会",
@@ -2189,15 +2197,15 @@ window.SHINAGAWA_DB.chokai = {
         }
       ],
       "center": {
-        "lat": 35.60407857219187,
-        "lon": 139.73045876717902,
-        "officialMapUrl": "https://www2.wagmap.jp/shinagawa/Map?mps=10000&mid=43&mtp=pfm&mpx=139.73045876717902&mpy=35.60407857219187&gprj=3&mcl=-1,-1,-1,-1&fid=5-410&ffid=5-410"
+        "lat": 35.6040785721918,
+        "lon": 139.730458767179,
+        "officialMapUrl": "https://www.google.com/maps?q=35.6040785721918,139.730458767179"
       }
     },
     {
       "name": "大井第三地域センター",
       "sourceUrl": "https://www.city.shinagawa.tokyo.jp/kurashi/community/1004639/1004647.html",
-      "sourceUpdated": "令和6年5月22日",
+      "sourceUpdated": "2026年10月1日",
       "associations": [
         {
           "name": "大井鹿島町会",
@@ -2227,7 +2235,7 @@ window.SHINAGAWA_DB.chokai = {
           "areas": [
             {
               "town": "大井7丁目",
-              "range": "1番、4番（19～21号）、27番、 29～30番を除く全域"
+              "range": "1番、4番（19～21号）、27番、29～30番を除く全域"
             }
           ]
         },
@@ -2291,15 +2299,15 @@ window.SHINAGAWA_DB.chokai = {
         }
       ],
       "center": {
-        "lat": 35.59769350873226,
-        "lon": 139.72110691978938,
-        "officialMapUrl": "https://www2.wagmap.jp/shinagawa/Map?mps=10000&mid=43&mtp=pfm&mpx=139.72110691978938&mpy=35.59769350873226&gprj=3&mcl=-1,-1,-1,-1&fid=6-410&ffid=6-410"
+        "lat": 35.5976935087322,
+        "lon": 139.721106919789,
+        "officialMapUrl": "https://www.google.com/maps?q=35.5976935087322,139.721106919789"
       }
     },
     {
       "name": "荏原第一地域センター",
       "sourceUrl": "https://www.city.shinagawa.tokyo.jp/kurashi/community/1004639/1004648.html",
-      "sourceUpdated": "平成22年4月12日",
+      "sourceUpdated": "2026年10月1日",
       "associations": [
         {
           "name": "小山台一丁目町会",
@@ -2311,7 +2319,7 @@ window.SHINAGAWA_DB.chokai = {
             },
             {
               "town": "小山台1丁目",
-              "range": "28番～33番"
+              "range": "28番～31番、32番（7～18号）、33番（1～4号）"
             }
           ]
         },
@@ -2513,21 +2521,21 @@ window.SHINAGAWA_DB.chokai = {
             },
             {
               "town": "平塚2丁目",
-              "range": "1番～6番、7番(2、3号を除く)"
+              "range": "1番～6番、7番(1～3号を除く)"
             }
           ]
         }
       ],
       "center": {
-        "lat": 35.621166102913655,
-        "lon": 139.70599589928054,
-        "officialMapUrl": "https://www2.wagmap.jp/shinagawa/Map?mps=10000&mid=43&mtp=pfm&mpx=139.70599589928054&mpy=35.621166102913655&gprj=3"
+        "lat": 35.6211661029136,
+        "lon": 139.70599589928,
+        "officialMapUrl": "https://www.google.com/maps?q=35.6211661029136,139.70599589928"
       }
     },
     {
       "name": "荏原第二地域センター",
       "sourceUrl": "https://www.city.shinagawa.tokyo.jp/kurashi/community/1004639/1004649.html",
-      "sourceUpdated": "令和6年5月23日",
+      "sourceUpdated": "2026年10月1日",
       "associations": [
         {
           "name": "小山六丁目町会",
@@ -2686,14 +2694,14 @@ window.SHINAGAWA_DB.chokai = {
       ],
       "center": {
         "lat": 35.6110695444639,
-        "lon": 139.70438596362072,
-        "officialMapUrl": "https://www2.wagmap.jp/shinagawa/Map?mps=10000&mid=43&mtp=pfm&mpx=139.70438596362072&mpy=35.6110695444639&gprj=3&mcl=-1,-1,-1,-1&fid=8-410&ffid=8-410"
+        "lon": 139.70438596362,
+        "officialMapUrl": "https://www.google.com/maps?q=35.6110695444639,139.70438596362"
       }
     },
     {
       "name": "荏原第三地域センター",
       "sourceUrl": "https://www.city.shinagawa.tokyo.jp/kurashi/community/1004639/1004650.html",
-      "sourceUpdated": "令和7年7月30日",
+      "sourceUpdated": "2026年10月1日",
       "associations": [
         {
           "name": "平塚一丁目町会",
@@ -2961,15 +2969,15 @@ window.SHINAGAWA_DB.chokai = {
         }
       ],
       "center": {
-        "lat": 35.61334350438679,
-        "lon": 139.71536601385682,
-        "officialMapUrl": "https://www2.wagmap.jp/shinagawa/Map?mps=10000&mid=43&mtp=pfm&mpx=139.71536601385682&mpy=35.61334350438679&gprj=3&mcl=-1,-1,-1,-1"
+        "lat": 35.6133435043867,
+        "lon": 139.715366013856,
+        "officialMapUrl": "https://www.google.com/maps?q=35.6133435043867,139.715366013856"
       }
     },
     {
       "name": "荏原第四地域センター",
       "sourceUrl": "https://www.city.shinagawa.tokyo.jp/kurashi/community/1004639/1004651.html",
-      "sourceUpdated": "令和3年9月15日",
+      "sourceUpdated": "2026年10月1日",
       "associations": [
         {
           "name": "中延三丁目町会",
@@ -3172,13 +3180,7 @@ window.SHINAGAWA_DB.chokai = {
             {
               "town": "戸越6丁目",
               "range": "16番～22番"
-            }
-          ]
-        },
-        {
-          "name": "豊町六丁目町会",
-          "kana": "ユタカチョウロクチョウメチョウカイ",
-          "areas": [
+            },
             {
               "town": "豊町6丁目",
               "range": "4番～21番"
@@ -3205,15 +3207,15 @@ window.SHINAGAWA_DB.chokai = {
         }
       ],
       "center": {
-        "lat": 35.60382504719173,
-        "lon": 139.70849707664442,
-        "officialMapUrl": "https://www2.wagmap.jp/shinagawa/Map?mps=10000&mid=43&mtp=pfm&mpx=139.70849707664442&mpy=35.60382504719173&gprj=3&mcl=-1,-1,-1,-1"
+        "lat": 35.6038250471917,
+        "lon": 139.708497076644,
+        "officialMapUrl": "https://www.google.com/maps?q=35.6038250471917,139.708497076644"
       }
     },
     {
       "name": "荏原第五地域センター",
       "sourceUrl": "https://www.city.shinagawa.tokyo.jp/kurashi/community/1004639/1004652.html",
-      "sourceUpdated": "令和7年8月22日",
+      "sourceUpdated": "2026年10月1日",
       "associations": [
         {
           "name": "豊町一丁目町会",
@@ -3373,15 +3375,15 @@ window.SHINAGAWA_DB.chokai = {
         }
       ],
       "center": {
-        "lat": 35.608177428694724,
-        "lon": 139.72570246042446,
-        "officialMapUrl": "https://www2.wagmap.jp/shinagawa/Map?mps=10000&mid=43&mtp=pfm&mpx=139.72570246042446&mpy=35.608177428694724&gprj=3&mcl=-1,-1,-1,-1"
+        "lat": 35.6081774286947,
+        "lon": 139.725702460424,
+        "officialMapUrl": "https://www.google.com/maps?q=35.6081774286947,139.725702460424"
       }
     },
     {
       "name": "八潮地域センター",
       "sourceUrl": "https://www.city.shinagawa.tokyo.jp/kurashi/community/1004639/1004653.html",
-      "sourceUpdated": "平成22年4月12日",
+      "sourceUpdated": "2026年10月1日",
       "associations": [
         {
           "name": "八潮1号棟自治会",
@@ -3665,11 +3667,13 @@ window.SHINAGAWA_DB.chokai = {
         }
       ],
       "center": {
-        "lat": 35.60016811666604,
-        "lon": 139.75146943819706,
-        "officialMapUrl": "https://www2.wagmap.jp/shinagawa/Map?mps=10000&mid=43&mtp=pfm&mpx=139.75146943819706&mpy=35.60016811666604&gprj=3&mcl=-1,-1,-1,-1"
+        "lat": 35.600168116666,
+        "lon": 139.751469438197,
+        "officialMapUrl": "https://www.google.com/maps?q=35.600168116666,139.751469438197"
       }
     }
   ],
-  "unmatchedCsvNames": []
+  "unmatchedCsvNames": [
+    "豊町六丁目町会"
+  ]
 };
