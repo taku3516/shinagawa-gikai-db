@@ -182,6 +182,20 @@ test("議長交際費の支出基準は、決定日・別表・条文と原資�
   assert.ok(escaped.includes("&lt;x&gt;") && escaped.includes("a&amp;b"));
 });
 
+test("区長交際費の見方は、説明の項目と、1月に集中していることをデータから数えて出す", () => {
+  const { SHINAGAWA_KOSAIHI: data, SHINAGAWA_KOSAIHI_VIEW: view } = loadKosaihi();
+  const html = view.renderGuide(data.kucho);
+  for (const entry of data.kucho.guide) assert.ok(html.includes(entry.heading), entry.heading);
+  assert.ok(html.includes('href="gicho-kosaihi.html#standards-root"'));
+  // 最新の完結した年度（令和7年度）で数える。103件中53件・488,500円が1月、うち52件が新年・賀詞・新春の会合
+  assert.match(html, /令和7年度は103件中53件（488,500円）が1月/);
+  assert.match(html, /53件中52件/);
+  // 説明の無いデータでは何も出さない
+  assert.equal(view.renderGuide({ fiscalYears: [] }), "");
+  // 文字はエスケープする
+  assert.ok(view.renderGuide({ fiscalYears: [], guide: [{ heading: "<h>", text: "a&b" }] }).includes("&lt;h&gt;"));
+});
+
 test("2つのページは同じ表示スクリプトを使い、どちらのデータかを属性で示す", () => {
   for (const [id, path, title] of PAGES) {
     const html = read(path);

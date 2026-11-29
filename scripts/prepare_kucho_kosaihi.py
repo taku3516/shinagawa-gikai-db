@@ -53,6 +53,47 @@ TRANSCRIBED = {
 }
 
 
+# 年度ページの「お問い合わせ」に載っている担当。ページから消えたら止めて、ここを直す
+CONTACT = "総務課 秘書担当"
+
+
+def month_label(period_id: str) -> str:
+    """期間ID（r07-01 など）を暦の年月（令和8年1月）にする。年度の1〜3月は翌年。"""
+    fiscal, month = int(period_id[1:3]), int(period_id[-2:])
+    return f"令和{fiscal + (1 if month < 4 else 0)}年{month}月"
+
+
+def date_label(iso: str) -> str:
+    """ISO日付（2026-11-30）を令和の日付（令和8年11月30日）にする。"""
+    year, month, day = (int(part) for part in iso.split("-"))
+    return f"令和{year - 2018}年{month}月{day}日"
+
+
+def check_contact(page: str) -> None:
+    if CONTACT not in text(page):
+        raise ValueError(f"公式ページの問い合わせ先に「{CONTACT}」が見当たりません。CONTACT を確かめてください")
+
+
+def guide(checked_at: str) -> list[dict]:
+    """ページの「このページの見方」。公式ページと明細PDFから確かめられることだけを書く。"""
+    transcribed = "・".join(f"{month_label(period_id)}分" for period_id in sorted(TRANSCRIBED))
+    return [
+        {"heading": "公開のしかた",
+         "text": "品川区は、月ごとの件数・金額の表と、月ごとの明細PDF（日・件名・金額）を公開しています。件数が0の月には明細PDFがありません。"},
+        {"heading": "区分",
+         "text": "明細PDFに区分（会費・香典などの種類）の欄はありません。このページでも区分では分けていません。"},
+        {"heading": "支出の基準",
+         "text": f"品川区の区長交際費のページには、支出の基準は掲載されていません（{date_label(checked_at)}確認）。"
+                 "議長交際費は、議長が決定した支出基準が公開されています。",
+         "link": {"label": "議長交際費の支出基準を見る", "url": "gicho-kosaihi.html#standards-root"}},
+        {"heading": "書き写した月",
+         "text": f"{transcribed}の明細PDFは文字を取り出せないため、PDFを画像として見て書き写しました。"
+                 "件数・金額が公式の月別表と一致することを確かめています。"},
+        {"heading": "問い合わせ先",
+         "text": f"品川区 {CONTACT}（品川区の区長交際費のページに記載）"},
+    ]
+
+
 def text(fragment: str) -> str:
     plain = html.unescape(re.sub(r"<[^>]+>", "", fragment))
     return re.sub(r"[\s　]+", " ", plain).strip()
@@ -212,7 +253,9 @@ def build_years(source: Source) -> list[dict]:
              if "区長交際費の支出状況" in text(label)]
     years = []
     for url in dict.fromkeys(links):
-        year = parse_year_page(source.page(url), url)
+        page = source.page(url)
+        check_contact(page)
+        year = parse_year_page(page, url)
         periods = []
         for month in year["months"]:
             period = {key: month[key] for key in ("id", "label", "count", "amount")}
@@ -251,6 +294,7 @@ def render(years: list[dict], checked_at: str) -> str:
         "periodUnit": "month",
         "categories": [],
         "checkedAt": checked_at,
+        "guide": guide(checked_at),
         "fiscalYears": years,
     }
     body = json.dumps(dataset, ensure_ascii=False, indent=2)

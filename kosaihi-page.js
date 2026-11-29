@@ -151,7 +151,35 @@
       <p class="standards-source">出典：${externalLink({ label: standards.label, url: standards.url }, "")}</p>`;
   }
 
-  window.SHINAGAWA_KOSAIHI_VIEW = { summarizeYear, renderYears, renderRules, renderStandards };
+  /**
+   * 月ごとの明細がある場合、最新の完結した年度で1月の件数・金額と、
+   * 件名に「新年」「賀詞」「新春」を含む明細の数を文章にする。1月が無ければ空文字。
+   * @returns {string}
+   */
+  function januaryNote(dataset) {
+    const year = (dataset.fiscalYears || []).find(entry => entry.complete);
+    const january = year?.periods.find(period => period.id.endsWith("-01"));
+    if (!january || !Array.isArray(january.items) || !january.count) return "";
+    const total = summarizeYear(year);
+    const greetings = january.items.filter(item => /新年|賀詞|新春/.test(item.title)).length;
+    return `${year.label}は${total.count}件中${january.count}件（${yen(january.amount)}）が1月でした。`
+      + `1月の明細は${january.count}件中${greetings}件が、件名に「新年」「賀詞」「新春」を含む会合です。`;
+  }
+
+  /** このページの見方（区長交際費）。説明の無いデータでは空文字 @returns {string} */
+  function renderGuide(dataset) {
+    const guide = Array.isArray(dataset.guide) ? dataset.guide : [];
+    if (!guide.length) return "";
+    const january = januaryNote(dataset);
+    const entries = guide.map(entry => `<div>
+      <dt>${esc(entry.heading)}</dt>
+      <dd>${esc(entry.text)}${entry.link ? ` <a href="${esc(entry.link.url)}">${esc(entry.link.label)}</a>` : ""}</dd>
+    </div>`).join("");
+    return `<h2 id="guide-title">このページの見方</h2>
+      <dl class="guide-list">${entries}${january ? `<div><dt>1月に多い</dt><dd>${esc(january)}</dd></div>` : ""}</dl>`;
+  }
+
+  window.SHINAGAWA_KOSAIHI_VIEW = { summarizeYear, renderYears, renderRules, renderStandards, renderGuide };
 
   // ここから先はブラウザでのみ動く
   if (typeof document === "undefined") return;
@@ -161,5 +189,7 @@
   document.getElementById("rules-root").innerHTML = renderRules(dataset);
   const standardsRoot = document.getElementById("standards-root");
   if (standardsRoot) standardsRoot.innerHTML = renderStandards(dataset);
+  const guideRoot = document.getElementById("guide-root");
+  if (guideRoot) guideRoot.innerHTML = renderGuide(dataset);
   document.getElementById("years-root").innerHTML = renderYears(dataset);
 })();

@@ -21,6 +21,12 @@ main > section { padding: 32px 0 52px; }
 }
 .standards h2 { margin: 0 0 4px; font-size: calc(18px * var(--fs)); }
 .standards-meta, .standards-note, .standards-source { margin: 8px 0 0; color: var(--c-ink-soft); font-size: calc(13px * var(--fs)); line-height: 1.8; }
+.guide-list { margin: 10px 0 0; font-size: calc(13px * var(--fs)); line-height: 1.8; }
+.guide-list > div { display: grid; grid-template-columns: 8em 1fr; gap: 4px 12px; border-top: 1px solid var(--c-rule); padding: 8px 0; }
+.guide-list > div:first-child { border-top: 0; }
+.guide-list dt { font-weight: 700; }
+.guide-list dd { margin: 0; }
+@media (max-width: 720px) { .guide-list > div { grid-template-columns: 1fr; } }
 .standards-table caption { padding-bottom: 4px; text-align: left; font-weight: 700; }
 .standards-articles { margin-top: 12px; font-size: calc(13px * var(--fs)); line-height: 1.8; }
 .standards-articles > summary { color: var(--c-main-dark); font-weight: 700; cursor: pointer; }
