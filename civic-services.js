@@ -433,9 +433,10 @@
     };
     // 描画が非同期のため、#pc-案件番号 へのリンクは描画後に移動して詳細を開く
     // しなトーク（#shinatalk・#talk-識別子）は、隠れている枠を先に表示してから移動する
+    // 「戻る」で # が消えたときも表示を URL に合わせ直す（URL と表示を食い違わせない）。移動だけを省く
     const jump = () => {
-      if (!/^#(pc-|talk-|shinatalk$)/.test(location.hash)) return;
       if (talk) showSource(voiceSource(location.search, location.hash));
+      if (!/^#(pc-|talk-|shinatalk$)/.test(location.hash)) return;
       const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
       if (!target) return;
       target.querySelector("details")?.setAttribute("open", "");
