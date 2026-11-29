@@ -1,0 +1,76 @@
+"""prepare_history.py の議案一覧の読み取りの検査。
+
+公式の議案一覧のHTMLは、行の開きタグ <tr> が抜けていることがある（令和元年第2回・
+令和4年第1回・第3回など）。ブラウザは行を補って表示するが、Python の html.parser は
+補わないため、その行の議案が台帳から落ちていた。
+"""
+
+from __future__ import annotations
+
+import importlib.util
+import sys
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+HAS_BS4 = importlib.util.find_spec("bs4") is not None
+if HAS_BS4:
+    import prepare_history  # noqa: E402
+
+TABLE = """
+<div class="entry-content">
+<h4>（1）条例</h4>
+<table>
+<thead><tr><th>番号</th><th>議案名</th><th>内容等</th><th>結果</th></tr></thead>
+<tbody>
+<tr>
+<td class="gnum">第71号<br />議案</td>
+<td class="gianmei">職員の勤務時間、休日、休暇等に関する条例の一部を改正する条例（<a href="https://example.invalid/r04_03t_71.pdf">.pdf.23KB</a>）</td>
+<td class="naiyo">地方公務員法の改正に伴い、規定を整備する。</td>
+<td class="kekka">原案可決</td>
+</tr>
+<td class="gnum">第72号<br />議案</td>
+<td class="gianmei">職員の育児休業等に関する条例の一部を改正する条例（<a href="https://example.invalid/r04_03t_72.pdf">.pdf.25KB</a>）</td>
+<td class="naiyo">職員の定年引上げ等に伴い、規定を整備する。</td>
+<td class="kekka">原案可決</td>
+</tr>
+<tr>
+<td class="gnum">第73号<br />議案</td>
+<td class="gianmei">職員の給与に関する条例の一部を改正する条例</td>
+<td class="naiyo">給与を改める。</td>
+<td class="kekka">原案可決</td>
+</tr>
+</tbody>
+</table>
+</div>
+"""
+
+
+@unittest.skipUnless(HAS_BS4, "beautifulsoup4 が無い環境では議案一覧の読み取りを試さない")
+class MissingRowTagTest(unittest.TestCase):
+    def test_開きタグの抜けた行も議案として読む(self) -> None:
+        bills, _ = prepare_history.parse_proposals_and_petitions(TABLE, "https://example.invalid/r04_03t1", "r04-3t")
+        self.assertEqual([bill["number"] for bill in bills], ["第71号 議案", "第72号 議案", "第73号 議案"])
+        seventy_two = bills[1]
+        self.assertEqual(seventy_two["title"], "第72号 議案 職員の育児休業等に関する条例の一部を改正する条例")
+        self.assertEqual(seventy_two["result"], "原案可決")
+        self.assertEqual(seventy_two["links"][1]["url"], "https://example.invalid/r04_03t_72.pdf")
+
+    def test_番号欄の議と案の間の空白は詰める(self) -> None:
+        # 令和3年第1回臨時会の議員提出第2号議案は「議　　案」と全角空白が入っていて落ちていた
+        table = """<h3>議員提案</h3><table><thead><tr><th>番号</th><th>議案名</th><th>内容等</th><th>結果</th></tr></thead>
+        <tr><td class="gnum">議員提出<br />第2号<br />議　　案</td>
+        <td class="gianmei"><a href="https://example.invalid/R301_02.pdf">候補者の推薦について(.pdf.20KB)</a></td>
+        <td class="naiyou">候補者に推薦することに決定した。</td><td>原案可決</td></tr></table>"""
+        bills, _ = prepare_history.parse_proposals_and_petitions(table, "u", "r03-1r")
+        self.assertEqual([(bill["number"], bill["proposer"]) for bill in bills], [("議員提出 第2号 議案", "議員提出")])
+
+    def test_開きタグのある表は変わらない(self) -> None:
+        intact = TABLE.replace("</tr>\n<td class=\"gnum\">第72号", "</tr>\n<tr>\n<td class=\"gnum\">第72号")
+        self.assertEqual(prepare_history.parse_proposals_and_petitions(intact, "u", "r04-3t")[0],
+                         prepare_history.parse_proposals_and_petitions(TABLE, "u", "r04-3t")[0])
+
+
+if __name__ == "__main__":
+    unittest.main()

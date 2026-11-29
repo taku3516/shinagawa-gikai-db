@@ -487,7 +487,13 @@ def match_bills(rows: list[TableRow], ledger: list[dict], member_marker: dict[in
     区長提出と議員提出は番号が重なることがある。議員提出は表の最後にまとまって並ぶので、
     同じ番号が両方にあるときは、種別の欄の「議員提出」より下の行を議員提出とする。
     """
-    available = {normalize_name(bill["number"]) for bill in ledger}
+    # 台帳の番号の書き方は年で違う（令和8年は「第57号」、ほかは「第57号議案」）。表の書き方にそろえて
+    # 突き合わせ、返すのは台帳の書き方（画面の議案IDと同じ形）にする
+    ledger_keys: dict[str, str] = {}
+    for bill in ledger:
+        key = normalize_name(bill["number"])
+        ledger_keys[key if key.endswith("議案") else key + "議案"] = key
+    available = set(ledger_keys)
     taken: set[str] = set()
     result: list[str] = []
     member_block = False
@@ -506,7 +512,7 @@ def match_bills(rows: list[TableRow], ledger: list[dict], member_marker: dict[in
             raise VoteTableError(f"{row.page}頁の {row.number} を議員提出として台帳に結び付けられません")
         member_block = member_block or choice == member
         taken.add(choice)
-        result.append(choice)
+        result.append(ledger_keys[choice])
     return result
 
 

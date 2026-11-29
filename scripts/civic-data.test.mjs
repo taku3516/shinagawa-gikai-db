@@ -121,8 +121,11 @@ test("自動取り込みは議員別の賛否が公開された令和元年第1�
   assert.ok(ids.includes("r01-1r"));
   assert.ok(ids.includes("r03-2t"));
   assert.ok(ids.includes("r06-4t"));
-  // 令和元年〜令和8年の45会期のうち、6会期は議案台帳の抜け・修正案と原案の2回採決のため取り込んでいない
-  assert.equal(ids.length, 39);
+  // 令和元年〜令和8年の45会期のうち、修正案と原案の2回採決がある令和2年第3回臨時会だけは取り込んでいない
+  assert.equal(ids.length, 44);
+  assert.ok(!ids.includes("r02-3r"));
+  // 議案台帳の抜けを補った会期（行の開きタグの抜け・「議　　案」の空白・「第57号」の書き方）
+  for (const id of ["r01-2t", "r03-1r", "r04-1t", "r04-3t", "r08-1r"]) assert.ok(ids.includes(id), id);
   for (const [id, session] of Object.entries(voteSessions)) {
     assert.match(session.source.url, /^https:\/\/gikai\.city\.shinagawa\.tokyo\.jp\/wp-content\/themes\/shinagawakugikai\/pdf\/[\w.-]+\.pdf$/, id);
     // 会派の略称は年によって意味が違う（令和元年の「自民」は品川区議会自民党）。正式名を会期ごとに持つ

@@ -203,6 +203,34 @@
   },
   {
     "meetingId": "r04-1t",
+    "number": "第17号 議案",
+    "proposer": "区長提出",
+    "title": "第17号 議案 品川区立家庭あんしんセンター条例の一部を改正する条例",
+    "summary": "家庭あんしんセンターにおいて行う事業を明確にする。 施行期日 令和４年４月１日",
+    "tags": [
+      "条例議案"
+    ],
+    "result": "原案可決",
+    "links": [
+      {
+        "type": "official",
+        "label": "公式の議案一覧を見る",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/r04_01t/r04_01t1"
+      },
+      {
+        "type": "official",
+        "label": "議案資料PDF",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/r04_01t_17.pdf"
+      },
+      {
+        "type": "official",
+        "label": "議案資料Word",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/document/r04_01t_17.doc"
+      }
+    ]
+  },
+  {
+    "meetingId": "r04-1t",
     "number": "第18号 議案",
     "proposer": "区長提出",
     "title": "第18号 議案 品川区立就学前乳幼児教育施設条例の一部を改正する条例",
@@ -450,6 +478,34 @@
         "type": "official",
         "label": "議案資料Word",
         "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/document/r04_01t_26.docx"
+      }
+    ]
+  },
+  {
+    "meetingId": "r04-1t",
+    "number": "第27号 議案",
+    "proposer": "区長提出",
+    "title": "第27号 議案 品川区立公園条例の一部を改正する条例",
+    "summary": "区立公園の占用料の限度額を改定する。 施行期日 令和４年４月１日",
+    "tags": [
+      "条例議案"
+    ],
+    "result": "原案可決",
+    "links": [
+      {
+        "type": "official",
+        "label": "公式の議案一覧を見る",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/r04_01t/r04_01t1"
+      },
+      {
+        "type": "official",
+        "label": "議案資料PDF",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/r04_01t_27.pdf"
+      },
+      {
+        "type": "official",
+        "label": "議案資料Word",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/document/r04_01t_27.docx"
       }
     ]
   },
@@ -1768,6 +1824,34 @@
   },
   {
     "meetingId": "r04-3t",
+    "number": "第72号 議案",
+    "proposer": "区長提出",
+    "title": "第72号 議案 職員の育児休業等に関する条例の一部を改正する条例",
+    "summary": "職員の定年引上げ等に伴い、育児休業等をすることができる職員を見直す。 施行期日 令和５年４月１日",
+    "tags": [
+      "条例議案"
+    ],
+    "result": "原案可決",
+    "links": [
+      {
+        "type": "official",
+        "label": "公式の議案一覧を見る",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/r04_03t/r04_03t1"
+      },
+      {
+        "type": "official",
+        "label": "議案資料PDF",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/r04_03t_72.pdf"
+      },
+      {
+        "type": "official",
+        "label": "議案資料Word",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/document/r04_03t_72.docx"
+      }
+    ]
+  },
+  {
+    "meetingId": "r04-3t",
     "number": "第73号 議案",
     "proposer": "区長提出",
     "title": "第73号 議案 外国の地方公共団体の機関等に派遣される職員の処遇等に関する条例の一部を改正する条例",
@@ -1796,6 +1880,34 @@
   },
   {
     "meetingId": "r04-3t",
+    "number": "第74号 議案",
+    "proposer": "区長提出",
+    "title": "第74号 議案 公益的法人等への職員の派遣等に関する条例の一部を改正する条例",
+    "summary": "職員の定年引上げ等に伴い、公益的法人等に派遣することができる職員を見直す。 施行期日 令和５年４月１日",
+    "tags": [
+      "条例議案"
+    ],
+    "result": "原案可決",
+    "links": [
+      {
+        "type": "official",
+        "label": "公式の議案一覧を見る",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/r04_03t/r04_03t1"
+      },
+      {
+        "type": "official",
+        "label": "議案資料PDF",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/r04_03t_74.pdf"
+      },
+      {
+        "type": "official",
+        "label": "議案資料Word",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/document/r04_03t_74.docx"
+      }
+    ]
+  },
+  {
+    "meetingId": "r04-3t",
     "number": "第75号 議案",
     "proposer": "区長提出",
     "title": "第75号 議案 職員の定年等に関する条例の一部を改正する条例",
@@ -1819,6 +1931,34 @@
         "type": "official",
         "label": "議案資料Word",
         "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/document/r04_03t_75.docx"
+      }
+    ]
+  },
+  {
+    "meetingId": "r04-3t",
+    "number": "第76号 議案",
+    "proposer": "区長提出",
+    "title": "第76号 議案 職員の懲戒に関する条例の一部を改正する条例",
+    "summary": "減給の計算において減給発令時に受ける給料を基礎とすることを明確化する。 施行期日 令和５年４月１日",
+    "tags": [
+      "条例議案"
+    ],
+    "result": "原案可決",
+    "links": [
+      {
+        "type": "official",
+        "label": "公式の議案一覧を見る",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/r04_03t/r04_03t1"
+      },
+      {
+        "type": "official",
+        "label": "議案資料PDF",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/r04_03t_76.pdf"
+      },
+      {
+        "type": "official",
+        "label": "議案資料Word",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/document/r04_03t_76.docx"
       }
     ]
   },
@@ -1880,6 +2020,34 @@
   },
   {
     "meetingId": "r04-3t",
+    "number": "第79号 議案",
+    "proposer": "区長提出",
+    "title": "第79号 議案 職員の給与に関する条例の一部を改正する条例",
+    "summary": "定年前再任用短時間勤務職員に係る基準給料月額を定めるほか、６０歳に達した職員に係る給与の算定方法等を改める。 施行期日 令和５年４月１日",
+    "tags": [
+      "条例議案"
+    ],
+    "result": "原案可決",
+    "links": [
+      {
+        "type": "official",
+        "label": "公式の議案一覧を見る",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/r04_03t/r04_03t1"
+      },
+      {
+        "type": "official",
+        "label": "議案資料PDF",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/r04_03t_79.pdf"
+      },
+      {
+        "type": "official",
+        "label": "議案資料Word",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/document/r04_03t_79.docx"
+      }
+    ]
+  },
+  {
+    "meetingId": "r04-3t",
     "number": "第80号 議案",
     "proposer": "区長提出",
     "title": "第80号 議案 職員の退職手当に関する条例の一部を改正する条例",
@@ -1936,6 +2104,34 @@
   },
   {
     "meetingId": "r04-3t",
+    "number": "第82号 議案",
+    "proposer": "区長提出",
+    "title": "第82号 議案 品川区子どもの医療費の助成に関する条例の一部を改正する条例",
+    "summary": "子育て支援のさらなる充実を図るため、高校生に係る助成の範囲を拡大し、外来に係る医療費を助成の対象とする。 〔改正前〕 ０歳から１８歳まで（高校生は入院に係る医療費に限る。） 〔改正後〕 ０歳から１８歳まで 施行期日 令和５年４月１日",
+    "tags": [
+      "条例議案"
+    ],
+    "result": "原案可決",
+    "links": [
+      {
+        "type": "official",
+        "label": "公式の議案一覧を見る",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/r04_03t/r04_03t1"
+      },
+      {
+        "type": "official",
+        "label": "議案資料PDF",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/r04_03t_82.pdf"
+      },
+      {
+        "type": "official",
+        "label": "議案資料Word",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/document/r04_03t_82.docx"
+      }
+    ]
+  },
+  {
+    "meetingId": "r04-3t",
     "number": "第83号 議案",
     "proposer": "区長提出",
     "title": "第83号 議案 品川区立知的障害者グループホーム条例の一部を改正する条例",
@@ -1964,6 +2160,34 @@
   },
   {
     "meetingId": "r04-3t",
+    "number": "第84号 議案",
+    "proposer": "区長提出",
+    "title": "第84号 議案 品川区立高齢者多世代交流支援施設条例の一部を改正する条例",
+    "summary": "新たな高齢者多世代交流支援施設を設置する。 〔名 称〕 品川区立北品川高齢者多世代交流支援施設 〔所在地〕 品川区北品川一丁目２９番１２号 〔設ける施設〕 ⑴ レクリエーション室 ⑵ コミュニティ室 ⑶ スタジオ ⑷ 浴室 ⑸ 健康増進室 施行期日 令和６年４月１日",
+    "tags": [
+      "条例議案"
+    ],
+    "result": "原案可決",
+    "links": [
+      {
+        "type": "official",
+        "label": "公式の議案一覧を見る",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/r04_03t/r04_03t1"
+      },
+      {
+        "type": "official",
+        "label": "議案資料PDF",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/r04_03t_84.pdf"
+      },
+      {
+        "type": "official",
+        "label": "議案資料Word",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/document/r04_03t_84.docx"
+      }
+    ]
+  },
+  {
+    "meetingId": "r04-3t",
     "number": "第85号 議案",
     "proposer": "区長提出",
     "title": "第85号 議案 品川区立学校の学校医、学校歯科医および学校薬剤師の公務災害補償に関する条例の一部を改正する条例",
@@ -1987,6 +2211,34 @@
         "type": "official",
         "label": "議案資料Word",
         "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/document/r04_03t_85.docx"
+      }
+    ]
+  },
+  {
+    "meetingId": "r04-3t",
+    "number": "第86号 議案",
+    "proposer": "区長提出",
+    "title": "第86号 議案 学校教育職員の勤務時間、休日、休暇等に関する条例の一部を改正する条例",
+    "summary": "定年前再任用短時間勤務職員の勤務時間、休日、休暇等を定める。 施行期日 令和５年４月１日",
+    "tags": [
+      "条例議案"
+    ],
+    "result": "原案可決",
+    "links": [
+      {
+        "type": "official",
+        "label": "公式の議案一覧を見る",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/r04_03t/r04_03t1"
+      },
+      {
+        "type": "official",
+        "label": "議案資料PDF",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/r04_03t_86.pdf"
+      },
+      {
+        "type": "official",
+        "label": "議案資料Word",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/document/r04_03t_86.docx"
       }
     ]
   },
@@ -2043,6 +2295,34 @@
         "type": "official",
         "label": "議案資料Word",
         "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/document/r04_03t_88.docx"
+      }
+    ]
+  },
+  {
+    "meetingId": "r04-3t",
+    "number": "第89号 議案",
+    "proposer": "区長提出",
+    "title": "第89号 議案 学校教育職員の旅費に関する条例の一部を改正する条例",
+    "summary": "定年前再任用短時間勤務職員の旅費を定める。 施行期日 令和５年４月１日",
+    "tags": [
+      "条例議案"
+    ],
+    "result": "原案可決",
+    "links": [
+      {
+        "type": "official",
+        "label": "公式の議案一覧を見る",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/r04_03t/r04_03t1"
+      },
+      {
+        "type": "official",
+        "label": "議案資料PDF",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/r04_03t_89.pdf"
+      },
+      {
+        "type": "official",
+        "label": "議案資料Word",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/document/r04_03t_89.doc"
       }
     ]
   },

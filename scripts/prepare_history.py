@@ -118,8 +118,20 @@ def fetch_first(urls: Iterable[str], refresh: bool = False) -> tuple[str, str]:
     raise last_error or RuntimeError("取得候補URLがありません")
 
 
+MISSING_ROW_START = re.compile(r"(</tr>\s*)(<td\b)", re.I)
+
+
+def restore_row_starts(raw_html: str) -> str:
+    """行の閉じタグ </tr> の直後にいきなり <td> が来る箇所に、抜けた <tr> を補う。
+
+    公式の議案一覧には行の開きタグが抜けた表がある（令和元年第2回・令和4年第1回・第3回など）。
+    ブラウザは行を補って表示するが html.parser は補わず、その行の議案を落としていた。
+    """
+    return MISSING_ROW_START.sub(r"\1<tr>\2", raw_html)
+
+
 def clean_soup(raw_html: str) -> BeautifulSoup:
-    soup = BeautifulSoup(raw_html, "html.parser")
+    soup = BeautifulSoup(restore_row_starts(raw_html), "html.parser")
     for node in soup.find_all(string=lambda value: isinstance(value, Comment)):
         node.extract()
     return soup
@@ -223,7 +235,8 @@ def parse_proposals_and_petitions(raw_html: str, page_url: str, meeting_id: str)
                 continue
 
             if has_number_column:
-                number = compact(cells[0].get_text(" ", strip=True))
+                # 「議　　案」のように議と案の間に空白を入れた年がある（令和3年第1回臨時会）
+                number = re.sub(r"議\s+案", "議案", compact(cells[0].get_text(" ", strip=True)))
                 if "議案" not in number:
                     continue
                 title_cell, summary_index = cells[1], 2

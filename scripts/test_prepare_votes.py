@@ -147,6 +147,12 @@ class MatchTest(unittest.TestCase):
         rows = [self.row("第1号議案"), self.row("第2号議案"), self.row("第1号議案")]
         self.assertEqual(pv.match_bills(rows, self.ledger, {}), ["第1号議案", "第2号議案", "議員提出第1号議案"])
 
+    def test_ledger_numbers_without_the_word_bill_still_match(self) -> None:
+        # 令和8年の台帳は「第57号」と書く。表決のIDは台帳の書き方（画面の議案IDと同じ）にする
+        ledger = [{"number": "第57号"}, {"number": "第56号"}]
+        rows = [self.row("第56号議案"), self.row("第57号議案")]
+        self.assertEqual(pv.match_bills(rows, ledger, {}), ["第56号", "第57号"])
+
     def test_number_missing_from_the_ledger_is_an_error(self) -> None:
         with self.assertRaises(pv.VoteTableError):
             pv.match_bills([self.row("第9号議案")], self.ledger, {})
