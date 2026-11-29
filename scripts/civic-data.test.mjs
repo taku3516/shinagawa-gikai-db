@@ -329,6 +329,30 @@ test("平成14年の取り下げ承認を元の受理番号と当日の会議録
   }
 });
 
+test("平成13・14年の臨時会の議案6件を会期と正式会議録に結び付ける", () => {
+  load("data/h13.js");
+  load("data/h14.js");
+  const bills = civic.bills();
+  for (const [meetingId, date, source, expected] of [
+    ["h13-1r", "2001-05-25", 696, [["第59号議案", "同意"], ["第60号議案", "同意"]]],
+    ["h14-1r", "2002-05-31", 698, [
+      ["第34号議案", "承認"], ["議員提出第3号議案", "原案可決"], ["第35号議案", "同意"], ["第36号議案", "同意"]
+    ]]
+  ]) {
+    const rows = bills.filter(bill => bill.meetingId === meetingId);
+    assert.deepEqual(Array.from(rows, bill => [bill.number, bill.result]), expected);
+    for (const bill of rows) {
+      assert.equal(bill.meeting.type, "臨時会");
+      assert.equal(bill.introducedOn, date, bill.id);
+      assert.equal(bill.voteDate, date, bill.id);
+      assert.equal(bill.referral, "本会議で直ちに採決", bill.id);
+      assert.ok(bill.links.some(link => link.url.endsWith(`Id=${source}#one`)), bill.id);
+    }
+  }
+  const audit = bills.filter(bill => ["h13-1r", "h14-1r"].includes(bill.meetingId) && bill.result === "同意");
+  assert.equal(new Set(audit.map(bill => bill.id)).size, 4);
+});
+
 test("提出前の案文審議日を議案の提出日として表示しない", async () => {
   const url = new URLSearchParams({ id: "r07-3t:議員提出第4号議案" });
   const page = createContext({ window: {}, location: { search: "?" + url }, document: {}, URLSearchParams });

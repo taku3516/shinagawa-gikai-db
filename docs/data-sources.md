@@ -5,6 +5,8 @@
 | 資料 | 取り込んだ範囲 |
 | --- | --- |
 | [令和8年第4回定例会の日程](https://gikai.city.shinagawa.tokyo.jp/schedule/20843.html) | 会期と日程。予定として表示 |
+| [平成13年第1回臨時会 5月25日会議録](https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=696#one) | 追加日程第5・6。第59・60号の監査委員選任に同意 |
+| [平成14年第1回臨時会 5月31日会議録](https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=698#one)、[第2回定例会 6月28日会議録](https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=32#one) | 日程第2と追加日程第1〜3。専決処分の承認、会議規則の改正、監査委員の選任同意2件。会議規則改正の目的は6月28日の議員派遣議案の提案説明で確認 |
 | [令和7年第1回定例会 議案と各議員の賛否の状況](https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/r07_01t_s.pdf#page=1) | 1頁の第10号から第30号まで。PDF座標の列を画像に照合し、39列を名簿IDへ紐付けた |
 | [令和7年第3回定例会 提出議案等](https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/r07_03t/r07_03t1)、[9月19日会議録](https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=7203#one)、[9月30日会議録](https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=7205#one)、[10月23日会議録](https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=7207#one) | 第101〜120号と議員提出第4号の上程・付託・審査・表決。9月19日の日程第6〜25、9月30日の日程第1〜3、10月23日の委員長報告・追加日程第1を照合。委員会審査は各案件の時系列から委員会会議録へ案内 |
 | [平成13年第2回定例会 6月29日会議録](https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=4#one)、[7月13日会議録](https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=6#one) | 6月29日の日程第2〜8と追加日程第1、7月13日の日程第1〜11から、議案10件の上程・付託・採決と請願・陳情3件の取り下げ承認を採録。日程第12の請願・陳情の審査結果は、別紙の審査結果報告書を確認できていないため保留 |

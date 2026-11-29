@@ -6,9 +6,42 @@ window.SHINAGAWA_DB.years["h13"] = {
   "updatedAt": "2026-11-29",
   "yearSummary": {
     "title": "平成13年（2001年）の本会議",
-    "text": "会議録検索システムの収録は平成13年5月以降のため、第2回定例会からの掲載です。この年は公式サイトに質問者ページが無いため、正式会議録の本文から質問者と発言項目を機械抽出しています。正確な内容は各リンク先の会議録原文を確認してください。"
+    "text": "会議録検索システムの収録は平成13年5月以降で、第1回臨時会と第2〜4回定例会を掲載しています。この年は公式サイトに質問者ページが無いため、正式会議録の本文から質問者と発言項目を機械抽出しています。正確な内容は各リンク先の会議録原文を確認してください。"
   },
   "meetings": [
+    {
+      "id": "h13-1r",
+      "monthLabel": "5月",
+      "name": "平成13年第1回臨時会",
+      "type": "臨時会",
+      "summary": "5月25日に開かれた臨時会の議案2件を掲載しています。",
+      "detailTitle": "平成13年第1回臨時会の詳細",
+      "detailLead": "5月25日の正式会議録から、議案2件の上程と採決を確認できます。",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "公式の本会議会議録を読む",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=696#one"
+        }
+      ],
+      "events": [
+        {
+          "date": "5月25日",
+          "title": "本会議",
+          "description": "会期を1日とし、議案を上程・採決しました。",
+          "links": [
+            {
+              "type": "minutes",
+              "label": "公式の本会議会議録を読む",
+              "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=696#one"
+            }
+          ]
+        }
+      ],
+      "billsSection": {
+        "lead": "正式会議録から議案2件を収録しています。"
+      }
+    },
     {
       "id": "h13-2t",
       "monthLabel": "6月〜7月",
@@ -188,6 +221,48 @@ window.SHINAGAWA_DB.years["h13"] = {
     }
   ],
   "bills": [
+    {
+      "meetingId": "h13-1r",
+      "number": "第59号議案",
+      "proposer": "区長提出",
+      "title": "監査委員の選任同意について",
+      "summary": "監査委員の辞職に伴い、原雅美議員を後任に選任することについて議会の同意を求める。",
+      "tags": [
+        "人事"
+      ],
+      "result": "同意",
+      "introducedOn": "2001-05-25",
+      "referral": "本会議で直ちに採決",
+      "voteDate": "2001-05-25",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "5月25日の本会議会議録（追加日程第5）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=696#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h13-1r",
+      "number": "第60号議案",
+      "proposer": "区長提出",
+      "title": "監査委員の選任同意について",
+      "summary": "監査委員の辞職に伴い、高星正利議員を後任に選任することについて議会の同意を求める。",
+      "tags": [
+        "人事"
+      ],
+      "result": "同意",
+      "introducedOn": "2001-05-25",
+      "referral": "本会議で直ちに採決",
+      "voteDate": "2001-05-25",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "5月25日の本会議会議録（追加日程第6）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=696#one"
+        }
+      ]
+    },
     {
       "meetingId": "h13-2t",
       "number": "第61号議案",

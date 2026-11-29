@@ -113,6 +113,39 @@ window.SHINAGAWA_DB.years["h14"] = {
       }
     },
     {
+      "id": "h14-1r",
+      "monthLabel": "5月",
+      "name": "平成14年第1回臨時会",
+      "type": "臨時会",
+      "summary": "5月31日に開かれた臨時会の議案4件を掲載しています。",
+      "detailTitle": "平成14年第1回臨時会の詳細",
+      "detailLead": "5月31日の正式会議録から、議案4件の上程と採決を確認できます。",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "公式の本会議会議録を読む",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=698#one"
+        }
+      ],
+      "events": [
+        {
+          "date": "5月31日",
+          "title": "本会議",
+          "description": "会期を1日とし、議案を上程・採決しました。",
+          "links": [
+            {
+              "type": "minutes",
+              "label": "公式の本会議会議録を読む",
+              "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=698#one"
+            }
+          ]
+        }
+      ],
+      "billsSection": {
+        "lead": "正式会議録から議案4件を収録しています。"
+      }
+    },
+    {
       "id": "h14-2t",
       "monthLabel": "6月〜7月",
       "name": "平成14年第2回定例会",
@@ -1207,6 +1240,95 @@ window.SHINAGAWA_DB.years["h14"] = {
           "type": "minutes",
           "label": "3月28日の本会議会議録（上程・採決）",
           "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=28#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h14-1r",
+      "number": "第34号議案",
+      "proposer": "区長提出",
+      "title": "専決処分の承認を求めることについて",
+      "summary": "区民税の均等割の非課税限度額を算定する際、扶養親族などがいる場合の加算額を19万円から24万円に引き上げた専決処分について承認を求める。",
+      "tags": [
+        "専決処分"
+      ],
+      "result": "承認",
+      "introducedOn": "2002-05-31",
+      "referral": "本会議で直ちに採決",
+      "voteDate": "2002-05-31",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "5月31日の本会議会議録（日程第2）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=698#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h14-1r",
+      "number": "議員提出第3号議案",
+      "proposer": "議員提出",
+      "title": "品川区議会会議規則の一部を改正する規則について",
+      "summary": "地方自治法の改正に伴い、議員派遣の手続などを定める。",
+      "tags": [
+        "規則"
+      ],
+      "result": "原案可決",
+      "introducedOn": "2002-05-31",
+      "referral": "本会議で直ちに採決",
+      "voteDate": "2002-05-31",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "5月31日の本会議会議録（追加日程第1）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=698#one"
+        },
+        {
+          "type": "minutes",
+          "label": "6月28日の本会議会議録（議員派遣議案の提案説明）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=32#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h14-1r",
+      "number": "第35号議案",
+      "proposer": "区長提出",
+      "title": "監査委員の選任同意について",
+      "summary": "監査委員の辞職に伴い、築舘武雄議員を後任に選任することについて議会の同意を求める。",
+      "tags": [
+        "人事"
+      ],
+      "result": "同意",
+      "introducedOn": "2002-05-31",
+      "referral": "本会議で直ちに採決",
+      "voteDate": "2002-05-31",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "5月31日の本会議会議録（追加日程第2）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=698#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h14-1r",
+      "number": "第36号議案",
+      "proposer": "区長提出",
+      "title": "監査委員の選任同意について",
+      "summary": "監査委員の辞職に伴い、本田義一議員を後任に選任することについて議会の同意を求める。",
+      "tags": [
+        "人事"
+      ],
+      "result": "同意",
+      "introducedOn": "2002-05-31",
+      "referral": "本会議で直ちに採決",
+      "voteDate": "2002-05-31",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "5月31日の本会議会議録（追加日程第3）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=698#one"
         }
       ]
     },
