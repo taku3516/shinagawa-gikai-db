@@ -37,6 +37,8 @@ ZEN_DIGITS = str.maketrans("０１２３４５６７８９", "0123456789")
 
 # 受理番号（例: 令和5年 陳情第31号 / 平成30年請願第1号 / 令和2年陳情第48-2号）
 NUMBER_RE = re.compile(r"^(平成|令和)(元|\d{1,2})年(請願|陳情)第(\d{1,3})(?:-(\d{1,2}))?号$")
+# 平成の会期資料には「14年 請願第23号」のように元号を省いた番号がある。
+HEISEI_SHORT_NUMBER_RE = re.compile(r"^(\d{1,2})年(請願|陳情)第(\d{1,3})(?:-(\d{1,2}))?号$")
 # 元号年が欠けた番号（例: 陳情第5号）。年データの取り込み時に列がずれた行で現れる。
 BARE_NUMBER_RE = re.compile(r"^(請願|陳情)第(\d{1,3})(?:-(\d{1,2}))?号$")
 # 元号年だけの値（例: 令和元年）
@@ -112,13 +114,23 @@ def load_committee_sessions(year_id: str) -> list[dict]:
     return sessions
 
 
-def parse_number(value: str):
+def parse_number(value: str, year_id: str) -> tuple[str, int, str, int, str | None] | None:
     """受理番号を (元号, 年, 種別, 番号, 枝番) に分解する。読めなければ None。"""
-    match = NUMBER_RE.match(compact(value))
-    if not match:
-        return None
-    era, year_text, kind, number, branch = match.groups()
-    return era, 1 if year_text == "元" else int(year_text), kind, int(number), branch
+    normalized = compact(value).replace("－", "-")
+    match = NUMBER_RE.fullmatch(normalized)
+    if match:
+        era, year_text, kind, number, branch = match.groups()
+        return era, 1 if year_text == "元" else int(year_text), kind, int(number), branch
+
+    # 略記の数字は受理年。継続審査では会議が開かれた年と異なる。
+    meeting_year = re.fullmatch(r"h(\d{2})", year_id)
+    short = HEISEI_SHORT_NUMBER_RE.fullmatch(normalized)
+    if meeting_year and short:
+        year_text, kind, number, branch = short.groups()
+        accepted_year = int(year_text)
+        if 1 <= accepted_year <= int(meeting_year[1]):
+            return "平成", accepted_year, kind, int(number), branch
+    return None
 
 
 def era_label(era: str, year_number: int) -> str:
@@ -174,14 +186,14 @@ def normalize_records(meta: dict, year: dict) -> tuple[list[dict], list[dict]]:
     readable_titles = {
         (raw.get("meetingId") or "", title_key(raw.get("title") or ""))
         for raw in year.get("petitions") or []
-        if parse_number(raw.get("number") or "")
+        if parse_number(raw.get("number") or "", meta["id"])
     }
 
     for raw in year.get("petitions") or []:
         raw_number = raw.get("number") or ""
         raw_result = raw.get("result") or ""
         title = (raw.get("title") or "").strip()
-        parsed = parse_number(raw_number)
+        parsed = parse_number(raw_number, meta["id"])
         result = raw_result.strip()
         number_note = ""
 
@@ -502,7 +514,7 @@ def build_items(records: list[dict], references: list[dict], official: list[dict
         if count:
             item["id"] = f"{base_id}-{count + 1}"
 
-    # 公式ページにしかない案件（年データが平成30年からのため、平成27〜29年など）を足す
+    # 会期別の年データに審査経過がなく、公式ページの一覧にある案件を足す
     known_keys = set(grouped.keys())
     for item in official:
         key = petition_key(item["era"], item["eraYear"], item["kind"], item["number"], item["branch"])
@@ -629,7 +641,7 @@ def ledger_markdown(summary: dict, items: list[dict], meetings: dict, dropped: l
         "# 請願・陳情データの収録状況",
         "",
         "`scripts/prepare_petitions.py` が `data/petitions.js` を生成したときの記録です。",
-        "外部サイトへは接続せず、リポジトリ内の年データと委員会データだけを読んでいます。",
+        "リポジトリ内の年データ、委員会データ、公式の審議状況から取得済みの一覧を使っています。",
         "",
         f"- 生成日: {summary['generatedAt']}",
         f"- 収録案件数: {summary['itemCount']}件（延べ審査 {summary['recordCount']}件）",
@@ -683,14 +695,10 @@ def ledger_markdown(summary: dict, items: list[dict], meetings: dict, dropped: l
         "",
         "## 残っている作業（公式サイトへ接続できる環境で実施）",
         "",
-        "このスクリプトはリポジトリ内のデータだけを読むため、公式ページにしかない項目は入っていません。",
-        "次の作業には、品川区議会公式サイトへ到達できる環境（ネットワークを許可した環境）が必要です。",
-        "",
         "| 残作業 | 参照先 |",
         "|---|---|",
-        "| 提出者・受理日・付託委員会の取り込み | https://gikai.city.shinagawa.tokyo.jp/katsudou/petition |",
-        "| 平成30年・令和元年の議決結果の補完（上記「受理年が未確定の案件」と結果未収録分） | 各定例会の公式ページ |",
-        "| 平成13〜29年の請願・陳情の収集 | `scripts/build_heisei_year.py`（[実装準備・監査手順](history-expansion.md)） |",
+        "| 受理日・付託委員会の不足分を照合 | https://gikai.city.shinagawa.tokyo.jp/katsudou/petition |",
+        "| 議決結果が未収録の案件と、年データで審査経過を確認できない会期の照合 | 各定例会の公式資料と正式会議録 |",
         "",
         "必要なドメイン: `gikai.city.shinagawa.tokyo.jp` / `kaigiroku.city.shinagawa.tokyo.jp`",
         "",

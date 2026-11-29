@@ -390,7 +390,7 @@
     function historyHtml(item) {
       if (!item.history.length) {
         return `<p class="petition__meta">この案件は公式の請願・陳情ページから収録しています。
-          定例会ごとの審査経過は、会議録ページの年データが平成30年からのため収録していません。
+          この案件の定例会ごとの審査経過は未収録です。
           上の受理年月日・付託年月日・議決結果は公式ページの掲載内容です。</p>`;
       }
       return `<div class="timeline">${item.history.map((entry) => {
