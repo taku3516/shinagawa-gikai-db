@@ -11,6 +11,15 @@ load("data/site.js");
 load("civic-data.js");
 const { SHINAGAWA_DB: db, SHINAGAWA_CIVIC: civic } = context.window;
 
+test("選挙収支報告書の閲覧先は候補者別の資料がなくても表示する", () => {
+  const html = readFileSync(new URL("../senkyo-shushi.html", import.meta.url), "utf8");
+  const guide = html.match(/<aside id="report-access"[^>]*>([\s\S]*?)<\/aside>/)?.[1] || "";
+  assert.match(guide, /区役所の掲示板/);
+  assert.match(guide, /選挙運動費用収支報告書閲覧請求書（第32号様式の2）/);
+  assert.match(guide, /href="https:\/\/www\.city\.shinagawa\.tokyo\.jp\/reiki\/H412925500006\/H412925500006_j\.html"/);
+  assert.match(guide, /href="https:\/\/www\.city\.shinagawa\.tokyo\.jp\/contacts\/1004817\.html"/);
+});
+
 test("年別データと詳細リンクで議案の識別子が一致する", () => {
   const ids = new Set();
   for (const year of db.site.years.filter(year => year.available)) {
@@ -146,6 +155,19 @@ test("2025年分の政治資金報告書は団体ごとに公式PDFと掲載元�
   const party = organizations.find(org => org.id === "party-01");
   assert.equal(party.reports[0].year, "2025年分");
   assert.equal(party.reports[1].year, "2024年分");
+});
+
+test("解散分で確認した5団体に東京都の公式掲載元をひも付ける", () => {
+  load("data/seijishikin.js");
+  const { organizations, sources } = context.window.SHINAGAWA_SEIJISHIKIN;
+  const matches = organizations.filter(org => org.dissolvedReportSource);
+  assert.deepEqual(Array.from(matches, org => org.id), [
+    "party-02", "party-08", "other-010", "other-076", "other-080"
+  ]);
+  for (const org of matches) {
+    assert.ok(org.dissolvedReportSource.startsWith(sources.dissolvedTokyoReports.url + "/"), org.id);
+    assert.ok(!org.reports.some(report => report.year === "2025年分"), org.id);
+  }
 });
 
 test("公式資料と結び付けた議案・事業IDが台帳に存在する", () => {
