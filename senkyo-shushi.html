@@ -103,9 +103,13 @@
           </article>
         </div>
 
-        <aside class="source-guide" aria-labelledby="source-title">
-          <h2 id="source-title">公式資料の確認先</h2>
-          <p>候補者別の資料は、公式の公表ページと資料名を確認したものから追加します。PDFのURLを推測して掲載することはしません。</p>
+        <aside id="report-access" class="source-guide" aria-labelledby="source-title">
+          <h2 id="source-title">品川区長選・区議選の報告書を確認する</h2>
+          <p>要旨は品川区役所の掲示板で告示されます。報告書の閲覧は、選挙運動費用収支報告書閲覧請求書（第32号様式の2）を品川区選挙管理委員会に提出します。対象の選挙と執行日を伝え、閲覧できる資料・場所・時間を事務局にご確認ください。</p>
+          <div class="source-links">
+            <a class="source-link" href="https://www.city.shinagawa.tokyo.jp/contacts/1004817.html" target="_blank" rel="noopener">品川区選挙管理委員会事務局 ↗</a>
+            <a class="source-link" href="https://www.city.shinagawa.tokyo.jp/reiki/H412925500006/H412925500006_j.html" target="_blank" rel="noopener">品川区選挙執行規程（第3条・第93〜95条） ↗</a>
+          </div>
           <div id="source-links" class="source-links"></div>
         </aside>
 
@@ -223,7 +227,7 @@
         });
         elements.root.innerHTML = reports.length
           ? reports.map(reportHtml).join("")
-          : `<div class="empty"><strong>${query ? `「${esc(elements.search.value.trim())}」の登録資料はまだありません` : "候補者別の資料は現在登録準備中です"}</strong>公式の公表ページと資料名を確認できたものから追加します。<br /><a href="senkyo.html${elements.search.value.trim() ? `?q=${encodeURIComponent(elements.search.value.trim())}` : ""}">選挙結果を見る</a><a href="giin.html${elements.search.value.trim() ? `?q=${encodeURIComponent(elements.search.value.trim())}` : ""}">政治家名簿を見る</a></div>`;
+          : `<div class="empty"><strong>${query ? `「${esc(elements.search.value.trim())}」の登録資料はまだありません` : "候補者別の資料は現在登録準備中です"}</strong><a href="#report-access">区長選・区議選の報告書の閲覧方法を見る</a><a href="senkyo.html${elements.search.value.trim() ? `?q=${encodeURIComponent(elements.search.value.trim())}` : ""}">選挙結果を見る</a><a href="giin.html${elements.search.value.trim() ? `?q=${encodeURIComponent(elements.search.value.trim())}` : ""}">政治家名簿を見る</a></div>`;
         elements.resultStatus.textContent = `${reports.length}件を表示（登録済み${data.reports.length}件）`;
         const nextParams = new URLSearchParams();
         if (elements.search.value.trim()) nextParams.set("q", elements.search.value.trim());
