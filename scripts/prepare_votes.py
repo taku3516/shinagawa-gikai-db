@@ -21,8 +21,9 @@ PDFの作り方は年によって違う。反対が「×」でなく「✕」（
   python3 scripts/prepare_votes.py --report     # 読み取りと検査の結果だけを表示する
   python3 scripts/prepare_votes.py --write      # 検査に通った会期を data/votes.js に書く
 
-PDFの読み取りに pdfminer.six を使う（手元で実行する取り込み用。CIでは生成済みの
-data/votes.js をテストする）。
+PDFの読み取りは標準ライブラリだけの scripts/pdf_text.py で行う（AGENTS.md の規約）。
+縦書き（Identity-V）・TrueType・オブジェクトストリーム・罫線に対応し、45会期のPDFで
+pdfminer.six と同じ文字・図形の箱になることを確かめてある。
 """
 
 from __future__ import annotations
@@ -123,31 +124,20 @@ class Page:
 
 
 def read_pdf(path: Path) -> list[Page]:
-    """PDFの各頁から文字と横の罫線を取り出す。"""
+    """PDFの各頁から文字と横の罫線を取り出す（標準ライブラリだけの pdf_text.py で読む）。"""
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import pdf_text  # 同じ scripts/ にある標準ライブラリだけのPDF読み取り
+
     try:
-        from pdfminer.high_level import extract_pages
-        from pdfminer.layout import LTChar, LTCurve, LTLine, LTRect
-    except ImportError as error:  # 取り込みは手元で実行する。CIでは呼ばない
-        raise SystemExit("pdfminer.six が必要です: pip install pdfminer.six") from error
-
-    def walk(layout):
-        for element in layout:
-            if isinstance(element, (LTChar, LTRect, LTLine, LTCurve)):
-                yield element
-            elif hasattr(element, "__iter__"):
-                yield from walk(element)
-
+        doc = pdf_text.Document(path.read_bytes())
+        contents = [pdf_text.page_content(doc, page) for page in doc.pages()]
+    except pdf_text.PdfError as error:
+        raise VoteTableError(f"PDFを読めません: {error}") from error
     pages: list[Page] = []
-    for layout in extract_pages(str(path)):
-        glyphs: list[Glyph] = []
-        rules: list[Rule] = []
-        for element in walk(layout):
-            if isinstance(element, LTChar):
-                text = element.get_text()
-                if text.strip():
-                    glyphs.append(Glyph(text, element.x0, element.y0, element.x1, element.y1))
-            elif element.height < 1.5 and element.width > 20:
-                rules.append(Rule(element.x0, element.x1, (element.y0 + element.y1) / 2))
+    for content in contents:
+        glyphs = [Glyph(g.text, g.x0, g.y0, g.x1, g.y1) for g in content.glyphs if g.text.strip()]
+        rules = [Rule(s.x0, s.x1, (s.y0 + s.y1) / 2) for s in content.shapes
+                 if s.y1 - s.y0 < 1.5 and s.x1 - s.x0 > 20]
         pages.append(Page(glyphs, rules))
     return pages
 
@@ -664,7 +654,11 @@ OUTPUT_LINE = re.compile(r'^  add\("(r\d\d-\d[tr])", (\{.*\})\);$')
 
 def session_line(session: Session) -> str:
     """1会期分の行。共通の記号列を1本持ち、違う行だけ記号を書く。"""
-    common = max({row[2] for row in session.rows}, key=lambda symbols: sum(r[2] == symbols for r in session.rows))
+    # いちばん多い記号列。同じ数なら表で先に出るものにする（実行ごとに出力が変わらないように）
+    counts: dict[str, int] = {}
+    for _, _, symbols in session.rows:
+        counts[symbols] = counts.get(symbols, 0) + 1
+    common = max(counts, key=lambda symbols: counts[symbols])
     payload = {
         "name": session.name, "file": session.file, "checkedAt": session.checked_at,
         "groups": [[group, " ".join(members)] for group, members in session.groups],

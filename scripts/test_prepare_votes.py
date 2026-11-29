@@ -189,6 +189,12 @@ class OutputTest(unittest.TestCase):
         with self.assertRaises(pv.VoteTableError):
             pv.merge_output(pv.render([self.session("r01-1r")]), [])
 
+    def test_common_marks_are_chosen_the_same_way_every_run(self) -> None:
+        # 出現回数が同じ記号列が2つあるときは、表で先に出るほうを共通の記号列にする
+        session = pv.Session("r01-1r", "会期", "a.pdf", "2026-11-29", [("自民", ["a", "b", "c"])], {"自民": "自民党"},
+                             [("第1号議案", 1, "×長〇"), ("第2号議案", 1, "〇長〇")], [])
+        self.assertIn('"common":"×長〇"', pv.session_line(session))
+
     def test_first_run_without_existing_file(self) -> None:
         self.assertEqual(sorted(pv.parse_output(pv.merge_output("", [self.session("r01-1r")]))), ["r01-1r"])
 
