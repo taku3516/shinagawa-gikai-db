@@ -222,9 +222,64 @@ window.SHINAGAWA_CIVIC_SOURCES = {
       points: "品川区の全域を所管する児童相談所を北品川三丁目に設置する。",
       impact: "東京都から相談事務が移管され、品川区児童相談所が子どもに関する相談を受け付ける。",
       affected: "原則として18歳未満の子どもとその家庭。",
-      timeline: [{ date: "2023-11-22", label: "区長が議案を提出", url: ordinance.url }],
+      timeline: [{ stage: "提出", date: "2023-11-22", label: "区長が議案を提出", url: ordinance.url }],
       related: [{ label: "児童相談所の事業ごとの記録", url: "jigyo.html?id=child-guidance-center" }, implementation]
     }
+  };
+
+  /** @param {number} documentId @returns {string} */
+  const minutesUrl = documentId => `https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=${documentId}#one`;
+  const septemberPlenary = minutesUrl(7203);
+  const septemberVote = minutesUrl(7205);
+  const octoberVote = minutesUrl(7207);
+  const introduced = { stage: "上程", date: "2025-09-19", label: "本会議で上程", url: septemberPlenary };
+  const octoberDecision = { stage: "表決", date: "2025-10-23", label: "本会議で原案可決", url: octoberVote };
+
+  // 9月19日の議事日程第6〜24と、9月30日・10月23日の委員長報告を照合した。
+  const committeeBills = [
+    ["総務委員会", 7185, [102, 103, 107, 108, 109], octoberDecision],
+    ["総務委員会", 7185, [110, 111, 112],
+      { stage: "表決", date: "2025-09-30", label: "本会議で原案可決", url: septemberVote }],
+    ["区民委員会", 7165, [104], octoberDecision],
+    ["建設委員会", 7209, [105], octoberDecision],
+    ["文教委員会", 7161, [106], octoberDecision],
+    ["厚生委員会", 7163, [113, 114, 115, 116, 117, 118, 119, 120], octoberDecision]
+  ];
+  for (const [committee, documentId, bills, vote] of committeeBills) {
+    for (const number of bills) {
+      civic.billDetails[`r07-3t:第${number}号議案`] = {
+        timeline: [
+          introduced,
+          { stage: "委員会付託", date: "2025-09-19", label: `${committee}へ付託`, url: septemberPlenary },
+          { stage: "審査", date: "2025-09-22", label: `${committee}で審査・採決`, url: minutesUrl(documentId) },
+          vote
+        ]
+      };
+    }
+  }
+
+  // 議事日程第25。10月23日の各委員長報告で所管別審査と総合審査を確認した。
+  civic.billDetails["r07-3t:第101号議案"] = {
+    timeline: [
+      introduced,
+      { stage: "委員会付託", date: "2025-09-19", label: "所管の常任委員会・総務委員会へ付託", url: septemberPlenary },
+      { stage: "審査", date: "2025-09-22", label: "区民委員会で所管分を審査・採決", url: minutesUrl(7165) },
+      { stage: "審査", date: "2025-09-22", label: "厚生委員会で所管分を審査・採決", url: minutesUrl(7163) },
+      { stage: "審査", date: "2025-09-22", label: "文教委員会で所管分を審査・採決", url: minutesUrl(7161) },
+      { stage: "審査", date: "2025-09-24", label: "総務委員会で総合審査・採決", url: minutesUrl(7187) },
+      octoberDecision
+    ]
+  };
+
+  // 10月23日の追加議事日程第1。提出前の案文審議と、議案の委員会付託を区別する。
+  civic.billDetails["r07-3t:議員提出第4号議案"] = {
+    referral: "本会議で直ちに採決",
+    committeeResult: "提出後の委員会審査なし",
+    timeline: [
+      { date: "2025-09-24", label: "総務委員会で提出前の意見書案文を審議", url: minutesUrl(7187) },
+      { stage: "上程", date: "2025-10-23", label: "本会議の議事日程に追加・上程", url: octoberVote },
+      octoberDecision
+    ]
   };
   const taxPetitionOutcome = [{
     stage: "議会からの意見書", date: "2025-10-23",

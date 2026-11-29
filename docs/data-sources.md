@@ -6,6 +6,7 @@
 | --- | --- |
 | [令和8年第4回定例会の日程](https://gikai.city.shinagawa.tokyo.jp/schedule/20843.html) | 会期と日程。予定として表示 |
 | [令和7年第1回定例会 議案と各議員の賛否の状況](https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/r07_01t_s.pdf#page=1) | 1頁の第10号から第30号まで。PDF座標の列を画像に照合し、39列を名簿IDへ紐付けた |
+| [令和7年第3回定例会 提出議案等](https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/r07_03t/r07_03t1)、[9月19日会議録](https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=7203#one)、[9月30日会議録](https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=7205#one)、[10月23日会議録](https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=7207#one) | 第101〜120号と議員提出第4号の上程・付託・審査・表決。9月19日の日程第6〜25、9月30日の日程第1〜3、10月23日の委員長報告・追加日程第1を照合。委員会審査は各案件の時系列から委員会会議録へ案内 |
 | [令和8年度当初予算](https://www.city.shinagawa.tokyo.jp/kusei/zaisei/1005653/1005654.html)、[令和7年度当初予算](https://www.city.shinagawa.tokyo.jp/kusei/zaisei/1005653/1005655.html) | 一般会計歳入・歳出の款別額。令和8年度は当年度の列、令和6・7年度は令和7年度資料の各年度列 |
 | [令和5年度品川区各会計予算](https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/r05_01t_05.pdf)、[令和5年度当初予算](https://www.city.shinagawa.tokyo.jp/kusei/zaisei/1005653/1005657.html) | 令和5年度の一般会計歳入・歳出の款別額。歳入は予算書49頁、歳出は当初予算の表を使用 |
 | [令和7年度決算審査意見書](https://www.city.shinagawa.tokyo.jp/_res/projects/default_project/_page_/001/007/081/hpg00002415001_19.pdf) | 第2・4表、一般会計の決算額、実質収支、予算現額 |

@@ -133,6 +133,40 @@ test("公式資料と結び付けた議案・事業IDが台帳に存在する", 
   }
 });
 
+test("令和7年第3回定例会の議案は個別の審査日と採決日を持つ", () => {
+  const { billDetails } = context.window.SHINAGAWA_CIVIC_SOURCES;
+  const bills = civic.bills().filter(bill => bill.meetingId === "r07-3t");
+  assert.equal(bills.length, 21);
+  for (const bill of bills) {
+    const timeline = billDetails[bill.id].timeline;
+    assert.ok(timeline.some(step => step.stage === "上程"), bill.id);
+    assert.ok(timeline.some(step => step.stage === "表決"), bill.id);
+    assert.ok(timeline.every(step => step.url.startsWith("https://kaigiroku.city.shinagawa.tokyo.jp/")), bill.id);
+  }
+  const stages = (id, stage) => Array.from(billDetails[id].timeline.filter(step => step.stage === stage), step => step.date);
+  assert.deepEqual(stages("r07-3t:第110号議案", "表決"), ["2025-09-30"]);
+  assert.deepEqual(stages("r07-3t:第102号議案", "表決"), ["2025-10-23"]);
+  assert.deepEqual(stages("r07-3t:第101号議案", "審査"), ["2025-09-22", "2025-09-22", "2025-09-22", "2025-09-24"]);
+  const immediate = "r07-3t:議員提出第4号議案";
+  assert.match(billDetails[immediate].referral, /直ちに採決/);
+  assert.deepEqual(stages(immediate, "委員会付託"), []);
+});
+
+test("提出前の案文審議日を議案の提出日として表示しない", async () => {
+  const url = new URLSearchParams({ id: "r07-3t:議員提出第4号議案" });
+  const page = createContext({ window: {}, location: { search: "?" + url }, document: {}, URLSearchParams });
+  for (const path of ["data/site.js", "data/r07.js", "data/r07-complete.js", "civic-data.js",
+    "data/civic-sources.js", "civic-content.js", "civic-ui.js", "civic-legislation.js"]) {
+    runInContext(readFileSync(new URL(`../${path}`, import.meta.url), "utf8"), page, { filename: path });
+  }
+  page.window.SHINAGAWA_CIVIC.loadYears = async () => {};
+  page.window.SHINAGAWA_CIVIC.loadScript = async () => {};
+  const root = {};
+  await page.window.SHINAGAWA_LEGISLATION.legislation(root, false);
+  assert.match(root.innerHTML, /<dt>提出日<\/dt><dd>未収録<\/dd>/);
+  assert.match(root.innerHTML, /2025-09-24.*提出前の意見書案文を審議/);
+});
+
 test("自動取り込みの表決は、手で確かめた7会期とまったく同じになる", () => {
   const { votes, voteSessions } = context.window.SHINAGAWA_CIVIC_SOURCES;
   const fixture = JSON.parse(readFileSync(new URL("./fixtures/votes-hand-verified.json", import.meta.url), "utf8"));
