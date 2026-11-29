@@ -237,7 +237,7 @@ def normalize_records(meta: dict, year: dict) -> tuple[list[dict], list[dict]]:
             "branch": branch,
             "title": title,
             "result": result,
-            "note": number_note,
+            "note": number_note or raw.get("note", ""),
             "links": raw.get("links") or [],
         })
 

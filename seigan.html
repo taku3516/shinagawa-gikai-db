@@ -437,6 +437,8 @@
       });
       const meetingNames = item.history.map((entry) => meetingOf(entry.meetingId).name);
       const official = item.official || {};
+      const archiveNeeded = !item.latestResult && item.history.some(entry =>
+        /^h1[34]-/.test(entry.meetingId) && !entry.result);
 
       document.getElementById("page-root").innerHTML = `
         <p class="breadcrumb"><a href="seigan.html">← 請願・陳情の一覧へ戻る</a></p>
@@ -462,7 +464,7 @@
               : ""}
             ${official.note ? `<dt>備考</dt><dd>${esc(official.note)}</dd>` : ""}
             ${meetingNames.length
-              ? `<dt>付託された定例会</dt><dd>${esc(meetingNames.join(" → "))}</dd>
+              ? `<dt>${archiveNeeded ? "資料を確認した定例会" : "付託された定例会"}</dt><dd>${esc(meetingNames.join(" → "))}</dd>
                  <dt>最新の議決結果</dt><dd>${esc(itemResultLabel(item))}（${esc(item.latestMeetingLabel)}）</dd>`
               : ""}
             <dt>審査した委員会</dt><dd>${esc(item.committeeNames.join("・") || "収録データからは特定できていません")}</dd>
@@ -479,7 +481,11 @@
 
           <h3>公式資料</h3>
           <div>${officialLinks.map((link) => linkPill(link, "pill--seigan")).join("")}
-            ${linkPill({ label: "公式の請願・陳情のページ", url: "https://gikai.city.shinagawa.tokyo.jp/katsudou/petition" })}</div>
+            ${linkPill({ label: "公式の請願・陳情のページ", url: "https://gikai.city.shinagawa.tokyo.jp/katsudou/petition" })}
+            ${archiveNeeded ? linkPill({
+              label: "区政資料コーナーの会議録所蔵目録（149頁）",
+              url: "https://www.city.shinagawa.tokyo.jp/_res/projects/default_project/_page_/001/005/632/20251221112934_1.pdf#page=149"
+            }) : ""}</div>
 
           <p class="fine-print">
             件名・議決結果は公式ページの掲載内容をそのまま採録しています。提出者・受理日・付託先の正式な記録は公式資料をご確認ください。

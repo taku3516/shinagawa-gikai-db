@@ -18,6 +18,10 @@ test("選挙収支報告書の閲覧先は候補者別の資料がなくても�
   assert.match(guide, /選挙運動費用収支報告書閲覧請求書（第32号様式の2）/);
   assert.match(guide, /href="https:\/\/www\.city\.shinagawa\.tokyo\.jp\/reiki\/H412925500006\/H412925500006_j\.html"/);
   assert.match(guide, /href="https:\/\/www\.city\.shinagawa\.tokyo\.jp\/contacts\/1004817\.html"/);
+  assert.match(guide, /令和8年11月15日執行の品川区長選挙/);
+  assert.match(guide, /sikkoukeikaku\.pdf/);
+  assert.match(guide, /令和5年4月23日執行の品川区議会議員選挙/);
+  assert.match(guide, /20250130100847_1\.pdf/);
 });
 
 test("年別データと詳細リンクで議案の識別子が一致する", () => {
@@ -249,6 +253,32 @@ test("平成13年第2回定例会は正式会議録で確認できた議案と�
   for (const id of ["p-h12-s8", "p-h12-s14", "p-h13-c14"]) {
     const petition = context.window.SHINAGAWA_PETITIONS.items.find(item => item.id === id);
     assert.equal(petition.history.find(item => item.meetingId === "h13-2t").result, "取り下げ承認");
+  }
+});
+
+test("平成13年の税軽減に関する請願2件は委員会の判断と意見書を記録し本会議結果は空欄とする", () => {
+  const { meetings, items } = context.window.SHINAGAWA_PETITIONS;
+  const sourceContext = createContext({ window: {} });
+  runInContext(readFileSync(new URL("../data/civic-sources.js", import.meta.url), "utf8"), sourceContext);
+  const { petitionFollowup } = sourceContext.window.SHINAGAWA_CIVIC_SOURCES;
+  for (const id of ["p-h13-s10", "p-h13-s11"]) {
+    const item = items.find(petition => petition.id === id);
+    assert.ok(item, id);
+    assert.equal(item.history[0].meetingId, "h13-4t");
+    assert.equal(item.latestResult, "");
+    assert.match(item.notes.join(""), /11月6日.*区民委員会.*採択すべき/);
+    assert.match(meetings["h13-4t"].links[0].url, /Id=18#one$/);
+    assert.equal(petitionFollowup[id][0].date, "2001-12-07");
+  }
+});
+
+test("令和8年の税軽減に関する意見書を会議録に明記された請願2件に結び付ける", () => {
+  const sourceContext = createContext({ window: {} });
+  runInContext(readFileSync(new URL("../data/civic-sources.js", import.meta.url), "utf8"), sourceContext);
+  const { petitionFollowup } = sourceContext.window.SHINAGAWA_CIVIC_SOURCES;
+  for (const id of ["p-r08-s6", "p-r08-s8"]) {
+    assert.equal(petitionFollowup[id]?.[0].date, "2026-10-23");
+    assert.match(petitionFollowup[id][0].relation.url, /2026\.10\.22gu\.pdf$/);
   }
 });
 
@@ -689,7 +719,7 @@ test("請願の事後対応は意見書・予算化・事業実施の日付と�
     ["p-r06-s11", "議会からの意見書", "2024-10-25", "/pass/18180.html"],
     ["p-r06-s15", "予算化", "2025-08-27", "/313_P6-7.pdf"],
     ["p-h29-s18", "行政による対応", "2018-01-15", "/267.pdf#page=21"],
-    ["p-r03-c56", "事業実施", "2022-04-20", "/20220421202815.html"]
+    ["p-r03-c56", "事業実施", "2022-04-20", "/000000046.000087362.html"]
   ];
   for (const [id, stage, date, source] of samples) {
     const entry = petitionFollowup[id]?.find(item => item.stage === stage);
