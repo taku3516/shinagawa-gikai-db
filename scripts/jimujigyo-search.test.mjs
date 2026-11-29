@@ -21,6 +21,8 @@ test("評価シートの全事業を1件ずつ検索項目にする", () => {
     assert.equal(item.category, "gyosei");
     assert.equal(item.type, "事業ごとの記録");
     assert.equal(item.year, 2024, "令和6年度に実施した事業");
+    // 結果の見出しは暦年の「令和6年（2024年）」ではなく年度で出す
+    assert.equal(item.yearLabel, "令和6年度");
   }
 });
 
@@ -63,4 +65,10 @@ test("執行率や評価を読めない事業でも項目を作る", () => {
   assert.equal(item.title, "仮の事業");
   assert.doesNotMatch(item.meta, /執行率|undefined|null/);
   assert.deepEqual(item.tags, ["仮部"]);
+});
+
+test("年度を読めないときは見出しを空にし、暦年の表示に任せる", () => {
+  const [item] = search.items({ fiscalYear: "", projects: [{ id: "x-1", name: "仮の事業" }] });
+  assert.equal(item.year, null);
+  assert.equal(item.yearLabel, "");
 });
