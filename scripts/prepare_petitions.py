@@ -383,8 +383,8 @@ def resolve_missing_era(records: list[dict], references: list[dict]) -> int:
 def build_meetings(records: list[dict]) -> "OrderedDict[str, dict]":
     """定例会の表示名と公式リンクの一覧を作る。
 
-    同じ定例会の請願・陳情はすべて同じ公式ページを指すため、案件ごとに持たずに
-    ここへ集約する（生成ファイルの肥大化を避ける）。
+    定例会の公式資料を会期に集約する。同じ会期に異なる日付の会議録を
+    出典とする案件がある場合は、両方の会議録を残す。
     """
     meetings: "OrderedDict[str, dict]" = OrderedDict()
     for record in sorted(records, key=lambda r: (r["yearId"], r["meetingOrder"])):
@@ -396,8 +396,11 @@ def build_meetings(records: list[dict]) -> "OrderedDict[str, dict]":
                 "name": record["meetingName"],
                 "links": record["links"],
             }
-        elif not meeting["links"]:
-            meeting["links"] = record["links"]
+        else:
+            links = {link["url"]: link for link in meeting["links"]}
+            for link in record["links"]:
+                links.setdefault(link["url"], link)
+            meeting["links"] = list(links.values())
     return meetings
 
 
