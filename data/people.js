@@ -172,7 +172,8 @@ window.SHINAGAWA_DB.peopleData = {
       "name": "澤田　えみこ",
       "status": "現職",
       "aliases": [
-        "沢田えみこ"
+        "沢田えみこ",
+        "澤田恵巳子"
       ],
       "seenIn": [
         "r05",

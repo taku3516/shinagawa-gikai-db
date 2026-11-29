@@ -22,7 +22,8 @@
 
   /** @param {HTMLElement} root @returns {Promise<void>} */
   async function members(root) {
-    await Promise.all(["members", "former-members", "people", "speaker-members"].map(name => civic.loadScript("data/" + name + ".js")));
+    // votes は会派別・議員別の表決（公式PDFから生成した data/votes.js）
+    await Promise.all(["members", "former-members", "people", "speaker-members", "votes"].map(name => civic.loadScript("data/" + name + ".js")));
     const roster = [...db.membersData.members, ...db.formerMembersData.members];
     const names = nameIndex(db.peopleData.people);
     const years = db.site.years.filter(year => year.available);
