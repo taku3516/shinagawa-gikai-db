@@ -1,0 +1,277 @@
+#!/usr/bin/env python3
+"""品川区の「区長交際費の支出状況」から data/kucho-kosaihi.js を作る。
+
+一覧ページ（/kucho/kosaihi/index.html）から年度ごとのページをたどる。年度ページには
+月ごとの件数・金額の表と、月ごとの明細PDF（日・件名・金額）がある。0件の月にPDFは無い。
+
+使い方:
+    python3 scripts/prepare_kucho_kosaihi.py              # 公式サイトから取得（PDFごとに2秒あける）
+    python3 scripts/prepare_kucho_kosaihi.py --from-dir D # 保存済みの index.html・年度ページ・pdf/ を読む
+
+明細PDFに区分の欄は無いので、区分は作らない。
+明細の件数・金額の和が、PDFの合計行と年度ページの月別表の両方と合わなければ止める。
+"""
+
+from __future__ import annotations
+
+import argparse
+import html
+import json
+import re
+import sys
+import time
+import unicodedata
+import urllib.request
+from datetime import date
+from pathlib import Path
+from urllib.parse import urljoin
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import pdf_text  # noqa: E402
+from pdf_text import Glyph  # noqa: E402
+
+ROOT = Path(__file__).resolve().parent.parent
+OUTPUT = ROOT / "data" / "kucho-kosaihi.js"
+INDEX_URL = "https://www.city.shinagawa.tokyo.jp/kucho/kosaihi/index.html"
+USER_AGENT = "shinagawa-gikai-db (+https://taku3516.github.io/shinagawa-gikai-db/)"
+WAIT_SECONDS = 2
+
+# 文字を取り出せない明細PDFは、PDFを画像として見て書き写した。月別表の件数・金額と照合する。
+#   r05-04: 一部の文字の対応表（ToUnicode）が無く、Adobe-Japan1 の表にも無い字がある
+#   r08-09: 文字ではなく図形で描かれていて、文字の層が無い
+TRANSCRIBED = {
+    "r05-04": {"pdf": "reiwa5_1.pdf", "items": [
+        {"day": 9, "title": "陸上自衛隊第一師団創立六十一周年・練馬駐屯地創設七十二周年記念式典", "amount": 4000},
+        {"day": 12, "title": "東京青年会議所品川区委員会OB・OG会春季例会", "amount": 12000},
+        {"day": 16, "title": "東京宮古同郷会総会懇談会", "amount": 8000},
+        {"day": 27, "title": "江東区長香典", "amount": 10000},
+    ]},
+    "r08-09": {"pdf": "reiwa9.pdf", "items": [
+        {"day": 8, "title": "昭和医科大学理事長香典", "amount": 10000},
+    ]},
+}
+
+
+def text(fragment: str) -> str:
+    plain = html.unescape(re.sub(r"<[^>]+>", "", fragment))
+    return re.sub(r"[\s　]+", " ", plain).strip()
+
+
+def number(value: str) -> int:
+    digits = re.sub(r"\D", "", unicodedata.normalize("NFKC", value))
+    return int(digits) if digits else 0
+
+
+def fiscal_order(period_id: str) -> int:
+    """年度内の並び順（4月が0、翌3月が11）。"""
+    return (int(period_id[-2:]) + 8) % 12
+
+
+def fiscal_year_of(reiwa: int, month: int) -> int:
+    return reiwa if month >= 4 else reiwa - 1
+
+
+def parse_year_page(page: str, url: str) -> dict:
+    """年度ページから、年度と月ごとの件数・金額・明細PDFのURLを読む。"""
+    title = unicodedata.normalize("NFKC", text(re.search(r"<title>(.*?)</title>", page, re.S).group(1)))
+    match = re.search(r"令和(\d+)年度", title)
+    if not match:
+        raise ValueError(f"年度が読めません: {title}")
+    fiscal = int(match.group(1))
+    year_id = f"r{fiscal:02d}"
+
+    pdfs: dict[tuple[int, int], str] = {}
+    for href, label in re.findall(r'<a[^>]+href="([^"]+\.pdf)"[^>]*>(.*?)</a>', page, re.S):
+        found = re.search(r"令和(\d+)年(\d+)月分", unicodedata.normalize("NFKC", text(label)))
+        if found:
+            pdfs[(int(found.group(1)), int(found.group(2)))] = urljoin(url, href)
+
+    months = []
+    table = re.search(r"<table.*?</table>", page, re.S)
+    if not table:
+        raise ValueError(f"{year_id}: 月別の表がありません")
+    for cells in re.findall(r"<tr>(.*?)</tr>", table.group(0), re.S):
+        values = [unicodedata.normalize("NFKC", text(cell)) for cell in re.findall(r"<td[^>]*>(.*?)</td>", cells, re.S)]
+        if not values:
+            continue
+        found = re.fullmatch(r"令和(\d+)年 ?(\d+)月", f"{values[0]} {values[1]}".replace("  ", " "))
+        if len(values) != 4 or not found:
+            raise ValueError(f"{year_id}: 月別の表の行を読めません: {values}")
+        reiwa, month = int(found.group(1)), int(found.group(2))
+        if fiscal_year_of(reiwa, month) != fiscal:
+            raise ValueError(f"{year_id}: 年度の外の月があります: {values}")
+        months.append({"id": f"{year_id}-{month:02d}", "label": f"{month}月", "count": number(values[2]),
+                       "amount": number(values[3]), "pdf": pdfs.pop((reiwa, month), None)})
+    if pdfs:
+        raise ValueError(f"{year_id}: 月別の表に無い月の明細PDFがあります: {sorted(pdfs)}")
+    months.sort(key=lambda month: fiscal_order(month["id"]))
+    return {"id": year_id, "label": f"令和{fiscal}年度", "url": url, "months": months}
+
+
+def _column_text(glyphs: list[Glyph]) -> str:
+    """1つの欄の文字を、行まとめの規則（pdf_text.group_lines）で文字列にする。"""
+    ordered = sorted(glyphs, key=lambda glyph: (-round(glyph.y0), glyph.x0))
+    return "".join(line[4] for line in pdf_text.group_lines(ordered)).strip()
+
+
+def parse_detail_page(glyphs: list[Glyph]) -> tuple[list[dict], tuple[int, int] | None]:
+    """明細PDF1頁分の文字から (明細, 合計行の (件数, 金額)) を返す。
+
+    列は文字の位置で分ける。件名の欄の左端は見出しより下にある数字以外の文字の最も左、
+    日の欄はそれより左で終わる文字、金額の欄は見出し「金額」の少し左から。
+    """
+    visible = [glyph for glyph in glyphs if glyph.text.strip()]
+    heads = [glyph for glyph in visible if glyph.text == "日"]
+    amount_heads = [glyph for glyph in visible if glyph.text == "金"]
+    if not heads or not amount_heads:
+        return [], None
+    head_y = max(glyph.y0 for glyph in heads)
+    amount_left = max(amount_heads, key=lambda glyph: glyph.y0).x0 - 15
+    body = [glyph for glyph in visible if glyph.y1 < head_y]
+    titles = [glyph for glyph in body if not glyph.text.isdigit() and glyph.x0 < amount_left]
+    if not titles:
+        return [], None
+    title_left = min(glyph.x0 for glyph in titles)
+
+    rows: list[list[Glyph]] = []
+    for glyph in sorted(body, key=lambda glyph: -glyph.y0):
+        if rows and abs(rows[-1][0].y0 - glyph.y0) <= 3:
+            rows[-1].append(glyph)
+        else:
+            rows.append([glyph])
+
+    items: list[dict] = []
+    total = None
+    for row in rows:
+        day = _column_text([glyph for glyph in row if glyph.x1 <= title_left - 2])
+        title = _column_text([glyph for glyph in row if glyph.x1 > title_left - 2 and glyph.x0 < amount_left])
+        amount = _column_text([glyph for glyph in row if glyph.x0 >= amount_left])
+        if "合計" in title:
+            count = re.search(r"(\d+)\s*件", unicodedata.normalize("NFKC", title))
+            total = (int(count.group(1)) if count else 0, number(amount))
+            continue
+        if title and not day and not amount and items:
+            items[-1]["title"] += title  # 件名が欄の中で折り返している
+            continue
+        if not (day.isdigit() and title and re.fullmatch(r"[\d,]+", amount)):
+            raise ValueError(f"明細の行を読めません: 日={day!r} 件名={title!r} 金額={amount!r}")
+        items.append({"day": int(day), "title": title, "amount": number(amount)})
+    return items, total
+
+
+def parse_detail_pdf(data: bytes) -> tuple[list[dict], tuple[int, int] | None]:
+    doc = pdf_text.Document(data)
+    items: list[dict] = []
+    total = None
+    for page in doc.pages():
+        page_items, page_total = parse_detail_page(pdf_text.page_glyphs(doc, page))
+        items += page_items
+        total = page_total or total
+    return items, total
+
+
+def verify_month(month: dict, items: list[dict], total: tuple[int, int] | None) -> None:
+    """明細の和を、PDFの合計行と年度ページの月別表の両方と照合する。"""
+    summed = (len(items), sum(item["amount"] for item in items))
+    expected = (month["count"], month["amount"])
+    if summed != expected:
+        raise ValueError(f"{month['id']}: 明細の和 {summed} が月別表 {expected} と違います")
+    if total is not None and total != expected:
+        raise ValueError(f"{month['id']}: PDFの合計行 {total} が月別表 {expected} と違います")
+
+
+def fetch(url: str) -> bytes:
+    request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+    with urllib.request.urlopen(request, timeout=30) as response:
+        return response.read()
+
+
+class Source:
+    """公式サイトから取るか、保存済みのフォルダから読むか。"""
+
+    def __init__(self, from_dir: Path | None) -> None:
+        self.from_dir = from_dir
+
+    def page(self, url: str) -> str:
+        if self.from_dir:
+            return (self.from_dir / url.rsplit("/", 1)[-1]).read_text(encoding="utf-8")
+        time.sleep(WAIT_SECONDS)
+        return fetch(url).decode("utf-8")
+
+    def pdf(self, url: str) -> bytes:
+        if self.from_dir:
+            return (self.from_dir / "pdf" / url.rsplit("/", 1)[-1]).read_bytes()
+        time.sleep(WAIT_SECONDS)
+        return fetch(url)
+
+
+def build_years(source: Source) -> list[dict]:
+    index = source.page(INDEX_URL)
+    links = [urljoin(INDEX_URL, href) for href, label in re.findall(r'<a[^>]+href="([^"]+/kosaihi/\d+\.html)"[^>]*>(.*?)</a>', index, re.S)
+             if "区長交際費の支出状況" in text(label)]
+    years = []
+    for url in dict.fromkeys(links):
+        year = parse_year_page(source.page(url), url)
+        periods = []
+        for month in year["months"]:
+            period = {key: month[key] for key in ("id", "label", "count", "amount")}
+            if month["pdf"]:
+                if month["id"] in TRANSCRIBED:
+                    transcribed = TRANSCRIBED[month["id"]]
+                    if not month["pdf"].endswith("/" + transcribed["pdf"]):
+                        raise ValueError(f"{month['id']}: 書き写した明細と公式PDFのファイル名が違います")
+                    items, total = transcribed["items"], None
+                else:
+                    items, total = parse_detail_pdf(source.pdf(month["pdf"]))
+                verify_month(month, items, total)
+                period["document"] = {"label": f"{month['label']}分の明細（PDF）", "url": month["pdf"]}
+                period["items"] = items
+            elif month["count"]:
+                raise ValueError(f"{month['id']}: 支出があるのに明細PDFがありません")
+            periods.append(period)
+        years.append({"id": year["id"], "label": year["label"],
+                      "complete": any(period["id"].endswith("-03") for period in periods),
+                      "sourceUrl": url, "periods": periods})
+    if not years:
+        raise ValueError("一覧ページから年度ページを見つけられません")
+    return sorted(years, key=lambda year: year["id"], reverse=True)
+
+
+def render(years: list[dict], checked_at: str) -> str:
+    dataset = {
+        "id": "kucho",
+        "title": "区長交際費",
+        "holder": "品川区長",
+        "description": "区長が区を代表して外部と交際するために支出する経費です。品川区は月ごとの件数・金額と、"
+                       "日・件名・金額を並べた月ごとの明細PDFを公開しています。明細に区分の欄はありません。",
+        "officialUrl": INDEX_URL,
+        "officialLabel": "品川区の区長交際費ページ",
+        "standards": None,
+        "periodUnit": "month",
+        "categories": [],
+        "checkedAt": checked_at,
+        "fiscalYears": years,
+    }
+    body = json.dumps(dataset, ensure_ascii=False, indent=2)
+    return ("// 品川区長交際費の支出状況（表示は kucho-kosaihi.html と kosaihi-page.js）\n"
+            "// scripts/prepare_kucho_kosaihi.py が公式ページと明細PDFから作る。手で直さないこと。\n"
+            "// 書式は data/gicho-kosaihi.js と共通。docs/data-schema.md の「交際費」を参照。\n"
+            "window.SHINAGAWA_KOSAIHI = window.SHINAGAWA_KOSAIHI || {};\n"
+            f"window.SHINAGAWA_KOSAIHI.kucho = {body};\n")
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--from-dir", type=Path, help="保存済みの index.html・年度ページ（1005166.html など）・pdf/ のフォルダ")
+    parser.add_argument("--checked-at", default=date.today().isoformat())
+    args = parser.parse_args()
+    years = build_years(Source(args.from_dir))
+    OUTPUT.write_text(render(years, args.checked_at), encoding="utf-8")
+    items = sum(len(period.get("items", [])) for year in years for period in year["periods"])
+    print(f"{OUTPUT.relative_to(ROOT)}: {len(years)}年度・{items}件の明細を書き出しました")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

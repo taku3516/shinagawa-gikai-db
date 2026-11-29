@@ -52,6 +52,20 @@
     </table>`;
   }
 
+  /** 1件ずつの明細表（区長交際費の月別明細PDFを写したもの）。明細が無ければ空文字 @returns {string} */
+  function renderItems(period) {
+    const items = Array.isArray(period.items) ? period.items : [];
+    if (!items.length) return "";
+    return `<table class="kosaihi-table" aria-label="${esc(period.label)}の明細">
+      <thead><tr><th scope="col">日</th><th scope="col">件名</th><th scope="col">金額</th></tr></thead>
+      <tbody>${items.map(item => `<tr>
+        <td class="num">${esc(item.day)}日</td>
+        <td>${esc(item.title)}</td>
+        <td class="num">${esc(yen(item.amount))}</td>
+      </tr>`).join("")}</tbody>
+    </table>`;
+  }
+
   /** @returns {string} */
   function renderPeriod(period) {
     return `<article class="period" id="kosaihi-${esc(period.id)}">
@@ -61,6 +75,7 @@
         ${period.document ? externalLink(period.document) : ""}
       </div>
       ${renderBreakdown(period)}
+      ${renderItems(period)}
     </article>`;
   }
 

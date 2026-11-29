@@ -39,6 +39,11 @@ test("交際費のデータは同じ書式で、公式ページと単位を持�
     assert.ok(Array.isArray(dataset.fiscalYears));
     for (const year of dataset.fiscalYears) {
       for (const period of year.periods) {
+        // 1件ずつの明細（区長交際費）がある期間は、明細の件数・合計が期間の件数・金額と一致する
+        if (period.items) {
+          assert.equal(period.items.length, period.count, period.id);
+          assert.equal(period.items.reduce((sum, item) => sum + item.amount, 0), period.amount, period.id);
+        }
         // 区分別の内訳がある期間は、内訳の合計が期間の件数・金額と一致する
         if (!period.breakdown?.length) continue;
         // 区分名は公式の表記のまま持ち、使う名前はすべて categories に載せる
@@ -112,6 +117,48 @@ test("期間ごとの表には区分別の内訳と原資料へのリンクを�
   assert.ok(html.includes("&lt;香典&gt;"), "備考はエスケープする");
   assert.ok(html.includes("https://example.test/r8#q1"));
   assert.match(html, /途中/);
+});
+
+test("区長交際費は公式公開分の令和5〜8年度を月ごとに持ち、月ごとの明細PDFへ案内する", () => {
+  const { SHINAGAWA_KOSAIHI: data } = loadKosaihi();
+  const years = data.kucho.fiscalYears;
+  assert.deepEqual(Array.from(years, year => year.id), ["r08", "r07", "r06", "r05"]);
+  // 明細PDFに区分の欄は無い。区分は作らない
+  assert.equal(data.kucho.categories.length, 0);
+  for (const year of years) {
+    // 4月から翌3月の順に並べる
+    const months = Array.from(year.periods, period => Number(period.id.slice(-2)));
+    const order = months.map(month => (month + 8) % 12);
+    assert.deepEqual(order, [...order].sort((a, b) => a - b), year.id);
+    assert.equal(year.complete, months.includes(3), year.id);
+    for (const period of year.periods) {
+      // 支出のある月だけ明細PDFがある
+      assert.equal(Boolean(period.document), period.count > 0, period.id);
+      if (period.document) assert.match(period.document.url, /^https:\/\/www\.city\.shinagawa\.tokyo\.jp\/_res\/.+\.pdf$/);
+    }
+  }
+  // 令和8年1月は公式の月別表で53件・488,500円
+  const january = years.find(year => year.id === "r07").periods.find(period => period.id === "r07-01");
+  assert.deepEqual([january.count, january.amount], [53, 488500]);
+});
+
+test("明細のある期間は日・件名・金額の表を出す", () => {
+  const { SHINAGAWA_KOSAIHI: data, SHINAGAWA_KOSAIHI_VIEW: view } = loadKosaihi();
+  const html = view.renderYears({
+    ...data.kucho,
+    fiscalYears: [{
+      id: "r08", label: "令和8年度", complete: false, sourceUrl: "https://example.test/r8",
+      periods: [{
+        id: "r08-09", label: "9月", count: 1, amount: 10000,
+        document: { label: "9月分の明細（PDF）", url: "https://example.test/9.pdf" },
+        items: [{ day: 8, title: "<理事長>香典", amount: 10000 }]
+      }]
+    }]
+  });
+  assert.match(html, /<th scope="col">日<\/th>/);
+  assert.match(html, /<td class="num">8日<\/td>/);
+  assert.ok(html.includes("&lt;理事長&gt;香典"), "件名はエスケープする");
+  assert.ok(html.includes("https://example.test/9.pdf"));
 });
 
 test("2つのページは同じ表示スクリプトを使い、どちらのデータかを属性で示す", () => {
