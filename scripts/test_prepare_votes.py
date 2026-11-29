@@ -171,6 +171,28 @@ class NameTest(unittest.TestCase):
             pv.resolve_names(["存在しない人"], index)
 
 
+class OutputTest(unittest.TestCase):
+    def session(self, session_id: str, symbols: str = "〇長〇") -> pv.Session:
+        return pv.Session(session_id, f"{session_id}の会期", f"{session_id}.pdf", "2026-11-29",
+                          [("自民", ["a", "b", "c"])], {"自民": "品川区議会自民党"}, [("第1号議案", 1, symbols)], [])
+
+    def test_partial_run_keeps_sessions_it_did_not_rebuild(self) -> None:
+        existing = pv.render([self.session("r01-1r"), self.session("r08-3t")])
+        # r08-3t だけを作り直す（--only r08-3t など）。r01-1r は前回のまま残る
+        merged = pv.merge_output(existing, [self.session("r08-3t", "×長〇")])
+        self.assertEqual(sorted(pv.parse_output(merged)), ["r01-1r", "r08-3t"])
+        self.assertIn('"common":"×長〇"', pv.parse_output(merged)["r08-3t"])
+        self.assertEqual(pv.parse_output(merged)["r01-1r"], pv.parse_output(existing)["r01-1r"])
+
+    def test_nothing_rebuilt_means_nothing_written(self) -> None:
+        # キャッシュの無い環境で全会期が落ちても、既存の表決を空のファイルで上書きしない
+        with self.assertRaises(pv.VoteTableError):
+            pv.merge_output(pv.render([self.session("r01-1r")]), [])
+
+    def test_first_run_without_existing_file(self) -> None:
+        self.assertEqual(sorted(pv.parse_output(pv.merge_output("", [self.session("r01-1r")]))), ["r01-1r"])
+
+
 class LinkTest(unittest.TestCase):
     def test_finds_the_single_vote_pdf(self) -> None:
         html = '<a href="/pdf/a.pdf">日程</a><a href="/pdf/r03_01t_04.pdf">議決議案と各議員の<b>賛否</b>の状況</a>'

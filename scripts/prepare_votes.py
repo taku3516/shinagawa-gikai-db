@@ -652,35 +652,67 @@ def cached_source(meeting_id: str, download: bool) -> Optional[tuple[Path, str, 
     return pdf_path, url, checked_at
 
 
+OUTPUT_HEADER = [
+    "// 品川区議会DB データファイル（会派別・議員別の表決）",
+    "// 自動生成: python3 scripts/prepare_votes.py --write。手で編集しない。",
+    "// 出典は会期ごとの「議決議案と各議員の賛否の状況」（区議会公式PDF）。",
+    "(() => {",
+    "  const add = window.SHINAGAWA_CIVIC_SOURCES.addVoteSession;",
+]
+OUTPUT_LINE = re.compile(r'^  add\("(r\d\d-\d[tr])", (\{.*\})\);$')
+
+
+def session_line(session: Session) -> str:
+    """1会期分の行。共通の記号列を1本持ち、違う行だけ記号を書く。"""
+    common = max({row[2] for row in session.rows}, key=lambda symbols: sum(r[2] == symbols for r in session.rows))
+    payload = {
+        "name": session.name, "file": session.file, "checkedAt": session.checked_at,
+        "groups": [[group, " ".join(members)] for group, members in session.groups],
+        "groupNames": session.group_names,
+        "common": common,
+        "rows": [[number, page] if symbols == common else [number, page, symbols]
+                 for number, page, symbols in session.rows],
+    }
+    return f"  add({json.dumps(session.id)}, {json.dumps(payload, ensure_ascii=False, separators=(',', ':'))});"
+
+
+def render_lines(lines: dict[str, str]) -> str:
+    return "\n".join([*OUTPUT_HEADER, *(lines[key] for key in sorted(lines)), "})();"]) + "\n"
+
+
 def render(sessions: list[Session]) -> str:
-    """data/votes.js の本文。共通の記号列を1本持ち、違う行だけ記号を書く。"""
-    lines = [
-        "// 品川区議会DB データファイル（会派別・議員別の表決）",
-        "// 自動生成: python3 scripts/prepare_votes.py --write。手で編集しない。",
-        "// 出典は会期ごとの「議決議案と各議員の賛否の状況」（区議会公式PDF）。",
-        "(() => {",
-        "  const add = window.SHINAGAWA_CIVIC_SOURCES.addVoteSession;",
-    ]
-    for session in sorted(sessions, key=lambda s: s.id):
-        common = max({row[2] for row in session.rows}, key=lambda symbols: sum(r[2] == symbols for r in session.rows))
-        payload = {
-            "name": session.name, "file": session.file, "checkedAt": session.checked_at,
-            "groups": [[group, " ".join(members)] for group, members in session.groups],
-            "groupNames": session.group_names,
-            "common": common,
-            "rows": [[number, page] if symbols == common else [number, page, symbols]
-                     for number, page, symbols in session.rows],
-        }
-        body = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
-        lines.append(f"  add({json.dumps(session.id)}, {body});")
-    lines.append("})();")
-    return "\n".join(lines) + "\n"
+    """data/votes.js の本文（作り直した会期だけから組み立てる）。"""
+    return render_lines({session.id: session_line(session) for session in sessions})
+
+
+def parse_output(text: str) -> dict[str, str]:
+    """既存の data/votes.js から、会期ID → その会期の行 を取り出す。"""
+    lines: dict[str, str] = {}
+    for line in text.splitlines():
+        match = OUTPUT_LINE.match(line)
+        if match:
+            lines[match.group(1)] = line
+    return lines
+
+
+def merge_output(existing: str, sessions: list[Session]) -> str:
+    """作り直した会期だけを差し替え、ほかの会期は前回の行のまま残す。
+
+    `--only` の部分実行や、キャッシュの無い環境で一部の会期を読めなかったときに、
+    既存の表決を消さないため。1会期も作り直せなかったときは書かずに止める。
+    """
+    if not sessions:
+        raise VoteTableError("作り直せた会期が1つも無いため、data/votes.js を書きません")
+    lines = parse_output(existing)
+    lines.update({session.id: session_line(session) for session in sessions})
+    return render_lines(lines)
 
 
 def main(argv: Optional[list[str]] = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n", 1)[0])
     parser.add_argument("--fetch", action="store_true", help="キャッシュに無い日程ページ・PDFを取得する")
-    parser.add_argument("--write", action="store_true", help="検査に通った会期を data/votes.js に書く")
+    parser.add_argument("--write", action="store_true",
+                        help="検査に通った会期を data/votes.js で差し替える（作り直さなかった会期は前回のまま残す）")
     parser.add_argument("--report", action="store_true", help="会期ごとの結果を表示する")
     parser.add_argument("--only", nargs="*", help="この会期IDだけを処理する")
     args = parser.parse_args(argv)
@@ -715,8 +747,16 @@ def main(argv: Optional[list[str]] = None) -> int:
     print(f"検査に通った会期 {len(sessions)} / 落ちた会期 {len(failures)}")
 
     if args.write:
-        OUTPUT.write_text(render(sessions), encoding="utf-8")
-        print(f"{OUTPUT.relative_to(ROOT)} に {len(sessions)} 会期を書きました")
+        existing = OUTPUT.read_text(encoding="utf-8") if OUTPUT.exists() else ""
+        try:
+            text = merge_output(existing, sessions)
+        except VoteTableError as error:
+            print(error)
+            return 1
+        kept = sorted(set(parse_output(existing)) - {session.id for session in sessions})
+        OUTPUT.write_text(text, encoding="utf-8")
+        print(f"{OUTPUT.name} の {len(sessions)} 会期を作り直しました"
+              + (f"（前回のまま残した会期 {len(kept)}: {' '.join(kept)}）" if kept else ""))
     return 0
 
 
