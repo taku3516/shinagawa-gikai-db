@@ -183,6 +183,23 @@ test("令和7年第3回定例会の議案は個別の審査日と採決日を持
   assert.deepEqual(stages(immediate, "委員会付託"), []);
 });
 
+test("平成13年第2回定例会は正式会議録で確認できた議案と取り下げを収録する", () => {
+  const bills = civic.bills().filter(bill => bill.meetingId === "h13-2t");
+  assert.equal(bills.length, 10);
+  for (const bill of bills) {
+    assert.equal(bill.voteDate, "2001-07-13", bill.id);
+    assert.ok(bill.links.some(link => link.url.endsWith("Id=6#one")), bill.id);
+  }
+  assert.equal(bills.filter(bill => bill.result === "原案可決").length, 7);
+  assert.equal(bills.find(bill => bill.number === "議員提出第5号議案").result, "原案否決");
+  assert.equal(bills.find(bill => bill.number === "第68号議案").introducedOn, "2001-07-13");
+  assert.equal(bills.find(bill => bill.number === "第69号議案").result, "推薦に賛成");
+  for (const id of ["p-h12-s8", "p-h12-s14", "p-h13-c14"]) {
+    const petition = context.window.SHINAGAWA_PETITIONS.items.find(item => item.id === id);
+    assert.equal(petition.history.find(item => item.meetingId === "h13-2t").result, "取り下げ承認");
+  }
+});
+
 test("提出前の案文審議日を議案の提出日として表示しない", async () => {
   const url = new URLSearchParams({ id: "r07-3t:議員提出第4号議案" });
   const page = createContext({ window: {}, location: { search: "?" + url }, document: {}, URLSearchParams });

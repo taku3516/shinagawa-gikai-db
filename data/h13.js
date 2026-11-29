@@ -3,7 +3,7 @@ window.SHINAGAWA_DB = window.SHINAGAWA_DB || { site: null, years: {} };
 window.SHINAGAWA_DB.years["h13"] = {
   "id": "h13",
   "label": "平成13年",
-  "updatedAt": "2026-07-30",
+  "updatedAt": "2026-11-29",
   "yearSummary": {
     "title": "平成13年（2001年）の本会議",
     "text": "会議録検索システムの収録は平成13年5月以降のため、第2回定例会からの掲載です。この年は公式サイトに質問者ページが無いため、正式会議録の本文から質問者と発言項目を機械抽出しています。正確な内容は各リンク先の会議録原文を確認してください。"
@@ -157,8 +157,299 @@ window.SHINAGAWA_DB.years["h13"] = {
       }
     }
   ],
-  "bills": [],
-  "petitions": [],
+  "bills": [
+    {
+      "meetingId": "h13-2t",
+      "number": "第61号議案",
+      "proposer": "区長提出",
+      "title": "品川区特別区税条例の一部を改正する条例",
+      "summary": "土地等の長期譲渡所得に関する課税の特例を延長し、商品先物取引の所得に関する特例を設ける。所得控除の規定も改める。",
+      "tags": [
+        "条例（一部改正）"
+      ],
+      "result": "原案可決",
+      "introducedOn": "2001-06-29",
+      "referral": "区民委員会",
+      "voteDate": "2001-07-13",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "6月29日の本会議会議録（上程・付託）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=4#one"
+        },
+        {
+          "type": "minutes",
+          "label": "7月13日の本会議会議録（採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=6#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h13-2t",
+      "number": "第62号議案",
+      "proposer": "区長提出",
+      "title": "品川区手数料条例の一部を改正する条例",
+      "summary": "入院施設のある診療所や助産所の設備を軽微に変更する場合に、書類審査とその手数料を設ける。",
+      "tags": [
+        "条例（一部改正）"
+      ],
+      "result": "原案可決",
+      "introducedOn": "2001-06-29",
+      "referral": "厚生委員会",
+      "voteDate": "2001-07-13",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "6月29日の本会議会議録（上程・付託）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=4#one"
+        },
+        {
+          "type": "minutes",
+          "label": "7月13日の本会議会議録（採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=6#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h13-2t",
+      "number": "第63号議案",
+      "proposer": "区長提出",
+      "title": "品川区保健所運営協議会条例を廃止する条例",
+      "summary": "地域保健法の改正に伴い、保健所運営協議会を廃止する。",
+      "tags": [
+        "条例（廃止）"
+      ],
+      "result": "原案可決",
+      "introducedOn": "2001-06-29",
+      "referral": "厚生委員会",
+      "voteDate": "2001-07-13",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "6月29日の本会議会議録（上程・付託）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=4#one"
+        },
+        {
+          "type": "minutes",
+          "label": "7月13日の本会議会議録（採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=6#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h13-2t",
+      "number": "第64号議案",
+      "proposer": "区長提出",
+      "title": "品川区興行場に関する条例の一部を改正する条例",
+      "summary": "会社分割で興行場の営業を引き継ぐ場合に、届出で営業を継続できるようにする。",
+      "tags": [
+        "条例（一部改正）"
+      ],
+      "result": "原案可決",
+      "introducedOn": "2001-06-29",
+      "referral": "厚生委員会",
+      "voteDate": "2001-07-13",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "6月29日の本会議会議録（上程・付託）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=4#one"
+        },
+        {
+          "type": "minutes",
+          "label": "7月13日の本会議会議録（採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=6#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h13-2t",
+      "number": "第65号議案",
+      "proposer": "区長提出",
+      "title": "総合庁舎受変電設備改修工事請負契約",
+      "summary": "老朽化した総合庁舎の受変電設備を改修する工事の請負契約を結ぶ。",
+      "tags": [
+        "契約"
+      ],
+      "result": "原案可決",
+      "introducedOn": "2001-06-29",
+      "referral": "総務委員会",
+      "voteDate": "2001-07-13",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "6月29日の本会議会議録（上程・付託）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=4#one"
+        },
+        {
+          "type": "minutes",
+          "label": "7月13日の本会議会議録（採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=6#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h13-2t",
+      "number": "第66号議案",
+      "proposer": "区長提出",
+      "title": "臨海副都心線天王洲アイル駅自転車駐車場設置工事委託契約",
+      "summary": "天王洲アイル駅に300台分の自転車駐車場を設置する工事を委託する。",
+      "tags": [
+        "契約"
+      ],
+      "result": "原案可決",
+      "introducedOn": "2001-06-29",
+      "referral": "総務委員会",
+      "voteDate": "2001-07-13",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "6月29日の本会議会議録（上程・付託）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=4#one"
+        },
+        {
+          "type": "minutes",
+          "label": "7月13日の本会議会議録（採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=6#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h13-2t",
+      "number": "第67号議案",
+      "proposer": "区長提出",
+      "title": "中継作業用コンテナの買入れについて",
+      "summary": "東品川清掃作業所で不燃ごみを船舶に積み替える作業に使うコンテナ50台を購入する。",
+      "tags": [
+        "財産取得"
+      ],
+      "result": "原案可決",
+      "introducedOn": "2001-06-29",
+      "referral": "総務委員会",
+      "voteDate": "2001-07-13",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "6月29日の本会議会議録（上程・付託）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=4#one"
+        },
+        {
+          "type": "minutes",
+          "label": "7月13日の本会議会議録（採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=6#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h13-2t",
+      "number": "議員提出第5号議案",
+      "proposer": "議員提出",
+      "title": "品川区乳幼児の医療費の助成に関する条例の一部を改正する条例",
+      "summary": "就学前の乳幼児の医療費助成について、所得制限を撤廃する案。",
+      "tags": [
+        "条例（一部改正）"
+      ],
+      "result": "原案否決",
+      "introducedOn": "2001-06-29",
+      "referral": "厚生委員会",
+      "voteDate": "2001-07-13",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "6月29日の本会議会議録（上程・付託）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=4#one"
+        },
+        {
+          "type": "minutes",
+          "label": "7月13日の本会議会議録（採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=6#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h13-2t",
+      "number": "第68号議案",
+      "proposer": "区長提出",
+      "title": "教育委員会委員の任命同意について",
+      "summary": "任期満了となる教育委員会委員の再任に議会の同意を求める。",
+      "tags": [
+        "人事"
+      ],
+      "result": "同意",
+      "introducedOn": "2001-07-13",
+      "referral": "本会議で直ちに採決",
+      "voteDate": "2001-07-13",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "7月13日の本会議会議録（上程・採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=6#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h13-2t",
+      "number": "第69号議案",
+      "proposer": "区長提出",
+      "title": "人権擁護委員の推薦につき意見を求めることについて",
+      "summary": "任期満了となる人権擁護委員を引き続き推薦することについて、議会の意見を求める。",
+      "tags": [
+        "人事"
+      ],
+      "result": "推薦に賛成",
+      "introducedOn": "2001-07-13",
+      "referral": "本会議で直ちに採決",
+      "voteDate": "2001-07-13",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "7月13日の本会議会議録（上程・採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=6#one"
+        }
+      ]
+    }
+  ],
+  "petitions": [
+    {
+      "meetingId": "h13-2t",
+      "number": "平成12年 請願第8号",
+      "title": "中延二丁目十七の三旧栄湯跡地八階建てマンションの新築工事に関する請願",
+      "result": "取り下げ承認",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "7月13日の本会議会議録（日程第11）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=6#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h13-2t",
+      "number": "平成12年 請願第14号",
+      "title": "隣接地仮称グランヴァン荏原に関する請願",
+      "result": "取り下げ承認",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "7月13日の本会議会議録（日程第11）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=6#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h13-2t",
+      "number": "平成13年 陳情第14号",
+      "title": "仮称リシェ大井アネックス建築に関する陳情",
+      "result": "取り下げ承認",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "7月13日の本会議会議録（日程第11）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=6#one"
+        }
+      ]
+    }
+  ],
   "questions": [
     {
       "meetingId": "h13-2t",
