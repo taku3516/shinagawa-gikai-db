@@ -33,7 +33,7 @@ main > section { padding: 32px 0 52px; }
 .period-total { margin: 0; font-variant-numeric: tabular-nums; }
 .kosaihi-table { width: 100%; margin-top: 10px; border-collapse: collapse; font-size: calc(13px * var(--fs)); }
 .kosaihi-table th, .kosaihi-table td { border-top: 1px solid var(--c-rule); padding: 6px 8px 6px 0; text-align: left; vertical-align: top; }
-.kosaihi-table thead th { color: var(--c-ink-soft); font-weight: 700; }
+.kosaihi-table thead th { color: var(--c-ink-soft); font-weight: 700; white-space: nowrap; }
 .kosaihi-table tbody th { font-weight: 400; white-space: nowrap; }
 .kosaihi-table .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .kosaihi-table .notes { margin: 0; padding-left: 1.2em; }
