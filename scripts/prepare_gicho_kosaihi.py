@@ -30,6 +30,44 @@ OUTPUT = ROOT / "data" / "gicho-kosaihi.js"
 BASE_URL = "https://gikai.city.shinagawa.tokyo.jp/about/role/spending"
 STANDARDS_URL = "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/spending.pdf"
 USER_AGENT = "shinagawa-gikai-db (+https://taku3516.github.io/shinagawa-gikai-db/)"
+# 品川区議会議長交際費支出基準（STANDARDS_URL のPDF）。議長決定の基準なので条文のまま持つ。
+# PDFの「長」は康熙部首の字形（U+2ED1）で埋め込まれているため、通常の漢字に直して書き写した。
+# 基準が改まったら PDF を読み直してここを直す。
+STANDARDS = {
+    "label": "品川区議会議長交際費支出基準（PDF）",
+    "url": STANDARDS_URL,
+    "title": "品川区議会議長交際費支出基準",
+    "decided": "2024-06-17",
+    "decidedLabel": "令和6年6月17日議長決定",
+    "applied": "2024-06-17",
+    "appliedLabel": "令和6年6月17日適用",
+    "articles": [
+        {"number": 1, "heading": "目的",
+         "text": "この基準は、品川区議会議長交際費（以下「交際費」という。）の適正かつ公平な執行を図るために必要な事項を定めることを目的とする。"},
+        {"number": 2, "heading": "交際費", "text": "交際費は次の各号に掲げる経費を言う。", "items": [
+            "品川区議会議長（以下「議長」という。）またはその代理者が品川区議会（以下「区議会」という）を代表して、"
+            "外部の関係機関その他区議会と関わりのあるものと交際するにあたり、議会運営上特に必要があり、"
+            "かつ社会通念上妥当であると認められる経費。",
+            "副議長が議長とともにそれぞれの役職をもって出席する会議等にかかる経費。",
+            "その他、議長が特に必要と認める経費。",
+        ]},
+        {"number": 3, "heading": "支出の相手方",
+         "text": "支出の相手方は、区議会および区政運営に深い関係を有する個人または団体とする。"},
+        {"number": 4, "heading": "支出項目",
+         "text": "交際費の内容は別表に定めるとおりとし、支出は予算の範囲内で、かつ必要最小限でなければならない。"},
+        {"number": 5, "heading": "交際費の公表",
+         "text": "交際費の公正と透明性を高めるため、支出状況を区議会のホームページで公表する。"},
+        {"number": 6, "heading": "その他",
+         "text": "支出基準については、社会経済情勢の変化等に十分考慮し、適正な執行を図るため、適宜見直しを行う。"},
+    ],
+    # 別表
+    "table": [
+        {"category": "接遇", "content": "国、他の地方公共団体、各種関係団体、議長表敬者等との接遇・折衝等の経費"},
+        {"category": "儀礼", "content": "慶事、弔事、餞別、見舞等に要する経費"},
+        {"category": "会費", "content": "関係団体等が主催する行事の会費又は会費相当の経費"},
+        {"category": "その他", "content": "議会運営上、特に議長が重要であると判断し必要であると認める経費"},
+    ],
+}
 # 始まりの月 → 年度内の何番目の3か月か
 QUARTER_BY_START = {4: 1, 7: 2, 10: 3, 1: 4}
 
@@ -177,7 +215,7 @@ def render(years: list[dict], checked_at: str) -> str:
                        "公式の表記のまま載せています。",
         "officialUrl": BASE_URL,
         "officialLabel": "品川区議会の議長交際費ページ",
-        "standards": {"label": "品川区議会議長交際費支出基準（PDF）", "url": STANDARDS_URL},
+        "standards": STANDARDS,
         "periodUnit": "quarter",
         "categories": categories(years),
         "checkedAt": checked_at,

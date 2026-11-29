@@ -113,7 +113,45 @@
       <div class="rule-links">${links.map(link => externalLink(link)).join("")}</div>`;
   }
 
-  window.SHINAGAWA_KOSAIHI_VIEW = { summarizeYear, renderYears, renderRules };
+  /**
+   * 別表に無い区分名で載っている期間を「令和5年度」「令和7年度 1月〜3月」の形で返す。
+   * 年度の全期間がそうなら年度名だけにする。
+   * @returns {string[]}
+   */
+  function periodsOutsideTable(dataset) {
+    const known = new Set((dataset.standards?.table || []).map(row => row.category));
+    if (!known.size) return [];
+    return (dataset.fiscalYears || []).slice().reverse().flatMap(year => {
+      const outside = year.periods.filter(period => (period.breakdown || []).some(row => !known.has(row.category)));
+      if (!outside.length) return [];
+      return outside.length === year.periods.length && year.complete
+        ? [year.label] : outside.map(period => `${year.label} ${period.label}`);
+    });
+  }
+
+  /** 支出基準（議長交際費）。別表を先に出し、条文は折りたたむ。条文の無いデータでは空文字 @returns {string} */
+  function renderStandards(dataset) {
+    const standards = dataset.standards;
+    if (!standards || !Array.isArray(standards.articles) || !standards.articles.length) return "";
+    const outside = periodsOutsideTable(dataset);
+    const articles = standards.articles.map(article => `<div class="article">
+      <p class="article-heading">第${esc(article.number)}条（${esc(article.heading)}）</p>
+      <p>${esc(article.text)}</p>
+      ${(article.items || []).length ? `<ol class="article-items">${article.items.map(item => `<li>${esc(item)}</li>`).join("")}</ol>` : ""}
+    </div>`).join("");
+    return `<h2 id="standards-title">${esc(standards.title)}</h2>
+      <p class="standards-meta">${esc(standards.decidedLabel)}（${esc(standards.appliedLabel)}）</p>
+      <table class="kosaihi-table standards-table" aria-label="別表（支出項目と支出内容）">
+        <caption>別表（支出項目と支出内容）</caption>
+        <thead><tr><th scope="col">支出項目</th><th scope="col">支出内容</th></tr></thead>
+        <tbody>${standards.table.map(row => `<tr><th scope="row">${esc(row.category)}</th><td>${esc(row.content)}</td></tr>`).join("")}</tbody>
+      </table>
+      ${outside.length ? `<p class="standards-note">公式の支出状況の表のうち、${esc(outside.join("、"))}は、別表と違う区分名（儀礼(お祝い)・儀礼(香典等)・接遇経費など）で掲載されています。このページでは公式の表記のまま載せています。</p>` : ""}
+      <details class="standards-articles"><summary>条文（全${standards.articles.length}条）を読む</summary>${articles}</details>
+      <p class="standards-source">出典：${externalLink({ label: standards.label, url: standards.url }, "")}</p>`;
+  }
+
+  window.SHINAGAWA_KOSAIHI_VIEW = { summarizeYear, renderYears, renderRules, renderStandards };
 
   // ここから先はブラウザでのみ動く
   if (typeof document === "undefined") return;
@@ -121,5 +159,7 @@
   const dataset = window.SHINAGAWA_KOSAIHI?.[root?.dataset.kosaihi];
   if (!root || !dataset) return;
   document.getElementById("rules-root").innerHTML = renderRules(dataset);
+  const standardsRoot = document.getElementById("standards-root");
+  if (standardsRoot) standardsRoot.innerHTML = renderStandards(dataset);
   document.getElementById("years-root").innerHTML = renderYears(dataset);
 })();
