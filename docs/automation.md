@@ -12,7 +12,7 @@
 | 本会議の会議録全文を作る | `.github/workflows/rebuild-plenary-fulltext.yml` | 手動 | 指定した年の本会議の全文と、質問者から原文への入口を作成 |
 | 品川区ニュースを収集 | `.github/workflows/collect-news.yml` | 3時間ごと、手動 | ニュースを収集し、変更がある場合だけ保存 |
 | 請願・陳情を収集 | `.github/workflows/collect-petitions.yml` | 毎週月曜、手動 | 公式ページから審議状況を取得して台帳を更新 |
-| 町会・自治会区域データを更新 | `.github/workflows/update-chokai.yml` | 毎週月曜、手動 | 町会一覧、境界、プロフィール、KMLを更新 |
+| 町会・自治会区域データを更新 | `.github/workflows/update-chokai.yml` | 手動のみ | 町会一覧、境界、プロフィール、KMLを更新 |
 | 委員会質疑を会議録から作り直す | `.github/workflows/rebuild-committees.yml` | 手動 | 指定年の委員会質疑・答弁要約を再生成 |
 | 本会議の質問・答弁を会議録から作り直す | `.github/workflows/rebuild-plenary.yml` | 手動 | 指定した平成年の本会議要約を再生成 |
 
@@ -34,9 +34,9 @@
 
 - ニュース収集 — 0:25、3:25、6:25、9:25、12:25、15:25、18:25、21:25
 - 請願・陳情 — 毎週月曜5:00
-- 町会・自治会 — 毎週月曜12:17
+町会・自治会の区域はほとんど変わらないため、定期実行はしません。区の資料が改定されたときに、Actionsの画面から手動で実行します。
 
-GitHub Actionsの混雑を避けるため、ニュースと町会データは毎時00分からずらしています。GitHub側の都合で開始が遅れる場合があります。
+GitHub Actionsの混雑を避けるため、ニュースは毎時00分からずらしています。GitHub側の都合で開始が遅れる場合があります。
 
 ## 手動での再生成
 

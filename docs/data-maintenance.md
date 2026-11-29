@@ -232,6 +232,8 @@ python3 scripts/prepare_seimu.py
 
 東京都・品川区の町会一覧と住所区域、公式Shape境界、品川区町会自治会連合会としながわすまいるネットの公開プロフィールを取得します。
 
+区域はほとんど変わらないため、定期実行はしていません。区の資料が改定されたときに、手元で下のコマンドを実行するか、Actionsの「町会・自治会区域データを更新」を手動で実行します。
+
 ```bash
 python3 scripts/prepare_chokai.py
 python3 scripts/prepare_chokai_boundaries.py
