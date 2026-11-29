@@ -46,10 +46,15 @@ test("出典付き財政データの歳入・歳出は同じ年度の当初予�
   // 会派別・議員別の表決は、公式PDFから自動で取り込んだ別ファイルにある
   load("data/votes.js");
   const { budgets } = context.window.SHINAGAWA_CIVIC_SOURCES;
-  const totals = { "fy-r05": 198794000000, "fy-r06": 203656000000, "fy-r07": 234763000000, "fy-r08": 236914000000 };
+  const totals = {
+    "fy-h29": 164536000000, "fy-h30": 174578000000, "fy-r01": 187754000000,
+    "fy-r02": 188325000000, "fy-r03": 182480000000, "fy-r04": 189072000000,
+    "fy-r05": 198794000000, "fy-r06": 203656000000, "fy-r07": 234763000000, "fy-r08": 236914000000
+  };
   for (const [id, total] of Object.entries(totals)) {
     const budget = budgets.years[id];
     assert.ok(budget?.sources.length, id);
+    assert.ok(budgets.population[id]?.date.endsWith("-04-01"), id);
     for (const rows of [budget.income, budget.spending]) {
       assert.equal(rows.reduce((sum, [, amount]) => sum + amount, 0), total, id);
       assert.equal(new Set(rows.map(([label]) => label)).size, rows.length, id);
@@ -59,6 +64,8 @@ test("出典付き財政データの歳入・歳出は同じ年度の当初予�
   assert.equal(budgets.years["fy-r05"].income.find(([label]) => label === "寄附金")[1], 18001000);
   assert.equal(budgets.years["fy-r06"].income.find(([label]) => label === "寄附金")[1], 93001000);
   assert.equal(budgets.population["fy-r05"].count, 406362);
+  assert.ok(budgets.years["fy-r01"].income.some(([label]) => label === "自動車取得税交付金"));
+  assert.ok(budgets.years["fy-r02"].income.some(([label]) => label === "環境性能割交付金"));
 });
 
 test("款別表示は対象年度と単位を切り替え、同じ款の前年度比を表示する", async () => {
@@ -81,9 +88,16 @@ test("款別表示は対象年度と単位を切り替え、同じ款の前年�
   listeners.change();
   assert.match(result.innerHTML, /2023-04-01時点の人口 406,362人/);
   assert.match(result.innerHTML, /特別区税 135,111円/);
+  assert.match(result.innerHTML, /前年度比/);
+  assert.doesNotMatch(result.innerHTML, /NaN/);
+
+  form.values.year = "fy-h29";
+  listeners.change();
+  assert.match(result.innerHTML, /2017-04-01時点の人口 385,122人/);
+  assert.match(result.innerHTML, /自動車取得税交付金/);
   assert.doesNotMatch(result.innerHTML, /前年度比|NaN/);
 
-  form.values.year = "fy-r04";
+  form.values.year = "fy-h28";
   listeners.change();
   assert.match(result.innerHTML, /款別比較は未収録/);
 });
