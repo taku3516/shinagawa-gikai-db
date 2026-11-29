@@ -16,6 +16,24 @@ main > section { padding: 32px 0 52px; }
   border: 1px solid var(--c-border); border-radius: 3px; background: var(--c-card); padding: 7px 11px;
   color: var(--c-main-dark); font-size: calc(12px * var(--fs)); font-weight: 700; text-align: center;
 }
+.standards {
+  margin-bottom: 28px; border: 1px solid var(--c-border); border-radius: 3px; background: var(--c-card); padding: 16px;
+}
+.standards h2 { margin: 0 0 4px; font-size: calc(18px * var(--fs)); }
+.standards-meta, .standards-note, .standards-source { margin: 8px 0 0; color: var(--c-ink-soft); font-size: calc(13px * var(--fs)); line-height: 1.8; }
+.guide-list { margin: 10px 0 0; font-size: calc(13px * var(--fs)); line-height: 1.8; }
+.guide-list > div { display: grid; grid-template-columns: 8em 1fr; gap: 4px 12px; border-top: 1px solid var(--c-rule); padding: 8px 0; }
+.guide-list > div:first-child { border-top: 0; }
+.guide-list dt { font-weight: 700; }
+.guide-list dd { margin: 0; }
+@media (max-width: 720px) { .guide-list > div { grid-template-columns: 1fr; } }
+.standards-table caption { padding-bottom: 4px; text-align: left; font-weight: 700; }
+.standards-articles { margin-top: 12px; font-size: calc(13px * var(--fs)); line-height: 1.8; }
+.standards-articles > summary { color: var(--c-main-dark); font-weight: 700; cursor: pointer; }
+.standards-articles .article { margin-top: 10px; }
+.standards-articles .article p { margin: 0; }
+.standards-articles .article-heading { font-weight: 700; }
+.standards-articles .article-items { margin: 4px 0 0; padding-left: 1.6em; list-style: decimal; }
 .year-card { margin-bottom: 24px; scroll-margin-top: 16px; }
 .year-heading { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: baseline; margin: 0 0 10px; }
 .year-heading h2 { margin: 0; color: var(--c-main-dark); font-size: calc(25px * var(--fs)); }

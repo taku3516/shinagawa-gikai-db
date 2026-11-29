@@ -81,6 +81,29 @@
       rows: () => window.SHINAGAWA_SEIJISHIKIN.organizations.flatMap(item => (item.reports || []).filter(report => report.url).map(report =>
         record(item.id + "-" + report.year, item.name, report.year, "seijishikin.html?q=" + encodeURIComponent(item.name), report.url)))
     },
+    // 区長交際費は明細1件1行。期間IDの末尾が月で、1〜3月は年度の翌年（r07-01 は2026年1月）
+    kuchoKosaihi: {
+      label: "区長交際費", sources: ["kucho-kosaihi"],
+      rows: () => window.SHINAGAWA_KOSAIHI.kucho.fiscalYears.flatMap(year => year.periods.flatMap(period => {
+        const month = Number(period.id.slice(-2));
+        const calendarYear = 2018 + Number(year.id.slice(1)) + (month < 4 ? 1 : 0);
+        return (period.items || []).map((item, index) => ({
+          ...record(`kucho-${period.id}-${index + 1}`, item.title, year.label + " " + period.label,
+            "kucho-kosaihi.html#kosaihi-" + period.id, period.document?.url || year.sourceUrl),
+          date: `${calendarYear}-${String(month).padStart(2, "0")}-${String(item.day).padStart(2, "0")}`,
+          amountYen: item.amount
+        }));
+      }))
+    },
+    // 議長交際費は公式の表の区分1行ずつ。備考には個別の金額が無いので、区分の件数・金額と一緒に並べる
+    gichoKosaihi: {
+      label: "議長交際費", sources: ["gicho-kosaihi"],
+      rows: () => window.SHINAGAWA_KOSAIHI.gicho.fiscalYears.flatMap(year => year.periods.flatMap(period => period.breakdown.map(row => ({
+        ...record(`gicho-${period.id}-${row.category}`, row.category, year.label + " " + period.label,
+          "gicho-kosaihi.html#kosaihi-" + period.id, year.sourceUrl),
+        category: row.category, count: row.count, amountYen: row.amount, notes: row.notes.join("／") || null
+      }))))
+    },
     regions: {
       label: "地域センター・町会", sources: ["chokai"],
       rows: () => db.chokai.regions.flatMap(item => item.associations.map(association =>

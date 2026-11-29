@@ -91,5 +91,28 @@ class VerifyTest(unittest.TestCase):
             self.assertEqual((len(items), sum(item["amount"] for item in items)), (count, amount), period_id)
 
 
+class GuideTest(unittest.TestCase):
+    def test_guide_lists_publication_categories_standards_transcribed_and_contact(self) -> None:
+        guide = kucho.guide("2026-11-30")
+        headings = [entry["heading"] for entry in guide]
+        self.assertEqual(headings, ["公開のしかた", "区分", "支出の基準", "書き写した月", "問い合わせ先"])
+        text = " ".join(entry["text"] for entry in guide)
+        self.assertIn("令和8年11月30日", text)
+        # 書き写した月は TRANSCRIBED から作る（年度の1〜3月は暦の翌年）
+        self.assertIn("令和5年4月分・令和8年9月分", text)
+        self.assertIn(kucho.CONTACT, text)
+        standards = next(entry for entry in guide if entry["heading"] == "支出の基準")
+        self.assertEqual(standards["link"]["url"], "gicho-kosaihi.html#standards-root")
+
+    def test_calendar_label_of_transcribed_month(self) -> None:
+        self.assertEqual(kucho.month_label("r07-01"), "令和8年1月")
+        self.assertEqual(kucho.month_label("r05-04"), "令和5年4月")
+
+    def test_contact_must_appear_on_official_page(self) -> None:
+        kucho.check_contact(f"<p>{kucho.CONTACT}</p>")
+        with self.assertRaises(ValueError):
+            kucho.check_contact("<p>総務課 広報担当</p>")
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -69,5 +69,24 @@ class SplitNotesTest(unittest.TestCase):
         self.assertEqual(gicho.split_notes("・A&amp;B", 1), ["A&B"])
 
 
+class StandardsTest(unittest.TestCase):
+    def test_standards_carry_decision_date_articles_and_table(self) -> None:
+        standards = gicho.STANDARDS
+        self.assertEqual(standards["decided"], "2024-06-17")
+        self.assertEqual(standards["applied"], "2024-06-17")
+        self.assertEqual([article["number"] for article in standards["articles"]], [1, 2, 3, 4, 5, 6])
+        # 別表の支出項目は、現行の公式の表の区分と同じ4つ
+        self.assertEqual([row["category"] for row in standards["table"]], ["接遇", "儀礼", "会費", "その他"])
+        # 「長」は康熙部首（U+2ED1 など）ではなく通常の漢字で持つ
+        text = repr(standards)
+        self.assertNotIn("\u2ed1", text.lower())
+        self.assertNotIn("\u2fa7", text.lower())
+
+    def test_rendered_data_keeps_standards(self) -> None:
+        rendered = gicho.render([], "2026-11-30")
+        self.assertIn('"decided": "2024-06-17"', rendered)
+        self.assertIn("慶事、弔事、餞別、見舞等に要する経費", rendered)
+
+
 if __name__ == "__main__":
     unittest.main()

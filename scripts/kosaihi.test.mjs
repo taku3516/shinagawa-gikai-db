@@ -161,6 +161,41 @@ test("明細のある期間は日・件名・金額の表を出す", () => {
   assert.ok(html.includes("https://example.test/9.pdf"));
 });
 
+test("議長交際費の支出基準は、決定日・別表・条文と原資料へのリンクを出す", () => {
+  const { SHINAGAWA_KOSAIHI: data, SHINAGAWA_KOSAIHI_VIEW: view } = loadKosaihi();
+  const html = view.renderStandards(data.gicho);
+  assert.match(html, /令和6年6月17日/);
+  for (const row of data.gicho.standards.table) {
+    assert.ok(html.includes(`<th scope="row">${row.category}</th>`), row.category);
+  }
+  // 条文は折りたたみで全6条
+  assert.match(html, /<details/);
+  assert.equal((html.match(/class="article-heading"/g) || []).length, 6);
+  assert.ok(html.includes(data.gicho.standards.url));
+  // 別表と違う区分名で載っている期間を、データから数えて示す（全期間が旧区分の年度は年度名だけ）
+  assert.match(html, /別表と違う区分名/);
+  assert.match(html, /令和4年度、令和5年度、令和7年度 1月〜3月/);
+  // 条文が無いデータ（区長交際費）では何も出さない
+  assert.equal(view.renderStandards(data.kucho), "");
+  // 文字はエスケープする
+  const escaped = view.renderStandards({ standards: { ...data.gicho.standards, table: [{ category: "<x>", content: "a&b" }] } });
+  assert.ok(escaped.includes("&lt;x&gt;") && escaped.includes("a&amp;b"));
+});
+
+test("区長交際費の見方は、説明の項目と、1月に集中していることをデータから数えて出す", () => {
+  const { SHINAGAWA_KOSAIHI: data, SHINAGAWA_KOSAIHI_VIEW: view } = loadKosaihi();
+  const html = view.renderGuide(data.kucho);
+  for (const entry of data.kucho.guide) assert.ok(html.includes(entry.heading), entry.heading);
+  assert.ok(html.includes('href="gicho-kosaihi.html#standards-root"'));
+  // 最新の完結した年度（令和7年度）で数える。103件中53件・488,500円が1月、うち52件が新年・賀詞・新春の会合
+  assert.match(html, /令和7年度は103件中53件（488,500円）が1月/);
+  assert.match(html, /53件中52件/);
+  // 説明の無いデータでは何も出さない
+  assert.equal(view.renderGuide({ fiscalYears: [] }), "");
+  // 文字はエスケープする
+  assert.ok(view.renderGuide({ fiscalYears: [], guide: [{ heading: "<h>", text: "a&b" }] }).includes("&lt;h&gt;"));
+});
+
 test("2つのページは同じ表示スクリプトを使い、どちらのデータかを属性で示す", () => {
   for (const [id, path, title] of PAGES) {
     const html = read(path);
