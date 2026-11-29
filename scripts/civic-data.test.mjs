@@ -102,6 +102,18 @@ test("款別表示は対象年度と単位を切り替え、同じ款の前年�
   assert.match(result.innerHTML, /実質収支（一般会計）<\/dt><dd>5,894,192,931円/);
   assert.match(result.innerHTML, /hpg00002415001_18\.pdf#page=10/);
 
+  for (const [id, figures] of [
+    ["fy-r04", ["203,475,692,000円", "195,916,375,816円", "189,338,391,448円", "6,260,781,368円"]],
+    ["fy-r03", ["204,080,087,000円", "193,861,082,116円", "186,855,913,165円", "6,943,805,951円"]],
+    ["fy-r02", ["249,657,375,300円", "239,978,671,702円", "236,316,697,152円", "3,505,484,550円"]],
+    ["fy-r01", ["189,127,904,000円", "184,157,061,193円", "179,044,345,003円", "5,075,088,890円"]]
+  ]) {
+    form.values.year = id;
+    listeners.change();
+    for (const figure of figures) assert.ok(result.innerHTML.includes(figure), `${id} ${figure}`);
+    assert.match(result.innerHTML, /hpg00002415001_18\.pdf#page=10/);
+  }
+
   form.values = { year: "fy-r05", unit: "person" };
   listeners.change();
   assert.match(result.innerHTML, /2023-04-01時点の人口 406,362人/);
