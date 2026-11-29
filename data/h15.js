@@ -1427,7 +1427,7 @@ window.SHINAGAWA_DB.years["h15"] = {
     },
     {
       "meetingId": "h15-1t",
-      "number": "15年 第１号",
+      "number": "平成15年 請願第1号",
       "title": "「武力で平和は築けない！」イラク問題の平和的解決を求める意見書採択に関する請願",
       "result": "継続審査",
       "links": [

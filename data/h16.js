@@ -1615,7 +1615,7 @@ window.SHINAGAWA_DB.years["h16"] = {
     },
     {
       "meetingId": "h16-2t",
-      "number": "16年 請願第3号",
+      "number": "平成16年 陳情第3号",
       "title": "宮下公園に関する陳情",
       "result": "不採択",
       "links": [

@@ -451,8 +451,13 @@
     function petitionDetailUrl(petition) {
       const number = String(petition.number || "")
         .replace(/[０-９]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xfee0))
-        .replace(/\s+/g, "");
-      const parts = /^(平成|令和)(元|\d{1,2})年(請願|陳情)第(\d{1,3})(?:-(\d{1,2}))?号$/.exec(number);
+        .replace(/\s+/g, "").replace(/－/g, "-");
+      const fullNumber = /^(平成|令和)(元|\d{1,2})年(請願|陳情)第(\d{1,3})(?:-(\d{1,2}))?号$/;
+      const historicalNumber = /^(\d{1,2})年(?:請願|陳情)第\d{1,3}(?:-\d{1,2})?号$/.exec(number);
+      const meetingYear = /^h(\d{2})-/.exec(petition.meetingId || "");
+      const isHeisei = historicalNumber && meetingYear && Number(historicalNumber[1]) >= 1
+        && Number(historicalNumber[1]) <= Number(meetingYear[1]);
+      const parts = fullNumber.exec(isHeisei ? `平成${number}` : number);
       if (!parts) {
         return petition.title ? `seigan.html?q=${encodeURIComponent(petition.title)}` : "seigan.html";
       }
