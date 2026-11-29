@@ -48,6 +48,27 @@ TABLE = """
 
 
 @unittest.skipUnless(HAS_BS4, "beautifulsoup4 が無い環境では議案一覧の読み取りを試さない")
+class TitleCellTest(unittest.TestCase):
+    def title(self, cell: str) -> str:
+        soup = prepare_history.clean_soup(f"<table><tr><td>{cell}</td></tr></table>")
+        return prepare_history.text_without_document_suffix(soup.select_one("td"))
+
+    def test_資料が2つ並ぶ件名欄は最初の資料の題名だけを取る(self) -> None:
+        # 令和2年第3回臨時会の第99号議案。議案本体と「区長の意見」が並ぶ
+        cell = ('<a href="R203_99_2.doc">羽田新飛行経路の運用の賛否を問う品川区民投票条例(.doc.41KB)</a></p>'
+                '<p style="padding-top:20px;"><a href="R203_99_02_2.doc">区長の意見(.doc.37KB)</a></p>')
+        self.assertEqual(self.title(cell), "羽田新飛行経路の運用の賛否を問う品川区民投票条例")
+
+    def test_題名がリンクの外と中の両方の形を読む(self) -> None:
+        # 令和5年以降は題名がリンクの外、平成29年〜令和元年は題名ごとリンクの中
+        self.assertEqual(self.title('職員の給与に関する条例（<a href="a.pdf">.pdf.23KB</a>/<a href="a.docx">.docx.27KB</a>）'),
+                         "職員の給与に関する条例")
+        self.assertEqual(self.title('<a href="a.pdf">品川区手数料条例の一部を改正する条例(.pdf.19KB)</a>'),
+                         "品川区手数料条例の一部を改正する条例")
+        self.assertEqual(self.title("資料の無い議案"), "資料の無い議案")
+
+
+@unittest.skipUnless(HAS_BS4, "beautifulsoup4 が無い環境では議案一覧の読み取りを試さない")
 class MissingRowTagTest(unittest.TestCase):
     def test_開きタグの抜けた行も議案として読む(self) -> None:
         bills, _ = prepare_history.parse_proposals_and_petitions(TABLE, "https://example.invalid/r04_03t1", "r04-3t")
