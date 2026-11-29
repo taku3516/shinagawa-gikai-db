@@ -374,6 +374,7 @@
   <script src="kensaku-jimujigyo.js"></script>
   <script src="kensaku-seimu.js"></script>
   <script src="kensaku-kosaihi.js"></script>
+  <script src="kensaku-gyosei.js"></script>
   <script src="data/civic-sources.js"></script>
 
   <script>
@@ -905,40 +906,8 @@
       });
     }
 
-    // 事務事業評価（政策評価の資料も含む）。年度ごとに1件、評価シート等の資料は links にまとめる
-    const gyoseiData = window.SHINAGAWA_GYOSEI || { fiscalYears: [] };
-    for (const fiscalYear of gyoseiData.fiscalYears || []) {
-      const era = String(fiscalYear.label).match(/(令和|平成)\s*(元|\d+)/);
-      let year = null;
-      if (era) {
-        const n = era[2] === "元" ? 1 : Number(era[2]);
-        year = era[1] === "令和" ? 2018 + n : 1988 + n;
-      }
-      const documents = (fiscalYear.sheets || []).concat(fiscalYear.links || []);
-      const detail = [
-        fiscalYear.projects ? `評価した事務事業は${fiscalYear.projects}件です。` : "",
-        fiscalYear.targetFiscalYear ? `評価の対象は${fiscalYear.targetFiscalYear}です。` : "",
-        fiscalYear.note || ""
-      ].filter(Boolean).join(" ");
-      addItem({
-        id: `gyosei-${fiscalYear.id}`,
-        category: "gyosei",
-        type: "事務事業評価",
-        year,
-        title: `${fiscalYear.label} 事務事業評価`,
-        meta: [fiscalYear.label, fiscalYear.status,
-               fiscalYear.projects ? `${fiscalYear.projects}事業` : "",
-               `資料${documents.length}件`].filter(Boolean).join("／"),
-        body: detail,
-        source: "品川区",
-        primary: ["行政評価", "事務事業評価", "政策評価", fiscalYear.label,
-                  fiscalYear.targetFiscalYear].filter(Boolean)
-          .concat(documents.map((document) => document.label)),
-        tags: ["事務事業評価", fiscalYear.status].filter(Boolean),
-        links: [{ type: "internal", label: "事務事業評価のページで見る", url: `gyosei.html?fy=${fiscalYear.id}` }]
-          .concat(documents.map((document) => ({ type: "official", label: document.label, url: document.url })))
-      });
-    }
+    // 事務事業評価（政策評価の資料も含む）。項目づくりは kensaku-gyosei.js（scripts/gyosei-search.test.mjs で確認）
+    for (const item of window.SHINAGAWA_GYOSEI_SEARCH.items(window.SHINAGAWA_GYOSEI)) addItem(item);
 
     // 政務活動費。項目づくりは kensaku-seimu.js（scripts/seimu-search.test.mjs で確認）
     for (const item of window.SHINAGAWA_SEIMU_SEARCH.items(window.SHINAGAWA_SEIMU)) addItem(item);
