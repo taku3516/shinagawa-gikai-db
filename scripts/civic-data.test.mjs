@@ -130,12 +130,35 @@ test("款別表示は対象年度と単位を切り替え、同じ款の前年�
   listeners.change();
   assert.match(result.innerHTML, /2017-04-01時点の人口 385,122人/);
   assert.match(result.innerHTML, /自動車取得税交付金/);
+  assert.match(result.innerHTML, /実質収支（一般会計）<\/dt><dd>16,104円/);
   assert.doesNotMatch(result.innerHTML, /前年度比|NaN/);
 
-  form.values.year = "fy-h28";
+  for (const [id, figures] of [
+    ["fy-h30", ["175,992,789,000円", "172,068,424,182円", "166,880,435,850円", "5,187,988,332円", "1,716億8,802万円"]],
+    ["fy-h29", ["170,826,658,000円", "168,544,778,964円", "162,342,966,332円", "6,201,812,632円", "1,681億7,349万円"]]
+  ]) {
+    form.values = { year: id, unit: "total" };
+    listeners.change();
+    for (const figure of figures) assert.ok(result.innerHTML.includes(figure), `${id} ${figure}`);
+    assert.match(result.innerHTML, /決算審査時の予算現額（一般会計）/);
+    assert.match(result.innerHTML, /決算・歳入（普通会計）/);
+    assert.match(result.innerHTML, /hpg00002415001_16\.pdf#page=10/);
+  }
+
+  form.values = { year: "fy-h28", unit: "person" };
   listeners.change();
   assert.match(result.innerHTML, /款別比較は未収録/);
   assert.match(result.innerHTML, /実質収支（普通会計）<\/dt><dd>未収録/);
+
+  load("civic-catalog.js");
+  const financeRows = context.window.SHINAGAWA_CATALOG.datasets.finance.rows();
+  const heisei30 = financeRows.find(row => row.id === "fy-h30");
+  assert.equal(heisei30.account, "普通会計");
+  assert.equal(heisei30.revenue, "1,716億8,802万円");
+  assert.equal(heisei30.generalRevenueYen, 172068424182);
+  assert.equal(heisei30.generalRealBalanceYen, 5187988332);
+  assert.match(heisei30.generalSettlementSource, /hpg00002415001_16\.pdf#page=10$/);
+  assert.equal(financeRows.find(row => row.id === "fy-r04").generalRevenueYen, 195916375816);
 });
 
 test("政務活動費の費目別支出は公式資料の支出額に一致し、政務活動費ページの交付先に結び付く", () => {
