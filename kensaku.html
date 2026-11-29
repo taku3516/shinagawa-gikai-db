@@ -271,7 +271,7 @@
         <p class="breadcrumb"><a href="index.html">← 品川区議会DB トップへ</a></p>
         <h1>横断検索</h1>
         <p class="lead">
-          平成13年〜令和8年の議会情報に加え、人物・選挙・政務活動費・政治資金・品川区ニュースをまとめて検索できます。複数の言葉はスペースで区切ると、すべてを含む結果に絞り込めます。
+          平成13年〜令和8年の議会情報に加え、人物・選挙・政務活動費・政治資金・交際費・品川区ニュースをまとめて検索できます。複数の言葉はスペースで区切ると、すべてを含む結果に絞り込めます。
         </p>
         <div class="notice">
           検索の対象は、本会議の質問・答弁の要約と、委員会の会議録から抜き出した文です。
@@ -361,6 +361,8 @@
   <script src="data/gyosei.js"></script>
   <script src="data/seimu.js"></script>
   <script src="data/seijishikin.js"></script>
+  <script src="data/kucho-kosaihi.js"></script>
+  <script src="data/gicho-kosaihi.js"></script>
   <script src="data/senkyo-shushi.js"></script>
   <script src="data/news-items.js"></script>
   <script src="data/resolutions.js"></script>
@@ -371,6 +373,7 @@
   <script src="civic-data.js"></script>
   <script src="kensaku-jimujigyo.js"></script>
   <script src="kensaku-seimu.js"></script>
+  <script src="kensaku-kosaihi.js"></script>
   <script src="data/civic-sources.js"></script>
 
   <script>
@@ -384,6 +387,7 @@
       { id: "gyosei", label: "事務事業評価" },
       { id: "expenses", label: "政務活動費" },
       { id: "political-funds", label: "政治資金" },
+      { id: "kosaihi", label: "交際費" },
       { id: "resolutions", label: "意見書・決議等" },
       { id: "public-comments", label: "区の意見募集" },
       { id: "news", label: "ニュース" },
@@ -961,6 +965,9 @@
       });
     }
 
+    // 区長交際費・議長交際費。項目づくりは kensaku-kosaihi.js（scripts/kosaihi-search.test.mjs で確認）
+    for (const item of window.SHINAGAWA_KOSAIHI_SEARCH.items(window.SHINAGAWA_KOSAIHI)) addItem(item);
+
     const resolutionData = window.SHINAGAWA_RESOLUTIONS || { items: [] };
     for (const resolution of resolutionData.items || []) {
       addItem({
@@ -1228,7 +1235,7 @@
       renderCategoryTabs();
 
       if (!browseMode) {
-        elements.hit.textContent = `人物・選挙・政務活動費・政治資金・ニュースの${INDEX.length.toLocaleString("ja-JP")}件と、平成13年〜令和8年の議会情報、令和5〜7年度の事務事業評価（延べ1,986事業）から検索`;
+        elements.hit.textContent = `人物・選挙・政務活動費・政治資金・交際費・ニュースの${INDEX.length.toLocaleString("ja-JP")}件と、平成13年〜令和8年の議会情報、令和5〜7年度の事務事業評価（延べ1,986事業）から検索`;
         elements.results.innerHTML = "";
         elements.guide.hidden = false;
         elements.guide.innerHTML = `<h2>検索する内容を入力してください</h2>
