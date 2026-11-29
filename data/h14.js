@@ -3,7 +3,7 @@ window.SHINAGAWA_DB = window.SHINAGAWA_DB || { site: null, years: {} };
 window.SHINAGAWA_DB.years["h14"] = {
   "id": "h14",
   "label": "平成14年",
-  "updatedAt": "2026-07-30",
+  "updatedAt": "2026-11-29",
   "yearSummary": {
     "title": "平成14年（2002年）の本会議",
     "text": "この年は公式サイトに質問者・発言事項のページが無いため、正式会議録の本文から質問者と発言項目を機械抽出して掲載しています。抽出漏れの可能性があるため、正確な内容は各リンク先の会議録原文を確認してください。"
@@ -104,6 +104,12 @@ window.SHINAGAWA_DB.years["h14"] = {
       "questionsSection": {
         "title": "代表質問・一般質問（会議録から抽出）",
         "lead": "会議録から抽出した15名・48項目です。正確な内容は各リンク先の会議録原文を確認してください。"
+      },
+      "billsSection": {
+        "lead": "正式会議録から、3月11日と3月28日に採決された議案35件を収録しています。"
+      },
+      "petitionsSection": {
+        "lead": "正式会議録で個別に確認できた取り下げ承認を収録しています。"
       }
     },
     {
@@ -153,6 +159,12 @@ window.SHINAGAWA_DB.years["h14"] = {
       "questionsSection": {
         "title": "代表質問・一般質問（会議録から抽出）",
         "lead": "会議録から抽出した9名・22項目です。正確な内容は各リンク先の会議録原文を確認してください。"
+      },
+      "billsSection": {
+        "lead": "正式会議録から、6月28日と7月12日に採決された議案18件を収録しています。"
+      },
+      "petitionsSection": {
+        "lead": "正式会議録で個別に確認できた取り下げ承認を収録しています。"
       }
     },
     {
@@ -202,6 +214,9 @@ window.SHINAGAWA_DB.years["h14"] = {
       "questionsSection": {
         "title": "代表質問・一般質問（会議録から抽出）",
         "lead": "会議録から抽出した9名・16項目です。正確な内容は各リンク先の会議録原文を確認してください。"
+      },
+      "billsSection": {
+        "lead": "正式会議録から、議案18件と平成13年度の決算認定5件を収録しています。"
       }
     },
     {
@@ -275,6 +290,1973 @@ window.SHINAGAWA_DB.years["h14"] = {
     }
   ],
   "bills": [
+    {
+      "meetingId": "h14-1t",
+      "number": "第11号議案",
+      "proposer": "区長提出",
+      "title": "政治倫理の確立のための品川区長の資産等の公開に関する条例の一部を改正する条例",
+      "summary": "無額面化に合わせ、区長の資産公開で報告する株券の表示を株数のみに改める。",
+      "tags": [
+        "条例（一部改正）"
+      ],
+      "result": "原案可決",
+      "introducedOn": "2002-03-01",
+      "referral": "総務委員会",
+      "voteDate": "2002-03-28",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "3月1日の本会議会議録（上程・付託）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=24#one"
+        },
+        {
+          "type": "minutes",
+          "label": "3月28日の本会議会議録（委員長報告・採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=28#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h14-1t",
+      "number": "第12号議案",
+      "proposer": "区長提出",
+      "title": "品川区同和対策資金貸付条例を廃止する条例",
+      "summary": "国の特別対策の終了などを踏まえ、区の同和対策資金貸付事業を終了する。",
+      "tags": [
+        "条例（廃止）"
+      ],
+      "result": "原案可決",
+      "introducedOn": "2002-03-01",
+      "referral": "総務委員会",
+      "voteDate": "2002-03-28",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "3月1日の本会議会議録（上程・付託）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=24#one"
+        },
+        {
+          "type": "minutes",
+          "label": "3月28日の本会議会議録（委員長報告・採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=28#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h14-1t",
+      "number": "第13号議案",
+      "proposer": "区長提出",
+      "title": "品川区職員定数条例の一部を改正する条例",
+      "summary": "区職員の定数を3,086人から2,977人に改める。",
+      "tags": [
+        "条例（一部改正）"
+      ],
+      "result": "原案可決",
+      "introducedOn": "2002-03-01",
+      "referral": "総務委員会",
+      "voteDate": "2002-03-28",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "3月1日の本会議会議録（上程・付託）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=24#one"
+        },
+        {
+          "type": "minutes",
+          "label": "3月28日の本会議会議録（委員長報告・採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=28#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h14-1t",
+      "number": "第14号議案",
+      "proposer": "区長提出",
+      "title": "職員の勤務時間、休日、休暇等に関する条例の一部を改正する条例",
+      "summary": "介護休暇の対象を見直し、再任用の短時間勤務職員に昼休みを付与できるようにする。",
+      "tags": [
+        "条例（一部改正）"
+      ],
+      "result": "原案可決",
+      "introducedOn": "2002-03-01",
+      "referral": "総務委員会",
+      "voteDate": "2002-03-28",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "3月1日の本会議会議録（上程・付託）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=24#one"
+        },
+        {
+          "type": "minutes",
+          "label": "3月28日の本会議会議録（委員長報告・採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=28#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h14-1t",
+      "number": "第15号議案",
+      "proposer": "区長提出",
+      "title": "職員の育児休業等に関する条例の一部を改正する条例",
+      "summary": "職員が計画的に育児を分担できるよう、育児休業の再承認に関する規定を設ける。",
+      "tags": [
+        "条例（一部改正）"
+      ],
+      "result": "原案可決",
+      "introducedOn": "2002-03-01",
+      "referral": "総務委員会",
+      "voteDate": "2002-03-28",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "3月1日の本会議会議録（上程・付託）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=24#one"
+        },
+        {
+          "type": "minutes",
+          "label": "3月28日の本会議会議録（委員長報告・採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=28#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h14-1t",
+      "number": "第16号議案",
+      "proposer": "区長提出",
+      "title": "職員の特殊勤務手当に関する条例の一部を改正する条例",
+      "summary": "清掃業務手当など、業務の特殊性が失われた4種類の手当を廃止する。",
+      "tags": [
+        "条例（一部改正）"
+      ],
+      "result": "原案可決",
+      "introducedOn": "2002-03-01",
+      "referral": "総務委員会",
+      "voteDate": "2002-03-28",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "3月1日の本会議会議録（上程・付託）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=24#one"
+        },
+        {
+          "type": "minutes",
+          "label": "3月28日の本会議会議録（委員長報告・採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=28#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h14-1t",
+      "number": "第17号議案",
+      "proposer": "区長提出",
+      "title": "品川区職員住宅資金融資基金条例の一部を改正する条例",
+      "summary": "職員住宅資金融資のあっせん制度を休止するため、基金の額の定め方を改め、必要に応じて基金を処分できるようにする。",
+      "tags": [
+        "条例（一部改正）"
+      ],
+      "result": "原案可決",
+      "introducedOn": "2002-03-01",
+      "referral": "総務委員会",
+      "voteDate": "2002-03-28",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "3月1日の本会議会議録（上程・付託）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=24#one"
+        },
+        {
+          "type": "minutes",
+          "label": "3月28日の本会議会議録（委員長報告・採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=28#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h14-1t",
+      "number": "第18号議案",
+      "proposer": "区長提出",
+      "title": "品川区中小企業事業資金融資あっ旋条例の一部を改正する条例",
+      "summary": "中小企業向け緊急資金の融資あっせん要件を緩和し、商店街活性化資金の限度額を8,000万円から1億円に引き上げる。",
+      "tags": [
+        "条例（一部改正）"
+      ],
+      "result": "原案可決",
+      "introducedOn": "2002-03-01",
+      "referral": "区民委員会",
+      "voteDate": "2002-03-28",
+      "committeeResult": "3月4日に委員会で審査・採決",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "3月1日の本会議会議録（上程・付託）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=24#one"
+        },
+        {
+          "type": "minutes",
+          "label": "3月28日の本会議会議録（委員長報告・採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=28#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h14-1t",
+      "number": "第19号議案",
+      "proposer": "区長提出",
+      "title": "品川区勤労者生活資金融資基金条例および品川区勤労者生活資金融資あっ旋条例を廃止する条例",
+      "summary": "利用者の減少などを踏まえ、勤労者向け生活資金の融資あっせん制度と基金に関する条例を廃止する。",
+      "tags": [
+        "条例（廃止）"
+      ],
+      "result": "原案可決",
+      "introducedOn": "2002-03-01",
+      "referral": "区民委員会",
+      "voteDate": "2002-03-28",
+      "committeeResult": "3月4日に委員会で審査・採決",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "3月1日の本会議会議録（上程・付託）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=24#one"
+        },
+        {
+          "type": "minutes",
+          "label": "3月28日の本会議会議録（委員長報告・採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=28#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h14-1t",
+      "number": "第20号議案",
+      "proposer": "区長提出",
+      "title": "品川区立中小企業センター条例の一部を改正する条例",
+      "summary": "産業PRや伝統工芸のコーナーを充実させるため、中小企業センター1階の展示室を廃止する。",
+      "tags": [
+        "条例（一部改正）"
+      ],
+      "result": "原案可決",
+      "introducedOn": "2002-03-01",
+      "referral": "区民委員会",
+      "voteDate": "2002-03-28",
+      "committeeResult": "3月4日に委員会で審査・採決",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "3月1日の本会議会議録（上程・付託）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=24#one"
+        },
+        {
+          "type": "minutes",
+          "label": "3月28日の本会議会議録（委員長報告・採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=28#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h14-1t",
+      "number": "第21号議案",
+      "proposer": "区長提出",
+      "title": "品川区国民健康保険条例の一部を改正する条例",
+      "summary": "介護保険の第2号被保険者にかかる国民健康保険料の介護分について、所得割と均等割を引き下げる。",
+      "tags": [
+        "条例（一部改正）"
+      ],
+      "result": "原案可決",
+      "introducedOn": "2002-03-01",
+      "referral": "区民委員会",
+      "voteDate": "2002-03-28",
+      "committeeResult": "3月4日に委員会で審査・採決",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "3月1日の本会議会議録（上程・付託）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=24#one"
+        },
+        {
+          "type": "minutes",
+          "label": "3月28日の本会議会議録（委員長報告・採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=28#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h14-1t",
+      "number": "第22号議案",
+      "proposer": "区長提出",
+      "title": "品川区生業資金貸付条例および品川区応急小口資金貸付条例の廃止に伴う貸付金債権に係る償還金等の減免等に関する条例を廃止する条例",
+      "summary": "滞納債権の処理が終了したため、生業資金と応急小口資金の返済の減免などを定めた条例を廃止する。",
+      "tags": [
+        "条例（廃止）"
+      ],
+      "result": "原案可決",
+      "introducedOn": "2002-03-01",
+      "referral": "厚生委員会",
+      "voteDate": "2002-03-28",
+      "committeeResult": "3月4日に委員会で審査・採決",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "3月1日の本会議会議録（上程・付託）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=24#one"
+        },
+        {
+          "type": "minutes",
+          "label": "3月28日の本会議会議録（委員長報告・採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=28#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h14-1t",
+      "number": "第23号議案",
+      "proposer": "区長提出",
+      "title": "品川区母子生活支援施設条例の一部を改正する条例",
+      "summary": "母子生活支援施設ひまわり荘の入所者の保護や指導に関する事務を社会福祉法人に委託する。",
+      "tags": [
+        "条例（一部改正）"
+      ],
+      "result": "原案可決",
+      "introducedOn": "2002-03-01",
+      "referral": "厚生委員会",
+      "voteDate": "2002-03-28",
+      "committeeResult": "3月4日に委員会で審査・採決",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "3月1日の本会議会議録（上程・付託）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=24#one"
+        },
+        {
+          "type": "minutes",
+          "label": "3月28日の本会議会議録（委員長報告・採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=28#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h14-1t",
+      "number": "第24号議案",
+      "proposer": "区長提出",
+      "title": "品川区立児童センター条例の一部を改正する条例",
+      "summary": "八潮北学童保育クラブの統合に伴い、八潮児童センター八潮北分館を廃止する。",
+      "tags": [
+        "条例（一部改正）"
+      ],
+      "result": "原案可決",
+      "introducedOn": "2002-03-01",
+      "referral": "厚生委員会",
+      "voteDate": "2002-03-28",
+      "committeeResult": "3月4日に委員会で審査・採決",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "3月1日の本会議会議録（上程・付託）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=24#one"
+        },
+        {
+          "type": "minutes",
+          "label": "3月28日の本会議会議録（委員長報告・採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=28#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h14-1t",
+      "number": "第25号議案",
+      "proposer": "区長提出",
+      "title": "品川区プールの管理に関する条例の一部を改正する条例",
+      "summary": "相続や会社の合併・分割でプール経営を引き継ぐ場合に、届出で営業を続けられるようにする。",
+      "tags": [
+        "条例（一部改正）"
+      ],
+      "result": "原案可決",
+      "introducedOn": "2002-03-01",
+      "referral": "厚生委員会",
+      "voteDate": "2002-03-28",
+      "committeeResult": "3月4日に委員会で審査・採決",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "3月1日の本会議会議録（上程・付託）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=24#one"
+        },
+        {
+          "type": "minutes",
+          "label": "3月28日の本会議会議録（委員長報告・採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=28#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h14-1t",
+      "number": "第26号議案",
+      "proposer": "区長提出",
+      "title": "品川区地球環境リサイクル基金条例の一部を改正する条例",
+      "summary": "環境保全やリサイクル活動を支援する基金を1億円から10億円に増額する。",
+      "tags": [
+        "条例（一部改正）"
+      ],
+      "result": "原案可決",
+      "introducedOn": "2002-03-01",
+      "referral": "区民委員会",
+      "voteDate": "2002-03-11",
+      "committeeResult": "3月4日に委員会で審査・採決",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "3月1日の本会議会議録（上程・付託）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=24#one"
+        },
+        {
+          "type": "minutes",
+          "label": "3月11日の本会議会議録（委員長報告・採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=26#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h14-1t",
+      "number": "第27号議案",
+      "proposer": "区長提出",
+      "title": "品川区みどりの条例の一部を改正する条例",
+      "summary": "敷地面積が1,000平方メートルを超える土地で建築などを行う際に、屋上や壁面などを含む緑化計画の提出を義務付ける。",
+      "tags": [
+        "条例（一部改正）"
+      ],
+      "result": "原案可決",
+      "introducedOn": "2002-03-01",
+      "referral": "建設委員会",
+      "voteDate": "2002-03-28",
+      "committeeResult": "3月4日に委員会で審査・採決",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "3月1日の本会議会議録（上程・付託）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=24#one"
+        },
+        {
+          "type": "minutes",
+          "label": "3月28日の本会議会議録（委員長報告・採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=28#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h14-1t",
+      "number": "第28号議案",
+      "proposer": "区長提出",
+      "title": "品川区手数料条例の一部を改正する条例",
+      "summary": "道路の位置指定や建ぺい率の特例許可などにかかる申請手数料を定める。",
+      "tags": [
+        "条例（一部改正）"
+      ],
+      "result": "原案可決",
+      "introducedOn": "2002-03-01",
+      "referral": "建設委員会",
+      "voteDate": "2002-03-28",
+      "committeeResult": "3月4日に委員会で審査・採決",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "3月1日の本会議会議録（上程・付託）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=24#one"
+        },
+        {
+          "type": "minutes",
+          "label": "3月28日の本会議会議録（委員長報告・採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=28#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h14-1t",
+      "number": "第29号議案",
+      "proposer": "区長提出",
+      "title": "品川区立学校の学校医、学校歯科医および学校薬剤師の公務災害補償に関する条例",
+      "summary": "区立学校の学校医、学校歯科医、学校薬剤師に対する公務災害補償の手続を定める。",
+      "tags": [
+        "条例（新規）"
+      ],
+      "result": "原案可決",
+      "introducedOn": "2002-03-01",
+      "referral": "文教委員会",
+      "voteDate": "2002-03-28",
+      "committeeResult": "3月4日に委員会で審査・採決",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "3月1日の本会議会議録（上程・付託）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=24#one"
+        },
+        {
+          "type": "minutes",
+          "label": "3月28日の本会議会議録（委員長報告・採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=28#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h14-1t",
+      "number": "第30号議案",
+      "proposer": "区長提出",
+      "title": "幼稚園教育職員の勤務時間、休日、休暇等に関する条例の一部を改正する条例",
+      "summary": "幼稚園教育職員が介護休暇を取る際に、介護の対象となる家族などの範囲を見直す。",
+      "tags": [
+        "条例（一部改正）"
+      ],
+      "result": "原案可決",
+      "introducedOn": "2002-03-01",
+      "referral": "文教委員会",
+      "voteDate": "2002-03-28",
+      "committeeResult": "3月4日に委員会で審査・採決",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "3月1日の本会議会議録（上程・付託）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=24#one"
+        },
+        {
+          "type": "minutes",
+          "label": "3月28日の本会議会議録（委員長報告・採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=28#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h14-1t",
+      "number": "第31号議案",
+      "proposer": "区長提出",
+      "title": "目黒川右岸排水施設整備工事その2請負契約",
+      "summary": "西五反田の雨水バイパス管の仕上げ工事について、請負契約を締結する。",
+      "tags": [
+        "契約"
+      ],
+      "result": "原案可決",
+      "introducedOn": "2002-03-01",
+      "referral": "総務委員会",
+      "voteDate": "2002-03-28",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "3月1日の本会議会議録（上程・付託）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=24#one"
+        },
+        {
+          "type": "minutes",
+          "label": "3月28日の本会議会議録（委員長報告・採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=28#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h14-1t",
+      "number": "第1号議案",
+      "proposer": "区長提出",
+      "title": "平成13年度品川区一般会計補正予算",
+      "summary": "一般会計の歳入・歳出を18億7,338万9千円減額する。公共施設整備基金への積立金を追加し、国民健康保険事業会計への繰出金や都市計画道路の拡幅費を減額する。",
+      "tags": [
+        "補正予算"
+      ],
+      "result": "原案可決",
+      "introducedOn": "2002-03-01",
+      "referral": "予算特別委員会",
+      "voteDate": "2002-03-11",
+      "committeeResult": "3月7日に予算特別委員会で審査・採決",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "3月1日の本会議会議録（上程・付託）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=24#one"
+        },
+        {
+          "type": "minutes",
+          "label": "3月11日の本会議会議録（委員長報告・採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=26#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h14-1t",
+      "number": "第2号議案",
+      "proposer": "区長提出",
+      "title": "平成13年度品川区国民健康保険事業会計補正予算",
+      "summary": "療養給付費などを見直し、歳入・歳出をそれぞれ6億1,687万4千円減額する。",
+      "tags": [
+        "補正予算"
+      ],
+      "result": "原案可決",
+      "introducedOn": "2002-03-01",
+      "referral": "予算特別委員会",
+      "voteDate": "2002-03-11",
+      "committeeResult": "3月7日に予算特別委員会で審査・採決",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "3月1日の本会議会議録（上程・付託）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=24#one"
+        },
+        {
+          "type": "minutes",
+          "label": "3月11日の本会議会議録（委員長報告・採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=26#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h14-1t",
+      "number": "第3号議案",
+      "proposer": "区長提出",
+      "title": "平成13年度品川区老人保健医療特別会計補正予算",
+      "summary": "医療給付費などを追加し、歳入・歳出をそれぞれ3億913万6千円増額する。",
+      "tags": [
+        "補正予算"
+      ],
+      "result": "原案可決",
+      "introducedOn": "2002-03-01",
+      "referral": "予算特別委員会",
+      "voteDate": "2002-03-11",
+      "committeeResult": "3月7日に予算特別委員会で審査・採決",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "3月1日の本会議会議録（上程・付託）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=24#one"
+        },
+        {
+          "type": "minutes",
+          "label": "3月11日の本会議会議録（委員長報告・採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=26#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h14-1t",
+      "number": "第4号議案",
+      "proposer": "区長提出",
+      "title": "平成13年度品川区介護保険特別会計補正予算",
+      "summary": "介護給付費準備基金への積立金や過年度分の精算還付などのため、歳入・歳出をそれぞれ3億558万6千円増額する。",
+      "tags": [
+        "補正予算"
+      ],
+      "result": "原案可決",
+      "introducedOn": "2002-03-01",
+      "referral": "予算特別委員会",
+      "voteDate": "2002-03-11",
+      "committeeResult": "3月7日に予算特別委員会で審査・採決",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "3月1日の本会議会議録（上程・付託）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=24#one"
+        },
+        {
+          "type": "minutes",
+          "label": "3月11日の本会議会議録（委員長報告・採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=26#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h14-1t",
+      "number": "第5号議案",
+      "proposer": "区長提出",
+      "title": "平成13年度品川区用地特別会計補正予算",
+      "summary": "公園などの用地取得費とその財源となる特別区債を減らし、歳入・歳出をそれぞれ12億1,400万円減額する。",
+      "tags": [
+        "補正予算"
+      ],
+      "result": "原案可決",
+      "introducedOn": "2002-03-01",
+      "referral": "予算特別委員会",
+      "voteDate": "2002-03-11",
+      "committeeResult": "3月7日に予算特別委員会で審査・採決",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "3月1日の本会議会議録（上程・付託）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=24#one"
+        },
+        {
+          "type": "minutes",
+          "label": "3月11日の本会議会議録（委員長報告・採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=26#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h14-1t",
+      "number": "第6号議案",
+      "proposer": "区長提出",
+      "title": "平成14年度品川区一般会計予算",
+      "summary": "一般会計の当初予算総額を1,236億1,538万7千円とする。福祉施設や区民住宅の建設、すまいるスクールなどの予算を計上する。",
+      "tags": [
+        "予算"
+      ],
+      "result": "原案可決",
+      "introducedOn": "2002-03-01",
+      "referral": "予算特別委員会",
+      "voteDate": "2002-03-28",
+      "committeeResult": "3月7日から8日間、予算特別委員会で審査",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "3月1日の本会議会議録（上程・付託）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=24#one"
+        },
+        {
+          "type": "minutes",
+          "label": "3月28日の本会議会議録（委員長報告・採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=28#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h14-1t",
+      "number": "第7号議案",
+      "proposer": "区長提出",
+      "title": "平成14年度品川区国民健康保険事業会計予算",
+      "summary": "保険給付費、老人保健拠出金、介護納付金などを含む総額257億3,725万2千円の当初予算を定める。",
+      "tags": [
+        "予算"
+      ],
+      "result": "原案可決",
+      "introducedOn": "2002-03-01",
+      "referral": "予算特別委員会",
+      "voteDate": "2002-03-28",
+      "committeeResult": "3月7日から8日間、予算特別委員会で審査",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "3月1日の本会議会議録（上程・付託）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=24#one"
+        },
+        {
+          "type": "minutes",
+          "label": "3月28日の本会議会議録（委員長報告・採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=28#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h14-1t",
+      "number": "第8号議案",
+      "proposer": "区長提出",
+      "title": "平成14年度品川区老人保健医療特別会計予算",
+      "summary": "高齢者への医療給付費などを含む総額296億5,363万円の当初予算を定める。",
+      "tags": [
+        "予算"
+      ],
+      "result": "原案可決",
+      "introducedOn": "2002-03-01",
+      "referral": "予算特別委員会",
+      "voteDate": "2002-03-28",
+      "committeeResult": "3月7日から8日間、予算特別委員会で審査",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "3月1日の本会議会議録（上程・付託）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=24#one"
+        },
+        {
+          "type": "minutes",
+          "label": "3月28日の本会議会議録（委員長報告・採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=28#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h14-1t",
+      "number": "第9号議案",
+      "proposer": "区長提出",
+      "title": "平成14年度品川区介護保険特別会計予算",
+      "summary": "保険給付費や介護給付費準備基金への積立金などを含む総額132億4,398万1千円の当初予算を定める。",
+      "tags": [
+        "予算"
+      ],
+      "result": "原案可決",
+      "introducedOn": "2002-03-01",
+      "referral": "予算特別委員会",
+      "voteDate": "2002-03-28",
+      "committeeResult": "3月7日から8日間、予算特別委員会で審査。修正案は少数で否決すべきとし、原案を賛成多数で可決すべきと決定",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "3月1日の本会議会議録（上程・付託）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=24#one"
+        },
+        {
+          "type": "minutes",
+          "label": "3月28日の本会議会議録（委員長報告・採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=28#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h14-1t",
+      "number": "第10号議案",
+      "proposer": "区長提出",
+      "title": "平成14年度品川区用地特別会計予算",
+      "summary": "公園などの用地取得に充てる総額11億7,700万円の当初予算を定める。",
+      "tags": [
+        "予算"
+      ],
+      "result": "原案可決",
+      "introducedOn": "2002-03-01",
+      "referral": "予算特別委員会",
+      "voteDate": "2002-03-28",
+      "committeeResult": "3月7日から8日間、予算特別委員会で審査",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "3月1日の本会議会議録（上程・付託）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=24#one"
+        },
+        {
+          "type": "minutes",
+          "label": "3月28日の本会議会議録（委員長報告・採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=28#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h14-1t",
+      "number": "議員提出第1号議案",
+      "proposer": "議員提出",
+      "title": "品川区介護保険制度に関する条例の一部を改正する条例",
+      "summary": "介護保険の第1号被保険者のうち、第2段階の保険料を第1段階と同額に引き下げる案。",
+      "tags": [
+        "条例（一部改正）"
+      ],
+      "result": "原案否決",
+      "introducedOn": "2002-03-01",
+      "referral": "厚生委員会",
+      "voteDate": "2002-03-28",
+      "committeeResult": "3月4日に厚生委員会で審査し、否決すべきと決定",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "3月1日の本会議会議録（上程・付託）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=24#one"
+        },
+        {
+          "type": "minutes",
+          "label": "3月28日の本会議会議録（委員長報告・採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=28#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h14-1t",
+      "number": "第32号議案",
+      "proposer": "区長提出",
+      "title": "品川区指定金融機関の指定について",
+      "summary": "銀行の再編に伴い、平成14年4月1日からみずほ銀行を区の指定金融機関とする。",
+      "tags": [
+        "その他"
+      ],
+      "result": "原案可決",
+      "introducedOn": "2002-03-28",
+      "referral": "総務委員会",
+      "voteDate": "2002-03-28",
+      "committeeResult": "3月28日の本会議休憩中に総務委員会で審査し、全会一致で原案を可決すべきと決定",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "3月28日の本会議会議録（上程・採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=28#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h14-1t",
+      "number": "第33号議案",
+      "proposer": "区長提出",
+      "title": "教育委員会委員の任命同意について",
+      "summary": "教育委員会委員の任命に対する議会の同意を求める。",
+      "tags": [
+        "人事"
+      ],
+      "result": "同意",
+      "introducedOn": "2002-03-28",
+      "referral": "本会議で直ちに採決",
+      "voteDate": "2002-03-28",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "3月28日の本会議会議録（上程・採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=28#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h14-1t",
+      "number": "議員提出第2号議案",
+      "proposer": "議員提出",
+      "title": "(財)品川文化振興事業団の財産運用に関する決議",
+      "summary": "品川文化振興事業団の財産運用に関する決議案。",
+      "tags": [
+        "決議"
+      ],
+      "result": "原案可決",
+      "introducedOn": "2002-03-28",
+      "referral": "本会議で直ちに採決",
+      "voteDate": "2002-03-28",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "3月28日の本会議会議録（上程・採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=28#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h14-2t",
+      "number": "第37号議案",
+      "proposer": "区長提出",
+      "title": "品川区議会における政務調査費の交付に関する条例の一部を改正する条例",
+      "summary": "地方自治法の改正で条例の根拠条項が移動したことに伴い、引用箇所を改める。",
+      "tags": [
+        "条例（一部改正）"
+      ],
+      "result": "原案可決",
+      "introducedOn": "2002-06-28",
+      "referral": "総務委員会",
+      "voteDate": "2002-07-12",
+      "committeeResult": "7月1日に委員会で審査・採決",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "6月28日の本会議会議録（上程・付託）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=32#one"
+        },
+        {
+          "type": "minutes",
+          "label": "7月12日の本会議会議録（委員長報告・採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=34#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h14-2t",
+      "number": "第38号議案",
+      "proposer": "区長提出",
+      "title": "品川区特別区税条例の一部を改正する条例",
+      "summary": "地方税法の改正に伴い、上場株式の譲渡所得などに関する特別区民税の規定を改める。",
+      "tags": [
+        "条例（一部改正）"
+      ],
+      "result": "原案可決",
+      "introducedOn": "2002-06-28",
+      "referral": "区民委員会",
+      "voteDate": "2002-07-12",
+      "committeeResult": "7月1日に委員会で審査・採決",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "6月28日の本会議会議録（上程・付託）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=32#one"
+        },
+        {
+          "type": "minutes",
+          "label": "7月12日の本会議会議録（委員長報告・採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=34#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h14-2t",
+      "number": "第39号議案",
+      "proposer": "区長提出",
+      "title": "品川区立障害者住宅条例",
+      "summary": "一人暮らしで住宅の確保が難しい障害者のために区立住宅を設置し、入居要件と使用料などを定める。",
+      "tags": [
+        "条例（新規）"
+      ],
+      "result": "原案可決",
+      "introducedOn": "2002-06-28",
+      "referral": "厚生委員会",
+      "voteDate": "2002-07-12",
+      "committeeResult": "7月1日に委員会で審査・採決",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "6月28日の本会議会議録（上程・付託）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=32#one"
+        },
+        {
+          "type": "minutes",
+          "label": "7月12日の本会議会議録（委員長報告・採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=34#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h14-2t",
+      "number": "第40号議案",
+      "proposer": "区長提出",
+      "title": "品川区立家庭あんしんセンター条例(品川区母子生活支援施設条例の廃止を含む。)",
+      "summary": "母子家庭、子育て世帯、障害者への支援を一か所で提供する家庭あんしんセンターを設置する。",
+      "tags": [
+        "その他"
+      ],
+      "result": "原案可決",
+      "introducedOn": "2002-06-28",
+      "referral": "厚生委員会",
+      "voteDate": "2002-07-12",
+      "committeeResult": "7月1日に委員会で審査・採決",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "6月28日の本会議会議録（上程・付託）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=32#one"
+        },
+        {
+          "type": "minutes",
+          "label": "7月12日の本会議会議録（委員長報告・採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=34#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h14-2t",
+      "number": "第41号議案",
+      "proposer": "区長提出",
+      "title": "品川区立保育所条例の一部を改正する条例",
+      "summary": "乳幼児に教育と保育を一体で提供する二葉つぼみ保育園を設置する。",
+      "tags": [
+        "条例（一部改正）"
+      ],
+      "result": "原案可決",
+      "introducedOn": "2002-06-28",
+      "referral": "厚生委員会",
+      "voteDate": "2002-07-12",
+      "committeeResult": "7月1日に委員会で審査・採決",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "6月28日の本会議会議録（上程・付託）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=32#one"
+        },
+        {
+          "type": "minutes",
+          "label": "7月12日の本会議会議録（委員長報告・採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=34#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h14-2t",
+      "number": "第42号議案",
+      "proposer": "区長提出",
+      "title": "品川区手数料条例の一部を改正する条例",
+      "summary": "温泉法の改正で許可申請の条項が移動したことに伴い、手数料規定の引用箇所を改める。",
+      "tags": [
+        "条例（一部改正）"
+      ],
+      "result": "原案可決",
+      "introducedOn": "2002-06-28",
+      "referral": "厚生委員会",
+      "voteDate": "2002-07-12",
+      "committeeResult": "7月1日に委員会で審査・採決",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "6月28日の本会議会議録（上程・付託）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=32#one"
+        },
+        {
+          "type": "minutes",
+          "label": "7月12日の本会議会議録（委員長報告・採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=34#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h14-2t",
+      "number": "第43号議案",
+      "proposer": "区長提出",
+      "title": "東京都市計画戸越一丁目地区地区計画の区域内における建築物の制限に関する条例",
+      "summary": "戸越一丁目地区の地区計画に合わせ、建築物の壁面の位置、用途、高さなどの制限を設ける。",
+      "tags": [
+        "条例（新規）"
+      ],
+      "result": "原案可決",
+      "introducedOn": "2002-06-28",
+      "referral": "建設委員会",
+      "voteDate": "2002-07-12",
+      "committeeResult": "7月1日に委員会で審査・採決",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "6月28日の本会議会議録（上程・付託）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=32#one"
+        },
+        {
+          "type": "minutes",
+          "label": "7月12日の本会議会議録（委員長報告・採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=34#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h14-2t",
+      "number": "第44号議案",
+      "proposer": "区長提出",
+      "title": "品川区立区民住宅条例の一部を改正する条例",
+      "summary": "西品川に区民住宅ファミーユ下神明を設置し、世帯構成の変化に応じた住み替えの制度を設ける。",
+      "tags": [
+        "条例（一部改正）"
+      ],
+      "result": "原案可決",
+      "introducedOn": "2002-06-28",
+      "referral": "建設委員会",
+      "voteDate": "2002-07-12",
+      "committeeResult": "7月1日に委員会で審査・採決",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "6月28日の本会議会議録（上程・付託）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=32#one"
+        },
+        {
+          "type": "minutes",
+          "label": "7月12日の本会議会議録（委員長報告・採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=34#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h14-2t",
+      "number": "第45号議案",
+      "proposer": "区長提出",
+      "title": "品川区立幼稚園条例の一部を改正する条例",
+      "summary": "二葉幼稚園で幼児教育と保育を一体で提供するために必要な規定を整える。",
+      "tags": [
+        "条例（一部改正）"
+      ],
+      "result": "原案可決",
+      "introducedOn": "2002-06-28",
+      "referral": "文教委員会",
+      "voteDate": "2002-07-12",
+      "committeeResult": "7月1日に委員会で審査・採決",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "6月28日の本会議会議録（上程・付託）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=32#one"
+        },
+        {
+          "type": "minutes",
+          "label": "7月12日の本会議会議録（委員長報告・採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=34#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h14-2t",
+      "number": "第46号議案",
+      "proposer": "区長提出",
+      "title": "八ッ山歩道橋改修工事請負契約",
+      "summary": "品川駅東口と周辺地区をつなぐ歩行者経路を整備するため、歩道橋を架け替える。",
+      "tags": [
+        "契約"
+      ],
+      "result": "原案可決",
+      "introducedOn": "2002-06-28",
+      "referral": "総務委員会",
+      "voteDate": "2002-07-12",
+      "committeeResult": "7月1日に委員会で審査・採決",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "6月28日の本会議会議録（上程・付託）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=32#one"
+        },
+        {
+          "type": "minutes",
+          "label": "7月12日の本会議会議録（委員長報告・採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=34#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h14-2t",
+      "number": "第47号議案",
+      "proposer": "区長提出",
+      "title": "仮称品川中央公園新設工事(第1期)請負契約",
+      "summary": "仮称品川中央公園を新設する第1期工事の請負契約を締結する。",
+      "tags": [
+        "契約"
+      ],
+      "result": "原案可決",
+      "introducedOn": "2002-06-28",
+      "referral": "総務委員会",
+      "voteDate": "2002-07-12",
+      "committeeResult": "7月1日に委員会で審査・採決",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "6月28日の本会議会議録（上程・付託）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=32#one"
+        },
+        {
+          "type": "minutes",
+          "label": "7月12日の本会議会議録（委員長報告・採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=34#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h14-2t",
+      "number": "第48号議案",
+      "proposer": "区長提出",
+      "title": "西五反田三丁目区民住宅他建設に伴うテレビ電波障害対策に関する委託契約",
+      "summary": "西五反田の区民住宅などの建設に伴うテレビ電波障害対策として、ケーブルテレビを利用した受信設備の敷設を委託する。",
+      "tags": [
+        "契約"
+      ],
+      "result": "原案可決",
+      "introducedOn": "2002-06-28",
+      "referral": "総務委員会",
+      "voteDate": "2002-07-12",
+      "committeeResult": "7月1日に委員会で審査・採決",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "6月28日の本会議会議録（上程・付託）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=32#one"
+        },
+        {
+          "type": "minutes",
+          "label": "7月12日の本会議会議録（委員長報告・採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=34#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h14-2t",
+      "number": "第49号議案",
+      "proposer": "区長提出",
+      "title": "中継作業用コンテナの買入れについて",
+      "summary": "東品川清掃作業所で不燃ごみを船舶輸送に積み替える際に使うコンテナ50台を購入する。",
+      "tags": [
+        "財産"
+      ],
+      "result": "原案可決",
+      "introducedOn": "2002-06-28",
+      "referral": "総務委員会",
+      "voteDate": "2002-07-12",
+      "committeeResult": "7月1日に委員会で審査・採決",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "6月28日の本会議会議録（上程・付託）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=32#one"
+        },
+        {
+          "type": "minutes",
+          "label": "7月12日の本会議会議録（委員長報告・採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=34#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h14-2t",
+      "number": "第50号議案",
+      "proposer": "区長提出",
+      "title": "土地付建物の負担付譲与の受領について",
+      "summary": "都営大井伊藤町アパートと大井伊藤町第5住宅の土地・建物を、東京都から条件付きで譲り受ける。",
+      "tags": [
+        "財産"
+      ],
+      "result": "原案可決",
+      "introducedOn": "2002-06-28",
+      "referral": "建設委員会",
+      "voteDate": "2002-07-12",
+      "committeeResult": "7月1日に委員会で審査・採決",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "6月28日の本会議会議録（上程・付託）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=32#one"
+        },
+        {
+          "type": "minutes",
+          "label": "7月12日の本会議会議録（委員長報告・採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=34#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h14-2t",
+      "number": "第51号議案",
+      "proposer": "区長提出",
+      "title": "建物の取得について",
+      "summary": "百反通りの拡幅に向け、整備予定地の建物を取得する。",
+      "tags": [
+        "財産"
+      ],
+      "result": "原案可決",
+      "introducedOn": "2002-06-28",
+      "referral": "建設委員会",
+      "voteDate": "2002-07-12",
+      "committeeResult": "7月1日に委員会で審査・採決",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "6月28日の本会議会議録（上程・付託）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=32#one"
+        },
+        {
+          "type": "minutes",
+          "label": "7月12日の本会議会議録（委員長報告・採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=34#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h14-2t",
+      "number": "議員提出第4号議案",
+      "proposer": "議員提出",
+      "title": "議員派遣の件",
+      "summary": "自治体のあり方や環境対策を調査するため、議員を米国に派遣する。",
+      "tags": [
+        "議員派遣"
+      ],
+      "result": "原案可決",
+      "introducedOn": "2002-06-28",
+      "referral": "本会議で直ちに採決",
+      "voteDate": "2002-06-28",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "6月28日の本会議会議録（上程・採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=32#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h14-2t",
+      "number": "議員提出第5号議案",
+      "proposer": "議員提出",
+      "title": "東京法務局品川出張所の移転計画の撤回を求める意見書",
+      "summary": "東京法務局品川出張所の移転計画を撤回するよう、国に求める。",
+      "tags": [
+        "意見書"
+      ],
+      "result": "原案可決",
+      "introducedOn": "2002-07-12",
+      "referral": "本会議で直ちに採決",
+      "voteDate": "2002-07-12",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "7月12日の本会議会議録（上程・採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=34#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h14-2t",
+      "number": "議員提出第6号議案",
+      "proposer": "議員提出",
+      "title": "都市計画道路補助第29号線の計画廃止を求める意見書",
+      "summary": "都市計画道路補助第29号線の計画を廃止するよう求める。7月1日に建設委員会が平成14年請願第8号を採択すべきと決定し、7月2日に意見書案を審議した。",
+      "tags": [
+        "意見書"
+      ],
+      "result": "原案可決",
+      "introducedOn": "2002-07-12",
+      "referral": "本会議で直ちに採決",
+      "voteDate": "2002-07-12",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "7月12日の本会議会議録（上程・採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=34#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h14-3t",
+      "number": "第53号議案",
+      "proposer": "区長提出",
+      "title": "品川区住民基本台帳ネットワークシステムに係る個人情報の保護に関する条例",
+      "summary": "住民基本台帳ネットワークで扱う情報を保護するため、区長の責務、不正利用時の調査、緊急時の措置などを定める。",
+      "tags": [
+        "条例（新規）"
+      ],
+      "result": "原案可決",
+      "introducedOn": "2002-09-20",
+      "referral": "総務委員会",
+      "voteDate": "2002-10-17",
+      "committeeResult": "9月24日・25日と10月10日に総務委員会で審査。修正案を否決し、附帯決議を付して原案を可決すべきと決定",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "9月20日の本会議会議録（上程・付託）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=38#one"
+        },
+        {
+          "type": "minutes",
+          "label": "10月17日の本会議会議録（委員長報告・採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=42#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h14-3t",
+      "number": "第54号議案",
+      "proposer": "区長提出",
+      "title": "品川区奨学金貸付基金条例の一部を改正する条例",
+      "summary": "寄附を受け、松倉キミ奨学金貸付基金と藤井あい奨学金貸付基金を設ける。",
+      "tags": [
+        "条例（一部改正）"
+      ],
+      "result": "原案可決",
+      "introducedOn": "2002-09-20",
+      "referral": "区民委員会",
+      "voteDate": "2002-10-17",
+      "committeeResult": "9月24日に委員会で審査・採決",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "9月20日の本会議会議録（上程・付託）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=38#one"
+        },
+        {
+          "type": "minutes",
+          "label": "10月17日の本会議会議録（委員長報告・採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=42#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h14-3t",
+      "number": "第55号議案",
+      "proposer": "区長提出",
+      "title": "品川区国民健康保険条例の一部を改正する条例",
+      "summary": "国民健康保険法の改正に合わせ、70歳以上や3歳未満の患者の自己負担割合、結核・精神医療給付金などを見直す。",
+      "tags": [
+        "条例（一部改正）"
+      ],
+      "result": "原案可決",
+      "introducedOn": "2002-09-20",
+      "referral": "区民委員会",
+      "voteDate": "2002-09-25",
+      "committeeResult": "9月24日に委員会で審査・採決",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "9月20日の本会議会議録（上程・付託）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=38#one"
+        },
+        {
+          "type": "minutes",
+          "label": "9月25日の本会議会議録（委員長報告・採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=40#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h14-3t",
+      "number": "第56号議案",
+      "proposer": "区長提出",
+      "title": "品川区ひとり親家庭等の医療費の助成に関する条例の一部を改正する条例",
+      "summary": "老人保健制度の改正に合わせ、ひとり親家庭などへの医療費助成の負担区分を見直す。",
+      "tags": [
+        "条例（一部改正）"
+      ],
+      "result": "原案可決",
+      "introducedOn": "2002-09-20",
+      "referral": "厚生委員会",
+      "voteDate": "2002-09-25",
+      "committeeResult": "9月24日に委員会で審査・採決",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "9月20日の本会議会議録（上程・付託）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=38#one"
+        },
+        {
+          "type": "minutes",
+          "label": "9月25日の本会議会議録（委員長報告・採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=40#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h14-3t",
+      "number": "第57号議案",
+      "proposer": "区長提出",
+      "title": "品川区再開発地区計画の区域内における建築物の制限に関する条例の一部を改正する条例",
+      "summary": "大崎駅東口第3地区における建築物の敷地、構造、用途に関する制限を定める。",
+      "tags": [
+        "条例（一部改正）"
+      ],
+      "result": "原案可決",
+      "introducedOn": "2002-09-20",
+      "referral": "街づくり特別委員会",
+      "voteDate": "2002-10-17",
+      "committeeResult": "9月26日に街づくり特別委員会で審査・採決",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "9月20日の本会議会議録（上程・付託）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=38#one"
+        },
+        {
+          "type": "minutes",
+          "label": "10月17日の本会議会議録（委員長報告・採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=42#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h14-3t",
+      "number": "第58号議案",
+      "proposer": "区長提出",
+      "title": "(仮称)西大井六丁目複合施設(区営住宅・福祉施設)新築工事請負契約",
+      "summary": "都営住宅跡地に区営住宅と福祉施設を備えた西大井六丁目複合施設を建設する。",
+      "tags": [
+        "契約"
+      ],
+      "result": "原案可決",
+      "introducedOn": "2002-09-20",
+      "referral": "総務委員会",
+      "voteDate": "2002-10-17",
+      "committeeResult": "9月24日に委員会で審査・採決",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "9月20日の本会議会議録（上程・付託）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=38#one"
+        },
+        {
+          "type": "minutes",
+          "label": "10月17日の本会議会議録（委員長報告・採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=42#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h14-3t",
+      "number": "第59号議案",
+      "proposer": "区長提出",
+      "title": "目黒川右岸排水施設整備工事その3(下流工区シールド工)請負契約",
+      "summary": "五反田駅周辺の浸水被害を減らすため、目黒川右岸の排水施設の整備工事を行う。",
+      "tags": [
+        "契約"
+      ],
+      "result": "原案可決",
+      "introducedOn": "2002-09-20",
+      "referral": "総務委員会",
+      "voteDate": "2002-10-17",
+      "committeeResult": "9月24日に委員会で審査・採決",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "9月20日の本会議会議録（上程・付託）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=38#one"
+        },
+        {
+          "type": "minutes",
+          "label": "10月17日の本会議会議録（委員長報告・採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=42#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h14-3t",
+      "number": "第60号議案",
+      "proposer": "区長提出",
+      "title": "新たに生じた土地の確認について",
+      "summary": "雨水貯留池を整備する公有水面の埋立工事で生じた土地を、地方自治法に基づいて確認する。",
+      "tags": [
+        "財産"
+      ],
+      "result": "原案可決",
+      "introducedOn": "2002-09-20",
+      "referral": "総務委員会",
+      "voteDate": "2002-10-17",
+      "committeeResult": "9月24日に委員会で審査・採決",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "9月20日の本会議会議録（上程・付託）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=38#one"
+        },
+        {
+          "type": "minutes",
+          "label": "10月17日の本会議会議録（委員長報告・採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=42#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h14-3t",
+      "number": "第61号議案",
+      "proposer": "区長提出",
+      "title": "土地と土地付区分建物の交換について",
+      "summary": "創業支援に使うため、東品川二丁目の区有地と、同地などに建設予定のビルの業務用部分を等価交換する。",
+      "tags": [
+        "財産"
+      ],
+      "result": "原案可決",
+      "introducedOn": "2002-09-20",
+      "referral": "総務委員会",
+      "voteDate": "2002-10-17",
+      "committeeResult": "9月24日に委員会で審査・採決",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "9月20日の本会議会議録（上程・付託）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=38#one"
+        },
+        {
+          "type": "minutes",
+          "label": "10月17日の本会議会議録（委員長報告・採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=42#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h14-3t",
+      "number": "第52号議案",
+      "proposer": "区長提出",
+      "title": "平成14年度品川区一般会計補正予算",
+      "summary": "奨学金貸付基金の設置や保育所運営費の助成などに対応し、一般会計の歳入・歳出をそれぞれ3億8,795万7千円増額する。",
+      "tags": [
+        "補正予算"
+      ],
+      "result": "原案可決",
+      "introducedOn": "2002-09-20",
+      "referral": "歳出は所管の常任委員会、総合審査は総務委員会",
+      "voteDate": "2002-10-17",
+      "committeeResult": "9月24日に区民・厚生・建設委員会、9月25日に文教委員会が所管分を審査。9月25日に総務委員会が総合審査",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "9月20日の本会議会議録（上程・付託）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=38#one"
+        },
+        {
+          "type": "minutes",
+          "label": "10月17日の本会議会議録（委員長報告・採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=42#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h14-3t",
+      "number": "",
+      "proposer": "区長提出",
+      "title": "平成13年度品川区一般会計歳入歳出決算",
+      "summary": "平成13年度における一般会計の歳入・歳出決算の認定を求める。",
+      "tags": [
+        "決算"
+      ],
+      "result": "認定",
+      "introducedOn": "2002-09-20",
+      "referral": "決算特別委員会",
+      "voteDate": "2002-10-17",
+      "committeeResult": "10月2日から延べ7日間審査し、賛成多数で認定すべきと決定",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "9月20日の本会議会議録（上程・付託）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=38#one"
+        },
+        {
+          "type": "minutes",
+          "label": "10月17日の本会議会議録（委員長報告・採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=42#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h14-3t",
+      "number": "",
+      "proposer": "区長提出",
+      "title": "平成13年度品川区国民健康保険事業会計歳入歳出決算",
+      "summary": "平成13年度における国民健康保険事業会計の歳入・歳出決算の認定を求める。",
+      "tags": [
+        "決算"
+      ],
+      "result": "認定",
+      "introducedOn": "2002-09-20",
+      "referral": "決算特別委員会",
+      "voteDate": "2002-10-17",
+      "committeeResult": "10月2日から延べ7日間審査し、賛成多数で認定すべきと決定",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "9月20日の本会議会議録（上程・付託）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=38#one"
+        },
+        {
+          "type": "minutes",
+          "label": "10月17日の本会議会議録（委員長報告・採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=42#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h14-3t",
+      "number": "",
+      "proposer": "区長提出",
+      "title": "平成13年度品川区老人保健医療特別会計歳入歳出決算",
+      "summary": "平成13年度における老人保健医療特別会計の歳入・歳出決算の認定を求める。",
+      "tags": [
+        "決算"
+      ],
+      "result": "認定",
+      "introducedOn": "2002-09-20",
+      "referral": "決算特別委員会",
+      "voteDate": "2002-10-17",
+      "committeeResult": "10月2日から延べ7日間審査し、賛成多数で認定すべきと決定",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "9月20日の本会議会議録（上程・付託）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=38#one"
+        },
+        {
+          "type": "minutes",
+          "label": "10月17日の本会議会議録（委員長報告・採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=42#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h14-3t",
+      "number": "",
+      "proposer": "区長提出",
+      "title": "平成13年度品川区介護保険特別会計歳入歳出決算",
+      "summary": "平成13年度における介護保険特別会計の歳入・歳出決算の認定を求める。",
+      "tags": [
+        "決算"
+      ],
+      "result": "認定",
+      "introducedOn": "2002-09-20",
+      "referral": "決算特別委員会",
+      "voteDate": "2002-10-17",
+      "committeeResult": "10月2日から延べ7日間審査し、賛成多数で認定すべきと決定",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "9月20日の本会議会議録（上程・付託）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=38#one"
+        },
+        {
+          "type": "minutes",
+          "label": "10月17日の本会議会議録（委員長報告・採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=42#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h14-3t",
+      "number": "",
+      "proposer": "区長提出",
+      "title": "平成13年度品川区用地特別会計歳入歳出決算",
+      "summary": "平成13年度における用地特別会計の歳入・歳出決算の認定を求める。",
+      "tags": [
+        "決算"
+      ],
+      "result": "認定",
+      "introducedOn": "2002-09-20",
+      "referral": "決算特別委員会",
+      "voteDate": "2002-10-17",
+      "committeeResult": "10月2日から延べ7日間審査し、全会一致で認定すべきと決定",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "9月20日の本会議会議録（上程・付託）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=38#one"
+        },
+        {
+          "type": "minutes",
+          "label": "10月17日の本会議会議録（委員長報告・採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=42#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h14-3t",
+      "number": "議員提出第7号議案",
+      "proposer": "議員提出",
+      "title": "品川区乳幼児の医療費の助成に関する条例の一部を改正する条例",
+      "summary": "就学前の乳幼児の医療費助成について、所得制限を撤廃する。",
+      "tags": [
+        "条例（一部改正）"
+      ],
+      "result": "原案否決",
+      "introducedOn": "2002-09-20",
+      "referral": "厚生委員会",
+      "voteDate": "2002-10-17",
+      "committeeResult": "9月24日に厚生委員会で審査し、否決すべきと決定",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "9月20日の本会議会議録（上程・付託）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=38#one"
+        },
+        {
+          "type": "minutes",
+          "label": "10月17日の本会議会議録（委員長報告・採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=42#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h14-3t",
+      "number": "議員提出第8号議案",
+      "proposer": "議員提出",
+      "title": "品川区住民基本台帳ネットワークシステムに係る個人情報の保護に関する条例に対する附帯決議",
+      "summary": "第53号議案に付す決議。住民基本台帳ネットワークの運用に際し、個人情報の保護に努めるよう区に求める。",
+      "tags": [
+        "決議"
+      ],
+      "result": "原案可決",
+      "introducedOn": "2002-10-17",
+      "referral": "本会議で直ちに採決",
+      "voteDate": "2002-10-17",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "10月17日の本会議会議録（上程・採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=42#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h14-3t",
+      "number": "第62号議案",
+      "proposer": "区長提出",
+      "title": "人権擁護委員の選任につき意見を求めることについて",
+      "summary": "人権擁護委員の候補を推薦するため、議会の意見を求める。",
+      "tags": [
+        "人事"
+      ],
+      "result": "推薦に賛成",
+      "introducedOn": "2002-10-17",
+      "referral": "本会議で直ちに採決",
+      "voteDate": "2002-10-17",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "10月17日の本会議会議録（上程・採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=42#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h14-3t",
+      "number": "議員提出第9号議案",
+      "proposer": "議員提出",
+      "title": "住民基本台帳ネットワークシステムに係る個人情報の保護に関する法整備の促進を求める意見書",
+      "summary": "住民基本台帳ネットワークで扱う個人情報の保護に関する法整備を国に求める。",
+      "tags": [
+        "意見書"
+      ],
+      "result": "原案可決",
+      "introducedOn": "2002-10-17",
+      "referral": "本会議で直ちに採決",
+      "voteDate": "2002-10-17",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "10月17日の本会議会議録（上程・採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=42#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h14-3t",
+      "number": "議員提出第10号議案",
+      "proposer": "議員提出",
+      "title": "小規模非住宅用地の固定資産税・都市計画税の減免措置の継続を求める意見書",
+      "summary": "小規模非住宅用地の固定資産税と都市計画税の減免措置を続けるよう求める。",
+      "tags": [
+        "意見書"
+      ],
+      "result": "原案可決",
+      "introducedOn": "2002-10-17",
+      "referral": "本会議で直ちに採決",
+      "voteDate": "2002-10-17",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "10月17日の本会議会議録（上程・採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=42#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h14-3t",
+      "number": "議員提出第11号議案",
+      "proposer": "議員提出",
+      "title": "都市計画税の軽減措置の継続を求める意見書",
+      "summary": "都市計画税の軽減措置を続けるよう求める。",
+      "tags": [
+        "意見書"
+      ],
+      "result": "原案可決",
+      "introducedOn": "2002-10-17",
+      "referral": "本会議で直ちに採決",
+      "voteDate": "2002-10-17",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "10月17日の本会議会議録（上程・採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=42#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h14-3t",
+      "number": "議員提出第12号議案",
+      "proposer": "議員提出",
+      "title": "品川区内の都立定時制高校の存続に関する意見書",
+      "summary": "品川区内の都立定時制高校の存続を求める。",
+      "tags": [
+        "意見書"
+      ],
+      "result": "原案可決",
+      "introducedOn": "2002-10-17",
+      "referral": "本会議で直ちに採決",
+      "voteDate": "2002-10-17",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "10月17日の本会議会議録（上程・採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=42#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h14-3t",
+      "number": "議員提出第13号議案",
+      "proposer": "議員提出",
+      "title": "東京都「福祉サービス提供主体の改革への取り組みについて」に関する意見書",
+      "summary": "東京都の福祉サービス提供主体の改革に関する意見書。",
+      "tags": [
+        "意見書"
+      ],
+      "result": "原案可決",
+      "introducedOn": "2002-10-17",
+      "referral": "本会議で直ちに採決",
+      "voteDate": "2002-10-17",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "10月17日の本会議会議録（上程・採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=42#one"
+        }
+      ]
+    },
     {
       "meetingId": "h14-4t",
       "number": "",
@@ -652,6 +2634,45 @@ window.SHINAGAWA_DB.years["h14"] = {
           "type": "official",
           "label": "公式資料を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h14_04/h14_04t"
+        }
+      ]
+    },
+    {
+      "meetingId": "h14-1t",
+      "number": "平成13年 陳情第20号",
+      "title": "（仮称）洗足コーポラティブハウス新築工事にかかる陳情",
+      "result": "取り下げ承認",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "3月1日の本会議会議録（日程第33）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=24#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h14-2t",
+      "number": "平成14年 請願第2号",
+      "title": "ＩＴ講習会の講習後のサポートに関する請願",
+      "result": "取り下げ承認",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "6月28日の本会議会議録（日程第17）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=32#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h14-2t",
+      "number": "平成13年 請願第14号",
+      "title": "（仮称）「ガーデンホーム東品川海上公園」マンション建設に関する請願",
+      "result": "取り下げ承認",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "7月12日の本会議会議録（日程第16）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=34#one"
         }
       ]
     }

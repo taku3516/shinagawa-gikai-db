@@ -12,6 +12,7 @@ class HistoricalPetitionsTest(unittest.TestCase):
         meta = next(year for year in petitions.load_site()["years"] if year["id"] == "h14")
         records, dropped = petitions.normalize_records(meta, petitions.load_year(meta))
         self.assertEqual(dropped, [])
+        records = [record for record in records if record["meetingId"] == "h14-4t"]
         self.assertEqual(len(records), 18)
 
         references = petitions.collect_committee_references("h14")

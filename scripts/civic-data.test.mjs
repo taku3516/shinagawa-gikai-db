@@ -273,6 +273,62 @@ test("平成13年第4回定例会は休憩中の委員会審査と本会議の�
   assert.match(bills[2].summary, /区民委員会が平成13年請願第10号・第11号を採択すべきと決定/);
 });
 
+test("平成14年第1〜3回定例会は会期内の異なる採決日を区別する", () => {
+  load("data/h14.js");
+  const range = (start, end) => Array.from({ length: end - start + 1 }, (_, index) => start + index);
+  const expected = [
+    ["h14-1t", range(1, 33), [1, 2], [
+      ["2002-03-11", 6, "26"], ["2002-03-28", 29, "28"]
+    ]],
+    ["h14-2t", range(37, 51), [4, 5, 6], [
+      ["2002-06-28", 1, "32"], ["2002-07-12", 17, "34"]
+    ]],
+    ["h14-3t", range(52, 62), range(7, 13), [
+      ["2002-09-25", 2, "40"], ["2002-10-17", 21, "42"]
+    ]]
+  ];
+  const bills = civic.bills();
+  for (const [meetingId, ordinary, member, votes] of expected) {
+    const items = bills.filter(bill => bill.meetingId === meetingId);
+    const numbered = [...ordinary.map(number => `第${number}号議案`), ...member.map(number => `議員提出第${number}号議案`)];
+    assert.deepEqual(Array.from(items.filter(bill => bill.number), bill => bill.number).sort(), numbered.sort());
+    assert.equal(items.length, votes.reduce((sum, [, count]) => sum + count, 0));
+    for (const [date, count, locator] of votes) {
+      const voted = items.filter(bill => bill.voteDate === date);
+      assert.equal(voted.length, count, meetingId + " " + date);
+      assert.ok(voted.every(bill => bill.links.some(link => link.url.endsWith(`Id=${locator}#one`))));
+    }
+  }
+  const bill = (meeting, number) => bills.find(item => item.meetingId === meeting && item.number === number);
+  const bank = bill("h14-1t", "第32号議案");
+  assert.equal(bank.introducedOn, "2002-03-28");
+  assert.equal(bank.referral, "総務委員会");
+  assert.match(bank.committeeResult, /休憩中/);
+  assert.equal(bill("h14-1t", "第33号議案").result, "同意");
+  assert.equal(bill("h14-1t", "議員提出第1号議案").result, "原案否決");
+  assert.equal(bill("h14-2t", "議員提出第4号議案").referral, "本会議で直ちに採決");
+  assert.equal(bill("h14-3t", "議員提出第7号議案").result, "原案否決");
+  assert.match(bill("h14-3t", "第53号議案").committeeResult, /修正案/);
+  assert.equal(bill("h14-3t", "議員提出第8号議案").result, "原案可決");
+  assert.equal(bill("h14-3t", "第62号議案").result, "推薦に賛成");
+  const accounts = bills.filter(item => item.meetingId === "h14-3t" && !item.number);
+  assert.equal(accounts.length, 5);
+  assert.ok(accounts.every(item => item.result === "認定" && item.referral === "決算特別委員会"));
+});
+
+test("平成14年の取り下げ承認を元の受理番号と当日の会議録に結び付ける", () => {
+  load("data/petitions.js");
+  const known = [
+    ["p-h13-c20", "h14-1t", "24"], ["p-h14-s2", "h14-2t", "32"], ["p-h13-s14", "h14-2t", "34"]
+  ];
+  const petitions = context.window.SHINAGAWA_PETITIONS;
+  for (const [id, meeting, source] of known) {
+    const item = petitions.items.find(entry => entry.id === id);
+    assert.equal(item?.history.find(entry => entry.meetingId === meeting)?.result, "取り下げ承認", id);
+    assert.ok(petitions.meetings[meeting].links.some(link => link.url.endsWith(`Id=${source}#one`)), id);
+  }
+});
+
 test("提出前の案文審議日を議案の提出日として表示しない", async () => {
   const url = new URLSearchParams({ id: "r07-3t:議員提出第4号議案" });
   const page = createContext({ window: {}, location: { search: "?" + url }, document: {}, URLSearchParams });
