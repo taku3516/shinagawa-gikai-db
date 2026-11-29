@@ -282,12 +282,23 @@
         <p>${link("しなトークの取り組みページ", item.url)}</p></details>${calendarLink(item) ? `<p>${calendarLink(item)}</p>` : ""}</div></article>`;
   }
 
+  /**
+   * 区の意見募集・結果で、パブコメとしなトークのどちらを表示するか。
+   * 案件・取り組みへのリンク（#pc-・#talk-・#shinatalk）を ?kind= より優先する。
+   * @param {string} search location.search @param {string} hash location.hash @returns {"pc"|"talk"}
+   */
+  function voiceSource(search, hash) {
+    if (/^#(talk-|shinatalk$)/.test(hash)) return "talk";
+    if (/^#pc-/.test(hash)) return "pc";
+    return new URLSearchParams(search).get("kind") === "talk" ? "talk" : "pc";
+  }
+
   /** しなトークの別枠。データが無ければ何も出さない。 @param {string} date @param {(item: object) => string} calendarLink @returns {string} */
   function talkSection(date, calendarLink) {
     const talk = window.SHINAGAWA_SHINATALK;
     if (!talk?.items?.length) return "";
     return `<section class="civic-card civic-talk" aria-labelledby="shinatalk"><h2 id="shinatalk">しなトーク（区のオンライン意見交換）</h2>
-      <p>「しながわオープントーク（しなトーク）」は、品川区がテーマごとにアンケートや意見の投稿を募るオンラインの場です。<strong>上のパブリックコメント（意見公募手続）とは別の取り組み</strong>で、年度別の件数や応募者数の集計には含めていません。結果の公表の仕方は取り組みごとに異なります。</p>
+      <p>「しながわオープントーク（しなトーク）」は、品川区がテーマごとにアンケートや意見の投稿を募るオンラインの場です。<strong>パブリックコメント（意見公募手続）とは別の取り組み</strong>で、年度別の件数や応募者数の集計には含めていません。結果の公表の仕方は取り組みごとに異なります。</p>
       <p class="civic-note">${talk.items.length}件を収録（${esc(jaDate(talk.fetchedAt))}取得）。段階の名前と日程は、しなトークに区が掲載したものです。出典：${link(talk.source.label, talk.source.url)}</p>
       <div class="civic-results">${talk.items.map(item => talkRow(item, date, calendarLink)).join("")}</div></section>`;
   }
@@ -342,12 +353,19 @@
       ? `<p>${link("すべての締切をカレンダーで購読する（.ics）", "exports/shinagawa-public-comments.ics")}　<span class="civic-note">新しい意見募集が始まると自動で予定に加わります。しなトークの最初の段階の終了日も入ります。</span></p>` : "";
 
     const talk = talkSection(date, talkCalendarLink);
+    // しなトークが読めなかったときは切り替えを出さず、パブコメだけを表示する
+    let source = talk ? voiceSource(location.search, location.hash) : "pc";
+    const sources = [["pc", "パブリックコメント", items.length], ["talk", "しなトーク", window.SHINAGAWA_SHINATALK?.items?.length || 0]];
     root.innerHTML = `<p>品川区が実施したパブリックコメント（意見公募手続）を年度ごとにまとめています。意見の提出方法と個人情報の取扱いは品川区の募集ページで確認できます。</p>
-      ${talk ? `<p>区のオンライン意見交換の場「しなトーク」の取り組みは、パブリックコメントとは分けて<a href="#shinatalk">ページ後半の別枠</a>にまとめています。</p>` : ""}
+      ${talk ? `<p>区のオンライン意見交換の場「しなトーク」の取り組みは、パブリックコメントとは分けてまとめています。下の切り替えで<a href="#shinatalk">「しなトーク」</a>を選ぶと表示します。</p>` : ""}
       <p>意見募集は任意参加です。区民全体の世論を代表する調査とは性質が異なります。ご意見の要旨と区の考え方は、各案件の資料（区が公表したPDF）でご覧ください。</p>
       ${openNow.length ? `<section class="civic-card" aria-labelledby="pc-open"><h2 id="pc-open">いま意見を出せる案件</h2>
         ${list(openNow.map(item => `${link(item.title, item.url)}　<strong>${esc(jaDate(item.end))}まで</strong>${calendarLink(item) ? `<br>${calendarLink(item)}` : ""}`))}
         ${subscribe}</section>` : ""}
+      ${talk ? `<div class="chips" role="group" aria-label="表示する意見募集">
+        ${sources.map(([key, label, total]) => `<button type="button" data-source="${key}" aria-pressed="${key === source}">${esc(label)}<span class="chips__count">${total}件</span></button>`).join("")}
+      </div>` : ""}
+      <div data-source-panel="pc"${source === "pc" ? "" : " hidden"}>
       <h2>年度別の実施状況</h2>
       <p class="civic-note">${esc(fiscalLabel(years[years.length - 1]))}〜${esc(fiscalLabel(years[0]))}の${items.length}件を収録（${esc(jaDate(pc.fetchedAt))}取得）。出典：${link(pc.source.label, pc.source.url)}</p>
       <div class="chips" role="group" aria-label="表示する年度">
@@ -355,7 +373,8 @@
       </div>
       <form class="civic-controls" role="search">${select("state", "状態", states, query.get("state") || "")}${input("q", "件名・担当課で探す", query.get("q") || "")}<button>絞り込む</button></form>
       <p role="status" data-summary></p><div data-list></div>
-      ${talk}
+      </div>
+      ${talk ? `<div data-source-panel="talk"${source === "talk" ? "" : " hidden"}>${talk}</div>` : ""}
       <h2>サイト独自の意見募集</h2><p>受付サービスの接続待ちです。</p>`;
 
     const form = root.querySelector("form");
@@ -386,6 +405,9 @@
       const url = new URL(location.href);
       const params = filters(form);
       if (year) params.set("nendo", String(year));
+      if (source === "talk") params.set("kind", "talk");
+      // 切り替えた後に読み込み直しても戻らないよう、もう一方を指す # は外す
+      if (/^#(pc-|talk-|shinatalk$)/.test(url.hash) && voiceSource("", url.hash) !== source) url.hash = "";
       [...params.keys()].filter(key => !params.get(key)).forEach(key => params.delete(key));
       url.search = params.toString();
       history.replaceState(null, "", url);
@@ -403,14 +425,31 @@
       saveQuery();
       render();
     });
-    render();
+    /** パブコメ／しなトークを切り替える。 @param {"pc"|"talk"} next @returns {void} */
+    const showSource = next => {
+      source = next;
+      root.querySelectorAll("[data-source]").forEach(button => button.setAttribute("aria-pressed", String(button.dataset.source === next)));
+      root.querySelectorAll("[data-source-panel]").forEach(panel => { panel.hidden = panel.dataset.sourcePanel !== next; });
+    };
     // 描画が非同期のため、#pc-案件番号 へのリンクは描画後に移動して詳細を開く
-    // しなトークの別枠（#shinatalk・#talk-識別子）も同じ理由で描画後に移動する
-    const target = /^#(pc-|talk-|shinatalk$)/.test(location.hash) ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
-    if (target) {
+    // しなトーク（#shinatalk・#talk-識別子）は、隠れている枠を先に表示してから移動する
+    const jump = () => {
+      if (!/^#(pc-|talk-|shinatalk$)/.test(location.hash)) return;
+      if (talk) showSource(voiceSource(location.search, location.hash));
+      const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      if (!target) return;
       target.querySelector("details")?.setAttribute("open", "");
       target.scrollIntoView();
-    }
+    };
+    root.querySelector("[aria-label='表示する意見募集']")?.addEventListener("click", event => {
+      const button = event.target.closest("[data-source]");
+      if (!button) return;
+      showSource(button.dataset.source);
+      saveQuery();
+    });
+    window.addEventListener("hashchange", jump);
+    render();
+    jump();
     voiceDraft(root);
   }
 
@@ -430,5 +469,5 @@
     });
   }
 
-  window.SHINAGAWA_SERVICES = { exportsPage, statusPage, follow, voice };
+  window.SHINAGAWA_SERVICES = { exportsPage, statusPage, follow, voice, voiceSource };
 })();

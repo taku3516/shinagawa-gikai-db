@@ -333,3 +333,20 @@ test("データ状況ページに、しなトークの件数・最も早い開�
   await talkContext.window.SHINAGAWA_SERVICES.statusPage(root);
   assert.match(root.innerHTML, /取り組み数。パブリックコメントとは別に数える/);
 });
+
+test("区の意見募集・結果は、URLの #・?kind= からパブコメとしなトークのどちらを表示するか決める", () => {
+  const sourceContext = createContext({ URLSearchParams, location: { search: "" }, window: { SHINAGAWA_CIVIC: civic, SHINAGAWA_CATALOG: { datasets: {} } } });
+  for (const path of ["civic-content.js", "civic-ui.js", "civic-services.js"]) {
+    runInContext(readFileSync(new URL(`../${path}`, import.meta.url), "utf8"), sourceContext, { filename: path });
+  }
+  const { voiceSource } = sourceContext.window.SHINAGAWA_SERVICES;
+  assert.equal(voiceSource("", ""), "pc", "指定が無ければパブコメ");
+  assert.equal(voiceSource("?kind=talk", ""), "talk");
+  assert.equal(voiceSource("?kind=other&nendo=2026", ""), "pc", "知らない値はパブコメ");
+  // 新着・カレンダー・データ状況ページからのリンク（#talk-・#shinatalk）はしなトークを開く
+  assert.equal(voiceSource("", "#talk-gomi"), "talk");
+  assert.equal(voiceSource("", "#shinatalk"), "talk");
+  // 案件へのリンク（#pc-）は、?kind=talk が残っていてもパブコメを開く
+  assert.equal(voiceSource("?kind=talk", "#pc-2026-005"), "pc");
+  assert.equal(voiceSource("", "#shinatalk-x"), "pc", "似た名前の # は拾わない");
+});
