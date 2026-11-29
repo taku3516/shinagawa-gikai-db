@@ -117,6 +117,23 @@ test("政務活動費の費目別支出は公式資料の支出額に一致し�
   assert.match(readFileSync(new URL("../seimu.html", import.meta.url), "utf8"), /<script src="data\/seimu-summary\.js"><\/script>/);
 });
 
+test("2025年分の政治資金報告書は団体ごとに公式PDFと掲載元を持つ", () => {
+  load("data/seijishikin.js");
+  const { organizations, sources } = context.window.SHINAGAWA_SEIJISHIKIN;
+  const reports = organizations.flatMap(org => (org.reports || []).filter(report => report.year === "2025年分"));
+  assert.equal(organizations.length, 105);
+  assert.equal(reports.length, 96);
+  assert.equal(new Set(reports.map(report => report.url)).size, reports.length);
+  const officialIndex = sources.latestTokyoReports.url + "/";
+  for (const report of reports) {
+    assert.match(report.url, /^https:\/\/www\.senkyo\.metro\.tokyo\.lg\.jp\/documents\/d\/senkyo\//);
+    assert.ok(report.sourceUrl.startsWith(officialIndex), report.url);
+  }
+  const party = organizations.find(org => org.id === "party-01");
+  assert.equal(party.reports[0].year, "2025年分");
+  assert.equal(party.reports[1].year, "2024年分");
+});
+
 test("公式資料と結び付けた議案・事業IDが台帳に存在する", () => {
   const sources = context.window.SHINAGAWA_CIVIC_SOURCES;
   const ids = new Set(civic.bills().map(item => item.id));
