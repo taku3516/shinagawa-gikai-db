@@ -1,0 +1,48 @@
+/* 区長交際費・議長交際費ページの共通スタイル。配色は site-theme.css の変数を使う */
+.notice {
+  margin-top: 18px; padding: 14px 16px; border: 1px solid var(--c-border); border-left: 4px solid var(--c-main);
+  border-radius: 3px; background: var(--c-surface-sub); font-size: calc(13px * var(--fs)); line-height: 1.8;
+}
+main > section { padding: 32px 0 52px; }
+.rules {
+  margin-bottom: 24px; border: 1px solid var(--c-expense-border); border-left: 4px solid var(--c-main);
+  border-radius: 3px; background: var(--c-expense-pale); padding: 16px;
+}
+.rules h2 { margin: 0 0 8px; font-size: calc(18px * var(--fs)); }
+.rules p { margin: 0; color: var(--c-ink-soft); font-size: calc(13px * var(--fs)); line-height: 1.8; }
+.rule-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.doc-link {
+  display: inline-flex; min-height: 42px; align-items: center; justify-content: center;
+  border: 1px solid var(--c-border); border-radius: 3px; background: var(--c-card); padding: 7px 11px;
+  color: var(--c-main-dark); font-size: calc(12px * var(--fs)); font-weight: 700; text-align: center;
+}
+.year-card { margin-bottom: 24px; scroll-margin-top: 16px; }
+.year-heading { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: baseline; margin: 0 0 10px; }
+.year-heading h2 { margin: 0; color: var(--c-main-dark); font-size: calc(25px * var(--fs)); }
+.year-heading small { color: var(--c-ink-soft); font-size: calc(12px * var(--fs)); }
+.count-badge {
+  display: inline-flex; border-radius: 999px; background: var(--c-main-pale); padding: 3px 10px;
+  color: var(--c-main-dark); font-size: calc(12px * var(--fs)); font-weight: 700;
+}
+.period {
+  margin-bottom: 12px; border: 1px solid var(--c-border); border-radius: 3px; background: var(--c-card);
+  padding: 14px 16px; scroll-margin-top: 16px;
+}
+.period-head { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; }
+.period-head h3 { margin: 0; font-size: calc(16px * var(--fs)); }
+.period-total { margin: 0; font-variant-numeric: tabular-nums; }
+.kosaihi-table { width: 100%; margin-top: 10px; border-collapse: collapse; font-size: calc(13px * var(--fs)); }
+.kosaihi-table th, .kosaihi-table td { border-top: 1px solid var(--c-rule); padding: 6px 8px 6px 0; text-align: left; vertical-align: top; }
+.kosaihi-table thead th { color: var(--c-ink-soft); font-weight: 700; }
+.kosaihi-table tbody th { font-weight: 400; white-space: nowrap; }
+.kosaihi-table .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.kosaihi-table .notes { margin: 0; padding-left: 1.2em; }
+.empty {
+  border: 1px dashed var(--c-border); border-radius: 3px; background: var(--c-card);
+  padding: 34px 18px; color: var(--c-ink-soft); text-align: center; line-height: 1.8;
+}
+@media (max-width: 720px) {
+  .doc-link { flex: 1 1 145px; min-height: 44px; }
+  .period { padding: 12px; }
+  .kosaihi-table td:last-child { min-width: 9em; }
+}
