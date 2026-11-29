@@ -1236,6 +1236,34 @@ window.SHINAGAWA_DB.years["h13"] = {
           "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=6#one"
         }
       ]
+    },
+    {
+      "meetingId": "h13-4t",
+      "number": "平成13年 請願第10号",
+      "title": "都市計画税の軽減措置の継続を求める請願",
+      "result": "",
+      "note": "平成13年11月6日の区民委員会は、全会一致で採択すべきものと決定しました。本会議の個別結果は審査結果報告書での確認が必要です。",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "12月7日の本会議会議録（追加日程第1）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=18#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h13-4t",
+      "number": "平成13年 請願第11号",
+      "title": "都市計画税の軽減措置を求める請願",
+      "result": "",
+      "note": "平成13年11月6日の区民委員会は、全会一致で採択すべきものと決定しました。本会議の個別結果は審査結果報告書での確認が必要です。",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "12月7日の本会議会議録（追加日程第1）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=18#one"
+        }
+      ]
     }
   ],
   "questions": [

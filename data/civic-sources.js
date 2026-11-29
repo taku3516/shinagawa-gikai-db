@@ -421,6 +421,30 @@ window.SHINAGAWA_CIVIC_SOURCES = {
     }
   }];
   for (const id of ["p-r07-s12", "p-r07-s17"]) civic.petitionFollowup[id] = taxPetitionOutcome;
+  const taxOpinion2001 = [{
+    stage: "議会からの意見書", date: "2001-12-07",
+    text: "品川区議会は東京都に対し、小規模住宅用地の都市計画税の軽減措置を平成14年度以降も継続するよう求める意見書を議決した。",
+    source: {
+      label: "平成13年12月7日 本会議会議録（請願第10号・第11号との対応、意見書の議決）",
+      url: "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=18#one",
+      locator: "追加日程第1 議員提出第8号議案の提案理由と採決"
+    }
+  }];
+  for (const id of ["p-h13-s10", "p-h13-s11"]) civic.petitionFollowup[id] = taxOpinion2001;
+  const taxOpinion2026 = [{
+    stage: "議会からの意見書", date: "2026-10-23",
+    text: "品川区議会は東京都に対し、令和9年度以降も固定資産税・都市計画税の軽減措置を継続するよう求める意見書を議決した。",
+    source: {
+      label: "令和8年10月23日 固定資産税・都市計画税の軽減措置の継続を求める意見書",
+      url: "https://gikai.city.shinagawa.tokyo.jp/pass/20941.html",
+      locator: "本文・議決日"
+    },
+    relation: {
+      label: "令和8年10月22日 議会運営委員会会議録（請願第6号・第8号との対応）",
+      url: "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/2026.10.22gu.pdf"
+    }
+  }];
+  for (const id of ["p-r08-s6", "p-r08-s8"]) civic.petitionFollowup[id] = taxOpinion2026;
   const newsletter = {
     label: "品川区議会だより第292号",
     url: "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/tayori/292/292_p6-7.pdf",
