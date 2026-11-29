@@ -15,7 +15,7 @@
   async function fiscal(root) {
     if (!db.fiscalData) await civic.loadScript("data/fiscal.js");
     const { fiscalYears } = db.fiscalData;
-    const { income, spending, population, source } = data.budgets;
+    const { population, years } = data.budgets;
     root.innerHTML = `<h2>お金の見える化</h2><form class="civic-controls">
       ${select("year", "年度", fiscalYears.map(year => [year.id, year.label]), fiscalYears[0].id)}
       ${select("unit", "単位", [["total", "総額"], ["person", "区民1人あたり"]], "total")}</form>
@@ -25,26 +25,37 @@
     const render = () => {
       const settings = filters(form);
       const id = settings.get("year");
-      const year = fiscalYears.find(item => item.id === id);
+      const index = fiscalYears.findIndex(item => item.id === id);
+      const year = fiscalYears[index];
       const perPerson = settings.get("unit") === "person";
       const pop = population[id];
-      const columns = { "fy-r08": 1, "fy-r07": 2 };
-      const column = columns[id];
-      const budget = column ? spending.reduce((sum, row) => sum + row[column], 0) : null;
+      const priorId = fiscalYears[index + 1]?.id;
+      const priorPop = population[priorId];
+      const breakdown = years[id];
+      const prior = years[priorId];
+      const budget = breakdown?.spending.reduce((sum, [, amount]) => sum + amount, 0);
       const initial = year.initial?.detail?.match(/^一般会計 ([\d,]+)円$/)?.[1];
       const initialYen = budget ?? (initial ? Number(initial.replace(/,/g, "")) : null);
       const settlement = year.settlement;
-      const previousPopulation = population["fy-r07"].count;
-      const formatting = value => money(perPerson && Number.isFinite(value) ? (pop ? value / pop.count : null) : value);
-      const charts = rows => rows.map(row => {
-        const amount = row[column];
-        const previous = perPerson ? row[2] / previousPopulation : row[2];
-        const value = perPerson ? amount / pop.count : amount;
-        const change = column === 1 ? value - previous : null;
-        const percent = change !== null && previous > 0 ? (change / previous * 100).toFixed(1) + "%" : missing;
-        return `<li>${esc(row[0])} ${formatting(amount)} <progress max="${budget}" value="${amount}" aria-label="${esc(row[0])}の構成比"></progress>
-          ${change === null ? "" : `前年度比 ${money(change)}（${percent}）`}</li>`;
-      });
+      /** @param {number|undefined} amount @param {{count: number}|undefined} residents @returns {number|null} */
+      const inSelectedUnit = (amount, residents) => {
+        if (!Number.isFinite(amount)) return null;
+        return perPerson ? (residents ? amount / residents.count : null) : amount;
+      };
+      /** @param {number|null|undefined} value @returns {string} */
+      const formatting = value => money(inSelectedUnit(value, pop));
+      /** @param {"income"|"spending"} type @returns {string[]} */
+      const charts = type => {
+        const priorAmounts = new Map(prior?.[type]);
+        return breakdown[type].map(([label, amount]) => {
+          const value = inSelectedUnit(amount, pop);
+          const previous = inSelectedUnit(priorAmounts.get(label), priorPop);
+          const change = value === null || previous === null ? null : value - previous;
+          const percent = change !== null && previous > 0 ? (change / previous * 100).toFixed(1) + "%" : missing;
+          return `${esc(label)} ${money(value)} <progress max="${budget}" value="${amount}" aria-label="${esc(label)}の構成比"></progress>
+            ${change === null ? "" : `前年度比 ${money(change)}（${percent}）`}`;
+        });
+      };
       result.innerHTML = `<p>区民1人あたりの額は、金額（円）÷対象年度4月1日の住民基本台帳人口です。1円単位に丸めています。</p>
         ${pop ? `<p>${link(pop.date + "時点の人口 " + pop.count.toLocaleString("ja-JP") + "人", pop.url)}</p>` : ""}
         ${terms([
@@ -53,7 +64,7 @@
           [`決算・歳入（${settlement?.accountBasis || "一般会計"}）`, settlement?.revenueYen ? formatting(settlement.revenueYen) : perPerson ? missing : esc(settlement?.revenue)],
           [`決算・歳出（${settlement?.accountBasis || "一般会計"}）`, settlement?.expenditureYen ? formatting(settlement.expenditureYen) : perPerson ? missing : esc(settlement?.expenditure)]
         ])}
-        ${column ? `<div class="civic-grid"><section><h3>当初予算・歳入</h3>${list(charts(income))}</section><section><h3>当初予算・歳出</h3>${list(charts(spending))}</section></div>${sources([source])}` : "<p>この年度の款別比較は未収録です。</p>"}
+        ${breakdown ? `<div class="civic-grid"><section><h3>当初予算・歳入</h3>${list(charts("income"))}</section><section><h3>当初予算・歳出</h3>${list(charts("spending"))}</section></div>${sources(breakdown.sources)}` : "<p>この年度の款別比較は未収録です。</p>"}
         ${sources([...(year.initial?.links || []), ...(settlement?.links || []), ...settlement?.amountSource ? [settlement.amountSource] : []])}
         <p>${link("事業別に資料を探す", "jigyo.html")}</p>`;
     };

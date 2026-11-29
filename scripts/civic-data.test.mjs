@@ -46,11 +46,46 @@ test("出典付き財政データの歳入・歳出は同じ年度の当初予�
   // 会派別・議員別の表決は、公式PDFから自動で取り込んだ別ファイルにある
   load("data/votes.js");
   const { budgets } = context.window.SHINAGAWA_CIVIC_SOURCES;
-  for (const rows of [budgets.income, budgets.spending]) {
-    assert.equal(rows.reduce((sum, entry) => sum + entry[1], 0), 236914000000);
-    assert.equal(rows.reduce((sum, entry) => sum + entry[2], 0), 234763000000);
+  const totals = { "fy-r05": 198794000000, "fy-r06": 203656000000, "fy-r07": 234763000000, "fy-r08": 236914000000 };
+  for (const [id, total] of Object.entries(totals)) {
+    const budget = budgets.years[id];
+    assert.ok(budget?.sources.length, id);
+    for (const rows of [budget.income, budget.spending]) {
+      assert.equal(rows.reduce((sum, [, amount]) => sum + amount, 0), total, id);
+      assert.equal(new Set(rows.map(([label]) => label)).size, rows.length, id);
+    }
   }
-  assert.equal(budgets.income.find(row => row[0] === "特別区債")[1], 0);
+  assert.equal(budgets.years["fy-r08"].income.find(([label]) => label === "特別区債")[1], 0);
+  assert.equal(budgets.years["fy-r05"].income.find(([label]) => label === "寄附金")[1], 18001000);
+  assert.equal(budgets.years["fy-r06"].income.find(([label]) => label === "寄附金")[1], 93001000);
+  assert.equal(budgets.population["fy-r05"].count, 406362);
+});
+
+test("款別表示は対象年度と単位を切り替え、同じ款の前年度比を表示する", async () => {
+  context.location = { search: "" };
+  context.FormData = function (form) { return Object.entries(form.values); };
+  for (const path of ["data/fiscal.js", "civic-content.js", "civic-ui.js", "civic-finance.js"]) load(path);
+  const listeners = {};
+  const form = {
+    values: { year: "fy-r06", unit: "total" },
+    addEventListener(event, listener) { listeners[event] = listener; }
+  };
+  const result = { innerHTML: "" };
+  const root = { querySelector: selector => selector === "form" ? form : result };
+
+  await context.window.SHINAGAWA_FINANCE.fiscal(root);
+  assert.equal((result.innerHTML.match(/<progress\b/g) || []).length, 29);
+  assert.match(result.innerHTML, /前年度比 -953,000,000円/);
+
+  form.values = { year: "fy-r05", unit: "person" };
+  listeners.change();
+  assert.match(result.innerHTML, /2023-04-01時点の人口 406,362人/);
+  assert.match(result.innerHTML, /特別区税 135,111円/);
+  assert.doesNotMatch(result.innerHTML, /前年度比|NaN/);
+
+  form.values.year = "fy-r04";
+  listeners.change();
+  assert.match(result.innerHTML, /款別比較は未収録/);
 });
 
 test("政務活動費の費目別支出は公式資料の支出額に一致し、政務活動費ページの交付先に結び付く", () => {
