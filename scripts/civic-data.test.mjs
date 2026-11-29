@@ -229,6 +229,50 @@ test("平成13年第2回定例会は正式会議録で確認できた議案と�
   }
 });
 
+test("平成13年第3回定例会は番号付き議案17件と平成12年度の決算5件を収録する", () => {
+  const bills = civic.bills().filter(bill => bill.meetingId === "h13-3t");
+  const numbered = bills.filter(bill => bill.number);
+  const accounts = bills.filter(bill => !bill.number);
+  assert.deepEqual(Array.from(numbered, bill => bill.number).sort(), [
+    ...Array.from({ length: 15 }, (_, index) => `第${70 + index}号議案`), "議員提出第6号議案", "議員提出第7号議案"
+  ].sort());
+  assert.equal(accounts.length, 5);
+  assert.equal(new Set(accounts.map(bill => bill.id)).size, 5);
+  for (const bill of bills) {
+    const immediate = ["第84号議案", "議員提出第6号議案", "議員提出第7号議案"].includes(bill.number);
+    assert.equal(bill.introducedOn, immediate ? "2001-10-19" : "2001-09-21", bill.id);
+    assert.equal(bill.voteDate, "2001-10-19", bill.id);
+    assert.ok(bill.links.some(link => link.url.endsWith("Id=12#one")), bill.id);
+    if (!immediate) assert.ok(bill.links.some(link => link.url.endsWith("Id=10#one")), bill.id);
+  }
+  for (const account of accounts) {
+    assert.match(account.title, /^平成12年度品川区.+会計歳入歳出決算$/);
+    assert.equal(account.result, "認定");
+    assert.equal(account.referral, "決算特別委員会");
+  }
+  assert.equal(numbered.find(bill => bill.number === "第84号議案").result, "推薦に賛成");
+  assert.match(numbered.find(bill => bill.number === "第75号議案").committeeResult, /9月27日/);
+  assert.match(numbered.find(bill => bill.number === "第70号議案").referral, /総合審査は総務委員会/);
+});
+
+test("平成13年第4回定例会は休憩中の委員会審査と本会議の即決を区別する", () => {
+  const bills = civic.bills().filter(bill => bill.meetingId === "h13-4t");
+  assert.deepEqual(Array.from(bills, bill => bill.number), [
+    "第85号議案", "第86号議案", "議員提出第8号議案", "議員提出第9号議案", "議員提出第10号議案"
+  ]);
+  for (const bill of bills) {
+    assert.equal(bill.introducedOn, "2001-12-07", bill.id);
+    assert.equal(bill.voteDate, "2001-12-07", bill.id);
+    assert.equal(bill.result, "原案可決", bill.id);
+    assert.ok(bill.links.some(link => link.url.endsWith("Id=18#one")), bill.id);
+  }
+  assert.equal(bills[0].referral, "総務委員会");
+  assert.equal(bills[1].referral, "文教委員会");
+  assert.match(bills[1].committeeResult, /休憩中/);
+  for (const bill of bills.slice(2)) assert.equal(bill.referral, "本会議で直ちに採決");
+  assert.match(bills[2].summary, /区民委員会が平成13年請願第10号・第11号を採択すべきと決定/);
+});
+
 test("提出前の案文審議日を議案の提出日として表示しない", async () => {
   const url = new URLSearchParams({ id: "r07-3t:議員提出第4号議案" });
   const page = createContext({ window: {}, location: { search: "?" + url }, document: {}, URLSearchParams });
