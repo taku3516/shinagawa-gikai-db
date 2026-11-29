@@ -297,14 +297,18 @@ def enable_in_site(year: str) -> bool:
     何も出ないという分かりにくい失敗になる。年ごとに手で足すのをやめて、
     データを作ったときに一緒に立てる。
 
-    site.js は JSON をそのまま書いた形なので、読み直して同じ体裁で書き戻す
-    （他の行が動かないことは scripts/test_plenary_fulltext.py で確かめている）。
+    共通メニューには JavaScript のコメントがあるため、JSON の書式で並ぶ
+    年一覧だけを読み直して書き戻す。
     """
     path = DATA / "site.js"
     text = path.read_text(encoding="utf-8")
-    start = text.index(SITE_MARKER) + len(SITE_MARKER)
-    site, end = json.JSONDecoder().raw_decode(text, start)
-    entry = next((item for item in site.get("years") or [] if item.get("id") == year), None)
+    site_start = text.index(SITE_MARKER) + len(SITE_MARKER)
+    match = re.compile(r'^  "years": \s*(?=\[)', re.M).search(text, site_start)
+    if match is None:
+        raise ValueError(f"{path}: 年一覧が見つかりません")
+    start = match.end()
+    years, end = json.JSONDecoder().raw_decode(text, start)
+    entry = next((item for item in years if item.get("id") == year), None)
     if entry is None or entry.get("plenaryMinutes"):
         return False
     # 読み込み順が分かるよう、委員会の目印の隣に置く
@@ -316,9 +320,8 @@ def enable_in_site(year: str) -> bool:
     rebuilt.setdefault("plenaryMinutes", True)
     entry.clear()
     entry.update(rebuilt)
-    path.write_text(
-        text[:start] + json.dumps(site, ensure_ascii=False, indent=2) + text[end:],
-        encoding="utf-8")
+    year_list = json.dumps(years, ensure_ascii=False, indent=2).replace("\n", "\n  ")
+    path.write_text(text[:start] + year_list + text[end:], encoding="utf-8")
     return True
 
 

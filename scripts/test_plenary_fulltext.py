@@ -160,6 +160,8 @@ SITE_FIXTURE = """// 品川区議会DB データファイル（自動生成の�
 window.SHINAGAWA_DB = window.SHINAGAWA_DB || { site: null, years: {} };
 window.SHINAGAWA_DB.site = {
   "siteName": "品川区議会DB",
+  // 共通メニューの定義
+  "navGroups": [{"url": "https://example.com/"}],
   "years": [
     {
       "id": "r07",

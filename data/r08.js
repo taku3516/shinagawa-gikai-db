@@ -960,7 +960,7 @@ window.SHINAGAWA_DB.years["r08"] = {
       "monthLabel": "9月〜10月",
       "name": "令和8年第3回定例会",
       "type": "定例会",
-      "summary": "9月17日から10月23日までの37日間で開催予定。一般質問、議案上程、決算特別委員会、表決までを扱います。",
+      "summary": "9月17日から10月23日までの37日間で開催。一般質問、議案上程、決算特別委員会、表決までを扱います。",
       "links": [
         {
           "type": "official",
@@ -979,13 +979,18 @@ window.SHINAGAWA_DB.years["r08"] = {
         }
       ],
       "detailTitle": "令和8年第3回定例会の詳細",
-      "detailLead": "9月17日から10月23日までの37日間で予定されています。一般質問、議案上程、常任委員会、特別委員会、決算特別委員会、最終日の委員長報告・表決までを扱います。",
+      "detailLead": "9月17日から10月23日までの37日間に開かれました。本会議の会議録は、品川区議会が公開している校正原稿（PDF）で読めます。",
       "events": [
         {
           "date": "9月17日",
           "title": "一般質問",
-          "description": "第3回定例会の冒頭で、各議員が区政課題について質問する予定です。",
+          "description": "第3回定例会の冒頭で、各議員が区政課題について質問しました。",
           "links": [
+            {
+              "type": "minutesDraft",
+              "label": "第1日の校正原稿（公式PDF）",
+              "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/2026.09.17t1.pdf"
+            },
             {
               "type": "official",
               "label": "日程の公式資料を見る",
@@ -996,8 +1001,13 @@ window.SHINAGAWA_DB.years["r08"] = {
         {
           "date": "9月18日",
           "title": "一般質問・議案上程・決算特別委員会設置",
-          "description": "一般質問に続いて議案上程、決算特別委員会の設置が予定されています。",
+          "description": "一般質問に続いて議案上程と決算特別委員会の設置が行われました。",
           "links": [
+            {
+              "type": "minutesDraft",
+              "label": "第2日の校正原稿（公式PDF）",
+              "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/2026.09.18t2.pdf"
+            },
             {
               "type": "official",
               "label": "日程の公式資料を見る",
@@ -1008,7 +1018,7 @@ window.SHINAGAWA_DB.years["r08"] = {
         {
           "date": "9月24日〜29日",
           "title": "常任委員会・特別委員会",
-          "description": "常任委員会、特別委員会、まちづくり・公共交通推進特別委員会が予定されています。",
+          "description": "常任委員会、特別委員会、まちづくり・公共交通推進特別委員会が開かれました。",
           "links": [
             {
               "type": "official",
@@ -1032,8 +1042,13 @@ window.SHINAGAWA_DB.years["r08"] = {
         {
           "date": "10月23日",
           "title": "委員長報告・表決",
-          "description": "委員会審査を踏まえて、本会議で報告と表決へ進む予定です。",
+          "description": "委員会審査を踏まえて、本会議で委員長報告と表決が行われました。",
           "links": [
+            {
+              "type": "minutesDraft",
+              "label": "第3日の校正原稿（公式PDF）",
+              "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/2026.10.23t3.pdf"
+            },
             {
               "type": "official",
               "label": "日程の公式資料を見る",
@@ -1046,7 +1061,7 @@ window.SHINAGAWA_DB.years["r08"] = {
       "stats": [
         {
           "value": "37日間",
-          "label": "会期 2026/9/17〜10/23（予定）"
+          "label": "会期 2026/9/17〜10/23"
         },
         {
           "value": "公開待ち",
