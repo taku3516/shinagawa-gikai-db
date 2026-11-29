@@ -33,7 +33,9 @@
         { label: "選挙", url: "senkyo.html" },
         { label: "選挙収支", url: "senkyo-shushi.html" },
         { label: "政務活動費", url: "seimu.html" },
-        { label: "政治資金", url: "seijishikin.html" }
+        { label: "政治資金", url: "seijishikin.html" },
+        { label: "区長交際費", url: "kucho-kosaihi.html" },
+        { label: "議長交際費", url: "gicho-kosaihi.html" }
       ]
     },
     {

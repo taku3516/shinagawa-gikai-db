@@ -1,0 +1,103 @@
+// 区長交際費・議長交際費ページ（kucho-kosaihi.html / gicho-kosaihi.html）の検査
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { createContext, runInContext } from "node:vm";
+import test from "node:test";
+
+const read = path => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
+
+/** データと表示用関数を読み込んだ window を返す */
+function loadKosaihi() {
+  const context = createContext({ window: {} });
+  for (const path of ["data/site.js", "data/kucho-kosaihi.js", "data/gicho-kosaihi.js", "kosaihi-page.js"]) {
+    runInContext(read(path), context, { filename: path });
+  }
+  return context.window;
+}
+
+const PAGES = [["kucho", "kucho-kosaihi.html", "区長交際費"], ["gicho", "gicho-kosaihi.html", "議長交際費"]];
+
+test("交際費の2ページは「議員・選挙」の政治資金の隣に並ぶ（データ側と控えの両方）", () => {
+  const { SHINAGAWA_DB: db } = loadKosaihi();
+  const members = db.site.navGroups.find(group => group.id === "members");
+  const urls = Array.from(members.items, item => item.url);
+  const at = urls.indexOf("seijishikin.html");
+  assert.deepEqual(urls.slice(at, at + 3), ["seijishikin.html", "kucho-kosaihi.html", "gicho-kosaihi.html"]);
+  const fallback = read("site-nav.js");
+  assert.match(fallback, /\{ label: "政治資金", url: "seijishikin\.html" \},\s*\{ label: "区長交際費", url: "kucho-kosaihi\.html" \},\s*\{ label: "議長交際費", url: "gicho-kosaihi\.html" \}/);
+});
+
+test("交際費のデータは同じ書式で、公式ページと単位を持つ", () => {
+  const { SHINAGAWA_KOSAIHI: data } = loadKosaihi();
+  for (const [id, , title] of PAGES) {
+    const dataset = data[id];
+    assert.equal(dataset.id, id);
+    assert.equal(dataset.title, title);
+    assert.match(dataset.officialUrl, /^https:\/\//);
+    assert.ok(["month", "quarter"].includes(dataset.periodUnit), id);
+    assert.ok(Array.isArray(dataset.categories));
+    assert.ok(Array.isArray(dataset.fiscalYears));
+    for (const year of dataset.fiscalYears) {
+      for (const period of year.periods) {
+        // 区分別の内訳がある期間は、内訳の合計が期間の件数・金額と一致する
+        if (!period.breakdown?.length) continue;
+        assert.equal(period.breakdown.reduce((sum, row) => sum + row.count, 0), period.count, period.id);
+        assert.equal(period.breakdown.reduce((sum, row) => sum + row.amount, 0), period.amount, period.id);
+      }
+    }
+  }
+  assert.equal(data.gicho.periodUnit, "quarter");
+  assert.deepEqual(Array.from(data.gicho.categories), ["接遇", "儀礼", "会費", "その他"]);
+  assert.equal(data.kucho.periodUnit, "month");
+});
+
+test("年度の集計は期間の件数・金額を足し、未公開の月があれば途中と分かる", () => {
+  const { SHINAGAWA_KOSAIHI_VIEW: view } = loadKosaihi();
+  const year = {
+    id: "r08", label: "令和8年度", complete: false,
+    periods: [{ id: "r08-04", count: 3, amount: 20000 }, { id: "r08-05", count: 0, amount: 0 }]
+  };
+  assert.deepEqual({ ...view.summarizeYear(year) }, { count: 3, amount: 20000, periodCount: 2, complete: false });
+  assert.equal(view.summarizeYear({ ...year, complete: true }).complete, true);
+});
+
+test("データが未登録でも、公式ページへの案内と準備中の表示を出す", () => {
+  const { SHINAGAWA_KOSAIHI: data, SHINAGAWA_KOSAIHI_VIEW: view } = loadKosaihi();
+  const html = view.renderYears({ ...data.gicho, fiscalYears: [] });
+  assert.match(html, /準備中/);
+  assert.ok(html.includes(data.gicho.officialUrl));
+});
+
+test("期間ごとの表には区分別の内訳と原資料へのリンクを出す", () => {
+  const { SHINAGAWA_KOSAIHI: data, SHINAGAWA_KOSAIHI_VIEW: view } = loadKosaihi();
+  const html = view.renderYears({
+    ...data.gicho,
+    fiscalYears: [{
+      id: "r08", label: "令和8年度", complete: false, sourceUrl: "https://example.test/r8",
+      periods: [{
+        id: "r08-q1", label: "4月〜6月", count: 2, amount: 15000,
+        document: { label: "公式の表", url: "https://example.test/r8#q1" },
+        breakdown: [
+          { category: "儀礼", count: 1, amount: 10000, notes: ["<香典>"] },
+          { category: "会費", count: 1, amount: 5000, notes: [] }
+        ]
+      }]
+    }]
+  });
+  assert.match(html, /15,000円/);
+  assert.match(html, /儀礼/);
+  assert.ok(html.includes("&lt;香典&gt;"), "備考はエスケープする");
+  assert.ok(html.includes("https://example.test/r8#q1"));
+  assert.match(html, /途中/);
+});
+
+test("2つのページは同じ表示スクリプトを使い、どちらのデータかを属性で示す", () => {
+  for (const [id, path, title] of PAGES) {
+    const html = read(path);
+    assert.match(html, new RegExp(`<title>${title} \\| 品川区議会DB</title>`));
+    assert.match(html, new RegExp(`data-kosaihi="${id}"`));
+    assert.match(html, new RegExp(`<script src="data/${id}-kosaihi\\.js"></script>`));
+    assert.match(html, /<script src="kosaihi-page\.js"><\/script>/);
+    assert.match(html, /<nav data-site-nav><\/nav>/);
+  }
+});
