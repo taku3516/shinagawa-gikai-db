@@ -195,6 +195,9 @@ def normalize_records(meta: dict, year: dict) -> tuple[list[dict], list[dict]]:
         title = (raw.get("title") or "").strip()
         parsed = parse_number(raw_number, meta["id"])
         result = raw_result.strip()
+        normalized_result = re.sub(r"\s+", "", result)
+        if normalized_result in CLOSED_RESULTS + PENDING_RESULTS + UNFINISHED_RESULTS:
+            result = normalized_result
         number_note = ""
 
         if parsed is None:
@@ -248,7 +251,7 @@ def collect_committee_references(year_id: str) -> list[dict]:
     for session in load_committee_sessions(year_id):
         for topic in session.get("topics") or []:
             topic_title = topic.get("title") or ""
-            matches = list(REFERENCE_RE.finditer(compact(topic_title)))
+            matches = list(REFERENCE_RE.finditer(compact(topic_title).replace("－", "-")))
             if not matches:
                 continue
             seen = set()

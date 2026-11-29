@@ -14,12 +14,26 @@ class HistoricalPetitionsTest(unittest.TestCase):
         self.assertEqual(dropped, [])
         self.assertEqual(len(records), 18)
 
-        items = {item["id"]: item for item in petitions.build_items(records, [], [])}
+        references = petitions.collect_committee_references("h14")
+        items = {item["id"]: item for item in petitions.build_items(records, references, [])}
         self.assertEqual(items["p-h13-s12"]["history"], [
             {"meetingId": "h14-4t", "result": "不採択"},
         ])
         self.assertEqual(items["p-h14-s30"]["latestResult"], "継続審査")
         self.assertEqual(items["p-h14-s30-2"]["latestResult"], "趣旨採択")
+        branch = items["p-h14-s30-2"]
+        self.assertIn("h14-20021127-16", [row["sessionId"] for row in branch["committees"]])
+        self.assertGreaterEqual(branch["exchangeCount"], 52)
+
+    def test_spaced_decision_is_searchable_as_adopted(self) -> None:
+        records, dropped = petitions.normalize_records(
+            {"id": "h24", "label": "平成24年"},
+            {"petitions": [{"meetingId": "h24-1t", "number": "２４年 請願第１号", "result": "採 択"}]},
+        )
+        self.assertEqual(dropped, [])
+        item, = petitions.build_items(records, [], [])
+        self.assertEqual(item["latestResult"], "採択")
+        self.assertEqual(item["status"], "審議終了")
 
     def test_fullwidth_dashes_and_cross_year_hearings(self) -> None:
         rows = [
