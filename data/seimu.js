@@ -2,7 +2,7 @@
 window.SHINAGAWA_SEIMU = {
   "title": "政務活動費",
   "officialUrl": "https://gikai.city.shinagawa.tokyo.jp/state-affairs",
-  "checkedAt": "2026-07-20",
+  "checkedAt": "2026-11-30",
   "overview": {
     "description": "会派または議員が行う調査研究、研修、広報、会議への参加など、区政の課題や区民の意思を把握して区政に反映させる活動に必要な経費として交付されます。",
     "monthlyAmount": 190000,
@@ -1335,6 +1335,165 @@ window.SHINAGAWA_SEIMU = {
       ],
       "recipientCount": 13,
       "documentCount": 27
+    },
+    {
+      "id": "h29",
+      "label": "平成29年度",
+      "year": 2017,
+      "periods": [
+        {
+          "id": "h29",
+          "label": "通年",
+          "sourceUrl": "https://web.archive.org/web/20190822113005/https://gikai.city.shinagawa.tokyo.jp/state-affairs/h29",
+          "summaryDocument": {
+            "label": "平成29年度収支一覧(PDF)",
+            "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/state-affairs_29.pdf"
+          },
+          "recipients": [
+            {
+              "id": "h29-01",
+              "name": "品川区議会自民党・子ども未来",
+              "kind": "会派",
+              "documents": [
+                {
+                  "label": "政務活動のあらまし(PDF)",
+                  "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/ji_29.pdf"
+                },
+                {
+                  "label": "収支報告書(PDF)",
+                  "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/ji_2901.pdf"
+                }
+              ]
+            },
+            {
+              "id": "h29-02",
+              "name": "品川区議会公明党",
+              "kind": "会派",
+              "documents": [
+                {
+                  "label": "政務活動のあらまし(PDF)",
+                  "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/ko_29.pdf"
+                },
+                {
+                  "label": "収支報告書(PDF)",
+                  "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/ko_2901.pdf"
+                }
+              ]
+            },
+            {
+              "id": "h29-03",
+              "name": "日本共産党品川区議団",
+              "kind": "会派",
+              "documents": [
+                {
+                  "label": "政務活動のあらまし(PDF)",
+                  "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/kyo_29.pdf"
+                },
+                {
+                  "label": "収支報告書(PDF)",
+                  "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/kyo_2901.pdf"
+                }
+              ]
+            },
+            {
+              "id": "h29-04",
+              "name": "民進党・無所属クラブ",
+              "kind": "会派",
+              "documents": [
+                {
+                  "label": "政務活動のあらまし(PDF)",
+                  "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/mi_29.pdf"
+                },
+                {
+                  "label": "収支報告書(PDF)",
+                  "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/mi_2901.pdf"
+                }
+              ]
+            },
+            {
+              "id": "h29-05",
+              "name": "無所属品川",
+              "kind": "会派",
+              "documents": [
+                {
+                  "label": "政務活動のあらまし(PDF)",
+                  "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/i_29.pdf"
+                },
+                {
+                  "label": "収支報告書(PDF)",
+                  "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/i_2901.pdf"
+                }
+              ]
+            },
+            {
+              "id": "h29-06",
+              "name": "品川・生活者ネットワーク",
+              "kind": "会派",
+              "documents": [
+                {
+                  "label": "政務活動のあらまし(PDF)",
+                  "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/ne_29.pdf"
+                },
+                {
+                  "label": "収支報告書(PDF)",
+                  "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/ne_2901.pdf"
+                }
+              ]
+            },
+            {
+              "id": "h29-07",
+              "name": "無所属議員（高橋しんじ議員）",
+              "kind": "議員",
+              "documents": [
+                {
+                  "label": "政務活動のあらまし(PDF)",
+                  "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/ta_29.pdf"
+                },
+                {
+                  "label": "収支報告書(PDF)",
+                  "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/ta_2901.pdf"
+                }
+              ]
+            },
+            {
+              "id": "h29-08",
+              "name": "無所属議員（筒井ようすけ議員）",
+              "kind": "議員",
+              "documents": [
+                {
+                  "label": "政務活動のあらまし(PDF)",
+                  "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/tsu_29.pdf"
+                },
+                {
+                  "label": "収支報告書(PDF)",
+                  "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/tsu_2901.pdf"
+                }
+              ]
+            },
+            {
+              "id": "h29-09",
+              "name": "無所属議員（松澤利行議員）",
+              "kind": "議員",
+              "documents": [
+                {
+                  "label": "政務活動のあらまし(PDF)",
+                  "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/ma_29.pdf"
+                },
+                {
+                  "label": "収支報告書(PDF)",
+                  "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/ma_2901.pdf"
+                }
+              ]
+            }
+          ],
+          "archive": {
+            "original": "https://gikai.city.shinagawa.tokyo.jp/state-affairs/h29",
+            "capturedAt": "2019-08-22"
+          }
+        }
+      ],
+      "recipientCount": 9,
+      "documentCount": 19
     }
   ]
 };

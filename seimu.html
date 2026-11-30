@@ -192,7 +192,7 @@
       elements.overview.innerHTML = `
         <div class="overview-card"><strong>月額19万円</strong><span>${esc(data.overview.memberRule)}</span></div>
         <div class="overview-card"><strong>会派または議員へ交付</strong><span>${esc(data.overview.caucusRule)}</span></div>
-        <div class="overview-card"><strong>令和7〜3年度</strong><span>公式公開分を年度別に掲載</span></div>`;
+        <div class="overview-card"><strong>${esc(data.fiscalYears[0].label.replace(/年度$/, ""))}〜${esc(data.fiscalYears[data.fiscalYears.length - 1].label)}</strong><span>公式公開分を年度別に掲載（間の年度は未収録）</span></div>`;
       elements.rules.innerHTML = `<h2 id="rules-title">制度と使途基準</h2><p>${esc(data.overview.description)}</p><div class="rule-links">${data.rules.map(rule => externalLink(rule)).join("")}</div>`;
       elements.official.href = data.officialUrl;
       elements.year.innerHTML = data.fiscalYears.map(year => `<option value="${esc(year.id)}">${esc(year.label)}</option>`).join("") + '<option value="all">すべての年度</option>';
@@ -219,6 +219,18 @@
         </div>`;
       }
 
+      /** @param {string} iso @returns {string} 「2019年8月22日」 */
+      function jaDate(iso) {
+        const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || "");
+        return match ? `${match[1]}年${Number(match[2])}月${Number(match[3])}日` : "";
+      }
+
+      /** 収支一覧に収入だけ載り、年度ページに資料の無い交付先の注記（平成29年度の西本貴子議員） */
+      function unlistedNote(period) {
+        const unlisted = summary?.periods?.[period.id]?.unlisted || [];
+        return unlisted.map(item => `<p class="source">${esc(item.name)}議員（収入 ${esc(yen(item.income))}）は収支一覧にだけ載り、年度ページに資料がありません。${esc(item.note)}</p>`).join("");
+      }
+
       function renderRecipient(recipient) {
         return `<article class="recipient" id="seimu-${esc(recipient.id)}">
           <h3 class="recipient-name"><span>${esc(recipient.kind)}</span>${esc(recipient.name)}</h3>
@@ -236,8 +248,10 @@
           <div class="period-body">
             <div class="document-actions">
               ${externalLink(period.summaryDocument, "doc-link doc-link--primary")}
-              <a class="doc-link doc-link--source" href="${esc(period.sourceUrl)}" target="_blank" rel="noopener">公式の年度ページ ↗</a>
+              <a class="doc-link doc-link--source" href="${esc(period.sourceUrl)}" target="_blank" rel="noopener">${period.archive ? "公式の年度ページ（保存版）" : "公式の年度ページ"} ↗</a>
             </div>
+            ${period.archive ? `<p class="source">年度ページは区議会サイトから削除されたため、${esc(jaDate(period.archive.capturedAt))}に Web Archive が保存したものへ案内しています。各資料（PDF）は区議会サイトに残っています。</p>` : ""}
+            ${unlistedNote(period)}
             <div class="recipient-list">${recipients.map(renderRecipient).join("")}</div>
           </div>
         </details>`;

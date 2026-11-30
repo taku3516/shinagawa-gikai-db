@@ -14,14 +14,19 @@ from urllib.parse import urljoin
 
 
 BASE_URL = "https://gikai.city.shinagawa.tokyo.jp/state-affairs"
+# (年度ID, 年度名, 期間名, 年度ページ, 保存版の日時)
+# 平成29年度の年度ページは区議会サイトから消え、同じアドレスは議長交際費のページへ転送される。
+# 資料PDFは区議会サイトに残っているので、年度ページだけを Web Archive の保存版から読む。
 PAGE_DEFS = (
-    ("r07", "令和7年度", "通年", f"{BASE_URL}/r07"),
-    ("r06", "令和6年度", "通年", f"{BASE_URL}/r06"),
-    ("r05", "令和5年度", "5月〜翌3月", f"{BASE_URL}/r05_1"),
-    ("r05", "令和5年度", "4月", f"{BASE_URL}/r05_2"),
-    ("r04", "令和4年度", "通年", f"{BASE_URL}/r04"),
-    ("r03", "令和3年度", "通年", f"{BASE_URL}/r03"),
+    ("r07", "令和7年度", "通年", f"{BASE_URL}/r07", None),
+    ("r06", "令和6年度", "通年", f"{BASE_URL}/r06", None),
+    ("r05", "令和5年度", "5月〜翌3月", f"{BASE_URL}/r05_1", None),
+    ("r05", "令和5年度", "4月", f"{BASE_URL}/r05_2", None),
+    ("r04", "令和4年度", "通年", f"{BASE_URL}/r04", None),
+    ("r03", "令和3年度", "通年", f"{BASE_URL}/r03", None),
+    ("h29", "平成29年度", "通年", f"{BASE_URL}/h29", "20190822113005"),
 )
+ERAS = {"令和": 2018, "平成": 1988}
 
 
 def fetch(url: str) -> str:
@@ -51,8 +56,17 @@ def anchors(markup: str, base_url: str) -> list[dict[str, str]]:
     return found
 
 
-def parse_period(page_id: str, period_label: str, page_url: str) -> dict:
-    markup = fetch(page_url)
+def start_year(label: str) -> int:
+    """「令和7年度」「平成29年度」から年度の始まる年を返す。"""
+    match = re.match(r"(令和|平成)(元|\d+)年度", label)
+    if not match:
+        raise ValueError(f"年度を読めません: {label}")
+    return ERAS[match.group(1)] + (1 if match.group(2) == "元" else int(match.group(2)))
+
+
+def parse_period(page_id: str, period_label: str, page_url: str, snapshot: str | None = None) -> dict:
+    """年度ページから収支一覧と会派・議員別の資料を読む。snapshot があれば保存版から読む。"""
+    markup = fetch(f"https://web.archive.org/web/{snapshot}id_/{page_url}" if snapshot else page_url)
     page_links = anchors(markup, page_url)
     summary = next((link for link in page_links if "収支一覧" in link["label"]), None)
     if not summary:
@@ -80,13 +94,21 @@ def parse_period(page_id: str, period_label: str, page_url: str) -> dict:
     if not recipients:
         raise RuntimeError(f"会派・議員別資料が見つかりません: {page_url}")
 
-    return {
+    period = {
         "id": page_id,
         "label": period_label,
         "sourceUrl": page_url,
         "summaryDocument": summary,
         "recipients": recipients,
     }
+    if snapshot:
+        # 年度ページは保存版へ案内し、元のURLと保存日を残す（資料PDFは区議会サイトのURLのまま）
+        period["sourceUrl"] = f"https://web.archive.org/web/{snapshot}/{page_url}"
+        period["archive"] = {
+            "original": page_url,
+            "capturedAt": dt.date(int(snapshot[:4]), int(snapshot[4:6]), int(snapshot[6:8])).isoformat(),
+        }
+    return period
 
 
 def parse_rules() -> list[dict[str, str]]:
@@ -103,21 +125,19 @@ def parse_rules() -> list[dict[str, str]]:
 
 def build_data() -> dict:
     years: dict[str, dict] = {}
-    for index, (year_id, year_label, period_label, page_url) in enumerate(PAGE_DEFS):
+    for year_id, year_label, period_label, page_url, snapshot in PAGE_DEFS:
         page_id = page_url.rstrip("/").split("/")[-1]
-        period = parse_period(page_id, period_label, page_url)
+        period = parse_period(page_id, period_label, page_url, snapshot)
         if year_id not in years:
             years[year_id] = {
                 "id": year_id,
                 "label": year_label,
-                "year": 2025 - index if year_id != "r05" else 2023,
+                "year": start_year(year_label),
                 "periods": [],
             }
         years[year_id]["periods"].append(period)
 
-    numeric_years = {"r07": 2025, "r06": 2024, "r05": 2023, "r04": 2022, "r03": 2021}
-    for year_id, year in years.items():
-        year["year"] = numeric_years[year_id]
+    for year in years.values():
         year["recipientCount"] = sum(len(period["recipients"]) for period in year["periods"])
         year["documentCount"] = sum(
             1 + sum(len(recipient["documents"]) for recipient in period["recipients"])

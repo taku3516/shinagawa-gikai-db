@@ -31,7 +31,7 @@ test("絞り込みは数値の year、見出しは公式の年度名で出す", 
       assert.equal(summary.year, fiscalYear.year);
       // 令和7年度の収支は2026年3月までなので、暦年の「令和7年（2025年）」とは出さない
       assert.equal(summary.yearLabel, fiscalYear.label);
-      assert.match(summary.yearLabel, /^令和(元|\d+)年度$/);
+      assert.match(summary.yearLabel, /^(令和|平成)(元|\d+)年度$/);
       for (const recipient of period.recipients) {
         assert.equal(items.find(item => item.id === `expense-${recipient.id}`).yearLabel, fiscalYear.label);
       }
