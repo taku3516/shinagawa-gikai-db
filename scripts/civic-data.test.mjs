@@ -24,6 +24,16 @@ test("選挙収支報告書の閲覧先は候補者別の資料がなくても�
   assert.match(guide, /20250130100847_1\.pdf/);
 });
 
+test("都議選と都議補選の集計から東京都選管の原資料確認先に進める", () => {
+  const html = readFileSync(new URL("../senkyo-shushi.html", import.meta.url), "utf8");
+  const guide = html.match(/<aside id="tokyo-report-access"[^>]*>([\s\S]*?)<\/aside>/)?.[1] || "";
+  assert.match(guide, /令和7年6月22日執行/);
+  assert.match(guide, /令和6年7月7日執行/);
+  assert.match(guide, /品川区選挙区/);
+  assert.match(guide, /href="https:\/\/www\.senkyo\.metro\.tokyo\.lg\.jp\/inquiry"/);
+  assert.match(html, /href="#tokyo-report-access"/);
+});
+
 test("年別データと詳細リンクで議案の識別子が一致する", () => {
   const ids = new Set();
   for (const year of db.site.years.filter(year => year.available)) {
@@ -332,6 +342,35 @@ test("令和8年の税軽減に関する意見書を会議録に明記された�
   for (const id of ["p-r08-s6", "p-r08-s8"]) {
     assert.equal(petitionFollowup[id]?.[0].date, "2026-10-23");
     assert.match(petitionFollowup[id][0].relation.url, /2026\.10\.22gu\.pdf$/);
+  }
+});
+
+test("平成14年の請願7件は委員会の判断と意見書を掲載し本会議結果を空欄にする", () => {
+  const { meetings, items } = context.window.SHINAGAWA_PETITIONS;
+  const sourceContext = createContext({ window: {} });
+  runInContext(readFileSync(new URL("../data/civic-sources.js", import.meta.url), "utf8"), sourceContext);
+  const { petitionFollowup } = sourceContext.window.SHINAGAWA_CIVIC_SOURCES;
+  for (const [numbers, meeting, date, source, opinion, committee] of [
+    [[5], "h14-2t", "2002-07-12", 34, 5, "総務委員会"],
+    [[8], "h14-2t", "2002-07-12", 34, 6, "建設委員会"],
+    [[15], "h14-3t", "2002-10-17", 42, 12, "文教委員会"],
+    [[16, 17], "h14-3t", "2002-10-17", 42, 11, "区民委員会"],
+    [[18, 19], "h14-3t", "2002-10-17", 42, 10, "区民委員会"]
+  ]) {
+    for (const number of numbers) {
+      const id = `p-h14-s${number}`;
+      const item = items.find(petition => petition.id === id);
+      assert.ok(item, id);
+      assert.equal(item.latestResult, "");
+      assert.deepEqual(Array.from(item.history, entry => entry.meetingId), [meeting]);
+      assert.match(item.notes.join(""), new RegExp(committee + ".*全会一致.*採択"));
+      const [event] = petitionFollowup[id];
+      assert.equal(event.stage, "議会からの意見書");
+      assert.equal(event.date, date);
+      assert.match(event.source.url, new RegExp(`Id=${source}#one$`));
+      assert.match(event.source.locator, new RegExp(`議員提出第${opinion}号議案`));
+      assert.ok(meetings[meeting].links.some(link => link.url === event.source.url));
+    }
   }
 });
 
