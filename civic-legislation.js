@@ -7,7 +7,7 @@
   const params = new URLSearchParams(location.search);
   const councilCalendar = "https://gikai.city.shinagawa.tokyo.jp/katsudou/result";
 
-  const voteNames = { "〇": "賛成", "×": "反対", "欠": "欠席", "－": "退席", "除": "除斥", "棄": "棄権", "長": "議事進行・表決不参加" };
+  const voteNames = { "〇": "賛成", "×": "反対", "欠": "欠席", "－": "退席", "除": "除斥", "棄": "棄権", "不": "表決不参加", "長": "議事進行・表決不参加" };
   // 会派の正式名は会期ごとに公式PDFの凡例から持つ（略称の意味が年で変わるため）。これは凡例の無い場合の予備
   const groupNames = {
     自民: "品川区議会自民党・無所属の会", 公明: "品川区議会公明党",

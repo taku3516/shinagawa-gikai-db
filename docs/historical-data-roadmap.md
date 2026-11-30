@@ -28,7 +28,7 @@
 
 作業量は資料が取得できる状態からの目安。レビュー待ちと資料取り寄せの時間は含まない。
 
-平成30年は第1・3・4回定例会の68議案を追加し、定例会4会期の議員別賛否は計98件となった。第3回定例会では無記名投票の議案に集計のみを記録した。続きは臨時会の議案・会期台帳の照合と、平成29年以前の定例会の資料確認。[第3回定例会の表決PDF](https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/h30_03t.pdf#page=1)
+平成30年は第1・3・4回定例会の68議案を追加し、定例会4会期の議員別賛否は計98件となった。第3回定例会では無記名投票の議案に集計のみを記録した。第2回臨時会の決議案2件も収録した。第1号は38人の表決状況、第2号は無記名投票の集計を確認できる。平成30年第1回臨時会は引き続き資料照合の対象。[第3回定例会の表決PDF](https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/h30_03t.pdf#page=1)
 
 平成29年の定例会は4回で計84議案の議員別賛否を収録した。第3回は15件。原本の見出し番号は32の次が34だが、表には38人分の列があるため、議員名と票を実際の列順で照合した。[第3回定例会の表決PDF](https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/h29_03t.pdf#page=1)
 

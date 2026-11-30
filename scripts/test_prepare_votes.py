@@ -177,6 +177,12 @@ class PageTest(unittest.TestCase):
         with self.assertRaises(pv.VoteTableError):
             pv.resolve_marks([row], "r99-1t")
 
+    def test_h30_extraordinary_footnotes_are_session_specific(self) -> None:
+        row = pv.TableRow("第1号議案", 1, 436, ["〇", "", ""], [(1, "(cid:718)"), (2, "(cid:734)")])
+        self.assertEqual(pv.resolve_marks([row], "h30-2r"), ["〇不長"])
+        with self.assertRaises(pv.VoteTableError):
+            pv.resolve_marks([row], "h30-1r")
+
     def test_row_without_bill_number_is_an_error(self) -> None:
         rows = [("第1号議案", "〇〇〇 〇〇〇〇〇〇〇〇"), ("（件名だけ）", "〇〇〇 〇〇〇〇〇〇〇〇")]
         with self.assertRaises(pv.VoteTableError):
