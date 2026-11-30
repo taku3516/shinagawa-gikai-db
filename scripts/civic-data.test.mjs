@@ -607,6 +607,26 @@ test("令和の表決は令和元年第1回臨時会から、公式PDFを確認�
   assert.equal(voteSessions["r08-3t"].groupNames["自民"], "品川区議会自民党・無所属の会");
 });
 
+test("平成29年第2回定例会は18議案の賛否を当時の38人の列に結び付ける", () => {
+  const { votes, voteSessions } = context.window.SHINAGAWA_CIVIC_SOURCES;
+  const session = voteSessions["h29-2t"];
+  assert.equal(session.source.url.split("/").pop(), "h29_02t.pdf");
+  assert.equal(session.roster.length, 38);
+  assert.equal(session.roster[7].memberId, "x-matsuzawa-toshiyuki");
+  assert.equal(session.chairColumn, 7);
+  assert.equal(session.groupNames["維・無"], "維新・無所属品川");
+  const bills = civic.bills().filter(bill => bill.meetingId === "h29-2t");
+  assert.equal(bills.length, 18);
+  for (const bill of bills) {
+    const vote = votes[bill.id];
+    assert.equal(vote.symbols.length, 38, bill.id);
+    assert.equal(vote.symbols[7], "長", bill.id);
+    assert.equal(vote.type, bill.id === "h29-2t:第48号議案" ? "split" : "unanimous", bill.id);
+  }
+  const split = votes["h29-2t:第48号議案"];
+  assert.equal(split.symbols, "〇".repeat(7) + "長" + "〇".repeat(11) + "×".repeat(7) + "〇".repeat(12));
+});
+
 test("平成30年第2回定例会の議案30件に表決と当時の38人の列が結び付く", () => {
   const { votes, voteSessions } = context.window.SHINAGAWA_CIVIC_SOURCES;
   const session = voteSessions["h30-2t"];
