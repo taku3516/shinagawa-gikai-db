@@ -91,8 +91,8 @@
       ["ニュース", news.items.length, "https://shinagawakugiakidb.firebaseapp.com/news.html", null, null, fetched],
       ["イベント", events.events.length, "https://shinagawakugiakidb.firebaseapp.com/events.html", null, null, null]
     ];
-    root.innerHTML = `<div class="civic-grid">${cards.map(([label, total, url, period, update, retrieved]) => `<article class="civic-card">
-      <h2>${link(label, url)}</h2><p>収録数 ${count.format(total)}</p>
+    root.innerHTML = `<h2 class="visually-hidden">収録しているデータ</h2><div class="civic-grid">${cards.map(([label, total, url, period, update, retrieved]) => `<article class="civic-card">
+      <h3>${link(label, url)}</h3><p>収録数 ${count.format(total)}</p>
       ${terms([["対象範囲", esc(period)], ["台帳の内容更新日", esc(update)], ["取得・確認の記録", esc(retrieved)]])}</article>`).join("")}</div>
       <h2>議案データの年別更新記録</h2>${list(byYear.filter(item => item.bills?.length).map(item => esc(item.label + "　" + (item.updatedAt || "更新日未収録"))))}
       <p>案件別の審議日、表決の内訳、事業別の決算額などには未収録の項目があります。</p>`;

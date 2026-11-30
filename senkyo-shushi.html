@@ -54,7 +54,7 @@
       background: var(--c-card); padding: 16px; scroll-margin-top: 20px;
     }
     .report-card:target { outline: 4px solid var(--c-focus); outline-offset: 2px; }
-    .report-card h2 { margin: 0 0 6px; }
+    .report-card h3 { margin: 0 0 6px; }
     .report-meta { margin: 0 0 12px; color: var(--c-ink-soft); font-size: calc(13px * var(--fs)); line-height: 1.7; }
     .badge { display: inline-flex; margin-right: 5px; border-radius: 3px; background: var(--c-main-pale); padding: 3px 9px; color: var(--c-main-dark); font-size: calc(11px * var(--fs)); font-weight: 700; }
     .report-actions { display: flex; flex-wrap: wrap; gap: 7px; }
@@ -163,6 +163,7 @@
           <span id="result-status" role="status" aria-live="polite"></span>
           <a href="giin.html">政治家名簿から探す</a>
         </div>
+        <h2 class="visually-hidden">報告書の一覧</h2>
         <div id="report-root" class="report-list"></div>
         <p id="as-of-note" class="fine-print"></p>
       </div>
@@ -251,7 +252,7 @@
         const tokyoGuide = report.status === "provided-table" && ["tokyo-assembly", "tokyo-assembly-by"].includes(report.electionType)
           ? '<a class="report-link" href="#tokyo-report-access">都選管で報告書を確認する</a>' : "";
         return `<article class="report-card" id="report-${esc(report.id)}">
-          <h2>${esc(report.candidateName)}</h2>
+          <h3>${esc(report.candidateName)}</h3>
           <p class="report-meta">${esc(report.electionDate || "実施日確認中")}／${esc(report.electionName || labelFor(data.electionTypes, report.electionType))}</p>
           <div><span class="badge">${esc(labelFor(data.statuses, report.status))}</span><span class="badge">${esc(report.reportKind || "資料種別確認中")}</span></div>
           ${figuresHtml(report)}
