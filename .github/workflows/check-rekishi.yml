@@ -26,5 +26,9 @@ jobs:
         run: python3 -m unittest scripts.test_rekishi_data scripts.test_rekishi_links
       - name: 歴史データを検査
         run: python3 scripts/check_rekishi_data.py
+      # 昭和20年8月15日より前に始まる出来事を「昭和戦後」にしていないか。
+      # check_rekishi_data.py の和暦の検算は西暦しか見ないので、ここで別に確かめる
+      - name: 出来事の時代区分を検査
+        run: python3 -m unittest scripts.test_rekishi_event_eras
       - name: 古地図・歴史マップの画面ロジックを検査
         run: node --test scripts/kochizu.test.mjs scripts/rekishi-map-links.test.mjs
