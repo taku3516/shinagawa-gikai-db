@@ -4,6 +4,7 @@
 
 | 資料 | 取り込んだ範囲 |
 | --- | --- |
+| [平成29年第3回定例会の提出議案等](https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h29_03/h29_03t)・[各議員の賛否](https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/h29_03t.pdf#page=1) | 第59〜71号と議員提出第1・2号の15件を表決PDF1頁の38列に照合。原本の見出しは32の次が34。藤原正則議員（紙面34番）以降も、罫線で区切られた実際の列順で登録した。第59・63号は賛成28、反対9、議長不参加。議員提出2件は、公式一覧と表決PDFを照合して台帳に補った |
 | [平成29年第4回定例会の提出議案等](https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h29_04/h29_04t)・[各議員の賛否](https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/h29_04t.pdf#page=1) | 1頁の第72〜84号と議員提出第3号の14件・38列を照合。議員提出第3号は公式の提出議案一覧と[意見書本文](https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/29120506.pdf)で件名を確認し、表決PDFで番号を確認した。意見書は賛成27、反対10で、議長は表決に参加せず |
 | [平成29年第1回定例会の資料一覧](https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h29_01)・[各議員の賛否](https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/h29_01t.pdf#page=1) | 第1〜37号の37議案をPDF1頁の40列と照合。賛否が分かれたのは21件。3列目は議長のため全議案で不参加、第1〜4号は4・14列目が欠席 |
 | [平成29年第2回定例会の提出議案等](https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h29_02/h29_02t)・[各議員の賛否](https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/h29_02t.pdf#page=1) | 第41〜58号の18議案をPDF1頁の38列と照合。第48号「品川区立公園条例の一部を改正する条例」は賛成30、反対7。全議案で8列目は議長のため表決に参加せず |

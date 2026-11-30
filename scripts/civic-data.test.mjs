@@ -662,6 +662,26 @@ test("平成29年第2回定例会は18議案の賛否を当時の38人の列に�
   assert.equal(split.symbols, "〇".repeat(7) + "長" + "〇".repeat(11) + "×".repeat(7) + "〇".repeat(12));
 });
 
+test("平成29年第3回定例会は原本の番号の飛びをまたいで38人と15議案を結び付ける", () => {
+  const { votes, voteSessions } = context.window.SHINAGAWA_CIVIC_SOURCES;
+  const session = voteSessions["h29-3t"];
+  assert.equal(session.source.url.split("/").pop(), "h29_03t.pdf");
+  assert.equal(session.roster.length, 38);
+  assert.equal(session.chairColumn, 7);
+  assert.deepEqual(Array.from(session.roster.slice(31, 35), entry => entry.memberId),
+    ["yukihiro_sugai", "masanori_fujiwara", "x-tanaka-sayaka", "yumiko_yoshida"]);
+  const bills = civic.bills().filter(bill => bill.meetingId === "h29-3t");
+  assert.equal(bills.length, 15);
+  assert.ok(bills.every(bill => votes[bill.id]?.symbols.length === 38 && votes[bill.id].symbols[7] === "長"));
+  assert.deepEqual(Array.from(bills.filter(bill => votes[bill.id].type === "split"), bill => bill.id).sort(),
+    ["h29-3t:第59号議案", "h29-3t:第63号議案"]);
+  for (const id of ["第59号議案", "第63号議案"]) {
+    assert.equal(votes[`h29-3t:${id}`].symbols.slice(31, 35), "〇〇××");
+  }
+  assert.equal(bills.find(bill => bill.id === "h29-3t:議員提出第1号議案").title, "品川区基本構想の議会の議決に関する条例");
+  assert.equal(bills.find(bill => bill.id === "h29-3t:議員提出第2号議案").title, "固定資産税・都市計画税の軽減措置の継続を求める意見書");
+});
+
 test("平成29年第4回定例会は議員提出の意見書を含む14議案の賛否を収録する", () => {
   const { votes, voteSessions } = context.window.SHINAGAWA_CIVIC_SOURCES;
   const session = voteSessions["h29-4t"];

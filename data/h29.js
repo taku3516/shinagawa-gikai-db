@@ -1878,6 +1878,48 @@ window.SHINAGAWA_DB.years["h29"] = {
       ]
     },
     {
+      "meetingId": "h29-3t",
+      "number": "議員提出第1号議案",
+      "proposer": "議員提出",
+      "title": "品川区基本構想の議会の議決に関する条例",
+      "summary": "品川区の基本構想の策定、変更、廃止を区議会の議決事項とする。",
+      "tags": ["条例議案"],
+      "result": "原案可決",
+      "links": [
+        {
+          "type": "official",
+          "label": "公式の議案一覧を見る",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h29_03/h29_03t"
+        },
+        {
+          "type": "official",
+          "label": "議案資料PDF",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/29102002.pdf"
+        }
+      ]
+    },
+    {
+      "meetingId": "h29-3t",
+      "number": "議員提出第2号議案",
+      "proposer": "議員提出",
+      "title": "固定資産税・都市計画税の軽減措置の継続を求める意見書",
+      "summary": "固定資産税と都市計画税の軽減措置の継続を求める意見書。",
+      "tags": ["意見書"],
+      "result": "原案可決",
+      "links": [
+        {
+          "type": "official",
+          "label": "公式の議案一覧を見る",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h29_03/h29_03t"
+        },
+        {
+          "type": "official",
+          "label": "議案資料PDF",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/h29_1020_ikensho.pdf"
+        }
+      ]
+    },
+    {
       "meetingId": "h29-4t",
       "number": "第７２号 議案",
       "proposer": "区長提出",

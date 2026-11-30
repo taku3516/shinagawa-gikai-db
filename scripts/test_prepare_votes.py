@@ -65,6 +65,17 @@ class ColumnTest(unittest.TestCase):
         with self.assertRaises(pv.VoteTableError):
             pv.column_centers([glyph("3", 10, 10), glyph("4", 20, 10)])
 
+    def test_verified_printed_labels_keep_the_physical_columns(self) -> None:
+        labels = (1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12, 13)
+        expected = [LEFT + PITCH * index for index in range(len(labels))]
+        glyphs = [glyph(digit, center + 5 * offset - 2.5 * (len(str(label)) - 1), NUMBER_Y, 5)
+                  for label, center in zip(labels, expected) for offset, digit in enumerate(str(label))]
+        with self.assertRaises(pv.VoteTableError):
+            pv.column_centers(glyphs)
+        with self.assertRaises(pv.VoteTableError):
+            pv.column_centers(glyphs, (*labels[:-1], 14))
+        self.assertEqual(pv.column_centers(glyphs, labels), (expected, NUMBER_Y))
+
 
 class LegendTest(unittest.TestCase):
     def test_short_names_map_to_full_names(self) -> None:
