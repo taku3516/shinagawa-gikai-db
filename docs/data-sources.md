@@ -4,6 +4,8 @@
 
 | 資料 | 取り込んだ範囲 |
 | --- | --- |
+| [平成30年第2回定例会の資料一覧](https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h30_02)・[各議員の賛否](https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/h30_02t.pdf#page=1) | 1頁の第44〜73号議案30件と当時の議員38列を照合。賛否が分かれたのは第47・54・55号。13列目は議事を進行して表決に参加せず、38列目は欠席。会派名は同頁上部の凡例を使用 |
+| [平成30年6月29日の本会議会議録](https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=514#one)・[7月11日の本会議会議録](https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=516#one) | 6月29日の日程第2〜30で上程・付託、7月11日の日程第1〜29と追加日程第1で採決を照合。7月2日の常任委員会5件と7月3日の総務委員会の会議録で審査日を確認。第44号は所管別審査と翌日の総合審査、第73号は追加上程当日の採決を記録 |
 | [令和8年第4回定例会の日程](https://gikai.city.shinagawa.tokyo.jp/schedule/20843.html) | 会期と日程。予定として表示 |
 | [平成13年第1回臨時会 5月25日会議録](https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=696#one) | 追加日程第5・6。第59・60号の監査委員選任に同意 |
 | [平成14年第1回臨時会 5月31日会議録](https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=698#one)、[第2回定例会 6月28日会議録](https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=32#one) | 日程第2と追加日程第1〜3。専決処分の承認、会議規則の改正、監査委員の選任同意2件。会議規則改正の目的は6月28日の議員派遣議案の提案説明で確認 |

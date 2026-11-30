@@ -307,6 +307,28 @@ test("令和7年第3回定例会の議案は個別の審査日と採決日を持
   assert.deepEqual(stages(immediate, "委員会付託"), []);
 });
 
+test("平成30年第2回定例会の審議経過は補正予算の総合審査と即決を区別する", () => {
+  const { billDetails } = context.window.SHINAGAWA_CIVIC_SOURCES;
+  const bills = civic.bills().filter(bill => bill.meetingId === "h30-2t");
+  assert.equal(bills.length, 30);
+  for (const bill of bills) {
+    const number = Number(civic.normalize(bill.number).match(/\d+/)[0]);
+    const timeline = billDetails[bill.id].timeline;
+    const expected = number === 73 ? ["上程", "表決"]
+      : number === 44 ? ["上程", "委員会付託", "審査", "審査", "審査", "審査", "審査", "表決"]
+        : ["上程", "委員会付託", "審査", "表決"];
+    assert.deepEqual(Array.from(timeline, step => step.stage), expected, bill.id);
+    assert.equal(timeline[0].date, number === 73 ? "2018-07-11" : "2018-06-29", bill.id);
+    assert.equal(timeline.at(-1).date, "2018-07-11", bill.id);
+  }
+  const budget = billDetails["h30-2t:第44号議案"].timeline;
+  const reviewed = Array.from(budget.filter(step => step.stage === "審査"), step => [step.date, new URL(step.url).searchParams.get("Id")]);
+  assert.deepEqual(reviewed, [["2018-07-02", "2812"], ["2018-07-02", "3510"], ["2018-07-02", "4236"],
+    ["2018-07-02", "4944"], ["2018-07-03", "2112"]]);
+  assert.match(billDetails["h30-2t:第73号議案"].referral, /直ちに採決/);
+  assert.match(billDetails["h30-2t:第73号議案"].timeline.at(-1).label, /推薦のとおり賛成/);
+});
+
 test("平成13年第2回定例会は正式会議録で確認できた議案と取り下げを収録する", () => {
   const bills = civic.bills().filter(bill => bill.meetingId === "h13-2t");
   assert.equal(bills.length, 10);
@@ -565,14 +587,14 @@ test("自動取り込みの表決は、手で確かめた7会期とまったく�
   }
 });
 
-test("自動取り込みは議員別の賛否が公開された令和元年第1回臨時会から、公式PDFのある全会期を収録する", () => {
+test("令和の表決は令和元年第1回臨時会から、公式PDFを確認した全会期を収録する", () => {
   const { voteSessions } = context.window.SHINAGAWA_CIVIC_SOURCES;
   const ids = Object.keys(voteSessions);
   assert.ok(ids.includes("r01-1r"));
   assert.ok(ids.includes("r03-2t"));
   assert.ok(ids.includes("r06-4t"));
   // 令和元年〜令和8年の45会期すべて（修正案と原案の2回採決がある令和2年第3回臨時会を含む）
-  assert.equal(ids.length, 45);
+  assert.equal(ids.filter(id => id.startsWith("r")).length, 45);
   // 議案台帳の抜けを補った会期（行の開きタグの抜け・「議　　案」の空白・「第57号」の書き方）
   for (const id of ["r01-2t", "r03-1r", "r04-1t", "r04-3t", "r08-1r"]) assert.ok(ids.includes(id), id);
   for (const [id, session] of Object.entries(voteSessions)) {
@@ -583,6 +605,24 @@ test("自動取り込みは議員別の賛否が公開された令和元年第1�
     }
   }
   assert.equal(voteSessions["r08-3t"].groupNames["自民"], "品川区議会自民党・無所属の会");
+});
+
+test("平成30年第2回定例会の議案30件に表決と当時の38人の列が結び付く", () => {
+  const { votes, voteSessions } = context.window.SHINAGAWA_CIVIC_SOURCES;
+  const session = voteSessions["h30-2t"];
+  assert.equal(session.source.url.split("/").pop(), "h30_02t.pdf");
+  assert.equal(session.roster.length, 38);
+  assert.equal(session.groupNames["民・無"], "国民民主党・無所属クラブ");
+  assert.equal(session.roster[session.chairColumn].memberId, "takako_konno");
+  assert.equal(session.roster.at(-1).memberId, "x-matsuzawa-toshiyuki");
+  const bills = civic.bills().filter(bill => bill.meetingId === "h30-2t");
+  assert.equal(bills.length, 30);
+  assert.ok(bills.every(bill => votes[bill.id]?.symbols.at(-1) === "欠"));
+  assert.deepEqual(Array.from(bills.filter(bill => votes[bill.id]?.type === "split"), bill => civic.normalize(bill.number)),
+    ["第47号議案", "第54号議案", "第55号議案"]);
+  const split = votes["h30-2t:第47号議案"];
+  assert.deepEqual(Array.from(split.symbols, (mark, column) => mark === "×" ? session.roster[column].group : null)
+    .filter(Boolean), ["共産", "共産", "共産", "共産", "共産", "共産", "共産", "ネット", "ネット"]);
 });
 
 test("1つの議案を修正案と原案の2回採決した表決は、最後の採決を表決とし、段階ごとにも持つ", () => {

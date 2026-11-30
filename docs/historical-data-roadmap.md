@@ -22,6 +22,8 @@
 
 ## 実装の順序
 
+追記（2026年11月30日）。区長交際費の令和4年度は、旧公式ページと確認できたPDFの直接取得が404となった。公開元か保存版で原本を確保するまで保留し、先に平成30年第2回定例会の30議案に賛否と審議経過を追加した。[同会期の表決PDF](https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/h30_02t.pdf#page=1)・[7月11日の本会議会議録](https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=516#one)
+
 作業量は資料が取得できる状態からの目安。レビュー待ちと資料取り寄せの時間は含まない。
 
 1. **区長交際費の令和4年度を1本のPRにする（半日〜1日）。** 旧ページと4本のPDFを取得する。旧HTMLのテストを先に追加し、`scripts/prepare_kucho_kosaihi.py` に出典が確認できた年度を渡せるようにする。12か月の表示、8か月の0件表示、明細23件と月別・年度合計200,000円を照合する。年度ページ、横断検索、収録状況、CSV・JSONで同じ内容を確認する。

@@ -78,7 +78,7 @@ VOTING_CHAIR_PATTERN = re.compile(r"議長を含む")
 STAGE_PATTERN = re.compile(r"(修正案|原案)(?:可決|否決)?")
 # 議案でない議決（議案台帳に載らない）。表に行があっても取り込まない
 NON_BILL_PATTERN = re.compile(r"議員派遣の件")
-MEETING_PATTERN = re.compile(r"^r\d\d-\d[tr]$")
+MEETING_PATTERN = re.compile(r"^[hr]\d\d-\d[tr]$")
 
 
 class VoteTableError(Exception):
@@ -596,10 +596,11 @@ def load_ledger() -> tuple[list[dict], dict[str, list[dict]]]:
     script = r"""
       global.window = {};
       const fs = require("fs");
-      for (const file of fs.readdirSync("data").filter(f => /^r\d\d(-complete)?\.js$/.test(f)).sort()) {
-        if (!file.includes("complete")) require("./data/" + file);
+      require("./data/site.js");
+      for (const year of window.SHINAGAWA_DB.site.years.filter(year => year.available)) {
+        require("./" + year.file);
+        if (year.supplement) require("./" + year.supplement);
       }
-      for (const file of fs.readdirSync("data").filter(f => /^r\d\d-complete\.js$/.test(f)).sort()) require("./data/" + file);
       const meetings = [], bills = {};
       for (const year of Object.values(window.SHINAGAWA_DB.years)) {
         for (const m of year.meetings || []) meetings.push({ id: m.id, name: m.name || m.label });
@@ -628,7 +629,9 @@ def load_people() -> tuple[list[dict], dict[str, list[str]]]:
 
 def schedule_url(meeting_id: str) -> str:
     era, rest = meeting_id.split("-")
-    return f"{SITE}/katsudou/honkaigi-schedule/{era}_0{rest[0]}{rest[1]}"
+    # 平成の定例会の入口は、令和の入口と違って末尾に t が付かない。
+    suffix = "" if era.startswith("h") and rest[1] == "t" else rest[1]
+    return f"{SITE}/katsudou/honkaigi-schedule/{era}_0{rest[0]}{suffix}"
 
 
 def find_pdf_url(page_html: str) -> Optional[str]:
@@ -681,7 +684,7 @@ OUTPUT_HEADER = [
     "(() => {",
     "  const add = window.SHINAGAWA_CIVIC_SOURCES.addVoteSession;",
 ]
-OUTPUT_LINE = re.compile(r'^  add\("(r\d\d-\d[tr])", (\{.*\})\);$')
+OUTPUT_LINE = re.compile(r'^  add\("([hr]\d\d-\d[tr])", (\{.*\})\);$')
 
 
 def row_entry(row: tuple, common: str) -> list:

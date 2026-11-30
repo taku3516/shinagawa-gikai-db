@@ -407,6 +407,53 @@ window.SHINAGAWA_CIVIC_SOURCES = {
       octoberDecision
     ]
   };
+
+  // 平成30年6月29日の日程第2〜30と、7月11日の日程第1〜29・追加日程第1を照合した。
+  const june2018Plenary = minutesUrl(514);
+  const july2018Plenary = minutesUrl(516);
+  const june2018Introduction = { stage: "上程", date: "2018-06-29", label: "本会議で上程", url: june2018Plenary };
+  const july2018Decision = { stage: "表決", date: "2018-07-11", label: "本会議で原案可決", url: july2018Plenary };
+  const july2018Reviews = [
+    ["総務委員会", 2110, [45, 46, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71]],
+    ["区民委員会", 2812, [47]],
+    ["文教委員会", 4944, [48]],
+    ["厚生委員会", 3510, [49, 50, 51, 52, 53, 54]],
+    ["建設委員会", 4236, [55, 72]]
+  ];
+  for (const [committee, documentId, bills] of july2018Reviews) {
+    for (const number of bills) {
+      civic.billDetails[`h30-2t:第${number}号議案`] = {
+        timeline: [
+          june2018Introduction,
+          { stage: "委員会付託", date: "2018-06-29", label: `${committee}へ付託`, url: june2018Plenary },
+          { stage: "審査", date: "2018-07-02", label: `${committee}で審査・採決`, url: minutesUrl(documentId) },
+          july2018Decision
+        ]
+      };
+    }
+  }
+
+  civic.billDetails["h30-2t:第44号議案"] = {
+    timeline: [
+      june2018Introduction,
+      { stage: "委員会付託", date: "2018-06-29", label: "歳出の補正は所管の常任委員会、総合審査は総務委員会へ付託", url: june2018Plenary },
+      { stage: "審査", date: "2018-07-02", label: "区民委員会で所管分を審査・採決", url: minutesUrl(2812) },
+      { stage: "審査", date: "2018-07-02", label: "厚生委員会で所管分を審査・採決", url: minutesUrl(3510) },
+      { stage: "審査", date: "2018-07-02", label: "建設委員会で所管分を審査・採決", url: minutesUrl(4236) },
+      { stage: "審査", date: "2018-07-02", label: "文教委員会で所管分を審査・採決", url: minutesUrl(4944) },
+      { stage: "審査", date: "2018-07-03", label: "総務委員会で総合審査・採決", url: minutesUrl(2112) },
+      july2018Decision
+    ]
+  };
+  civic.billDetails["h30-2t:第73号議案"] = {
+    referral: "本会議で直ちに採決",
+    committeeResult: "上程後の委員会審査なし",
+    timeline: [
+      { stage: "上程", date: "2018-07-11", label: "追加日程第1として本会議で上程", url: july2018Plenary },
+      { stage: "表決", date: "2018-07-11", label: "本会議で区長推薦のとおり賛成と決定", url: july2018Plenary }
+    ]
+  };
+
   const taxPetitionOutcome = [{
     stage: "議会からの意見書", date: "2025-10-23",
     text: "品川区議会は東京都に対し、令和8年度以降も固定資産税・都市計画税の軽減措置を継続するよう求める意見書を議決した。",
