@@ -93,6 +93,13 @@ class PageTest(unittest.TestCase):
         page = synthetic_page([("第 1号議案", "〇" * COLUMNS)])
         self.assertEqual(pv.parse_page(page, 1).rows[0].number, "第1号議案")
 
+    def test_footnote_referencing_a_previous_bill_is_not_a_bill_row(self) -> None:
+        page = synthetic_page([("第38号議案", "〇" * COLUMNS)])
+        for i, text in enumerate(["(cid:734)", *"第38号議案の議決後、議長を交代"]):
+            page.glyphs.append(glyph(text, 200 + i * 8, 480))
+        table = pv.parse_page(page, 1)
+        self.assertEqual([row.number for row in table.rows], ["第38号議案"])
+
     def test_secret_ballot_without_individual_marks_is_reported(self) -> None:
         page = synthetic_page([("第1号議案", "〇" * COLUMNS), ("第2号議案", " " * COLUMNS)])
         with self.assertRaisesRegex(pv.VoteTableError, "記号の行の無い議案番号"):
