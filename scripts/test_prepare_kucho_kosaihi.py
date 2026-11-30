@@ -166,6 +166,38 @@ class ArchiveFileTest(unittest.TestCase):
         self.assertEqual(written, {"archive": ["h29"], "output": ["h29"]})
 
 
+class OldYearsProgressTest(unittest.TestCase):
+    """--refresh-archive は10分近くかかるので、月を1つ読むごとに進み具合を1行出す。"""
+
+    def test_prints_one_line_per_month(self) -> None:
+        import contextlib
+        import io
+        original = (kucho.OLD_YEARS, kucho.fetch_archive, kucho.latest_snapshot, kucho.parse_detail_pdf)
+        kucho.OLD_YEARS = [("r01", OLD_YEAR_URL, "20220707100344")]
+        kucho.fetch_archive = lambda url: OLD_YEAR_PAGE.encode("utf-8")
+        kucho.latest_snapshot = lambda url: "20220126000000"
+        # 明細PDFの中身は月別表どおりの1件にする（照合は通す）
+        totals = {"reiwa1_1.pdf": (7, 44000), "reiwa1_2.pdf": (19, 134500), "reiwa1_11.pdf": (16, 140000)}
+        current: list[str] = []
+        kucho.fetch_archive = lambda url: (current.append(url.rsplit("/", 1)[-1]) or OLD_YEAR_PAGE.encode("utf-8"))
+        def detail(data: bytes) -> tuple[list[dict], tuple[int, int]]:
+            count, amount = totals[current[-1]]
+            items = [{"day": 1, "title": "件名", "amount": amount}] + [{"day": 1, "title": "件名", "amount": 0}] * (count - 1)
+            return items, (count, amount)
+        kucho.parse_detail_pdf = detail
+        stderr = io.StringIO()
+        try:
+            with contextlib.redirect_stderr(stderr):
+                years = kucho.build_old_years()
+        finally:
+            kucho.OLD_YEARS, kucho.fetch_archive, kucho.latest_snapshot, kucho.parse_detail_pdf = original
+        self.assertEqual([year["id"] for year in years], ["r01"])
+        lines = stderr.getvalue().splitlines()
+        # 支出のある月ごとに1行（3月は0件なので読むものが無い）
+        for month in ("r01-04", "r01-05", "r01-02"):
+            self.assertTrue(any(month in line for line in lines), (month, lines))
+
+
 class DetailPageTest(unittest.TestCase):
     def test_columns_split_by_position_not_by_text(self) -> None:
         # 件名が数字で始まっても、日の列とは混ざらない

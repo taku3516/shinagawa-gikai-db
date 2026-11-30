@@ -255,6 +255,31 @@ class ArchiveBuildTest(unittest.TestCase):
             self.assertTrue(item["listedIn"].startswith("https://web.archive.org/web/"))
 
 
+class ArchiveProgressTest(unittest.TestCase):
+    """保存版の取り込みは数分かかるので、案件を1件読むごとに進み具合を1行出す。"""
+
+    def test_prints_one_line_per_item_as_it_goes(self) -> None:
+        import contextlib
+        import io
+        import public_comments_archive as archive
+        index = '<a href="./20211125155803.html">2021-001「第11次品川区交通安全計画」に関する結果公表</a>'
+        pages = {OLD_BASE: OLD_RESULT_PAGE}
+        original = (archive.SOURCES, archive.raw, archive.latest_snapshot)
+        archive.SOURCES = [{"label": "令和3年度", "url": OLD_BASE.replace("20211125155803", "index0"), "snapshot": "20260811205844"}]
+        archive.raw = lambda timestamp, url: pages.get(url, index)
+        archive.latest_snapshot = lambda url: "20240621022203" if url == OLD_BASE else None
+        stderr = io.StringIO()
+        try:
+            with contextlib.redirect_stderr(stderr):
+                items, missing = archive.collect()
+        finally:
+            archive.SOURCES, archive.raw, archive.latest_snapshot = original
+        self.assertEqual([item["id"] for item in items], ["2021-001"])
+        lines = stderr.getvalue().splitlines()
+        self.assertTrue(any(line.startswith("令和3年度") for line in lines), lines)
+        self.assertTrue(any("2021-001" in line and "1/1" in line for line in lines), lines)
+
+
 class ResultSeenTest(unittest.TestCase):
     """区のページには結果を公表した日が無い（更新日はサイト改修でそろって書き換わる）。
     当サイトが募集中から結果公表に変わったのを見つけた日を resultSeenAt として持つ。"""

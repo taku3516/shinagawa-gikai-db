@@ -440,6 +440,8 @@ def build_old_years() -> list[dict]:
             correct_year_table(month)
             period = {key: month[key] for key in ("id", "label", "count", "amount", "discrepancy") if key in month}
             if month["count"]:
+                # --refresh-archive は10分近くかかるので、どの月を読んでいるかを出す
+                print(f"  {month['id']} {month['count']}件", file=sys.stderr, flush=True)
                 pdf_snapshot = latest_snapshot(month["pdf"]) if month["pdf"] else None
                 if pdf_snapshot:
                     items, total = parse_detail_pdf(fetch_archive(wayback(pdf_snapshot, month["pdf"], raw=True)))
