@@ -2438,9 +2438,9 @@
   },
   {
     "meetingId": "h30-1t",
-    "number": "",
+    "number": "平成28年陳情第7号",
     "title": "東京都品川区における、バランスのとれた受動喫煙防止対策を求める陳情",
-    "result": "陳情第7号",
+    "result": "継続審査",
     "links": [
       {
         "type": "official",
@@ -2770,9 +2770,9 @@
   },
   {
     "meetingId": "h30-2t",
-    "number": "",
+    "number": "平成28年陳情第7号",
     "title": "東京都品川区における、バランスのとれた受動喫煙防止対策を求める陳情",
-    "result": "陳情第7号",
+    "result": "継続審査",
     "links": [
       {
         "type": "official",
@@ -2965,9 +2965,9 @@
   },
   {
     "meetingId": "h30-3t",
-    "number": "",
+    "number": "平成28年陳情第7号",
     "title": "東京都品川区における、バランスのとれた受動喫煙防止対策を求める陳情",
-    "result": "陳情第7号",
+    "result": "継続審査",
     "links": [
       {
         "type": "official",
@@ -3186,9 +3186,9 @@
   },
   {
     "meetingId": "h30-4t",
-    "number": "",
+    "number": "平成28年陳情第7号",
     "title": "東京都品川区における、バランスのとれた受動喫煙防止対策を求める陳情",
-    "result": "陳情第7号",
+    "result": "継続審査",
     "links": [
       {
         "type": "official",

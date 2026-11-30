@@ -722,7 +722,7 @@ test("平成30年第2回定例会の議案30件に表決と当時の38人の列�
 
 test("平成30年第1回臨時会の動議と陳情の議決を会期別に確認できる", () => {
   const sandbox = createContext({ window: {} });
-  for (const file of ["data/site.js", "data/h30.js", "data/h30-complete.js", "civic-data.js", "data/civic-sources.js", "data/votes.js"]) {
+  for (const file of ["data/site.js", "data/h30.js", "data/h30-complete.js", "civic-data.js", "data/civic-sources.js", "data/votes.js", "data/petitions.js"]) {
     runInContext(readFileSync(new URL("../" + file, import.meta.url), "utf8"), sandbox);
   }
   const year = sandbox.window.SHINAGAWA_DB.years.h30;
@@ -744,6 +744,10 @@ test("平成30年第1回臨時会の動議と陳情の議決を会期別に確�
     const earlier = year.petitions.find(previous => previous.meetingId === "h30-1t" && previous.title === item.title);
     assert.equal(earlier.number, item.number);
     assert.equal(earlier.result, "継続審査");
+    const entry = sandbox.window.SHINAGAWA_PETITIONS.items.find(row => row.numberLabel === item.number);
+    assert.deepEqual(Array.from(entry.history.filter(row => row.meetingId.startsWith("h30-")), row => [row.meetingId, row.result]),
+      [["h30-1t", "継続審査"], ["h30-1r", item.result]]);
+    assert.equal(entry.latestMeetingLabel, motion.meeting.name);
   }
 });
 
