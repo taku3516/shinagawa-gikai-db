@@ -168,6 +168,26 @@
     return data.projects.find(project => (project.finance || []).some(item => item.source?.url === sheet.source.url));
   }
 
+  /** この事業が根拠に挙げる条例の議案の数（同じ議案が複数の条例にかかっていても1件）。 @param {object} sheets @param {object} item @returns {number} */
+  function ordinanceBillCount(sheets, item) {
+    return new Set((item.ordinances || []).flatMap(name => (sheets.ordinanceBills?.[name] || []).map(bill => bill.id))).size;
+  }
+
+  /** 会議ID（r06-2t）の年。 @param {string} meetingId @returns {string} */
+  function meetingYear(meetingId) {
+    const reiwa = Number(meetingId.slice(1, 3));
+    return reiwa === 1 ? "令和元年" : `令和${reiwa}年`;
+  }
+
+  /** この事業が根拠に挙げる条例と、その条例を制定・改正・廃止した議案。 @param {object} sheets @param {object} item @returns {string} */
+  function ordinanceBillsHtml(sheets, item) {
+    if (!item.ordinances?.length) return "";
+    const row = bill => `${link(bill.title, "gian.html?" + new URLSearchParams({ id: bill.id }))}（${esc(meetingYear(bill.meetingId))}${bill.result ? "・" + esc(bill.result) : ""}）`;
+    return `<h3>根拠の条例を審議した議案</h3>
+      ${item.ordinances.map(name => `<p class="label-heading">${esc(name)}</p>${list((sheets.ordinanceBills?.[name] || []).map(row))}`).join("")}
+      <p class="civic-note">評価シートの根拠法令・目的・概要に書かれた条例名と、令和元年以降の議案の件名を照合しています。条例の改正がこの事業の内容を変えたとは限りません。改正の中身は各議案の資料で確認してください。</p>`;
+  }
+
   /** @param {object|null} evaluation @returns {string} */
   function evaluationText(evaluation) {
     return evaluation ? `${evaluation.code} ${evaluation.label}` : missing;
@@ -178,7 +198,18 @@
     return Number.isFinite(value) ? value.toFixed(1) + "%" : missing;
   }
 
-  /** 事業ごとの記録の一覧（評価シート全件＋手でつないだ記録）。 @param {HTMLElement} root @param {object} sheets @returns {void} */
+  /** 一覧の1行に添える、議案とのつながり（根拠の条例の議案・手でつないだ記録）。 @param {object} sheets @param {object} item @returns {string} */
+  function billLinks(sheets, item) {
+    const count = ordinanceBillCount(sheets, item);
+    const curated = curatedFor(item);
+    const parts = [
+      count ? `根拠の条例の議案 ${count}件` : "",
+      curated ? link(curated.name + "の記録", "jigyo.html?id=" + encodeURIComponent(curated.id)) : ""
+    ].filter(Boolean);
+    return parts.length ? `<p>${parts.join(" ／ ")}</p>` : "";
+  }
+
+  /** 事業ごとの記録の一覧（評価シート全件。議案とつながる事業は行の中で示す）。 @param {HTMLElement} root @param {object} sheets @returns {void} */
   function projectList(root, sheets) {
     const years = sheetYears.map(([key, label]) => key === sheets.key
       ? `<strong aria-current="page">${esc(label)}</strong>` : link(label, "jigyo.html?year=" + key));
@@ -189,14 +220,14 @@
     root.innerHTML = `<p>品川区の${esc(sheets.evaluationYear)}事務事業評価で評価された、${esc(sheets.fiscalYear)}実施の${sheets.count}事業（小事業）を、事業ごとに見られます。
         予算現額・決算額・執行率・成果指標・最終評価は、区が公開している評価シート（PDF）から機械的に読み取った値です。各事業の評価シートの該当頁へのリンクを付けています。</p>
       <p class="civic-note">これは区の事務事業評価そのものではなく、その結果を事業ごとに引けるようにした当サイトの記録です。年度ごとの評価資料は${link("事務事業評価", "gyosei.html")}を見てください。</p>
-      <h2>議案などとつないだ記録</h2>
-      ${list(data.projects.map(item => link(item.name, "jigyo.html?id=" + encodeURIComponent(item.id))))}
+      <p>評価シートが根拠に挙げる条例を審議した議案とつながる事業には、行に件数を添えています。「議案とのつながり」で、つながる事業だけに絞り込めます。</p>
       <h2>${esc(sheets.evaluationYear)}評価の全事業</h2>
       <nav aria-label="評価年度"><p>評価年度：${years.join(" ／ ")}</p></nav>
       <form class="civic-controls">${input("q", "事業名・目的", query.get("q") || "")}
         ${select("department", "部署", [["", "すべて"], ...departments], query.get("department") || "")}
         ${select("evaluation", "最終評価", [["", "すべて"], ...codes], query.get("evaluation") || "")}
         ${select("kaikei", "会計", [["", "すべて"], ...accounts], query.get("kaikei") || "")}
+        ${select("bills", "議案とのつながり", [["", "すべて"], ["linked", "議案とつながる事業"]], query.get("bills") || "")}
         ${select("sort", "並び順", [["sheet", "評価シートの順"], ["budget", "予算現額の多い順"], ["rate", "執行率の低い順"]], query.get("sort") || "sheet")}</form>
       <p role="status" data-count></p><div class="civic-results" data-results></div>
       <p><button type="button" data-more hidden>さらに表示</button></p>
@@ -209,7 +240,7 @@
     let rows = [];
     const draw = () => {
       results.innerHTML = rows.slice(0, shown).map(item => `<section class="civic-result-row">
-          <div><h3>${link(item.name, "jigyo.html?id=" + encodeURIComponent(item.id))}</h3><p>${esc(item.department)} ${esc(item.section)}</p></div>
+          <div><h3>${link(item.name, "jigyo.html?id=" + encodeURIComponent(item.id))}</h3><p>${esc(item.department)} ${esc(item.section)}</p>${billLinks(sheets, item)}</div>
           <p>予算現額 ${money(item.budgetYen)}<br>決算額 ${money(item.settledYen)}（執行率 ${rateText(item.rate)}）</p>
           <p class="civic-result-row__result">${esc(evaluationText(item.evaluation))}</p></section>`).join("");
       more.hidden = rows.length <= shown;
@@ -221,6 +252,7 @@
         (!settings.get("department") || item.department === settings.get("department")) &&
         (!settings.get("evaluation") || item.evaluation?.code === settings.get("evaluation")) &&
         (!settings.get("kaikei") || item.kaikei === settings.get("kaikei")) &&
+        (!settings.get("bills") || ordinanceBillCount(sheets, item) > 0 || Boolean(curatedFor(item))) &&
         matches([item.name, item.jigyo, item.purpose, item.overview, item.section], settings.get("q")));
       if (sort === "budget") rows = [...rows].sort((a, b) => (b.budgetYen ?? -1) - (a.budgetYen ?? -1));
       const before = rows.length;
@@ -263,6 +295,7 @@
         ${historyTable(sheets, item)}
         <h3>議会で議決した予算</h3>
         ${budgetBillsHtml(sheets, item)}
+        ${ordinanceBillsHtml(sheets, item)}
         <h3>成果指標（${esc(sheets.fiscalYear)}）</h3>
         ${item.indicators.length ? `<table class="civic-table"><thead><tr><th scope="col">指標</th><th scope="col">目標</th><th scope="col">実績</th><th scope="col">最終目標</th></tr></thead><tbody>
           ${item.indicators.map(row => `<tr><th scope="row">${esc(row.label)}${row.definition ? `<br><small>${esc(row.definition)}</small>` : ""}</th>

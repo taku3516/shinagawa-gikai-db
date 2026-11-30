@@ -566,6 +566,105 @@ def load_bills() -> list[dict[str, Any]]:
     return bills
 
 
+# ── 根拠の条例と議案 ─────────────────────────────
+# 評価シートの根拠法令・目的・概要に書かれた条例名と、その条例を制定・改正・廃止した議案をつなぐ。
+# 議案名に事業名が含まれるかでは結ばない（上の予算議案と同じ理由）。条例名は評価シート自身が挙げた根拠なので、
+# 同じ条例の議案は、その事業の根拠を変えた議案と言える。
+
+# 区の条例は「品川区」で始まるとは限らない（「職員の給与に関する条例」「品川介護福祉専門学校修学資金貸付条例」）。
+# 条例名の中にも読点がある（「…の人員、設備および運営の基準等に関する条例」）ので、読点は区切りとみなさない
+ORDINANCE_TITLE = re.compile(r"([^。「」]+?条例)等?(?:の一部を改正する条例|を廃止する条例)?")
+# 条例名の直前がこれらの文字なら、もっと長い別の条例名の後ろ半分（「学校教育職員の給与に関する条例」の中の
+# 「職員の給与に関する条例」）とみなす。ひらがな（「および」の「び」など）や記号（中黒「・」を含む）の後ろなら、
+# そこから条例名が始まる
+NAME_CHAR = re.compile(r"[㐀-鿿ァ-ヺーA-Za-z0-9々〇]")
+
+
+def clean_title(bill: dict[str, Any]) -> str:
+    """議案の件名から、先頭の議案番号（議員提出議案の番号を含む）と末尾のPDF表記を除く。"""
+    title = re.sub(r"\s*\(\s*\.pdf.*$", "", str(bill.get("title", "")))
+    return re.sub(r"^(?:(?:議員提出|委員会提出)\s*)?第\S+?号\s*(?:議案\s*)?", "", title).strip()
+
+
+def mention(text: str, name: str) -> int:
+    """text の中で、条例名 name が別の長い条例名の一部としてではなく書かれた最初の位置。無ければ -1。
+    評価シートの読み取りでは「同法施行規則品川区介護保険制度に関する条例」のように区切りが落ちることがあるので、
+    「品川」で始まる条例名は直前の文字を見ない（「…品川区…条例」で終わる別の条例名は無い）。"""
+    start = text.find(name)
+    if name.startswith("品川"):
+        return start
+    while start >= 0:
+        if start == 0 or not NAME_CHAR.match(text[start - 1]):
+            return start
+        start = text.find(name, start + 1)
+    return -1
+
+
+def ordinance_bills(bills: list[dict[str, Any]]) -> dict[str, list[dict[str, Any]]]:
+    """条例名ごとの議案（制定・一部改正・廃止）。件名に複数の条例が「および」で並ぶ議案は、それぞれの条例に入れる。"""
+    found: dict[str, list[dict[str, Any]]] = {}
+    for bill in bills:
+        title = clean_title(bill)
+        # 「品川区廃棄物の処理および再利用に関する条例」のように条例名の中にも「および」があるので、
+        # 直前で条例名が終わっているとき（「…条例および…」）だけ、複数の条例を並べた接続詞として分ける
+        for part in re.split(r"(?<=条例)(?:および|及び|並びに)", nfkc(title).replace(" ", "")):
+            match = ORDINANCE_TITLE.fullmatch(part)
+            if not match:
+                continue
+            items = found.setdefault(match.group(1), [])
+            entry = {"id": bill_id(bill), "meetingId": bill["meetingId"], "title": title, "result": bill.get("result", "")}
+            if all(item["id"] != entry["id"] for item in items):
+                items.append(entry)
+    return found
+
+
+def attach_ordinance_bills(data: dict[str, Any], index: dict[str, list[dict[str, Any]]]) -> None:
+    """事業ごとに、評価シートが挙げる条例のうち議案のあるものを ordinances に（書かれた順）。
+    年度データの ordinanceBills には、この年度の事業が挙げる条例の議案だけを入れる。"""
+    used: dict[str, list[dict[str, Any]]] = {}
+    for row in data["projects"]:
+        text = nfkc(" ".join(str(row.get(field) or "") for field in ("legal", "purpose", "overview"))).replace(" ", "")
+        hits = sorted((position, name) for name in index if (position := mention(text, name)) >= 0)
+        if not hits:
+            continue
+        row["ordinances"] = [name for _position, name in hits]
+        for name in row["ordinances"]:
+            used[name] = index[name]
+    data["ordinanceBills"] = used
+
+
+def bill_project_index(by_year: dict[str, list[dict[str, Any]]],
+                       index: dict[str, list[dict[str, Any]]]) -> dict[str, list[dict[str, Any]]]:
+    """議案ID → その議案の条例を根拠に挙げる事業。同じ事業が複数年度でその議案につながるときは、最新年度だけを残す
+    （議案の頁が重複で埋まらないように）。最新年度のシートが条例を挙げなくなった事業は、挙げている年度のうち最新のものを残す。"""
+    found: dict[str, list[dict[str, Any]]] = {}
+    covered: set[tuple[str, str]] = set()  # (過年度の事業ID, 議案ID)：新しい年度の同じ事業で、すでに載せた組
+    for key in sorted(by_year, reverse=True):
+        for row in by_year[key]:
+            for name in row.get("ordinances", []):
+                for bill in index.get(name, []):
+                    if (row["id"], bill["id"]) in covered:
+                        continue
+                    covered.add((row["id"], bill["id"]))
+                    covered.update((item["id"], bill["id"]) for item in row.get("history", []))
+                    found.setdefault(bill["id"], []).append({"id": row["id"], "name": row["name"], "year": key, "ordinance": name})
+    return found
+
+
+BILL_INDEX_OUT = ROOT / "data" / "jimujigyo-bills.js"
+
+
+def write_bill_index(index: dict[str, list[dict[str, Any]]]) -> None:
+    """data/jimujigyo-bills.js に書き出す（議案の頁は各年度の大きなデータを読まずに事業を引ける）。"""
+    body = json.dumps(index, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
+    BILL_INDEX_OUT.write_text(
+        "// 品川区議会DB データファイル（議案ID → その議案の条例を根拠に挙げる事業ごとの記録）\n"
+        "// scripts/prepare_jimujigyo.py が評価シートと議案の件名から生成。手で編集しない。\n"
+        f"window.SHINAGAWA_JIMUJIGYO_BILLS = {body};\n",
+        encoding="utf-8",
+    )
+
+
 def attach_budget_bills(year: EvaluationYear, data: dict[str, Any], bills: list[dict[str, Any]]) -> None:
     """この年度の事業が属する会計の予算議案を data["budgetBills"] に入れる。当初予算が無い会計は要確認にする。"""
     found = budget_bills(bills, reiwa=year.fiscal_western - 2018)
@@ -632,6 +731,8 @@ def write(year: EvaluationYear, data: dict[str, Any]) -> None:
         "count": len(data["projects"]),
         # 事業が属する会計ごとの、同じ年度の予算議案（当初予算・補正予算）。ID は議案ページ（gian.html?id=）と同じ
         "budgetBills": data.get("budgetBills", {}),
+        # 事業が根拠に挙げる条例ごとの、制定・改正・廃止の議案。事業側は ordinances に条例名を持つ
+        "ordinanceBills": data.get("ordinanceBills", {}),
         "projects": data["projects"],
     }
     body = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
@@ -656,15 +757,19 @@ def main() -> int:
     built = {key: build(year) for key, year in YEARS.items()}
     link_years({key: data["projects"] for key, data in built.items()})
     bills = load_bills()
+    ordinances = ordinance_bills(bills)
     for key, data in built.items():
         attach_budget_bills(YEARS[key], data, bills)
+        attach_ordinance_bills(data, ordinances)
+    write_bill_index(bill_project_index({key: data["projects"] for key, data in built.items()}, ordinances))
     write_summary([summarize(YEARS[key], data["projects"]) for key, data in built.items()])
     failed = False
     for key, data in built.items():
         year = YEARS[key]
         write(year, data)
         linked = sum(1 for row in data["projects"] if row.get("history"))
-        print(f"{year.evaluation_year}: {len(data['projects'])}件（他年度とつながった{linked}件）を書き出しました: "
+        with_bills = sum(1 for row in data["projects"] if row.get("ordinances"))
+        print(f"{year.evaluation_year}: {len(data['projects'])}件（他年度とつながった{linked}件・条例の議案とつながった{with_bills}件）を書き出しました: "
               f"{year.out.relative_to(ROOT)}")
         for issue in data["issues"]:
             print("要確認:", issue, file=sys.stderr)
