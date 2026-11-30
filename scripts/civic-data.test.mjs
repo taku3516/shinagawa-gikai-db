@@ -627,6 +627,7 @@ test("平成30年第2回定例会の議案30件に表決と当時の38人の列�
 
 test("平成30年の定例会の公表表決と無記名投票の集計を区別する", () => {
   const { votes, voteSessions } = context.window.SHINAGAWA_CIVIC_SOURCES;
+  assert.equal(voteSessions["h30-1t"].groupNames["民・無"], "民進党・無所属クラブ");
   for (const [id, count, columns, split] of [
     ["h30-1t", 43, 38, 17], ["h30-3t", 9, 39, 3], ["h30-4t", 16, 39, 3]
   ]) {

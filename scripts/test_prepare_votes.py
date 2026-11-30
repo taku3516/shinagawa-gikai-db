@@ -71,6 +71,11 @@ class LegendTest(unittest.TestCase):
         page = synthetic_page([("第1号議案", "〇" * COLUMNS)], legend="会派名：自・無…自民・無所属・子ども未来　自民…品川区議会自民党")
         self.assertEqual(pv.parse_legend(page.glyphs), {"自・無": "自民・無所属・子ども未来", "自民": "品川区議会自民党"})
 
+    def test_unmapped_character_in_a_group_name_is_an_error(self) -> None:
+        page = synthetic_page([("第1号議案", "〇" * COLUMNS)], legend="会派名：民・無…民(cid:2576)党・無所属クラブ")
+        with self.assertRaisesRegex(pv.VoteTableError, "未変換"):
+            pv.parse_legend(page.glyphs)
+
 
 class PageTest(unittest.TestCase):
     def test_number_with_a_space_is_read(self) -> None:

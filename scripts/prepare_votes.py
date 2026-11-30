@@ -219,6 +219,8 @@ def parse_legend(glyphs: list[Glyph]) -> dict[str, str]:
         if "会派名" not in text:
             continue
         body = re.split(r"会派名\s*[：:]", text, maxsplit=1)[-1]
+        if re.search(r"\(cid:\d+\)", body):
+            raise VoteTableError(f"会派名の凡例に未変換の文字があります: {body!r}")
         legend: dict[str, str] = {}
         for token in body.split():
             if "…" not in token:
