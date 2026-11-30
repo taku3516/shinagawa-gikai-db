@@ -4,6 +4,7 @@
 
 | 資料 | 取り込んだ範囲 |
 | --- | --- |
+| [平成29年第2回定例会の提出議案等](https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h29_02/h29_02t)・[各議員の賛否](https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/h29_02t.pdf#page=1) | 第41〜58号の18議案をPDF1頁の38列と照合。第48号「品川区立公園条例の一部を改正する条例」は賛成30、反対7。全議案で8列目は議長のため表決に参加せず |
 | [平成30年第1回定例会の賛否PDF](https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/h30_01t.pdf#page=1)・[第3回の賛否PDF](https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/h30_03t.pdf#page=1)・[第4回の賛否PDF](https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/h30_04t.pdf#page=1) | いずれも1頁。第1回43件・38列、第3回9件・39列、第4回16件・39列の個人票を照合。第3回の議員提出第3号は無記名投票の集計（賛成20、反対10、棄権7）を議案概要に記録した。第82号は表決PDFに掲載されていない |
 | [平成30年第3回定例会の提出議案等](https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h30_03/h30_03t) | 「議員提案」の決議・意見書2件を議案台帳に補った。番号欄の空白は同会期の表決PDF1頁で照合し、議員提出第3・4号とした |
 | [平成30年第2回定例会の資料一覧](https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h30_02)・[各議員の賛否](https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/h30_02t.pdf#page=1) | 1頁の第44〜73号議案30件と当時の議員38列を照合。賛否が分かれたのは第47・54・55号。13列目は議事を進行して表決に参加せず、38列目は欠席。会派名は同頁上部の凡例を使用 |
