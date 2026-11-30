@@ -60,6 +60,37 @@ class ArchivedPeriodTest(unittest.TestCase):
         self.assertNotIn("archive", period)
 
 
+class MissingRowTagTest(unittest.TestCase):
+    """令和元年度（5月〜翌3月）の年度ページは、松本ときひろ議員の行だけ <tr> の開始タグが抜けている。"""
+
+    def test_row_without_opening_tr_is_read(self) -> None:
+        page = """<a href="https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/state-affairs_r01_05.pdf">令和元年度収支一覧(PDF)(5月〜3月)</a>
+<table><tbody>
+<tr>
+<th>無所属議員（西本たか子議員）</th>
+<td><a href="https://example.invalid/nishimoto_r0105_01.pdf">政務活動のあらまし(PDF)</a></td>
+<td><a href="https://example.invalid/nishimoto_r0105_02.pdf">収支報告書(PDF)</a></td>
+</tr>
+<th>無所属議員（松本ときひろ議員）</th>
+<td><a href="https://example.invalid/matsumoto_r0105_01.pdf">政務活動のあらまし(PDF)</a></td>
+<td><a href="https://example.invalid/matsumoto_r0105_02.pdf">収支報告書(PDF)</a></td>
+</tr>
+<tr>
+<th>無所属議員（横山由香理議員）</th>
+<td><a href="https://example.invalid/yokoyama_r0105_02.pdf">収支報告書(PDF)</a></td>
+</tr>
+</tbody></table>"""
+        original = ps.fetch
+        ps.fetch = lambda url: page
+        try:
+            period = ps.parse_period("r01_5", "5月〜翌3月", f"{ps.BASE_URL}/r01_5")
+        finally:
+            ps.fetch = original
+        self.assertEqual([r["name"] for r in period["recipients"]],
+                         ["無所属議員（西本たか子議員）", "無所属議員（松本ときひろ議員）", "無所属議員（横山由香理議員）"])
+        self.assertEqual([len(r["documents"]) for r in period["recipients"]], [2, 2, 1])
+
+
 class YearTest(unittest.TestCase):
     def test_numeric_year_from_label(self) -> None:
         self.assertEqual(ps.start_year("令和7年度"), 2025)

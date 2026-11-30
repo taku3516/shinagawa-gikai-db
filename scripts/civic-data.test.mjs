@@ -206,7 +206,7 @@ test("政務活動費の費目別支出は公式資料の支出額に一致し�
   load("data/seimu-summary.js");
   const summary = context.window.SHINAGAWA_SEIMU_SUMMARY;
   const periods = context.window.SHINAGAWA_SEIMU.fiscalYears.flatMap(year => year.periods);
-  // 公開している年度・期間すべてに集計がある（平成29年度、令和3〜7年度。令和5年度は4月と5月〜翌3月の2本）
+  // 公開している年度・期間すべてに集計がある（平成26〜令和7年度。改選の平成27・令和元・令和5年度は4月と5月〜翌3月の2本）
   assert.deepEqual(Object.keys(summary.periods).sort(), Array.from(periods, period => period.id).sort());
   for (const period of periods) {
     const entry = summary.periods[period.id];
@@ -227,6 +227,14 @@ test("政務活動費の費目別支出は公式資料の支出額に一致し�
       assert.ok(!period.recipients.some(recipient => recipient.name.includes(item.name)), `${period.id} ${item.name} は交付先にいない`);
     }
     assert.equal(column(1) + unlisted.reduce((sum, item) => sum + item.income, 0), entry.total.income, period.id);
+    // 年度ページで1行にまとめられた交付先は、収支一覧の内訳の合計がその行になる
+    for (const [id, members] of Object.entries(entry.breakdown || {})) {
+      const row = entry.rows.find(candidate => candidate[0] === id);
+      assert.ok(row && members.length > 1, `${period.id} ${id}`);
+      [1, 2].forEach(index => assert.equal(members.reduce((sum, member) => sum + member[index], 0), row[index], `${id} ${index}`));
+      summary.categories.forEach((label, index) => assert.equal(members.reduce((sum, member) => sum + member[3][index], 0), row[3][index], `${id} ${label}`));
+      for (const member of members) assert.equal(member[3].reduce((sum, value) => sum + value, 0), member[2], `${id} ${member[0]}`);
+    }
     assert.equal(column(2), entry.total.expenditure, period.id);
     summary.categories.forEach((label, index) => {
       assert.equal(entry.rows.reduce((sum, row) => sum + row[3][index], 0), entry.total.categories[index], `${period.id} ${label}`);
