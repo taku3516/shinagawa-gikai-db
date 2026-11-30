@@ -134,7 +134,10 @@ def collect() -> tuple[list[dict], list[dict]]:
         targets = public_comments.parse_index(raw(source["snapshot"], source["url"]), source["url"])
         if not targets:
             raise RuntimeError(f"保存版の一覧から案件が見つかりません: {source['url']}")
-        for target in targets:
+        # 取り込みは数分かかるので、どこまで進んだかを1件ごとに出す
+        print(f"{source['label']}: {len(targets)}件", file=sys.stderr, flush=True)
+        for number, target in enumerate(targets, 1):
+            print(f"  {number}/{len(targets)} {target['id']}", file=sys.stderr, flush=True)
             timestamp = latest_snapshot(target["url"])
             if timestamp is None:
                 title = public_comments.split_title(target["label"])[1]
