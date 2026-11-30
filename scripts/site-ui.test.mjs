@@ -77,6 +77,53 @@ test('絞り込みの要約は、選んだ条件だけを並べる', () => {
   assert.equal(ui.filterSummary([field('会議', '', 'すべての会議')]), '条件なし');
 });
 
+/** @returns {{ui: object, root: object, select: object}} 折りたたみを確かめる最小のDOM（暦年と会議の2つの選択欄＋入力2つ） */
+function filterFixture() {
+  const textNode = text => ({ nodeType: 3, textContent: text });
+  const makeSelect = (value, options) => {
+    const select = { tagName: 'SELECT', value, options };
+    Object.defineProperty(select, 'selectedOptions', { get: () => options.filter(o => o.value === select.value) });
+    return select;
+  };
+  const year = makeSelect('2026', [{ value: '2026', textContent: '令和8年' }]);
+  const meeting = makeSelect('', [{ value: '', textContent: 'すべての会議' }]);
+  const input = name => ({ tagName: 'INPUT', value: '', name });
+  const label = (text, control) => ({ childNodes: [textNode(text), control], querySelector: () => control });
+  const labels = [label('暦年 ', year), label('会議 ', meeting), label('種別 ', input('tag')), label('件名 ', input('q'))];
+  let panel = null;
+  const form = {
+    querySelectorAll: selector => selector === 'label' ? labels : labels.map(l => l.querySelector()),
+    closest: () => panel,
+    before: node => { panel = node; },
+    addEventListener() {}
+  };
+  const element = tag => ({ tag, children: [], textContent: '', append(...nodes) { this.children.push(...nodes); } });
+  const window = {
+    SHINAGAWA_CIVIC_CONTENT: { readings: [['議案', 'ぎあん']] },
+    SHINAGAWA_CIVIC: { normalize: value => String(value) },
+    matchMedia: () => ({ matches: true, addEventListener() {} })
+  };
+  runInNewContext(readFileSync(new URL('../civic-ui.js', import.meta.url), 'utf8'),
+    { window, console, document: { createElement: element } });
+  const root = { querySelectorAll: () => [form] };
+  return { ui: window.SHINAGAWA_CIVIC_UI, root, select: meeting, summary: () => panel.children[0].textContent };
+}
+
+test('選択肢があとから設定されても、次の描画で要約が追いつく', () => {
+  const { ui, root, select, summary } = filterFixture();
+  ui.collapseFilters(root);
+  assert.equal(summary(), '絞り込み（暦年: 令和8年）');
+  // 議案一覧は年データを読み込んでから会議の選択肢と初期値を入れる（change は起きない）
+  select.options.push({ value: 'm1', textContent: '第1回定例会' });
+  select.value = 'm1';
+  ui.collapseFilters(root);
+  assert.equal(summary(), '絞り込み（暦年: 令和8年／会議: 第1回定例会）');
+  // 暦年を変えて会議の選択が外れたときも、古い条件を残さない
+  select.value = '';
+  ui.collapseFilters(root);
+  assert.equal(summary(), '絞り込み（暦年: 令和8年）');
+});
+
 test('全ページのインラインスクリプトが構文として正しい', async () => {
   // 一括の書き換えで引用符が入れ子になると、そのページの描画がまるごと止まる（年表で実際に起きた）
   const { readdirSync } = await import('node:fs');

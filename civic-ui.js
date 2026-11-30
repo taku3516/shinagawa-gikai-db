@@ -57,21 +57,36 @@
   // 入力欄がこれ以上ある絞り込みは、スマートフォンでは畳む（本文が最初の画面に入るように）
   const COLLAPSE_FIELDS = 4;
   const narrow = typeof window.matchMedia === "function" ? window.matchMedia("(max-width: 640px)") : null;
+  /** @type {WeakMap<HTMLFormElement, () => void>} 畳んだフォームと、その要約を作り直す関数 */
+  const summaryUpdaters = new WeakMap();
 
   /**
    * 絞り込みフォームを <details> で包む。スマートフォンでは閉じた状態で始め、
    * 見出しに選択中の条件を要約する。パソコンでは開いたまま、見出しも出さない（CSS）。
    * フォーム要素は作り直さずに移すだけなので、各ページの change・submit の処理はそのまま動く。
+   *
+   * 描画のたびに呼ばれる（civic-page.js の MutationObserver）。議案一覧のように、年データを
+   * 読み込んでから選択肢と初期値を入れるページでは change が起きないので、
+   * すでに畳んだフォームも、呼ばれるたびに要約を作り直して表示結果と合わせる。
    * @param {ParentNode} root @returns {void}
    */
   function collapseFilters(root) {
     for (const form of root.querySelectorAll("form.civic-controls")) {
-      if (form.closest(".filter-panel") || form.querySelectorAll("select, input").length < COLLAPSE_FIELDS) continue;
+      if (form.closest(".filter-panel")) {
+        summaryUpdaters.get(form)?.();
+        continue;
+      }
+      if (form.querySelectorAll("select, input").length < COLLAPSE_FIELDS) continue;
       const panel = document.createElement("details");
       panel.className = "filter-panel";
       panel.open = !narrow?.matches;
       const summary = document.createElement("summary");
-      const update = () => { summary.textContent = `絞り込み（${filterSummary(readFilters(form))}）`; };
+      const update = () => {
+        const text = `絞り込み（${filterSummary(readFilters(form))}）`;
+        // 同じ文を書き直しても DOM の変化になり、監視が自分を呼び続けるので、変わったときだけ書く
+        if (summary.textContent !== text) summary.textContent = text;
+      };
+      summaryUpdaters.set(form, update);
       form.before(panel);
       panel.append(summary, form);
       update();
