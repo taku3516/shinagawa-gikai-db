@@ -30,7 +30,7 @@
 
 平成30年は第1・3・4回定例会の68議案を追加し、定例会4会期の議員別賛否は計98件となった。第3回定例会では無記名投票の議案に集計のみを記録した。続きは臨時会の議案・会期台帳の照合と、平成29年以前の定例会の資料確認。[第3回定例会の表決PDF](https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/h30_03t.pdf#page=1)
 
-平成29年は第1回定例会の37議案と第2回の18議案を追加した。第3・4回も公式PDFを取得済みで、残る確認は第3回の列番号の読み取りと、第4回の議員提出議案と台帳の対応。[第1回定例会の表決PDF](https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/h29_01t.pdf#page=1)・[第2回定例会の表決PDF](https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/h29_02t.pdf#page=1)
+平成29年は第1回定例会の37議案、第2回の18議案、第4回の14議案を追加した。第3回も公式PDFを取得済みで、PDFのテキスト抽出で落ちる33列目の位置を原本と照合する作業が残っている。[第1回定例会の表決PDF](https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/h29_01t.pdf#page=1)・[第2回定例会の表決PDF](https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/h29_02t.pdf#page=1)・[第4回定例会の表決PDF](https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/h29_04t.pdf#page=1)
 
 1. **区長交際費の令和4年度は保留（出典消滅）。** 上の再調査の追記のとおり、年度全体の表と明細PDFを確保できていない。確保できたら、旧形式HTMLのテストを先に追加し、`scripts/prepare_kucho_kosaihi.py` に出典が確認できた年度を渡せるようにする。月別・年度合計を原資料と照合し、年度ページ、横断検索、収録状況、CSV・JSONで同じ内容が出ることを確かめる。
 2. **平成30年の賛否を1定例会で試す（1〜2日）。** 第2回定例会の公式PDFを使う。現行 `scripts/prepare_votes.py` は令和形式の会期URLを組み立てるため、平成の会期ページを解決するテストから着手する。紙面の列順、当時の会派、議員ID、議案番号と件名、修正案・原案の区別、欠席・退席・議長の不参加を突き合わせる。臨時会は会期と議案の台帳を先に補い、無記名投票は公表された集計だけを扱う。平成29年以前は出典を確保できた会期ごとに追加し、会派だけ判明した資料から議員個人の賛否は埋めない。
