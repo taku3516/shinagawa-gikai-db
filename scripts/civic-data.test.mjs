@@ -648,6 +648,26 @@ test("平成29年第2回定例会は18議案の賛否を当時の38人の列に�
   assert.equal(split.symbols, "〇".repeat(7) + "長" + "〇".repeat(11) + "×".repeat(7) + "〇".repeat(12));
 });
 
+test("平成29年第4回定例会は議員提出の意見書を含む14議案の賛否を収録する", () => {
+  const { votes, voteSessions } = context.window.SHINAGAWA_CIVIC_SOURCES;
+  const session = voteSessions["h29-4t"];
+  assert.equal(session.source.url.split("/").pop(), "h29_04t.pdf");
+  assert.equal(session.roster.length, 38);
+  assert.equal(session.chairColumn, 37);
+  assert.equal(session.roster[37].memberId, "x-matsuzawa-toshiyuki");
+  assert.equal(session.groupNames["無品"], "無所属品川");
+
+  const bills = civic.bills().filter(bill => bill.meetingId === "h29-4t");
+  assert.equal(bills.length, 14);
+  assert.ok(bills.every(bill => votes[bill.id]?.symbols.length === 38 && votes[bill.id].symbols[37] === "長"));
+  assert.equal(bills.filter(bill => votes[bill.id].type === "split").length, 10);
+
+  const opinion = bills.find(bill => bill.id === "h29-4t:議員提出第3号議案");
+  assert.equal(opinion.title, "東京都受動喫煙防止条例化に関する意見書");
+  assert.ok(opinion.links.some(link => link.url.endsWith("/29120506.pdf")));
+  assert.equal(votes[opinion.id].symbols, "〇".repeat(18) + "×".repeat(7) + "〇".repeat(7) + "××〇×〇長");
+});
+
 test("平成30年第2回定例会の議案30件に表決と当時の38人の列が結び付く", () => {
   const { votes, voteSessions } = context.window.SHINAGAWA_CIVIC_SOURCES;
   const session = voteSessions["h30-2t"];

@@ -3,7 +3,7 @@ window.SHINAGAWA_DB = window.SHINAGAWA_DB || { site: null, years: {} };
 window.SHINAGAWA_DB.years["h29"] = {
   "id": "h29",
   "label": "平成29年",
-  "updatedAt": "2026-07-30",
+  "updatedAt": "2026-11-30",
   "yearSummary": {
     "title": "平成29年（2017年）の本会議",
     "text": "第1回から第4回までの定例会について、公式掲載の代表質問・一般質問を全項目掲載し、正式会議録から質問と答弁の要点をまとめています。正確な内容は公式会議録も確認してください。"
@@ -2173,6 +2173,29 @@ window.SHINAGAWA_DB.years["h29"] = {
           "type": "official",
           "label": "議案資料PDF",
           "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/h29-77.pdf"
+        }
+      ]
+    },
+    {
+      "meetingId": "h29-4t",
+      "number": "議員提出第3号議案",
+      "proposer": "議員提出",
+      "title": "東京都受動喫煙防止条例化に関する意見書",
+      "summary": "東京都に対し、受動喫煙防止条例の制定に向けて品川区と協議し、事業者や区民・都民の意見を踏まえて検討するよう求めた。",
+      "tags": [
+        "意見書"
+      ],
+      "result": "原案可決",
+      "links": [
+        {
+          "type": "official",
+          "label": "公式の議案一覧を見る",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h29_04/h29_04t"
+        },
+        {
+          "type": "official",
+          "label": "議案資料PDF",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/29120506.pdf"
         }
       ]
     }
