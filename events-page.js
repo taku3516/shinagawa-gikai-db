@@ -204,7 +204,7 @@
     }).join("");
     elements.longRunning.hidden = false;
     elements.longRunning.innerHTML =
-      `<h4 class="long-title">この月のあいだ続くもの（${longRunning.length}件）</h4>` +
+      `<p class="long-title">この月のあいだ続くもの（${longRunning.length}件）</p>` +
       `<div class="long-list">${chips}</div>`;
   }
 
@@ -289,7 +289,7 @@
 
     return `<article class="event-card" data-confidence="${escapeHtml(event.confidence || "")}">
       <div>
-        <h4 class="event-title">${escapeHtml(event.title)}</h4>
+        <p class="event-title">${escapeHtml(event.title)}</p>
         <div class="event-meta">${badges.join(" ")}${meta.length ? " " + meta.join(" ・ ") : ""}</div>
         ${event.summary ? `<p class="event-summary">${escapeHtml(event.summary)}</p>` : ""}
         ${estimated ? '<p class="event-summary"><strong>この開催日は記事本文から推定したものです。</strong>出典で確かめてください。</p>' : ""}

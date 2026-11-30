@@ -48,7 +48,7 @@
     // 修正案と原案のように2回以上採決した議案は、段階ごとに内訳を出す
     const stageNames = vote.stages.map(stage => stage.stage).join("と");
     return `<p>${label}（${esc(stageNames)}の${vote.stages.length}回採決）</p>${evidence}`
-      + vote.stages.map(stage => `<h4>${esc(stage.stage)}の採決</h4>${voteBreakdown(stage)}`).join("");
+      + vote.stages.map(stage => `<p class="label-heading">${esc(stage.stage)}の採決</p>${voteBreakdown(stage)}`).join("");
   }
 
   /** 予算議案なら、その年度・会計の事業（事業ごとの記録）への案内。評価シートを収録した年度だけ。

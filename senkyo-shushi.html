@@ -19,10 +19,6 @@
     /* 配色はサイト共通の site-theme.css（デジタル庁デザインシステム準拠）で
        一元管理している。ここで :root を再定義すると上書きしてしまうので置かない */
     /* フォーカスリングは site-theme.css で全ページ共通に定義している */
-    .notice {
-      margin-top: 18px; max-width: 920px; padding: 14px 16px; border: 1px solid var(--c-border);
-      border-left: 4px solid var(--c-main); border-radius: 3px; background: var(--c-surface-sub); font-size: calc(13px * var(--fs)); line-height: 1.8;
-    }
     main > section { padding: 32px 0 52px; }
     .difference-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 22px; }
     .difference-card {
@@ -30,14 +26,14 @@
       background: var(--c-card); padding: 17px;
     }
     .difference-card:nth-child(2) { border-top-color: var(--c-accent); }
-    .difference-card h2 { margin: 0 0 7px; font-size: calc(18px * var(--fs)); }
+    .difference-card h2 { margin: 0 0 7px; }
     .difference-card p { margin: 0; color: var(--c-ink-soft); font-size: calc(13px * var(--fs)); line-height: 1.8; }
     .difference-card a { display: inline-flex; min-height: 40px; align-items: center; margin-top: 10px; }
     .source-guide {
       margin-bottom: 22px; border: 1px solid var(--c-accent-border); border-left: 4px solid var(--c-main);
       border-radius: 3px; background: var(--c-accent-pale); padding: 16px;
     }
-    .source-guide h2 { margin: 0 0 7px; font-size: calc(18px * var(--fs)); }
+    .source-guide h2 { margin: 0 0 7px; }
     .source-guide p { margin: 0; color: var(--c-ink-soft); font-size: calc(13px * var(--fs)); line-height: 1.8; }
     .source-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
     .source-link, .report-link {
@@ -58,7 +54,7 @@
       background: var(--c-card); padding: 16px; scroll-margin-top: 20px;
     }
     .report-card:target { outline: 4px solid var(--c-focus); outline-offset: 2px; }
-    .report-card h2 { margin: 0 0 6px; font-size: calc(19px * var(--fs)); }
+    .report-card h2 { margin: 0 0 6px; }
     .report-meta { margin: 0 0 12px; color: var(--c-ink-soft); font-size: calc(13px * var(--fs)); line-height: 1.7; }
     .badge { display: inline-flex; margin-right: 5px; border-radius: 3px; background: var(--c-main-pale); padding: 3px 9px; color: var(--c-main-dark); font-size: calc(11px * var(--fs)); font-weight: 700; }
     .report-actions { display: flex; flex-wrap: wrap; gap: 7px; }
@@ -173,7 +169,7 @@
     </section>
   </main>
 
-  <footer><div class="container">品川区議会DB — 選挙収支の正確な内容は、必ず選挙管理委員会が公表する公式資料を確認してください。</div></footer>
+  <footer><div class="container" data-site-footer>品川区議会DB — これは品川区が運営しているものではありません。正確な議決結果・日程・資料は必ず品川区議会公式サイトを確認してください。</div></footer>
 
   <script src="data/site.js"></script>
   <script src="site-nav.js"></script>

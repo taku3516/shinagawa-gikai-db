@@ -2,7 +2,6 @@
 .civic h2 { margin-block: 1.4rem .6rem; }
 .civic h3 { margin-block: .7rem .4rem; }
 .civic p { margin-block: .5rem; }
-.civic-card { background: var(--c-card); border: 1px solid var(--c-border); padding: 16px; border-radius: 3px; }
 .civic-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 12px; }
 .civic-stack { display: grid; gap: 12px; }
 .civic-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; margin-block: 12px; }
@@ -13,6 +12,26 @@
   padding: .35em .6em; min-height: 44px; max-width: 100%; box-sizing: border-box;
 }
 .civic button:not(:disabled), .civic summary { cursor: pointer; }
+
+/* 絞り込みの折りたたみ（civic-ui.js の collapseFilters）。
+   パソコン幅では見出しを出さず、今までどおり常に開いた表示にする */
+.civic .filter-panel { margin-block: 12px; }
+.civic .filter-panel > summary { display: none; }
+@media (max-width: 640px) {
+  .civic .filter-panel { border-block: 1px solid var(--c-rule); }
+  .civic .filter-panel > summary {
+    display: block;
+    min-height: 44px;
+    padding: 12px 0;
+    color: var(--c-main-dark);
+    font-weight: 700;
+    line-height: 1.5;
+  }
+  .civic .filter-panel > summary::after { content: "▾"; margin-left: 8px; }
+  .civic .filter-panel[open] > summary::after { content: "▴"; }
+  .civic .filter-panel[open] > summary { border-bottom: 1px solid var(--c-rule); }
+  .civic .filter-panel .civic-controls { margin-block: 8px 16px; }
+}
 .civic textarea { display: block; width: 100%; }
 .civic details { margin-block: .75rem; }
 .civic progress { display: block; width: 100%; max-width: 38rem; accent-color: var(--c-accent); }
@@ -45,7 +64,7 @@ html[data-reading="detail"] [data-reading-copy="standard"] { display: none; }
   padding-block: 12px;
 }
 .civic-result-row h2, .civic-result-row p { margin: 0; }
-.civic-result-row h2 { font-size: calc(16px * var(--fs)); }
+
 .civic-result-row__result { font-weight: 700; }
 .civic-result-row__extra { grid-column: 1 / -1; }
 .civic-result-row__extra details { margin: 0; }
@@ -66,10 +85,17 @@ html[data-reading="detail"] [data-reading-copy="standard"] { display: none; }
 }
 
 .civic-project-row { padding-block: 12px; border-top: 1px solid var(--c-rule); }
-.civic-project-row h4 { margin-top: 0; }
+.civic-project-row h3 { margin-top: 0; }
 
-/* 区の意見募集・結果（年度チップは site-controls.css の .chips。.civic button の角丸を戻す） */
-.civic .chips > button { border-radius: 999px; }
+/* ピル（site-controls.css の .chips）は、上の .civic button の枠・余白・角丸を受けない。
+   ここで戻さないと、「品川」のような短い選択肢が円形のボタンになる（わたしの地域の地区） */
+.civic .chips > button {
+  min-height: 44px;
+  padding: 8px 16px;
+  border-color: var(--c-border);
+  border-radius: 999px;
+}
+.civic .chips > button[aria-pressed="true"] { border-color: var(--c-main); }
 .civic-result-row h3 { margin: 0; font-size: calc(16px * var(--fs)); }
 /* しなトーク：パブリックコメントとは別の取り組みと一目で分かるよう、枠の左に線を引き札を付ける */
 .civic-talk { border-inline-start: 6px solid var(--c-accent); margin-block: 1.4rem; }

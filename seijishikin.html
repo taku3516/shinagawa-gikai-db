@@ -20,10 +20,6 @@
        一元管理している。ここで :root を再定義すると上書きしてしまうので置かない */
     button { cursor: pointer; }
     /* フォーカスリングは site-theme.css で全ページ共通に定義している */
-    .notice {
-      margin-top: 18px; padding: 14px 16px; border: 1px solid var(--c-border); border-left: 4px solid var(--c-main);
-      border-radius: 3px; background: var(--c-surface-sub); font-size: calc(13px * var(--fs)); line-height: 1.8;
-    }
     main > section { padding: 32px 0 52px; }
     .overview-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 22px; }
     .overview-card {
@@ -36,7 +32,7 @@
       margin-bottom: 22px; border: 1px solid var(--c-fund-border); border-left: 4px solid var(--c-main);
       border-radius: 3px; background: var(--c-fund-pale); padding: 16px;
     }
-    .source-guide h2 { margin: 0 0 7px; font-size: calc(18px * var(--fs)); }
+    .source-guide h2 { margin: 0 0 7px; }
     .source-guide p { margin: 0; color: var(--c-ink-soft); font-size: calc(13px * var(--fs)); line-height: 1.8; }
     .source-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
     .source-link, .card-link, .compact-button {
@@ -175,7 +171,7 @@
     </section>
   </main>
 
-  <footer><div class="container">品川区議会DB — 政治資金の一次情報は所管する選挙管理委員会・総務省の公式資料です。</div></footer>
+  <footer><div class="container" data-site-footer>品川区議会DB — これは品川区が運営しているものではありません。正確な議決結果・日程・資料は必ず品川区議会公式サイトを確認してください。</div></footer>
 
   <script src="data/site.js"></script>
   <script src="site-nav.js"></script>

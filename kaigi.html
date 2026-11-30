@@ -18,7 +18,6 @@
   <style>
     /* 配色はサイト共通の site-theme.css（デジタル庁デザインシステム準拠）で
        一元管理している。ここで :root を再定義すると上書きしてしまうので置かない */
-    .notice { margin-top:18px; border:1px solid var(--c-border); border-left: 4px solid var(--c-main); background:var(--c-main-pale); padding:12px 14px; font-size: calc(13px * var(--fs)); line-height:1.75; }
     .chooser-wrap { position:sticky; top:0; z-index:30; border-bottom:1px solid var(--c-border); background:rgba(242, 242, 242, 0.94); box-shadow:0 2px 8px rgba(26, 26, 26,.12); backdrop-filter:blur(8px); }
     .chooser { display:grid; grid-template-columns:minmax(130px,220px) minmax(250px,1fr) auto; gap:10px; align-items:end; padding:12px 0; }
     select { width:100%; min-height:44px; border:1px solid var(--c-border); border-radius: 3px; background:#fff; padding:8px 10px; color:var(--c-ink); font:inherit; font-size: calc(16px * var(--fs)); font-weight: 700; }
@@ -27,7 +26,7 @@
     .loading,.error { border:1px dashed var(--c-border); border-radius: 3px; background:var(--c-card); padding:24px; }
     .meeting-head { border:1px solid var(--c-border); border-top:5px solid var(--c-main); border-radius: 3px; background:var(--c-card); padding:22px; }
     .eyebrow,.badge { display:inline-flex; align-items:center; min-height:26px; border:1px solid var(--c-border); border-radius:999px; background:var(--c-surface-sub); padding:3px 10px; color:var(--c-main-dark); font-size: calc(12px * var(--fs)); font-weight: 700; }
-    .meeting-head h2 { margin:12px 0 8px; font-size: calc(clamp(24px,4vw,38px) * var(--fs)); line-height:1.25; }
+    .meeting-head h2 { margin:12px 0 8px; line-height:1.25; }
     .meeting-head p { margin:0; color:var(--c-ink-soft); line-height:1.85; }
     .badges { display:flex; flex-wrap:wrap; gap:7px; margin:16px 0 0; }
     .badge--video { border-color:var(--c-video-border); background:var(--c-video-bg); color:var(--c-video); }
@@ -52,20 +51,20 @@
     .timeline-item p { margin:5px 0 0; color:var(--c-ink-soft); line-height:1.75; }
     .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:12px; }
     .card,.exchange { border:1px solid var(--c-rule); border-radius: 3px; background:#fff; padding:15px; }
-    .card h3,.exchange h4 { margin:0 0 8px; font-size: calc(16px * var(--fs)); line-height:1.55; }
+    .card h3,.exchange h3 { margin:0 0 8px; font-size: calc(16px * var(--fs)); line-height:1.55; }
     .card p { margin:0; color:var(--c-ink-soft); line-height:1.75; }
     .questioner,.committee-session { border:1px solid var(--c-rule); border-radius: 3px; background:#fff; padding:16px; margin-bottom:12px; }
     .questioner h3,.committee-session h3 { margin:0 0 6px; }
     .topic-list { color:var(--c-ink-soft); line-height:1.75; }
     .qa-grid { display:grid; gap:10px; margin-top:14px; }
     .qa { border-left: 4px solid var(--c-main); border-radius:3px; background:var(--c-surface-sub); padding:14px; scroll-margin-top:100px; }
-    .qa h4 { margin:0 0 9px; line-height:1.5; }
+    .qa h3 { margin:0 0 9px; line-height:1.5; }
     dl { display:grid; grid-template-columns:6em 1fr; gap:7px 12px; margin:0; }
     dt { color:var(--c-main-dark); font-size: calc(13px * var(--fs)); font-weight: 700; }
     dd { margin:0; color:var(--c-ink-soft); line-height:1.75; }
     .video-connection { margin-top:10px; padding-top:9px; border-top:1px dashed var(--c-border); }
     .committee-topic { margin-top:12px; border-top:1px solid var(--c-rule); padding-top:12px; }
-    .committee-topic h4 { margin:0 0 10px; }
+    .committee-topic h3 { margin:0 0 10px; }
     .fulltext-link { display:inline-block; margin-top:10px; color:var(--c-main-dark); font-size: calc(12px * var(--fs)); font-weight: 700; }
     .empty { color:var(--c-ink-soft); }
     @media(max-width:720px) {
@@ -96,9 +95,9 @@
         <button class="copy-link" id="copy-link" type="button">この会議のURLをコピー</button>
       </div>
     </div>
-    <section><div class="container" id="page-root"><div class="loading" role="status">会議データを読み込んでいます。</div></div></section>
+    <section><div class="container" id="page-root"><p class="site-loading" role="status">会議データを読み込んでいます。</p></div></section>
   </main>
-  <footer><div class="container">品川区議会DB — 一次情報は品川区議会公式サイトで確認してください。</div></footer>
+  <footer><div class="container" data-site-footer>品川区議会DB — これは品川区が運営しているものではありません。正確な議決結果・日程・資料は必ず品川区議会公式サイトを確認してください。</div></footer>
 
   <script src="data/site.js"></script>
   <script src="civic-data.js"></script>
@@ -178,7 +177,7 @@
       const meetingVideo=videoLink(meeting.links);
       return questions.map((q,qIndex)=>{
         const video=videoLink(q.links)||meetingVideo;
-        const qa=(q.qaSummaries||[]).map((item,index)=>`<article class="qa" id="qa-${esc(q.meetingId)}-${esc(q.memberId||qIndex)}-${index+1}"><h4>${esc(item.title)}</h4><dl><dt>質問の要約</dt><dd>${esc(item.question)}</dd><dt>答弁の要約</dt><dd>${esc(item.answer)}</dd></dl>${video?`<div class="video-connection">${pill(video,video===meetingVideo?"この会議の公式録画で確認":"この質問者の公式録画で確認")}</div>`:""}</article>`).join("");
+        const qa=(q.qaSummaries||[]).map((item,index)=>`<article class="qa" id="qa-${esc(q.meetingId)}-${esc(q.memberId||qIndex)}-${index+1}"><h3>${esc(item.title)}</h3><dl><dt>質問の要約</dt><dd>${esc(item.question)}</dd><dt>答弁の要約</dt><dd>${esc(item.answer)}</dd></dl>${video?`<div class="video-connection">${pill(video,video===meetingVideo?"この会議の公式録画で確認":"この質問者の公式録画で確認")}</div>`:""}</article>`).join("");
         return `<article class="questioner" id="question-${esc(q.meetingId)}-${esc(q.memberId||qIndex)}"><h3>${esc(q.member)}（${esc(q.party)}）</h3><p>${esc(q.kind||"一般質問")}</p><ul class="topic-list">${(q.topics||[]).map((t)=>`<li>${esc(t)}</li>`).join("")}</ul>${qa?`<div class="qa-grid">${qa}</div>`:""}${plenaryFullTextLink(q)}${pills(q.links)}</article>`;
       }).join("");
     }
@@ -201,7 +200,7 @@
       // 委員会は会議録の全文だけを載せる。全文は kaigiroku.html が描くので、
       // ここは会議の見出しと全文への入口にとどめる。正式会議録がまだ無い
       // 校正原稿の会議だけ、抜き出した質疑を従来どおり並べる。
-      const exchangesHtml=(session)=>(session.topics||[]).map((topic)=>`<section class="committee-topic"><h4>${esc(topic.title)}</h4><div class="qa-grid">${(topic.exchanges||[]).map((x)=>`<article class="qa exchange" id="committee-${esc(session.id)}-${esc(x.id)}"><h4>${esc(x.title||x.speaker)}</h4><dl><dt>発言者</dt><dd>${esc(x.speaker)}</dd><dt>${esc(x.kind||"質問")}</dt><dd>${esc(x.question)}</dd><dt>答弁・対応</dt><dd>${esc(x.answer)}</dd>${x.respondent?`<dt>答弁者</dt><dd>${esc(x.respondent)}</dd>`:""}</dl>${fullTextLink(session,x.voiceIndex)}</article>`).join("")}</div></section>`).join("");
+      const exchangesHtml=(session)=>(session.topics||[]).map((topic)=>`<section class="committee-topic"><h3>${esc(topic.title)}</h3><div class="qa-grid">${(topic.exchanges||[]).map((x)=>`<article class="qa exchange" id="committee-${esc(session.id)}-${esc(x.id)}"><h3>${esc(x.title||x.speaker)}</h3><dl><dt>発言者</dt><dd>${esc(x.speaker)}</dd><dt>${esc(x.kind||"質問")}</dt><dd>${esc(x.question)}</dd><dt>答弁・対応</dt><dd>${esc(x.answer)}</dd>${x.respondent?`<dt>答弁者</dt><dd>${esc(x.respondent)}</dd>`:""}</dl>${fullTextLink(session,x.voiceIndex)}</article>`).join("")}</div></section>`).join("");
       const overview=(session)=>session.hasFullText?`${session.committee}の公式会議録を、要約せずそのまま全文で掲載しています。`:(session.overview||"");
       const published=sessions.map((session)=>`<article class="committee-session" id="committee-${esc(session.id)}"><h3>${esc(session.date)} ${esc(session.committee)}</h3><p>${esc(session.time||"")}／${esc(session.status||"")}</p><p>${esc(overview(session))}</p>${session.hasFullText?"":exchangesHtml(session)}${fullTextLink(session)}${pills(session.links)}</article>`).join("");
       const waiting=pending.map((x)=>`<article class="card"><h3>${esc(x.date)} ${esc(x.committee)}</h3><p>${esc(x.status||"会議録公開待ち")}</p>${x.officialUrl?pills([{type:"official",label:"公式情報を見る",url:x.officialUrl}]):""}</article>`).join("");
@@ -244,7 +243,7 @@
     }
     async function showYear(yearId,requestedMeetingId,replace=true) {
       const meta=site.years.find((x)=>x.id===yearId&&x.available)||site.years.find((x)=>x.id===site.defaultYear);
-      root.innerHTML='<div class="loading" role="status">会議データを読み込んでいます。</div>';
+      root.innerHTML='<p class="site-loading" role="status">会議データを読み込んでいます。</p>';
       try {
         const year=await loadYear(meta);
         yearSelect.value=meta.id;

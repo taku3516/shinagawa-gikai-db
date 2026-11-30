@@ -309,7 +309,7 @@
         <ol class="civic-timeline">${project.timeline.map(step => `<li>${esc(step.date)} ${annotate(step.label)}（${link(step.source.label, step.source.url)}）</li>`).join("")}</ol>
         <h3>小事業の予算現額・決算・評価</h3>
         <p>令和6年度実施分。予算額は決算審査時の予算現額、評価は令和7年度事務事業評価の最終評価です。</p>
-        <div class="civic-results">${amounts.map((item, index) => `<section class="civic-project-row"><h4>${sheetIds[index] ? link(item.label, "jigyo.html?id=" + sheetIds[index]) : esc(item.label)}</h4>
+        <div class="civic-results">${amounts.map((item, index) => `<section class="civic-project-row"><h3>${sheetIds[index] ? link(item.label, "jigyo.html?id=" + sheetIds[index]) : esc(item.label)}</h3>
           <p>予算現額 ${money(item.budgetYen)}</p><progress max="${scale}" value="${item.budgetYen}" aria-label="${esc(item.label)}の予算現額"></progress>
           <p>決算額 ${money(item.settledYen)}</p><progress max="${scale}" value="${item.settledYen}" aria-label="${esc(item.label)}の決算額"></progress>
           ${terms([["執行率", esc(item.rate + "%")], ["最終評価", esc(item.evaluation)]])}${sources([item.source])}</section>`).join("")}</div>

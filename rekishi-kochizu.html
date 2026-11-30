@@ -27,7 +27,6 @@
        一元管理している。ここで :root を再定義すると上書きしてしまうので置かない */
     button, select { cursor: pointer; }
     .container { width: min(1180px, calc(100% - 32px)); margin: 0 auto; }
-    .notice { margin-top:18px; border:1px solid var(--c-border); border-left:4px solid var(--c-main); border-radius:3px; background:var(--c-accent-pale); padding:13px 15px; font-size:calc(13px * var(--fs)); line-height:1.8; }
     main section { padding:26px 0 44px; }
 
     .panel { border:1px solid var(--c-border); border-radius:3px; background:var(--c-card); }
@@ -91,7 +90,7 @@
 <body>
   <main>
     <header class="hero"><div class="container">
-      <p class="breadcrumb"><a href="rekishi.html">← 品川の歴史へ</a></p>
+      <p class="breadcrumb"><a href="index.html">← 品川区議会DB トップへ</a> ／ <a href="rekishi.html">品川の歴史へ</a></p>
       <h1>古地図・今昔比較</h1>
       <p class="lead">明治・大正の地形図と戦前からの空中写真で、品川の移り変わりをたどれます。２つの資料を重ねたり、左右に並べたりして見比べてください。</p>
       <div class="notice">空中写真は国土地理院、旧版地形図は「今昔マップ on the web」から読み込みます。年代は資料全体の期間で、撮影・測量の時期は場所によって異なります。</div>
@@ -179,7 +178,7 @@
     </div></section>
   </main>
 
-  <footer><div class="container" id="footer-root"></div></footer>
+  <footer><div class="container" data-site-footer>品川区議会DB — これは品川区が運営しているものではありません。正確な議決結果・日程・資料は必ず品川区議会公式サイトを確認してください。</div></footer>
 
   <script src="kochizu-state.js"></script>
   <script src="rekishi-map-links.js"></script>
@@ -545,8 +544,6 @@
       });
       document.getElementById("controls").addEventListener("submit", (event) => event.preventDefault());
 
-      document.getElementById("footer-root").textContent =
-        `品川区議会DB — ${META.disclaimer || ""}`;
     })();
   </script>
 </body>

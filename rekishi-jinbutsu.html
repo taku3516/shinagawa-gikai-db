@@ -18,7 +18,6 @@
   <style>
     /* 配色はサイト共通の site-theme.css（デジタル庁デザインシステム準拠）で
        一元管理している。ここで :root を再定義すると上書きしてしまうので置かない */
-    .notice { margin-top:18px; border:1px solid var(--c-border); border-left:4px solid var(--c-main); border-radius:3px; background:var(--c-accent-pale); padding:13px 15px; font-size:calc(13px * var(--fs)); line-height:1.8; }
     main section { padding:28px 0 44px; }
 
     .filters { border:1px solid var(--c-border); border-radius:3px; background:var(--c-card); padding:16px; margin-bottom:18px; }
@@ -31,7 +30,7 @@
     .people { display:grid; gap:14px; }
     .person { border:1px solid var(--c-border); border-left:4px solid var(--c-main); border-radius:3px; background:var(--c-card); padding:16px 18px; scroll-margin-top:16px; }
     .person-head { display:flex; flex-wrap:wrap; gap:8px; align-items:baseline; }
-    .person h2 { margin:0; font-size:calc(20px * var(--fs)); line-height:1.5; }
+    .person h2 { margin:0; line-height:1.5; }
     .kana { color:var(--c-ink-soft); font-size:calc(13px * var(--fs)); }
     .life { color:var(--c-ink); font-size:calc(13px * var(--fs)); font-weight:700; }
     .tags { display:flex; flex-wrap:wrap; gap:6px; margin:9px 0 0; }
@@ -49,7 +48,7 @@
     .empty { border:1px dashed var(--c-border); border-radius:3px; background:var(--c-card); padding:24px; color:var(--c-ink-soft); }
 
     @media (max-width:640px) {
-      .person h2 { font-size:calc(18px * var(--fs)); }
+      
       .filter-foot { align-items:flex-start; flex-direction:column; }
     }
   </style>
@@ -57,7 +56,7 @@
 <body>
   <main>
     <header class="hero"><div class="container">
-      <p class="breadcrumb"><a href="rekishi.html">← 品川の歴史へ</a></p>
+      <p class="breadcrumb"><a href="index.html">← 品川区議会DB トップへ</a> ／ <a href="rekishi.html">品川の歴史へ</a></p>
       <h1>歴史人物事典</h1>
       <p class="lead">品川区にゆかりのある人物を、略歴と区内の場所との結びつきから調べられます。</p>
       <div class="notice"><strong>出典を確認できた人物だけを掲載しています。</strong> 生没年が確定できないものは空欄にし、分かる範囲の表記だけを載せています。「関連するできごと」は年表のデータから自動で組み立てており、人物の側には持たせていません。</div>
@@ -89,7 +88,7 @@
     </div></section>
   </main>
 
-  <footer><div class="container" id="footer-root"></div></footer>
+  <footer><div class="container" data-site-footer>品川区議会DB — これは品川区が運営しているものではありません。正確な議決結果・日程・資料は必ず品川区議会公式サイトを確認してください。</div></footer>
 
   <script src="data/site.js"></script>
   <script src="data/rekishi.js"></script>
@@ -292,8 +291,6 @@
       window.addEventListener("hashchange", openHash);
 
       render();
-      document.getElementById("footer-root").textContent =
-        `品川区議会DB — ${META.disclaimer || ""}`;
     }
   </script>
   <script src="site-nav.js"></script>

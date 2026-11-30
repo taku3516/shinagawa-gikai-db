@@ -18,7 +18,6 @@
   <style>
     /* 配色はサイト共通の site-theme.css（デジタル庁デザインシステム準拠）で
        一元管理している。ここで :root を再定義すると上書きしてしまうので置かない */
-    .notice { margin-top:18px; border:1px solid var(--c-border); border-left: 4px solid var(--c-main); border-radius: 3px; background:var(--c-accent-pale); padding:13px 15px; font-size: calc(13px * var(--fs)); line-height:1.8; }
     main section { padding:32px 0 44px; }
     .stats { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:18px; }
     .stat { flex:1 1 150px; border:1px solid var(--c-border); border-top:3px solid var(--c-accent); border-radius: 3px; background:var(--c-card); padding:14px; }
@@ -72,7 +71,7 @@
       <div class="groups" id="list"></div>
     </div></section>
   </main>
-  <footer><div class="container">品川区議会DB — 意見書・決議等の本文は品川区議会公式サイトで確認してください。</div></footer>
+  <footer><div class="container" data-site-footer>品川区議会DB — これは品川区が運営しているものではありません。正確な議決結果・日程・資料は必ず品川区議会公式サイトを確認してください。</div></footer>
   <script src="data/site.js"></script>
   <script src="data/resolutions.js"></script>
   <script>

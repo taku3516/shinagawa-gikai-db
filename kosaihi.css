@@ -1,14 +1,10 @@
 /* 区長交際費・議長交際費ページの共通スタイル。配色は site-theme.css の変数を使う */
-.notice {
-  margin-top: 18px; padding: 14px 16px; border: 1px solid var(--c-border); border-left: 4px solid var(--c-main);
-  border-radius: 3px; background: var(--c-surface-sub); font-size: calc(13px * var(--fs)); line-height: 1.8;
-}
 main > section { padding: 32px 0 52px; }
 .rules {
   margin-bottom: 24px; border: 1px solid var(--c-expense-border); border-left: 4px solid var(--c-main);
   border-radius: 3px; background: var(--c-expense-pale); padding: 16px;
 }
-.rules h2 { margin: 0 0 8px; font-size: calc(18px * var(--fs)); }
+.rules h2 { margin: 0 0 8px; }
 .rules p { margin: 0; color: var(--c-ink-soft); font-size: calc(13px * var(--fs)); line-height: 1.8; }
 .rule-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .doc-link {
@@ -19,7 +15,7 @@ main > section { padding: 32px 0 52px; }
 .standards {
   margin-bottom: 28px; border: 1px solid var(--c-border); border-radius: 3px; background: var(--c-card); padding: 16px;
 }
-.standards h2 { margin: 0 0 4px; font-size: calc(18px * var(--fs)); }
+.standards h2 { margin: 0 0 4px; }
 .standards-meta, .standards-note, .standards-source { margin: 8px 0 0; color: var(--c-ink-soft); font-size: calc(13px * var(--fs)); line-height: 1.8; }
 .guide-list { margin: 10px 0 0; font-size: calc(13px * var(--fs)); line-height: 1.8; }
 .guide-list > div { display: grid; grid-template-columns: 8em 1fr; gap: 4px 12px; border-top: 1px solid var(--c-rule); padding: 8px 0; }
@@ -36,7 +32,7 @@ main > section { padding: 32px 0 52px; }
 .standards-articles .article-items { margin: 4px 0 0; padding-left: 1.6em; list-style: decimal; }
 .year-card { margin-bottom: 24px; scroll-margin-top: 16px; }
 .year-heading { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: baseline; margin: 0 0 10px; }
-.year-heading h2 { margin: 0; color: var(--c-main-dark); font-size: calc(25px * var(--fs)); }
+.year-heading h2 { margin: 0; }
 .year-heading small { color: var(--c-ink-soft); font-size: calc(12px * var(--fs)); }
 .count-badge {
   display: inline-flex; border-radius: 999px; background: var(--c-main-pale); padding: 3px 10px;

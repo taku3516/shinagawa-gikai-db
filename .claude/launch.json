@@ -10,6 +10,16 @@
         "8793"
       ],
       "port": 8793
+    },
+    {
+      "name": "ui-unify",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8794"
+      ],
+      "port": 8794
     }
   ]
 }

@@ -19,6 +19,9 @@
     follow: element => services.follow(element),
     voice: element => services.voice(element)
   };
+  // 絞り込みフォームは描画のあとで現れるので、増えたら畳む（描画の仕組みには手を入れない）
+  const ui = window.SHINAGAWA_CIVIC_UI;
+  new MutationObserver(() => ui.collapseFilters(root)).observe(root, { childList: true, subtree: true });
   Promise.resolve().then(() => renderers[root.dataset.civicPage](root)).catch(error => {
     window.SHINAGAWA_CIVIC_UI.showError(root, error);
   });

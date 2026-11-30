@@ -31,17 +31,6 @@
       white-space: nowrap;
       border: 0;
     }
-    .notice {
-      max-width: 860px;
-      margin-top: 15px;
-      padding: 11px 15px;
-      border: 1px solid var(--c-border);
-      border-left: 4px solid var(--c-main);
-      border-radius: 3px;
-      background: var(--c-card);
-      font-size: calc(13px * var(--fs));
-      line-height: 1.7;
-    }
     .search-panel-wrap {
       position: sticky;
       top: 0;
@@ -166,7 +155,7 @@
        （緑＝ニュース、紫＝選挙…と覚える手がかりが無い）、
        色数だけが増えていた。カテゴリはバッジの文字が示すので、
        左罫はすべてキーカラーに統一する */
-    .hitrow h2 { margin: 1px 0 7px; font-size: calc(17px * var(--fs)); line-height: 1.55; }
+    .hitrow h2 { margin: 1px 0 7px; line-height: 1.55; }
     .meta { margin: 0 0 7px; color: var(--c-main-dark); font-size: calc(12px * var(--fs)); font-weight: 700; line-height: 1.6; }
     .summary { margin: 0; color: var(--c-ink-soft); font-size: calc(13px * var(--fs)); line-height: 1.75; }
     .qa-summary {
@@ -223,7 +212,7 @@
       color: var(--c-ink-soft);
       text-align: center;
     }
-    .guide h2 { margin: 0 0 8px; color: var(--c-ink); font-size: calc(18px * var(--fs)); }
+    .guide h2 { margin: 0 0 8px; }
     .guide p { margin: 0; font-size: calc(14px * var(--fs)); line-height: 1.8; }
     .pagination {
       display: flex;
@@ -345,9 +334,7 @@
     </section>
   </main>
 
-  <footer>
-    <div class="container">品川区議会DB — これは品川区が運営しているものではありません。正確な情報は各公式サイトを確認してください。</div>
-  </footer>
+  <footer><div class="container" data-site-footer>品川区議会DB — これは品川区が運営しているものではありません。正確な議決結果・日程・資料は必ず品川区議会公式サイトを確認してください。</div></footer>
 
   <!-- 静的なデータファイルを読み込むため、GitHub Pagesとローカル表示の両方で動作する -->
   <script src="data/site.js"></script>

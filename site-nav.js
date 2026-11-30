@@ -4,6 +4,13 @@
   const site = window.SHINAGAWA_DB && window.SHINAGAWA_DB.site;
   const roots = document.querySelectorAll("[data-site-nav]");
   const indexes = document.querySelectorAll("[data-site-index]");
+  const footers = document.querySelectorAll("[data-site-footer]");
+
+  // フッターは全ページ同じ文にする（トップページの免責文が基準）。
+  // HTMLにも同じ文を書いてあるので、data/site.js が無いときもそのまま読める。
+  if (site?.siteName && site?.disclaimer) {
+    footers.forEach(footer => { footer.textContent = `${site.siteName} — ${site.disclaimer}`; });
+  }
   if (!roots.length && !indexes.length) return;
 
   const escapeHtml = value => String(value ?? "").replace(/[&<>'"]/g, char => ({
@@ -166,6 +173,15 @@
     if (anchor && root.contains(anchor)) anchor.scrollIntoView();
   });
 
+  /** @returns {object[]} バーの右側に並べる項目（バーに無い分類のページを開いているときは、そのページも足す） */
+  function utilityItems() {
+    const current = currentItem();
+    const inBar = mainGroups.some(group => group.items.includes(current)) || utility.includes(current);
+    // 「データ資料」などはバーに分類が無いので、そのままでは現在地がどこにも出ない
+    const isInternal = current && !/^https?:/i.test(String(current.url || ""));
+    return current && !inBar && isInternal ? [...utility, current] : utility;
+  }
+
   /** @param {string} prefix @returns {string} */
   function navHtml(prefix) {
     const activeGroup = mainGroups.find(group => group.items.includes(currentItem()));
@@ -174,7 +190,7 @@
         <ul class="site-nav__categories">${mainGroups.map(group => `<li>
           <button type="button" aria-expanded="false" aria-controls="${prefix}-${group.id}-panel"${group === activeGroup ? ' data-current-group' : ""}>
           ${escapeHtml(group.label)}<span aria-hidden="true"></span></button></li>`).join("")}</ul>
-        <ul class="site-nav__utility">${utility.map(renderLink).join("")}</ul>
+        <ul class="site-nav__utility">${utilityItems().map(renderLink).join("")}</ul>
       </div>
       ${mainGroups.map(group => `<div class="site-nav__panel" id="${prefix}-${group.id}-panel" hidden>
         <ul class="site-nav__list" aria-label="${escapeHtml(group.label)}">${group.items.map(renderLink).join("")}</ul>

@@ -19,6 +19,23 @@
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
+   余白の単位
+
+   8px刻みで5段階だけ使う。行と行の間は --space-2、部品の内側は --space-2〜3、
+   セクションの間は --space-5。ここに無い値を新しく書かない。
+   -------------------------------------------------------------------------- */
+
+:root {
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-5: 48px;
+  /* カード・注意書き・入力欄の角丸。ピル（999px）以外はこの1つだけ */
+  --radius: 3px;
+}
+
+/* --------------------------------------------------------------------------
    リセットと基礎
    -------------------------------------------------------------------------- */
 
@@ -115,6 +132,130 @@ h1 {
 }
 
 /* --------------------------------------------------------------------------
+   見出し
+
+   H2 は全ページで黒・1種類の大きさにする。以前は16〜25pxの10通りがあり、
+   色も黒と青が混在していた。見出しの中身がリンクのときも、色と太さは
+   見出しに合わせ、押せることは下線で伝える（本文リンクと同じ約束）。
+   H4 以下は使わない（会議録の入れ子だけ例外）。
+   -------------------------------------------------------------------------- */
+
+h2 {
+  margin: 0 0 var(--space-2);
+  color: var(--c-ink);
+  font-size: calc(22px * var(--fs));
+  line-height: 1.4;
+}
+
+h3 {
+  margin: var(--space-3) 0 var(--space-1);
+  color: var(--c-ink);
+  font-size: calc(17px * var(--fs));
+  line-height: 1.5;
+}
+
+:is(h2, h3) > a {
+  color: inherit;
+}
+
+:is(h2, h3) > a:hover { color: var(--c-main-dark); }
+
+/* 見出しではないが一覧の中で項目名を示す小見出し（以前の H4） */
+.label-heading {
+  margin: var(--space-2) 0 var(--space-1);
+  color: var(--c-ink-soft);
+  font-size: calc(14px * var(--fs));
+  font-weight: 700;
+}
+
+/* --------------------------------------------------------------------------
+   注意書き（免責・出典の案内）
+
+   1種類だけ。薄い青地に青の左線。以前は地の色が白・灰・薄青の3通りあった。
+   -------------------------------------------------------------------------- */
+
+.notice,
+.disclaimer {
+  max-width: 860px;
+  margin: var(--space-2) 0 0;
+  padding: var(--space-2);
+  border: 0;
+  border-left: 4px solid var(--c-main);
+  border-radius: 0;
+  background: var(--c-main-pale);
+  color: var(--c-ink);
+  font-size: calc(14px * var(--fs));
+  line-height: 1.8;
+}
+
+.notice > :first-child, .disclaimer > :first-child { margin-top: 0; }
+.notice > :last-child, .disclaimer > :last-child { margin-bottom: 0; }
+
+/* --------------------------------------------------------------------------
+   カード
+
+   入口の案内と件数など、短い情報だけに使う。長い一覧は区切り線の行リストにする
+   （.civic-results / .row-list）。角丸・枠・余白はここで1つに決める。
+   -------------------------------------------------------------------------- */
+
+.card,
+.civic-card {
+  padding: var(--space-2);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius);
+  background: var(--c-card);
+}
+
+.row-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid var(--c-rule);
+}
+
+.row-list > li {
+  padding: var(--space-1) 0;
+  border-top: 1px solid var(--c-rule);
+}
+
+/* 長い一覧の続き（civic-ui.js の list() が20件を超えたら畳む） */
+.site-more { margin-top: var(--space-1); }
+.site-more > summary {
+  min-height: 44px;
+  padding: var(--space-1) 0;
+  color: var(--c-main-dark);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* --------------------------------------------------------------------------
+   読み込み中のスケルトン
+
+   JSで描画するページの「読み込み中です。」を全ページこの形にする。
+   灰色の帯で本文の場所を取っておき、描画後にレイアウトが大きくずれないよう
+   最低限の高さ（--loading-height。ページ側で上書き可）を確保する。
+   文言は読み上げのために残し、見た目は小さく添える。
+   -------------------------------------------------------------------------- */
+
+.site-loading {
+  min-height: var(--loading-height, 360px);
+  margin: var(--space-2) 0;
+  padding-top: var(--space-1);
+  color: var(--c-ink-mute);
+  font-size: calc(13px * var(--fs));
+  background:
+    linear-gradient(var(--c-rule), var(--c-rule)) 0 40px / 60% 16px no-repeat,
+    linear-gradient(var(--c-rule), var(--c-rule)) 0 72px / 90% 12px no-repeat,
+    linear-gradient(var(--c-rule), var(--c-rule)) 0 96px / 80% 12px no-repeat,
+    linear-gradient(var(--c-rule), var(--c-rule)) 0 144px / 60% 16px no-repeat,
+    linear-gradient(var(--c-rule), var(--c-rule)) 0 176px / 90% 12px no-repeat,
+    linear-gradient(var(--c-rule), var(--c-rule)) 0 200px / 70% 12px no-repeat;
+}
+
+/* トップページの「直近の議会」など、描画後も数行しかない場所 */
+.site-loading--short { --loading-height: 160px; }
+
+/* --------------------------------------------------------------------------
    本文の区切りとフッター
    -------------------------------------------------------------------------- */
 
@@ -179,6 +320,8 @@ footer {
   }
 
   section { padding: 28px 0; }
+
+  h2 { font-size: calc(20px * var(--fs)); }
 }
 
 @media (prefers-reduced-motion: reduce) {

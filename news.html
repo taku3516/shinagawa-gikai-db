@@ -19,10 +19,6 @@
   <style>
     /* 配色はサイト共通の site-theme.css（デジタル庁デザインシステム準拠）で
        一元管理している。ここで :root を再定義すると上書きしてしまうので置かない */
-    .notice {
-      margin-top: 20px; border: 1px solid var(--border); border-left: 4px solid var(--c-main);
-      border-radius: 3px; background: var(--c-surface-sub); padding: 12px 14px; font-size: calc(13px * var(--fs)); line-height: 1.7;
-    }
     .controls-wrap { position: sticky; top: 0; z-index: 10; border-bottom: 1px solid var(--border); background: rgba(242, 242, 242, 0.94); box-shadow: 0 2px 6px rgba(26, 26, 26,.08); backdrop-filter: blur(8px); }
     .controls { position: relative; display: grid; grid-template-columns: minmax(220px, 1fr) 190px 190px auto; gap: 10px; padding: 12px 0; }
     .controls input, .controls select {
@@ -86,7 +82,7 @@
     .sync-button:disabled { cursor: wait; opacity: .55; }
     .hidden-note { margin: -8px 0 20px; color: var(--soft); font-size: calc(12px * var(--fs)); line-height: 1.7; }
     .summary-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; align-items: baseline; margin-bottom: 18px; }
-    .summary-row h2 { margin: 0; font-size: calc(21px * var(--fs)); }
+    .summary-row h2 { margin: 0; }
     #result-status { color: var(--soft); font-size: calc(13px * var(--fs)); font-weight: 700; }
     .news-list { display: grid; gap: 14px; }
     .news-card {
@@ -123,7 +119,7 @@
     .load-more { display: block; min-height: 44px; margin: 22px auto 0; border: 1px solid var(--main); border-radius: 3px; background: var(--card); padding: 9px 22px; color: var(--main-dark); font-weight: 700; cursor: pointer; }
     .load-more[hidden] { display: none; }
     .sources { margin-top: 42px; border-top: 1px solid var(--rule); padding-top: 28px; }
-    .sources h2 { margin: 0 0 10px; font-size: calc(20px * var(--fs)); }
+    .sources h2 { margin: 0 0 10px; }
     .sources p { margin: 0 0 14px; color: var(--soft); font-size: calc(13px * var(--fs)); line-height: 1.7; }
     .source-list { columns: 2; margin: 0; padding-left: 20px; font-size: calc(13px * var(--fs)); line-height: 1.9; }
     .source-list li { break-inside: avoid; }
@@ -168,7 +164,7 @@
 <body>
   <header class="hero">
     <div class="container">
-      <a class="back" href="index.html">← 品川区議会DB トップへ</a>
+      <p class="breadcrumb"><a href="index.html">← 品川区議会DB トップへ</a></p>
       <h1>品川区ニュース</h1>
       <p class="lead">品川区に関係する行政、議会、地域、防災、交通などの情報を、複数の公開情報源から自動収集して整理します。</p>
       <div class="notice">記事の本文は各発信元に帰属します。このページにはタイトルと短い概要のみを掲載しています。内容・日時は、必ず「元の記事を読む」から発信元をご確認ください。</div>
@@ -234,7 +230,7 @@
     <button id="undo-button" type="button">元に戻す</button>
   </div>
 
-  <footer><div class="container">品川区議会DB — ニュースの正確な内容は、必ず各発信元のページで確認してください。</div></footer>
+  <footer><div class="container" data-site-footer>品川区議会DB — これは品川区が運営しているものではありません。正確な議決結果・日程・資料は必ず品川区議会公式サイトを確認してください。</div></footer>
 
   <script src="data/site.js"></script>
   <!-- site-nav.js より前に読む。別ドメインから配信された場合のリンク解決に使う。 -->

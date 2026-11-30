@@ -18,14 +18,13 @@
   <style>
     /* 配色はサイト共通の site-theme.css（デジタル庁デザインシステム準拠）で
        一元管理している。ここで :root を再定義すると上書きしてしまうので置かない */
-    .notice { margin-top:18px; border:1px solid var(--c-border); border-left:4px solid var(--c-main); border-radius:3px; background:var(--c-accent-pale); padding:13px 15px; font-size:calc(13px * var(--fs)); line-height:1.8; }
     main section { padding:28px 0 44px; }
     .intro { max-width:780px; margin:0 0 22px; font-size:calc(15px * var(--fs)); line-height:1.95; }
     .intro-source { margin:6px 0 0; color:var(--c-ink-soft); font-size:calc(12px * var(--fs)); }
 
     .areas { display:grid; gap:16px; }
     .area { border:1px solid var(--c-border); border-left:4px solid var(--c-main); border-radius:3px; background:var(--c-card); padding:18px 20px; scroll-margin-top:16px; }
-    .area h2 { margin:0 0 6px; font-size:calc(21px * var(--fs)); }
+    .area h2 { margin:0 0 6px; }
     .area .summary { margin:0 0 9px; font-size:calc(15px * var(--fs)); line-height:1.9; }
     .area .description { margin:0; color:var(--c-ink-soft); font-size:calc(14px * var(--fs)); line-height:1.9; }
 
@@ -44,7 +43,7 @@
     .locator { color:var(--c-ink-soft); }
 
     @media (max-width:640px) {
-      .area h2 { font-size:calc(19px * var(--fs)); }
+      
       .counts span { flex:1 1 calc(50% - 8px); }
     }
   </style>
@@ -52,7 +51,7 @@
 <body>
   <main>
     <header class="hero"><div class="container">
-      <p class="breadcrumb"><a href="rekishi.html">← 品川の歴史へ</a></p>
+      <p class="breadcrumb"><a href="index.html">← 品川区議会DB トップへ</a> ／ <a href="rekishi.html">品川の歴史へ</a></p>
       <h1>地域別の歴史</h1>
       <p class="lead">品川区の5地区ごとに、地区の特徴と、その地区に収録している歴史の情報をまとめています。</p>
       <div class="notice"><strong>地区の区分は品川区公式「区の紹介」に合わせています。</strong> 町丁目・旧町村・旧町名の単位は今後追加します。件数は収録済みのデータを数えたもので、その地区の歴史の多さを表すものではありません。</div>
@@ -65,7 +64,7 @@
     </div></section>
   </main>
 
-  <footer><div class="container" id="footer-root"></div></footer>
+  <footer><div class="container" data-site-footer>品川区議会DB — これは品川区が運営しているものではありません。正確な議決結果・日程・資料は必ず品川区議会公式サイトを確認してください。</div></footer>
 
   <script src="data/site.js"></script>
   <script src="data/rekishi.js"></script>
@@ -202,8 +201,6 @@
       window.addEventListener("hashchange", openHash);
       openHash();
 
-      document.getElementById("footer-root").textContent =
-        `品川区議会DB — ${META.disclaimer || ""}`;
     }
   </script>
   <script src="site-nav.js"></script>
