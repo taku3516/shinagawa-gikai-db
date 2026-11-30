@@ -283,6 +283,40 @@ class OrdinanceBillsTest(unittest.TestCase):
             "品川区指定地域密着型サービスの事業の人員、設備および運営の基準等に関する条例",
             "品川区議会議員の議員報酬、費用弁償及び期末手当に関する条例"]))
 
+    def test_議員提出議案の番号も除く(self) -> None:
+        bills = [{"meetingId": "r06-1t", "number": "議員提出第1号議案", "title": "議員提出第1号議案 品川区議会委員会条例の一部を改正する条例"},
+                 {"meetingId": "r06-2t", "number": "議員提出 第3号 議案", "title": "議員提出 第3号 議案 品川区議会委員会条例の一部を改正する条例"}]
+        self.assertEqual(list(pj.ordinance_bills(bills)), ["品川区議会委員会条例"])
+        self.assertEqual(len(pj.ordinance_bills(bills)["品川区議会委員会条例"]), 2)
+
+    def test_品川区で始まらない区の条例も拾う(self) -> None:
+        bills = [
+            {"meetingId": "r03-1t", "number": "第16号 議案", "title": "第16号 議案 品川介護福祉専門学校修学資金貸付条例の一部を改正する条例"},
+            {"meetingId": "r06-4t", "number": "第90号 議案", "title": "第90号 議案 職員の給与に関する条例の一部を改正する条例"},
+            {"meetingId": "r06-4t", "number": "第91号 議案", "title": "第91号 議案 会計年度任用職員の給与および費用弁償に関する条例の一部を改正する条例"},
+        ]
+        self.assertEqual(sorted(pj.ordinance_bills(bills)), sorted([
+            "品川介護福祉専門学校修学資金貸付条例", "職員の給与に関する条例", "会計年度任用職員の給与および費用弁償に関する条例"]))
+
+    def test_長い条例名の後ろ半分には当てない(self) -> None:
+        bills = [{"meetingId": "r06-4t", "number": "第90号 議案", "title": "第90号 議案 職員の給与に関する条例の一部を改正する条例"}]
+        projects = [{"id": "a", "legal": "学校教育職員の給与に関する条例", "purpose": "", "overview": ""},
+                    {"id": "b", "legal": "地方公務員法、職員の給与に関する条例", "purpose": "", "overview": ""},
+                    {"id": "c", "legal": "", "purpose": "", "overview": "労働基準法および職員の給与に関する条例に基づく"}]
+        pj.attach_ordinance_bills({"projects": projects}, pj.ordinance_bills(bills))
+        self.assertNotIn("ordinances", projects[0])
+        self.assertEqual(projects[1]["ordinances"], ["職員の給与に関する条例"])
+        self.assertEqual(projects[2]["ordinances"], ["職員の給与に関する条例"])
+
+    def test_区切りが落ちた評価シートでも品川区の条例はつなぐ(self) -> None:
+        bills = [{"meetingId": "r06-1t", "number": "第1号", "title": "第1号 品川区介護保険制度に関する条例の一部を改正する条例"},
+                 {"meetingId": "r06-1t", "number": "第2号", "title": "第2号 職員の給与に関する条例の一部を改正する条例"}]
+        projects = [{"id": "a", "legal": "介護保険法同法施行規則品川区介護保険制度に関する条例", "purpose": "", "overview": ""},
+                    {"id": "b", "legal": "地方公務員法・職員の給与に関する条例", "purpose": "", "overview": ""}]
+        pj.attach_ordinance_bills({"projects": projects}, pj.ordinance_bills(bills))
+        self.assertEqual(projects[0]["ordinances"], ["品川区介護保険制度に関する条例"])
+        self.assertEqual(projects[1]["ordinances"], ["職員の給与に関する条例"])
+
     def test_予算議案は条例として拾わない(self) -> None:
         self.assertNotIn("令和7年度品川区一般会計予算", " ".join(pj.ordinance_bills(self.BILLS)))
 

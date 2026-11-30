@@ -571,14 +571,33 @@ def load_bills() -> list[dict[str, Any]]:
 # 議案名に事業名が含まれるかでは結ばない（上の予算議案と同じ理由）。条例名は評価シート自身が挙げた根拠なので、
 # 同じ条例の議案は、その事業の根拠を変えた議案と言える。
 
+# 区の条例は「品川区」で始まるとは限らない（「職員の給与に関する条例」「品川介護福祉専門学校修学資金貸付条例」）。
 # 条例名の中にも読点がある（「…の人員、設備および運営の基準等に関する条例」）ので、読点は区切りとみなさない
-ORDINANCE_TITLE = re.compile(r"(品川区[^。「」]*?条例)等?(?:の一部を改正する条例|を廃止する条例)?")
+ORDINANCE_TITLE = re.compile(r"([^。「」]+?条例)等?(?:の一部を改正する条例|を廃止する条例)?")
+# 条例名の直前がこれらの文字なら、もっと長い別の条例名の後ろ半分（「学校教育職員の給与に関する条例」の中の
+# 「職員の給与に関する条例」）とみなす。ひらがな（「および」の「び」など）や記号（中黒「・」を含む）の後ろなら、
+# そこから条例名が始まる
+NAME_CHAR = re.compile(r"[㐀-鿿ァ-ヺーA-Za-z0-9々〇]")
 
 
 def clean_title(bill: dict[str, Any]) -> str:
-    """議案の件名から、先頭の議案番号と末尾のPDF表記を除く。"""
+    """議案の件名から、先頭の議案番号（議員提出議案の番号を含む）と末尾のPDF表記を除く。"""
     title = re.sub(r"\s*\(\s*\.pdf.*$", "", str(bill.get("title", "")))
-    return re.sub(r"^第\S+号\s*(?:議案\s*)?", "", title).strip()
+    return re.sub(r"^(?:(?:議員提出|委員会提出)\s*)?第\S+?号\s*(?:議案\s*)?", "", title).strip()
+
+
+def mention(text: str, name: str) -> int:
+    """text の中で、条例名 name が別の長い条例名の一部としてではなく書かれた最初の位置。無ければ -1。
+    評価シートの読み取りでは「同法施行規則品川区介護保険制度に関する条例」のように区切りが落ちることがあるので、
+    「品川」で始まる条例名は直前の文字を見ない（「…品川区…条例」で終わる別の条例名は無い）。"""
+    start = text.find(name)
+    if name.startswith("品川"):
+        return start
+    while start >= 0:
+        if start == 0 or not NAME_CHAR.match(text[start - 1]):
+            return start
+        start = text.find(name, start + 1)
+    return -1
 
 
 def ordinance_bills(bills: list[dict[str, Any]]) -> dict[str, list[dict[str, Any]]]:
@@ -587,8 +606,8 @@ def ordinance_bills(bills: list[dict[str, Any]]) -> dict[str, list[dict[str, Any
     for bill in bills:
         title = clean_title(bill)
         # 「品川区廃棄物の処理および再利用に関する条例」のように条例名の中にも「および」があるので、
-        # 次の条例名（品川区…）が続くときだけ、複数の条例を並べた接続詞として分ける
-        for part in re.split(r"(?:および|及び|並びに)(?=品川区)", nfkc(title).replace(" ", "")):
+        # 直前で条例名が終わっているとき（「…条例および…」）だけ、複数の条例を並べた接続詞として分ける
+        for part in re.split(r"(?<=条例)(?:および|及び|並びに)", nfkc(title).replace(" ", "")):
             match = ORDINANCE_TITLE.fullmatch(part)
             if not match:
                 continue
@@ -605,7 +624,7 @@ def attach_ordinance_bills(data: dict[str, Any], index: dict[str, list[dict[str,
     used: dict[str, list[dict[str, Any]]] = {}
     for row in data["projects"]:
         text = nfkc(" ".join(str(row.get(field) or "") for field in ("legal", "purpose", "overview"))).replace(" ", "")
-        hits = sorted((text.find(name), name) for name in index if name in text)
+        hits = sorted((position, name) for name in index if (position := mention(text, name)) >= 0)
         if not hits:
             continue
         row["ordinances"] = [name for _position, name in hits]
