@@ -210,6 +210,11 @@ class OutputTest(unittest.TestCase):
         self.assertIn('"common":"×長〇"', pv.parse_output(merged)["r08-3t"])
         self.assertEqual(pv.parse_output(merged)["r01-1r"], pv.parse_output(existing)["r01-1r"])
 
+    def test_partial_run_keeps_existing_heisei_votes(self) -> None:
+        previous = pv.render([self.session("h30-2t"), self.session("r08-3t")])
+        updated = pv.merge_output(previous, [self.session("r08-3t", "×長〇")])
+        self.assertEqual(set(pv.parse_output(updated)), {"h30-2t", "r08-3t"})
+
     def test_nothing_rebuilt_means_nothing_written(self) -> None:
         # キャッシュの無い環境で全会期が落ちても、既存の表決を空のファイルで上書きしない
         with self.assertRaises(pv.VoteTableError):
@@ -236,6 +241,16 @@ class OutputTest(unittest.TestCase):
 
 
 class LinkTest(unittest.TestCase):
+    def test_schedule_urls_follow_the_era_and_meeting_type(self) -> None:
+        for meeting_id, slug in [
+            ("h30-2t", "h30_02"),
+            ("h30-2r", "h30_02r"),
+            ("r06-4t", "r06_04t"),
+            ("r05-1r", "r05_01r"),
+        ]:
+            with self.subTest(meeting_id=meeting_id):
+                self.assertEqual(pv.schedule_url(meeting_id), f"{pv.SITE}/katsudou/honkaigi-schedule/{slug}")
+
     def test_finds_the_single_vote_pdf(self) -> None:
         html = '<a href="/pdf/a.pdf">日程</a><a href="/pdf/r03_01t_04.pdf">議決議案と各議員の<b>賛否</b>の状況</a>'
         self.assertEqual(pv.find_pdf_url(html), "/pdf/r03_01t_04.pdf")
@@ -245,6 +260,12 @@ class LinkTest(unittest.TestCase):
         with self.assertRaises(pv.VoteTableError):
             pv.find_pdf_url(html)
 
+
+class HeiseiSessionTest(unittest.TestCase):
+    def test_ledger_reads_the_heisei_supplement(self) -> None:
+        meetings, bills = pv.load_ledger()
+        self.assertIn("h30-2t", {meeting["id"] for meeting in meetings})
+        self.assertEqual(len(bills["h30-2t"]), 30)
 
 if __name__ == "__main__":
     unittest.main()
