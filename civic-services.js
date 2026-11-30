@@ -71,9 +71,12 @@
     // 交際費は支出件数で数え、収録している年度の幅（令和5〜8年度など）を添える
     const kosaihi = window.SHINAGAWA_KOSAIHI;
     const kosaihiCard = (dataset, url) => {
-      const years = dataset.fiscalYears.map(year => Number(year.id.slice(1))).filter(Boolean);
       const total = dataset.fiscalYears.flatMap(year => year.periods).reduce((sum, period) => sum + period.count, 0);
-      const span = years.length ? `（令和${Math.min(...years)}〜${Math.max(...years)}年度）` : "";
+      // fiscalYears は新しい順。年度名（令和8年度・平成23年度）から幅を作り、元号をまたぐときは両端に元号を書く
+      const labels = dataset.fiscalYears.map(year => /^(令和|平成)(元|\d+)年度$/.exec(year.label)).filter(Boolean);
+      const [newest, oldest] = [labels[0], labels[labels.length - 1]];
+      const span = !labels.length ? "" : newest === oldest ? `（${newest[0]}）`
+        : oldest[1] === newest[1] ? `（${oldest[1]}${oldest[2]}〜${newest[2]}年度）` : `（${oldest[1]}${oldest[2]}〜${newest[1]}${newest[2]}年度）`;
       return [dataset.title || "", total, url, "支出件数" + span, null, dataset.checkedAt];
     };
     const cards = [

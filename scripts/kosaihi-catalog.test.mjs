@@ -93,7 +93,8 @@ test("データ収録状況に、区長交際費と議長交際費を支出件�
   assert.ok(kucho.includes(data.kucho.checkedAt));
   assert.match(gicho, /<a href="gicho-kosaihi\.html">議長交際費<\/a>/);
   assert.ok(gicho.includes(`収録数 ${total(data.gicho).toLocaleString("ja-JP")}<`));
-  assert.match(gicho, /支出件数（令和4〜8年度）/);
+  // 元号をまたぐときは両端に元号を書く（平成30年度〜令和2年度は未収録）
+  assert.match(gicho, /支出件数（平成23〜令和8年度）/);
 });
 
 test("交際費のデータが空でも収録状況ページは描画できる", async () => {
