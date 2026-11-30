@@ -243,12 +243,12 @@
     // 委員会での報告（素案・パブコメ結果・策定）。照合データを読めなかったときは欄ごと出さない
     const reports = council ? (council[item.id] || []).map(entry =>
       `${esc(jaDate(entry.date))} ${esc(entry.committee)}：${link(entry.title, entry.url)}`) : null;
-    const councilSection = reports === null ? "" : `<h4>委員会での報告</h4>${list(reports, "対応する委員会の議題は見つかっていません")}
+    const councilSection = reports === null ? "" : `<p class="label-heading">委員会での報告</p>${list(reports, "対応する委員会の議題は見つかっていません")}
         <p class="civic-note">件名と時期から自動で照合しています。リンク先は会議録のうち、その議題の質疑の始まりです（全文が未掲載の回は会議ページ）。</p>`;
     // この計画を根拠・目的に挙げる事業（事務事業評価シート）。照合データを読めなかったときは欄ごと出さない
     const projects = jigyo ? (jigyo[item.id] || []).map(entry =>
       `${link(entry.name, "jigyo.html?id=" + encodeURIComponent(entry.id))}（${esc(entry.section)}・評価シートの${esc(entry.field)}に記載／${esc(entry.years.join("・"))}評価）`) : null;
-    const jigyoSection = projects === null ? "" : `<h4>この計画を挙げている事業</h4>${list(projects, "事務事業評価シートに、この計画名を挙げた事業は見つかっていません")}`;
+    const jigyoSection = projects === null ? "" : `<p class="label-heading">この計画を挙げている事業</p>${list(projects, "事務事業評価シートに、この計画名を挙げた事業は見つかっていません")}`;
     return `<article class="civic-result-row" id="pc-${esc(item.id)}">
       <h3>${link(item.title, item.url)}</h3>
       <p><span class="civic-result-row__result">${esc(state.label)}</span><br><span class="civic-note">${esc(period)}</span></p>
@@ -261,7 +261,7 @@
           ["結果の公表", esc(state.key === "result" ? "公表済み" : item.resultPlanned ? item.resultPlanned + "の予定" : "")],
           ["担当課", esc(item.department)]
         ])}
-        <h4>区が公表した資料</h4>${list(docs, "資料の掲載はありません")}
+        <p class="label-heading">区が公表した資料</p>${list(docs, "資料の掲載はありません")}
         ${councilSection}
         ${jigyoSection}
         <p>${link("品川区の案件ページ", item.url)}</p></details></div></article>`;

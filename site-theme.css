@@ -353,8 +353,8 @@ html[data-color-theme="public-blue"]:not([data-contrast="high"]) {
 }
 
 html[data-color-theme="public-blue"]:not([data-contrast="high"]) :is(
-  h1, .about h2, .year-heading h2, .info-section h3, .origin h4,
-  .committee-topic h4, .committee-fulltext h4
+  h1, .about h2, .year-heading h2, .info-section h3, .origin .label-heading,
+  .committee-topic :is(h3, h4), .committee-fulltext h4
 ) {
   color: var(--c-ink);
 }

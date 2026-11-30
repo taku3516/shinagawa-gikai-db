@@ -19,12 +19,7 @@
   <style>
     /* 配色はサイト共通の site-theme.css（デジタル庁デザインシステム準拠）で
        一元管理している。ここで :root を再定義すると上書きしてしまうので置かない */
-    .warn {
-      max-width: 900px; margin-top: 18px; padding: 14px 16px;
-      border: 1px solid var(--c-fiscal-border); border-left: 4px solid var(--c-main);
-      border-radius: 3px; background: var(--c-fiscal-bg); font-size: calc(14px * var(--fs)); line-height: 1.8;
-    }
-    .warn strong { color: var(--c-fiscal); }
+    .notice strong { color: var(--c-fiscal); }
     /* 年度切り替えプルダウン */
     .fy-select-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 24px; }
     .fy-select-row label { color: var(--c-ink-soft); font-size: calc(14px * var(--fs)); font-weight: 700; white-space: nowrap; }
@@ -37,7 +32,7 @@
       padding: 16px 0 0; scroll-margin-top: 16px;
     }
     .fy-head { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: baseline; margin-bottom: 4px; }
-    .fy-card h2 { margin: 0; font-size: calc(24px * var(--fs)); }
+    .fy-card h2 { margin: 0; }
     .fy-period { color: var(--c-ink-soft); font-size: calc(13px * var(--fs)); font-weight: 700; }
     .fy-status {
       display: inline-flex; border-radius: 3px; background: var(--c-fiscal-bg);
@@ -66,7 +61,7 @@
     .plain { color: var(--c-ink-soft); }
     .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
     .col-box { border: 1px solid var(--c-rule); border-radius: 3px; background: var(--c-surface-sub); padding: 12px 14px; }
-    .col-box h4 { margin: 0 0 8px; font-size: calc(13px * var(--fs)); color: var(--c-ink-soft); }
+    .col-box .label-heading { margin: 0 0 8px; font-size: calc(13px * var(--fs)); color: var(--c-ink-soft); }
     .col-box ul { margin: 0; padding-left: 18px; font-size: calc(13px * var(--fs)); line-height: 2; }
     .status-note { color: var(--c-ink-soft); font-size: calc(14px * var(--fs)); line-height: 1.8; margin: 6px 0 0; }
     @media (max-width: 700px) {
@@ -81,12 +76,12 @@
         <p class="breadcrumb"><a href="index.html">← 品川区議会DB トップへ</a></p>
         <h1>品川区の予算・決算</h1>
         <p class="lead">品川区のお金の流れ（当初予算・補正予算・決算）を年度ごとにまとめ、それを審議した議会へのリンクとあわせて掲載しています。</p>
-        <div class="warn">
+        <div class="notice">
           <strong>「年」と「年度」は別物です。</strong>このページの情報は<strong>年度</strong>（4月〜翌年3月）単位です。
           議会のページは<strong>暦年</strong>（1月〜12月）単位のため、例えば「令和8年<strong>度</strong>予算」を審議したのは「令和8年<strong>第1回定例会</strong>（2026年2月〜3月）」、
           「令和6年<strong>度</strong>決算」を審査したのは「令和7年<strong>第3回定例会</strong>（2025年秋）」です。
         </div>
-        <div class="warn" style="border-left-color: var(--c-main); background: var(--c-main-pale); border-color: var(--c-border);">
+        <div class="notice">
           これは品川区が運営しているものではありません。金額・内容は品川区公式サイトからの転記です。正確な情報は必ず各リンク先の公式資料を確認してください。
         </div>
         <nav data-site-nav></nav>
@@ -108,9 +103,9 @@
         <div id="fy-root"></div>
       </div>
     </section>
-    <section class="container civic" id="fiscal-comparison" data-civic-page="fiscal" aria-label="お金の見える化"></section>
+    <section class="container civic" id="fiscal-comparison" data-civic-page="fiscal" aria-label="お金の見える化"><p class="site-loading" role="status">読み込み中です。</p></section>
   </main>
-  <footer><div class="container">品川区議会DB — 予算・決算の一次情報は品川区公式サイトです。</div></footer>
+  <footer><div class="container" data-site-footer>品川区議会DB — これは品川区が運営しているものではありません。正確な議決結果・日程・資料は必ず品川区議会公式サイトを確認してください。</div></footer>
 
   <script src="data/site.js"></script>
   <script src="site-nav.js"></script>
@@ -177,8 +172,8 @@
         <div>${iniLinks}</div>
         <h3>補正予算</h3>
         <div class="two-col">
-          <div class="col-box"><h4>公式の補正予算ページ</h4>${supOfficial}</div>
-          <div class="col-box"><h4>議会で審議された補正予算議案（当サイト内）</h4>${supCouncil}</div>
+          <div class="col-box"><p class="label-heading">公式の補正予算ページ</p>${supOfficial}</div>
+          <div class="col-box"><p class="label-heading">議会で審議された補正予算議案（当サイト内）</p>${supCouncil}</div>
         </div>
         <h3>決算</h3>
         <p class="status-note">${esc(fy.settlement.status)}</p>

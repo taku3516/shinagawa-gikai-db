@@ -24,11 +24,6 @@
       position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
       overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
     }
-    .notice {
-      margin-top: 20px; border: 1px solid var(--border); border-left: 4px solid var(--c-main);
-      border-radius: 3px; background: var(--c-surface-sub); padding: 12px 14px;
-      font-size: calc(13px * var(--fs)); line-height: 1.7;
-    }
     .controls-wrap {
       position: sticky; top: 0; z-index: 10; border-bottom: 1px solid var(--border);
       background: rgba(242, 242, 242, 0.94); box-shadow: 0 2px 6px rgba(26, 26, 26, .08);
@@ -48,7 +43,7 @@
 
     main { padding: 24px 0 56px; }
     .summary-row { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: baseline; justify-content: space-between; margin-bottom: 12px; }
-    .summary-row h2 { margin: 0; font-size: calc(19px * var(--fs)); }
+    .summary-row h2 { margin: 0; }
     .result-status { color: var(--soft); font-size: calc(13px * var(--fs)); }
 
     /* 推定の開催日を含めるかの切り替え */
@@ -134,7 +129,7 @@
 
     /* 購読の案内 */
     .subscribe { margin: 34px 0 0; border: 1px solid var(--border); border-radius: 3px; background: var(--card); padding: 18px 18px 6px; }
-    .subscribe h2 { margin: 0 0 6px; font-size: calc(17px * var(--fs)); }
+    .subscribe h2 { margin: 0 0 6px; }
     .subscribe p { margin: 0 0 14px; color: var(--ink); font-size: calc(13px * var(--fs)); line-height: 1.8; }
     .feed { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 8px 10px; align-items: center; margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--rule); }
     .feed:last-of-type { border-bottom: 0; }
@@ -148,7 +143,7 @@
     .steps { margin: 0 0 16px; padding-left: 1.4em; color: var(--ink); font-size: calc(13px * var(--fs)); line-height: 1.9; }
 
     .sources { margin-top: 34px; border-top: 1px solid var(--rule); padding-top: 18px; }
-    .sources h2 { margin: 0 0 10px; font-size: calc(16px * var(--fs)); }
+    .sources h2 { margin: 0 0 10px; }
     .source-line { margin: 0 0 7px; color: var(--ink); font-size: calc(13px * var(--fs)); line-height: 1.7; }
     .empty { border: 1px dashed var(--border); border-radius: 3px; padding: 30px 16px; color: var(--soft); text-align: center; }
 
@@ -176,7 +171,7 @@
 <body>
   <header class="hero">
     <div class="container">
-      <a class="back" href="index.html">← 品川区議会DB トップへ</a>
+      <p class="breadcrumb"><a href="index.html">← 品川区議会DB トップへ</a></p>
       <h1>イベントカレンダー</h1>
       <p class="lead">品川区の公式イベントカレンダー、区議会の委員会日程、しながわ観光協会、区内ニュースから催しを集めてひとつのカレンダーにまとめています。Googleカレンダーに購読登録すると、以後は自動で増えていきます。</p>
       <div class="notice">
@@ -261,7 +256,7 @@
     </section>
   </main>
 
-  <footer><div class="container">品川区議会DB — 開催日・内容は必ず各発信元のページで確認してください。</div></footer>
+  <footer><div class="container" data-site-footer>品川区議会DB — これは品川区が運営しているものではありません。正確な議決結果・日程・資料は必ず品川区議会公式サイトを確認してください。</div></footer>
 
   <script src="data/site.js"></script>
   <!-- site-nav.js より前に読む。別ドメインから配信された場合のリンク解決に使う。 -->

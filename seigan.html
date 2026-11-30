@@ -19,13 +19,8 @@
   <style>
     /* 配色はサイト共通の site-theme.css（デジタル庁デザインシステム準拠）で
        一元管理している。ここで :root を再定義すると上書きしてしまうので置かない */
-    .warn {
-      max-width: 900px; margin-top: 18px; padding: 14px 16px;
-      border: 1px solid var(--c-seigan-border); border-left: 4px solid var(--c-main);
-      border-radius: 3px; background: var(--c-seigan-bg); font-size: calc(14px * var(--fs)); line-height: 1.8;
-    }
-    .warn strong { color: var(--c-seigan); }
-    h2.section-title { margin: 0 0 14px; font-size: calc(20px * var(--fs)); border-left: 4px solid var(--c-main); padding-left: 12px; }
+    .notice strong { color: var(--c-seigan); }
+    h2.section-title { margin: 0 0 14px; }
     /* 制度の説明 */
     .about { border: 1px solid var(--c-border); border-radius: 3px; background: var(--c-card); padding: 20px; margin-bottom: 26px; }
     .about h3 { margin: 0 0 6px; font-size: calc(15px * var(--fs)); }
@@ -82,7 +77,7 @@
     /* 個別表示 */
     .detail { border: 1px solid var(--c-border); border-top: 4px solid var(--c-seigan); border-radius: 3px; background: var(--c-card); padding: 24px; }
     .detail__head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-    .detail h2 { margin: 10px 0 14px; font-size: calc(clamp(20px, 3.4vw, 28px) * var(--fs)); line-height: 1.5; }
+    .detail h2 { margin: 10px 0 14px; line-height: 1.5; }
     .detail h3 { margin: 26px 0 10px; font-size: calc(16px * var(--fs)); border-left: 4px solid var(--c-main); padding-left: 10px; }
     .facts { display: grid; grid-template-columns: 9em 1fr; gap: 8px 14px; margin: 0; }
     .facts dt { color: var(--c-seigan); font-size: calc(13px * var(--fs)); font-weight: 700; }
@@ -126,7 +121,7 @@
         <p class="lead">区民や団体から品川区議会に出された請願・陳情を、1件ずつ追えるようにまとめています。
           会議録ページでは定例会ごとの一覧として並んでいますが、ここでは同じ受理番号の案件をひとまとめにし、
           継続審査で定例会をまたいだ場合の経過と、委員会でどう審査されたかを1つのページで確認できます。</p>
-        <div class="warn">
+        <div class="notice">
           <strong>一次情報は品川区議会公式サイトです。</strong>
           正確な受理日・提出者・付託委員会・審査結果は、公式の
           <a href="https://gikai.city.shinagawa.tokyo.jp/katsudou/petition" target="_blank" rel="noopener">請願・陳情のページ</a>
@@ -142,7 +137,7 @@
       </div>
     </section>
   </main>
-  <footer><div class="container">品川区議会DB — 請願・陳情の一次情報は品川区議会公式サイトです。</div></footer>
+  <footer><div class="container" data-site-footer>品川区議会DB — これは品川区が運営しているものではありません。正確な議決結果・日程・資料は必ず品川区議会公式サイトを確認してください。</div></footer>
 
   <script src="data/site.js"></script>
   <script src="site-nav.js"></script>

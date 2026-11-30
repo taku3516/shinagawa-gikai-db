@@ -168,7 +168,7 @@
         <div class="civic-grid"><section class="civic-card"><h3>地域センター・町会</h3>
         ${areaRegions.map(region => [region, region.associations.filter(association => !town || association.areas.some(area => area.town === town))])
           .filter(([, associations]) => !town || associations.length)
-          .map(([region, associations]) => `<h4>${link(region.name, region.sourceUrl)}</h4>${list(associations.map(association => esc(association.name)))}`).join("")}</section>
+          .map(([region, associations]) => `<p class="label-heading">${link(region.name, region.sourceUrl)}</p>${list(associations.map(association => esc(association.name)))}`).join("")}</section>
         <section class="civic-card"><h3>史跡・文化財</h3>${list(historical.map(item => esc(item.name) + (item.address ? "（" + esc(item.address) + "）" : "")))}<p>${link("歴史マップで探す", "rekishi-map.html")}</p></section>
         <section class="civic-card"><h3>地域ニュース（収録地名で照合）</h3>${list(articles.slice(0, 15).map(item => link(item.title, item.url)), "該当する収録ニュースはありません。")}<p>${link("区のニュース一覧", "https://shinagawakugiakidb.firebaseapp.com/news.html")}</p></section>
         <section class="civic-card"><h3>催し（件名・会場の地名による候補）</h3>${list(upcoming.slice(0, 15).map(item => link(item.title, item.url)), "該当する収録イベントはありません。")}<p>${link("カレンダーで探す", "events.html")}</p></section>

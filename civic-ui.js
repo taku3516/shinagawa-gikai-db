@@ -20,9 +20,66 @@
     return list(links.map(item => `${link(item.label, item.url)}${item.locator ? "（" + esc(item.locator) + "）" : ""}`), "関連資料未登録");
   }
 
+  // これより長い箇条書きは、先頭だけ見せて残りを畳む（カードが縦に伸び続けないように）
+  const LIST_VISIBLE = 20;
+
   /** @param {string[]} items @param {string} [empty] @returns {string} */
   function list(items, empty = missing) {
-    return items.length ? "<ul>" + items.map(item => "<li>" + item + "</li>").join("") + "</ul>" : `<p class="civic-note">${esc(empty)}</p>`;
+    if (!items.length) return `<p class="civic-note">${esc(empty)}</p>`;
+    const toList = part => "<ul>" + part.map(item => "<li>" + item + "</li>").join("") + "</ul>";
+    if (items.length <= LIST_VISIBLE) return toList(items);
+    const rest = items.slice(LIST_VISIBLE);
+    return toList(items.slice(0, LIST_VISIBLE))
+      + `<details class="site-more"><summary>もっと見る（残り${rest.length}件）</summary>${toList(rest)}</details>`;
+  }
+
+  /**
+   * 絞り込みの要約。空の値（「すべて」）は省き、選んだ条件だけを「名前: 値」で並べる。
+   * @param {Array<{label: string, value: string, text: string}>} fields
+   * @returns {string}
+   */
+  function filterSummary(fields) {
+    const chosen = fields.filter(field => String(field.value ?? "").trim() !== "");
+    return chosen.length ? chosen.map(field => `${field.label}: ${field.text}`).join("／") : "条件なし";
+  }
+
+  /** @param {HTMLFormElement} form @returns {Array<{label: string, value: string, text: string}>} フォームの今の条件 */
+  function readFilters(form) {
+    return [...form.querySelectorAll("label")].map(label => {
+      const control = label.querySelector("select, input");
+      if (!control) return null;
+      const name = [...label.childNodes].filter(node => node.nodeType === 3).map(node => node.textContent).join("").trim();
+      const text = control.tagName === "SELECT" ? control.selectedOptions[0]?.textContent || "" : control.value;
+      return { label: name, value: control.value, text };
+    }).filter(Boolean);
+  }
+
+  // 入力欄がこれ以上ある絞り込みは、スマートフォンでは畳む（本文が最初の画面に入るように）
+  const COLLAPSE_FIELDS = 4;
+  const narrow = typeof window.matchMedia === "function" ? window.matchMedia("(max-width: 640px)") : null;
+
+  /**
+   * 絞り込みフォームを <details> で包む。スマートフォンでは閉じた状態で始め、
+   * 見出しに選択中の条件を要約する。パソコンでは開いたまま、見出しも出さない（CSS）。
+   * フォーム要素は作り直さずに移すだけなので、各ページの change・submit の処理はそのまま動く。
+   * @param {ParentNode} root @returns {void}
+   */
+  function collapseFilters(root) {
+    for (const form of root.querySelectorAll("form.civic-controls")) {
+      if (form.closest(".filter-panel") || form.querySelectorAll("select, input").length < COLLAPSE_FIELDS) continue;
+      const panel = document.createElement("details");
+      panel.className = "filter-panel";
+      panel.open = !narrow?.matches;
+      const summary = document.createElement("summary");
+      const update = () => { summary.textContent = `絞り込み（${filterSummary(readFilters(form))}）`; };
+      form.before(panel);
+      panel.append(summary, form);
+      update();
+      form.addEventListener("change", update);
+      form.addEventListener("input", update);
+      // 画面幅が変わったら（端末の回転など）、パソコン幅では必ず開く
+      narrow?.addEventListener?.("change", event => { if (!event.matches) panel.open = true; });
+    }
   }
 
   /** @param {Array<[string,string]>} entries @returns {string} */
@@ -80,5 +137,5 @@
     element.innerHTML = `<p role="alert">${esc(error.message || error)} 再読み込みしてお試しください。</p>`;
   }
 
-  window.SHINAGAWA_CIVIC_UI = { esc, link, sources, list, terms, select, input, filters, matches, annotate, review, showError, missing };
+  window.SHINAGAWA_CIVIC_UI = { esc, link, sources, list, terms, select, input, filters, matches, annotate, review, showError, missing, filterSummary, collapseFilters };
 })();

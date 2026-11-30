@@ -19,10 +19,6 @@
     /* 配色はサイト共通の site-theme.css（デジタル庁デザインシステム準拠）で
        一元管理している。ここで :root を再定義すると上書きしてしまうので置かない */
     /* フォーカスリングは site-theme.css で全ページ共通に定義している */
-    .notice {
-      margin-top: 18px; padding: 14px 16px; border: 1px solid var(--c-border); border-left: 4px solid var(--c-main);
-      border-radius: 3px; background: var(--c-surface-sub); font-size: calc(13px * var(--fs)); line-height: 1.8;
-    }
     main > section { padding: 32px 0 52px; }
     .overview-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 24px; }
     .overview-card {
@@ -35,7 +31,7 @@
       margin-bottom: 24px; border: 1px solid var(--c-expense-border); border-left: 4px solid var(--c-main);
       border-radius: 3px; background: var(--c-expense-pale); padding: 16px;
     }
-    .rules h2 { margin: 0 0 8px; font-size: calc(18px * var(--fs)); }
+    .rules h2 { margin: 0 0 8px; }
     .rules p { margin: 0; color: var(--c-ink-soft); font-size: calc(13px * var(--fs)); line-height: 1.8; }
     .rule-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
     .controls {
@@ -45,7 +41,7 @@
     .status-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-bottom: 12px; color: var(--c-ink-soft); font-size: calc(13px * var(--fs)); }
     .year-card { margin-bottom: 20px; scroll-margin-top: 16px; }
     .year-heading { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: baseline; margin: 0 0 10px; }
-    .year-heading h2 { margin: 0; color: var(--c-main-dark); font-size: calc(25px * var(--fs)); }
+    .year-heading h2 { margin: 0; }
     .count-badge {
       display: inline-flex; border-radius: 999px; background: var(--c-main-pale); padding: 3px 10px;
       color: var(--c-main-dark); font-size: calc(12px * var(--fs)); font-weight: 700;
@@ -143,7 +139,7 @@
     </section>
   </main>
 
-  <footer><div class="container">品川区議会DB — 政務活動費の一次情報は品川区議会公式サイトです。</div></footer>
+  <footer><div class="container" data-site-footer>品川区議会DB — これは品川区が運営しているものではありません。正確な議決結果・日程・資料は必ず品川区議会公式サイトを確認してください。</div></footer>
 
   <script src="data/site.js"></script>
   <script src="site-nav.js"></script>

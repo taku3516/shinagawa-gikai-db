@@ -18,13 +18,8 @@
   <style>
     /* 配色はサイト共通の site-theme.css（デジタル庁デザインシステム準拠）で
        一元管理している。ここで :root を再定義すると上書きしてしまうので置かない */
-    .warn {
-      max-width: 900px; margin-top: 18px; padding: 14px 16px;
-      border: 1px solid var(--c-fiscal-border); border-left: 4px solid var(--c-main);
-      border-radius: 3px; background: var(--c-fiscal-bg); font-size: calc(14px * var(--fs)); line-height: 1.8;
-    }
-    .warn strong { color: var(--c-fiscal); }
-    h2.section-title { margin: 0 0 14px; font-size: calc(20px * var(--fs)); border-left: 4px solid var(--c-main); padding-left: 12px; }
+    .notice strong { color: var(--c-fiscal); }
+    h2.section-title { margin: 0 0 14px; }
     /* 制度の説明 */
     .about { border: 1px solid var(--c-border); border-radius: 3px; background: var(--c-card); padding: 20px; margin-bottom: 30px; }
     .about ul { margin: 0; padding-left: 20px; font-size: calc(14px * var(--fs)); line-height: 2; }
@@ -50,7 +45,7 @@
       border-radius: 3px; background: var(--c-card); padding: 22px; scroll-margin-top: 16px;
     }
     .fy-head { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: baseline; margin-bottom: 4px; }
-    .fy-card h2 { margin: 0; font-size: calc(24px * var(--fs)); }
+    .fy-card h2 { margin: 0; }
     .fy-status {
       display: inline-flex; border-radius: 3px; background: var(--c-fiscal-bg);
       border: 1px solid var(--c-fiscal-border); padding: 3px 10px;
@@ -74,7 +69,7 @@
     .plain { color: var(--c-ink-soft); }
     .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
     .col-box { border: 1px solid var(--c-rule); border-radius: 3px; background: var(--c-surface-sub); padding: 12px 14px; }
-    .col-box h4 { margin: 0 0 8px; font-size: calc(13px * var(--fs)); color: var(--c-ink-soft); }
+    .col-box .label-heading { margin: 0 0 8px; font-size: calc(13px * var(--fs)); color: var(--c-ink-soft); }
     .status-note { color: var(--c-ink-soft); font-size: calc(14px * var(--fs)); line-height: 1.8; margin: 6px 0 0; }
     /* 評価結果の集計（事業ごとの記録から）。A〜Dの色はサイト共通の --c-a〜--c-d を使い、
        色だけに頼らないよう凡例と表に件数を文字でも出す */
@@ -121,11 +116,11 @@
         <p class="breadcrumb"><a href="index.html">← 品川区議会DB トップへ</a></p>
         <h1>品川区の事務事業評価</h1>
         <p class="lead">品川区が区の事業を自ら点検している「事務事業評価」の結果を、年度ごとにまとめています。外部の委員による政策評価の資料もあわせて載せています。どの事業を拡大・継続・改善・廃止と判断したかが分かる公式資料への入口です。</p>
-        <div class="warn">
+        <div class="notice">
           <strong>「年」と「年度」は別物です。</strong>このページの情報は<strong>年度</strong>（4月〜翌年3月）単位です。
           また、評価は<strong>前年度の予算事務事業</strong>を対象に行われます（例：令和7年度の評価は令和6年度予算の事務事業が対象）。
         </div>
-        <div class="warn" style="border-left-color: var(--c-main); background: var(--c-main-pale); border-color: var(--c-border);">
+        <div class="notice">
           これは品川区が運営しているものではありません。評価結果は品川区公式サイトのPDF等で公開されています。正確な情報は必ず各リンク先の公式資料を確認してください。
         </div>
         <nav data-site-nav></nav>
@@ -150,7 +145,7 @@
     </section>
     <p class="container"><a href="jigyo.html">事業ごとの記録で各事業の評価シートを見る</a></p>
   </main>
-  <footer><div class="container">品川区議会DB — 事務事業評価の一次情報は品川区公式サイトです。</div></footer>
+  <footer><div class="container" data-site-footer>品川区議会DB — これは品川区が運営しているものではありません。正確な議決結果・日程・資料は必ず品川区議会公式サイトを確認してください。</div></footer>
 
   <script src="data/site.js"></script>
   <script src="site-nav.js"></script>
