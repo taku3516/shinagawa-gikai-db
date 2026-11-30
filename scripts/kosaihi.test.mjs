@@ -39,6 +39,11 @@ test("交際費のデータは同じ書式で、公式ページと単位を持�
     assert.ok(Array.isArray(dataset.fiscalYears));
     for (const year of dataset.fiscalYears) {
       for (const period of year.periods) {
+        // 公式の表の誤りを裏付けのある値に直した期間（区長交際費の平成31年1月）は、表の値を残す
+        if (period.discrepancy?.tableAmount !== undefined) {
+          assert.notEqual(period.discrepancy.tableAmount, period.amount, period.id);
+          assert.ok(period.discrepancy.note, period.id);
+        }
         // 1件ずつの明細（区長交際費）がある期間は、明細の件数・合計が期間の件数・金額と一致する
         if (period.items) {
           assert.equal(period.items.length, period.count, period.id);
@@ -51,7 +56,7 @@ test("交際費のデータは同じ書式で、公式ページと単位を持�
         assert.equal(period.breakdown.reduce((sum, row) => sum + row.count, 0), period.count, period.id);
         // 公式の表そのものが合わない期間（平成29年度7〜9月）は、合計行を period.amount に、区分の和を discrepancy に持つ
         const breakdownAmount = period.breakdown.reduce((sum, row) => sum + row.amount, 0);
-        if (period.discrepancy) {
+        if (period.discrepancy?.breakdownAmount !== undefined) {
           assert.equal(breakdownAmount, period.discrepancy.breakdownAmount, period.id);
           assert.notEqual(breakdownAmount, period.amount, period.id);
           assert.ok(period.discrepancy.note, period.id);
@@ -158,14 +163,15 @@ test("収録していない年度があれば、その年度を書き添える",
   const { SHINAGAWA_KOSAIHI: data, SHINAGAWA_KOSAIHI_VIEW: view } = loadKosaihi();
   const year = (id, label) => ({ id, label, complete: true, periods: [] });
   const html = view.renderYears({ ...data.gicho, fiscalYears: [year("r04", "令和4年度"), year("r03", "令和3年度"), year("h29", "平成29年度"), year("h28", "平成28年度")] });
-  assert.match(html, /平成30年度・令和元年度・令和2年度は収録していません/);
+  assert.match(html, /平成30年度・令和元年度・令和2年度は収録していません（公式サイトにも Web Archive の保存版にも、年度全体を確かめられるページが残っていません）/);
   assert.doesNotMatch(view.renderYears({ ...data.gicho, fiscalYears: [year("r04", "令和4年度"), year("r03", "令和3年度")] }), /収録していません/);
 });
 
-test("区長交際費は公式公開分の令和5〜8年度を月ごとに持ち、月ごとの明細PDFへ案内する", () => {
+test("区長交際費は平成29〜令和8年度（令和4年度を除く）を月ごとに持ち、月ごとの明細へ案内する", () => {
   const { SHINAGAWA_KOSAIHI: data } = loadKosaihi();
   const years = data.kucho.fiscalYears;
-  assert.deepEqual(Array.from(years, year => year.id), ["r08", "r07", "r06", "r05"]);
+  // 令和5〜8年度は区サイト、平成29年度〜令和3年度は旧区サイトの保存版。令和4年度は保存版が年度の途中までで載せない
+  assert.deepEqual(Array.from(years, year => year.id), ["r08", "r07", "r06", "r05", "r03", "r02", "r01", "h30", "h29"]);
   // 明細PDFに区分の欄は無い。区分は作らない
   assert.equal(data.kucho.categories.length, 0);
   for (const year of years) {
@@ -175,9 +181,13 @@ test("区長交際費は公式公開分の令和5〜8年度を月ごとに持ち
     assert.deepEqual(order, [...order].sort((a, b) => a - b), year.id);
     assert.equal(year.complete, months.includes(3), year.id);
     for (const period of year.periods) {
-      // 支出のある月だけ明細PDFがある
+      // 支出のある月だけ明細がある。区サイトの年度は明細PDF、旧区サイトの年度は明細PDFか月ごとのページの保存版
       assert.equal(Boolean(period.document), period.count > 0, period.id);
-      if (period.document) assert.match(period.document.url, /^https:\/\/www\.city\.shinagawa\.tokyo\.jp\/_res\/.+\.pdf$/);
+      if (period.document && !year.archive) assert.match(period.document.url, /^https:\/\/www\.city\.shinagawa\.tokyo\.jp\/_res\/.+\.pdf$/);
+      if (period.document && year.archive) {
+        assert.match(period.document.url, /^https:\/\/web\.archive\.org\/web\/\d{14}\/https:\/\/www\.city\.shinagawa\.tokyo\.jp\/(ct\/pdf\/.+\.pdf|PC\/.+\/hpg\d+\.html)$/);
+        assert.match(period.document.label, /保存版/);
+      }
     }
   }
   // 令和8年1月は公式の月別表で53件・488,500円

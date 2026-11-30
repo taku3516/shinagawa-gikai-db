@@ -89,7 +89,7 @@ test("データ収録状況に、区長交際費と議長交際費を支出件�
   const total = dataset => dataset.fiscalYears.flatMap(year => year.periods).reduce((sum, period) => sum + period.count, 0);
   assert.match(kucho, /<a href="kucho-kosaihi\.html">区長交際費<\/a>/);
   assert.ok(kucho.includes(`収録数 ${total(data.kucho).toLocaleString("ja-JP")}<`));
-  assert.match(kucho, /支出件数（令和5〜8年度）/);
+  assert.match(kucho, /支出件数（平成29〜令和8年度）/);
   assert.ok(kucho.includes(data.kucho.checkedAt));
   assert.match(gicho, /<a href="gicho-kosaihi\.html">議長交際費<\/a>/);
   assert.ok(gicho.includes(`収録数 ${total(data.gicho).toLocaleString("ja-JP")}<`));

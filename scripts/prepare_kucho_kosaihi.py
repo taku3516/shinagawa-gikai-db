@@ -10,6 +10,11 @@
 
 明細PDFに区分の欄は無いので、区分は作らない。
 明細の件数・金額の和が、PDFの合計行と年度ページの月別表の両方と合わなければ止める。
+
+平成29年度〜令和3年度は、旧区サイト（2026年10月のリニューアルで消え、転送も無い）の年度ページと
+明細PDFを Web Archive の保存版から読む（OLD_YEARS）。明細PDFの保存版が無い7か月は、旧区サイトの
+月ごとのページ（日・件名・金額の表）の保存版から読む（OLD_MONTH_PAGES）。どちらも月別表と照合する。
+令和4年度は年度ページの保存版が年度の途中のものしか無いため載せない（docs/historical-data-roadmap.md）。
 """
 
 from __future__ import annotations
@@ -53,6 +58,19 @@ TRANSCRIBED = {
 }
 
 
+# 旧区サイトの年度ページ・月ごとのページの所在（URLと保存版の日時）は kucho_kosaihi_archive.py にある
+from kucho_kosaihi_archive import OLD_MONTH_PAGES, OLD_SITE, OLD_YEARS  # noqa: E402,F401
+
+ERAS = {"令和": ("r", 2018), "平成": ("h", 1988)}
+# 旧区サイトの年度ページの月別表の誤り。別々の資料2つで裏付けを取った値に直し、表の値を discrepancy に残す
+YEAR_TABLE_ERRORS = {
+    # 明細PDF（heisei30_9.pdf の明細の和と合計行）と、旧区サイトの月ごとのページ（平成31年2月5日更新）は
+    # どちらも86件・671,000円。年度ページの月別表だけが971,000円
+    "h30-01": {"table": 971000, "corrected": 671000,
+               "note": "年度ページの月別表は971,000円としていますが、明細PDF（明細の和と合計行）と"
+                       "旧区サイトの月ごとのページはどちらも671,000円です。671,000円で載せています。"},
+}
+
 # 年度ページの「お問い合わせ」に載っている担当。ページから消えたら止めて、ここを直す
 CONTACT = "総務課 秘書担当"
 
@@ -89,6 +107,11 @@ def guide(checked_at: str) -> list[dict]:
         {"heading": "書き写した月",
          "text": f"{transcribed}の明細PDFは文字を取り出せないため、PDFを画像として見て書き写しました。"
                  "件数・金額が公式の月別表と一致することを確かめています。"},
+        {"heading": "過去の年度",
+         "text": "平成29年度〜令和3年度は、2026年10月のリニューアルで消えた旧区サイトの年度ページと明細PDFを、"
+                 "Web Archive の保存版から載せています。明細PDFの保存版が無い月は、旧区サイトの月ごとのページの保存版から載せ、"
+                 "どちらも件数・金額が年度ページの月別表と一致することを確かめています。"
+                 "令和4年度は、年度ページの保存版が年度の途中のものしか無いため載せていません。"},
         {"heading": "問い合わせ先",
          "text": f"品川区 {CONTACT}（品川区の区長交際費のページに記載）"},
     ]
@@ -148,6 +171,92 @@ def parse_year_page(page: str, url: str) -> dict:
         raise ValueError(f"{year_id}: 月別の表に無い月の明細PDFがあります: {sorted(pdfs)}")
     months.sort(key=lambda month: fiscal_order(month["id"]))
     return {"id": year_id, "label": f"令和{fiscal}年度", "url": url, "months": months}
+
+
+def era_year(era: str, year: str) -> int:
+    """「令和」「元」などを西暦にする。"""
+    return ERAS[era][1] + (1 if year == "元" else int(year))
+
+
+def parse_old_year_page(page: str, url: str) -> dict:
+    """旧区サイトの年度ページから、年度と月ごとの件数・金額・明細PDFのURLを読む。
+
+    年の欄は年が変わる行にだけ書かれ、ほかの行は空か省かれている。件数には &nbsp; が混じる。
+    """
+    title = unicodedata.normalize("NFKC", text(re.search(r"<title>(.*?)</title>", page, re.S).group(1)))
+    match = re.search(r"(令和|平成)(元|\d+)年度", title)
+    if not match:
+        raise ValueError(f"年度が読めません: {title}")
+    prefix, _ = ERAS[match.group(1)]
+    fiscal_number = 1 if match.group(2) == "元" else int(match.group(2))
+    fiscal = era_year(match.group(1), match.group(2))
+    year_id = f"{prefix}{fiscal_number:02d}"
+    label = f"{match.group(1)}{'元' if fiscal_number == 1 else fiscal_number}年度"
+
+    pdfs: dict[tuple[int, int], str] = {}
+    for href, link in re.findall(r'<a[^>]+href="([^"]+\.pdf)"[^>]*>(.*?)</a>', page, re.S):
+        found = re.search(r"(令和|平成)(元|\d+)年(\d+)月分", unicodedata.normalize("NFKC", text(link)))
+        if found:
+            pdfs[(era_year(found.group(1), found.group(2)), int(found.group(3)))] = urljoin(url, href)
+
+    table = re.search(r"<table.*?</table>", page, re.S)
+    if not table:
+        raise ValueError(f"{year_id}: 月別の表がありません")
+    months, calendar_year = [], None
+    for cells in re.findall(r"<tr[^>]*>(.*?)</tr>", table.group(0), re.S):
+        values = [re.sub(r"\s", "", unicodedata.normalize("NFKC", text(cell))) for cell in re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>", cells, re.S)]
+        if not values or values[-1].startswith("金額"):
+            continue
+        if len(values) == 4:
+            found = re.fullmatch(r"(令和|平成)(元|\d+)年", values[0])
+            if found:
+                calendar_year = era_year(found.group(1), found.group(2))
+            elif values[0]:
+                raise ValueError(f"{year_id}: 年の欄を読めません: {values}")
+            values = values[1:]
+        month_match = re.fullmatch(r"(\d+)月", values[0]) if len(values) == 3 else None
+        if not month_match or calendar_year is None:
+            raise ValueError(f"{year_id}: 月別の表の行を読めません: {values}")
+        month = int(month_match.group(1))
+        if (calendar_year if month >= 4 else calendar_year - 1) != fiscal:
+            raise ValueError(f"{year_id}: 年度の外の月があります: {calendar_year}年{month}月")
+        months.append({"id": f"{year_id}-{month:02d}", "label": f"{month}月", "count": number(values[1]),
+                       "amount": number(values[2]), "pdf": pdfs.pop((calendar_year, month), None)})
+    if pdfs:
+        raise ValueError(f"{year_id}: 月別の表に無い月の明細PDFがあります: {sorted(pdfs)}")
+    months.sort(key=lambda month: fiscal_order(month["id"]))
+    return {"id": year_id, "label": label, "url": url, "months": months}
+
+
+def correct_year_table(month: dict) -> None:
+    """年度ページの月別表の既知の誤りを直し、表の値を discrepancy に残す。"""
+    error = YEAR_TABLE_ERRORS.get(month["id"])
+    if not error:
+        return
+    if month["amount"] != error["table"]:
+        raise ValueError(f"{month['id']}: 月別表が {month['amount']} 円になっています。YEAR_TABLE_ERRORS を見直してください")
+    month["amount"] = error["corrected"]
+    month["discrepancy"] = {"tableAmount": error["table"], "note": error["note"]}
+
+
+def parse_month_page(page: str) -> tuple[list[dict], tuple[int, int] | None]:
+    """旧区サイトの月ごとのページ（月・日・件名・金額の表）から (明細, 合計行の (件数, 金額)) を返す。"""
+    table = re.search(r"<table.*?</table>", page, re.S)
+    if not table:
+        raise ValueError("月ごとのページに表がありません")
+    items: list[dict] = []
+    total = None
+    for cells in re.findall(r"<tr[^>]*>(.*?)</tr>", table.group(0), re.S):
+        values = [unicodedata.normalize("NFKC", text(cell)) for cell in re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>", cells, re.S)]
+        if not values or values[0] == "月":
+            continue
+        if re.fullmatch(r"(合)?計", re.sub(r"\s", "", values[0])):
+            total = (len(items), number(values[-1]))
+            continue
+        if len(values) != 4 or not values[0].isdigit() or not values[1].isdigit():
+            raise ValueError(f"月ごとのページの行を読めません: {values}")
+        items.append({"day": int(values[1]), "title": values[2], "amount": number(values[3])})
+    return items, total
 
 
 def _column_text(glyphs: list[Glyph]) -> str:
@@ -281,6 +390,79 @@ def build_years(source: Source) -> list[dict]:
     return sorted(years, key=lambda year: year["id"], reverse=True)
 
 
+def wayback(snapshot: str, url: str, raw: bool = False) -> str:
+    """保存版のURL。raw なら Web Archive の書き換えを外した元のファイル。"""
+    return f"https://web.archive.org/web/{snapshot}{'id_' if raw else ''}/{url}"
+
+
+def fetch_archive(url: str) -> bytes:
+    """Web Archive から取る。接続を切られることがあるので、間を空けて数回試す。"""
+    last_error: Exception | None = None
+    for attempt in range(4):
+        time.sleep(WAIT_SECONDS)
+        try:
+            return fetch(url)
+        except (OSError, ValueError) as error:  # URLError・接続リセットなど
+            last_error = error
+            time.sleep(10 * (attempt + 1))
+    raise RuntimeError(f"取得できませんでした: {url} ({last_error})")
+
+
+def latest_snapshot(url: str) -> str | None:
+    """CDX で、正常（200）に保存された最新の日時を引く。"""
+    rows = fetch_archive("https://web.archive.org/cdx/search/cdx?output=txt&fl=timestamp,statuscode&url="
+                         + url.split("://", 1)[1]).decode("utf-8")
+    stamps = [row.split()[0] for row in rows.splitlines() if row.split()[1:] == ["200"]]
+    return max(stamps) if stamps else None
+
+
+def calendar_month(period_id: str) -> tuple[int, int]:
+    """期間ID（h29-01 など）を暦の (西暦, 月) にする。"""
+    prefix, number, month = period_id[0], int(period_id[1:3]), int(period_id[-2:])
+    base = {"r": 2018, "h": 1988}[prefix] + number
+    return (base + (1 if month < 4 else 0), month)
+
+
+def build_old_years() -> list[dict]:
+    """旧区サイトの年度ページ・明細PDF・月ごとのページを Web Archive の保存版から読む。"""
+    years = []
+    for year_id, url, snapshot in OLD_YEARS:
+        year = parse_old_year_page(fetch_archive(wayback(snapshot, url, raw=True)).decode("utf-8"), url)
+        if year["id"] != year_id:
+            raise ValueError(f"{url}: 年度が {year['id']} です（{year_id} のはず）")
+        periods = []
+        for month in year["months"]:
+            correct_year_table(month)
+            period = {key: month[key] for key in ("id", "label", "count", "amount", "discrepancy") if key in month}
+            if month["count"]:
+                pdf_snapshot = latest_snapshot(month["pdf"]) if month["pdf"] else None
+                if pdf_snapshot:
+                    items, total = parse_detail_pdf(fetch_archive(wayback(pdf_snapshot, month["pdf"], raw=True)))
+                    document = {"label": f"{month['label']}分の明細（PDF・保存版）", "url": wayback(pdf_snapshot, month["pdf"])}
+                elif month["id"] in OLD_MONTH_PAGES:
+                    page_url, page_snapshot = OLD_MONTH_PAGES[month["id"]]
+                    page = fetch_archive(wayback(page_snapshot, page_url, raw=True)).decode("utf-8")
+                    heading = re.search(r"(令和|平成)(元|\d+)年(\d+)月分",
+                                        unicodedata.normalize("NFKC", text(page[page.find('id="contents-detail"'):][:3000])))
+                    if not heading or (era_year(heading.group(1), heading.group(2)), int(heading.group(3))) != calendar_month(month["id"]):
+                        raise ValueError(f"{month['id']}: 月ごとのページの見出しが別の月です: {heading and heading.group(0)}")
+                    items, total = parse_month_page(page)
+                    document = {"label": f"{month['label']}分の明細（旧区サイトのページ・保存版）", "url": wayback(page_snapshot, page_url)}
+                else:
+                    raise ValueError(f"{month['id']}: 明細PDFの保存版も月ごとのページも見つかりません")
+                verify_month(month, items, total)
+                period["document"] = document
+                period["items"] = items
+            periods.append(period)
+        years.append({"id": year["id"], "label": year["label"],
+                      "complete": any(period["id"].endswith("-03") for period in periods),
+                      "sourceUrl": wayback(snapshot, url),
+                      "archive": {"original": url, "capturedAt": f"{snapshot[:4]}-{snapshot[4:6]}-{snapshot[6:8]}"},
+                      "periods": periods})
+        print(f"{year['id']}: {sum(len(p.get('items', [])) for p in periods)}件", file=sys.stderr)
+    return years
+
+
 def render(years: list[dict], checked_at: str) -> str:
     dataset = {
         "id": "kucho",
@@ -310,7 +492,9 @@ def main() -> int:
     parser.add_argument("--from-dir", type=Path, help="保存済みの index.html・年度ページ（1005166.html など）・pdf/ のフォルダ")
     parser.add_argument("--checked-at", default=date.today().isoformat())
     args = parser.parse_args()
-    years = build_years(Source(args.from_dir))
+    years = build_years(Source(args.from_dir)) + build_old_years()
+    # 令和（r）を平成（h）より前に、同じ元号の中は新しい順に並べる
+    years.sort(key=lambda year: (year["id"][0] == "r", year["id"]), reverse=True)
     OUTPUT.write_text(render(years, args.checked_at), encoding="utf-8")
     items = sum(len(period.get("items", [])) for year in years for period in year["periods"])
     print(f"{OUTPUT.relative_to(ROOT)}: {len(years)}年度・{items}件の明細を書き出しました")
