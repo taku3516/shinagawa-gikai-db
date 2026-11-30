@@ -235,10 +235,15 @@ test("2025年分の政治資金報告書は団体ごとに公式PDFと掲載元�
   const { organizations, sources } = context.window.SHINAGAWA_SEIJISHIKIN;
   const reports = organizations.flatMap(org => (org.reports || []).filter(report => report.year === "2025年分"));
   assert.equal(organizations.length, 105);
-  assert.equal(reports.length, 96);
+  assert.equal(reports.length, 97);
   assert.equal(new Set(reports.map(report => report.url)).size, reports.length);
   const officialIndex = sources.latestTokyoReports.url + "/";
-  for (const report of reports) {
+  const yoshihira = organizations.find(org => org.id === "other-085");
+  assert.deepEqual(Array.from(yoshihira.reports, report => report.year), ["2025年分", "2024年分", "2023年分"]);
+  const [hyogoReport] = yoshihira.reports;
+  assert.equal(hyogoReport.url, "https://web.pref.hyogo.lg.jp/si01/senkyo/r7shuushihoukoku/documents/011593.pdf");
+  assert.equal(hyogoReport.sourceUrl, "https://web.pref.hyogo.lg.jp/si01/senkyo/r7shuushihoukoku/shikin_ya.html");
+  for (const report of reports.filter(report => report !== hyogoReport)) {
     assert.match(report.url, /^https:\/\/www\.senkyo\.metro\.tokyo\.lg\.jp\/documents\/d\/senkyo\//);
     assert.ok(report.sourceUrl.startsWith(officialIndex), report.url);
   }
