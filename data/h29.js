@@ -111,6 +111,82 @@ window.SHINAGAWA_DB.years["h29"] = {
       }
     },
     {
+      "id": "h29-1r",
+      "monthLabel": "5月",
+      "name": "平成29年第1回臨時会",
+      "type": "臨時会",
+      "summary": "5月26日に区税条例改正、正副議長選挙、監査委員の選任などを審議しました。",
+      "links": [
+        {
+          "type": "official",
+          "label": "公式の議案・請願・陳情一覧を見る",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h29_01r/h29_01t"
+        },
+        {
+          "type": "official",
+          "label": "各議員の賛否を見る",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/h29_01r.pdf#page=1"
+        },
+        {
+          "type": "minutes",
+          "label": "5月26日の本会議会議録を読む",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=752#one"
+        }
+      ],
+      "events": [
+        {
+          "date": "5月26日",
+          "title": "区税条例改正",
+          "description": "総務委員会の審査を経て、第38号議案を異議なく可決しました。",
+          "links": [
+            {
+              "type": "minutes",
+              "label": "5月26日の本会議会議録を読む",
+              "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=752#one"
+            }
+          ]
+        },
+        {
+          "date": "5月26日",
+          "title": "議長・副議長選挙",
+          "description": "大沢真一議長と浅野ひろゆき副議長の辞職を許可し、それぞれ単記無記名投票で後任を選びました。議長選挙は松澤利行議員37票、須貝行宏議員3票で松澤議員が当選。副議長選挙はこんの孝子議員が40票で当選しました。",
+          "links": [
+            {
+              "type": "minutes",
+              "label": "5月26日の本会議会議録を読む",
+              "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=752#one"
+            }
+          ]
+        },
+        {
+          "date": "5月26日",
+          "title": "監査委員の選任",
+          "description": "渡辺裕一議員と大倉たかひろ議員の選任に同意しました。各候補は本人の選任の採決で除斥されました。",
+          "links": [
+            {
+              "type": "minutes",
+              "label": "5月26日の本会議会議録を読む",
+              "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=752#one"
+            }
+          ]
+        },
+        {
+          "date": "5月26日",
+          "title": "特別委員会の設置と請願・陳情の付託",
+          "description": "行財政改革特別委員会とオリンピック・パラリンピック推進特別委員会の設置を異議なく決定。行財政改革特別委員会に請願9件・陳情2件を付託し、閉会中も審査を続けることを決定しました。",
+          "links": [
+            {
+              "type": "minutes",
+              "label": "5月26日の本会議会議録を読む",
+              "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=752#one"
+            }
+          ]
+        }
+      ],
+      "detailTitle": "平成29年第1回臨時会の詳細",
+      "detailLead": "議案3件と継続審査の請願・陳情11件を掲載しています。"
+    },
+    {
       "id": "h29-2t",
       "monthLabel": "6月〜7月",
       "name": "平成29年第2回定例会",
@@ -1161,6 +1237,105 @@ window.SHINAGAWA_DB.years["h29"] = {
           "type": "official",
           "label": "議案資料PDF",
           "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/h29_37.pdf"
+        }
+      ]
+    },
+    {
+      "meetingId": "h29-1r",
+      "number": "第38号議案",
+      "proposer": "区長提出",
+      "title": "品川区特別区税条例の一部を改正する条例",
+      "summary": "軽自動車税の軽減を受けた車両について、製作者などの不正で納付額が不足した場合の賦課徴収の特例を定めます。",
+      "tags": [
+        "条例議案"
+      ],
+      "result": "原案可決",
+      "links": [
+        {
+          "type": "official",
+          "label": "議案資料PDF",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/h29_38.pdf"
+        },
+        {
+          "type": "official",
+          "label": "公式の議案・請願・陳情一覧を見る",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h29_01r/h29_01t"
+        },
+        {
+          "type": "official",
+          "label": "各議員の賛否を見る",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/h29_01r.pdf#page=1"
+        },
+        {
+          "type": "minutes",
+          "label": "5月26日の本会議会議録を読む",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=752#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h29-1r",
+      "number": "第39号議案",
+      "proposer": "区長提出",
+      "title": "監査委員の選任同意について",
+      "summary": "渡辺裕一議員を監査委員に選任することに同意しました。",
+      "tags": [
+        "人事議案"
+      ],
+      "result": "原案可決",
+      "links": [
+        {
+          "type": "official",
+          "label": "議案資料PDF",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/h29_39.pdf"
+        },
+        {
+          "type": "official",
+          "label": "公式の議案・請願・陳情一覧を見る",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h29_01r/h29_01t"
+        },
+        {
+          "type": "official",
+          "label": "各議員の賛否を見る",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/h29_01r.pdf#page=1"
+        },
+        {
+          "type": "minutes",
+          "label": "5月26日の本会議会議録を読む",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=752#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h29-1r",
+      "number": "第40号議案",
+      "proposer": "区長提出",
+      "title": "監査委員の選任同意について",
+      "summary": "大倉たかひろ議員を監査委員に選任することに同意しました。",
+      "tags": [
+        "人事議案"
+      ],
+      "result": "原案可決",
+      "links": [
+        {
+          "type": "official",
+          "label": "議案資料PDF",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/h29_40.pdf"
+        },
+        {
+          "type": "official",
+          "label": "公式の議案・請願・陳情一覧を見る",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h29_01r/h29_01t"
+        },
+        {
+          "type": "official",
+          "label": "各議員の賛否を見る",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/h29_01r.pdf#page=1"
+        },
+        {
+          "type": "minutes",
+          "label": "5月26日の本会議会議録を読む",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=752#one"
         }
       ]
     },
@@ -2526,6 +2701,204 @@ window.SHINAGAWA_DB.years["h29"] = {
           "type": "official",
           "label": "公式資料を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h29_01/h29_01t"
+        }
+      ]
+    },
+    {
+      "meetingId": "h29-1r",
+      "number": "平成27年請願第14号",
+      "title": "羽田空港の増便計画による品川・八潮上空の飛行中止を求める請願",
+      "result": "継続審査",
+      "links": [
+        {
+          "type": "official",
+          "label": "公式の議案・請願・陳情一覧を見る",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h29_01r/h29_01t"
+        },
+        {
+          "type": "minutes",
+          "label": "5月26日の本会議会議録を読む",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=752#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h29-1r",
+      "number": "平成27年請願第15号",
+      "title": "大型旅客機が品川区上空を飛行することに反対するよう求める請願",
+      "result": "継続審査",
+      "links": [
+        {
+          "type": "official",
+          "label": "公式の議案・請願・陳情一覧を見る",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h29_01r/h29_01t"
+        },
+        {
+          "type": "minutes",
+          "label": "5月26日の本会議会議録を読む",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=752#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h29-1r",
+      "number": "平成27年請願第16号",
+      "title": "大気汚染と環境破壊を進める大型旅客機が品川区上空を飛行することに反対する請願",
+      "result": "継続審査",
+      "links": [
+        {
+          "type": "official",
+          "label": "公式の議案・請願・陳情一覧を見る",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h29_01r/h29_01t"
+        },
+        {
+          "type": "minutes",
+          "label": "5月26日の本会議会議録を読む",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=752#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h29-1r",
+      "number": "平成27年請願第19号",
+      "title": "羽田空港の増便により大型旅客機が品川区上空を飛行するルート案の撤回を求める請願",
+      "result": "継続審査",
+      "links": [
+        {
+          "type": "official",
+          "label": "公式の議案・請願・陳情一覧を見る",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h29_01r/h29_01t"
+        },
+        {
+          "type": "minutes",
+          "label": "5月26日の本会議会議録を読む",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=752#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h29-1r",
+      "number": "平成27年請願第20号",
+      "title": "羽田空港増便にともなう品川区上空への新飛行ルート設定に反対する請願",
+      "result": "継続審査",
+      "links": [
+        {
+          "type": "official",
+          "label": "公式の議案・請願・陳情一覧を見る",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h29_01r/h29_01t"
+        },
+        {
+          "type": "minutes",
+          "label": "5月26日の本会議会議録を読む",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=752#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h29-1r",
+      "number": "平成28年請願第7号",
+      "title": "羽田空港増便計画による「航空機の都心飛行、品川上空の低空飛行ルート計画」を強行しないよう求める請願",
+      "result": "継続審査",
+      "links": [
+        {
+          "type": "official",
+          "label": "公式の議案・請願・陳情一覧を見る",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h29_01r/h29_01t"
+        },
+        {
+          "type": "minutes",
+          "label": "5月26日の本会議会議録を読む",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=752#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h29-1r",
+      "number": "平成28年請願第8号",
+      "title": "住民の理解が得られない中、平成２９年度予算概算要求に、新ルート費用を入れないよう品川区として政府に求める請願",
+      "result": "継続審査",
+      "links": [
+        {
+          "type": "official",
+          "label": "公式の議案・請願・陳情一覧を見る",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h29_01r/h29_01t"
+        },
+        {
+          "type": "minutes",
+          "label": "5月26日の本会議会議録を読む",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=752#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h29-1r",
+      "number": "平成28年請願第18号",
+      "title": "国交省の羽田空港増便計画による「航空機の都心飛行、品川低空飛行ルート計画」の白紙撤回を求める請願",
+      "result": "継続審査",
+      "links": [
+        {
+          "type": "official",
+          "label": "公式の議案・請願・陳情一覧を見る",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h29_01r/h29_01t"
+        },
+        {
+          "type": "minutes",
+          "label": "5月26日の本会議会議録を読む",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=752#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h29-1r",
+      "number": "平成29年請願第4号",
+      "title": "羽田空港機能強化による品川区低空への新飛行ルートについて、品川区、都が独自に説明会を開くことに関する請願",
+      "result": "継続審査",
+      "links": [
+        {
+          "type": "official",
+          "label": "公式の議案・請願・陳情一覧を見る",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h29_01r/h29_01t"
+        },
+        {
+          "type": "minutes",
+          "label": "5月26日の本会議会議録を読む",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=752#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h29-1r",
+      "number": "平成28年陳情第11号",
+      "title": "国土交通省の首都圏空港機能強化による羽田空港増便の環境と住民の健康への影響について、品川区、東京都と国土交通省が調査・検証することを求める陳情",
+      "result": "継続審査",
+      "links": [
+        {
+          "type": "official",
+          "label": "公式の議案・請願・陳情一覧を見る",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h29_01r/h29_01t"
+        },
+        {
+          "type": "minutes",
+          "label": "5月26日の本会議会議録を読む",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=752#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h29-1r",
+      "number": "平成28年陳情第12号",
+      "title": "住民の不安を受け止めて環境影響評価の実施を求める陳情",
+      "result": "継続審査",
+      "links": [
+        {
+          "type": "official",
+          "label": "公式の議案・請願・陳情一覧を見る",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h29_01r/h29_01t"
+        },
+        {
+          "type": "minutes",
+          "label": "5月26日の本会議会議録を読む",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=752#one"
         }
       ]
     },

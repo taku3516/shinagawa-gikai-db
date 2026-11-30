@@ -355,7 +355,8 @@ def parse_page(page: Page, page_number: int, printed_labels: tuple[int, ...] = (
         text = unicodedata.normalize("NFKC", "".join(g.text for g in line))
         match = BILL_PATTERN.search(text)
         cy = statistics.mean(g.cy for g in line)
-        if text.startswith("※"):  # 欄外の注記（例:「※第31号議案…の議決後、議長選挙が行われ」）
+        # 平成29年第1回臨時会では議決後の議長交代を説明する欄外の※に文字対応表がない。
+        if text.startswith("※") or re.match(r"^\(cid:734\)第[0-9]+号議案の議決後", text):
             continue
         if match:
             label_lines.append((cy, f"第{int(match.group(1))}号議案", text))

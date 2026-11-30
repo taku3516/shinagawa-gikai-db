@@ -4,6 +4,7 @@
 
 | 資料 | 取り込んだ範囲 |
 | --- | --- |
+| [平成29年第1回臨時会の案件一覧](https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h29_01r/h29_01t)・[表決表1頁](https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/h29_01r.pdf#page=1)・[会議録](https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=752#one) | 第38〜40号の40議席を照合。第38号の議決後に議長が交代。第39・40号は監査委員候補本人が除斥。追加日程（2）第4・5で請願・陳情11件の付託と閉会中の継続審査を確認 |
 | [平成30年第1回臨時会の案件一覧](https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h30_01r/h30_01t)・[会議録](https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=754#one)・[同年第1回定例会の案件一覧](https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h30_01/h30_01t) | 5月29日追加日程（3）第1の議長不信任動議は無記名投票で賛成19票、反対10票、別に棄権7票。追加日程（2）第1の特別委員会設置は異議なし。陳情4件は第1回定例会の継続審査と臨時会の最終結果を照合 |
 | [平成30年第2回臨時会の提出議案](https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h30_02r/h30_02t)・[表決表](https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/h30_02rt.pdf#page=1)・[会議録](https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=756#one) | 8月24日の追加日程第1・2。第1号は賛成27、反対9、筒井議員は表決不参加、松澤議長は議事進行。第2号は無記名投票で賛成26、反対9 |
 | [平成29年第3回定例会の提出議案等](https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h29_03/h29_03t)・[各議員の賛否](https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/h29_03t.pdf#page=1) | 第59〜71号と議員提出第1・2号の15件を表決PDF1頁の38列に照合。原本の見出しは32の次が34。藤原正則議員（紙面34番）以降も、罫線で区切られた実際の列順で登録した。第59・63号は賛成28、反対9、議長不参加。議員提出2件は、公式一覧と表決PDFを照合して台帳に補った |

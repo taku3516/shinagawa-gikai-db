@@ -642,6 +642,29 @@ test("平成29年第1回定例会は37議案の賛否と採決ごとの欠席を
   assert.ok(!votes["h29-1t:第5号議案"].symbols.includes("欠"));
 });
 
+test("平成29年第1回臨時会の議長交代・除斥・継続審査を収録する", () => {
+  const sandbox = createContext({ window: {} });
+  for (const file of ["data/site.js", "data/h29.js", "civic-data.js", "data/civic-sources.js", "data/votes.js", "data/petitions.js"]) {
+    runInContext(readFileSync(new URL("../" + file, import.meta.url), "utf8"), sandbox);
+  }
+  const { SHINAGAWA_CIVIC: civic, SHINAGAWA_CIVIC_SOURCES: data, SHINAGAWA_PETITIONS: ledger } = sandbox.window;
+  const bills = civic.bills().filter(bill => bill.meetingId === "h29-1r");
+  assert.equal(bills.length, 3);
+  for (const [index, bill] of bills.entries()) {
+    const vote = data.votes[bill.id];
+    const roster = data.voteSessions[vote.session].roster;
+    assert.equal(bill.number, `第${38 + index}号議案`);
+    assert.equal(vote.symbols.length, 40);
+    assert.equal(roster[vote.symbols.indexOf("長")].memberId, index === 0 ? "x-osawa-shinichi" : "x-matsuzawa-toshiyuki");
+    assert.equal([...vote.symbols].filter(mark => mark === "〇").length, index === 0 ? 39 : 31);
+    assert.equal([...vote.symbols].filter(mark => mark === "×").length, index === 0 ? 0 : 7);
+    assert.equal(vote.symbols.indexOf("除"), [-1, 10, 30][index]);
+  }
+  const cases = ledger.items.filter(item => item.history.some(row => row.meetingId === "h29-1r"));
+  assert.equal(cases.length, 11);
+  assert.ok(cases.every(item => item.history.find(row => row.meetingId === "h29-1r").result === "継続審査"));
+});
+
 test("平成29年第2回定例会は18議案の賛否を当時の38人の列に結び付ける", () => {
   const { votes, voteSessions } = context.window.SHINAGAWA_CIVIC_SOURCES;
   const session = voteSessions["h29-2t"];
