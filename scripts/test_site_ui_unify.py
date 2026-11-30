@@ -60,6 +60,35 @@ class SharedPartsTests(unittest.TestCase):
                 for rule in re.findall(r'[^{}]*\bh2\b[^{}]*\{[^}]*\}', styles):
                     self.assertNotIn('color', rule.split('{', 1)[1], rule.strip())
 
+    def test_classed_headings_keep_the_shared_look(self) -> None:
+        # 見出しの大きさ・色を h2 ではなくクラス（例: .sync-title）に書くと、上の検査をすり抜ける
+        for page in site_pages():
+            html = page.read_text(encoding='utf-8')
+            styles = page_styles(html)
+            classes = {name for attr in re.findall(r'<h2\b[^>]*\bclass="([^"$]+)"', html) for name in attr.split()}
+            for name in classes:
+                for body in re.findall(rf'(?:^|[\s,}}])\.{re.escape(name)}\s*\{{([^}}]*)\}}', styles):
+                    with self.subTest(page=page.name, heading=name):
+                        self.assertNotRegex(body, r'(^|[;\s])(color|font-size)\s*:')
+
+    def test_selection_toggles_are_pills(self) -> None:
+        # ニュースの「すべて／保存済み／非表示」、イベントの「カレンダー／一覧」も、
+        # ほかのページと同じ .chips のピルにする
+        for name in ('news.html', 'events.html'):
+            html = (ROOT / name).read_text(encoding='utf-8')
+            with self.subTest(page=name):
+                self.assertIn('<div class="view-switch chips"', html)
+                self.assertNotRegex(page_styles(html), r'\.view-button\s*\{')
+
+    def test_long_names_wrap_instead_of_being_cut(self) -> None:
+        # スマートフォンでは title の全文を見る手段が無いので、省略記号で切らずに折り返す
+        styles = page_styles((ROOT / 'events.html').read_text(encoding='utf-8'))
+        # 月の表の .chip（1行で省略）より後に書かれても負けないよう、.chip.long-chip で指定する
+        rule = re.search(r'\.chip\.long-chip\s*\{([^}]*)\}', styles).group(1)
+        self.assertIn('white-space: normal', rule)
+        news = page_styles((ROOT / 'news.html').read_text(encoding='utf-8'))
+        self.assertIn('grid-template-columns: minmax(0, 1fr) minmax(0, 1fr)', news)
+
     def test_headings_stop_at_h3(self) -> None:
         sources = [p for p in site_pages() if p.name not in NESTED_HEADING_PAGES]
         sources += sorted(ROOT.glob('civic-*.js')) + [ROOT / 'events-page.js', ROOT / 'kosaihi-page.js']

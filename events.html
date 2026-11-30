@@ -34,12 +34,8 @@
       width: 100%; min-height: 44px; border: 1px solid var(--border); border-radius: 3px;
       background: var(--card); padding: 8px 11px; color: var(--ink); font-size: calc(16px * var(--fs));
     }
-    .view-switch { display: flex; gap: 6px; }
-    .view-button {
-      min-height: 44px; border: 1px solid var(--main); border-radius: 3px; background: var(--card);
-      padding: 8px 14px; color: var(--main-dark); font-weight: 700; cursor: pointer; white-space: nowrap;
-    }
-    .view-button[aria-pressed="true"] { background: var(--main); color: #fff; }
+    /* 表示の切り替えは、サイト共通のピル（site-controls.css の .chips）で見せる */
+    .view-switch { align-items: center; }
 
     main { padding: 24px 0 56px; }
     .summary-row { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: baseline; justify-content: space-between; margin-bottom: 12px; }
@@ -70,7 +66,13 @@
     .long-running[hidden] { display: none; }
     .long-title { margin: 0 0 7px; color: var(--main-dark); font-size: calc(13px * var(--fs)); font-weight: 700; }
     .long-list { display: flex; flex-wrap: wrap; gap: 6px; }
-    .long-chip { width: auto; max-width: min(100%, 420px); border-left-color: var(--c-accent); background: var(--card); }
+    /* 長期のイベント名は省略記号で切らずに折り返す。全文は title にもあるが、
+       スマートフォンには title を表示する手段が無く、名前の後半が読めなかった。
+       （月の表の中の .chip は枠が狭いので、従来どおり1行で省略する） */
+    .chip.long-chip {
+      width: auto; max-width: min(100%, 420px); border-left-color: var(--c-accent); background: var(--card);
+      overflow: visible; text-overflow: clip; white-space: normal; padding-block: 4px;
+    }
     .calendar { width: 100%; border-collapse: collapse; table-layout: fixed; background: var(--card); }
     .calendar th {
       border: 1px solid var(--border); background: var(--c-surface-sub); padding: 7px 4px;
@@ -187,7 +189,7 @@
       <input id="search" type="search" placeholder="イベント名、会場、内容で検索" aria-label="イベントを検索" />
       <select id="category-filter" aria-label="分類で絞り込む"><option value="">すべての分類</option></select>
       <select id="source-filter" aria-label="収集元で絞り込む"><option value="">すべての収集元</option></select>
-      <div class="view-switch" aria-label="表示の切り替え">
+      <div class="view-switch chips" role="group" aria-label="表示の切り替え">
         <button class="view-button" id="calendar-button" type="button" aria-pressed="true">カレンダー</button>
         <button class="view-button" id="list-button" type="button" aria-pressed="false">一覧</button>
       </div>

@@ -25,12 +25,8 @@
       width: 100%; min-height: 44px; border: 1px solid var(--border); border-radius: 3px;
       background: var(--card); padding: 8px 11px; color: var(--ink); font-size: calc(16px * var(--fs));
     }
-    .view-switch { display: flex; gap: 6px; }
-    .view-button {
-      min-height: 44px; border: 1px solid var(--main); border-radius: 3px; background: var(--card);
-      padding: 8px 12px; color: var(--main-dark); font-weight: 700; cursor: pointer; white-space: nowrap;
-    }
-    .view-button[aria-pressed="true"] { background: var(--main); color: #fff; }
+    /* 表示の切り替えは、サイト共通のピル（site-controls.css の .chips）で見せる */
+    .view-switch { align-items: center; }
     .source-filter { position: relative; }
     .source-filter-button {
       width: 100%; min-height: 44px; border: 1px solid var(--border); border-radius: 3px;
@@ -66,7 +62,7 @@
     }
     .sync-panel[hidden] { display: none; }
     .sync-copy { min-width: 0; }
-    .sync-title { margin: 0 0 4px; color: var(--main-dark); font-size: calc(15px * var(--fs)); font-weight: 700; }
+    .sync-title { margin: 0 0 4px; }
     .sync-status { margin: 0; color: var(--soft); font-size: calc(12px * var(--fs)); line-height: 1.6; }
     .sync-status[data-error="true"] { color: var(--c-fail); font-weight: 700; }
     .sync-account { color: var(--ink); font-weight: 700; }
@@ -137,18 +133,16 @@
     /* 横向きのスマートフォンや小さめのタブレットでは、絞り込み欄が1行に収まらず
        ページ全体が横スクロールしてしまうため、2段に折り返す */
     @media (max-width: 940px) {
-      .controls { grid-template-columns: 1fr 1fr; }
+      /* 1fr だと「取得元・配信元：すべて」（折り返さない）の幅に列が引っ張られ、
+         隣のタグ選択が「すべてのタ」まで縮んで見切れていた。2列を等分にし、
+         ボタン側は長いときに折り返す */
+      .controls { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
       .controls input { grid-column: 1 / -1; }
-      .view-switch { grid-column: 1 / -1; justify-content: stretch; }
-      .view-button { flex: 1; padding-inline: 8px; }
+      .source-filter-button { white-space: normal; word-break: keep-all; line-height: 1.35; }
+      .view-switch { grid-column: 1 / -1; }
     }
     @media (max-width: 760px) {
-      .controls { grid-template-columns: 1fr 1fr; }
-      .controls input { grid-column: 1 / -1; }
       .source-filter-panel { position: fixed; top: 132px; right: 11px; left: 11px; width: auto; max-height: calc(100vh - 148px); }
-      .view-switch { justify-content: stretch; }
-      .view-switch { grid-column: 1 / -1; }
-      .view-button { flex: 1; padding-inline: 8px; }
       .sync-panel { grid-template-columns: 1fr; }
       .sync-actions { justify-content: flex-start; }
       /* 画面が狭いときは1列にして、操作ボタンを本文の下に横並びで置く */
@@ -186,7 +180,7 @@
           <div id="source-options" aria-label="表示する取得元・配信元"></div>
         </div>
       </div>
-      <div class="view-switch" aria-label="表示の切り替え">
+      <div class="view-switch chips" role="group" aria-label="表示の切り替え">
         <button class="view-button" id="all-button" type="button" aria-pressed="true">すべて</button>
         <button class="view-button" id="saved-button" type="button" aria-pressed="false">★ 保存済み</button>
         <button class="view-button" id="hidden-button" type="button" aria-pressed="false">非表示 0</button>
