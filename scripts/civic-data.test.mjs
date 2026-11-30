@@ -720,6 +720,33 @@ test("平成30年第2回定例会の議案30件に表決と当時の38人の列�
     .filter(Boolean), ["共産", "共産", "共産", "共産", "共産", "共産", "共産", "ネット", "ネット"]);
 });
 
+test("平成30年第1回臨時会の動議と陳情の議決を会期別に確認できる", () => {
+  const sandbox = createContext({ window: {} });
+  for (const file of ["data/site.js", "data/h30.js", "data/h30-complete.js", "civic-data.js", "data/civic-sources.js", "data/votes.js"]) {
+    runInContext(readFileSync(new URL("../" + file, import.meta.url), "utf8"), sandbox);
+  }
+  const year = sandbox.window.SHINAGAWA_DB.years.h30;
+  const bills = sandbox.window.SHINAGAWA_CIVIC.bills().filter(bill => bill.meetingId === "h30-1r");
+  assert.equal(bills.length, 1);
+  const [motion] = bills;
+  assert.equal(motion.title, "議長の不信任に関する動議");
+  assert.equal(motion.number, "");
+  assert.equal(motion.result, "原案可決");
+  assert.match(motion.summary, /無記名投票.*投票総数29票.*賛成19票、反対10票.*7票は棄権/);
+  assert.equal(sandbox.window.SHINAGAWA_CIVIC_SOURCES.votes[motion.id], undefined);
+  assert.ok(motion.meeting.events.some(event => event.title === "行財政改革特別委員会設置に関する動議"));
+  const petitions = year.petitions.filter(item => item.meetingId === "h30-1r");
+  assert.deepEqual(Array.from(petitions, item => [item.number, item.result]), [
+    ["平成30年陳情第3号", "不採択"], ["平成30年陳情第4号", "不採択"],
+    ["平成29年陳情第15号", "趣旨採択"], ["平成30年陳情第7号", "不採択"]
+  ]);
+  for (const item of petitions) {
+    const earlier = year.petitions.find(previous => previous.meetingId === "h30-1t" && previous.title === item.title);
+    assert.equal(earlier.number, item.number);
+    assert.equal(earlier.result, "継続審査");
+  }
+});
+
 test("平成30年第2回臨時会の2決議を表決方法どおりに収録する", () => {
   const { votes, voteSessions } = context.window.SHINAGAWA_CIVIC_SOURCES;
   const bills = civic.bills().filter(bill => bill.meetingId === "h30-2r");

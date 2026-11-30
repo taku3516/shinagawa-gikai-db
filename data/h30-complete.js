@@ -995,6 +995,35 @@
     ]
   },
   {
+    "meetingId": "h30-1r",
+    "number": "",
+    "recordKey": "chair-no-confidence",
+    "proposer": "議員提出",
+    "title": "議長の不信任に関する動議",
+    "summary": "無記名投票の投票総数29票のうち、賛成19票、反対10票で可決。このほか、出席議員数と投票総数の差の7票は棄権とされました。",
+    "tags": [
+      "動議"
+    ],
+    "result": "原案可決",
+    "links": [
+      {
+        "type": "official",
+        "label": "動議の本文を見る",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/30053101.pdf"
+      },
+      {
+        "type": "official",
+        "label": "公式の議案・陳情一覧を見る",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h30_01r/h30_01t"
+      },
+      {
+        "type": "minutes",
+        "label": "5月29日の本会議会議録を読む",
+        "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=754#one"
+      }
+    ]
+  },
+  {
     "meetingId": "h30-2t",
     "number": "第４５号 議案",
     "proposer": "区長提出",
@@ -2461,9 +2490,9 @@
   },
   {
     "meetingId": "h30-1t",
-    "number": "",
+    "number": "平成30年陳情第3号",
     "title": "荏原地域に障害者施設の整備に関する陳情",
-    "result": "陳情第3号",
+    "result": "継続審査",
     "links": [
       {
         "type": "official",
@@ -2474,9 +2503,9 @@
   },
   {
     "meetingId": "h30-1t",
-    "number": "",
+    "number": "平成30年陳情第4号",
     "title": "品川区公式ホームページにおける障害福祉関連ページの充実を求める陳情",
-    "result": "陳情第4号",
+    "result": "継続審査",
     "links": [
       {
         "type": "official",
@@ -2487,9 +2516,9 @@
   },
   {
     "meetingId": "h30-1t",
-    "number": "",
+    "number": "平成29年陳情第15号",
     "title": "東五反田一丁目全域を放置自転車禁止区域に指定することを求める陳情",
-    "result": "陳情第15号",
+    "result": "継続審査",
     "links": [
       {
         "type": "official",
@@ -2591,9 +2620,9 @@
   },
   {
     "meetingId": "h30-1t",
-    "number": "",
+    "number": "平成30年陳情第7号",
     "title": "羽田新ルート計画について、区長の国交省交渉の全容を明らかにするよう求める陳情",
-    "result": "陳情第7号",
+    "result": "継続審査",
     "links": [
       {
         "type": "official",
@@ -2625,6 +2654,78 @@
         "type": "official",
         "label": "公式資料を見る",
         "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h30_01/h30_01t"
+      }
+    ]
+  },
+  {
+    "meetingId": "h30-1r",
+    "number": "平成30年陳情第3号",
+    "title": "荏原地域に障害者施設の整備に関する陳情",
+    "result": "不採択",
+    "links": [
+      {
+        "type": "official",
+        "label": "公式の議案・陳情一覧を見る",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h30_01r/h30_01t"
+      },
+      {
+        "type": "minutes",
+        "label": "5月29日の本会議会議録を読む",
+        "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=754#one"
+      }
+    ]
+  },
+  {
+    "meetingId": "h30-1r",
+    "number": "平成30年陳情第4号",
+    "title": "品川区公式ホームページにおける障害福祉関連ページの充実を求める陳情",
+    "result": "不採択",
+    "links": [
+      {
+        "type": "official",
+        "label": "公式の議案・陳情一覧を見る",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h30_01r/h30_01t"
+      },
+      {
+        "type": "minutes",
+        "label": "5月29日の本会議会議録を読む",
+        "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=754#one"
+      }
+    ]
+  },
+  {
+    "meetingId": "h30-1r",
+    "number": "平成29年陳情第15号",
+    "title": "東五反田一丁目全域を放置自転車禁止区域に指定することを求める陳情",
+    "result": "趣旨採択",
+    "links": [
+      {
+        "type": "official",
+        "label": "公式の議案・陳情一覧を見る",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h30_01r/h30_01t"
+      },
+      {
+        "type": "minutes",
+        "label": "5月29日の本会議会議録を読む",
+        "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=754#one"
+      }
+    ]
+  },
+  {
+    "meetingId": "h30-1r",
+    "number": "平成30年陳情第7号",
+    "title": "羽田新ルート計画について、区長の国交省交渉の全容を明らかにするよう求める陳情",
+    "result": "不採択",
+    "links": [
+      {
+        "type": "official",
+        "label": "公式の議案・陳情一覧を見る",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h30_01r/h30_01t"
+      },
+      {
+        "type": "minutes",
+        "label": "5月29日の本会議会議録を読む",
+        "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=754#one"
       }
     ]
   },
