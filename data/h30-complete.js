@@ -1892,6 +1892,57 @@
     ]
   },
   {
+    "meetingId": "h30-3t",
+    "number": "議員提出第3号議案",
+    "proposer": "議員提出",
+    "title": "議会の正常化に関する決議",
+    "summary": "無記名投票で賛成20、反対10、棄権7。議員ごとの賛否は公表されていません。",
+    "tags": [
+      "決議"
+    ],
+    "result": "原案可決",
+    "links": [
+      {
+        "type": "official",
+        "label": "公式の議案一覧を見る",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h30_03/h30_03t"
+      },
+      {
+        "type": "official",
+        "label": "議案資料PDF",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/3003_gt.pdf"
+      },
+      {
+        "type": "official",
+        "label": "公式の表決PDF（無記名投票の集計）",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/h30_03t.pdf#page=1"
+      }
+    ]
+  },
+  {
+    "meetingId": "h30-3t",
+    "number": "議員提出第4号議案",
+    "proposer": "議員提出",
+    "title": "固定資産税・都市計画税の軽減措置の継続を求める意見書",
+    "summary": "固定資産税・都市計画税の軽減措置の継続を求める意見書です。",
+    "tags": [
+      "意見書"
+    ],
+    "result": "原案可決",
+    "links": [
+      {
+        "type": "official",
+        "label": "公式の議案一覧を見る",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h30_03/h30_03t"
+      },
+      {
+        "type": "official",
+        "label": "議案資料PDF",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/3004_gt.pdf"
+      }
+    ]
+  },
+  {
     "meetingId": "h30-4t",
     "number": "第８３号 議案",
     "proposer": "区長提出",

@@ -170,10 +170,10 @@ class SimpleFontTest(unittest.TestCase):
 class Japan1Test(unittest.TestCase):
     def test_ToUnicodeの無いAdobe_Japan1は対応表で文字にする(self) -> None:
         # 令和元〜5年の一部のPDFは MS-PGothic を ToUnicode なしで埋め込んでいる
-        doc = build_pdf(b"BT /F0 10 Tf 1 0 0 1 100 700 Tm <02D3065E0BD5> Tj ET",
+        doc = build_pdf(b"BT /F0 10 Tf 1 0 0 1 100 700 Tm <02D30001065E0BD5> Tj ET",
                         b"<< /Subtype /Type0 /Encoding /Identity-H /DescendantFonts [6 0 R] >>",
                         [b"<< /DW 1000 /CIDSystemInfo << /Registry (Adobe) /Ordering (Japan1) /Supplement 6 >> >>"])
-        self.assertEqual("".join(g.text for g in pdf_text.page_glyphs(doc, doc.pages()[0])), "○議長")
+        self.assertEqual("".join(g.text for g in pdf_text.page_glyphs(doc, doc.pages()[0])), "○ 議長")
 
     def test_対応表に無いCIDは番号で残す(self) -> None:
         doc = build_pdf(b"BT /F0 10 Tf 1 0 0 1 100 700 Tm <FFFE> Tj ET",

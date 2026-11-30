@@ -69,7 +69,8 @@ FOOTNOTE_MARKS = {
     ("r05-1r", "※"): CHAIR,
 }
 UNAFFILIATED = "無所属"
-BILL_PATTERN = re.compile(r"第([0-9]+)号議案")
+BILL_PATTERN = re.compile(r"第\s*([0-9]+)号議案")
+SECRET_BALLOT_NOTICE = "無記名投票による表決のため、賛否は公表できません"
 # 議長の欄の縦書き（例:「議長は表決に加わりません。」）に使われる字
 CHAIR_TEXT = "議長は表決に加わりません。、"
 # 議長も表決に加わる議案の注記（地方自治法の特別多数議決）
@@ -388,8 +389,18 @@ def parse_page(page: Page, page_number: int) -> Table:
             table.skipped.append(f"{page_number}頁 議員派遣の件")
             continue
         table.rows.append(TableRow(number, page_number, y, symbols, unknown, label_lines[label][2], stage))
-    if len(rows_per_label) != len(label_lines):
-        missing = [label_lines[i][1] for i in range(len(label_lines)) if i not in rows_per_label]
+    missing: list[str] = []
+    for index, (cy, number, _) in enumerate(label_lines):
+        if index in rows_per_label:
+            continue
+        # 無記名投票は、同じ高さの表決欄に公式の非公表注記がある場合だけ除く。
+        note_glyphs = sorted((g for g in glyphs if g.cx >= left and abs(g.cy - cy) <= 2), key=lambda g: g.cx)
+        notice = re.sub(r"\s+", "", "".join(g.text for g in note_glyphs))
+        if number and SECRET_BALLOT_NOTICE in notice:
+            table.skipped.append(f"{page_number}頁 {number}（無記名投票）")
+        else:
+            missing.append(number)
+    if missing:
         raise VoteTableError(f"{page_number}頁に記号の行の無い議案番号があります: {missing}")
 
     # 種別の欄の「議員提出」（縦書き）の高さ。区長提出と同じ番号がある議案の区別に使う
