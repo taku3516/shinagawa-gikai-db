@@ -161,6 +161,35 @@ class OldSiteDetailTest(unittest.TestCase):
         self.assertEqual(self.item["documents"][0]["url"], "https://www.city.shinagawa.tokyo.jp/contentshozon2021/kunokanngaekata211211.pdf")
 
 
+class SplitTitleTest(unittest.TestCase):
+    def test_title_containing_ni_kansuru_is_kept(self) -> None:
+        # 件名そのものに「に関する」を含む案件は、末尾の「に関する結果公表」だけを外す
+        self.assertEqual(public_comments.split_title("2015-001 地方税の賦課及び徴収に関する事務の特定個人情報保護評価書（案）に関する結果公表"),
+                         ("2015-001", "地方税の賦課及び徴収に関する事務の特定個人情報保護評価書（案）"))
+        self.assertEqual(public_comments.split_title("2019-007　第二期品川区子ども・子育て支援事業計画(素案)に関する結果公表"),
+                         ("2019-007", "第二期品川区子ども・子育て支援事業計画(素案)"))
+        self.assertEqual(public_comments.split_title("2018-002品川区空き家等対策計画"), ("2018-002", "品川区空き家等対策計画"))
+
+
+class HeiseiPageTest(unittest.TestCase):
+    """平成の旧ページは、見出しに「結果公表」が無いものや、問い合わせ欄に庁舎の階と住所が続くものがある。"""
+
+    def test_result_page_without_result_in_heading(self) -> None:
+        # 2018-002 は見出しが「2018-002品川区空き家等対策計画」だけだが、応募者数・意見件数を載せた結果公表
+        page = OLD_RESULT_PAGE.replace("2021-001「第11次品川区交通安全計画」に関する結果公表", "2018-002品川区空き家等対策計画")
+        item = public_comments.parse_detail(page, OLD_BASE)
+        self.assertEqual((item["id"], item["title"], item["status"]), ("2018-002", "品川区空き家等対策計画", "result"))
+
+    def test_department_without_floor_and_address(self) -> None:
+        page = OLD_RESULT_PAGE.replace("土木管理課交通安全係<br />〒140-8715 品川区広町2-1-36",
+                                       "環境課（本庁舎6階） 〒140-8715　品川区広町2-1-36　電話：03-5742-6749")
+        self.assertEqual(public_comments.parse_detail(page, OLD_BASE)["department"], "環境課")
+        page = OLD_RESULT_PAGE.replace("土木管理課交通安全係", "住宅課空き家対策担当（本庁舎6階）")
+        self.assertEqual(public_comments.parse_detail(page, OLD_BASE)["department"], "住宅課空き家対策担当")
+        page = OLD_RESULT_PAGE.replace("土木管理課交通安全係", "人権啓発課男女共同参画担当（きゅりあん3階　男女共同参画センター）")
+        self.assertEqual(public_comments.parse_detail(page, OLD_BASE)["department"], "人権啓発課男女共同参画担当")
+
+
 class ArchivedItemsTest(unittest.TestCase):
     """区のサイトから消えた年度の案件は保存版から作った別ファイルに持ち、毎週の取得で落とさない。"""
 
@@ -178,7 +207,12 @@ class ArchivedItemsTest(unittest.TestCase):
 
     def test_archived_file_is_loaded(self) -> None:
         archived = public_comments.load_archived()
-        self.assertEqual([item["id"] for item in archived], ["2021-005", "2021-004", "2021-003", "2021-002", "2021-001"])
+        ids = [item["id"] for item in archived]
+        # 旧サイトの年度一覧（平成25〜令和3年度。平成28年度は対象なし）から、案件ページの保存版がある34件
+        self.assertEqual(len(ids), 34)
+        self.assertEqual((ids[0], ids[-1]), ("2021-005", "2013-001"))
+        self.assertEqual(sorted(ids, reverse=True), ids)
+        self.assertEqual({item["fiscalYear"] for item in archived}, {2013, 2017, 2018, 2019, 2020, 2021})
         for item in archived:
             # 案件ページは保存版へ案内し、元のURLと保存日を残す
             self.assertTrue(item["url"].startswith("https://web.archive.org/web/"), item["url"])
@@ -203,6 +237,22 @@ class ArchiveBuildTest(unittest.TestCase):
         self.assertEqual(item["documents"][0]["url"], None)
         self.assertEqual(item["documents"][1]["url"], "https://web.archive.org/web/20220101000000/" + pdf)
         self.assertEqual(item["documents"][1]["original"], pdf)
+
+
+    def test_latest_ok_snapshot_from_cdx(self) -> None:
+        import public_comments_archive as archive
+        rows = "20220925012112 200\n20230205164905 200\n20230529113946 301\n"
+        self.assertEqual(archive.latest_ok(rows), "20230205164905")
+        self.assertIsNone(archive.latest_ok(""))
+
+    def test_items_without_snapshot_are_listed_not_dropped_silently(self) -> None:
+        # 平成26・27年度の12件は一覧の件名だけが残り、案件ページの保存版が無い
+        missing = public_comments.load_archive_file()["missing"]
+        self.assertEqual([item["id"] for item in missing],
+                         [f"2015-00{n}" for n in range(5, 0, -1)] + [f"2014-00{n}" for n in range(7, 0, -1)])
+        for item in missing:
+            self.assertTrue(item["title"])
+            self.assertTrue(item["listedIn"].startswith("https://web.archive.org/web/"))
 
 
 class ResultSeenTest(unittest.TestCase):

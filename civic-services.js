@@ -336,6 +336,9 @@
     const items = pc.items.map(item => ({ ...item, state: commentState(item, date) }));
     const years = [...new Set(items.map(item => item.fiscalYear))].sort((a, b) => b - a);
     const count = new Map(years.map(year => [year, items.filter(item => item.fiscalYear === year).length]));
+    // 最初と最後の年度の間で、1件も収録していない年度（古い順）
+    const gaps = years.length ? Array.from({ length: years[0] - years[years.length - 1] + 1 }, (_, index) => years[years.length - 1] + index)
+      .filter(year => !count.has(year)) : [];
     const states = [["", "すべて"], ["open", "募集中"], ["waiting", "募集終了・結果公表待ち"], ["result", "結果公表済み"]];
     const query = new URLSearchParams(location.search);
     let year = Number(query.get("nendo")) || 0;
@@ -384,7 +387,8 @@
       </div>` : ""}
       <div data-source-panel="pc"${source === "pc" ? "" : " hidden"}>
       <h2>年度別の実施状況</h2>
-      <p class="civic-note">${esc(fiscalLabel(years[years.length - 1]))}〜${esc(fiscalLabel(years[0]))}の${items.length}件を収録（${esc(jaDate(pc.fetchedAt))}取得）。出典：${link(pc.source.label, pc.source.url)}</p>
+      <p class="civic-note">${esc(fiscalLabel(years[years.length - 1]))}〜${esc(fiscalLabel(years[0]))}の${items.length}件を収録（${esc(jaDate(pc.fetchedAt))}取得）。${gaps.length ? `${esc(gaps.map(fiscalLabel).join("・"))}は収録していません（案件が無かった年度と、区のサイトにも保存版にも案件ページが残っていない年度です）。` : ""}出典：${link(pc.source.label, pc.source.url)}</p>
+      ${items.some(item => item.archive) ? `<p class="civic-note">区のサイトから削除された年度の案件は、Web Archive の保存版から収録しています。</p>` : ""}
       <div class="chips" role="group" aria-label="表示する年度">
         ${[0, ...years].map(value => `<button type="button" data-nendo="${value}" aria-pressed="${value === year}">${esc(value ? fiscalLabel(value) : "すべての年度")}<span class="chips__count">${value ? count.get(value) : items.length}件</span></button>`).join("")}
       </div>
