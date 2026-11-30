@@ -153,7 +153,7 @@
       // 会派・議員ごとの収支と費目別支出。読み込めなかった場合は資料の案内だけを表示する
       const summary = window.SHINAGAWA_SEIMU_SUMMARY || null;
       // 交付先IDは期間ごとに別（r05_1-01 と r05_2-01 など）なので、全期間をまとめて引ける
-      const summaryRows = new Map(Object.values(summary?.periods || {}).flatMap(entry => entry.rows.map(([id, income, expenditure, categories]) => [id, { income, expenditure, categories, source: entry.source }])));
+      const summaryRows = new Map(Object.values(summary?.periods || {}).flatMap(entry => entry.rows.map(([id, income, expenditure, categories]) => [id, { income, expenditure, categories, source: entry.source, members: entry.breakdown?.[id] || [] }])));
       const elements = {
         overview: document.getElementById("overview-root"),
         rules: document.getElementById("rules-root"),
@@ -192,7 +192,7 @@
       elements.overview.innerHTML = `
         <div class="overview-card"><strong>月額19万円</strong><span>${esc(data.overview.memberRule)}</span></div>
         <div class="overview-card"><strong>会派または議員へ交付</strong><span>${esc(data.overview.caucusRule)}</span></div>
-        <div class="overview-card"><strong>${esc(data.fiscalYears[0].label.replace(/年度$/, ""))}〜${esc(data.fiscalYears[data.fiscalYears.length - 1].label)}</strong><span>公式公開分を年度別に掲載（間の年度は未収録）</span></div>`;
+        <div class="overview-card"><strong>${esc(data.fiscalYears[0].label.replace(/年度$/, ""))}〜${esc(data.fiscalYears[data.fiscalYears.length - 1].label)}</strong><span>公式公開分を年度別に掲載${data.fiscalYears.some((year, index) => index && data.fiscalYears[index - 1].year - year.year !== 1) ? "（間の年度は未収録）" : ""}</span></div>`;
       elements.rules.innerHTML = `<h2 id="rules-title">制度と使途基準</h2><p>${esc(data.overview.description)}</p><div class="rule-links">${data.rules.map(rule => externalLink(rule)).join("")}</div>`;
       elements.official.href = data.officialUrl;
       elements.year.innerHTML = data.fiscalYears.map(year => `<option value="${esc(year.id)}">${esc(year.label)}</option>`).join("") + '<option value="all">すべての年度</option>';
@@ -212,6 +212,12 @@
           <td class="bar"><progress max="${row.expenditure}" value="${row.categories[index]}" aria-label="${esc(label)}が支出に占める割合"></progress></td></tr>`).join("");
         return `<div class="recipient-amounts">
           <p>収入 ${esc(yen(row.income))}／支出 ${esc(yen(row.expenditure))}</p>
+          ${row.members.length ? `<details><summary>議員ごとの収支（${row.members.length}人）</summary>
+            <table class="expense-table" aria-label="${esc(recipient.name)}の議員ごとの収支"><thead><tr><th scope="col">議員</th><th scope="col">収入</th><th scope="col">支出</th></tr></thead><tbody>
+            ${row.members.map(([name, income, expenditure]) => `<tr><th scope="row">${esc(name)}</th><td class="yen">${esc(yen(income))}</td><td class="yen">${esc(yen(expenditure))}</td></tr>`).join("")}
+            </tbody></table>
+            <p class="source">年度ページでは1行にまとめられています。収支一覧の${row.members.length}人分の行を合計しています。</p>
+          </details>` : ""}
           <details><summary>費目別の支出</summary>
             <table class="expense-table" aria-label="${esc(recipient.name)}の費目別支出"><tbody>${items}</tbody></table>
             <p class="source">出典：<a href="${esc(row.source.url)}" target="_blank" rel="noopener">${esc(row.source.label)} ↗</a>（${esc(row.source.locator)}）</p>
@@ -227,8 +233,11 @@
 
       /** 収支一覧に収入だけ載り、年度ページに資料の無い交付先の注記（平成29年度の西本貴子議員） */
       function unlistedNote(period) {
-        const unlisted = summary?.periods?.[period.id]?.unlisted || [];
-        return unlisted.map(item => `<p class="source">${esc(item.name)}議員（収入 ${esc(yen(item.income))}）は収支一覧にだけ載り、年度ページに資料がありません。${esc(item.note)}</p>`).join("");
+        const entry = summary?.periods?.[period.id];
+        const unlisted = entry?.unlisted || [];
+        // 収支一覧の注記（改選の年の期間、会派の人数や名前の変更など）
+        const notes = (entry?.notes || []).map(note => `<p class="source">収支一覧の注記：${esc(note)}</p>`).join("");
+        return notes + unlisted.map(item => `<p class="source">${esc(item.name)}議員（収入 ${esc(yen(item.income))}）は収支一覧にだけ載り、年度ページに資料がありません。${esc(item.note)}</p>`).join("");
       }
 
       function renderRecipient(recipient) {

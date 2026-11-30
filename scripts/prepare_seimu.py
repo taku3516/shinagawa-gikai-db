@@ -15,8 +15,9 @@ from urllib.parse import urljoin
 
 BASE_URL = "https://gikai.city.shinagawa.tokyo.jp/state-affairs"
 # (年度ID, 年度名, 期間名, 年度ページ, 保存版の日時)
-# 平成29年度の年度ページは区議会サイトから消え、同じアドレスは議長交際費のページへ転送される。
-# 資料PDFは区議会サイトに残っているので、年度ページだけを Web Archive の保存版から読む。
+# 平成26年度〜令和2年度の年度ページは区議会サイトから消えている（平成29年度などは同じアドレスが
+# 議長交際費のページへ転送される）。資料PDFは区議会サイトに残っているので、年度ページだけを
+# Web Archive の保存版から読む。保存日時はどれも年度の収支一覧の公表より後のもの。
 PAGE_DEFS = (
     ("r07", "令和7年度", "通年", f"{BASE_URL}/r07", None),
     ("r06", "令和6年度", "通年", f"{BASE_URL}/r06", None),
@@ -24,7 +25,16 @@ PAGE_DEFS = (
     ("r05", "令和5年度", "4月", f"{BASE_URL}/r05_2", None),
     ("r04", "令和4年度", "通年", f"{BASE_URL}/r04", None),
     ("r03", "令和3年度", "通年", f"{BASE_URL}/r03", None),
+    ("r02", "令和2年度", "通年", f"{BASE_URL}/r02", "20250425022353"),
+    # 改選の年は令和5年度と同じく2期間。4月分の年度ページは「平成31年度」と書かれている
+    ("r01", "令和元年度", "5月〜翌3月", f"{BASE_URL}/r01_5", "20250517015653"),
+    ("r01", "令和元年度", "4月", f"{BASE_URL}/h31_4", "20250517031120"),
+    ("h30", "平成30年度", "通年", f"{BASE_URL}/h30", "20240419150854"),
     ("h29", "平成29年度", "通年", f"{BASE_URL}/h29", "20190822113005"),
+    ("h28", "平成28年度", "通年", f"{BASE_URL}/h28", "20250419141346"),
+    ("h27", "平成27年度", "5月〜翌3月", f"{BASE_URL}/h27_5", "20250709125329"),
+    ("h27", "平成27年度", "4月", f"{BASE_URL}/h27_4", "20250420071128"),
+    ("h26", "平成26年度", "通年", f"{BASE_URL}/h26", "20250522231031"),
 )
 ERAS = {"令和": 2018, "平成": 1988}
 
@@ -73,11 +83,13 @@ def parse_period(page_id: str, period_label: str, page_url: str, snapshot: str |
         raise RuntimeError(f"収支一覧PDFが見つかりません: {page_url}")
 
     recipients = []
-    for row_match in re.finditer(r"<tr\b[^>]*>(.*?)</tr>", markup, re.IGNORECASE | re.DOTALL):
-        row = row_match.group(1)
-        name_match = re.search(r"<th\b[^>]*>(.*?)</th>", row, re.IGNORECASE | re.DOTALL)
-        if not name_match:
-            continue
+    # 行は交付先名の <th> を起点に、次の <th> か表の終わりまでとする。
+    # 令和元年度（5月〜翌3月）の年度ページは <tr> の開始タグが抜けた行があり、<tr>…</tr> では読み落とす
+    heads = list(re.finditer(r"<th\b[^>]*>(.*?)</th>", markup, re.IGNORECASE | re.DOTALL))
+    for index, name_match in enumerate(heads):
+        end = heads[index + 1].start() if index + 1 < len(heads) else len(markup)
+        table_end = re.search(r"</table>", markup[name_match.end():end], re.IGNORECASE)
+        row = markup[name_match.end():name_match.end() + table_end.start()] if table_end else markup[name_match.end():end]
         name = plain_text(name_match.group(1))
         documents = [
             link for link in anchors(row, page_url)
