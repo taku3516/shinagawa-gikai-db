@@ -7,6 +7,7 @@
 使い方:
     python3 scripts/prepare_kucho_kosaihi.py              # 公式サイトから取得（PDFごとに2秒あける）
     python3 scripts/prepare_kucho_kosaihi.py --from-dir D # 保存済みの index.html・年度ページ・pdf/ を読む
+    python3 scripts/prepare_kucho_kosaihi.py --refresh-archive  # 過年度を Web Archive から読み直す（ふだんは不要）
 
 明細PDFに区分の欄は無いので、区分は作らない。
 明細の件数・金額の和が、PDFの合計行と年度ページの月別表の両方と合わなければ止める。
@@ -14,6 +15,8 @@
 平成29年度〜令和3年度は、旧区サイト（2026年10月のリニューアルで消え、転送も無い）の年度ページと
 明細PDFを Web Archive の保存版から読む（OLD_YEARS）。明細PDFの保存版が無い7か月は、旧区サイトの
 月ごとのページ（日・件名・金額の表）の保存版から読む（OLD_MONTH_PAGES）。どちらも月別表と照合する。
+保存版は変わらないので、読んだ結果は data/kucho-kosaihi-archive.json に持ち、ふだんの更新ではそれを合流させる
+（Web Archive を80回ほど取りに行かずに済み、Web Archive の不調で最新年度の更新が止まらない）。
 令和4年度は年度ページの保存版が年度の途中のものしか無いため載せない（docs/historical-data-roadmap.md）。
 """
 
@@ -38,6 +41,8 @@ from pdf_text import Glyph  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 OUTPUT = ROOT / "data" / "kucho-kosaihi.js"
+# 過年度（旧区サイトの保存版から読んだ年度）。--refresh-archive のときだけ作り直す
+ARCHIVE = ROOT / "data" / "kucho-kosaihi-archive.json"
 INDEX_URL = "https://www.city.shinagawa.tokyo.jp/kucho/kosaihi/index.html"
 USER_AGENT = "shinagawa-gikai-db (+https://taku3516.github.io/shinagawa-gikai-db/)"
 WAIT_SECONDS = 2
@@ -487,15 +492,37 @@ def render(years: list[dict], checked_at: str) -> str:
             f"window.SHINAGAWA_KOSAIHI.kucho = {body};\n")
 
 
-def main() -> int:
+def load_archive_years() -> list[dict]:
+    """過年度ファイル（旧区サイトの保存版から読んだ年度）を読む。"""
+    return json.loads(ARCHIVE.read_text(encoding="utf-8"))["fiscalYears"]
+
+
+def write_archive(years: list[dict]) -> None:
+    payload = {"note": "scripts/prepare_kucho_kosaihi.py --refresh-archive が旧区サイトの Web Archive 保存版から作る。手で直さないこと。",
+               "fiscalYears": years}
+    ARCHIVE.write_text(json.dumps(payload, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+
+def write_output(years: list[dict], checked_at: str) -> None:
+    OUTPUT.write_text(render(years, checked_at), encoding="utf-8")
+
+
+def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--from-dir", type=Path, help="保存済みの index.html・年度ページ（1005166.html など）・pdf/ のフォルダ")
     parser.add_argument("--checked-at", default=date.today().isoformat())
-    args = parser.parse_args()
-    years = build_years(Source(args.from_dir)) + build_old_years()
+    parser.add_argument("--refresh-archive", action="store_true",
+                        help="過年度を Web Archive から読み直して data/kucho-kosaihi-archive.json を作り直す")
+    args = parser.parse_args(argv)
+    if args.refresh_archive:
+        old_years = build_old_years()
+        write_archive(old_years)
+    else:
+        old_years = load_archive_years()
+    years = build_years(Source(args.from_dir)) + old_years
     # 令和（r）を平成（h）より前に、同じ元号の中は新しい順に並べる
     years.sort(key=lambda year: (year["id"][0] == "r", year["id"]), reverse=True)
-    OUTPUT.write_text(render(years, args.checked_at), encoding="utf-8")
+    write_output(years, args.checked_at)
     items = sum(len(period.get("items", [])) for year in years for period in year["periods"])
     print(f"{OUTPUT.relative_to(ROOT)}: {len(years)}年度・{items}件の明細を書き出しました")
     return 0

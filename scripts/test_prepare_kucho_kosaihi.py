@@ -129,6 +129,43 @@ class OldYearPageTest(unittest.TestCase):
             self.assertRegex(snapshot, r"^\d{14}$")
 
 
+class ArchiveFileTest(unittest.TestCase):
+    """過年度（旧区サイトの保存版）は data/kucho-kosaihi-archive.json に持ち、ふだんの更新では取り直さない。"""
+
+    def test_archive_file_holds_the_old_years(self) -> None:
+        years = kucho.load_archive_years()
+        self.assertEqual([year["id"] for year in years], ["r03", "r02", "r01", "h30", "h29"])
+        for year in years:
+            self.assertIn("archive", year)
+            self.assertTrue(year["sourceUrl"].startswith("https://web.archive.org/web/"))
+
+    def test_normal_update_does_not_touch_web_archive(self) -> None:
+        # 区サイトの年度だけを取り、過年度はファイルから合流させる。Web Archive を呼んだら失敗にする
+        original = (kucho.build_years, kucho.build_old_years, kucho.write_output)
+        calls: dict[str, object] = {}
+        kucho.build_years = lambda source: [{"id": "r08", "label": "令和8年度", "complete": False, "periods": []}]
+        kucho.build_old_years = lambda: self.fail("ふだんの更新で Web Archive を取りに行っています")
+        kucho.write_output = lambda years, checked_at: calls.setdefault("years", [year["id"] for year in years])
+        try:
+            kucho.main(["--checked-at", "2026-11-30"])
+        finally:
+            kucho.build_years, kucho.build_old_years, kucho.write_output = original
+        self.assertEqual(calls["years"], ["r08", "r03", "r02", "r01", "h30", "h29"])
+
+    def test_refresh_rebuilds_the_archive_file_only_when_asked(self) -> None:
+        original = (kucho.build_years, kucho.build_old_years, kucho.write_output, kucho.write_archive)
+        written: dict[str, object] = {}
+        kucho.build_years = lambda source: []
+        kucho.build_old_years = lambda: [{"id": "h29", "label": "平成29年度", "periods": []}]
+        kucho.write_output = lambda years, checked_at: written.setdefault("output", [year["id"] for year in years])
+        kucho.write_archive = lambda years: written.setdefault("archive", [year["id"] for year in years])
+        try:
+            kucho.main(["--refresh-archive", "--checked-at", "2026-11-30"])
+        finally:
+            kucho.build_years, kucho.build_old_years, kucho.write_output, kucho.write_archive = original
+        self.assertEqual(written, {"archive": ["h29"], "output": ["h29"]})
+
+
 class DetailPageTest(unittest.TestCase):
     def test_columns_split_by_position_not_by_text(self) -> None:
         # 件名が数字で始まっても、日の列とは混ざらない

@@ -250,6 +250,13 @@ python3 scripts/prepare_kucho_kosaihi.py
 - 明細の和が、PDFの合計行と年度ページの月別表の両方と合わなければ止まる
 - 明細PDFの列は文字の位置で分ける（件名が数字で始まっても日と混ざらない）
 - 文字を取り出せないPDFは、スクリプト内の `TRANSCRIBED` に画像から書き写したものを使う（令和5年4月分・令和8年9月分）。新しく読めないPDFが出たら、画像を見て書き写し、同じ表に足す
+- 平成29年度〜令和3年度は、旧区サイトの年度ページ・明細PDF（保存版が無い月は月ごとのページ）の Web Archive 保存版から読み、結果を `data/kucho-kosaihi-archive.json` に持つ。ふだんの更新はこのファイルを合流させるだけで、Web Archive は取りに行かない。保存版から読み直すときだけ次を使う（80回ほど取得するので10分近くかかる）
+
+```bash
+python3 scripts/prepare_kucho_kosaihi.py --refresh-archive
+```
+
+- 旧URLと保存日時は `scripts/kucho_kosaihi_archive.py`、年度ページの月別表の既知の誤り（平成31年1月）はスクリプト内の `YEAR_TABLE_ERRORS` にある
 
 ## 町会・自治会
 
