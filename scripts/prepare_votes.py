@@ -80,6 +80,8 @@ STAGE_PATTERN = re.compile(r"(修正案|原案)(?:可決|否決)?")
 # 議案でない議決（議案台帳に載らない）。表に行があっても取り込まない
 NON_BILL_PATTERN = re.compile(r"議員派遣の件")
 MEETING_PATTERN = re.compile(r"^[hr]\d\d-\d[tr]$")
+# 平成29年第3回定例会の原本は38列で、見出し番号だけが32の次に34へ飛ぶ。
+PRINTED_COLUMN_LABELS = {"h29-3t": (*range(1, 33), *range(34, 40))}
 
 
 class VoteTableError(Exception):
@@ -181,11 +183,12 @@ def _clusters(values: list[tuple[float, object]], tolerance: float) -> list[list
     return [items for _, items in groups]
 
 
-def column_centers(glyphs: list[Glyph]) -> tuple[list[float], float]:
+def column_centers(glyphs: list[Glyph], printed_labels: tuple[int, ...] = ()) -> tuple[list[float], float]:
     """列番号（1, 2, … N）の並ぶ行から、列の中心と列番号の高さを決める。
 
     数字を高さでまとめ、隣り合う数字をつないで番号にする。1 から抜けなく
-    並ぶ行のうち最も長いものを列番号の行とみなす。
+    並ぶ行のうち最も長いものを列番号の行とみなす。原本と照合済みの番号列が
+    指定された会期では、その並びに一致する行だけを使う。
     """
     digits = [g for g in glyphs if unicodedata.normalize("NFKC", g.text).isdigit()]
     best: tuple[list[float], float] = ([], 0.0)
@@ -199,11 +202,13 @@ def column_centers(glyphs: list[Glyph]) -> tuple[list[float], float]:
                 numbers[-1] = (text + digit, left, glyph.x1)
             else:
                 numbers.append((digit, glyph.x0, glyph.x1))
-        values = [int(text) for text, _, _ in numbers]
-        if len(values) >= 10 and values == list(range(1, len(values) + 1)) and len(values) > len(best[0]):
+        values = tuple(int(text) for text, _, _ in numbers)
+        expected = printed_labels or tuple(range(1, len(values) + 1))
+        if len(values) >= 10 and values == expected and len(values) > len(best[0]):
             best = ([(left + right) / 2 for _, left, right in numbers], statistics.mean(g.cy for g in line))
     if not best[0]:
-        raise VoteTableError("1 から並ぶ列番号の行が見つかりません")
+        raise VoteTableError("原本と照合済みの列番号の行が見つかりません" if printed_labels
+                             else "1 から並ぶ列番号の行が見つかりません")
     return best
 
 
@@ -296,10 +301,10 @@ def overflow_glyphs(glyphs: list[Glyph], left: float) -> set[Glyph]:
     return found
 
 
-def parse_page(page: Page, page_number: int) -> Table:
+def parse_page(page: Page, page_number: int, printed_labels: tuple[int, ...] = ()) -> Table:
     """1頁分の表を読む。"""
     glyphs = page.glyphs
-    cols, number_y = column_centers(glyphs)
+    cols, number_y = column_centers(glyphs, printed_labels)
     pitch = statistics.median(b - a for a, b in zip(cols, cols[1:]))
     left, right = cols[0] - pitch / 2, cols[-1] + pitch / 2
 
@@ -415,9 +420,9 @@ def parse_page(page: Page, page_number: int) -> Table:
     return table
 
 
-def parse_table(pages: list[Page]) -> Table:
+def parse_table(pages: list[Page], printed_labels: tuple[int, ...] = ()) -> Table:
     """全頁を読み、議員名・会派の並びが頁をまたいで同じことを確かめてつなぐ。"""
-    tables = [parse_page(page, number) for number, page in enumerate(pages, start=1)]
+    tables = [parse_page(page, number, printed_labels) for number, page in enumerate(pages, start=1)]
     first = tables[0]
     # 議長の欄の縦書き（「議長は表決に加わりません。」）が、行の少ない頁では見出しまで
     # 伸びて議員名に混じることがある。その字を除いて比べ、見出しは1頁目のものを使う
@@ -570,7 +575,7 @@ class Session:
 def build_session(meeting: dict, pdf: Path, url: str, checked_at: str,
                   ledger: list[dict], index: dict[str, set[str]]) -> Session:
     """1会期分を読み、すべての検査に通ったら Session を返す。"""
-    table = parse_table(read_pdf(pdf))
+    table = parse_table(read_pdf(pdf), PRINTED_COLUMN_LABELS.get(meeting["id"], ()))
     ids = resolve_names(table.names, index)
 
     if any(not group for group in table.groups):
