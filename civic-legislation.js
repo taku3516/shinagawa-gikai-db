@@ -66,6 +66,18 @@
       ${match[3] ? `<p class="civic-note">補正予算は一部の事業の予算だけを変更します。どの事業を補正したかは議案の資料で確認してください。</p>` : ""}`;
   }
 
+  /** 条例の議案なら、その条例を根拠に挙げる事業（事業ごとの記録）。索引を読めなかったときは欄ごと出さない。
+   * @param {object} bill @returns {string} */
+  function ordinanceProjects(bill) {
+    const rows = window.SHINAGAWA_JIMUJIGYO_BILLS?.[bill.id];
+    if (!rows?.length) return "";
+    // 評価年度 rNN の事業は、令和(NN-1)年度に実施した事業
+    const row = item => `${link(item.name, "jigyo.html?id=" + encodeURIComponent(item.id))}（令和${Number(item.year.slice(1)) - 1}年度実施・${esc(item.ordinance)}）`;
+    return `<h3>この条例を根拠に挙げる事業（${rows.length}件）</h3>
+      ${list(rows.map(row))}
+      <p class="civic-note">事務事業評価シートの根拠法令・目的・概要に、この条例名が書かれている事業です。複数の年度にある事業は、最新の評価年度だけを載せています。</p>`;
+  }
+
   /** @param {object} bill @returns {string} */
   function billDetail(bill) {
     const configured = data.billDetails?.[bill.id] || {};
@@ -103,6 +115,7 @@
           `<p data-reading-copy="${level}">${annotate(value || bill.summary || missing)}</p>`).join("")
         : `<p>${annotate(bill.summary || missing)}</p>`}
       ${budgetProjects(bill)}
+      ${ordinanceProjects(bill)}
       <details><summary>原資料を確認する</summary><p>${original ? link(original.label, original.url) : missing}</p></details>
       ${fields.map(([title, value]) => `<h3>${esc(title)}</h3><p>${annotate(value || missing)}</p>`).join("")}
       <h3>審議経過・議決結果</h3>
@@ -146,6 +159,8 @@
     if (directId) {
       const bill = civic.bills().find(item => item.id === directId);
       if (bill && data.votes[bill.id]) await civic.loadScript("data/people.js");
+      // 条例の議案と事業ごとの記録の対応（data/jimujigyo-bills.js）。読めなくても議案の頁は出す
+      if (bill) await civic.loadScript("data/jimujigyo-bills.js").catch(error => console.warn("事業との対応を読み込めませんでした", error));
       root.innerHTML = bill ? billDetail(bill) : `<p>指定された議案は収録されていません。</p><p>${link("議案一覧", "gian.html")}</p>`;
       if (bill) {
         document.title = bill.title + " | 品川区議会DB";

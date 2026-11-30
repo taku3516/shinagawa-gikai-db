@@ -249,6 +249,70 @@ class BudgetBillsTest(unittest.TestCase):
         self.assertEqual(pj.bills_from_supplement(source), [{"meetingId": "r06-1t", "number": "第5号 議案", "title": "x"}])
 
 
+class OrdinanceBillsTest(unittest.TestCase):
+    """評価シートが根拠に挙げる条例と、その条例を制定・改正・廃止した議案をつなぐ。"""
+
+    BILLS = [
+        {"meetingId": "r05-4t", "number": "第80号 議案", "title": "第80号 議案 品川区児童相談所設置条例", "result": "原案可決"},
+        {"meetingId": "r06-1t", "number": "第10号 議案", "title": "第10号 議案 品川区立児童センター条例の一部を改正する条例", "result": "原案可決"},
+        {"meetingId": "r06-2t", "number": "第40号 議案", "title": "第40号 議案 品川区印鑑条例および品川区手数料条例の一部を改正する条例 (.pdf 120KB)", "result": "原案可決"},
+        {"meetingId": "r07-1t", "number": "第3号 議案", "title": "第3号 議案 品川区職員の給与に関する条例等の一部を改正する条例", "result": "原案可決"},
+        {"meetingId": "r07-1t", "number": "第5号 議案", "title": "第5号 議案 令和７年度品川区一般会計予算", "result": "原案可決"},
+        {"meetingId": "r07-1t", "number": "第9号 議案", "title": "第9号 議案 品川区立旧〇〇会館条例を廃止する条例", "result": "原案可決"},
+    ]
+
+    def test_件名から条例名を取り出す(self) -> None:
+        got = pj.ordinance_bills(self.BILLS)
+        self.assertEqual(sorted(got), sorted([
+            "品川区児童相談所設置条例", "品川区立児童センター条例", "品川区印鑑条例", "品川区手数料条例",
+            "品川区職員の給与に関する条例", "品川区立旧〇〇会館条例"]))
+        self.assertEqual(got["品川区印鑑条例"], [{
+            "id": "r06-2t:第40号議案", "meetingId": "r06-2t",
+            "title": "品川区印鑑条例および品川区手数料条例の一部を改正する条例", "result": "原案可決"}])
+
+    def test_予算議案は条例として拾わない(self) -> None:
+        self.assertNotIn("令和7年度品川区一般会計予算", " ".join(pj.ordinance_bills(self.BILLS)))
+
+    def test_評価シートに書かれた条例名でつなぐ(self) -> None:
+        projects = [
+            {"id": "r07-42-2", "legal": "児童福祉法、品川区児童相談所設置条例", "purpose": "", "overview": ""},
+            {"id": "r07-9-1", "legal": "", "purpose": "品川区立児童センター条例に基づき運営する", "overview": "品川区印鑑条例"},
+            {"id": "r07-1-1", "legal": "品川区情報公開条例", "purpose": "", "overview": ""},
+        ]
+        data = {"projects": projects}
+        pj.attach_ordinance_bills(data, pj.ordinance_bills(self.BILLS))
+        self.assertEqual(projects[0]["ordinances"], ["品川区児童相談所設置条例"])
+        # 根拠法令・目的・概要の順に、書かれていた順で並べる
+        self.assertEqual(projects[1]["ordinances"], ["品川区立児童センター条例", "品川区印鑑条例"])
+        # 議案の無い条例だけを挙げる事業には、欄を作らない
+        self.assertNotIn("ordinances", projects[2])
+        # 年度データには、この年度の事業が挙げる条例の議案だけを入れる
+        self.assertEqual(sorted(data["ordinanceBills"]), ["品川区児童相談所設置条例", "品川区印鑑条例", "品川区立児童センター条例"])
+
+    def test_長い条例名の一部だけでは別の条例とみなさない(self) -> None:
+        bills = [{"meetingId": "r06-1t", "number": "第1号", "title": "第1号 品川区立公園条例の一部を改正する条例"}]
+        projects = [{"id": "x", "legal": "品川区立公園条例施行規則", "purpose": "", "overview": ""},
+                    {"id": "y", "legal": "品川区立公園条例、同施行規則", "purpose": "", "overview": ""}]
+        pj.attach_ordinance_bills({"projects": projects}, pj.ordinance_bills(bills))
+        # 施行規則はその条例の下の規則なので、同じ条例としてつなぐ
+        self.assertEqual(projects[0]["ordinances"], ["品川区立公園条例"])
+        self.assertEqual(projects[1]["ordinances"], ["品川区立公園条例"])
+
+    def test_議案から事業を引く索引は同じ事業の最新年度だけを残す(self) -> None:
+        by_year = {
+            "r07": [{"id": "r07-9-1", "name": "児童センター運営費", "ordinances": ["品川区立児童センター条例"],
+                     "history": [{"id": "r06-9-1", "year": "r06"}]}],
+            "r06": [{"id": "r06-9-1", "name": "児童センター運営費", "ordinances": ["品川区立児童センター条例"]},
+                    {"id": "r06-3-3", "name": "廃止された事業", "ordinances": ["品川区立児童センター条例"]}],
+        }
+        index = pj.bill_project_index(by_year, pj.ordinance_bills(self.BILLS))
+        self.assertEqual(index["r06-1t:第10号議案"], [
+            {"id": "r07-9-1", "name": "児童センター運営費", "year": "r07", "ordinance": "品川区立児童センター条例"},
+            {"id": "r06-3-3", "name": "廃止された事業", "year": "r06", "ordinance": "品川区立児童センター条例"},
+        ])
+        self.assertNotIn("r05-4t:第80号議案", index)
+
+
 class PurposeBlockTest(unittest.TestCase):
     """目的・概要欄の切り出し（【概要】の小見出しが無いシートで実際に起きた崩れ）。"""
 
