@@ -585,7 +585,9 @@ def ordinance_bills(bills: list[dict[str, Any]]) -> dict[str, list[dict[str, Any
     found: dict[str, list[dict[str, Any]]] = {}
     for bill in bills:
         title = clean_title(bill)
-        for part in re.split(r"および|及び|並びに", nfkc(title).replace(" ", "")):
+        # 「品川区廃棄物の処理および再利用に関する条例」のように条例名の中にも「および」があるので、
+        # 次の条例名（品川区…）が続くときだけ、複数の条例を並べた接続詞として分ける
+        for part in re.split(r"(?:および|及び|並びに)(?=品川区)", nfkc(title).replace(" ", "")):
             match = ORDINANCE_TITLE.fullmatch(part)
             if not match:
                 continue
@@ -613,17 +615,19 @@ def attach_ordinance_bills(data: dict[str, Any], index: dict[str, list[dict[str,
 
 def bill_project_index(by_year: dict[str, list[dict[str, Any]]],
                        index: dict[str, list[dict[str, Any]]]) -> dict[str, list[dict[str, Any]]]:
-    """議案ID → その議案の条例を根拠に挙げる事業。同じ事業が複数年度にあれば最新年度だけを残す（議案の頁が重複で埋まらないように）。"""
+    """議案ID → その議案の条例を根拠に挙げる事業。同じ事業が複数年度でその議案につながるときは、最新年度だけを残す
+    （議案の頁が重複で埋まらないように）。最新年度のシートが条例を挙げなくなった事業は、挙げている年度のうち最新のものを残す。"""
     found: dict[str, list[dict[str, Any]]] = {}
-    newer_ids: set[str] = set()
+    covered: set[tuple[str, str]] = set()  # (過年度の事業ID, 議案ID)：新しい年度の同じ事業で、すでに載せた組
     for key in sorted(by_year, reverse=True):
         for row in by_year[key]:
-            if row["id"] in newer_ids:
-                continue
             for name in row.get("ordinances", []):
                 for bill in index.get(name, []):
+                    if (row["id"], bill["id"]) in covered:
+                        continue
+                    covered.add((row["id"], bill["id"]))
+                    covered.update((item["id"], bill["id"]) for item in row.get("history", []))
                     found.setdefault(bill["id"], []).append({"id": row["id"], "name": row["name"], "year": key, "ordinance": name})
-        newer_ids.update(item["id"] for row in by_year[key] for item in row.get("history", []))
     return found
 
 

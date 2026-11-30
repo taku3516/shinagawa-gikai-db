@@ -270,6 +270,10 @@ class OrdinanceBillsTest(unittest.TestCase):
             "id": "r06-2t:第40号議案", "meetingId": "r06-2t",
             "title": "品川区印鑑条例および品川区手数料条例の一部を改正する条例", "result": "原案可決"}])
 
+    def test_条例名の中のおよびでは分けない(self) -> None:
+        bills = [{"meetingId": "r06-1t", "number": "第28号 議案", "title": "第28号 議案 品川区廃棄物の処理および再利用に関する条例の一部を改正する条例"}]
+        self.assertEqual(sorted(pj.ordinance_bills(bills)), ["品川区廃棄物の処理および再利用に関する条例"])
+
     def test_予算議案は条例として拾わない(self) -> None:
         self.assertNotIn("令和7年度品川区一般会計予算", " ".join(pj.ordinance_bills(self.BILLS)))
 
@@ -311,6 +315,20 @@ class OrdinanceBillsTest(unittest.TestCase):
             {"id": "r06-3-3", "name": "廃止された事業", "year": "r06", "ordinance": "品川区立児童センター条例"},
         ])
         self.assertNotIn("r05-4t:第80号議案", index)
+
+    def test_最新年度が条例を挙げなくなっても過年度のつながりを残す(self) -> None:
+        bills = [{"meetingId": "r07-4t", "number": "第122号 議案", "title": "第122号 議案 品川区立区民斎場条例の一部を改正する条例"}]
+        by_year = {
+            "r07": [{"id": "r07-4-9", "name": "区民斎場運営費", "history": [{"id": "r06-4-9"}, {"id": "r05-3-39"}]}],
+            "r06": [{"id": "r06-4-9", "name": "区民斎場運営費", "ordinances": ["品川区立区民斎場条例"],
+                     "history": [{"id": "r07-4-9"}, {"id": "r05-3-39"}]}],
+            "r05": [{"id": "r05-3-39", "name": "区民斎場運営費", "ordinances": ["品川区立区民斎場条例"],
+                     "history": [{"id": "r07-4-9"}, {"id": "r06-4-9"}]}],
+        }
+        index = pj.bill_project_index(by_year, pj.ordinance_bills(bills))
+        # その条例を挙げている年度のうち、最新の令和6年度評価だけを残す
+        self.assertEqual(index["r07-4t:第122号議案"], [
+            {"id": "r06-4-9", "name": "区民斎場運営費", "year": "r06", "ordinance": "品川区立区民斎場条例"}])
 
 
 class PurposeBlockTest(unittest.TestCase):
