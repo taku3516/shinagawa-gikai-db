@@ -165,7 +165,7 @@
       ${select("policy", "政策分野", [""])}
       ${select("result", matrix ? "賛否" : "議決結果", matrix ? [["", "すべて"], ["split", "賛否が割れた"], ["unanimous", "全会一致（表決参加者）"]] : [""], params.get("result") || "")}
       ${input("q", "件名・議案番号", params.get("q") || "")}
-      <button>絞り込む</button></form><p role="status"></p><div class="civic-results" data-results></div>
+      <button>絞り込む</button></form><p role="status"></p><h2 class="visually-hidden">${matrix ? "賛否の一覧" : "議案の一覧"}</h2><div class="civic-results" data-results></div>
       <button type="button" data-more hidden>さらに表示</button>`;
     const form = root.querySelector("form");
     const switchView = document.querySelector("[data-legislative-switch]");
@@ -211,7 +211,7 @@
           const evidence = matrix ? voteDetails(item) : "";
           const detailsUrl = civic.billUrl(item);
           return `<article class="civic-result-row">
-            <h2>${link(item.title, detailsUrl)}</h2>
+            <h3>${link(item.title, detailsUrl)}</h3>
             <p>${esc([item.meeting?.name, item.number].filter(Boolean).join(" ／ "))}</p>
             <p class="civic-result-row__result">${esc(item.result || "議決結果未収録")}</p>
             ${matrix ? `<div class="civic-result-row__extra">${evidence

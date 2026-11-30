@@ -143,7 +143,10 @@
       font-weight: 700;
     }
     .loading-status[hidden] { display: none; }
-    .rows { display: grid; gap: 11px; }
+    /* 列幅を指定しないと、結果の中の長い英数字（URL・型番など）1つで全行が画面より広がり、
+       スマートフォンで横スクロールが出ていた。列を画面幅に収め、長い語は折り返す */
+    .rows { display: grid; grid-template-columns: minmax(0, 1fr); gap: 11px; }
+    .hitrow { min-width: 0; overflow-wrap: anywhere; }
     .hitrow {
       border: 1px solid var(--c-border);
       border-left: 4px solid var(--c-main);
@@ -155,7 +158,7 @@
        （緑＝ニュース、紫＝選挙…と覚える手がかりが無い）、
        色数だけが増えていた。カテゴリはバッジの文字が示すので、
        左罫はすべてキーカラーに統一する */
-    .hitrow h2 { margin: 1px 0 7px; line-height: 1.55; }
+    .hitrow h3 { margin: 1px 0 7px; line-height: 1.55; }
     .meta { margin: 0 0 7px; color: var(--c-main-dark); font-size: calc(12px * var(--fs)); font-weight: 700; line-height: 1.6; }
     .summary { margin: 0; color: var(--c-ink-soft); font-size: calc(13px * var(--fs)); line-height: 1.75; }
     .qa-summary {
@@ -327,6 +330,7 @@
           <span id="hit" aria-live="polite"></span>
           <span id="loading-status" class="loading-status" role="status" aria-live="polite" hidden></span>
         </div>
+        <h2 class="visually-hidden">検索結果</h2>
         <div id="results" class="rows"></div>
         <div id="guide" class="guide"></div>
         <nav id="pagination" class="pagination" aria-label="検索結果のページ" hidden></nav>
@@ -1074,7 +1078,7 @@
       }
       return `<article class="hitrow" data-category="${esc(categoryLabel)}">
         <div class="badges">${badges.filter(Boolean).join("")}</div>
-        <h2>${highlight(item.title, terms)}</h2>
+        <h3>${highlight(item.title, terms)}</h3>
         ${item.meta ? `<p class="meta">${highlight(item.meta, terms)}</p>` : ""}
         ${body}
         <div>${pillsHtml(item.links)}</div>

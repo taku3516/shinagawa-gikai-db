@@ -160,6 +160,21 @@ h3 {
 
 :is(h2, h3) > a:hover { color: var(--c-main-dark); }
 
+/* 読み上げ専用。一覧の上に置く H2 など、画面には出さずに見出しの階層だけを保つ。
+   一覧の各行の名前は H3 にするので、その親になる H2 がページに無いと H1 から
+   H3 へ飛んでしまう */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 /* 見出しではないが一覧の中で項目名を示す小見出し（以前の H4） */
 .label-heading {
   margin: var(--space-2) 0 var(--space-1);

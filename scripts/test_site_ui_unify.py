@@ -89,6 +89,32 @@ class SharedPartsTests(unittest.TestCase):
         news = page_styles((ROOT / 'news.html').read_text(encoding='utf-8'))
         self.assertIn('grid-template-columns: minmax(0, 1fr) minmax(0, 1fr)', news)
 
+    def test_repeated_row_titles_are_h3_under_one_list_heading(self) -> None:
+        # 一覧の各行（議案・議員・人物・検索結果・報告書・データ台帳）の名前は H3。
+        # H2 のままだと何十個も並んで重く見え、見出しの階層も「行＝節」になってしまう。
+        # 一覧の上には読み上げ用の H2 を1つ置き、H1→H2→H3 の順を保つ
+        rows = {
+            'civic-legislation.js': '<h3>${link(item.title, detailsUrl)}</h3>',
+            'civic-services.js': '<h3>${link(label, url)}</h3>',
+            'giin.html': '<h3>${esc(m.name)}</h3>',
+            'rekishi-jinbutsu.html': '<h3>${esc(person.name)}</h3>',
+            'kensaku.html': '<h3>${highlight(item.title, terms)}</h3>',
+            'senkyo-shushi.html': '<h3>${esc(report.candidateName)}</h3>',
+        }
+        for name, row in rows.items():
+            text = (ROOT / name).read_text(encoding='utf-8')
+            with self.subTest(source=name):
+                self.assertIn(row, text)
+                self.assertIn('<h2 class="visually-hidden"', text)
+        self.assertIn('.visually-hidden', (ROOT / 'site-base.css').read_text(encoding='utf-8'))
+        # 人物の項目の中の「出典」などは、人物名（H3）の下のラベルにする
+        self.assertNotRegex((ROOT / 'rekishi-jinbutsu.html').read_text(encoding='utf-8'), r'class="block"><h3>')
+
+    def test_search_results_fit_the_screen(self) -> None:
+        # 列幅を指定しない grid は、結果の中の長い語1つで全行が画面より広がる（375pxで横スクロールが出ていた）
+        styles = page_styles((ROOT / 'kensaku.html').read_text(encoding='utf-8'))
+        self.assertRegex(styles, r'\.rows\s*\{[^}]*grid-template-columns:\s*minmax\(0, 1fr\)')
+
     def test_headings_stop_at_h3(self) -> None:
         sources = [p for p in site_pages() if p.name not in NESTED_HEADING_PAGES]
         sources += sorted(ROOT.glob('civic-*.js')) + [ROOT / 'events-page.js', ROOT / 'kosaihi-page.js']
