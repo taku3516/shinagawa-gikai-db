@@ -49,7 +49,15 @@ test("交際費のデータは同じ書式で、公式ページと単位を持�
         // 区分名は公式の表記のまま持ち、使う名前はすべて categories に載せる
         for (const row of period.breakdown) assert.ok(dataset.categories.includes(row.category), `${period.id} ${row.category}`);
         assert.equal(period.breakdown.reduce((sum, row) => sum + row.count, 0), period.count, period.id);
-        assert.equal(period.breakdown.reduce((sum, row) => sum + row.amount, 0), period.amount, period.id);
+        // 公式の表そのものが合わない期間（平成29年度7〜9月）は、合計行を period.amount に、区分の和を discrepancy に持つ
+        const breakdownAmount = period.breakdown.reduce((sum, row) => sum + row.amount, 0);
+        if (period.discrepancy) {
+          assert.equal(breakdownAmount, period.discrepancy.breakdownAmount, period.id);
+          assert.notEqual(breakdownAmount, period.amount, period.id);
+          assert.ok(period.discrepancy.note, period.id);
+        } else {
+          assert.equal(breakdownAmount, period.amount, period.id);
+        }
       }
     }
   }
@@ -57,14 +65,18 @@ test("交際費のデータは同じ書式で、公式ページと単位を持�
   assert.equal(data.kucho.periodUnit, "month");
 });
 
-test("議長交際費は公式公開分の令和4〜8年度を新しい順に持つ", () => {
+test("議長交際費は公式公開分の平成23〜令和8年度（平成30〜令和2年度を除く）を新しい順に持つ", () => {
   const { SHINAGAWA_KOSAIHI: data } = loadKosaihi();
   const years = data.gicho.fiscalYears;
-  assert.deepEqual(Array.from(years, year => year.id), ["r08", "r07", "r06", "r05", "r04"]);
+  // 平成30年度〜令和2年度のページは区議会サイトにも Web Archive にも無い
+  assert.deepEqual(Array.from(years, year => year.id), ["r08", "r07", "r06", "r05", "r04", "r03", "h29", "h28", "h27", "h26", "h25", "h24", "h23"]);
   // 年度末（1〜3月）まで公開済みの年度だけが complete
   for (const year of years) {
     assert.equal(year.complete, year.periods.some(period => period.id.endsWith("-q4")), year.id);
-    assert.match(year.sourceUrl, /^https:\/\/gikai\.city\.shinagawa\.tokyo\.jp\/about\/role\/spending/);
+    // 区議会サイトから消えた年度（令和3年度）は保存版へ案内し、元のURLを archive に残す
+    const official = year.archive ? year.archive.original : year.sourceUrl;
+    assert.match(official, /^https:\/\/gikai\.city\.shinagawa\.tokyo\.jp\/about\/role\/spending/);
+    if (year.archive) assert.equal(year.sourceUrl, `https://web.archive.org/web/${year.archive.capturedAt.replaceAll("-", "")}/${year.archive.original}`);
     // 期間は4〜6月から順に並べる
     const order = Array.from(year.periods, period => period.id.slice(-2));
     assert.deepEqual(order, [...order].sort(), year.id);
@@ -117,6 +129,37 @@ test("期間ごとの表には区分別の内訳と原資料へのリンクを�
   assert.ok(html.includes("&lt;香典&gt;"), "備考はエスケープする");
   assert.ok(html.includes("https://example.test/r8#q1"));
   assert.match(html, /途中/);
+});
+
+test("区議会サイトから消えた年度は保存版と保存日を示し、公式の表の食い違いは書き添える", () => {
+  const { SHINAGAWA_KOSAIHI: data, SHINAGAWA_KOSAIHI_VIEW: view } = loadKosaihi();
+  const html = view.renderYears({
+    ...data.gicho,
+    fiscalYears: [{
+      id: "r03", label: "令和3年度", complete: false,
+      sourceUrl: "https://web.archive.org/web/20260123041556/https://example.test/r3",
+      archive: { original: "https://example.test/r3", capturedAt: "2026-01-23" },
+      periods: [{
+        id: "r03-q2", label: "7月〜9月", count: 2, amount: 15000,
+        discrepancy: { breakdownAmount: 17000, note: "公式の表では区分の金額の和と合計行が合いません。" },
+        breakdown: [{ category: "会費", count: 2, amount: 17000, notes: [] }]
+      }]
+    }]
+  });
+  assert.match(html, /公式の年度ページ（保存版）/);
+  assert.match(html, /2026年1月23日/);
+  assert.match(html, /区分の和は17,000円/);
+  assert.match(html, /合計行は15,000円/);
+  // 期間・年度の合計は公式の合計行のまま
+  assert.match(html, /2件／15,000円/);
+});
+
+test("収録していない年度があれば、その年度を書き添える", () => {
+  const { SHINAGAWA_KOSAIHI: data, SHINAGAWA_KOSAIHI_VIEW: view } = loadKosaihi();
+  const year = (id, label) => ({ id, label, complete: true, periods: [] });
+  const html = view.renderYears({ ...data.gicho, fiscalYears: [year("r04", "令和4年度"), year("r03", "令和3年度"), year("h29", "平成29年度"), year("h28", "平成28年度")] });
+  assert.match(html, /平成30年度・令和元年度・令和2年度は収録していません/);
+  assert.doesNotMatch(view.renderYears({ ...data.gicho, fiscalYears: [year("r04", "令和4年度"), year("r03", "令和3年度")] }), /収録していません/);
 });
 
 test("区長交際費は公式公開分の令和5〜8年度を月ごとに持ち、月ごとの明細PDFへ案内する", () => {

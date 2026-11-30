@@ -66,6 +66,12 @@
     </table>`;
   }
 
+  /** "2026-01-23" を「2026年1月23日」にする @param {string} iso @returns {string} */
+  function jaDate(iso) {
+    const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || "");
+    return match ? `${match[1]}年${Number(match[2])}月${Number(match[3])}日` : "";
+  }
+
   /** @returns {string} */
   function renderPeriod(period) {
     return `<article class="period" id="kosaihi-${esc(period.id)}">
@@ -74,6 +80,7 @@
         <p class="period-total">${esc(period.count)}件／${esc(yen(period.amount))}</p>
         ${period.document ? externalLink(period.document) : ""}
       </div>
+      ${period.discrepancy ? `<p class="period-note">${esc(period.discrepancy.note)}（区分の和は${esc(yen(period.discrepancy.breakdownAmount))}、合計行は${esc(yen(period.amount))}。件数・金額の合計は合計行のまま載せています）</p>` : ""}
       ${renderBreakdown(period)}
       ${renderItems(period)}
     </article>`;
@@ -88,8 +95,9 @@
         <h2>${esc(year.label)}</h2>
         <span class="count-badge">${esc(total.count)}件／${esc(yen(total.amount))}</span>
         <small>${esc(note)}</small>
-        ${year.sourceUrl ? `<a href="${esc(year.sourceUrl)}" target="_blank" rel="noopener">公式の年度ページ ↗</a>` : ""}
+        ${year.sourceUrl ? `<a href="${esc(year.sourceUrl)}" target="_blank" rel="noopener">${year.archive ? "公式の年度ページ（保存版）" : "公式の年度ページ"} ↗</a>` : ""}
       </div>
+      ${year.archive ? `<p class="period-note">この年度のページは区議会サイトから削除されたため、${esc(jaDate(year.archive.capturedAt))}に Web Archive が保存したものから載せています。</p>` : ""}
       ${year.periods.map(renderPeriod).join("")}
     </section>`;
   }
@@ -100,7 +108,27 @@
       return `<div class="empty">支出状況のデータは準備中です。<br />
         最新の内容は${externalLink({ label: dataset.officialLabel, url: dataset.officialUrl }, "")}でご確認ください。</div>`;
     }
-    return dataset.fiscalYears.map(renderYear).join("");
+    const gaps = missingYears(dataset.fiscalYears);
+    const gapNote = gaps.length
+      ? `<p class="period-note">${esc(gaps.join("・"))}は収録していません（公式サイトにも Web Archive の保存版にも、その年度のページが残っていません）。</p>` : "";
+    return gapNote + dataset.fiscalYears.map(renderYear).join("");
+  }
+
+  /**
+   * 収録している最初と最後の年度の間で、抜けている年度名を古い順に返す。
+   * 年度IDは r04（令和4年度）・h29（平成29年度）の形。
+   * @param {Array<{id: string}>} years @returns {string[]}
+   */
+  function missingYears(years) {
+    const toYear = id => ({ r: 2018, h: 1988 })[id[0]] + Number(id.slice(1));
+    const present = new Set(years.map(year => toYear(year.id)).filter(Number.isFinite));
+    if (!present.size) return [];
+    const label = year => year >= 2019 ? `令和${year === 2019 ? "元" : year - 2018}年度` : `平成${year - 1988}年度`;
+    const result = [];
+    for (let year = Math.min(...present); year <= Math.max(...present); year += 1) {
+      if (!present.has(year)) result.push(label(year));
+    }
+    return result;
   }
 
   /** 制度の説明と公式資料への入口 @returns {string} */
