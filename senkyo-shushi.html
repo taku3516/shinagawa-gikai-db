@@ -130,6 +130,18 @@
           </ul>
         </aside>
 
+        <aside id="tokyo-report-access" class="source-guide" aria-labelledby="tokyo-report-title">
+          <h2 id="tokyo-report-title">都議選・都議補選の報告書を確認する</h2>
+          <p>選挙運動費用収支報告書の担当は東京都選挙管理委員会事務局の選挙課です。集計値を照合するときは、執行日・品川区選挙区・候補者名を伝え、閲覧できる資料と手続を確認してください。</p>
+          <ul>
+            <li>令和7年6月22日執行の東京都議会議員選挙</li>
+            <li>令和6年7月7日執行の東京都議会議員補欠選挙</li>
+          </ul>
+          <div class="source-links">
+            <a class="source-link" href="https://www.senkyo.metro.tokyo.lg.jp/inquiry" target="_blank" rel="noopener">東京都選挙管理委員会事務局の窓口 ↗</a>
+          </div>
+        </aside>
+
         <div class="filter-panel" aria-label="選挙収支報告書の絞り込み">
           <div class="controls">
             <div class="field">
@@ -240,13 +252,15 @@
         const rosterUrl = report.personId
           ? `giin.html?person=${encodeURIComponent(report.personId)}&q=${encodeURIComponent(report.candidateName || "")}`
           : `giin.html?q=${encodeURIComponent(report.candidateName || "")}`;
+        const tokyoGuide = report.status === "provided-table" && ["tokyo-assembly", "tokyo-assembly-by"].includes(report.electionType)
+          ? '<a class="report-link" href="#tokyo-report-access">都選管で報告書を確認する</a>' : "";
         return `<article class="report-card" id="report-${esc(report.id)}">
           <h2>${esc(report.candidateName)}</h2>
           <p class="report-meta">${esc(report.electionDate || "実施日確認中")}／${esc(report.electionName || labelFor(data.electionTypes, report.electionType))}</p>
           <div><span class="badge">${esc(labelFor(data.statuses, report.status))}</span><span class="badge">${esc(report.reportKind || "資料種別確認中")}</span></div>
           ${figuresHtml(report)}
           ${report.note ? `<p>${esc(report.note)}</p>` : ""}
-          <div class="report-actions">${links.map(link => `<a class="report-link" href="${esc(link.url)}" target="_blank" rel="noopener">${esc(link.label)}</a>`).join("")}<a class="report-link" href="${esc(rosterUrl)}">政治家名簿を見る</a></div>
+          <div class="report-actions">${links.map(link => `<a class="report-link" href="${esc(link.url)}" target="_blank" rel="noopener">${esc(link.label)}</a>`).join("")}${tokyoGuide}<a class="report-link" href="${esc(rosterUrl)}">政治家名簿を見る</a></div>
         </article>`;
       }
 

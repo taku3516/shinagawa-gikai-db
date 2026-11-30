@@ -2648,6 +2648,104 @@ window.SHINAGAWA_DB.years["h14"] = {
   ],
   "petitions": [
     {
+      "meetingId": "h14-2t",
+      "number": "平成14年 請願第5号",
+      "title": "東京法務局品川出張所移転に反対する請願",
+      "result": "",
+      "note": "平成14年7月1日の総務委員会で全会一致で採択したと提案説明で報告されました。本会議の個別結果は審査結果報告書での確認が必要です。",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "7月12日の本会議会議録（追加日程第1）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=34#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h14-2t",
+      "number": "平成14年 請願第8号",
+      "title": "都市計画道路補助第29号線の計画廃止を求める請願",
+      "result": "",
+      "note": "平成14年7月1日の建設委員会で全会一致で採択すべきものと決定しました。本会議の個別結果は審査結果報告書での確認が必要です。",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "7月12日の本会議会議録（追加日程第2）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=34#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h14-3t",
+      "number": "平成14年 請願第15号",
+      "title": "品川区内の都立定時制高校の存続に関する請願",
+      "result": "",
+      "note": "平成14年9月24日の文教委員会で全会一致で採択すべきものと決定しました。本会議の個別結果は審査結果報告書での確認が必要です。",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "10月17日の本会議会議録（追加議事日程（2）日程第4）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=42#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h14-3t",
+      "number": "平成14年 請願第16号",
+      "title": "都市計画税の軽減措置の継続につき意見書の提出を求める請願",
+      "result": "",
+      "note": "平成14年9月24日の区民委員会で全会一致で採択すべきものと決定しました。本会議の個別結果は審査結果報告書での確認が必要です。",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "10月17日の本会議会議録（追加議事日程（2）日程第3）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=42#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h14-3t",
+      "number": "平成14年 請願第17号",
+      "title": "都市計画税の軽減措置の継続につき意見書の提出を求める請願",
+      "result": "",
+      "note": "平成14年9月24日の区民委員会で全会一致で採択すべきものと決定しました。本会議の個別結果は審査結果報告書での確認が必要です。",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "10月17日の本会議会議録（追加議事日程（2）日程第3）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=42#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h14-3t",
+      "number": "平成14年 請願第18号",
+      "title": "小規模非住宅用地の固定資産税・都市計画税の減免措置の継続につき意見書の提出を求める請願",
+      "result": "",
+      "note": "平成14年9月24日の区民委員会で全会一致で採択すべきものと決定しました。本会議の個別結果は審査結果報告書での確認が必要です。",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "10月17日の本会議会議録（追加議事日程（2）日程第2）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=42#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h14-3t",
+      "number": "平成14年 請願第19号",
+      "title": "小規模非住宅用地の固定資産税・都市計画税の減免措置の継続につき意見書の提出を求める請願",
+      "result": "",
+      "note": "平成14年9月24日の区民委員会で全会一致で採択すべきものと決定しました。本会議の個別結果は審査結果報告書での確認が必要です。",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "10月17日の本会議会議録（追加議事日程（2）日程第2）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=42#one"
+        }
+      ]
+    },
+    {
       "meetingId": "h14-4t",
       "number": "14年 請願第23号",
       "title": "品川文化振興事業団のアルゼンチン国債購入問題の真相解明と損害賠償を求める請願",
