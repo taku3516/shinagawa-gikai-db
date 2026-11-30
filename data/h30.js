@@ -110,6 +110,65 @@ window.SHINAGAWA_DB.years["h30"] = {
       }
     },
     {
+      "id": "h30-1r",
+      "monthLabel": "5月",
+      "name": "平成30年第1回臨時会",
+      "type": "臨時会",
+      "summary": "5月29日に議長の不信任に関する動議を可決し、陳情4件の審査結果を決定しました。",
+      "links": [
+        {
+          "type": "official",
+          "label": "公式の議案・陳情一覧を見る",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h30_01r/h30_01t"
+        },
+        {
+          "type": "minutes",
+          "label": "5月29日の本会議会議録を読む",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=754#one"
+        }
+      ],
+      "events": [
+        {
+          "date": "5月29日",
+          "title": "議長の不信任に関する動議",
+          "description": "無記名投票の投票総数29票のうち、賛成19票、反対10票で可決。このほか、出席議員数と投票総数の差の7票は棄権とされました。",
+          "links": [
+            {
+              "type": "minutes",
+              "label": "5月29日の本会議会議録を読む",
+              "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=754#one"
+            }
+          ]
+        },
+        {
+          "date": "5月29日",
+          "title": "請願・陳情の審査結果",
+          "description": "陳情4件のうち、1件を趣旨採択、3件を不採択としました。荏原地域の障害者施設に関する陳情と羽田新ルート計画に関する陳情は、いずれも起立少数で不採択となりました。",
+          "links": [
+            {
+              "type": "minutes",
+              "label": "5月29日の本会議会議録を読む",
+              "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=754#one"
+            }
+          ]
+        },
+        {
+          "date": "5月29日",
+          "title": "行財政改革特別委員会設置に関する動議",
+          "description": "異議なく委員会の設置を決定し、調査事項を付託しました。",
+          "links": [
+            {
+              "type": "minutes",
+              "label": "5月29日の本会議会議録を読む",
+              "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=754#one"
+            }
+          ]
+        }
+      ],
+      "detailTitle": "平成30年第1回臨時会の詳細",
+      "detailLead": "5月29日の動議と陳情の審査結果を掲載しています。"
+    },
+    {
       "id": "h30-2t",
       "monthLabel": "6月〜7月",
       "name": "平成30年第2回定例会",
