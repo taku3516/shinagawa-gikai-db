@@ -274,6 +274,15 @@ class OrdinanceBillsTest(unittest.TestCase):
         bills = [{"meetingId": "r06-1t", "number": "第28号 議案", "title": "第28号 議案 品川区廃棄物の処理および再利用に関する条例の一部を改正する条例"}]
         self.assertEqual(sorted(pj.ordinance_bills(bills)), ["品川区廃棄物の処理および再利用に関する条例"])
 
+    def test_条例名の中の読点でも落とさない(self) -> None:
+        bills = [
+            {"meetingId": "r06-1t", "number": "第24号 議案", "title": "第24号 議案 品川区指定地域密着型サービスの事業の人員、設備および運営の基準等に関する条例の一部を改正する条例"},
+            {"meetingId": "r07-1t", "number": "第8号 議案", "title": "第8号 議案 品川区議会議員の議員報酬、費用弁償及び期末手当に関する条例の一部を改正する条例"},
+        ]
+        self.assertEqual(sorted(pj.ordinance_bills(bills)), sorted([
+            "品川区指定地域密着型サービスの事業の人員、設備および運営の基準等に関する条例",
+            "品川区議会議員の議員報酬、費用弁償及び期末手当に関する条例"]))
+
     def test_予算議案は条例として拾わない(self) -> None:
         self.assertNotIn("令和7年度品川区一般会計予算", " ".join(pj.ordinance_bills(self.BILLS)))
 
