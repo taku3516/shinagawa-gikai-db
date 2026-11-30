@@ -80,7 +80,7 @@
         <p class="period-total">${esc(period.count)}件／${esc(yen(period.amount))}</p>
         ${period.document ? externalLink(period.document) : ""}
       </div>
-      ${period.discrepancy ? `<p class="period-note">${esc(period.discrepancy.note)}（区分の和は${esc(yen(period.discrepancy.breakdownAmount))}、合計行は${esc(yen(period.amount))}。件数・金額の合計は合計行のまま載せています）</p>` : ""}
+      ${period.discrepancy ? `<p class="period-note">${esc(period.discrepancy.note)}${Number.isFinite(period.discrepancy.breakdownAmount) ? `（区分の和は${esc(yen(period.discrepancy.breakdownAmount))}、合計行は${esc(yen(period.amount))}。件数・金額の合計は合計行のまま載せています）` : ""}</p>` : ""}
       ${renderBreakdown(period)}
       ${renderItems(period)}
     </article>`;
@@ -97,7 +97,7 @@
         <small>${esc(note)}</small>
         ${year.sourceUrl ? `<a href="${esc(year.sourceUrl)}" target="_blank" rel="noopener">${year.archive ? "公式の年度ページ（保存版）" : "公式の年度ページ"} ↗</a>` : ""}
       </div>
-      ${year.archive ? `<p class="period-note">この年度のページは区議会サイトから削除されたため、${esc(jaDate(year.archive.capturedAt))}に Web Archive が保存したものから載せています。</p>` : ""}
+      ${year.archive ? `<p class="period-note">この年度のページは公式サイトから削除されたため、${esc(jaDate(year.archive.capturedAt))}に Web Archive が保存したものから載せています。</p>` : ""}
       ${year.periods.map(renderPeriod).join("")}
     </section>`;
   }
@@ -110,7 +110,7 @@
     }
     const gaps = missingYears(dataset.fiscalYears);
     const gapNote = gaps.length
-      ? `<p class="period-note">${esc(gaps.join("・"))}は収録していません（公式サイトにも Web Archive の保存版にも、その年度のページが残っていません）。</p>` : "";
+      ? `<p class="period-note">${esc(gaps.join("・"))}は収録していません（公式サイトにも Web Archive の保存版にも、年度全体を確かめられるページが残っていません）。</p>` : "";
     return gapNote + dataset.fiscalYears.map(renderYear).join("");
   }
 

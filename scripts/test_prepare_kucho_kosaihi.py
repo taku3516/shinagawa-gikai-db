@@ -56,6 +56,79 @@ class YearPageTest(unittest.TestCase):
         self.assertLess(kucho.fiscal_order("r07-04"), kucho.fiscal_order("r07-12"))
 
 
+OLD_YEAR_PAGE = """
+<title>令和元年度分｜品川区</title>
+<div id="contents-detail"><h2>令和元年度分</h2>
+<table class="base-data"><tbody>
+<tr><td><strong>年</strong></td><td><strong>月</strong></td><td><strong>件数</strong></td><td><strong>金額（円）</strong></td></tr>
+<tr><td rowspan="9">平成31年</td><td>4月</td><td>7&nbsp;</td><td>44,000</td></tr>
+<tr><td>5月</td><td>19</td><td>134,500</td></tr>
+<tr><td>令和2年</td><td>2月</td><td>16</td><td>140,000</td></tr>
+<tr><td></td><td>3月</td><td>0</td><td>0</td></tr>
+</tbody></table>
+<a href="./../../../ct/pdf/reiwa1_1.pdf">平成31年4月分(PDF : 56KB)</a>
+<a href="./../../../ct/pdf/reiwa1_2.pdf">令和元年5月分(PDF : 71KB)</a>
+<a href="./../../../ct/pdf/reiwa1_11.pdf">令和2年2月分(PDF : 75KB)</a>
+</div>"""
+OLD_YEAR_URL = ("https://www.city.shinagawa.tokyo.jp/PC/kuseizyoho/kuseizyoho-siryo/kuseizyoho-siryo-zaisei/"
+                "kuseizyoho-siryo-zaisei-shinagawa/kuseizyoho-siryo-zaisei-shinagawa-kuchokousaihi/sisyutuzyoukyou/reiwa1.html")
+
+MONTH_PAGE = """<div id="contents-detail"><h2>平成30年1月分</h2><table>
+<tr><th>月</th><th>日</th><th>件名</th><th>金額（円）</th></tr>
+<tr><td>1</td><td>5</td><td>東京都品川歯科医師会新年会</td><td>10,000</td></tr>
+<tr><td>1</td><td>30</td><td>東京青年会議所品川区委員会新年賀詞交歓会</td><td>15,000</td></tr>
+<tr><td colspan="3">合 計</td><td>25,000</td></tr>
+</table></div>"""
+
+
+class OldYearPageTest(unittest.TestCase):
+    """平成29年度〜令和3年度は旧区サイトの年度ページ（Web Archive の保存版）から読む。"""
+
+    def test_reads_months_with_blank_year_cells_and_era_labels(self) -> None:
+        year = kucho.parse_old_year_page(OLD_YEAR_PAGE, OLD_YEAR_URL)
+        self.assertEqual((year["id"], year["label"]), ("r01", "令和元年度"))
+        self.assertEqual([(m["id"], m["count"], m["amount"]) for m in year["months"]],
+                         [("r01-04", 7, 44000), ("r01-05", 19, 134500), ("r01-02", 16, 140000), ("r01-03", 0, 0)])
+        # 「平成31年4月分」「令和元年5月分」のリンクも月に結び付ける
+        self.assertTrue(year["months"][0]["pdf"].endswith("/ct/pdf/reiwa1_1.pdf"))
+        self.assertTrue(year["months"][1]["pdf"].endswith("/ct/pdf/reiwa1_2.pdf"))
+        self.assertIsNone(year["months"][3]["pdf"])
+
+    def test_heisei_year_id(self) -> None:
+        page = OLD_YEAR_PAGE.replace("令和元年度分", "平成29年度分").replace("平成31年", "平成29年").replace("令和2年", "平成30年")
+        page = page.replace("令和元年5月分", "平成29年5月分").replace("令和2年2月分", "平成30年2月分")
+        year = kucho.parse_old_year_page(page, OLD_YEAR_URL)
+        self.assertEqual((year["id"], year["label"], year["months"][2]["id"]), ("h29", "平成29年度", "h29-02"))
+
+    def test_month_page_items_and_total(self) -> None:
+        items, total = kucho.parse_month_page(MONTH_PAGE)
+        self.assertEqual(items, [{"day": 5, "title": "東京都品川歯科医師会新年会", "amount": 10000},
+                                 {"day": 30, "title": "東京青年会議所品川区委員会新年賀詞交歓会", "amount": 15000}])
+        self.assertEqual(total, (2, 25000))
+
+    def test_year_table_error_is_corrected_with_two_sources_and_recorded(self) -> None:
+        # 平成30年度の年度ページは平成31年1月を971,000円とするが、明細PDF（明細の和・合計行）と
+        # 旧区サイトの月ごとのページはどちらも86件・671,000円。裏付けのある値に直し、食い違いを残す
+        month = {"id": "h30-01", "label": "1月", "count": 86, "amount": 971000, "pdf": None}
+        kucho.correct_year_table(month)
+        self.assertEqual(month["amount"], 671000)
+        self.assertEqual(month["discrepancy"]["tableAmount"], 971000)
+        self.assertIn("971,000円", month["discrepancy"]["note"])
+        # 公式の表が直されて食い違いが無くなったら、記録の方を外すよう止める
+        fixed = {"id": "h30-01", "label": "1月", "count": 86, "amount": 671000, "pdf": None}
+        with self.assertRaises(ValueError):
+            kucho.correct_year_table(fixed)
+        other = {"id": "h30-02", "label": "2月", "count": 22, "amount": 176500, "pdf": None}
+        kucho.correct_year_table(other)
+        self.assertNotIn("discrepancy", other)
+
+    def test_old_years_are_listed_with_snapshots(self) -> None:
+        self.assertEqual([year_id for year_id, *_ in kucho.OLD_YEARS], ["r03", "r02", "r01", "h30", "h29"])
+        for _, url, snapshot in kucho.OLD_YEARS:
+            self.assertIn("/sisyutuzyoukyou/", url)
+            self.assertRegex(snapshot, r"^\d{14}$")
+
+
 class DetailPageTest(unittest.TestCase):
     def test_columns_split_by_position_not_by_text(self) -> None:
         # 件名が数字で始まっても、日の列とは混ざらない
@@ -95,7 +168,11 @@ class GuideTest(unittest.TestCase):
     def test_guide_lists_publication_categories_standards_transcribed_and_contact(self) -> None:
         guide = kucho.guide("2026-11-30")
         headings = [entry["heading"] for entry in guide]
-        self.assertEqual(headings, ["公開のしかた", "区分", "支出の基準", "書き写した月", "問い合わせ先"])
+        self.assertEqual(headings, ["公開のしかた", "区分", "支出の基準", "書き写した月", "過去の年度", "問い合わせ先"])
+        past = next(entry for entry in guide if entry["heading"] == "過去の年度")["text"]
+        # 平成29年度〜令和3年度は旧区サイトの保存版から。令和4年度は載せていない理由も書く
+        self.assertIn("平成29年度〜令和3年度", past)
+        self.assertIn("令和4年度", past)
         text = " ".join(entry["text"] for entry in guide)
         self.assertIn("令和8年11月30日", text)
         # 書き写した月は TRANSCRIBED から作る（年度の1〜3月は暦の翌年）

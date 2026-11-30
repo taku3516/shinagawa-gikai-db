@@ -130,7 +130,8 @@ test("書き出し済みのexportsに公式サイトの旧URLが残っていな�
 test("収集スクリプトが公式サイトの旧URLを叩いていない", () => {
   // repair_news_urls.py は旧URLを見分けるのが仕事なので、定義として持っています。
   // public_comments_archive.py は消えた旧ページを Web Archive 経由でだけ取得する（区のサイトへは出ない）。
-  const exempt = new Set(["repair_news_urls.py", "public_comments_archive.py"]);
+  // kucho_kosaihi_archive.py は区長交際費の旧ページの所在だけを持ち、Web Archive 経由でだけ読まれる。
+  const exempt = new Set(["repair_news_urls.py", "public_comments_archive.py", "kucho_kosaihi_archive.py"]);
   assertNoOldUrls(
     "../scripts/",
     (name) => name.endsWith(".py") && !name.startsWith("test_") && !exempt.has(name),
