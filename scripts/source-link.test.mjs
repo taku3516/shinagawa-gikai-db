@@ -18,10 +18,27 @@ const OLD_URL_PREFIXES = [
   "https://www.city.shinagawa.tokyo.jp/ct/",
 ];
 
-/** 文字列に含まれる旧URLの件数を数える。 */
+/**
+ * 文字列に含まれる旧URLの件数を数える。
+ * 次の2つは押しても404にならないので数えない（区のサイトから消えた意見募集の令和3年度分など）。
+ * - Web Archive の保存版URL（https://web.archive.org/web/20240621022203/https://www.city…/PC/…）
+ * - 保存版の元URLを記録する "original" 欄（画面ではリンクにしない）
+ */
 function countOldUrls(text) {
-  return OLD_URL_PREFIXES.reduce((total, prefix) => total + text.split(prefix).length - 1, 0);
+  return OLD_URL_PREFIXES.reduce((total, prefix) => {
+    const escaped = prefix.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&");
+    const live = new RegExp(`(?<!web\\.archive\\.org/web/\\d{14}(?:id_)?/)(?<!"original": ")${escaped}`, "g");
+    return total + (text.match(live) || []).length;
+  }, 0);
 }
+
+test("旧URLの数え方：保存版URLと元URLの記録は数えない", () => {
+  const old = "https://www.city.shinagawa.tokyo.jp/PC/a/b.html";
+  assert.equal(countOldUrls(`"url": "${old}"`), 1);
+  assert.equal(countOldUrls(`"url": "https://web.archive.org/web/20240621022203/${old}"`), 0);
+  assert.equal(countOldUrls(`"original": "${old}"`), 0);
+  assert.equal(countOldUrls(`<a href="${old}">`), 1);
+});
 
 /** HTMLに埋め込まれた名前付き関数を、波かっこを数えて切り出す。 */
 function extractFunction(htmlPath, name) {
@@ -112,7 +129,8 @@ test("書き出し済みのexportsに公式サイトの旧URLが残っていな�
 
 test("収集スクリプトが公式サイトの旧URLを叩いていない", () => {
   // repair_news_urls.py は旧URLを見分けるのが仕事なので、定義として持っています。
-  const exempt = new Set(["repair_news_urls.py"]);
+  // public_comments_archive.py は消えた旧ページを Web Archive 経由でだけ取得する（区のサイトへは出ない）。
+  const exempt = new Set(["repair_news_urls.py", "public_comments_archive.py"]);
   assertNoOldUrls(
     "../scripts/",
     (name) => name.endsWith(".py") && !name.startsWith("test_") && !exempt.has(name),

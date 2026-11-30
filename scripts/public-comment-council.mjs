@@ -34,8 +34,10 @@ export function normalize(text) {
 export function planKeys(title) {
   const base = normalize(title).replace(/\([^)]*\)/g, "");
   const parts = base.split("・");
-  // 「障害者計画・第7期障害福祉計画」のように、どの部分も計画名として独立しているときだけ分ける
-  const separate = parts.length > 1 && parts.every(part => part.length >= 4 && /(計画|方針|プラン)$/.test(part));
+  // 「障害者計画・第7期障害福祉計画」のように、どの部分も計画名として独立しているときだけ分ける。
+  // 「水とみどりの基本計画・行動計画」の「行動計画」のような一般語だけの部分は独立した名前ではない
+  const generic = /^(基本|行動|実施|推進|整備|事業)(計画|方針)$/;
+  const separate = parts.length > 1 && parts.every(part => part.length >= 4 && /(計画|方針|プラン)$/.test(part) && !generic.test(part));
   return (separate ? parts : [base]).filter(key => key.length >= 4);
 }
 

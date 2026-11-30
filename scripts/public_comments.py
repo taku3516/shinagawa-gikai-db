@@ -31,6 +31,8 @@ from urllib.parse import urljoin, urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT_PATH = ROOT / "data" / "public-comments.js"
+# 区のサイトから消えた年度の案件（Web Archive の保存版から scripts/public_comments_archive.py で作る）
+ARCHIVE_PATH = ROOT / "data" / "public-comments-archive.json"
 
 INDEX_URL = "https://www.city.shinagawa.tokyo.jp/kusei/kohokocho/1006648/1006650/index.html"
 ALLOWED_HOST = "www.city.shinagawa.tokyo.jp"
@@ -139,6 +141,8 @@ def parse_detail(markup: str, url: str) -> dict:
                     if re.search(r"頃に?結果を公表", line)), None)
     updated = next((line for line in body if line.startswith("更新日")), "")
     updated_match = re.search(r"(\d{4})年(\d+)月(\d+)日", updated)
+    # 旧サイト（令和4年度まで）の更新日は和暦で書かれている
+    updated_iso = date(*map(int, updated_match.groups())).isoformat() if updated_match else wareki_to_iso(updated)
 
     content = re.split(r"<h2[^>]*>\s*お問い合わせ", markup)[0]
     documents = []
@@ -147,6 +151,8 @@ def parse_detail(markup: str, url: str) -> dict:
         if not ext or urlparse(href).hostname != ALLOWED_HOST:
             continue
         clean = re.sub(r"\s*[（(](?:PDF|Word|Excel)[^）)]*[）)]\s*$", "", label).strip()
+        # 旧サイトは種類を画像で示していたため、注記が「( 、155.8 KB)」の形で残る
+        clean = re.sub(r"\s*[（(]\s*、\s*[\d,.]+\s*[KM]B\s*[）)]\s*$", "", clean).strip()
         kind = {"pdf": "PDF", "doc": "Word", "docx": "Word", "xls": "Excel", "xlsx": "Excel"}[ext.group(1).lower()]
         documents.append({"label": clean, "url": href, "kind": kind})
 
@@ -162,7 +168,7 @@ def parse_detail(markup: str, url: str) -> dict:
         "opinions": count(body, "意見件数", "件"),
         "resultPlanned": planned.group(1) if planned else None,
         "department": department,
-        "updatedAt": date(*map(int, updated_match.groups())).isoformat() if updated_match else None,
+        "updatedAt": updated_iso,
         "documents": documents,
     }
 
@@ -203,6 +209,19 @@ def collect() -> list[dict]:
             targets.setdefault(item["id"], item["url"])
     items = [parse_detail(fetch(url), url) for url in targets.values()]
     return sorted(items, key=lambda item: item["id"], reverse=True)
+
+
+def load_archived() -> list[dict]:
+    """区のサイトから消えた年度の案件（保存版から作ったもの）を読む。ファイルが無ければ空。"""
+    if not ARCHIVE_PATH.exists():
+        return []
+    return json.loads(ARCHIVE_PATH.read_text(encoding="utf-8"))["items"]
+
+
+def merge_archived(live: list[dict], archived: list[dict]) -> list[dict]:
+    """現行サイトの案件に保存版の案件を足す。同じ案件番号が現行サイトにあればそちらを使う。"""
+    ids = {item["id"] for item in live}
+    return sorted(live + [item for item in archived if item["id"] not in ids], key=lambda item: item["id"], reverse=True)
 
 
 def render(items: list[dict]) -> str:
@@ -253,7 +272,8 @@ def main() -> int:
     previous = previous_items()
     # 定期実行は UTC で動くので、日本の暦日で記録する（月曜朝5時半の実行が日曜の日付にならないように）
     today = datetime.now(ZoneInfo("Asia/Tokyo")).date().isoformat()
-    items = carry_result_seen(collect(), previous, today)
+    # 保存版の案件も毎回足すので、区のサイトから消えた年度が書き出しで落ちない
+    items = carry_result_seen(merge_archived(collect(), load_archived()), previous, today)
     missing = [item["id"] for item in items if item["status"] == "result" and (item["start"] is None or item["opinions"] is None)]
     for item in items:
         print(item["id"], item["status"], item["start"], item["end"], item["applicants"], item["opinions"], item["title"], file=sys.stderr)

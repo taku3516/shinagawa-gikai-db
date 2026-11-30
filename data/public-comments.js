@@ -4,7 +4,7 @@ window.SHINAGAWA_PUBLIC_COMMENTS = {
   "label": "品川区 パブリックコメント（意見公募手続）",
   "url": "https://www.city.shinagawa.tokyo.jp/kusei/kohokocho/1006648/1006650/index.html"
  },
- "fetchedAt": "2026-11-28",
+ "fetchedAt": "2026-11-30",
  "items": [
   {
    "id": "2026-005",
@@ -1457,6 +1457,225 @@ window.SHINAGAWA_PUBLIC_COMMENTS = {
      "kind": "PDF"
     }
    ],
+   "resultSeenAt": null
+  },
+  {
+   "id": "2021-005",
+   "fiscalYear": 2021,
+   "title": "品川区災害廃棄物処理計画",
+   "status": "result",
+   "url": "https://web.archive.org/web/20230529113121/https://www.city.shinagawa.tokyo.jp/PC/kuseizyoho/kuseizyoho-zyouhoukoukai/kuseizyoho-zyouhoukoukai-pabukome/20220309162356.html",
+   "start": "2021-11-21",
+   "end": "2021-12-20",
+   "applicants": 3,
+   "opinions": 5,
+   "resultPlanned": null,
+   "department": "防災課計画係",
+   "updatedAt": "2022-04-11",
+   "documents": [
+    {
+     "label": "ご意見と区の考え方",
+     "url": null,
+     "kind": "PDF",
+     "original": "https://www.city.shinagawa.tokyo.jp/contentshozon2022/goikenntokunokanngaekata.pdf"
+    },
+    {
+     "label": "品川区災害廃棄物処理計画",
+     "url": null,
+     "kind": "PDF",
+     "original": "https://www.city.shinagawa.tokyo.jp/contentshozon2022/saigaihaikibutusyorikeikaku.pdf"
+    },
+    {
+     "label": "品川区災害廃棄物処理計画_概要版",
+     "url": null,
+     "kind": "PDF",
+     "original": "https://www.city.shinagawa.tokyo.jp/PC/kuseizyoho/kuseizyoho-zyouhoukoukai/kuseizyoho-zyouhoukoukai-pabukome/saigaihaikibutusyorikeikaku_gaiyou.pdf"
+    },
+    {
+     "label": "品川区災害廃棄物処理計画_資料編",
+     "url": null,
+     "kind": "PDF",
+     "original": "https://www.city.shinagawa.tokyo.jp/contentshozon2022/saigaihaikibutusyorikeikaku_siryo.pdf"
+    }
+   ],
+   "archive": {
+    "original": "https://www.city.shinagawa.tokyo.jp/PC/kuseizyoho/kuseizyoho-zyouhoukoukai/kuseizyoho-zyouhoukoukai-pabukome/20220309162356.html",
+    "capturedAt": "2023-05-29"
+   },
+   "resultSeenAt": null
+  },
+  {
+   "id": "2021-004",
+   "fiscalYear": 2021,
+   "title": "品川区水とみどりの基本計画・行動計画",
+   "status": "result",
+   "url": "https://web.archive.org/web/20230529123628/https://www.city.shinagawa.tokyo.jp/PC/kuseizyoho/kuseizyoho-zyouhoukoukai/kuseizyoho-zyouhoukoukai-pabukome/20220301150448.html",
+   "start": "2021-10-21",
+   "end": "2021-11-20",
+   "applicants": 3,
+   "opinions": 9,
+   "resultPlanned": null,
+   "department": "公園課みどりの係",
+   "updatedAt": "2022-03-21",
+   "documents": [
+    {
+     "label": "ご意見と区の考え方",
+     "url": "https://web.archive.org/web/20220321040609/https://www.city.shinagawa.tokyo.jp/contentshozon2022/goikenntokanngaekata.pdf",
+     "kind": "PDF",
+     "original": "https://www.city.shinagawa.tokyo.jp/contentshozon2022/goikenntokanngaekata.pdf"
+    },
+    {
+     "label": "品川区水とみどりの基本計画・行動計画(改定版)_01 基本事項等",
+     "url": "https://web.archive.org/web/20220321040644/https://www.city.shinagawa.tokyo.jp/contentshozon2022/keikaku01.pdf",
+     "kind": "PDF",
+     "original": "https://www.city.shinagawa.tokyo.jp/contentshozon2022/keikaku01.pdf"
+    },
+    {
+     "label": "品川区水とみどりの基本計画・行動計画(改定版)_02 基本計画",
+     "url": null,
+     "kind": "PDF",
+     "original": "https://www.city.shinagawa.tokyo.jp/contentshozon2022/keikaku02.pdf"
+    },
+    {
+     "label": "品川区水とみどりの基本計画・行動計画(改定版)_03 行動計画",
+     "url": "https://web.archive.org/web/20220321040726/https://www.city.shinagawa.tokyo.jp/contentshozon2022/keikaku03.pdf",
+     "kind": "PDF",
+     "original": "https://www.city.shinagawa.tokyo.jp/contentshozon2022/keikaku03.pdf"
+    },
+    {
+     "label": "品川区水とみどりの基本計画・行動計画(改定版)_04 参考資料",
+     "url": "https://web.archive.org/web/20220321040641/https://www.city.shinagawa.tokyo.jp/contentshozon2022/keikaku04.pdf",
+     "kind": "PDF",
+     "original": "https://www.city.shinagawa.tokyo.jp/contentshozon2022/keikaku04.pdf"
+    },
+    {
+     "label": "品川区水とみどりの基本計画・行動計画(改定版)_概要版",
+     "url": "https://web.archive.org/web/20220321040649/https://www.city.shinagawa.tokyo.jp/contentshozon2022/keikaku_gaiyou.pdf",
+     "kind": "PDF",
+     "original": "https://www.city.shinagawa.tokyo.jp/contentshozon2022/keikaku_gaiyou.pdf"
+    }
+   ],
+   "archive": {
+    "original": "https://www.city.shinagawa.tokyo.jp/PC/kuseizyoho/kuseizyoho-zyouhoukoukai/kuseizyoho-zyouhoukoukai-pabukome/20220301150448.html",
+    "capturedAt": "2023-05-29"
+   },
+   "resultSeenAt": null
+  },
+  {
+   "id": "2021-003",
+   "fiscalYear": 2021,
+   "title": "品川区強靭化計画",
+   "status": "result",
+   "url": "https://web.archive.org/web/20240622083744/https://www.city.shinagawa.tokyo.jp/PC/kuseizyoho/kuseizyoho-zyouhoukoukai/kuseizyoho-zyouhoukoukai-pabukome/20220309162435.html",
+   "start": "2021-10-21",
+   "end": "2021-11-20",
+   "applicants": 3,
+   "opinions": 6,
+   "resultPlanned": null,
+   "department": "防災課計画係",
+   "updatedAt": "2022-04-11",
+   "documents": [
+    {
+     "label": "ご意見と区の考え方",
+     "url": "https://web.archive.org/web/20221209151443/https://www.city.shinagawa.tokyo.jp/contentshozon2022/goikentokanngaekata2021003.pdf",
+     "kind": "PDF",
+     "original": "https://www.city.shinagawa.tokyo.jp/contentshozon2022/goikentokanngaekata2021003.pdf"
+    },
+    {
+     "label": "品川区強靱化計画",
+     "url": "https://web.archive.org/web/20221209151532/https://www.city.shinagawa.tokyo.jp/contentshozon2022/kyouzinnkakeikaku.pdf",
+     "kind": "PDF",
+     "original": "https://www.city.shinagawa.tokyo.jp/contentshozon2022/kyouzinnkakeikaku.pdf"
+    },
+    {
+     "label": "品川区強靱化計画_概要版",
+     "url": "https://web.archive.org/web/20221209150850/https://www.city.shinagawa.tokyo.jp/contentshozon2022/kyouzinnkakeikaku_gaiyoubann.pdf",
+     "kind": "PDF",
+     "original": "https://www.city.shinagawa.tokyo.jp/contentshozon2022/kyouzinnkakeikaku_gaiyoubann.pdf"
+    },
+    {
+     "label": "品川区強靱化計画_資料編",
+     "url": "https://web.archive.org/web/20221209160014/https://www.city.shinagawa.tokyo.jp/contentshozon2022/kyouzinnkakeikaku_siryou.pdf",
+     "kind": "PDF",
+     "original": "https://www.city.shinagawa.tokyo.jp/contentshozon2022/kyouzinnkakeikaku_siryou.pdf"
+    }
+   ],
+   "archive": {
+    "original": "https://www.city.shinagawa.tokyo.jp/PC/kuseizyoho/kuseizyoho-zyouhoukoukai/kuseizyoho-zyouhoukoukai-pabukome/20220309162435.html",
+    "capturedAt": "2024-06-22"
+   },
+   "resultSeenAt": null
+  },
+  {
+   "id": "2021-002",
+   "fiscalYear": 2021,
+   "title": "品川区新庁舎整備基本構想",
+   "status": "result",
+   "url": "https://web.archive.org/web/20240614003459/https://www.city.shinagawa.tokyo.jp/PC/kuseizyoho/kuseizyoho-zyouhoukoukai/kuseizyoho-zyouhoukoukai-pabukome/20211228153024.html",
+   "start": "2021-10-01",
+   "end": "2021-10-25",
+   "applicants": 48,
+   "opinions": 126,
+   "resultPlanned": null,
+   "department": "経理課庁舎計画担当",
+   "updatedAt": "2022-01-21",
+   "documents": [
+    {
+     "label": "ご意見と区の考え方",
+     "url": "https://web.archive.org/web/20221224014833/https://www.city.shinagawa.tokyo.jp/contentshozon2022/goikenn.pdf",
+     "kind": "PDF",
+     "original": "https://www.city.shinagawa.tokyo.jp/contentshozon2022/goikenn.pdf"
+    },
+    {
+     "label": "品川区新庁舎整備基本構想",
+     "url": "https://web.archive.org/web/20220121020659/https://www.city.shinagawa.tokyo.jp/contentshozon2022/sinagawakusinntyousyakihonnkouso.pdf",
+     "kind": "PDF",
+     "original": "https://www.city.shinagawa.tokyo.jp/contentshozon2022/sinagawakusinntyousyakihonnkouso.pdf"
+    },
+    {
+     "label": "品川区新庁舎整備基本構想_要約版",
+     "url": "https://web.archive.org/web/20220121012546/https://www.city.shinagawa.tokyo.jp/contentshozon2022/sinntyousyakihonnkousou_youyaku.pdf",
+     "kind": "PDF",
+     "original": "https://www.city.shinagawa.tokyo.jp/contentshozon2022/sinntyousyakihonnkousou_youyaku.pdf"
+    }
+   ],
+   "archive": {
+    "original": "https://www.city.shinagawa.tokyo.jp/PC/kuseizyoho/kuseizyoho-zyouhoukoukai/kuseizyoho-zyouhoukoukai-pabukome/20211228153024.html",
+    "capturedAt": "2024-06-14"
+   },
+   "resultSeenAt": null
+  },
+  {
+   "id": "2021-001",
+   "fiscalYear": 2021,
+   "title": "第11次品川区交通安全計画",
+   "status": "result",
+   "url": "https://web.archive.org/web/20240621022203/https://www.city.shinagawa.tokyo.jp/PC/kuseizyoho/kuseizyoho-zyouhoukoukai/kuseizyoho-zyouhoukoukai-pabukome/20211125155803.html",
+   "start": "2021-08-02",
+   "end": "2021-08-31",
+   "applicants": 12,
+   "opinions": 23,
+   "resultPlanned": null,
+   "department": "土木管理課交通安全係",
+   "updatedAt": "2021-12-11",
+   "documents": [
+    {
+     "label": "ご意見と区の考え方",
+     "url": null,
+     "kind": "PDF",
+     "original": "https://www.city.shinagawa.tokyo.jp/contentshozon2021/kunokanngaekata211211.pdf"
+    },
+    {
+     "label": "第11次品川区交通安全計画",
+     "url": null,
+     "kind": "PDF",
+     "original": "https://www.city.shinagawa.tokyo.jp/contentshozon2021/koutuannzennkeikaku.pdf"
+    }
+   ],
+   "archive": {
+    "original": "https://www.city.shinagawa.tokyo.jp/PC/kuseizyoho/kuseizyoho-zyouhoukoukai/kuseizyoho-zyouhoukoukai-pabukome/20211125155803.html",
+    "capturedAt": "2024-06-21"
+   },
    "resultSeenAt": null
   },
   {

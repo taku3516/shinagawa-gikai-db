@@ -515,6 +515,42 @@ window.SHINAGAWA_PUBLIC_COMMENT_COUNCIL = {
     "url": "kaigiroku.html#committee-r04-20220204-10-v0005"
    }
   ],
+  "2021-004": [
+   {
+    "date": "2020-05-19",
+    "committee": "建設委員会",
+    "title": "「品川区水とみどりの基本計画・行動計画」の改定",
+    "url": "kaigiroku.html#committee-r02-20200519-8-v0105"
+   },
+   {
+    "date": "2021-09-22",
+    "committee": "建設委員会",
+    "title": "「品川区水とみどりの基本計画・行動計画」（改定素案）について（パブリックコメントの実施）",
+    "url": "kaigiroku.html#committee-r03-20210922-8-v0132"
+   }
+  ],
+  "2021-002": [
+   {
+    "date": "2021-07-29",
+    "committee": "議会運営委員会",
+    "title": "の１、新庁舎整備基本構想における議会機能に関する意見",
+    "url": "kaigiroku.html#committee-r03-20210729-10-v0006"
+   },
+   {
+    "date": "2021-08-19",
+    "committee": "行財政改革特別委員会",
+    "title": "令和３年陳情第３８号、新庁舎整備基本構想に福祉施設の整備を含めるよう品川区に求める陳情",
+    "url": "kaigiroku.html#committee-r03-20210819-14-v0006"
+   }
+  ],
+  "2021-001": [
+   {
+    "date": "2021-07-07",
+    "committee": "建設委員会",
+    "title": "第１１次品川区交通安全計画（素案）",
+    "url": "kaigiroku.html#committee-r03-20210707-8-v0080"
+   }
+  ],
   "2019-007": [
    {
     "date": "2019-12-03",

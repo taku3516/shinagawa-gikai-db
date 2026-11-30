@@ -45,7 +45,8 @@
         tags: [result ? "結果公表済み" : "意見募集"],
         links: [
           { type: "internal", label: "区の意見募集・結果で見る", url: `kumin-no-koe.html?nendo=${comment.fiscalYear}#pc-${comment.id}` },
-          { type: "official", label: "品川区の案件ページ", url: comment.url }
+          // 区のサイトから消えた年度の案件は Web Archive の保存版へ案内する
+          { type: "official", label: comment.archive ? "品川区の案件ページ（保存版）" : "品川区の案件ページ", url: comment.url }
         ].concat(reports.slice(-1).map(report => ({ type: "internal", label: `委員会での報告（${report.committee}）`, url: report.url })))
       };
     });
