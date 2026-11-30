@@ -159,6 +159,36 @@ test("款別表示は対象年度と単位を切り替え、同じ款の前年�
   assert.equal(heisei30.generalRealBalanceYen, 5187988332);
   assert.match(heisei30.generalSettlementSource, /hpg00002415001_16\.pdf#page=10$/);
   assert.equal(financeRows.find(row => row.id === "fy-r04").generalRevenueYen, 195916375816);
+
+  const historicRows = financeRows.filter(row => /^fy-h(?:1[3-9]|2[0-8])$/.test(row.id));
+  assert.equal(historicRows.length, 16);
+  for (const row of historicRows) {
+    assert.equal(row.account, "普通会計", row.id);
+    assert.ok(Number.isSafeInteger(row.generalRevenueYen), row.id);
+    assert.ok(Number.isSafeInteger(row.generalExpenditureYen), row.id);
+    assert.ok(Number.isSafeInteger(row.generalRealBalanceYen), row.id);
+    assert.match(row.generalSettlementSource, /^https:\/\//, row.id);
+  }
+  assert.equal(financeRows.find(row => row.id === "fy-h13").generalRevenueYen, 124235807833);
+  assert.equal(financeRows.find(row => row.id === "fy-h13").generalRealBalanceYen, 2306685933);
+  assert.match(financeRows.find(row => row.id === "fy-h13").generalAdditionalSource, /Id=42#one$/);
+  assert.equal(financeRows.find(row => row.id === "fy-h15").generalBudgetCurrentYen, null);
+  assert.equal(financeRows.find(row => row.id === "fy-h28").generalRealBalanceYen, 4487556927);
+  assert.equal(financeRows.find(row => row.id === "fy-h27").generalRealBalanceYen, 4676765350);
+  assert.equal(financeRows.find(row => row.id === "fy-h23").generalRealBalanceYen, 2988347911);
+  assert.equal(financeRows.find(row => row.id === "fy-h20").generalRealBalanceYen, 2832148641);
+
+  form.values = { year: "fy-h28", unit: "total" };
+  listeners.change();
+  assert.match(result.innerHTML, /決算・歳入（一般会計）<\/dt><dd>166,241,509,267円/);
+  assert.match(result.innerHTML, /実質収支（一般会計）<\/dt><dd>4,487,556,927円/);
+
+  form.values = { year: "fy-h15", unit: "total" };
+  listeners.change();
+  assert.match(result.innerHTML, /決算審査時の予算現額（一般会計）<\/dt><dd>未収録/);
+  assert.match(result.innerHTML, /決算・歳出（一般会計）<\/dt><dd>121,435,249,327円/);
+  assert.match(result.innerHTML, /予算現額は歳入と歳出の表で相違/);
+  assert.match(result.innerHTML, /Id=100#one/);
 });
 
 test("政務活動費の費目別支出は公式資料の支出額に一致し、政務活動費ページの交付先に結び付く", () => {

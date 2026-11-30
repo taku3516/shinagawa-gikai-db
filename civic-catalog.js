@@ -67,7 +67,8 @@
           generalRevenueYen: general?.revenueYen ?? null,
           generalExpenditureYen: general?.expenditureYen ?? null,
           generalRealBalanceYen: general?.realBalanceYen ?? null,
-          generalSettlementSource: general?.amountSource?.url || null
+          generalSettlementSource: general?.amountSource?.url || null,
+          generalAdditionalSource: general?.additionalSource?.url || null
         };
       })
     },
