@@ -1,6 +1,22 @@
 /* scripts/public-comment-council.mjs が委員会データから生成。手で編集しない。 */
 window.SHINAGAWA_PUBLIC_COMMENT_COUNCIL = {
  "items": {
+  "2026-005": [
+   {
+    "date": "2026-11-04",
+    "committee": "厚生委員会",
+    "title": "福祉オンブズマン制度の導入に係るパブリックコメントの実施",
+    "url": "kaigi.html?year=r08&meeting=r08-m11#committee-r08-20261104-7"
+   }
+  ],
+  "2026-004": [
+   {
+    "date": "2026-06-30",
+    "committee": "建設委員会",
+    "title": "「第１２次品川区交通安全計画（素案）」に係るパブリックコメントの実施",
+    "url": "kaigiroku.html#committee-r08-20260630-8-v0034"
+   }
+  ],
   "2026-002": [
    {
     "date": "2025-07-01",
@@ -21,6 +37,12 @@ window.SHINAGAWA_PUBLIC_COMMENT_COUNCIL = {
     "committee": "厚生委員会",
     "title": "品川区新型インフルエンザ等対策行動計画（改定）素案にかかるパブリックコメントの実施等",
     "url": "kaigiroku.html#committee-r08-20260414-7-v0080"
+   },
+   {
+    "date": "2026-07-27",
+    "committee": "厚生委員会",
+    "title": "「品川区新型インフルエンザ等対策行動計画」素案にかかるパブリックコメントの実施結果および同計画の改定",
+    "url": "kaigiroku.html#committee-r08-20260727-7-v0053"
    }
   ],
   "2025-003": [
