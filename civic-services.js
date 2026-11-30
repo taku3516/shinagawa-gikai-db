@@ -239,7 +239,14 @@
   function commentRow(item, state, council, jigyo) {
     const period = item.start ? `${jaDate(item.start)} 〜 ${jaDate(item.end)}` : jaDate(item.end) + "まで";
     const outcome = state.key === "result" ? amount(item.opinions, "件の意見") : (item.resultPlanned ? item.resultPlanned + "に結果公表予定" : "");
-    const docs = item.documents.map(doc => `${link(doc.label, doc.url)}（${esc(doc.kind)}）`);
+    // 区のサイトから消えた資料は保存版へ案内する。保存版も無い資料は名前だけ出す
+    const docs = item.documents.map(doc => doc.url
+      ? `${link(doc.label, doc.url)}（${esc(doc.kind)}${item.archive ? "・保存版" : ""}）`
+      : `${esc(doc.label)}（${esc(doc.kind)}・区のサイトから削除され、保存版もありません）`);
+    // 区のサイトから消えた案件ページは Web Archive の保存版へ案内する
+    const pageLink = item.archive
+      ? `${link("品川区の案件ページ（保存版）", item.url)}　<span class="civic-note">区のサイトからは削除されています。${esc(jaDate(item.archive.capturedAt))}に Web Archive が保存したものです。</span>`
+      : link("品川区の案件ページ", item.url);
     // 委員会での報告（素案・パブコメ結果・策定）。照合データを読めなかったときは欄ごと出さない
     const reports = council ? (council[item.id] || []).map(entry =>
       `${esc(jaDate(entry.date))} ${esc(entry.committee)}：${link(entry.title, entry.url)}`) : null;
@@ -264,7 +271,7 @@
         <p class="label-heading">区が公表した資料</p>${list(docs, "資料の掲載はありません")}
         ${councilSection}
         ${jigyoSection}
-        <p>${link("品川区の案件ページ", item.url)}</p></details></div></article>`;
+        <p>${pageLink}</p></details></div></article>`;
   }
 
   /**

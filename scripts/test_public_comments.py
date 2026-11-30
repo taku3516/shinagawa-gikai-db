@@ -125,6 +125,86 @@ class DetailTest(unittest.TestCase):
         self.assertEqual(item["title"], "第二期品川区子ども・子育て支援事業計画(素案)")
 
 
+OLD_BASE = "https://www.city.shinagawa.tokyo.jp/PC/kuseizyoho/kuseizyoho-zyouhoukoukai/kuseizyoho-zyouhoukoukai-pabukome/20211125155803.html"
+
+# 2022年度までの旧サイトの結果公表ページ（2021-001 第11次品川区交通安全計画）の骨格。
+# 更新日は和暦で、資料名の注記は「(&nbsp;、155.8&nbsp;KB)」（PDFの文字は画像だった）
+OLD_RESULT_PAGE = """<div id="breadCrumbTop"><p><a href="./index.html">パブリックコメント</a> &gt; 2021-001「第11次品川区交通安全計画」に関する結果公表</p></div>
+<div class="shadowbox font_l" id="contents-detail">
+<h2>2021-001「第11次品川区交通安全計画」に関する結果公表</h2>
+<p class="update"> 更新日：令和3年12月11日 </p>
+<div class="text1"><p>1 募集期間</p> <p> 令和3年8月2日（月）から令和3年8月31日（火）まで</p>
+<p>4 意見応募状況</p> <p> 応募者数 12人</p> <p> 意見件数 23件</p></div>
+<ul class="pdf"><li><a href="../../../../contentshozon2021/kunokanngaekata211211.pdf" target="_blank">ご意見と区の考え方(&nbsp;、155.8&nbsp;KB)</a><br/></li></ul>
+<ul class="pdf"><li><a href="../../../../contentshozon2021/koutuannzennkeikaku.pdf" target="_blank">第11次品川区交通安全計画(&nbsp;、6,142.5&nbsp;KB)</a><br/></li></ul>
+<div class="contact"><h5>お問い合わせ</h5><p><p>土木管理課交通安全係<br />〒140-8715 品川区広町2-1-36</p></p></div>
+</div>"""
+
+
+class OldSiteDetailTest(unittest.TestCase):
+    """旧サイトの案件ページ（区のサイトからは消え、Web Archive の保存版だけが残る）も同じ形に読む。"""
+
+    def setUp(self) -> None:
+        self.item = public_comments.parse_detail(OLD_RESULT_PAGE, OLD_BASE)
+
+    def test_reads_the_same_facts(self) -> None:
+        self.assertEqual((self.item["id"], self.item["title"], self.item["status"]), ("2021-001", "第11次品川区交通安全計画", "result"))
+        self.assertEqual((self.item["start"], self.item["end"]), ("2021-08-02", "2021-08-31"))
+        self.assertEqual((self.item["applicants"], self.item["opinions"]), (12, 23))
+        self.assertEqual(self.item["department"], "土木管理課交通安全係")
+
+    def test_wareki_updated_date(self) -> None:
+        self.assertEqual(self.item["updatedAt"], "2021-12-11")
+
+    def test_old_size_note_is_removed_from_labels(self) -> None:
+        self.assertEqual([doc["label"] for doc in self.item["documents"]], ["ご意見と区の考え方", "第11次品川区交通安全計画"])
+        self.assertEqual(self.item["documents"][0]["url"], "https://www.city.shinagawa.tokyo.jp/contentshozon2021/kunokanngaekata211211.pdf")
+
+
+class ArchivedItemsTest(unittest.TestCase):
+    """区のサイトから消えた年度の案件は保存版から作った別ファイルに持ち、毎週の取得で落とさない。"""
+
+    def item(self, item_id: str, **extra: object) -> dict:
+        return {"id": item_id, "status": "result", "title": item_id, **extra}
+
+    def test_archived_items_are_kept_alongside_live_ones(self) -> None:
+        merged = public_comments.merge_archived([self.item("2022-001"), self.item("2019-007")], [self.item("2021-001")])
+        self.assertEqual([item["id"] for item in merged], ["2022-001", "2021-001", "2019-007"])
+
+    def test_live_page_wins_when_the_same_id_is_still_published(self) -> None:
+        # 区が過年度の案件を現行サイトへ載せ直したら、現行のページを優先する
+        merged = public_comments.merge_archived([self.item("2021-001", title="現行")], [self.item("2021-001", title="保存版")])
+        self.assertEqual([item["title"] for item in merged], ["現行"])
+
+    def test_archived_file_is_loaded(self) -> None:
+        archived = public_comments.load_archived()
+        self.assertEqual([item["id"] for item in archived], ["2021-005", "2021-004", "2021-003", "2021-002", "2021-001"])
+        for item in archived:
+            # 案件ページは保存版へ案内し、元のURLと保存日を残す
+            self.assertTrue(item["url"].startswith("https://web.archive.org/web/"), item["url"])
+            self.assertTrue(item["url"].endswith(item["archive"]["original"]))
+            self.assertRegex(item["archive"]["capturedAt"], r"^\d{4}-\d{2}-\d{2}$")
+            for doc in item["documents"]:
+                # 保存版のない資料はリンクを付けず、元のURLだけを残す
+                self.assertTrue(doc["url"] is None or doc["url"].startswith("https://web.archive.org/web/"))
+                self.assertTrue(doc["original"].startswith("https://www.city.shinagawa.tokyo.jp/"))
+
+
+class ArchiveBuildTest(unittest.TestCase):
+    """保存版から案件データを作る処理（scripts/public_comments_archive.py）。"""
+
+    def test_points_the_item_and_documents_to_snapshots(self) -> None:
+        import public_comments_archive as archive
+        detail = public_comments.parse_detail(OLD_RESULT_PAGE, OLD_BASE)
+        pdf = "https://www.city.shinagawa.tokyo.jp/contentshozon2021/koutuannzennkeikaku.pdf"
+        item = archive.archived_item(detail, "20240621022203", {pdf: "20220101000000"})
+        self.assertEqual(item["url"], "https://web.archive.org/web/20240621022203/" + OLD_BASE)
+        self.assertEqual(item["archive"], {"original": OLD_BASE, "capturedAt": "2024-06-21"})
+        self.assertEqual(item["documents"][0]["url"], None)
+        self.assertEqual(item["documents"][1]["url"], "https://web.archive.org/web/20220101000000/" + pdf)
+        self.assertEqual(item["documents"][1]["original"], pdf)
+
+
 class ResultSeenTest(unittest.TestCase):
     """区のページには結果を公表した日が無い（更新日はサイト改修でそろって書き換わる）。
     当サイトが募集中から結果公表に変わったのを見つけた日を resultSeenAt として持つ。"""
