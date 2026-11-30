@@ -607,6 +607,27 @@ test("令和の表決は令和元年第1回臨時会から、公式PDFを確認�
   assert.equal(voteSessions["r08-3t"].groupNames["自民"], "品川区議会自民党・無所属の会");
 });
 
+test("平成29年第1回定例会は37議案の賛否と採決ごとの欠席を収録する", () => {
+  const { votes, voteSessions } = context.window.SHINAGAWA_CIVIC_SOURCES;
+  const session = voteSessions["h29-1t"];
+  assert.equal(session.source.url.split("/").pop(), "h29_01t.pdf");
+  assert.equal(session.roster.length, 40);
+  assert.equal(session.chairColumn, 2);
+  assert.equal(session.roster[session.chairColumn].memberId, "x-osawa-shinichi");
+  assert.equal(session.roster[3].memberId, "x-sawada-hirokazu");
+  const bills = civic.bills().filter(bill => bill.meetingId === "h29-1t");
+  assert.equal(bills.length, 37);
+  assert.ok(bills.every(bill => votes[bill.id]?.symbols.length === 40));
+  assert.ok(bills.every(bill => votes[bill.id]?.symbols[2] === "長"));
+  assert.equal(bills.filter(bill => votes[bill.id].type === "split").length, 21);
+  for (let number = 1; number <= 4; number++) {
+    const { symbols } = votes[`h29-1t:第${number}号議案`];
+    const absent = Array.from(symbols, (mark, column) => mark === "欠" ? session.roster[column].memberId : null).filter(Boolean);
+    assert.deepEqual(absent, ["x-sawada-hirokazu", "x-asano-hiroyuki"]);
+  }
+  assert.ok(!votes["h29-1t:第5号議案"].symbols.includes("欠"));
+});
+
 test("平成29年第2回定例会は18議案の賛否を当時の38人の列に結び付ける", () => {
   const { votes, voteSessions } = context.window.SHINAGAWA_CIVIC_SOURCES;
   const session = voteSessions["h29-2t"];
