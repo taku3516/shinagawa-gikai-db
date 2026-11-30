@@ -71,8 +71,27 @@ class LegendTest(unittest.TestCase):
         page = synthetic_page([("第1号議案", "〇" * COLUMNS)], legend="会派名：自・無…自民・無所属・子ども未来　自民…品川区議会自民党")
         self.assertEqual(pv.parse_legend(page.glyphs), {"自・無": "自民・無所属・子ども未来", "自民": "品川区議会自民党"})
 
+    def test_unmapped_character_in_a_group_name_is_an_error(self) -> None:
+        page = synthetic_page([("第1号議案", "〇" * COLUMNS)], legend="会派名：民・無…民(cid:2576)党・無所属クラブ")
+        with self.assertRaisesRegex(pv.VoteTableError, "未変換"):
+            pv.parse_legend(page.glyphs)
+
 
 class PageTest(unittest.TestCase):
+    def test_number_with_a_space_is_read(self) -> None:
+        page = synthetic_page([("第 1号議案", "〇" * COLUMNS)])
+        self.assertEqual(pv.parse_page(page, 1).rows[0].number, "第1号議案")
+
+    def test_secret_ballot_without_individual_marks_is_reported(self) -> None:
+        page = synthetic_page([("第1号議案", "〇" * COLUMNS), ("第2号議案", " " * COLUMNS)])
+        with self.assertRaisesRegex(pv.VoteTableError, "記号の行の無い議案番号"):
+            pv.parse_page(page, 1)
+        note = "無記名投票による表決のため、賛否は公表できません。"
+        page.glyphs.extend(glyph(char, LEFT + offset * 6, ROW_YS[1], 5) for offset, char in enumerate(note))
+        table = pv.parse_page(page, 1)
+        self.assertEqual([row.number for row in table.rows], ["第1号議案"])
+        self.assertEqual(table.skipped, ["1頁 第2号議案（無記名投票）"])
+
     def test_reads_names_groups_and_symbols_by_position(self) -> None:
         rows = [("第1号議案", "〇〇〇 〇〇〇〇〇〇〇〇"), ("第2号議案", "〇✕〇 〇〇〇〇〇欠〇○")]
         table = pv.parse_page(synthetic_page(rows), 1)

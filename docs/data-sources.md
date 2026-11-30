@@ -4,6 +4,8 @@
 
 | 資料 | 取り込んだ範囲 |
 | --- | --- |
+| [平成30年第1回定例会の賛否PDF](https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/h30_01t.pdf#page=1)・[第3回の賛否PDF](https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/h30_03t.pdf#page=1)・[第4回の賛否PDF](https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/h30_04t.pdf#page=1) | いずれも1頁。第1回43件・38列、第3回9件・39列、第4回16件・39列の個人票を照合。第3回の議員提出第3号は無記名投票の集計（賛成20、反対10、棄権7）を議案概要に記録した。第82号は表決PDFに掲載されていない |
+| [平成30年第3回定例会の提出議案等](https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h30_03/h30_03t) | 「議員提案」の決議・意見書2件を議案台帳に補った。番号欄の空白は同会期の表決PDF1頁で照合し、議員提出第3・4号とした |
 | [平成30年第2回定例会の資料一覧](https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h30_02)・[各議員の賛否](https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/h30_02t.pdf#page=1) | 1頁の第44〜73号議案30件と当時の議員38列を照合。賛否が分かれたのは第47・54・55号。13列目は議事を進行して表決に参加せず、38列目は欠席。会派名は同頁上部の凡例を使用 |
 | [平成30年6月29日の本会議会議録](https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=514#one)・[7月11日の本会議会議録](https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=516#one) | 6月29日の日程第2〜30で上程・付託、7月11日の日程第1〜29と追加日程第1で採決を照合。7月2日の常任委員会5件と7月3日の総務委員会の会議録で審査日を確認。第44号は所管別審査と翌日の総合審査、第73号は追加上程当日の採決を記録 |
 | [令和8年第4回定例会の日程](https://gikai.city.shinagawa.tokyo.jp/schedule/20843.html) | 会期と日程。予定として表示 |

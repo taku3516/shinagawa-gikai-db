@@ -625,6 +625,25 @@ test("平成30年第2回定例会の議案30件に表決と当時の38人の列�
     .filter(Boolean), ["共産", "共産", "共産", "共産", "共産", "共産", "共産", "ネット", "ネット"]);
 });
 
+test("平成30年の定例会の公表表決と無記名投票の集計を区別する", () => {
+  const { votes, voteSessions } = context.window.SHINAGAWA_CIVIC_SOURCES;
+  assert.equal(voteSessions["h30-1t"].groupNames["民・無"], "民進党・無所属クラブ");
+  for (const [id, count, columns, split] of [
+    ["h30-1t", 43, 38, 17], ["h30-3t", 9, 39, 3], ["h30-4t", 16, 39, 3]
+  ]) {
+    const rows = Object.values(votes).filter(vote => vote.session === id);
+    assert.equal(voteSessions[id].roster.length, columns, id);
+    assert.equal(rows.length, count, id);
+    assert.equal(rows.filter(vote => vote.type === "split").length, split, id);
+  }
+  const resolution = civic.bills().find(bill => bill.id === "h30-3t:議員提出第3号議案");
+  assert.match(resolution.summary, /賛成20、反対10、棄権7/);
+  assert.ok(resolution.links.some(link => link.url.endsWith("/h30_03t.pdf#page=1")));
+  assert.equal(votes[resolution.id], undefined);
+  assert.equal(votes["h30-3t:議員提出第4号議案"].type, "unanimous");
+  assert.equal(votes["h30-3t:第82号議案"], undefined);
+});
+
 test("1つの議案を修正案と原案の2回採決した表決は、最後の採決を表決とし、段階ごとにも持つ", () => {
   // 別の領域で登録して、実データの表決には混ぜない
   const sandbox = createContext({ window: {} });
