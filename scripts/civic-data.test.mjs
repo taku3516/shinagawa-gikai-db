@@ -720,6 +720,21 @@ test("平成30年第2回定例会の議案30件に表決と当時の38人の列�
     .filter(Boolean), ["共産", "共産", "共産", "共産", "共産", "共産", "共産", "ネット", "ネット"]);
 });
 
+test("平成30年第2回臨時会の2決議を表決方法どおりに収録する", () => {
+  const { votes, voteSessions } = context.window.SHINAGAWA_CIVIC_SOURCES;
+  const bills = civic.bills().filter(bill => bill.meetingId === "h30-2r");
+  assert.equal(bills.length, 2);
+  const [election, chair] = bills;
+  assert.equal(election.meeting.name, "平成30年第2回臨時会");
+  const vote = votes[election.id];
+  assert.equal(vote.symbols, "〇".repeat(18) + "×".repeat(7) + "〇".repeat(7) + "××〇〇不長");
+  assert.deepEqual(Array.from(voteSessions["h30-2r"].roster.slice(-2), person => person.memberId),
+    ["tsutsui_yosuke", "x-matsuzawa-toshiyuki"]);
+  assert.match(chair.summary, /無記名投票で賛成26、反対9/);
+  assert.equal(votes[chair.id], undefined);
+  assert.ok(bills.every(bill => bill.result === "原案可決"));
+});
+
 test("平成30年の定例会の公表表決と無記名投票の集計を区別する", () => {
   const { votes, voteSessions } = context.window.SHINAGAWA_CIVIC_SOURCES;
   assert.equal(voteSessions["h30-1t"].groupNames["民・無"], "民進党・無所属クラブ");
@@ -801,7 +816,7 @@ test("表決の列は会期ごとの並び順で既存議員IDに対応し、議
     // 議長を含む出席議員の3分の2以上の賛成が要る議案（地方自治法の特別多数議決）だけは議長も表決に加わる
     const presiding = [...vote.symbols].filter(symbol => symbol === "長").length;
     assert.ok(presiding === 1 || billId === "r06-1t:第35号議案", billId);
-    assert.ok(/^[〇×欠除－棄長]+$/.test(vote.symbols), billId);
+    assert.ok(/^[〇×欠除－棄不長]+$/.test(vote.symbols), billId);
     assert.equal(vote.type, vote.symbols.includes("×") ? "split" : "unanimous", billId);
   }
 });

@@ -159,6 +159,46 @@ window.SHINAGAWA_DB.years["h30"] = {
       }
     },
     {
+      "id": "h30-2r",
+      "monthLabel": "8月",
+      "name": "平成30年第2回臨時会",
+      "type": "臨時会",
+      "summary": "8月24日に議員提出の決議案2件を可決しました。",
+      "links": [
+        {
+          "type": "official",
+          "label": "提出議案を見る",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h30_02r/h30_02t"
+        },
+        {
+          "type": "official",
+          "label": "各議員の賛否を見る",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/h30_02rt.pdf#page=1"
+        },
+        {
+          "type": "minutes",
+          "label": "公式の本会議会議録を読む",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=756#one"
+        }
+      ],
+      "events": [
+        {
+          "date": "8月24日",
+          "title": "本会議",
+          "description": "選挙に関する決議案を起立で、議長の辞任を求める決議案を無記名投票で採決しました。",
+          "links": [
+            {
+              "type": "minutes",
+              "label": "公式の本会議会議録を読む",
+              "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=756#one"
+            }
+          ]
+        }
+      ],
+      "detailTitle": "平成30年第2回臨時会の詳細",
+      "detailLead": "8月24日の議事と議決結果を掲載しています。"
+    },
+    {
       "id": "h30-3t",
       "monthLabel": "9月〜10月",
       "name": "平成30年第3回定例会",

@@ -1685,6 +1685,62 @@
     ]
   },
   {
+    "meetingId": "h30-2r",
+    "number": "議員提出第1号議案",
+    "proposer": "議員提出",
+    "title": "品川区長選挙および品川区議会議員の一般選挙に関する決議",
+    "summary": "選挙のあり方について長期的に議論を進める決議。起立採決で賛成27、反対9。",
+    "tags": [
+      "決議"
+    ],
+    "result": "原案可決",
+    "links": [
+      {
+        "type": "official",
+        "label": "決議本文を見る",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/h30_02_01.pdf"
+      },
+      {
+        "type": "official",
+        "label": "各議員の賛否を見る",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/h30_02rt.pdf#page=1"
+      },
+      {
+        "type": "minutes",
+        "label": "公式の本会議会議録を読む",
+        "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=756#one"
+      }
+    ]
+  },
+  {
+    "meetingId": "h30-2r",
+    "number": "議員提出第2号議案",
+    "proposer": "議員提出",
+    "title": "松澤利行議長の辞任を求める決議",
+    "summary": "無記名投票で賛成26、反対9（投票総数35票）。議員別の賛否は非公表です。",
+    "tags": [
+      "決議"
+    ],
+    "result": "原案可決",
+    "links": [
+      {
+        "type": "official",
+        "label": "決議本文を見る",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/h30_02_02.pdf"
+      },
+      {
+        "type": "official",
+        "label": "各議員の賛否を見る",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/h30_02rt.pdf#page=1"
+      },
+      {
+        "type": "minutes",
+        "label": "公式の本会議会議録を読む",
+        "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=756#one"
+      }
+    ]
+  },
+  {
     "meetingId": "h30-3t",
     "number": "第７５号 議案",
     "proposer": "区長提出",

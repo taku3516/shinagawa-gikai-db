@@ -1,9 +1,10 @@
 # 追加した公式資料
 
-閲覧・照合日 2026年11月25・29日。原文・資料画像は各出典から閲覧する。
+閲覧・照合日 2026年11月25・29・30日。原文・資料画像は各出典から閲覧する。
 
 | 資料 | 取り込んだ範囲 |
 | --- | --- |
+| [平成30年第2回臨時会の提出議案](https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h30_02r/h30_02t)・[表決表](https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/h30_02rt.pdf#page=1)・[会議録](https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=756#one) | 8月24日の追加日程第1・2。第1号は賛成27、反対9、筒井議員は表決不参加、松澤議長は議事進行。第2号は無記名投票で賛成26、反対9 |
 | [平成29年第3回定例会の提出議案等](https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h29_03/h29_03t)・[各議員の賛否](https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/h29_03t.pdf#page=1) | 第59〜71号と議員提出第1・2号の15件を表決PDF1頁の38列に照合。原本の見出しは32の次が34。藤原正則議員（紙面34番）以降も、罫線で区切られた実際の列順で登録した。第59・63号は賛成28、反対9、議長不参加。議員提出2件は、公式一覧と表決PDFを照合して台帳に補った |
 | [平成29年第4回定例会の提出議案等](https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h29_04/h29_04t)・[各議員の賛否](https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/h29_04t.pdf#page=1) | 1頁の第72〜84号と議員提出第3号の14件・38列を照合。議員提出第3号は公式の提出議案一覧と[意見書本文](https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/29120506.pdf)で件名を確認し、表決PDFで番号を確認した。意見書は賛成27、反対10で、議長は表決に参加せず |
 | [平成29年第1回定例会の資料一覧](https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h29_01)・[各議員の賛否](https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/h29_01t.pdf#page=1) | 第1〜37号の37議案をPDF1頁の40列と照合。賛否が分かれたのは21件。3列目は議長のため全議案で不参加、第1〜4号は4・14列目が欠席 |

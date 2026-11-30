@@ -61,6 +61,9 @@ SYMBOLS = {
 CHAIR = "長"
 # 欄内の「※」印の意味。欄外の注記を人が読んで確かめたものだけを載せる（会期, 印）→ 記号
 FOOTNOTE_MARKS = {
+    # このPDFでは欄外の「表決不参加」「議長の職務」の印に文字コードの対応表がない。
+    ("h30-2r", "(cid:718)"): "不",
+    ("h30-2r", "(cid:734)"): CHAIR,
     # 「※1 議長は公務出張のため表決前に退席しました。」
     # 「※2 ※1を受け議事の進行を副議長が行ったため、表決には加わりませんでした。」
     ("r07-2r", "※1"): "－",
@@ -488,16 +491,17 @@ def resolve_marks(rows: list[TableRow], session_id: str) -> list[str]:
         for column, text in row.unknown:
             marks[column] = marks.get(column, "") + text
         symbols = list(row.symbols)
-        for column, text in marks.items():
-            if not text.startswith("※"):
-                continue
+        for column, text in list(marks.items()):
             meaning = FOOTNOTE_MARKS.get((session_id, unicodedata.normalize("NFKC", text)))
+            if meaning is None and not text.startswith("※") and not text.startswith("(cid:"):
+                continue
             if meaning is None:
                 raise VoteTableError(f"{row.page}頁 {row.number} の{column + 1}列目の注記 {text!r} の意味が未登録です"
                                      "（欄外の注記を読み、FOOTNOTE_MARKS に足す）")
             if symbols[column]:
                 raise VoteTableError(f"{row.page}頁 {row.number} の{column + 1}列目に記号と注記の両方があります")
             symbols[column] = meaning
+            del marks[column]
         blanks = [i for i, symbol in enumerate(symbols) if not symbol]
         presiding = blanks + [i for i, symbol in enumerate(symbols) if symbol == CHAIR]
         # 「本議案は議長を含む出席議員の3分の2以上…」（特別多数議決）は議長も表決に加わる
