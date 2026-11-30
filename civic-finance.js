@@ -78,7 +78,7 @@
         ])}
         ${breakdown ? `<div class="civic-grid"><section><h3>当初予算・歳入</h3>${list(charts("income"))}</section><section><h3>当初予算・歳出</h3>${list(charts("spending"))}</section></div>${sources(breakdown.sources)}` : "<p>この年度の款別比較は未収録です。</p>"}
         ${sources([...(year.initial?.links || []), ...(settlement?.links || []),
-          ...settlement?.amountSource ? [settlement.amountSource] : [], ...general ? [general.amountSource] : []])}
+          settlement?.amountSource, general?.amountSource, general?.additionalSource].filter(Boolean))}
         <p>${link("事業別に資料を探す", "jigyo.html")}</p>`;
     };
     form.addEventListener("change", render);

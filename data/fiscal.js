@@ -1,8 +1,8 @@
 // 品川区議会DB データファイル（年度ごとの予算・決算。議会の暦年データとは別軸）
 window.SHINAGAWA_DB = window.SHINAGAWA_DB || { site: null, years: {} };
 window.SHINAGAWA_DB.fiscalData = {
-  "updatedAt": "2026-11-29",
-  "note": "予算・決算は「年度」（4月〜翌年3月）の情報です。議会の情報（暦年）と対象期間が異なります。一般会計の決算額は品川区監査委員の決算審査意見書、普通会計の決算額は総務省の決算カードによります。平成29・30年度のお金の見える化には、会計範囲の異なる両方の金額を掲載しています。",
+  "updatedAt": "2026-11-30",
+  "note": "予算・決算は「年度」（4月〜翌年3月）の情報です。一般会計の決算額は品川区の統計・決算審査意見書・本会議会議録、普通会計の決算額は総務省の決算カードによります。平成13〜30年度のお金の見える化には、会計範囲の異なる両方の金額を掲載しています。",
   "fiscalYears": [
     {
       "id": "fy-r08",
@@ -819,7 +819,7 @@ window.SHINAGAWA_DB.fiscalData = {
         "council": []
       },
       "settlement": {
-        "status": "決算認定済み。決算額は総務省の決算カード（普通会計）によります。令和元年度以降の一般会計の数値とは会計の範囲が異なります。",
+        "status": "決算認定済み。下の金額は総務省の決算カード（普通会計）によります。",
         "links": [
           {
             "type": "official",
@@ -849,7 +849,7 @@ window.SHINAGAWA_DB.fiscalData = {
         "amountSource": {
           "label": "総務省 市町村決算カード（東京都・品川区）",
           "url": "https://www.soumu.go.jp/iken/zaisei/card.html",
-          "note": "普通会計ベース。品川区の決算書・監査委員の意見書は平成年度分が公表されていないため"
+          "note": "普通会計の歳入・歳出・実質収支"
         }
       }
     },
@@ -897,7 +897,7 @@ window.SHINAGAWA_DB.fiscalData = {
         "council": []
       },
       "settlement": {
-        "status": "決算認定済み。決算額は総務省の決算カード（普通会計）によります。令和元年度以降の一般会計の数値とは会計の範囲が異なります。",
+        "status": "決算認定済み。下の金額は総務省の決算カード（普通会計）によります。",
         "links": [
           {
             "type": "official",
@@ -927,7 +927,7 @@ window.SHINAGAWA_DB.fiscalData = {
         "amountSource": {
           "label": "総務省 市町村決算カード（東京都・品川区）",
           "url": "https://www.soumu.go.jp/iken/zaisei/card.html",
-          "note": "普通会計ベース。品川区の決算書・監査委員の意見書は平成年度分が公表されていないため"
+          "note": "普通会計の歳入・歳出・実質収支"
         }
       }
     },
@@ -973,7 +973,7 @@ window.SHINAGAWA_DB.fiscalData = {
         "council": []
       },
       "settlement": {
-        "status": "決算認定済み。決算額は総務省の決算カード（普通会計）によります。令和元年度以降の一般会計の数値とは会計の範囲が異なります。",
+        "status": "決算認定済み。下の金額は総務省の決算カード（普通会計）によります。",
         "links": [
           {
             "type": "official",
@@ -990,10 +990,20 @@ window.SHINAGAWA_DB.fiscalData = {
         "expenditure": "1,592億4,690万円",
         "realBalance": "44億8,755万円の黒字",
         "accountBasis": "普通会計",
+        "generalAccount": {
+          "budgetCurrentYen": 171300904000,
+          "revenueYen": 166241509267,
+          "expenditureYen": 160945042340,
+          "realBalanceYen": 4487556927,
+          "amountSource": {
+            "label": "令和元年度決算審査意見書 第2表・第4表（平成28年度欄）",
+            "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/r02_03t_ke_02.pdf#page=10"
+          }
+        },
         "amountSource": {
           "label": "総務省 市町村決算カード（東京都・品川区）",
           "url": "https://www.soumu.go.jp/iken/zaisei/card.html",
-          "note": "普通会計ベース。品川区の決算書・監査委員の意見書は平成年度分が公表されていないため"
+          "note": "普通会計の歳入・歳出・実質収支"
         }
       }
     },
@@ -1039,7 +1049,7 @@ window.SHINAGAWA_DB.fiscalData = {
         "council": []
       },
       "settlement": {
-        "status": "決算認定済み。決算額は総務省の決算カード（普通会計）によります。令和元年度以降の一般会計の数値とは会計の範囲が異なります。",
+        "status": "決算認定済み。下の金額は総務省の決算カード（普通会計）によります。",
         "links": [
           {
             "type": "official",
@@ -1056,10 +1066,20 @@ window.SHINAGAWA_DB.fiscalData = {
         "expenditure": "1,440億1,384万円",
         "realBalance": "46億7,676万円の黒字",
         "accountBasis": "普通会計",
+        "generalAccount": {
+          "budgetCurrentYen": 156151771000,
+          "revenueYen": 150298185357,
+          "expenditureYen": 145247920007,
+          "realBalanceYen": 4676765350,
+          "amountSource": {
+            "label": "令和元年度決算審査意見書 第2表・第4表（平成27年度欄）",
+            "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/r02_03t_ke_02.pdf#page=10"
+          }
+        },
         "amountSource": {
           "label": "総務省 市町村決算カード（東京都・品川区）",
           "url": "https://www.soumu.go.jp/iken/zaisei/card.html",
-          "note": "普通会計ベース。品川区の決算書・監査委員の意見書は平成年度分が公表されていないため"
+          "note": "普通会計の歳入・歳出・実質収支"
         }
       }
     },
@@ -1102,7 +1122,7 @@ window.SHINAGAWA_DB.fiscalData = {
         "council": []
       },
       "settlement": {
-        "status": "決算認定済み。決算額は総務省の決算カード（普通会計）によります。令和元年度以降の一般会計の数値とは会計の範囲が異なります。",
+        "status": "決算認定済み。下の金額は総務省の決算カード（普通会計）によります。",
         "links": [
           {
             "type": "official",
@@ -1119,10 +1139,20 @@ window.SHINAGAWA_DB.fiscalData = {
         "expenditure": "1,397億7,108万円",
         "realBalance": "37億2,847万円の黒字",
         "accountBasis": "普通会計",
+        "generalAccount": {
+          "budgetCurrentYen": 149157710000,
+          "revenueYen": 144381731424,
+          "expenditureYen": 140400261139,
+          "realBalanceYen": 3728470285,
+          "amountSource": {
+            "label": "平成27年度決算審査意見書 第2表・第4表（平成26年度欄・国会図書館保存版）",
+            "url": "https://warp.ndl.go.jp/20161112/20161111034707/http://www.city.shinagawa.tokyo.jp/ct/other000075500/27kessann.pdf#page=8"
+          }
+        },
         "amountSource": {
           "label": "総務省 市町村決算カード（東京都・品川区）",
           "url": "https://www.soumu.go.jp/iken/zaisei/card.html",
-          "note": "普通会計ベース。品川区の決算書・監査委員の意見書は平成年度分が公表されていないため"
+          "note": "普通会計の歳入・歳出・実質収支"
         }
       }
     },
@@ -1168,7 +1198,7 @@ window.SHINAGAWA_DB.fiscalData = {
         "council": []
       },
       "settlement": {
-        "status": "決算認定済み。決算額は総務省の決算カード（普通会計）によります。令和元年度以降の一般会計の数値とは会計の範囲が異なります。",
+        "status": "決算認定済み。下の金額は総務省の決算カード（普通会計）によります。",
         "links": [
           {
             "type": "official",
@@ -1185,10 +1215,20 @@ window.SHINAGAWA_DB.fiscalData = {
         "expenditure": "1,297億4,404万円",
         "realBalance": "31億8,269万円の黒字",
         "accountBasis": "普通会計",
+        "generalAccount": {
+          "budgetCurrentYen": 135668589000,
+          "revenueYen": 133422481287,
+          "expenditureYen": 130077138323,
+          "realBalanceYen": 3182692964,
+          "amountSource": {
+            "label": "平成27年度決算審査意見書 第2表・第4表（平成25年度欄・国会図書館保存版）",
+            "url": "https://warp.ndl.go.jp/20161112/20161111034707/http://www.city.shinagawa.tokyo.jp/ct/other000075500/27kessann.pdf#page=8"
+          }
+        },
         "amountSource": {
           "label": "総務省 市町村決算カード（東京都・品川区）",
           "url": "https://www.soumu.go.jp/iken/zaisei/card.html",
-          "note": "普通会計ベース。品川区の決算書・監査委員の意見書は平成年度分が公表されていないため"
+          "note": "普通会計の歳入・歳出・実質収支"
         }
       }
     },
@@ -1234,7 +1274,7 @@ window.SHINAGAWA_DB.fiscalData = {
         "council": []
       },
       "settlement": {
-        "status": "決算認定済み。決算額は総務省の決算カード（普通会計）によります。令和元年度以降の一般会計の数値とは会計の範囲が異なります。",
+        "status": "決算認定済み。下の金額は総務省の決算カード（普通会計）によります。",
         "links": [
           {
             "type": "official",
@@ -1251,10 +1291,20 @@ window.SHINAGAWA_DB.fiscalData = {
         "expenditure": "1,288億8,148万円",
         "realBalance": "30億5,240万円の黒字",
         "accountBasis": "普通会計",
+        "generalAccount": {
+          "budgetCurrentYen": 136734735000,
+          "revenueYen": 132822500486,
+          "expenditureYen": 129175663360,
+          "realBalanceYen": 3052401126,
+          "amountSource": {
+            "label": "平成27年度決算審査意見書 第2表・第4表（平成24年度欄・国会図書館保存版）",
+            "url": "https://warp.ndl.go.jp/20161112/20161111034707/http://www.city.shinagawa.tokyo.jp/ct/other000075500/27kessann.pdf#page=8"
+          }
+        },
         "amountSource": {
           "label": "総務省 市町村決算カード（東京都・品川区）",
           "url": "https://www.soumu.go.jp/iken/zaisei/card.html",
-          "note": "普通会計ベース。品川区の決算書・監査委員の意見書は平成年度分が公表されていないため"
+          "note": "普通会計の歳入・歳出・実質収支"
         }
       }
     },
@@ -1294,7 +1344,7 @@ window.SHINAGAWA_DB.fiscalData = {
         "council": []
       },
       "settlement": {
-        "status": "決算認定済み。決算額は総務省の決算カード（普通会計）によります。令和元年度以降の一般会計の数値とは会計の範囲が異なります。",
+        "status": "決算認定済み。下の金額は総務省の決算カード（普通会計）によります。",
         "links": [
           {
             "type": "official",
@@ -1311,10 +1361,20 @@ window.SHINAGAWA_DB.fiscalData = {
         "expenditure": "1,294億1,587万円",
         "realBalance": "29億8,834万円の黒字",
         "accountBasis": "普通会計",
+        "generalAccount": {
+          "budgetCurrentYen": 138132716000,
+          "revenueYen": 133577494060,
+          "expenditureYen": 129732701149,
+          "realBalanceYen": 2988347911,
+          "amountSource": {
+            "label": "平成27年度決算審査意見書 第2表・第4表（平成23年度欄・国会図書館保存版）",
+            "url": "https://warp.ndl.go.jp/20161112/20161111034707/http://www.city.shinagawa.tokyo.jp/ct/other000075500/27kessann.pdf#page=8"
+          }
+        },
         "amountSource": {
           "label": "総務省 市町村決算カード（東京都・品川区）",
           "url": "https://www.soumu.go.jp/iken/zaisei/card.html",
-          "note": "普通会計ベース。品川区の決算書・監査委員の意見書は平成年度分が公表されていないため"
+          "note": "普通会計の歳入・歳出・実質収支"
         }
       }
     },
@@ -1345,15 +1405,31 @@ window.SHINAGAWA_DB.fiscalData = {
         "council": []
       },
       "settlement": {
-        "status": "決算認定済み。決算額は総務省の決算カード（普通会計）によります。令和元年度以降の一般会計の数値とは会計の範囲が異なります。",
+        "status": "決算認定済み。下の金額は総務省の決算カード（普通会計）によります。",
         "revenue": "1,361億6,899万円",
         "expenditure": "1,320億9,455万円",
         "realBalance": "29億6,432万円の黒字",
         "accountBasis": "普通会計",
+        "generalAccount": {
+          "budgetCurrentYen": 140372000000,
+          "revenueYen": 136705128682,
+          "expenditureYen": 132630685826,
+          "realBalanceYen": 2964324856,
+          "amountSource": {
+            "label": "品川区の統計 一般会計歳入歳出決算額（平成22年度）",
+            "url": "https://www.city.shinagawa.tokyo.jp/_res/projects/default_project/_page_/001/005/544/book-2012-09.xls",
+            "locator": "歳入・歳出の総額行"
+          },
+          "additionalSource": {
+            "label": "平成23年10月3日 決算特別委員会会議録",
+            "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=1340#one",
+            "locator": "一般会計決算の説明 実質収支"
+          }
+        },
         "amountSource": {
           "label": "総務省 市町村決算カード（東京都・品川区）",
           "url": "https://www.soumu.go.jp/iken/zaisei/card.html",
-          "note": "普通会計ベース。品川区の決算書・監査委員の意見書は平成年度分が公表されていないため"
+          "note": "普通会計の歳入・歳出・実質収支"
         },
         "links": [],
         "council": [
@@ -1391,15 +1467,31 @@ window.SHINAGAWA_DB.fiscalData = {
         "council": []
       },
       "settlement": {
-        "status": "決算認定済み。決算額は総務省の決算カード（普通会計）によります。令和元年度以降の一般会計の数値とは会計の範囲が異なります。",
+        "status": "決算認定済み。下の金額は総務省の決算カード（普通会計）によります。",
         "revenue": "1,435億1,175万円",
         "expenditure": "1,402億2,636万円",
         "realBalance": "28億9,809万円の黒字",
         "accountBasis": "普通会計",
+        "generalAccount": {
+          "budgetCurrentYen": 146997512000,
+          "revenueYen": 143840772501,
+          "expenditureYen": 140555385916,
+          "realBalanceYen": 2898091585,
+          "amountSource": {
+            "label": "品川区の統計 一般会計歳入歳出決算額（平成21年度）",
+            "url": "https://www.city.shinagawa.tokyo.jp/_res/projects/default_project/_page_/001/005/545/book-2011-09.xls",
+            "locator": "歳入・歳出の総額行"
+          },
+          "additionalSource": {
+            "label": "平成22年10月29日 決算特別委員会会議録",
+            "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=1324#one",
+            "locator": "一般会計決算の説明 実質収支"
+          }
+        },
         "amountSource": {
           "label": "総務省 市町村決算カード（東京都・品川区）",
           "url": "https://www.soumu.go.jp/iken/zaisei/card.html",
-          "note": "普通会計ベース。品川区の決算書・監査委員の意見書は平成年度分が公表されていないため"
+          "note": "普通会計の歳入・歳出・実質収支"
         },
         "links": [],
         "council": [
@@ -1437,15 +1529,31 @@ window.SHINAGAWA_DB.fiscalData = {
         "council": []
       },
       "settlement": {
-        "status": "決算認定済み。決算額は総務省の決算カード（普通会計）によります。令和元年度以降の一般会計の数値とは会計の範囲が異なります。",
+        "status": "決算認定済み。下の金額は総務省の決算カード（普通会計）によります。",
         "revenue": "1,369億2,241万円",
         "expenditure": "1,337億8,692万円",
         "realBalance": "28億3,214万円の黒字",
         "accountBasis": "普通会計",
+        "generalAccount": {
+          "budgetCurrentYen": 145591100000,
+          "revenueYen": 137397095624,
+          "expenditureYen": 134261598983,
+          "realBalanceYen": 2832148641,
+          "amountSource": {
+            "label": "品川区の統計 一般会計歳入歳出決算額（平成20年度）",
+            "url": "https://www.city.shinagawa.tokyo.jp/_res/projects/default_project/_page_/001/005/546/book-2010-09.xls",
+            "locator": "歳入・歳出の総額行"
+          },
+          "additionalSource": {
+            "label": "平成21年9月30日 決算特別委員会会議録",
+            "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=1308#one",
+            "locator": "一般会計決算の説明 実質収支"
+          }
+        },
         "amountSource": {
           "label": "総務省 市町村決算カード（東京都・品川区）",
           "url": "https://www.soumu.go.jp/iken/zaisei/card.html",
-          "note": "普通会計ベース。品川区の決算書・監査委員の意見書は平成年度分が公表されていないため"
+          "note": "普通会計の歳入・歳出・実質収支"
         },
         "links": [],
         "council": [
@@ -1483,15 +1591,31 @@ window.SHINAGAWA_DB.fiscalData = {
         "council": []
       },
       "settlement": {
-        "status": "決算認定済み。決算額は総務省の決算カード（普通会計）によります。令和元年度以降の一般会計の数値とは会計の範囲が異なります。",
+        "status": "決算認定済み。下の金額は総務省の決算カード（普通会計）によります。",
         "revenue": "1,291億4,491万円",
         "expenditure": "1,261億8,500万円",
         "realBalance": "27億9,882万円の黒字",
         "accountBasis": "普通会計",
+        "generalAccount": {
+          "budgetCurrentYen": 132519061000,
+          "revenueYen": 129577521535,
+          "expenditureYen": 126617617137,
+          "realBalanceYen": 2798824398,
+          "amountSource": {
+            "label": "品川区の統計 一般会計歳入歳出決算額（平成19年度）",
+            "url": "https://www.city.shinagawa.tokyo.jp/_res/projects/default_project/_page_/001/005/547/book-2009-09.xls",
+            "locator": "歳入・歳出の総額行"
+          },
+          "additionalSource": {
+            "label": "平成20年10月6日 決算特別委員会会議録",
+            "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=1292#one",
+            "locator": "一般会計決算の説明 実質収支"
+          }
+        },
         "amountSource": {
           "label": "総務省 市町村決算カード（東京都・品川区）",
           "url": "https://www.soumu.go.jp/iken/zaisei/card.html",
-          "note": "普通会計ベース。品川区の決算書・監査委員の意見書は平成年度分が公表されていないため"
+          "note": "普通会計の歳入・歳出・実質収支"
         },
         "links": [],
         "council": [
@@ -1529,15 +1653,31 @@ window.SHINAGAWA_DB.fiscalData = {
         "council": []
       },
       "settlement": {
-        "status": "決算認定済み。決算額は総務省の決算カード（普通会計）によります。令和元年度以降の一般会計の数値とは会計の範囲が異なります。",
+        "status": "決算認定済み。下の金額は総務省の決算カード（普通会計）によります。",
         "revenue": "1,359億8,586万円",
         "expenditure": "1,332億3,182万円",
         "realBalance": "26億9,752万円の黒字",
         "accountBasis": "普通会計",
+        "generalAccount": {
+          "budgetCurrentYen": 140179950000,
+          "revenueYen": 136255505493,
+          "expenditureYen": 133501467677,
+          "realBalanceYen": 2708565816,
+          "amountSource": {
+            "label": "品川区の統計 一般会計歳入歳出決算額（平成18年度）",
+            "url": "https://www.city.shinagawa.tokyo.jp/_res/projects/default_project/_page_/001/005/548/book-2008-15.xls",
+            "locator": "歳入・歳出の総額行"
+          },
+          "additionalSource": {
+            "label": "平成19年10月2日 決算特別委員会会議録",
+            "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=1276#one",
+            "locator": "一般会計決算の説明 実質収支"
+          }
+        },
         "amountSource": {
           "label": "総務省 市町村決算カード（東京都・品川区）",
           "url": "https://www.soumu.go.jp/iken/zaisei/card.html",
-          "note": "普通会計ベース。品川区の決算書・監査委員の意見書は平成年度分が公表されていないため"
+          "note": "普通会計の歳入・歳出・実質収支"
         },
         "links": [],
         "council": [
@@ -1575,15 +1715,31 @@ window.SHINAGAWA_DB.fiscalData = {
         "council": []
       },
       "settlement": {
-        "status": "決算認定済み。決算額は総務省の決算カード（普通会計）によります。令和元年度以降の一般会計の数値とは会計の範囲が異なります。",
+        "status": "決算認定済み。下の金額は総務省の決算カード（普通会計）によります。",
         "revenue": "1,265億903万円",
         "expenditure": "1,238億4,356万円",
         "realBalance": "26億3,448万円の黒字",
         "accountBasis": "普通会計",
+        "generalAccount": {
+          "budgetCurrentYen": 128714102000,
+          "revenueYen": 126994711073,
+          "expenditureYen": 124329241087,
+          "realBalanceYen": 2665469986,
+          "amountSource": {
+            "label": "品川区の統計 一般会計歳入歳出決算額（平成17年度）",
+            "url": "https://www.city.shinagawa.tokyo.jp/_res/projects/default_project/_page_/001/005/549/book-2007-18.xls",
+            "locator": "歳入・歳出の総額行"
+          },
+          "additionalSource": {
+            "label": "平成18年第3回定例会 本会議会議録",
+            "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=164#one",
+            "locator": "決算特別委員長の報告 一般会計の歳入・歳出・実質収支"
+          }
+        },
         "amountSource": {
           "label": "総務省 市町村決算カード（東京都・品川区）",
           "url": "https://www.soumu.go.jp/iken/zaisei/card.html",
-          "note": "普通会計ベース。品川区の決算書・監査委員の意見書は平成年度分が公表されていないため"
+          "note": "普通会計の歳入・歳出・実質収支"
         },
         "links": [],
         "council": [
@@ -1621,15 +1777,31 @@ window.SHINAGAWA_DB.fiscalData = {
         "council": []
       },
       "settlement": {
-        "status": "決算認定済み。決算額は総務省の決算カード（普通会計）によります。令和元年度以降の一般会計の数値とは会計の範囲が異なります。",
+        "status": "決算認定済み。下の金額は総務省の決算カード（普通会計）によります。",
         "revenue": "1,171億3,526万円",
         "expenditure": "1,143億3,445万円",
         "realBalance": "25億5,273万円の黒字",
         "accountBasis": "普通会計",
+        "generalAccount": {
+          "budgetCurrentYen": 128157860000,
+          "revenueYen": 126209619744,
+          "expenditureYen": 123408813271,
+          "realBalanceYen": 2558406473,
+          "amountSource": {
+            "label": "品川区の統計 一般会計歳入歳出決算額（平成16年度）",
+            "url": "https://www.city.shinagawa.tokyo.jp/_res/projects/default_project/_page_/001/005/550/book-2006-17.xls",
+            "locator": "歳入・歳出の総額行"
+          },
+          "additionalSource": {
+            "label": "平成17年第3回定例会 本会議会議録",
+            "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=130#one",
+            "locator": "決算特別委員長の報告 一般会計の歳入・歳出・実質収支"
+          }
+        },
         "amountSource": {
           "label": "総務省 市町村決算カード（東京都・品川区）",
           "url": "https://www.soumu.go.jp/iken/zaisei/card.html",
-          "note": "普通会計ベース。品川区の決算書・監査委員の意見書は平成年度分が公表されていないため"
+          "note": "普通会計の歳入・歳出・実質収支"
         },
         "links": [],
         "council": [
@@ -1667,15 +1839,30 @@ window.SHINAGAWA_DB.fiscalData = {
         "council": []
       },
       "settlement": {
-        "status": "決算認定済み。決算額は総務省の決算カード（普通会計）によります。令和元年度以降の一般会計の数値とは会計の範囲が異なります。",
+        "status": "決算認定済み。下の金額は総務省の決算カード（普通会計）によります。",
         "revenue": "1,241億846万円",
         "expenditure": "1,209億4,138万円",
         "realBalance": "25億259万円の黒字",
         "accountBasis": "普通会計",
+        "generalAccount": {
+          "revenueYen": 124602329577,
+          "expenditureYen": 121435249327,
+          "realBalanceYen": 2508380250,
+          "amountSource": {
+            "label": "品川区の統計 一般会計歳入歳出決算額（平成15年度）",
+            "url": "https://www.city.shinagawa.tokyo.jp/_res/projects/default_project/_page_/001/005/551/book-2005-17.xls",
+            "locator": "歳入・歳出の総額行。予算現額は歳入と歳出の表で相違"
+          },
+          "additionalSource": {
+            "label": "平成16年第3回定例会 本会議会議録",
+            "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=100#one",
+            "locator": "決算特別委員長の報告 一般会計の歳入・歳出・実質収支"
+          }
+        },
         "amountSource": {
           "label": "総務省 市町村決算カード（東京都・品川区）",
           "url": "https://www.soumu.go.jp/iken/zaisei/card.html",
-          "note": "普通会計ベース。品川区の決算書・監査委員の意見書は平成年度分が公表されていないため"
+          "note": "普通会計の歳入・歳出・実質収支"
         },
         "links": [],
         "council": [
@@ -1713,15 +1900,31 @@ window.SHINAGAWA_DB.fiscalData = {
         "council": []
       },
       "settlement": {
-        "status": "決算認定済み。決算額は総務省の決算カード（普通会計）によります。令和元年度以降の一般会計の数値とは会計の範囲が異なります。",
+        "status": "決算認定済み。下の金額は総務省の決算カード（普通会計）によります。",
         "revenue": "1,204億645万円",
         "expenditure": "1,176億3,099万円",
         "realBalance": "24億2,352万円の黒字",
         "accountBasis": "普通会計",
+        "generalAccount": {
+          "budgetCurrentYen": 122783259050,
+          "revenueYen": 120802364945,
+          "expenditureYen": 118026910428,
+          "realBalanceYen": 2737954517,
+          "amountSource": {
+            "label": "品川区の統計 一般会計歳入歳出決算額（平成14年度）",
+            "url": "https://www.city.shinagawa.tokyo.jp/_res/projects/default_project/_page_/001/005/552/book-2004-17.xls",
+            "locator": "歳入・歳出の総額行"
+          },
+          "additionalSource": {
+            "label": "平成15年第3回定例会 本会議会議録",
+            "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=72#one",
+            "locator": "決算特別委員長の報告 一般会計の歳入・歳出・実質収支"
+          }
+        },
         "amountSource": {
           "label": "総務省 市町村決算カード（東京都・品川区）",
           "url": "https://www.soumu.go.jp/iken/zaisei/card.html",
-          "note": "普通会計ベース。品川区の決算書・監査委員の意見書は平成年度分が公表されていないため"
+          "note": "普通会計の歳入・歳出・実質収支"
         },
         "links": [],
         "council": [
@@ -1754,15 +1957,31 @@ window.SHINAGAWA_DB.fiscalData = {
         "council": []
       },
       "settlement": {
-        "status": "決算認定済み。決算額は総務省の決算カード（普通会計）によります。令和元年度以降の一般会計の数値とは会計の範囲が異なります。",
+        "status": "決算認定済み。下の金額は総務省の決算カード（普通会計）によります。",
         "revenue": "1,193億5,745万円",
         "expenditure": "1,166億414万円",
         "realBalance": "23億54万円の黒字",
         "accountBasis": "普通会計",
+        "generalAccount": {
+          "budgetCurrentYen": 126179249000,
+          "revenueYen": 124235807833,
+          "expenditureYen": 121482501850,
+          "realBalanceYen": 2306685933,
+          "amountSource": {
+            "label": "品川区の統計 一般会計歳入歳出決算額（平成13年度）",
+            "url": "https://www.city.shinagawa.tokyo.jp/_res/projects/default_project/_page_/001/005/553/book-2003-17.xls",
+            "locator": "予算現額を採録。歳入額は時系列表と差があり、会議録で確認"
+          },
+          "additionalSource": {
+            "label": "平成14年第3回定例会 本会議会議録",
+            "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=42#one",
+            "locator": "決算特別委員長の報告 一般会計の歳入・歳出・実質収支"
+          }
+        },
         "amountSource": {
           "label": "総務省 市町村決算カード（東京都・品川区）",
           "url": "https://www.soumu.go.jp/iken/zaisei/card.html",
-          "note": "普通会計ベース。品川区の決算書・監査委員の意見書は平成年度分が公表されていないため"
+          "note": "普通会計の歳入・歳出・実質収支"
         },
         "links": [],
         "council": [
