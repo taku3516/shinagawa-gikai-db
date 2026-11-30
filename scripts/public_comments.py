@@ -80,7 +80,7 @@ def parse_index(markup: str, base: str) -> list[dict]:
     for url, label in links(markup, base):
         match = ITEM_ID.match(label)
         if match and urlparse(url).hostname == ALLOWED_HOST and not url.endswith("/index.html"):
-            items.append({"id": match.group(0), "url": url})
+            items.append({"id": match.group(0), "url": url, "label": label})
     return items
 
 
@@ -93,8 +93,8 @@ def split_title(heading: str) -> tuple[str, str]:
     quoted = re.match(r"「(.+)」", rest)
     if quoted:
         return match.group(0), quoted.group(1)
-    # 古い書式（2019-007 など）は鉤括弧がない
-    return match.group(0), re.sub(r"(に関する|に対する).*$", "", rest).strip()
+    # 古い書式（2019-007 など）は鉤括弧がない。件名自体に「に関する」を含むことがあるので、末尾の定型句だけ外す
+    return match.group(0), re.sub(r"(?:に関する|に対する)(?:結果(?:の)?公表|意見募集)\s*$", "", rest).strip()
 
 
 def count(lines: list[str], label: str, unit: str) -> int | None:
@@ -119,9 +119,14 @@ def parse_detail(markup: str, url: str) -> dict:
     heading = lines[heading_at]
     inquiry = next((index for index in range(page_id, len(lines)) if lines[index] == "お問い合わせ"), None)
     department = lines[inquiry + 1] if inquiry is not None and inquiry + 1 < len(lines) else None
+    if department:
+        # 平成の旧ページは「環境課（本庁舎6階） 〒140-8715 品川区広町…」と、場所（○階）と住所が続く
+        department = re.sub(r"\s*〒.*$", "", department)
+        department = re.sub(r"\s*[（(][^）)]*階[^）)]*[）)]\s*$", "", department).strip() or None
     body = lines[heading_at:inquiry]
     item_id, title = split_title(heading)
-    status = "result" if re.search(r"結果", heading) else "open"
+    # 見出しに「結果公表」と無い旧ページ（2018-002 など）も、応募者数を載せていれば結果公表
+    status = "result" if re.search(r"結果", heading) or count(body, "応募者数", "人") is not None else "open"
 
     # 募集期間: 見出し「募集期間」の次の行。「から」または「～」で開始と終了を分ける
     start = end = None
@@ -211,11 +216,16 @@ def collect() -> list[dict]:
     return sorted(items, key=lambda item: item["id"], reverse=True)
 
 
-def load_archived() -> list[dict]:
-    """区のサイトから消えた年度の案件（保存版から作ったもの）を読む。ファイルが無ければ空。"""
+def load_archive_file() -> dict:
+    """保存版から作ったファイルを丸ごと読む（items と、保存版の無い案件の missing）。無ければ空。"""
     if not ARCHIVE_PATH.exists():
-        return []
-    return json.loads(ARCHIVE_PATH.read_text(encoding="utf-8"))["items"]
+        return {"items": [], "missing": []}
+    return json.loads(ARCHIVE_PATH.read_text(encoding="utf-8"))
+
+
+def load_archived() -> list[dict]:
+    """区のサイトから消えた年度の案件（保存版から作ったもの）を読む。"""
+    return load_archive_file()["items"]
 
 
 def merge_archived(live: list[dict], archived: list[dict]) -> list[dict]:

@@ -551,12 +551,176 @@ window.SHINAGAWA_PUBLIC_COMMENT_COUNCIL = {
     "url": "kaigiroku.html#committee-r03-20210707-8-v0080"
    }
   ],
+  "2020-005": [
+   {
+    "date": "2020-09-24",
+    "committee": "厚生委員会",
+    "title": "品川区成年後見制度利用促進基本計画の策定",
+    "url": "kaigiroku.html#committee-r02-20200924-7-v0005"
+   },
+   {
+    "date": "2021-01-19",
+    "committee": "厚生委員会",
+    "title": "「品川区成年後見制度利用促進基本計画（素案）」に係るパブリックコメントの実施",
+    "url": "kaigiroku.html#committee-r03-20210119-7-v0135"
+   },
+   {
+    "date": "2021-07-07",
+    "committee": "厚生委員会",
+    "title": "品川区成年後見制度利用促進基本計画のパブリックコメント実施結果",
+    "url": "kaigiroku.html#committee-r03-20210707-7-v0022"
+   }
+  ],
+  "2020-004": [
+   {
+    "date": "2019-07-29",
+    "committee": "厚生委員会",
+    "title": "令和元年陳情第２７号 「第６期品川区障害福祉計画 第２期品川区障害児福祉計画」の策定委員会と実態調査に関する陳情",
+    "url": "kaigiroku.html#committee-r01-20190729-7-v0006"
+   },
+   {
+    "date": "2020-11-09",
+    "committee": "厚生委員会",
+    "title": "第６期品川区障害福祉計画・第２期品川区障害児福祉計画の策定期間の延期",
+    "url": "kaigiroku.html#committee-r02-20201109-7-v0042"
+   },
+   {
+    "date": "2021-07-07",
+    "committee": "厚生委員会",
+    "title": "第6期品川区障害福祉計画・第2期品川区障害児福祉計画のパブリックコメント実施結果",
+    "url": "kaigiroku.html#committee-r03-20210707-7-v0045"
+   }
+  ],
+  "2020-003": [
+   {
+    "date": "2020-12-01",
+    "committee": "厚生委員会",
+    "title": "第八期品川区介護保険事業計画概要（案）",
+    "url": "kaigiroku.html#committee-r02-20201201-7-v0031"
+   }
+  ],
+  "2020-002": [
+   {
+    "date": "2019-07-29",
+    "committee": "区民委員会",
+    "title": "品川区スポーツ推進計画の策定",
+    "url": "kaigiroku.html#committee-r01-20190729-6-v0046"
+   },
+   {
+    "date": "2020-12-01",
+    "committee": "区民委員会",
+    "title": "「品川区スポーツ推進計画（素案）」およびパブリックコメントの実施",
+    "url": "kaigiroku.html#committee-r02-20201201-6-v0005"
+   },
+   {
+    "date": "2021-02-24",
+    "committee": "区民委員会",
+    "title": "「品川区スポーツ推進計画（素案）」に対するパブリックコメントの実施結果",
+    "url": "kaigiroku.html#committee-r03-20210224-6-v0090"
+   }
+  ],
+  "2019-011": [
+   {
+    "date": "2020-01-20",
+    "committee": "建設委員会",
+    "title": "品川区無電柱化推進計画（素案）",
+    "url": "kaigiroku.html#committee-r02-20200120-8-v0089"
+   }
+  ],
+  "2019-010": [
+   {
+    "date": "2020-01-20",
+    "committee": "建設委員会",
+    "title": "（仮称）品川区水辺利活用ビジョン（素案）",
+    "url": "kaigiroku.html#committee-r02-20200120-8-v0030"
+   }
+  ],
+  "2019-009": [
+   {
+    "date": "2019-07-02",
+    "committee": "文教委員会",
+    "title": "品川区子ども読書活動推進計画策定",
+    "url": "kaigiroku.html#committee-r01-20190702-9-v0075"
+   },
+   {
+    "date": "2019-12-03",
+    "committee": "文教委員会",
+    "title": "品川区子ども読書活動推進計画（素案）およびパブリックコメントの実施",
+    "url": "kaigiroku.html#committee-r01-20191203-9-v0081"
+   },
+   {
+    "date": "2020-02-26",
+    "committee": "文教委員会",
+    "title": "品川区子ども読書活動推進計画（素案）に対するパブリックコメント結果",
+    "url": "kaigiroku.html#committee-r02-20200226-9-v0068"
+   }
+  ],
+  "2019-008": [
+   {
+    "date": "2019-11-11",
+    "committee": "厚生委員会",
+    "title": "品川区自殺対策計画（素案）およびパブリックコメントの実施",
+    "url": "kaigiroku.html#committee-r01-20191111-7-v0167"
+   },
+   {
+    "date": "2020-02-26",
+    "committee": "厚生委員会",
+    "title": "「品川区自殺対策計画」（案）およびパブリックコメントの実施結果",
+    "url": "kaigiroku.html#committee-r02-20200226-7-v0174"
+   }
+  ],
   "2019-007": [
    {
     "date": "2019-12-03",
     "committee": "文教委員会",
     "title": "品川区第二期子ども・子育て支援事業計画（素案）",
     "url": "kaigiroku.html#committee-r01-20191203-9-v0169"
+   }
+  ],
+  "2019-006": [
+   {
+    "date": "2019-11-11",
+    "committee": "厚生委員会",
+    "title": "品川区がん対策推進計画（素案）およびパブリックコメントの実施",
+    "url": "kaigiroku.html#committee-r01-20191111-7-v0144"
+   },
+   {
+    "date": "2020-02-26",
+    "committee": "厚生委員会",
+    "title": "「品川区がん対策推進計画」（案）およびパブリックコメントの実施結果",
+    "url": "kaigiroku.html#committee-r02-20200226-7-v0062"
+   }
+  ],
+  "2019-002": [
+   {
+    "date": "2019-07-02",
+    "committee": "建設委員会",
+    "title": "戸越公園駅周辺まちづくりビジョン基本計画編（素案）の策定",
+    "url": "kaigiroku.html#committee-r01-20190702-8-v0060"
+   }
+  ],
+  "2019-001": [
+   {
+    "date": "2019-06-10",
+    "committee": "建設委員会",
+    "title": "天王洲地区における景観形成基準（案）",
+    "url": "kaigiroku.html#committee-r01-20190610-8-v0096"
+   }
+  ],
+  "2018-003": [
+   {
+    "date": "2019-02-26",
+    "committee": "厚生委員会",
+    "title": "第３期品川区地域福祉計画のパブリックコメント実施結果",
+    "url": "kaigiroku.html#committee-r01-20190226-7-v0005"
+   }
+  ],
+  "2018-002": [
+   {
+    "date": "2019-02-26",
+    "committee": "建設委員会",
+    "title": "の品川区空き家等対策計画",
+    "url": "kaigiroku.html#committee-r01-20190226-8-v0038"
    }
   ]
  }
