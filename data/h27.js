@@ -111,6 +111,63 @@ window.SHINAGAWA_DB.years["h27"] = {
       }
     },
     {
+      "id": "h27-1r",
+      "monthLabel": "5月",
+      "name": "平成27年第1回臨時会",
+      "type": "臨時会",
+      "summary": "区議選後初の議会で正副議長を選出し、監査委員の選任や補正予算などを審議しました。",
+      "partyVoteSource": {
+        "label": "品川区議会だより第251号",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/tayori/251/251.pdf#page=8",
+        "locator": "8頁「意見の分かれた議案」"
+      },
+      "detailTitle": "平成27年第1回臨時会の詳細",
+      "detailLead": "5月26日と27日の議事を本会議録と区議会だよりから整理しました。",
+      "links": [
+        {
+          "type": "official",
+          "label": "区議会だより第251号1頁",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/tayori/251/251.pdf#page=1"
+        },
+        {
+          "type": "minutes",
+          "label": "5月26日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=746#one"
+        },
+        {
+          "type": "minutes",
+          "label": "5月27日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=748#one"
+        }
+      ],
+      "events": [
+        {
+          "date": "5月26日",
+          "title": "議長・副議長選挙と委員会の設置",
+          "description": "議長に大沢真一議員、副議長に浅野ひろゆき議員を選出。行財政改革特別委員会とオリンピック・パラリンピック推進特別委員会の設置を決定しました。",
+          "links": [
+            {
+              "type": "minutes",
+              "label": "5月26日の本会議会議録",
+              "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=746#one"
+            }
+          ]
+        },
+        {
+          "date": "5月27日",
+          "title": "補正予算と条例の採決",
+          "description": "介護保険料を軽減する条例、軽自動車税に関する専決処分、保育施設整備の補正予算を可決しました。",
+          "links": [
+            {
+              "type": "minutes",
+              "label": "5月27日の本会議会議録",
+              "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=748#one"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "h27-2t",
       "monthLabel": "6月〜7月",
       "name": "平成27年第2回定例会",
@@ -170,11 +227,16 @@ window.SHINAGAWA_DB.years["h27"] = {
       },
       "billsSection": {
         "title": "提出議案（全件）",
-        "lead": "公式ページ掲載の15件を省略せず掲載しています。"
+        "lead": "区長提出12件と議員提出4件を掲載しています。"
       },
       "petitionsSection": {
         "title": "請願・陳情（全件）",
         "lead": "公式ページ掲載の12件を省略せず掲載しています。"
+      },
+      "partyVoteSource": {
+        "label": "品川区議会だより第251号",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/tayori/251/251.pdf#page=8",
+        "locator": "8頁「意見の分かれた議案」"
       }
     },
     {
@@ -1532,8 +1594,172 @@ window.SHINAGAWA_DB.years["h27"] = {
       "recordKey": "record-1buxt80"
     },
     {
+      "meetingId": "h27-1r",
+      "number": "第49号議案",
+      "proposer": "区長提出",
+      "title": "平成27年度品川区一般会計補正予算",
+      "summary": "広町二丁目の保育施設整備に1億2,541万6千円を追加しました。",
+      "tags": [
+        "予算議案"
+      ],
+      "result": "原案可決",
+      "links": [
+        {
+          "type": "official",
+          "label": "区議会だより第251号1頁",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/tayori/251/251.pdf#page=1"
+        },
+        {
+          "type": "minutes",
+          "label": "5月27日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=748#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h27-1r",
+      "number": "第50号議案",
+      "proposer": "区長提出",
+      "title": "品川区介護保険制度に関する条例の一部を改正する条例",
+      "summary": "第1号被保険者のうち第1・第2段階の保険料を年額28,620円から25,440円に引き下げました。",
+      "tags": [
+        "条例議案"
+      ],
+      "result": "原案可決",
+      "links": [
+        {
+          "type": "official",
+          "label": "区議会だより第251号1頁",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/tayori/251/251.pdf#page=1"
+        },
+        {
+          "type": "minutes",
+          "label": "5月27日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=748#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h27-1r",
+      "number": "第51号議案",
+      "proposer": "区長提出",
+      "title": "専決処分の承認を求めることについて",
+      "summary": "原動機付自転車や二輪車などの軽自動車税率の引き上げを1年延期した専決処分を承認しました。",
+      "tags": [
+        "その他の議案"
+      ],
+      "result": "原案可決",
+      "links": [
+        {
+          "type": "official",
+          "label": "区議会だより第251号1頁",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/tayori/251/251.pdf#page=1"
+        },
+        {
+          "type": "minutes",
+          "label": "5月27日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=748#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h27-1r",
+      "number": "第52号議案",
+      "proposer": "区長提出",
+      "title": "監査委員の選任同意について",
+      "summary": "鈴木真澄議員の選任に同意しました。採決では候補者本人が除斥されました。",
+      "tags": [
+        "人事議案"
+      ],
+      "result": "同意",
+      "links": [
+        {
+          "type": "official",
+          "label": "区議会だより第251号1頁",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/tayori/251/251.pdf#page=1"
+        },
+        {
+          "type": "minutes",
+          "label": "5月26日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=746#one"
+        }
+      ],
+      "splitPartyVote": "賛成：自・未、公明、民・無、維・無、ネット、無所属議員2人。反対：共産。"
+    },
+    {
+      "meetingId": "h27-1r",
+      "number": "第53号議案",
+      "proposer": "区長提出",
+      "title": "監査委員の選任同意について",
+      "summary": "いながわ貴之議員の選任に同意しました。採決では候補者本人が除斥されました。",
+      "tags": [
+        "人事議案"
+      ],
+      "result": "同意",
+      "links": [
+        {
+          "type": "official",
+          "label": "区議会だより第251号1頁",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/tayori/251/251.pdf#page=1"
+        },
+        {
+          "type": "minutes",
+          "label": "5月26日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=746#one"
+        }
+      ],
+      "splitPartyVote": "賛成：自・未、公明、民・無、維・無、ネット、無所属議員2人。反対：共産。"
+    },
+    {
+      "meetingId": "h27-1r",
+      "number": "第54号議案",
+      "proposer": "区長提出",
+      "title": "監査委員の選任同意について",
+      "summary": "識見を有する者として島田幸太郎氏を監査委員に選任することに同意しました。",
+      "tags": [
+        "人事議案"
+      ],
+      "result": "同意",
+      "links": [
+        {
+          "type": "official",
+          "label": "区議会だより第251号1頁",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/tayori/251/251.pdf#page=1"
+        },
+        {
+          "type": "minutes",
+          "label": "5月26日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=746#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h27-1r",
+      "number": "議員提出第3号議案",
+      "proposer": "議員提出",
+      "title": "東京都後期高齢者医療広域連合議会議員の選挙における候補者の推薦について",
+      "summary": "本多健信議員を候補者に推薦しました。採決では候補者本人が除斥されました。",
+      "tags": [
+        "人事議案"
+      ],
+      "result": "原案可決",
+      "links": [
+        {
+          "type": "official",
+          "label": "区議会だより第251号1頁",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/tayori/251/251.pdf#page=1"
+        },
+        {
+          "type": "minutes",
+          "label": "5月26日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=746#one"
+        }
+      ],
+      "splitPartyVote": "賛成：自・未、公明、民・無、維・無、ネット、無所属議員2人。反対：共産。"
+    },
+    {
       "meetingId": "h27-2t",
-      "number": "",
+      "number": "第56号議案",
       "proposer": "区長提出",
       "title": "品川区特別区税条例の一部を改正する条例",
       "summary": "地方税法等が改正されたことに伴い、条例の一部を改正する。 (1) 住宅借入金等特別税額控除の適用期限を延長する。 (2) 都道府県または区市町村に対する寄附金に係る特例控除額を拡充するとともに、確定申告を行わないで当該寄附金に係る税額控除を受けられる特例を定める。 (3) 平成２８年度分の軽自動車税において、平成２７年度に新規登録し、一定の環境性能を有する三輪以上の軽自動車について、軽課を導入する。 (4) 旧３級品の紙巻たばこに係る特別区たばこ税の税率の特例を廃止するとともに、当該税率を段階的に引き上げ、平成３１年度から製造たばこと同様の税率を適用する。 (5) 特別区民税および軽自動車税の減免に係る申請期限を見直す。 施行期日 公布の日（地方税法および所得税法の改正に伴う規定整備に関する改正規定は平成２８年１月１日、旧３級品の紙巻たばこに係る特別区たばこ税の税率に関する改正規定は平成２８年４月１日）",
@@ -1546,12 +1772,18 @@ window.SHINAGAWA_DB.years["h27"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h27_02/h27_02t"
+        },
+        {
+          "type": "minutes",
+          "label": "7月8日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=422#one"
         }
-      ]
+      ],
+      "recordKey": "record-1f9qf1f"
     },
     {
       "meetingId": "h27-2t",
-      "number": "",
+      "number": "第57号議案",
       "proposer": "区長提出",
       "title": "品川区手数料条例の一部を改正する条例",
       "summary": "受益者負担の適正化を図るため、手数料を新設する。 (1) 社会保障・税番号制度に係る通知カードの再交付手数料および個人番号カードの再交付手数料の新設 〔手数料の額〕 通知カード再交付手数料 ５００円 個人番号カード再交付手数料 ８００円 (2) 弁当等人力販売業の許可の申請に対する審査手数料の新設 〔手数料の額〕 弁当等人力販売業許可申請手数料 ８，８００円 (3) 建築物の移転の認定の申請に対する審査手数料の新設 〔手数料の額〕 建築物の移転認定申請手数料 ２８，０００円 など 施行期日 建築物の移転の認定に係る審査手数料に関する改正規定は公布の日、弁当等人力販売業の許可に係る審査手数料に関する改正規定は平成２７年１０月１日、通知カードの再交付手数料に関する改正規定は平成２７年１０月５日、個人番号カードの再交付手数料に関する改正規定は平成２８年１月１日",
@@ -1564,12 +1796,19 @@ window.SHINAGAWA_DB.years["h27"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h27_02/h27_02t"
+        },
+        {
+          "type": "minutes",
+          "label": "7月8日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=422#one"
         }
-      ]
+      ],
+      "recordKey": "record-1h38x6v",
+      "splitPartyVote": "賛成：自・未、公明、民・無、維・無、ネット、無所属議員2人。反対：共産。"
     },
     {
       "meetingId": "h27-2t",
-      "number": "",
+      "number": "第58号議案",
       "proposer": "区長提出",
       "title": "品川区女性福祉資金貸付条例の一部を改正する条例",
       "summary": "女性福祉資金の償還に係る延滞利子の割合を見直す。 〔現行〕 年１０．７５パーセント 〔改正後〕 年５パーセント 施行期日 公布の日",
@@ -1582,12 +1821,18 @@ window.SHINAGAWA_DB.years["h27"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h27_02/h27_02t"
+        },
+        {
+          "type": "minutes",
+          "label": "7月8日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=422#one"
         }
-      ]
+      ],
+      "recordKey": "record-1716pmg"
     },
     {
       "meetingId": "h27-2t",
-      "number": "",
+      "number": "第59号議案",
       "proposer": "区長提出",
       "title": "品川区立就学前乳幼児教育施設条例の一部を改正する条例",
       "summary": "保育園において、子ども・子育て支援新制度に基づく保育の短時間認定を受けた者に係る時間外保育を実施するほか、幼児教育施設における保育料の算定の基準となる階層区分を定める。 施行期日 公布の日（幼児教育施設における保育料の算定の基準となる階層区分を定める改正規定は平成２８年４月１日）",
@@ -1600,12 +1845,19 @@ window.SHINAGAWA_DB.years["h27"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h27_02/h27_02t"
+        },
+        {
+          "type": "minutes",
+          "label": "7月8日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=422#one"
         }
-      ]
+      ],
+      "recordKey": "record-13dkxa7",
+      "splitPartyVote": "賛成：自・未、公明、民・無、維・無、無所属議員2人。反対：共産、ネット。"
     },
     {
       "meetingId": "h27-2t",
-      "number": "",
+      "number": "第60号議案",
       "proposer": "区長提出",
       "title": "品川区プールの管理に関する条例の一部を改正する条例",
       "summary": "幼保連携型認定こども園において、園児を対象とするプールを経営しようとする場合の手続について、学校プールと同様の取扱いとする。 施行期日 公布の日",
@@ -1618,12 +1870,18 @@ window.SHINAGAWA_DB.years["h27"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h27_02/h27_02t"
+        },
+        {
+          "type": "minutes",
+          "label": "7月8日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=422#one"
         }
-      ]
+      ],
+      "recordKey": "record-1xev30r"
     },
     {
       "meetingId": "h27-2t",
-      "number": "",
+      "number": "第61号議案",
       "proposer": "区長提出",
       "title": "品川区地区計画等の区域内における建築物の制限に関する条例の一部を改正する条例",
       "summary": "建築基準法等が改正されたことに伴い、昇降機の昇降路の部分等を建築物の容積率の算定の基礎となる延べ面積に算入しない部分に加える。 施行期日 公布の日",
@@ -1636,12 +1894,19 @@ window.SHINAGAWA_DB.years["h27"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h27_02/h27_02t"
+        },
+        {
+          "type": "minutes",
+          "label": "7月8日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=422#one"
         }
-      ]
+      ],
+      "recordKey": "record-17z9yu6",
+      "splitPartyVote": "賛成：自・未、公明、民・無、維・無、無所属議員2人。反対：共産、ネット。"
     },
     {
       "meetingId": "h27-2t",
-      "number": "",
+      "number": "第62号議案",
       "proposer": "区長提出",
       "title": "品川区立学校の学校医、学校歯科医および学校薬剤師の公務災害補償に関する条例の一部を改正する条例",
       "summary": "「公立学校の学校医、学校歯科医及び学校薬剤師の公務災害補償の基準を定める政令」等が改正されたことに伴い、補償基礎額等を改める。 施行期日 公布の日",
@@ -1654,12 +1919,18 @@ window.SHINAGAWA_DB.years["h27"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h27_02/h27_02t"
+        },
+        {
+          "type": "minutes",
+          "label": "7月8日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=422#one"
         }
-      ]
+      ],
+      "recordKey": "record-1v7qmdv"
     },
     {
       "meetingId": "h27-2t",
-      "number": "",
+      "number": "第63号議案",
       "proposer": "区長提出",
       "title": "品川区立幼稚園条例の一部を改正する条例",
       "summary": "子ども・子育て支援新制度に基づき、保護者の負担能力に応じた保育料とするため、保育料の算定の基準となる階層区分を改める。 施行期日 平成２８年４月１日",
@@ -1672,12 +1943,19 @@ window.SHINAGAWA_DB.years["h27"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h27_02/h27_02t"
+        },
+        {
+          "type": "minutes",
+          "label": "7月8日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=422#one"
         }
-      ]
+      ],
+      "recordKey": "record-19v6t7z",
+      "splitPartyVote": "賛成：自・未、公明、民・無、維・無、無所属議員2人。反対：共産、ネット。"
     },
     {
       "meetingId": "h27-2t",
-      "number": "",
+      "number": "第64号議案",
       "proposer": "区長提出",
       "title": "本庁舎屋上防水改修その他工事請負契約",
       "summary": "契約の方法 制限付き一般競争入札による契約 契約金額 ２億５，３２６万円 契約の相手方 株式会社清水工務店 工期 契約締結の日の翌日～平成２８年３月３１日",
@@ -1690,12 +1968,18 @@ window.SHINAGAWA_DB.years["h27"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h27_02/h27_02t"
+        },
+        {
+          "type": "minutes",
+          "label": "7月8日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=422#one"
         }
-      ]
+      ],
+      "recordKey": "record-1dcftvj"
     },
     {
       "meetingId": "h27-2t",
-      "number": "",
+      "number": "第65号議案",
       "proposer": "区長提出",
       "title": "しながわ区民公園水泳場改築工事請負契約",
       "summary": "契約の方法 制限付き一般競争入札による契約 契約金額 ２億７，４３２万円 契約の相手方 株式会社冨士工 工期 契約締結の日の翌日～平成２８年３月３１日",
@@ -1708,12 +1992,18 @@ window.SHINAGAWA_DB.years["h27"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h27_02/h27_02t"
+        },
+        {
+          "type": "minutes",
+          "label": "7月8日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=422#one"
         }
-      ]
+      ],
+      "recordKey": "record-12zfnbl"
     },
     {
       "meetingId": "h27-2t",
-      "number": "",
+      "number": "第66号議案",
       "proposer": "区長提出",
       "title": "東品川公園土壌改良工事請負契約",
       "summary": "契約の方法 随意契約 契約金額 ２億３，４９０万円 契約の相手方 日比谷・大森建設共同企業体 工期 契約締結の日の翌日～平成２８年３月３１日",
@@ -1726,12 +2016,18 @@ window.SHINAGAWA_DB.years["h27"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h27_02/h27_02t"
+        },
+        {
+          "type": "minutes",
+          "label": "7月8日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=422#one"
         }
-      ]
+      ],
+      "recordKey": "record-1m3didl"
     },
     {
       "meetingId": "h27-2t",
-      "number": "",
+      "number": "第55号議案",
       "proposer": "区長提出",
       "title": "平成２７年度品川区一般会計補正予算",
       "summary": "(1) 歳入歳出予算補正額 ４２０，７１３千円追加 （補正後の歳入歳出予算額 １５１，５８５，０２９千円）",
@@ -1744,12 +2040,19 @@ window.SHINAGAWA_DB.years["h27"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h27_02/h27_02t"
+        },
+        {
+          "type": "minutes",
+          "label": "7月8日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=422#one"
         }
-      ]
+      ],
+      "recordKey": "record-1h84lkw",
+      "splitPartyVote": "賛成：自・未、公明、民・無、維・無、ネット、無所属議員2人。反対：共産。"
     },
     {
       "meetingId": "h27-2t",
-      "number": "",
+      "number": "議員提出第5号議案",
       "proposer": "議員提出",
       "title": "品川区議会議員の議員報酬、費用弁償及び期末手当に関する条例の一部を改正する条例",
       "summary": "本会議等への出会に係る費用弁償の額を、現行の２，０００円から交通機関の運賃に相当する額に改める。 施行期日 平成２７年８月１日",
@@ -1762,12 +2065,18 @@ window.SHINAGAWA_DB.years["h27"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h27_02/h27_02t"
+        },
+        {
+          "type": "minutes",
+          "label": "7月8日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=422#one"
         }
-      ]
+      ],
+      "recordKey": "record-fp3iu1"
     },
     {
       "meetingId": "h27-2t",
-      "number": "",
+      "number": "議員提出第6号議案",
       "proposer": "議員提出",
       "title": "品川区議会会議規則の一部を改正する規則",
       "summary": "出産を理由として本会議または委員会を欠席する場合の手続を定めるほか、規定を整備する。 施行期日 公布の日",
@@ -1780,12 +2089,18 @@ window.SHINAGAWA_DB.years["h27"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h27_02/h27_02t"
+        },
+        {
+          "type": "minutes",
+          "label": "7月8日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=422#one"
         }
-      ]
+      ],
+      "recordKey": "record-1juq1kp"
     },
     {
       "meetingId": "h27-2t",
-      "number": "",
+      "number": "議員提出第4号議案",
       "proposer": "議員提出",
       "title": "議員派遣の件",
       "summary": "（１）派遣目的 施設の概要調査 （２）派遣場所 品川荘、光林荘 （３）派遣日 ７月１４日（品川荘） ７月２２日（光林荘） （４）派遣議員 高橋 伸明・横山 由香理 新妻 さえ子・のだて 稔史 大倉 たかひろ・松永 よしひろ 筒井 ようすけ・田中 さやか 吉田 ゆみこ",
@@ -1798,6 +2113,36 @@ window.SHINAGAWA_DB.years["h27"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h27_02/h27_02t"
+        },
+        {
+          "type": "minutes",
+          "label": "6月26日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=420#one"
+        }
+      ],
+      "recordKey": "record-4hv9d6"
+    },
+    {
+      "meetingId": "h27-2t",
+      "number": "議員提出第7号議案",
+      "proposer": "議員提出",
+      "title": "平和安全法制関連法案の慎重審議を求める意見書",
+      "summary": "国会で審議中の平和安全法制関連法案について慎重な審議を求める意見書を可決しました。",
+      "tags": [
+        "意見書"
+      ],
+      "result": "原案可決",
+      "splitPartyVote": "賛成：共産、民・無、維・無、ネット、無所属議員2人。反対：自・未、公明。",
+      "links": [
+        {
+          "type": "official",
+          "label": "公式の議案一覧を見る",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h27_02/h27_02t"
+        },
+        {
+          "type": "minutes",
+          "label": "7月8日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=422#one"
         }
       ]
     },
