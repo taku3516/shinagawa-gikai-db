@@ -641,6 +641,28 @@ test("平成27年第1回定例会の議案番号と18件の会派別賛否を照
   }
 });
 
+test("平成27年5月と7月の議案番号・会派別賛否を会期ごとに照合する", () => {
+  const sandbox = createContext({ window: {} });
+  for (const file of ["data/site.js", "data/h27.js", "civic-data.js"]) {
+    runInContext(readFileSync(new URL("../" + file, import.meta.url), "utf8"), sandbox);
+  }
+  const bills = sandbox.window.SHINAGAWA_CIVIC.bills();
+  for (const [id, count, numbers] of [
+    ["h27-1r", 7, ["第52号議案", "第53号議案", "議員提出第3号議案"]],
+    ["h27-2t", 16, ["第55号議案", "第57号議案", "第59号議案", "第61号議案", "第63号議案", "議員提出第7号議案"]]
+  ]) {
+    const rows = bills.filter(bill => bill.meetingId === id);
+    assert.equal(new Set(rows.map(bill => bill.number)).size, count);
+    const reported = rows.filter(bill => bill.splitPartyVote);
+    assert.deepEqual(Array.from(reported, bill => bill.number).sort(), numbers.sort());
+    assert.ok(reported.every(bill => bill.meeting.partyVoteSource.url.endsWith("/251.pdf#page=8")));
+  }
+  const opinion = bills.find(bill => bill.meetingId === "h27-2t" && bill.number === "議員提出第7号議案");
+  assert.match(opinion.splitPartyVote, /反対：自・未、公明/);
+  const excluded = bills.filter(bill => bill.meetingId === "h27-1r" && bill.splitPartyVote);
+  assert.ok(excluded.every(bill => bill.summary.includes("除斥")));
+});
+
 test("平成28年第1回定例会は区議会だより掲載の20議案だけに会派別賛否を持つ", () => {
   const sandbox = createContext({ window: {} });
   for (const file of ["data/site.js", "data/h28.js", "civic-data.js", "data/civic-sources.js", "data/votes.js"]) {
