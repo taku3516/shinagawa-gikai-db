@@ -4,6 +4,7 @@
 
 | 資料 | 取り込んだ範囲 |
 | --- | --- |
+| [平成26年5月27日](https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=742#one)・[同年11月28日](https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=744#one)・[平成27年11月27日](https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=432#one)・[同年12月9日](https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=436#one)・[平成28年5月26日](https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=750#one) | 審議経過6議案。選任同意2件の即決、給与条例3件の休憩中審査、おもてなし条例の修正案と残る原案の二段階採決を照合 |
 | [区議会だより公式目次](https://gikai.city.shinagawa.tokyo.jp/magazine/magazine_pdf)・[平成26年の会議録検索](https://kaigiroku.city.shinagawa.tokyo.jp/) | 平成26年の定例会4回・臨時会2回を照合。第243号9頁、第245号2・7頁、第246号3頁、第248号2頁から定例会の賛否33件と請願・陳情34件の結果を確認。第244号1頁・第246号3頁と本会議録から臨時会の4議案を追加 |
 | [平成27年第4回定例会の公式一覧](https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h27_04/h27_04t)・[区議会だより第254号8頁](https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/tayori/254/254.pdf#page=8) | 36議案の番号と採決日の会議録を補完。紙面の採決13行は12議案。おもてなし条例は修正案と修正部分を除く原案を別々に採決し、同じ会派別内訳で可決。請願・陳情13件は既存台帳と一致 |
 | [区議会だより第256号1頁](https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/tayori/256/256.pdf#page=1)・[5月26日の本会議録](https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=750#one) | 平成28年第1回臨時会の監査委員選任同意と議員派遣を収録。議員派遣の会派別賛否を追加。閉会中継続審査とした請願5件の履歴を追加 |

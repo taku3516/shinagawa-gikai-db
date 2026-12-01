@@ -621,6 +621,19 @@ test("令和の表決は令和元年第1回臨時会から、公式PDFを確認�
   assert.equal(voteSessions["r08-3t"].groupNames["自民"], "品川区議会自民党・無所属の会");
 });
 
+test("審議経過は即決・休憩中の審査・修正案の採決を区別する", () => {
+  const { billDetails } = context.window.SHINAGAWA_CIVIC_SOURCES;
+  const stages = id => Array.from(billDetails[id].timeline, event => event.stage);
+  for (const n of [79, 80, 81]) {
+    assert.deepEqual(stages(`h26-2r:第${n}号議案`), ["上程", "委員会付託", "審査", "表決"]);
+  }
+  for (const id of ["h26-1r:第34号議案", "h28-1r:第51号議案"]) {
+    assert.deepEqual(stages(id), ["上程", "表決"]);
+  }
+  const votes = billDetails["h27-4t:record-widfa2"].timeline.filter(event => event.stage === "表決");
+  assert.deepEqual(Array.from(votes, event => event.label), ["修正案を可決", "修正部分を除く原案を可決"]);
+});
+
 test("平成26年の臨時会、否決議案、決算認定を収録する", () => {
   const sandbox = createContext({ window: {} });
   for (const file of ["data/site.js", "data/h26.js", "civic-data.js"]) {
