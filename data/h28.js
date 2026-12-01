@@ -247,11 +247,16 @@ window.SHINAGAWA_DB.years["h28"] = {
       },
       "billsSection": {
         "title": "提出議案（全件）",
-        "lead": "公式ページ掲載の9件を省略せず掲載しています。"
+        "lead": "区長提出議案9件、平成27年度決算4会計、意見書2件、議員派遣1件を掲載しています。"
       },
       "petitionsSection": {
         "title": "請願・陳情（全件）",
         "lead": "公式ページ掲載の18件を省略せず掲載しています。"
+      },
+      "partyVoteSource": {
+        "label": "品川区議会だより第258号",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/tayori/258/258.pdf#page=5",
+        "locator": "5頁「意見の分かれた議案等」"
       }
     },
     {
@@ -1915,7 +1920,8 @@ window.SHINAGAWA_DB.years["h28"] = {
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h28_03/h28_03t"
         }
-      ]
+      ],
+      "splitPartyVote": "賛成：自・未（10人）、公明、民・無、維・無、ネット、無所属議員2人。反対：共産。"
     },
     {
       "meetingId": "h28-3t",
@@ -2042,6 +2048,176 @@ window.SHINAGAWA_DB.years["h28"] = {
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h28_03/h28_03t"
         }
       ]
+    },
+    {
+      "meetingId": "h28-3t",
+      "number": "",
+      "recordKey": "fy2015-general",
+      "proposer": "区長提出",
+      "title": "平成27年度品川区一般会計歳入歳出決算",
+      "summary": "10月24日の本会議で一般会計の歳入歳出決算を認定しました。",
+      "tags": [
+        "決算"
+      ],
+      "result": "認定",
+      "splitPartyVote": "賛成：自・未（10人）、公明、民・無、維・無、無所属議員2人。反対：共産、ネット。",
+      "links": [
+        {
+          "type": "official",
+          "label": "公式の議案一覧を見る",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h28_03/h28_03t"
+        },
+        {
+          "type": "minutes",
+          "label": "10月24日の本会議会議録（日程第10）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=460#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h28-3t",
+      "number": "",
+      "recordKey": "fy2015-national-health",
+      "proposer": "区長提出",
+      "title": "平成27年度品川区国民健康保険事業会計歳入歳出決算",
+      "summary": "10月24日の本会議で国民健康保険事業会計の歳入歳出決算を認定しました。",
+      "tags": [
+        "決算"
+      ],
+      "result": "認定",
+      "splitPartyVote": "賛成：自・未（10人）、公明、民・無、維・無、ネット、無所属議員2人。反対：共産。",
+      "links": [
+        {
+          "type": "official",
+          "label": "公式の議案一覧を見る",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h28_03/h28_03t"
+        },
+        {
+          "type": "minutes",
+          "label": "10月24日の本会議会議録（日程第11）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=460#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h28-3t",
+      "number": "",
+      "recordKey": "fy2015-elderly-health",
+      "proposer": "区長提出",
+      "title": "平成27年度品川区後期高齢者医療特別会計歳入歳出決算",
+      "summary": "10月24日の本会議で後期高齢者医療特別会計の歳入歳出決算を認定しました。",
+      "tags": [
+        "決算"
+      ],
+      "result": "認定",
+      "splitPartyVote": "賛成：自・未（10人）、公明、民・無、維・無、ネット、無所属議員2人。反対：共産。",
+      "links": [
+        {
+          "type": "official",
+          "label": "公式の議案一覧を見る",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h28_03/h28_03t"
+        },
+        {
+          "type": "minutes",
+          "label": "10月24日の本会議会議録（日程第12）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=460#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h28-3t",
+      "number": "",
+      "recordKey": "fy2015-long-term-care",
+      "proposer": "区長提出",
+      "title": "平成27年度品川区介護保険特別会計歳入歳出決算",
+      "summary": "10月24日の本会議で介護保険特別会計の歳入歳出決算を認定しました。",
+      "tags": [
+        "決算"
+      ],
+      "result": "認定",
+      "splitPartyVote": "賛成：自・未（10人）、公明、民・無、維・無、ネット、無所属議員2人。反対：共産。",
+      "links": [
+        {
+          "type": "official",
+          "label": "公式の議案一覧を見る",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h28_03/h28_03t"
+        },
+        {
+          "type": "minutes",
+          "label": "10月24日の本会議会議録（日程第13）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=460#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h28-3t",
+      "number": "議員提出第2号議案",
+      "proposer": "議員提出",
+      "title": "固定資産税・都市計画税の軽減措置の継続を求める意見書",
+      "summary": "請願第9号・第10号を受け、固定資産税・都市計画税の軽減措置の継続を求めました。",
+      "tags": [
+        "意見書"
+      ],
+      "result": "原案可決",
+      "links": [
+        {
+          "type": "official",
+          "label": "公式の議案一覧を見る",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h28_03/h28_03t"
+        },
+        {
+          "type": "minutes",
+          "label": "10月24日の本会議会議録（追加日程第1）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=460#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h28-3t",
+      "number": "議員提出第3号議案",
+      "proposer": "議員提出",
+      "title": "次期介護保険制度改正における福祉用具、住宅改修および生活援助の見直しに関する意見書",
+      "summary": "次期介護保険制度改正に関する意見書を10月24日に可決しました。",
+      "tags": [
+        "意見書"
+      ],
+      "result": "原案可決",
+      "links": [
+        {
+          "type": "official",
+          "label": "公式の議案一覧を見る",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h28_03/h28_03t"
+        },
+        {
+          "type": "minutes",
+          "label": "10月24日の本会議会議録（追加日程第2）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=460#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h28-3t",
+      "number": "",
+      "proposer": "議員提出",
+      "title": "議員派遣の件",
+      "summary": "第78回全国都市問題会議に浅野ひろゆき議員を10月6日から7日まで派遣する件を可決しました。",
+      "tags": [
+        "議員派遣"
+      ],
+      "result": "原案可決",
+      "links": [
+        {
+          "type": "official",
+          "label": "公式の議案一覧を見る",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h28_03/h28_03t"
+        },
+        {
+          "type": "minutes",
+          "label": "9月26日の本会議会議録（日程第15）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=458#one"
+        }
+      ],
+      "recordKey": "urban-conference-delegation"
     },
     {
       "meetingId": "h28-4t",

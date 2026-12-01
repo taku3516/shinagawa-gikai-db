@@ -657,6 +657,25 @@ test("平成28年第2回定例会の補正予算と議員派遣の賛否を区�
   assert.ok(reported.every(bill => bill.meeting.partyVoteSource.url.endsWith("/257.pdf#page=8")));
 });
 
+test("平成28年第3回定例会の4会計の認定と会派別賛否を照合する", () => {
+  const sandbox = createContext({ window: {} });
+  for (const file of ["data/site.js", "data/h28.js", "civic-data.js"]) {
+    runInContext(readFileSync(new URL("../" + file, import.meta.url), "utf8"), sandbox);
+  }
+  const bills = sandbox.window.SHINAGAWA_CIVIC.bills().filter(bill => bill.meetingId === "h28-3t");
+  assert.equal(bills.length, 16);
+  const reported = bills.filter(bill => bill.splitPartyVote);
+  assert.equal(reported.length, 5);
+  const accounts = bills.filter(bill => bill.result === "認定");
+  assert.equal(accounts.length, 4);
+  assert.ok(accounts.every(bill => bill.splitPartyVote.includes(bill.title.includes("一般会計") ? "反対：共産、ネット。" : "反対：共産。")));
+  assert.ok(reported.every(bill => bill.splitPartyVote.includes("自・未（10人）") && bill.meeting.partyVoteSource.url.endsWith("/258.pdf#page=5")));
+  assert.match(reported.find(bill => bill.id === "h28-3t:第87号議案").splitPartyVote, /反対：共産。/);
+  for (const title of ["議員提出第2号議案", "議員提出第3号議案", "議員派遣の件"]) {
+    assert.equal(bills.find(bill => bill.number === title || bill.title === title)?.result, "原案可決");
+  }
+});
+
 test("平成29年第1回定例会は37議案の賛否と採決ごとの欠席を収録する", () => {
   const { votes, voteSessions } = context.window.SHINAGAWA_CIVIC_SOURCES;
   const session = voteSessions["h29-1t"];
