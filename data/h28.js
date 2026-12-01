@@ -117,6 +117,11 @@ window.SHINAGAWA_DB.years["h28"] = {
     },
     {
       "id": "h28-2t",
+      "partyVoteSource": {
+        "label": "品川区議会だより第257号",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/tayori/257/257.pdf#page=8",
+        "locator": "8頁「意見の分かれた議案等」"
+      },
       "monthLabel": "6月〜7月",
       "name": "平成28年第2回定例会",
       "type": "定例会",
@@ -175,7 +180,7 @@ window.SHINAGAWA_DB.years["h28"] = {
       },
       "billsSection": {
         "title": "提出議案（全件）",
-        "lead": "公式ページ掲載の33件を省略せず掲載しています。"
+        "lead": "区長提出議案33件と議員派遣の件を掲載しています。"
       },
       "petitionsSection": {
         "title": "請願・陳情（全件）",
@@ -1673,6 +1678,7 @@ window.SHINAGAWA_DB.years["h28"] = {
     {
       "meetingId": "h28-2t",
       "number": "第５２号 議案",
+      "splitPartyVote": "賛成：自・未（10人）、公明、民・無、維・無、無所属議員2人。反対：共産、ネット。",
       "proposer": "区長提出",
       "title": "第５２号 議案 平成２８年度品川区一般会計補正予算",
       "summary": "⑴ 歳入歳出予算補正額 ５９５，７８６千円追加 （補正後の歳入歳出予算額 １６８，４９４，２８６千円） ⑵債務負担行為補正件数 追加 １件",
@@ -1847,6 +1853,31 @@ window.SHINAGAWA_DB.years["h28"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h28_02/h28_02t"
+        }
+      ]
+    },
+    {
+      "meetingId": "h28-2t",
+      "number": "",
+      "recordKey": "geneva-delegation",
+      "proposer": "議員提出",
+      "title": "議員派遣の件",
+      "summary": "ジュネーヴ市との友好憲章締結25周年記念行事に参加するため、9月15日から20日まで議員5人を派遣する件。7月7日の本会議で起立多数により可決しました。",
+      "tags": [
+        "議員派遣"
+      ],
+      "result": "原案可決",
+      "splitPartyVote": "賛成：自・未（10人）、公明、民・無、ネット、無所属議員2人。反対：共産、維・無。",
+      "links": [
+        {
+          "type": "official",
+          "label": "公式の議案一覧を見る",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h28_02/h28_02t"
+        },
+        {
+          "type": "minutes",
+          "label": "7月7日の本会議会議録（日程第24）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=454#one"
         }
       ]
     },

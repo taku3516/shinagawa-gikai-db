@@ -637,6 +637,26 @@ test("平成28年第1回定例会は区議会だより掲載の20議案だけに
   assert.ok(reported.every(bill => !sandbox.window.SHINAGAWA_CIVIC_SOURCES.votes[bill.id]));
 });
 
+test("平成28年第2回定例会の補正予算と議員派遣の賛否を区別する", () => {
+  const sandbox = createContext({ window: {} });
+  for (const file of ["data/site.js", "data/h28.js", "civic-data.js"]) {
+    runInContext(readFileSync(new URL("../" + file, import.meta.url), "utf8"), sandbox);
+  }
+  const bills = sandbox.window.SHINAGAWA_CIVIC.bills().filter(bill => bill.meetingId === "h28-2t");
+  assert.equal(bills.length, 34);
+  const reported = bills.filter(bill => bill.splitPartyVote);
+  assert.equal(reported.length, 2);
+  const [budget, delegation] = reported;
+  assert.equal(budget.id, "h28-2t:第52号議案");
+  assert.match(budget.splitPartyVote, /反対：共産、ネット/);
+  assert.equal(delegation.title, "議員派遣の件");
+  assert.equal(delegation.number, "");
+  assert.equal(delegation.result, "原案可決");
+  assert.match(delegation.splitPartyVote, /反対：共産、維・無/);
+  assert.ok(reported.every(bill => bill.splitPartyVote.includes("自・未（10人）")));
+  assert.ok(reported.every(bill => bill.meeting.partyVoteSource.url.endsWith("/257.pdf#page=8")));
+});
+
 test("平成29年第1回定例会は37議案の賛否と採決ごとの欠席を収録する", () => {
   const { votes, voteSessions } = context.window.SHINAGAWA_CIVIC_SOURCES;
   const session = voteSessions["h29-1t"];

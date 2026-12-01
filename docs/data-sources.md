@@ -4,6 +4,7 @@
 
 | 資料 | 取り込んだ範囲 |
 | --- | --- |
+| [平成28年第2回定例会の公式一覧](https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h28_02/h28_02t)・[区議会だより第257号8頁](https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/tayori/257/257.pdf#page=8)・[7月7日の会議録](https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=454#one) | 第52〜84号の33件の結果を照合。日程第24の議員派遣を追加。意見が分かれた第52号と議員派遣は自・未の議決参加者が各10人。請願9件の結果も会期別・個別台帳と一致 |
 | [平成28年第1回定例会の公式一覧](https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h28_01/h28_01t)・[区議会だより第255号10頁](https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/tayori/255/255.pdf#page=10) | 2026年12月1日照合。全51件の番号・議決結果を確認。「意見の分かれた議案」20行の会派欄を掲載し、無所属の2欄は両者とも賛成。第12・13・19・39・40号は維・無の賛成1人・反対2人を原表どおりに記録 |
 | [平成29年第1回臨時会の案件一覧](https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h29_01r/h29_01t)・[表決表1頁](https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/h29_01r.pdf#page=1)・[会議録](https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=752#one) | 第38〜40号の40議席を照合。第38号の議決後に議長が交代。第39・40号は監査委員候補本人が除斥。追加日程（2）第4・5で請願・陳情11件の付託と閉会中の継続審査を確認 |
 | [平成30年第1回臨時会の案件一覧](https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h30_01r/h30_01t)・[会議録](https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=754#one)・[同年第1回定例会の案件一覧](https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h30_01/h30_01t) | 5月29日追加日程（3）第1の議長不信任動議は無記名投票で賛成19票、反対10票、別に棄権7票。追加日程（2）第1の特別委員会設置は異議なし。陳情4件は第1回定例会の継続審査と臨時会の最終結果を照合 |
