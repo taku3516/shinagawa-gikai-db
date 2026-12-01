@@ -676,6 +676,26 @@ test("平成28年第3回定例会の4会計の認定と会派別賛否を照合�
   }
 });
 
+test("平成28年第4回定例会の羽田空港意見書と11件の会派別賛否を照合する", () => {
+  const sandbox = createContext({ window: {} });
+  for (const file of ["data/site.js", "data/h28.js", "civic-data.js"]) {
+    runInContext(readFileSync(new URL("../" + file, import.meta.url), "utf8"), sandbox);
+  }
+  const bills = sandbox.window.SHINAGAWA_CIVIC.bills().filter(bill => bill.meetingId === "h28-4t");
+  assert.equal(bills.length, 24);
+  assert.ok(bills.every(bill => bill.result === "原案可決"));
+  const opinion = bills.find(bill => bill.number === "議員提出第4号議案");
+  assert.equal(opinion.title, "羽田空港飛行経路についての意見書");
+  const reported = bills.filter(bill => bill.splitPartyVote);
+  assert.equal(reported.length, 11);
+  for (const number of [94, 95, 96, 101, 102, 110, 111, 112, 113, 114, 115]) {
+    const bill = reported.find(item => item.id === "h28-4t:第" + number + "号議案");
+    assert.match(bill.splitPartyVote, number >= 113 ? /維・無は賛成1人・反対2人/ : /反対：共産。/);
+    assert.match(bill.splitPartyVote, /自・未（10人）/);
+    assert.ok(bill.meeting.partyVoteSource.url.endsWith("/260.pdf#page=8"));
+  }
+});
+
 test("平成29年第1回定例会は37議案の賛否と採決ごとの欠席を収録する", () => {
   const { votes, voteSessions } = context.window.SHINAGAWA_CIVIC_SOURCES;
   const session = voteSessions["h29-1t"];
