@@ -454,6 +454,85 @@ window.SHINAGAWA_CIVIC_SOURCES = {
     ]
   };
 
+  // 令和7年第4回定例会では、11月26日上程の議案を翌日に先行して採決した。
+  const november21Plenary = minutesUrl(7239);
+  const november26Plenary = minutesUrl(7241);
+  const december5Plenary = minutesUrl(7245);
+  const december5Decision = { stage: "表決", date: "2025-12-05", label: "本会議で原案可決", url: december5Plenary };
+  const november2025Reviews = [
+    ["区民委員会", 7197, [122, 131, 132], false],
+    ["文教委員会", 7221, [123, 124, 133], false],
+    ["総務委員会", 7271, [125, 126, 127, 128, 129, 130], false],
+    ["総務委員会", 7275, [134, 135, 136, 137, 138, 139, 140], true],
+    ["文教委員会", 7225, [141, 142, 143], true]
+  ];
+  for (const [committee, documentId, numbers, early] of november2025Reviews) {
+    const date = early ? "2025-11-26" : "2025-11-21";
+    const url = early ? november26Plenary : november21Plenary;
+    for (const number of numbers) {
+      civic.billDetails[`r07-4t:第${number}号議案`] = {
+        timeline: [
+          { stage: "上程", date, label: `日程第${early ? number - 133 : number - 120}として本会議で上程`, url },
+          { stage: "委員会付託", date, label: `${committee}へ付託`, url },
+          { stage: "審査", date: early ? "2025-11-26" : "2025-11-25", label: `${committee}で審査・採決`, url: minutesUrl(documentId) },
+          early ? { stage: "表決", date: "2025-11-27", label: "本会議で原案可決", url: minutesUrl(7243) } : december5Decision
+        ]
+      };
+    }
+  }
+
+  civic.billDetails["r07-4t:第121号議案"] = {
+    timeline: [
+      { stage: "上程", date: "2025-11-21", label: "日程第14として本会議で上程", url: november21Plenary },
+      { stage: "委員会付託", date: "2025-11-21", label: "歳出予算等の補正は所管の常任委員会、総合審査は総務委員会へ付託", url: november21Plenary },
+      { stage: "審査", date: "2025-11-25", label: "厚生委員会で所管分を審査・採決", url: minutesUrl(7223) },
+      { stage: "審査", date: "2025-11-25", label: "建設委員会で所管分を審査・採決", url: minutesUrl(7269) },
+      { stage: "審査", date: "2025-11-25", label: "文教委員会で所管分を審査・採決", url: minutesUrl(7221) },
+      { stage: "審査", date: "2025-11-26", label: "総務委員会で総合審査・採決", url: minutesUrl(7275) },
+      december5Decision
+    ]
+  };
+
+  civic.billDetails["r07-4t:議員提出第5号議案"] = {
+    referral: "本会議で直ちに採決",
+    committeeResult: "上程後の委員会審査なし",
+    timeline: [
+      { stage: "上程", date: "2025-12-05", label: "追加日程第1として本会議で上程", url: december5Plenary },
+      december5Decision
+    ]
+  };
+
+  // 令和8年第1回臨時会では、休憩中の審査と本会議での即決を区別する。
+  const may2026Plenary = minutesUrl(7395);
+  civic.billDetails["r08-1r:第56号"] = {
+    timeline: [
+      { stage: "上程", date: "2026-05-27", label: "追加日程第2として本会議で上程", url: may2026Plenary },
+      { stage: "委員会付託", date: "2026-05-27", label: "歳出予算の補正は所管の常任委員会、総合審査は総務委員会へ付託", url: may2026Plenary },
+      { stage: "審査", date: "2026-05-27", label: "休憩中に区民委員会で所管分を審査・採決", url: minutesUrl(7423) },
+      { stage: "審査", date: "2026-05-27", label: "休憩中に厚生委員会で所管分を審査・採決", url: minutesUrl(7421) },
+      { stage: "審査", date: "2026-05-27", label: "休憩中に総務委員会で総合審査・採決", url: minutesUrl(7425) },
+      { stage: "表決", date: "2026-05-27", label: "本会議で原案可決", url: may2026Plenary }
+    ]
+  };
+
+  civic.billDetails["r08-1r:第57号"] = {
+    timeline: [
+      { stage: "上程", date: "2026-05-27", label: "追加日程第1として本会議で上程", url: may2026Plenary },
+      { stage: "委員会付託", date: "2026-05-27", label: "総務委員会へ付託", url: may2026Plenary },
+      { stage: "審査", date: "2026-05-27", label: "休憩中に総務委員会で審査・採決", url: minutesUrl(7425) },
+      { stage: "表決", date: "2026-05-27", label: "本会議で専決処分を承認", url: may2026Plenary }
+    ]
+  };
+
+  civic.billDetails["r08-1r:第58号"] = {
+    referral: "本会議で直ちに採決",
+    committeeResult: "上程後の委員会審査なし",
+    timeline: [
+      { stage: "上程", date: "2026-05-27", label: "追加日程第3として本会議で上程", url: may2026Plenary },
+      { stage: "表決", date: "2026-05-27", label: "候補者本人を除斥し、監査委員の選任に同意", url: may2026Plenary }
+    ]
+  };
+
   // 令和8年2月20日の付託、3月6日と27日の議決を委員会会議録と照合した。
   const february2026Plenary = minutesUrl(7351);
   const march6Decision = { stage: "表決", date: "2026-03-06", label: "本会議で原案可決", url: minutesUrl(7353) };

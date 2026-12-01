@@ -1191,6 +1191,23 @@ test("令和8年第2回定例会の表決25件を公式PDFの記号どおりに�
   assert.equal(votes["r08-2t:第83号議案"].type, "unanimous");
 });
 
+test("令和7年第4回定例会と令和8年第1回臨時会の審議経過を区別する", () => {
+  const { billDetails } = context.window.SHINAGAWA_CIVIC_SOURCES;
+  const regular = civic.bills().filter(bill => bill.meetingId === "r07-4t");
+  assert.equal(regular.length, 24);
+  for (const bill of regular) {
+    const rows = billDetails[bill.id].timeline;
+    const early = /第13[4-9]号議案$|第14[0-3]号議案$/.test(bill.id);
+    assert.equal(rows[0].stage, "上程");
+    assert.equal(rows.at(-1).stage, "表決");
+    assert.equal(rows.at(-1).date, early ? "2025-11-27" : "2025-12-05");
+  }
+  assert.equal(billDetails["r07-4t:第121号議案"].timeline.filter(row => row.stage === "審査").length, 4);
+  assert.equal(billDetails["r08-1r:第56号"].timeline.filter(row => row.stage === "審査").length, 3);
+  assert.match(billDetails["r08-1r:第57号"].timeline.at(-1).label, /承認/);
+  assert.deepEqual(Array.from(billDetails["r08-1r:第58号"].timeline, row => row.stage), ["上程", "表決"]);
+});
+
 test("令和8年第1回定例会は全57議案の審議経過を区別する", () => {
   const { billDetails } = context.window.SHINAGAWA_CIVIC_SOURCES;
   const bills = civic.bills().filter(bill => bill.meetingId === "r08-1t");
