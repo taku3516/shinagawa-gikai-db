@@ -376,6 +376,11 @@ window.SHINAGAWA_DB.years["h27"] = {
       "petitionsSection": {
         "title": "請願・陳情（全件）",
         "lead": "公式ページ掲載の13件を省略せず掲載しています。"
+      },
+      "partyVoteSource": {
+        "label": "品川区議会だより第254号",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/tayori/254/254.pdf#page=8",
+        "locator": "8頁「意見の分かれた議案」"
       }
     }
   ],
@@ -2782,7 +2787,7 @@ window.SHINAGAWA_DB.years["h27"] = {
     },
     {
       "meetingId": "h27-4t",
-      "number": "",
+      "number": "第85号議案",
       "proposer": "区長提出",
       "title": "品川区行政手続における特定の個人を識別するための番号の利用等に関する法律に基づく個人番号の利用および特定個人情報の提供に関する条例",
       "summary": "「行政手続における特定の個人を識別するための番号の利用等に関する法律」が制定されたことから、法律で規定された事務以外の個人番号の利用範囲を定めるとともに、他の機関に特定個人情報を提供する場合における事務の範囲、提供する特定個人情報等を定める。 施行期日 平成２８年１月１日（すまいるスクール利用料徴収事務に係る個人番号の利用に関する規定は平成２８年１月４日、情報提供ネットワークシステムに関する規定は法律附則第１条第５号に掲げる規定の施行の日または平成２８年１月１日のいずれか遅い日）",
@@ -2795,12 +2800,19 @@ window.SHINAGAWA_DB.years["h27"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h27_04/h27_04t"
+        },
+        {
+          "type": "minutes",
+          "label": "12月9日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=436#one"
         }
-      ]
+      ],
+      "recordKey": "record-16lmu8c",
+      "splitPartyVote": "賛成：自・未、公明、民・無、維・無、無所属議員2人。反対：共産、ネット。"
     },
     {
       "meetingId": "h27-4t",
-      "number": "",
+      "number": "第86号議案",
       "proposer": "区長提出",
       "title": "品川区長等の退職手当に関する条例の一部を改正する条例",
       "summary": "地方公務員等共済組合法等が改正され、被用者年金制度が一元化されたことに伴い、規定を整備する。 施行期日 公布の日",
@@ -2813,12 +2825,18 @@ window.SHINAGAWA_DB.years["h27"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h27_04/h27_04t"
+        },
+        {
+          "type": "minutes",
+          "label": "12月9日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=436#one"
         }
-      ]
+      ],
+      "recordKey": "record-g24a3a"
     },
     {
       "meetingId": "h27-4t",
-      "number": "",
+      "number": "第87号議案",
       "proposer": "区長提出",
       "title": "品川区立区民活動交流施設条例の一部を改正する条例",
       "summary": "区民活動交流施設の運動場に係る使用料を定める。 施行期日 平成２８年３月１日",
@@ -2831,12 +2849,19 @@ window.SHINAGAWA_DB.years["h27"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h27_04/h27_04t"
+        },
+        {
+          "type": "minutes",
+          "label": "12月9日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=436#one"
         }
-      ]
+      ],
+      "recordKey": "record-1fiaxh1",
+      "splitPartyVote": "賛成：自・未、公明、民・無、維・無、ネット、無所属議員2人。反対：共産。"
     },
     {
       "meetingId": "h27-4t",
-      "number": "",
+      "number": "第88号議案",
       "proposer": "区長提出",
       "title": "品川区立保育所条例の一部を改正する条例",
       "summary": "ひろまち保育園を設置する。 〔所在地〕 品川区広町二丁目１番１８号 施行期日 平成２８年４月１日",
@@ -2849,12 +2874,18 @@ window.SHINAGAWA_DB.years["h27"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h27_04/h27_04t"
+        },
+        {
+          "type": "minutes",
+          "label": "12月9日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=436#one"
         }
-      ]
+      ],
+      "recordKey": "record-1oyowbx"
     },
     {
       "meetingId": "h27-4t",
-      "number": "",
+      "number": "第89号議案",
       "proposer": "区長提出",
       "title": "品川区保育の実施等に関する条例の一部を改正する条例",
       "summary": "学校教育法が改正され、義務教育学校が設けられることに伴い、規定を整備するほか、保育料に係る規定を整備する。 施行期日 平成２８年４月１日",
@@ -2867,12 +2898,19 @@ window.SHINAGAWA_DB.years["h27"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h27_04/h27_04t"
+        },
+        {
+          "type": "minutes",
+          "label": "12月9日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=436#one"
         }
-      ]
+      ],
+      "recordKey": "record-1wejoo9",
+      "splitPartyVote": "賛成：自・未、公明、民・無、維・無、ネット、無所属議員2人。反対：共産。"
     },
     {
       "meetingId": "h27-4t",
-      "number": "",
+      "number": "第90号議案",
       "proposer": "区長提出",
       "title": "品川区立学校設置条例の一部を改正する条例",
       "summary": "学校教育法が改正され、義務教育学校が設けられることから、小中一貫校６校を義務教育学校として位置付ける。 〔義務教育学校の名称〕 品川区立日野学園 品川区立伊藤学園 品川区立八潮学園 品川区立荏原平塚学園 品川区立品川学園 品川区立豊葉の杜学園 施行期日 平成２８年４月１日",
@@ -2885,12 +2923,19 @@ window.SHINAGAWA_DB.years["h27"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h27_04/h27_04t"
+        },
+        {
+          "type": "minutes",
+          "label": "12月9日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=436#one"
         }
-      ]
+      ],
+      "recordKey": "record-q7s4pw",
+      "splitPartyVote": "賛成：自・未、公明、民・無、維・無、無所属議員2人。反対：共産、ネット。"
     },
     {
       "meetingId": "h27-4t",
-      "number": "",
+      "number": "第91号議案",
       "proposer": "区長提出",
       "title": "学校教育法等の一部を改正する法律の施行に伴う関係条例の整備に関する条例",
       "summary": "学校教育法が改正され、義務教育学校が設けられることに伴い、関係条例の規定を整備する。 〔改正する条例〕 (1) 職員の旅費に関する条例 (2) 品川区奨学金運営委員会条例 (3) 品川区女性福祉資金貸付条例 (4) 品川区立学校施設使用条例 (5) 品川区立品川歴史館条例 (6) 職員の勤務時間、休日、休暇等に関する条例 (7) 学校教育職員の勤務時間、休日、休暇等に関する条例 (8) 学校教育職員の給与等に関する特別措置に関する条例 (9) 学校教育職員の旅費に関する条例 (10) 品川区災害対策基本条例 (11) 品川区放課後児童健全育成事業の設備および運営の基準に関する条例 (12) 品川区特定教育・保育施設および特定地域型保育事業の運営の基準に関する条例 (13) 品川区私立認定こども園、私立幼稚園および特定地域型保育事業の利用者負担額に関する条例 施行期日 平成２８年４月１日",
@@ -2903,12 +2948,19 @@ window.SHINAGAWA_DB.years["h27"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h27_04/h27_04t"
+        },
+        {
+          "type": "minutes",
+          "label": "12月9日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=436#one"
         }
-      ]
+      ],
+      "recordKey": "record-1yyp5c8",
+      "splitPartyVote": "賛成：自・未、公明、民・無、維・無、無所属議員2人。反対：共産、ネット。"
     },
     {
       "meetingId": "h27-4t",
-      "number": "",
+      "number": "第92号議案",
       "proposer": "区長提出",
       "title": "品川区立学校の学校医、学校歯科医および学校薬剤師の公務災害補償に関する条例の一部を改正する条例",
       "summary": "学校教育法が改正され、義務教育学校が設けられることおよび地方公務員等共済組合法等が改正され、被用者年金制度が一元化されたことに伴い、規定を整備する。 施行期日 平成２８年４月１日（地方公務員等共済組合法等の改正に伴う規定整備に関する改正規定は公布の日）",
@@ -2921,12 +2973,19 @@ window.SHINAGAWA_DB.years["h27"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h27_04/h27_04t"
+        },
+        {
+          "type": "minutes",
+          "label": "12月9日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=436#one"
         }
-      ]
+      ],
+      "recordKey": "record-7d0a83",
+      "splitPartyVote": "賛成：自・未、公明、民・無、維・無、無所属議員2人。反対：共産、ネット。"
     },
     {
       "meetingId": "h27-4t",
-      "number": "",
+      "number": "第93号議案",
       "proposer": "区長提出",
       "title": "品川区立幼稚園条例の一部を改正する条例",
       "summary": "学校教育法が改正され、義務教育学校が設けられることに伴い、規定を整備するほか、保育料に係る減額の制度を導入する。 施行期日 平成２８年４月１日",
@@ -2939,12 +2998,19 @@ window.SHINAGAWA_DB.years["h27"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h27_04/h27_04t"
+        },
+        {
+          "type": "minutes",
+          "label": "12月9日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=436#one"
         }
-      ]
+      ],
+      "recordKey": "record-14k3rt0",
+      "splitPartyVote": "賛成：自・未、公明、民・無、維・無、無所属議員2人。反対：共産、ネット。"
     },
     {
       "meetingId": "h27-4t",
-      "number": "",
+      "number": "第114号議案",
       "proposer": "区長提出",
       "title": "職員の給与に関する条例の一部を改正する条例",
       "summary": "特別区人事委員会勧告を踏まえ、給料表および扶養手当の額の引上げ改定を行うとともに、期末・勤勉手当の支給月数を引き上げる。 施行期日 公布の日（給料表および扶養手当の引上げの適用は平成２７年４月１日）",
@@ -2957,12 +3023,19 @@ window.SHINAGAWA_DB.years["h27"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h27_04/h27_04t"
+        },
+        {
+          "type": "minutes",
+          "label": "11月30日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=434#one"
         }
-      ]
+      ],
+      "recordKey": "record-1esglg1",
+      "splitPartyVote": "賛成：自・未、公明、共産、民・無、ネット、無所属議員2人。維・無は賛成1人・反対2人。"
     },
     {
       "meetingId": "h27-4t",
-      "number": "",
+      "number": "第115号議案",
       "proposer": "区長提出",
       "title": "幼稚園教育職員の給与に関する条例の一部を改正する条例",
       "summary": "特別区人事委員会勧告を踏まえ、給料表および扶養手当の額の引上げ改定を行うとともに、期末・勤勉手当の支給月数を引き上げる。 施行期日 公布の日（給料表および扶養手当の引上げの適用は平成２７年４月１日）",
@@ -2975,12 +3048,19 @@ window.SHINAGAWA_DB.years["h27"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h27_04/h27_04t"
+        },
+        {
+          "type": "minutes",
+          "label": "11月30日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=434#one"
         }
-      ]
+      ],
+      "recordKey": "record-1u0kgam",
+      "splitPartyVote": "賛成：自・未、公明、共産、民・無、ネット、無所属議員2人。維・無は賛成1人・反対2人。"
     },
     {
       "meetingId": "h27-4t",
-      "number": "",
+      "number": "第116号議案",
       "proposer": "区長提出",
       "title": "学校教育職員の給与に関する条例の一部を改正する条例",
       "summary": "特別区人事委員会勧告を踏まえ、給料表および扶養手当の額の引上げ改定を行うとともに、期末・勤勉手当の支給月数を引き上げる。 施行期日 公布の日（給料表および扶養手当の引上げの適用は平成２７年４月１日）",
@@ -2993,12 +3073,19 @@ window.SHINAGAWA_DB.years["h27"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h27_04/h27_04t"
+        },
+        {
+          "type": "minutes",
+          "label": "11月30日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=434#one"
         }
-      ]
+      ],
+      "recordKey": "record-glyoxz",
+      "splitPartyVote": "賛成：自・未、公明、共産、民・無、ネット、無所属議員2人。維・無は賛成1人・反対2人。"
     },
     {
       "meetingId": "h27-4t",
-      "number": "",
+      "number": "第94号議案",
       "proposer": "区長提出",
       "title": "（仮称）東五反田四丁目認知症高齢者グループホーム新築工事請負契約",
       "summary": "契約の方法 制限付き一般競争入札による契約 契約金額 ３億４，０７４万円 契約の相手方 立建設株式会社東京支店 工期 契約締結の日の翌日～平成２９年２月２８日",
@@ -3011,12 +3098,18 @@ window.SHINAGAWA_DB.years["h27"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h27_04/h27_04t"
+        },
+        {
+          "type": "minutes",
+          "label": "12月9日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=436#one"
         }
-      ]
+      ],
+      "recordKey": "record-13k5fzj"
     },
     {
       "meetingId": "h27-4t",
-      "number": "",
+      "number": "第95号議案",
       "proposer": "区長提出",
       "title": "指定管理者の指定について",
       "summary": "公の施設の管理を行わせるため、指定管理者を指定する。 施設の名称 品川区立総合区民会館 指定管理者 公益財団法人品川文化振興事業団 指定期間 平成２８年４月１日～平成３３年３月３１日",
@@ -3029,12 +3122,18 @@ window.SHINAGAWA_DB.years["h27"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h27_04/h27_04t"
+        },
+        {
+          "type": "minutes",
+          "label": "12月9日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=436#one"
         }
-      ]
+      ],
+      "recordKey": "record-ovsg1z"
     },
     {
       "meetingId": "h27-4t",
-      "number": "",
+      "number": "第96号議案",
       "proposer": "区長提出",
       "title": "指定管理者の指定について",
       "summary": "公の施設の管理を行わせるため、指定管理者を指定する。 施設の名称 品川区立総合体育館 品川区立戸越体育館 指定管理者 公益財団法人品川区スポーツ協会 指定期間 平成２８年４月１日～平成３３年３月３１日",
@@ -3047,12 +3146,18 @@ window.SHINAGAWA_DB.years["h27"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h27_04/h27_04t"
+        },
+        {
+          "type": "minutes",
+          "label": "12月9日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=436#one"
         }
-      ]
+      ],
+      "recordKey": "record-b2fmqy"
     },
     {
       "meetingId": "h27-4t",
-      "number": "",
+      "number": "第97号議案",
       "proposer": "区長提出",
       "title": "指定管理者の指定について",
       "summary": "公の施設の管理を行わせるため、指定管理者を指定する。 施設の名称 品川区立家庭あんしんセンター 指定管理者 社会福祉法人福栄会 指定期間 平成２８年４月１日～平成３３年３月３１日",
@@ -3065,12 +3170,18 @@ window.SHINAGAWA_DB.years["h27"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h27_04/h27_04t"
+        },
+        {
+          "type": "minutes",
+          "label": "12月9日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=436#one"
         }
-      ]
+      ],
+      "recordKey": "record-29l9ma"
     },
     {
       "meetingId": "h27-4t",
-      "number": "",
+      "number": "第98号議案",
       "proposer": "区長提出",
       "title": "指定管理者の指定について",
       "summary": "公の施設の管理を行わせるため、指定管理者を指定する。 施設の名称 品川区立八潮在宅サービスセンター 品川区立大井在宅サービスセンター 品川区立中延在宅サービスセンター 指定管理者 社会福祉法人品川総合福祉センター 指定期間 平成２８年４月１日～平成３３年３月３１日",
@@ -3083,12 +3194,18 @@ window.SHINAGAWA_DB.years["h27"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h27_04/h27_04t"
+        },
+        {
+          "type": "minutes",
+          "label": "12月9日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=436#one"
         }
-      ]
+      ],
+      "recordKey": "record-1ja7gxt"
     },
     {
       "meetingId": "h27-4t",
-      "number": "",
+      "number": "第99号議案",
       "proposer": "区長提出",
       "title": "指定管理者の指定について",
       "summary": "公の施設の管理を行わせるため、指定管理者を指定する。 施設の名称 品川区立大崎在宅サービスセンター 指定管理者 社会福祉法人福栄会 指定期間 平成２８年４月１日～平成３３年３月３１日",
@@ -3101,12 +3218,18 @@ window.SHINAGAWA_DB.years["h27"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h27_04/h27_04t"
+        },
+        {
+          "type": "minutes",
+          "label": "12月9日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=436#one"
         }
-      ]
+      ],
+      "recordKey": "record-1le306d"
     },
     {
       "meetingId": "h27-4t",
-      "number": "",
+      "number": "第100号議案",
       "proposer": "区長提出",
       "title": "指定管理者の指定について",
       "summary": "公の施設の管理を行わせるため、指定管理者を指定する。 施設の名称 品川区立戸越台在宅サービスセンター 品川区立荏原在宅サービスセンター 品川区立小山在宅サービスセンター 指定管理者 社会福祉法人三徳会 指定期間 平成２８年４月１日～平成３３年３月３１日",
@@ -3119,12 +3242,18 @@ window.SHINAGAWA_DB.years["h27"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h27_04/h27_04t"
+        },
+        {
+          "type": "minutes",
+          "label": "12月9日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=436#one"
         }
-      ]
+      ],
+      "recordKey": "record-3k9d27"
     },
     {
       "meetingId": "h27-4t",
-      "number": "",
+      "number": "第101号議案",
       "proposer": "区長提出",
       "title": "指定管理者の指定について",
       "summary": "公の施設の管理を行わせるため、指定管理者を指定する。 施設の名称 品川区立月見橋在宅サービスセンター 指定管理者 社会福祉法人さくら会 指定期間 平成２８年４月１日～平成３３年３月３１日",
@@ -3137,12 +3266,18 @@ window.SHINAGAWA_DB.years["h27"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h27_04/h27_04t"
+        },
+        {
+          "type": "minutes",
+          "label": "12月9日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=436#one"
         }
-      ]
+      ],
+      "recordKey": "record-rdj6ng"
     },
     {
       "meetingId": "h27-4t",
-      "number": "",
+      "number": "第102号議案",
       "proposer": "区長提出",
       "title": "指定管理者の指定について",
       "summary": "公の施設の管理を行わせるため、指定管理者を指定する。 施設の名称 品川区立八潮南認知症高齢者グループホーム 指定管理者 社会福祉法人品川総合福祉センター 指定期間 平成２８年５月１日～平成３３年４月３０日",
@@ -3155,12 +3290,18 @@ window.SHINAGAWA_DB.years["h27"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h27_04/h27_04t"
+        },
+        {
+          "type": "minutes",
+          "label": "12月9日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=436#one"
         }
-      ]
+      ],
+      "recordKey": "record-18hqb9s"
     },
     {
       "meetingId": "h27-4t",
-      "number": "",
+      "number": "第103号議案",
       "proposer": "区長提出",
       "title": "指定管理者の指定について",
       "summary": "公の施設の管理を行わせるため、指定管理者を指定する。 施設の名称 品川区立戸越台特別養護老人ホーム 品川区立荏原特別養護老人ホーム 指定管理者 社会福祉法人三徳会 指定期間 平成２８年４月１日～平成３３年３月３１日",
@@ -3173,12 +3314,18 @@ window.SHINAGAWA_DB.years["h27"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h27_04/h27_04t"
+        },
+        {
+          "type": "minutes",
+          "label": "12月9日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=436#one"
         }
-      ]
+      ],
+      "recordKey": "record-bkkard"
     },
     {
       "meetingId": "h27-4t",
-      "number": "",
+      "number": "第104号議案",
       "proposer": "区長提出",
       "title": "指定管理者の指定について",
       "summary": "公の施設の管理を行わせるため、指定管理者を指定する。 施設の名称 品川区立中延特別養護老人ホーム 指定管理者 社会福祉法人品川総合福祉センター 指定期間 平成２８年４月１日～平成３３年３月３１日",
@@ -3191,12 +3338,18 @@ window.SHINAGAWA_DB.years["h27"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h27_04/h27_04t"
+        },
+        {
+          "type": "minutes",
+          "label": "12月9日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=436#one"
         }
-      ]
+      ],
+      "recordKey": "record-445tju"
     },
     {
       "meetingId": "h27-4t",
-      "number": "",
+      "number": "第105号議案",
       "proposer": "区長提出",
       "title": "指定管理者の指定について",
       "summary": "公の施設の管理を行わせるため、指定管理者を指定する。 施設の名称 品川区立八潮南特別養護老人ホーム 指定管理者 社会福祉法人品川総合福祉センター 指定期間 平成２８年５月１日～平成３３年４月３０日",
@@ -3209,12 +3362,18 @@ window.SHINAGAWA_DB.years["h27"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h27_04/h27_04t"
+        },
+        {
+          "type": "minutes",
+          "label": "12月9日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=436#one"
         }
-      ]
+      ],
+      "recordKey": "record-1nctjpe"
     },
     {
       "meetingId": "h27-4t",
-      "number": "",
+      "number": "第106号議案",
       "proposer": "区長提出",
       "title": "指定管理者の指定について",
       "summary": "公の施設の管理を行わせるため、指定管理者を指定する。 施設の名称 品川区立平塚橋特別養護老人ホーム 指定管理者 社会福祉法人三徳会 指定期間 平成２８年５月１日～平成３３年４月３０日",
@@ -3227,12 +3386,18 @@ window.SHINAGAWA_DB.years["h27"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h27_04/h27_04t"
+        },
+        {
+          "type": "minutes",
+          "label": "12月9日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=436#one"
         }
-      ]
+      ],
+      "recordKey": "record-1geskwk"
     },
     {
       "meetingId": "h27-4t",
-      "number": "",
+      "number": "第107号議案",
       "proposer": "区長提出",
       "title": "指定管理者の指定について",
       "summary": "公の施設の管理を行わせるため、指定管理者を指定する。 施設の名称 品川区立高齢者住宅八潮わかくさ荘 品川区立高齢者住宅大井倉田わかくさ荘 指定管理者 社会福祉法人品川総合福祉センター 指定期間 平成２８年４月１日～平成３３年３月３１日",
@@ -3245,12 +3410,18 @@ window.SHINAGAWA_DB.years["h27"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h27_04/h27_04t"
+        },
+        {
+          "type": "minutes",
+          "label": "12月9日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=436#one"
         }
-      ]
+      ],
+      "recordKey": "record-1y8g8ah"
     },
     {
       "meetingId": "h27-4t",
-      "number": "",
+      "number": "第108号議案",
       "proposer": "区長提出",
       "title": "指定管理者の指定について",
       "summary": "公の施設の管理を行わせるため、指定管理者を指定する。 施設の名称 品川区立高齢者住宅東品川わかくさ荘 指定管理者 社会福祉法人福栄会 指定期間 平成２８年４月１日～平成３３年３月３１日",
@@ -3263,12 +3434,18 @@ window.SHINAGAWA_DB.years["h27"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h27_04/h27_04t"
+        },
+        {
+          "type": "minutes",
+          "label": "12月9日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=436#one"
         }
-      ]
+      ],
+      "recordKey": "record-1ozr7xt"
     },
     {
       "meetingId": "h27-4t",
-      "number": "",
+      "number": "第109号議案",
       "proposer": "区長提出",
       "title": "指定管理者の指定について",
       "summary": "公の施設の管理を行わせるため、指定管理者を指定する。 施設の名称 品川区立平塚橋高齢者多世代交流支援施設 指定管理者 社会福祉法人三徳会 指定期間 平成２８年５月１日～平成３３年４月３０日",
@@ -3281,12 +3458,18 @@ window.SHINAGAWA_DB.years["h27"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h27_04/h27_04t"
+        },
+        {
+          "type": "minutes",
+          "label": "12月9日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=436#one"
         }
-      ]
+      ],
+      "recordKey": "record-1unzq71"
     },
     {
       "meetingId": "h27-4t",
-      "number": "",
+      "number": "第110号議案",
       "proposer": "区長提出",
       "title": "指定管理者の指定について",
       "summary": "公の施設の管理を行わせるため、指定管理者を指定する。 施設の名称 品川区立北品川つばさの家 指定管理者 社会福祉法人げんき 指定期間 平成２８年４月１日～平成３３年３月３１日",
@@ -3299,12 +3482,18 @@ window.SHINAGAWA_DB.years["h27"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h27_04/h27_04t"
+        },
+        {
+          "type": "minutes",
+          "label": "12月9日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=436#one"
         }
-      ]
+      ],
+      "recordKey": "record-1gayvvk"
     },
     {
       "meetingId": "h27-4t",
-      "number": "",
+      "number": "第111号議案",
       "proposer": "区長提出",
       "title": "指定管理者の指定について",
       "summary": "公の施設の管理を行わせるため、指定管理者を指定する。 施設の名称 品川区立西大井つばさの家 指定管理者 社会福祉法人福栄会 指定期間 平成２８年４月１日～平成３３年３月３１日",
@@ -3317,12 +3506,18 @@ window.SHINAGAWA_DB.years["h27"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h27_04/h27_04t"
+        },
+        {
+          "type": "minutes",
+          "label": "12月9日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=436#one"
         }
-      ]
+      ],
+      "recordKey": "record-m9eivr"
     },
     {
       "meetingId": "h27-4t",
-      "number": "",
+      "number": "第112号議案",
       "proposer": "区長提出",
       "title": "指定管理者の指定について",
       "summary": "公の施設の管理を行わせるため、指定管理者を指定する。 施設の名称 品川区立西大井福祉園 品川区立かがやき園 指定管理者 社会福祉法人福栄会 指定期間 平成２８年４月１日～平成３３年３月３１日",
@@ -3335,12 +3530,18 @@ window.SHINAGAWA_DB.years["h27"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h27_04/h27_04t"
+        },
+        {
+          "type": "minutes",
+          "label": "12月9日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=436#one"
         }
-      ]
+      ],
+      "recordKey": "record-8qan3f"
     },
     {
       "meetingId": "h27-4t",
-      "number": "",
+      "number": "第113号議案",
       "proposer": "区長提出",
       "title": "小山三丁目地内特別区道路線の認定について",
       "summary": "小山三丁目地内において特別区道路線を認定する。 位置 品川区小山三丁目地内 延長 １２０．８７ｍ 幅員 ８．００ｍから９．３４ｍまで 面積 １，０２６．１３m²",
@@ -3353,12 +3554,19 @@ window.SHINAGAWA_DB.years["h27"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h27_04/h27_04t"
+        },
+        {
+          "type": "minutes",
+          "label": "12月9日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=436#one"
         }
-      ]
+      ],
+      "recordKey": "record-j486dt",
+      "splitPartyVote": "賛成：自・未、公明、民・無、維・無、無所属議員2人。反対：共産、ネット。"
     },
     {
       "meetingId": "h27-4t",
-      "number": "",
+      "number": "第84号議案",
       "proposer": "区長提出",
       "title": "平成２７年度品川区一般会計補正予算",
       "summary": "(1) 歳入歳出予算補正額 ２８４，９１６千円追加 （補正後の歳入歳出予算額 １５２，９４６，３３１千円） (2) 債務負担行為補正件数 追加 １件",
@@ -3371,12 +3579,18 @@ window.SHINAGAWA_DB.years["h27"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h27_04/h27_04t"
+        },
+        {
+          "type": "minutes",
+          "label": "12月9日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=436#one"
         }
-      ]
+      ],
+      "recordKey": "record-167iv2g"
     },
     {
       "meetingId": "h27-4t",
-      "number": "",
+      "number": "第117号議案",
       "proposer": "区長提出",
       "title": "名誉区民の選定同意について",
       "summary": "品川区名誉区民条例第３条の規定により、小川寛興氏を品川区名誉区民として選定することに同意した。",
@@ -3389,12 +3603,18 @@ window.SHINAGAWA_DB.years["h27"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h27_04/h27_04t"
+        },
+        {
+          "type": "minutes",
+          "label": "12月9日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=436#one"
         }
-      ]
+      ],
+      "recordKey": "record-17tqznr"
     },
     {
       "meetingId": "h27-4t",
-      "number": "",
+      "number": "第118号議案",
       "proposer": "区長提出",
       "title": "名誉区民の選定同意について",
       "summary": "品川区名誉区民条例第３条の規定により、石井傳一郎氏を品川区名誉区民として選定することに同意した。",
@@ -3407,12 +3627,18 @@ window.SHINAGAWA_DB.years["h27"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h27_04/h27_04t"
+        },
+        {
+          "type": "minutes",
+          "label": "12月9日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=436#one"
         }
-      ]
+      ],
+      "recordKey": "record-3h3mj3"
     },
     {
       "meetingId": "h27-4t",
-      "number": "",
+      "number": "議員提出第12号議案",
       "proposer": "議員提出",
       "title": "品川区おもてなし条例",
       "summary": "区におけるおもてなしに関する基本理念を定め、区の責務ならびに区民等および団体の役割を明らかにするとともに、おもてなし活動の推進により、豊かな地域社会の形成を図ることで、何度も訪れたいまち品川、住み続けたいまち品川の実現を目指す。 施行期日 公布の日",
@@ -3425,8 +3651,15 @@ window.SHINAGAWA_DB.years["h27"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h27_04/h27_04t"
+        },
+        {
+          "type": "minutes",
+          "label": "12月9日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=436#one"
         }
-      ]
+      ],
+      "recordKey": "record-widfa2",
+      "splitPartyVote": "修正案と修正部分を除く原案はいずれも可決。賛成：自・未、公明、民・無、維・無、無所属議員2人。反対：共産、ネット。"
     }
   ],
   "petitions": [

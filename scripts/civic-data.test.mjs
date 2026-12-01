@@ -683,6 +683,23 @@ test("平成27年第3回定例会の決算4会計と附帯決議を区別する"
   assert.match(rows.find(row => row.number === "議員提出第10号議案").title, /附帯決議/);
 });
 
+test("平成27年第4回の修正可決と平成28年第1回臨時会の議決を収録する", () => {
+  const sandbox = createContext({ window: {} });
+  for (const file of ["data/site.js", "data/h27.js", "data/h28.js", "civic-data.js"]) {
+    runInContext(readFileSync(new URL("../" + file, import.meta.url), "utf8"), sandbox);
+  }
+  const bills = sandbox.window.SHINAGAWA_CIVIC.bills();
+  const regular = bills.filter(bill => bill.meetingId === "h27-4t");
+  assert.equal(new Set(regular.map(bill => bill.number)).size, 36);
+  assert.equal(regular.filter(bill => bill.splitPartyVote).length, 12);
+  const amended = regular.find(bill => bill.number === "議員提出第12号議案");
+  assert.equal(amended.result, "修正可決");
+  assert.match(amended.splitPartyVote, /修正案と修正部分を除く原案/);
+  const special = bills.filter(bill => bill.meetingId === "h28-1r");
+  assert.equal(special.length, 2);
+  assert.match(special.find(bill => bill.title === "議員派遣の件").splitPartyVote, /反対：共産、維・無、ネット/);
+});
+
 test("平成28年第1回定例会は区議会だより掲載の20議案だけに会派別賛否を持つ", () => {
   const sandbox = createContext({ window: {} });
   for (const file of ["data/site.js", "data/h28.js", "civic-data.js", "data/civic-sources.js", "data/votes.js"]) {
