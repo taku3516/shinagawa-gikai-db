@@ -621,6 +621,20 @@ test("令和の表決は令和元年第1回臨時会から、公式PDFを確認�
   assert.equal(voteSessions["r08-3t"].groupNames["自民"], "品川区議会自民党・無所属の会");
 });
 
+test("平成26年の臨時会、否決議案、決算認定を収録する", () => {
+  const sandbox = createContext({ window: {} });
+  for (const file of ["data/site.js", "data/h26.js", "civic-data.js"]) {
+    runInContext(readFileSync(new URL("../" + file, import.meta.url), "utf8"), sandbox);
+  }
+  const bills = sandbox.window.SHINAGAWA_CIVIC.bills();
+  assert.equal(bills.length, 109);
+  assert.equal(bills.filter(bill => bill.splitPartyVote).length, 33);
+  assert.equal(bills.filter(bill => bill.meetingId === "h26-3t" && bill.result === "認定").length, 4);
+  assert.equal(bills.find(bill => bill.meetingId === "h26-2t" && bill.number === "議員提出第1号議案").result, "否決");
+  assert.equal(bills.find(bill => bill.meetingId === "h26-1r").result, "同意");
+  assert.equal(bills.filter(bill => bill.meetingId === "h26-2r").length, 3);
+});
+
 test("平成27年第1回定例会の議案番号と18件の会派別賛否を照合する", () => {
   const sandbox = createContext({ window: {} });
   for (const file of ["data/site.js", "data/h27.js", "civic-data.js"]) {
