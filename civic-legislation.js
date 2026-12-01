@@ -39,6 +39,9 @@
   /** @param {object} bill @returns {string} */
   function voteDetails(bill) {
     const vote = data.votes[bill.id];
+    if (!vote && bill.splitPartyVote) {
+      return `<p>${esc(bill.splitPartyVote)}</p>${sources([bill.meeting.partyVoteSource])}`;
+    }
     const voteLinks = (bill.meeting?.links || []).filter(source => source.label.includes("賛否"));
     if (!vote) return voteLinks.length ? sources(voteLinks) : "";
     const label = vote.type === "split" ? "賛成・反対の票を確認" : "表決参加者が全員賛成";
@@ -122,7 +125,7 @@
       <ol class="civic-steps">${steps.map(([label, value]) => `<li${value ? " data-confirmed" : ""}>${annotate(label)}<br>${annotate(value || missing)}</li>`).join("")}</ol>
       <section id="bill-votes" aria-labelledby="bill-votes-title">
         <h3 id="bill-votes-title">会派別・議員別の賛否</h3>
-        ${data.votes[bill.id] ? "" : '<p>会派・議員別の票の内訳は未収録です。</p>'}
+        ${data.votes[bill.id] || bill.splitPartyVote ? "" : '<p>会派・議員別の票の内訳は未収録です。</p>'}
         ${voteDetails(bill)}
         <p>${link("この会議の議案の賛否を比較", "sanpi.html?" + new URLSearchParams({ year: bill.yearId, meeting: bill.meetingId }))}</p>
       </section>
@@ -172,7 +175,7 @@
     const voteRange = voteSessionIds.length
       ? `${data.voteSessions[voteSessionIds[0]].name}から${data.voteSessions[voteSessionIds.at(-1)].name}までの${voteSessionIds.length}会期`
       : "";
-    root.innerHTML = `<p>${matrix ? esc(voteRange) + "の公式表決資料（議決議案と各議員の賛否の状況）を収録しています。会派別の数値は表決時に所属していた議員の票の内訳です。全会一致の絞り込みは表決した全員が賛成の議案を表示します。" : "会期ごとの議案、議決結果、公式資料を確認できます。"}</p>
+    root.innerHTML = `<p>${matrix ? esc(voteRange) + "の公式表決資料を収録しています。これに加え、区議会だよりで確認した会派別の賛否も掲載しています。会派別の数値は表決時に所属していた議員の票の内訳です。全会一致の絞り込みは表決した全員が賛成の議案を表示します。" : "会期ごとの議案、議決結果、公式資料を確認できます。"}</p>
       <form class="civic-controls">
       ${select("year", "暦年", [["all", "全収録年"], ...available.map(year => [year.id, year.label])], initial)}
       ${select("meeting", "会議", [""])}
@@ -218,11 +221,12 @@
         const filtered = rows.filter(item => (!filter.get("meeting") || item.meetingId === filter.get("meeting"))
           && (!filter.get("tag") || item.tags?.includes(filter.get("tag")))
           && (!filter.get("policy") || (data.billDetails[item.id]?.policy || "分野未収録") === filter.get("policy"))
-          && (!filter.get("result") || (matrix ? data.votes[item.id]?.type : item.result) === filter.get("result"))
+          && (!filter.get("result") || (matrix ? (data.votes[item.id]?.type || (item.splitPartyVote && "split")) : item.result) === filter.get("result"))
           && matches([item.number, item.title, item.summary], filter.get("q")));
         const text = matrix && filter.get("result") === "unanimous" ? "全会一致を確認できた案件は未収録です。" : "条件に一致する収録データがありません。";
         result.innerHTML = filtered.slice(0, limit).map(item => {
           const vote = data.votes[item.id];
+          const voteLabel = item.splitPartyVote ? "会派別の賛否" : "会派別・議員別の賛否";
           const evidence = matrix ? voteDetails(item) : "";
           const detailsUrl = civic.billUrl(item);
           return `<article class="civic-result-row">
@@ -230,9 +234,9 @@
             <p>${esc([item.meeting?.name, item.number].filter(Boolean).join(" ／ "))}</p>
             <p class="civic-result-row__result">${esc(item.result || "議決結果未収録")}</p>
             ${matrix ? `<div class="civic-result-row__extra">${evidence
-              ? `<details><summary>${vote ? "会派別・議員別の賛否" : "公式の表決資料"}</summary>${evidence}</details>`
+              ? `<details><summary>${vote || item.splitPartyVote ? voteLabel : "公式の表決資料"}</summary>${evidence}</details>`
               : '<p class="civic-note">賛否の内訳未収録</p>'}</div>`
-              : vote ? `<div class="civic-result-row__extra">${link("会派別・議員別の賛否", detailsUrl + "#bill-votes")}</div>` : ""}
+              : vote || item.splitPartyVote ? `<div class="civic-result-row__extra">${link(voteLabel, detailsUrl + "#bill-votes")}</div>` : ""}
           </article>`;
         }).join("") || `<p>${esc(text)}</p>`;
         status.textContent = `${filtered.length.toLocaleString("ja-JP")}件中 ${Math.min(limit, filtered.length)}件を表示`;
