@@ -1191,6 +1191,26 @@ test("令和8年第2回定例会の表決25件を公式PDFの記号どおりに�
   assert.equal(votes["r08-2t:第83号議案"].type, "unanimous");
 });
 
+test("令和8年第2回定例会の全25議案を本会議と委員会の審議経過に結び付ける", () => {
+  const { billDetails } = context.window.SHINAGAWA_CIVIC_SOURCES;
+  const timeline = number => billDetails[`r08-2t:第${number}号議案`].timeline;
+  for (const [sourceId, numbers] of [[7461, [60, 61, ...Array.from({ length: 10 }, (_, i) => 70 + i), 81, 82]], [7453, [62, 63, 67, 68, 69, 80]], [7457, [64]], [7455, [65, 66]]]) {
+    for (const number of numbers) {
+      const rows = timeline(number);
+      assert.deepEqual(Array.from(rows, row => [row.stage, row.date]), [
+        ["上程", "2026-06-26"], ["委員会付託", "2026-06-26"], ["審査", "2026-06-29"], ["表決", "2026-07-09"]
+      ]);
+      assert.ok(rows[2].url.endsWith(`Id=${sourceId}#one`), number);
+    }
+  }
+  const budget = timeline(59);
+  assert.deepEqual(Array.from(budget.filter(row => row.stage === "審査"), row => [row.date, Number(new URL(row.url).searchParams.get("Id"))]), [
+    ["2026-06-29", 7457], ["2026-06-29", 7455], ["2026-06-29", 7453], ["2026-06-30", 7471]
+  ]);
+  assert.deepEqual(Array.from(timeline(83), row => [row.stage, row.date]), [["上程", "2026-07-09"], ["表決", "2026-07-09"]]);
+  assert.match(timeline(83)[1].label, /推薦のとおり賛成/);
+});
+
 test("議員ごとの賛否は会期の並び順から引き、会期をまたいでも列がずれない", () => {
   const { votes } = context.window.SHINAGAWA_CIVIC_SOURCES;
   // 吉田ゆみこ議員は令和7年第1回で22列目、令和8年第3回で37列目

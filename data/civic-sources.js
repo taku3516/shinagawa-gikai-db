@@ -454,6 +454,50 @@ window.SHINAGAWA_CIVIC_SOURCES = {
     ]
   };
 
+  // 令和8年6月26日の日程第2〜25、7月9日の日程第1〜24・追加日程第1を照合した。
+  const june2026Plenary = minutesUrl(7447);
+  const july2026Plenary = minutesUrl(7449);
+  const july2026Decision = { stage: "表決", date: "2026-07-09", label: "本会議で原案可決", url: july2026Plenary };
+  const june2026Reviews = [
+    ["総務委員会", 7461, [60, 61, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 81, 82]],
+    ["厚生委員会", 7457, [64]],
+    ["建設委員会", 7455, [65, 66]],
+    ["文教委員会", 7453, [62, 63, 67, 68, 69, 80]]
+  ];
+  for (const [committee, documentId, numbers] of june2026Reviews) {
+    for (const number of numbers) {
+      civic.billDetails[`r08-2t:第${number}号議案`] = {
+        timeline: [
+          { stage: "上程", date: "2026-06-26", label: `日程第${number - 58}として本会議で上程`, url: june2026Plenary },
+          { stage: "委員会付託", date: "2026-06-26", label: `${committee}へ付託`, url: june2026Plenary },
+          { stage: "審査", date: "2026-06-29", label: `${committee}で審査・採決`, url: minutesUrl(documentId) },
+          july2026Decision
+        ]
+      };
+    }
+  }
+
+  civic.billDetails["r08-2t:第59号議案"] = {
+    timeline: [
+      { stage: "上程", date: "2026-06-26", label: "日程第25として本会議で上程", url: june2026Plenary },
+      { stage: "委員会付託", date: "2026-06-26", label: "歳出予算の補正等は所管の常任委員会、総合審査は総務委員会へ付託", url: june2026Plenary },
+      { stage: "審査", date: "2026-06-29", label: "厚生委員会で所管分を審査・採決", url: minutesUrl(7457) },
+      { stage: "審査", date: "2026-06-29", label: "建設委員会で所管分を審査・採決", url: minutesUrl(7455) },
+      { stage: "審査", date: "2026-06-29", label: "文教委員会で所管分を審査・採決", url: minutesUrl(7453) },
+      { stage: "審査", date: "2026-06-30", label: "総務委員会で総合審査・採決", url: minutesUrl(7471) },
+      july2026Decision
+    ]
+  };
+
+  civic.billDetails["r08-2t:第83号議案"] = {
+    referral: "本会議で直ちに採決",
+    committeeResult: "上程後の委員会審査なし",
+    timeline: [
+      { stage: "上程", date: "2026-07-09", label: "追加日程第1として本会議で上程", url: july2026Plenary },
+      { stage: "表決", date: "2026-07-09", label: "本会議で区長推薦のとおり賛成と決定", url: july2026Plenary }
+    ]
+  };
+
   // 平成26年第2回臨時会では、休憩中の委員会審査を経て同日に議決した。
   const salarySession = minutesUrl(744);
   for (const [number, agenda, committee] of [[79, 2, "総務委員会"], [80, 3, "文教委員会"], [81, 4, "文教委員会"]]) {
