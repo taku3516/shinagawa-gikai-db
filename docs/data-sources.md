@@ -4,6 +4,7 @@
 
 | 資料 | 取り込んだ範囲 |
 | --- | --- |
+| [令和8年2月20日の本会議](https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=7351#one)・[3月6日の本会議](https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=7353#one)・[3月27日の本会議](https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=7355#one) | 第1回定例会の57議案の審議経過を収録。予算特別委員会の当初予算の審査日、修正案と原案の議決、3月6日の先行採決、3月27日の追加日程を照合 |
 | [令和8年6月26日の本会議](https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=7447#one)・[7月9日の本会議](https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=7449#one) | 第2回定例会の25議案の審議経過を収録。6月29日の4常任委員会と6月30日の総務委員会の会議録を照合。第59号の分担審査と総合審査、第83号の追加日程での即決を記録 |
 | [平成26年5月27日](https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=742#one)・[同年11月28日](https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=744#one)・[平成27年11月27日](https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=432#one)・[同年12月9日](https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=436#one)・[平成28年5月26日](https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=750#one) | 審議経過6議案。選任同意2件の即決、給与条例3件の休憩中審査、おもてなし条例の修正案と残る原案の二段階採決を照合 |
 | [区議会だより公式目次](https://gikai.city.shinagawa.tokyo.jp/magazine/magazine_pdf)・[平成26年の会議録検索](https://kaigiroku.city.shinagawa.tokyo.jp/) | 平成26年の定例会4回・臨時会2回を照合。第243号9頁、第245号2・7頁、第246号3頁、第248号2頁から定例会の賛否33件と請願・陳情34件の結果を確認。第244号1頁・第246号3頁と本会議録から臨時会の4議案を追加 |
