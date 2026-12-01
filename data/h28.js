@@ -319,11 +319,16 @@ window.SHINAGAWA_DB.years["h28"] = {
       },
       "billsSection": {
         "title": "提出議案（全件）",
-        "lead": "公式ページ掲載の23件を省略せず掲載しています。"
+        "lead": "区長提出議案23件と議員提出の意見書1件を掲載しています。"
       },
       "petitionsSection": {
         "title": "請願・陳情（全件）",
         "lead": "公式ページ掲載の18件を省略せず掲載しています。"
+      },
+      "partyVoteSource": {
+        "label": "品川区議会だより第260号",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/tayori/260/260.pdf#page=8",
+        "locator": "8頁「意見の分かれた議案」"
       }
     }
   ],
@@ -2235,7 +2240,8 @@ window.SHINAGAWA_DB.years["h28"] = {
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h28_04/h28_04t"
         }
-      ]
+      ],
+      "splitPartyVote": "賛成：自・未（10人）、公明、民・無、維・無、ネット、無所属議員2人。反対：共産。"
     },
     {
       "meetingId": "h28-4t",
@@ -2253,7 +2259,8 @@ window.SHINAGAWA_DB.years["h28"] = {
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h28_04/h28_04t"
         }
-      ]
+      ],
+      "splitPartyVote": "賛成：自・未（10人）、公明、民・無、維・無、ネット、無所属議員2人。反対：共産。"
     },
     {
       "meetingId": "h28-4t",
@@ -2343,7 +2350,8 @@ window.SHINAGAWA_DB.years["h28"] = {
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h28_04/h28_04t"
         }
-      ]
+      ],
+      "splitPartyVote": "賛成：自・未（10人）、公明、民・無、維・無、ネット、無所属議員2人。反対：共産。"
     },
     {
       "meetingId": "h28-4t",
@@ -2361,7 +2369,8 @@ window.SHINAGAWA_DB.years["h28"] = {
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h28_04/h28_04t"
         }
-      ]
+      ],
+      "splitPartyVote": "賛成：自・未（10人）、公明、民・無、維・無、ネット、無所属議員2人。反対：共産。"
     },
     {
       "meetingId": "h28-4t",
@@ -2379,7 +2388,8 @@ window.SHINAGAWA_DB.years["h28"] = {
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h28_04/h28_04t"
         }
-      ]
+      ],
+      "splitPartyVote": "賛成：自・未（10人）、公明、共産、民・無、ネット、無所属議員2人。維・無は賛成1人・反対2人。"
     },
     {
       "meetingId": "h28-4t",
@@ -2397,7 +2407,8 @@ window.SHINAGAWA_DB.years["h28"] = {
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h28_04/h28_04t"
         }
-      ]
+      ],
+      "splitPartyVote": "賛成：自・未（10人）、公明、共産、民・無、ネット、無所属議員2人。維・無は賛成1人・反対2人。"
     },
     {
       "meetingId": "h28-4t",
@@ -2415,7 +2426,8 @@ window.SHINAGAWA_DB.years["h28"] = {
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h28_04/h28_04t"
         }
-      ]
+      ],
+      "splitPartyVote": "賛成：自・未（10人）、公明、共産、民・無、ネット、無所属議員2人。維・無は賛成1人・反対2人。"
     },
     {
       "meetingId": "h28-4t",
@@ -2559,7 +2571,8 @@ window.SHINAGAWA_DB.years["h28"] = {
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h28_04/h28_04t"
         }
-      ]
+      ],
+      "splitPartyVote": "賛成：自・未（10人）、公明、民・無、維・無、ネット、無所属議員2人。反対：共産。"
     },
     {
       "meetingId": "h28-4t",
@@ -2577,7 +2590,8 @@ window.SHINAGAWA_DB.years["h28"] = {
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h28_04/h28_04t"
         }
-      ]
+      ],
+      "splitPartyVote": "賛成：自・未（10人）、公明、民・無、維・無、ネット、無所属議員2人。反対：共産。"
     },
     {
       "meetingId": "h28-4t",
@@ -2595,7 +2609,8 @@ window.SHINAGAWA_DB.years["h28"] = {
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h28_04/h28_04t"
         }
-      ]
+      ],
+      "splitPartyVote": "賛成：自・未（10人）、公明、民・無、維・無、ネット、無所属議員2人。反対：共産。"
     },
     {
       "meetingId": "h28-4t",
@@ -2613,7 +2628,8 @@ window.SHINAGAWA_DB.years["h28"] = {
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h28_04/h28_04t"
         }
-      ]
+      ],
+      "splitPartyVote": "賛成：自・未（10人）、公明、民・無、維・無、ネット、無所属議員2人。反対：共産。"
     },
     {
       "meetingId": "h28-4t",
@@ -2630,6 +2646,29 @@ window.SHINAGAWA_DB.years["h28"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h28_04/h28_04t"
+        }
+      ]
+    },
+    {
+      "meetingId": "h28-4t",
+      "number": "議員提出第4号議案",
+      "proposer": "議員提出",
+      "title": "羽田空港飛行経路についての意見書",
+      "summary": "羽田空港の新飛行ルート案について、国土交通省に品川区との協議を求め、騒音や落下物の影響と対策を区民に具体的に説明するよう求めました。",
+      "tags": [
+        "意見書"
+      ],
+      "result": "原案可決",
+      "links": [
+        {
+          "type": "official",
+          "label": "公式の議案一覧を見る",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h28_04/h28_04t"
+        },
+        {
+          "type": "minutes",
+          "label": "12月7日の本会議会議録（追加日程第2）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=468#one"
         }
       ]
     }
