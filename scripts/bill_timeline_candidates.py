@@ -31,7 +31,8 @@ def read_minutes(path: Path) -> dict:
 
 def candidates(minutes: dict) -> Iterator[dict]:
     for voice in minutes["voices"]:
-        if not voice["speaker"].startswith(("議長", "副議長", "仮議長")):
+        speaker = voice["speaker"]
+        if not (speaker.startswith(("議長", "副議長", "仮議長")) or speaker.endswith("議長")):
             continue
         original = voice["text"]
         normalized = unicodedata.normalize("NFKC", original)

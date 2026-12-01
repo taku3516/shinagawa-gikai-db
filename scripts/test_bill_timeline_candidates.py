@@ -22,3 +22,9 @@ class BillTimelineCandidatesTest(unittest.TestCase):
         self.assertTrue(any(row.get("number") == "議員提出第12号議案" for row in found))
         decisions = {row["voice"] for row in found if row["stage"] == "表決"}
         self.assertTrue({54, 55}.issubset(decisions))
+
+    def test_chair_label_in_recent_minutes(self) -> None:
+        path = Path(__file__).resolve().parents[1] / "data/minutes/r08/r08-20260709-honkaigi.js"
+        found = list(candidates(read_minutes(path)))
+        self.assertTrue(any(row["stage"] == "上程" for row in found))
+        self.assertTrue(any(row["stage"] == "表決" for row in found))
