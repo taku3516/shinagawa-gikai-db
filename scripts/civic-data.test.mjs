@@ -621,6 +621,22 @@ test("令和の表決は令和元年第1回臨時会から、公式PDFを確認�
   assert.equal(voteSessions["r08-3t"].groupNames["自民"], "品川区議会自民党・無所属の会");
 });
 
+test("平成28年第1回定例会は区議会だより掲載の20議案だけに会派別賛否を持つ", () => {
+  const sandbox = createContext({ window: {} });
+  for (const file of ["data/site.js", "data/h28.js", "civic-data.js", "data/civic-sources.js", "data/votes.js"]) {
+    runInContext(readFileSync(new URL("../" + file, import.meta.url), "utf8"), sandbox);
+  }
+  const bills = sandbox.window.SHINAGAWA_CIVIC.bills().filter(bill => bill.meetingId === "h28-1t");
+  assert.equal(bills.length, 51);
+  assert.ok(bills.every(bill => bill.result === "原案可決"));
+  const reported = bills.filter(bill => bill.splitPartyVote);
+  const numbers = rows => Array.from(rows, bill => Number(bill.number.match(/第(\d+)号/)[1])).sort((a, b) => a - b);
+  assert.deepEqual(numbers(reported), [1, 2, 5, 6, 7, 8, 11, 12, 13, 16, 19, 21, 22, 23, 24, 30, 32, 39, 40, 41]);
+  assert.deepEqual(numbers(reported.filter(bill => bill.splitPartyVote.includes("賛成1人・反対2人"))), [12, 13, 19, 39, 40]);
+  assert.ok(reported.every(bill => bill.meeting.partyVoteSource.url.endsWith("/255.pdf#page=10")));
+  assert.ok(reported.every(bill => !sandbox.window.SHINAGAWA_CIVIC_SOURCES.votes[bill.id]));
+});
+
 test("平成29年第1回定例会は37議案の賛否と採決ごとの欠席を収録する", () => {
   const { votes, voteSessions } = context.window.SHINAGAWA_CIVIC_SOURCES;
   const session = voteSessions["h29-1t"];
