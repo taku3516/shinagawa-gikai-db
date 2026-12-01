@@ -116,6 +116,47 @@ window.SHINAGAWA_DB.years["h28"] = {
       }
     },
     {
+      "id": "h28-1r",
+      "monthLabel": "5月",
+      "name": "平成28年第1回臨時会",
+      "type": "臨時会",
+      "summary": "5月26日に監査委員の選任と議員派遣を審議し、委員会の構成を決めました。",
+      "detailTitle": "平成28年第1回臨時会の詳細",
+      "detailLead": "監査委員の選任同意と議員派遣を掲載しています。",
+      "partyVoteSource": {
+        "label": "品川区議会だより第256号",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/tayori/256/256.pdf#page=1",
+        "locator": "1頁「意見の分かれた議題」"
+      },
+      "links": [
+        {
+          "type": "minutes",
+          "label": "5月26日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=750#one"
+        },
+        {
+          "type": "official",
+          "label": "品川区議会だより第256号",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/tayori/256/256.pdf#page=1",
+          "locator": "1頁「意見の分かれた議題」"
+        }
+      ],
+      "events": [
+        {
+          "date": "5月26日",
+          "title": "監査委員の選任と議員派遣",
+          "description": "監査委員の選任に同意し、リオデジャネイロへの議員派遣を決定しました。",
+          "links": [
+            {
+              "type": "minutes",
+              "label": "5月26日の本会議会議録",
+              "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=750#one"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "h28-2t",
       "partyVoteSource": {
         "label": "品川区議会だより第257号",
@@ -1268,6 +1309,44 @@ window.SHINAGAWA_DB.years["h28"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h28_01/h28_01t"
+        }
+      ]
+    },
+    {
+      "meetingId": "h28-1r",
+      "number": "第51号議案",
+      "proposer": "区長提出",
+      "title": "監査委員の選任同意について",
+      "summary": "石田秀男議員の監査委員選任に同意しました。本人は採決から除斥されました。",
+      "tags": [
+        "人事議案"
+      ],
+      "result": "同意",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "5月26日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=750#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h28-1r",
+      "number": "",
+      "recordKey": "rio-delegation",
+      "proposer": "議員提出",
+      "title": "議員派遣の件",
+      "summary": "リオデジャネイロオリンピックの視察・調査のため、渡辺裕一議員といながわ貴之議員の派遣を決定しました。",
+      "tags": [
+        "議員派遣"
+      ],
+      "result": "原案可決",
+      "splitPartyVote": "賛成：自・未（10人）、公明、民・無、無所属議員2人。反対：共産、維・無、ネット。",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "5月26日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=750#one"
         }
       ]
     },
@@ -2788,6 +2867,71 @@ window.SHINAGAWA_DB.years["h28"] = {
           "type": "official",
           "label": "公式資料を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h28_01/h28_01t"
+        }
+      ]
+    },
+    {
+      "meetingId": "h28-1r",
+      "number": "平成27年 請願第14号",
+      "title": "羽田空港の増便計画による品川・八潮上空の飛行中止を求める請願",
+      "result": "継続審査",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "5月26日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=750#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h28-1r",
+      "number": "平成27年 請願第15号",
+      "title": "大型旅客機が品川区上空を飛行することに反対するよう求める請願",
+      "result": "継続審査",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "5月26日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=750#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h28-1r",
+      "number": "平成27年 請願第16号",
+      "title": "大気汚染と環境破壊を進める大型旅客機が品川区上空を飛行することに反対する請願",
+      "result": "継続審査",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "5月26日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=750#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h28-1r",
+      "number": "平成27年 請願第19号",
+      "title": "羽田空港の増便により大型旅客機が品川区上空を飛行するルート案の撤回を求める請願",
+      "result": "継続審査",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "5月26日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=750#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h28-1r",
+      "number": "平成27年 請願第20号",
+      "title": "羽田空港増便にともなう品川区上空への新飛行ルート設定に反対する請願",
+      "result": "継続審査",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "5月26日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=750#one"
         }
       ]
     },
