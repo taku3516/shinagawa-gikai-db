@@ -454,6 +454,44 @@ window.SHINAGAWA_CIVIC_SOURCES = {
     ]
   };
 
+  // 平成26年第2回臨時会では、休憩中の委員会審査を経て同日に議決した。
+  const salarySession = minutesUrl(744);
+  for (const [number, agenda, committee] of [[79, 2, "総務委員会"], [80, 3, "文教委員会"], [81, 4, "文教委員会"]]) {
+    civic.billDetails[`h26-2r:第${number}号議案`] = {
+      timeline: [
+        { stage: "上程", date: "2014-11-28", label: `日程第${agenda}として本会議で上程`, url: salarySession },
+        { stage: "委員会付託", date: "2014-11-28", label: `${committee}へ付託`, url: salarySession },
+        { stage: "審査", date: "2014-11-28", label: `本会議の休憩中に${committee}で審査・採決`, url: salarySession },
+        { stage: "表決", date: "2014-11-28", label: "本会議で原案可決", url: salarySession }
+      ]
+    };
+  }
+
+  for (const [id, date, documentId] of [
+    ["h26-1r:第34号議案", "2014-05-27", 742],
+    ["h28-1r:第51号議案", "2016-05-26", 750]
+  ]) {
+    civic.billDetails[id] = {
+      referral: "本会議で直ちに採決",
+      committeeResult: "上程後の委員会審査なし",
+      timeline: [
+        { stage: "上程", date, label: "追加日程第1として本会議で上程", url: minutesUrl(documentId) },
+        { stage: "表決", date, label: "候補者本人を除斥し、監査委員の選任に同意", url: minutesUrl(documentId) }
+      ]
+    };
+  }
+
+  // 旧詳細URLの議案IDに、修正案と修正部分を除く原案の議決を結び付ける。
+  civic.billDetails["h27-4t:record-widfa2"] = {
+    timeline: [
+      { stage: "上程", date: "2015-11-27", label: "追加日程第4として本会議で上程", url: minutesUrl(432) },
+      { stage: "委員会付託", date: "2015-11-27", label: "区民委員会へ付託", url: minutesUrl(432) },
+      { stage: "審査", date: "2015-11-30", label: "区民委員会で原案と修正案を審査・採決", url: minutesUrl(436) },
+      { stage: "表決", date: "2015-12-09", label: "修正案を可決", url: minutesUrl(436) },
+      { stage: "表決", date: "2015-12-09", label: "修正部分を除く原案を可決", url: minutesUrl(436) }
+    ]
+  };
+
   const taxPetitionOutcome = [{
     stage: "議会からの意見書", date: "2025-10-23",
     text: "品川区議会は東京都に対し、令和8年度以降も固定資産税・都市計画税の軽減措置を継続するよう求める意見書を議決した。",
