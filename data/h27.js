@@ -103,6 +103,11 @@ window.SHINAGAWA_DB.years["h27"] = {
       "petitionsSection": {
         "title": "請願・陳情（全件）",
         "lead": "公式ページ掲載の9件を省略せず掲載しています。"
+      },
+      "partyVoteSource": {
+        "label": "品川区議会だより第249号",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/tayori/249/249.pdf#page=10",
+        "locator": "10頁「意見の分かれた議案」"
       }
     },
     {
@@ -310,7 +315,7 @@ window.SHINAGAWA_DB.years["h27"] = {
   "bills": [
     {
       "meetingId": "h27-1t",
-      "number": "",
+      "number": "第9号議案",
       "proposer": "区長提出",
       "title": "品川区の組織改正に伴う関係条例の整理に関する条例",
       "summary": "品川区組織条例の改正に伴い、関係条例の規定を整備する。 〔改正する条例〕 (1) 品川区附属機関の構成員の報酬および費用弁償に関する条例 (2) 品川区奨学金運営委員会条例 (3) 職員の定年等に関する条例 (4) 品川区子ども・子育て会議条例 施行期日 平成２７年４月１日",
@@ -323,12 +328,18 @@ window.SHINAGAWA_DB.years["h27"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h27_01/h27_01t"
+        },
+        {
+          "type": "minutes",
+          "label": "3月27日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=416#one"
         }
-      ]
+      ],
+      "recordKey": "record-z6ibd1"
     },
     {
       "meetingId": "h27-1t",
-      "number": "",
+      "number": "第10号議案",
       "proposer": "区長提出",
       "title": "品川区情報公開・個人情報保護条例の一部を改正する条例",
       "summary": "「独立行政法人通則法」および「地方教育行政の組織及び運営に関する法律」が改正されたことに伴い、規定を整備する。 施行期日 平成２７年４月１日",
@@ -341,12 +352,18 @@ window.SHINAGAWA_DB.years["h27"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h27_01/h27_01t"
+        },
+        {
+          "type": "minutes",
+          "label": "3月27日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=416#one"
         }
-      ]
+      ],
+      "recordKey": "record-1lswtno"
     },
     {
       "meetingId": "h27-1t",
-      "number": "",
+      "number": "第11号議案",
       "proposer": "区長提出",
       "title": "品川区行政手続条例の一部を改正する条例",
       "summary": "行政手続法が改正されたことに伴い、処分および行政指導に関し、区民の権利利益の保護の充実を図るための手続を定める。 その他 付則において、「品川区特別区税条例」の一部を改正する。 施行期日 平成２７年４月１日",
@@ -359,12 +376,18 @@ window.SHINAGAWA_DB.years["h27"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h27_01/h27_01t"
+        },
+        {
+          "type": "minutes",
+          "label": "3月27日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=416#one"
         }
-      ]
+      ],
+      "recordKey": "record-1r7vaqu"
     },
     {
       "meetingId": "h27-1t",
-      "number": "",
+      "number": "第12号議案",
       "proposer": "区長提出",
       "title": "品川区特別職報酬等審議会条例の一部を改正する条例",
       "summary": "「地方教育行政の組織及び運営に関する法律」が改正されたことに伴い、教育長の給料の額を特別職報酬等審議会の審議事項とする。 施行期日 平成２７年４月１日",
@@ -377,12 +400,18 @@ window.SHINAGAWA_DB.years["h27"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h27_01/h27_01t"
+        },
+        {
+          "type": "minutes",
+          "label": "3月27日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=416#one"
         }
-      ]
+      ],
+      "recordKey": "record-1wgjl4p"
     },
     {
       "meetingId": "h27-1t",
-      "number": "",
+      "number": "第13号議案",
       "proposer": "区長提出",
       "title": "品川区行政委員会の委員の報酬および費用弁償に関する条例の一部を改正する条例",
       "summary": "「地方教育行政の組織及び運営に関する法律」が改正されたことに伴い、教育長職務代理者の報酬月額を定める。 〔報酬月額〕 ２５１，０００円 施行期日 平成２７年４月１日",
@@ -395,12 +424,18 @@ window.SHINAGAWA_DB.years["h27"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h27_01/h27_01t"
+        },
+        {
+          "type": "minutes",
+          "label": "3月27日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=416#one"
         }
-      ]
+      ],
+      "recordKey": "record-2iojgy"
     },
     {
       "meetingId": "h27-1t",
-      "number": "",
+      "number": "第14号議案",
       "proposer": "区長提出",
       "title": "品川区教育長の職務に専念する義務の特例に関する条例",
       "summary": "「地方教育行政の組織及び運営に関する法律」が改正されたことに伴い、教育長の職務に専念する義務の特例を定める。 その他 付則において、「品川区教育委員会教育長の給与および旅費ならびに勤務時間その他の勤務条件に関する条例」の一部を改正する。 施行期日 平成２７年４月１日",
@@ -413,12 +448,18 @@ window.SHINAGAWA_DB.years["h27"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h27_01/h27_01t"
+        },
+        {
+          "type": "minutes",
+          "label": "3月27日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=416#one"
         }
-      ]
+      ],
+      "recordKey": "record-qqwk6g"
     },
     {
       "meetingId": "h27-1t",
-      "number": "",
+      "number": "第15号議案",
       "proposer": "区長提出",
       "title": "品川区行政委員の報酬の特例に関する条例",
       "summary": "職務を長期間行うことができなくなった行政委員の報酬について、職務を行うことができなくなった期間に応じて減額する。 施行期日 平成２７年４月１日",
@@ -431,12 +472,18 @@ window.SHINAGAWA_DB.years["h27"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h27_01/h27_01t"
+        },
+        {
+          "type": "minutes",
+          "label": "3月27日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=416#one"
         }
-      ]
+      ],
+      "recordKey": "record-1hqyqbt"
     },
     {
       "meetingId": "h27-1t",
-      "number": "",
+      "number": "第16号議案",
       "proposer": "区長提出",
       "title": "品川区職員および教職員表彰条例の一部を改正する条例",
       "summary": "「地方教育行政の組織及び運営に関する法律」が改正されたことに伴い、教育長の表彰について、区長および副区長と同様の取扱いとする。 その他 付則において、「品川区議会議員、教育委員会委員、監査委員並びに選挙管理委員会委員表彰条例」の一部を改正する。 施行期日 平成２７年４月１日",
@@ -449,12 +496,18 @@ window.SHINAGAWA_DB.years["h27"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h27_01/h27_01t"
+        },
+        {
+          "type": "minutes",
+          "label": "3月27日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=416#one"
         }
-      ]
+      ],
+      "recordKey": "record-120fjnd"
     },
     {
       "meetingId": "h27-1t",
-      "number": "",
+      "number": "第17号議案",
       "proposer": "区長提出",
       "title": "品川区職員定数条例の一部を改正する条例",
       "summary": "行財政の見直しに伴い、職員の定数上の措置を行う。 〔現行〕 ２，４８０人 〔改正後〕 ２，４７５人 （平成２８年３月３１日までは、７０人を限度として定数外とする。） 施行期日 平成２７年４月１日",
@@ -467,12 +520,19 @@ window.SHINAGAWA_DB.years["h27"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h27_01/h27_01t"
+        },
+        {
+          "type": "minutes",
+          "label": "3月27日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=416#one"
         }
-      ]
+      ],
+      "recordKey": "record-l4kirx",
+      "splitPartyVote": "賛成：自民、公明、民・改、無品（2人）、無所属議員5人。反対：共産。"
     },
     {
       "meetingId": "h27-1t",
-      "number": "",
+      "number": "第18号議案",
       "proposer": "区長提出",
       "title": "職員の給与に関する条例の一部を改正する条例",
       "summary": "特別区人事委員会勧告を踏まえ、職員の給与を改定する。 (1) 給料月額および地域手当の改定 (2) 単身赴任手当の改定 (3) 管理職員特別勤務手当の改定 (4) 勤勉手当の支給月数に係る各期別の割振りの改定 施行期日 平成２７年４月１日",
@@ -485,12 +545,18 @@ window.SHINAGAWA_DB.years["h27"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h27_01/h27_01t"
+        },
+        {
+          "type": "minutes",
+          "label": "3月27日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=416#one"
         }
-      ]
+      ],
+      "recordKey": "record-10ccwhu"
     },
     {
       "meetingId": "h27-1t",
-      "number": "",
+      "number": "第19号議案",
       "proposer": "区長提出",
       "title": "職員の退職手当に関する条例の一部を改正する条例",
       "summary": "在職期間中における職員の職務および職責に応じた貢献度をより一層反映させるため、退職手当の調整額を引き上げる。 施行期日 平成２７年４月１日",
@@ -503,12 +569,18 @@ window.SHINAGAWA_DB.years["h27"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h27_01/h27_01t"
+        },
+        {
+          "type": "minutes",
+          "label": "3月27日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=416#one"
         }
-      ]
+      ],
+      "recordKey": "record-1mmk8kc"
     },
     {
       "meetingId": "h27-1t",
-      "number": "",
+      "number": "第20号議案",
       "proposer": "区長提出",
       "title": "品川区公共の場所における客引き行為等の防止に関する条例",
       "summary": "公共の場所における客引き行為等を防止するため、必要な事項を定める。 〔規定する主な事項〕 (1) 区および区民等の責務 (2) 指導に関する規定 (3) 客引き行為等防止特定地区の指定 (4) 警告、勧告等に関する規定 (5) 勧告に従わない者に対する罰則規定 施行期日 平成２７年７月１日（警告、勧告等および罰則に関する規定は平成２７年１０月１日）",
@@ -521,12 +593,19 @@ window.SHINAGAWA_DB.years["h27"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h27_01/h27_01t"
+        },
+        {
+          "type": "minutes",
+          "label": "3月27日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=416#one"
         }
-      ]
+      ],
+      "recordKey": "record-1bghugv",
+      "splitPartyVote": "賛成：自民、公明、民・改、無品（2人）、無所属議員5人。反対：共産。"
     },
     {
       "meetingId": "h27-1t",
-      "number": "",
+      "number": "第21号議案",
       "proposer": "区長提出",
       "title": "品川区青少年問題協議会条例の一部を改正する条例",
       "summary": "「地方教育行政の組織及び運営に関する法律」が改正されたことに伴い、規定を整備する。 施行期日 平成２７年４月１日",
@@ -539,12 +618,19 @@ window.SHINAGAWA_DB.years["h27"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h27_01/h27_01t"
+        },
+        {
+          "type": "minutes",
+          "label": "3月27日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=416#one"
         }
-      ]
+      ],
+      "recordKey": "record-3eh3hk",
+      "splitPartyVote": "賛成：自民、公明、民・改、無品（2人）、無所属議員5人。反対：共産。"
     },
     {
       "meetingId": "h27-1t",
-      "number": "",
+      "number": "第22号議案",
       "proposer": "区長提出",
       "title": "品川区ひとり親家庭等の医療費の助成に関する条例の一部を改正する条例",
       "summary": "医療費の助成事由が第三者の行為によって生じた場合における損害賠償の請求権の譲渡等に関する規定を定める。 施行期日 公布の日",
@@ -557,12 +643,18 @@ window.SHINAGAWA_DB.years["h27"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h27_01/h27_01t"
+        },
+        {
+          "type": "minutes",
+          "label": "3月27日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=416#one"
         }
-      ]
+      ],
+      "recordKey": "record-vdna15"
     },
     {
       "meetingId": "h27-1t",
-      "number": "",
+      "number": "第23号議案",
       "proposer": "区長提出",
       "title": "品川区子どもの医療費の助成に関する条例の一部を改正する条例",
       "summary": "医療費の助成事由が第三者の行為によって生じた場合における損害賠償の請求権の譲渡等に関する規定を定める。 施行期日 公布の日",
@@ -575,12 +667,18 @@ window.SHINAGAWA_DB.years["h27"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h27_01/h27_01t"
+        },
+        {
+          "type": "minutes",
+          "label": "3月27日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=416#one"
         }
-      ]
+      ],
+      "recordKey": "record-ooikra"
     },
     {
       "meetingId": "h27-1t",
-      "number": "",
+      "number": "第24号議案",
       "proposer": "区長提出",
       "title": "品川区保育の実施等に関する条例の一部を改正する条例",
       "summary": "子ども・子育て支援新制度の創設に伴い、保育所における新たな保育料の区分ならびに区立認定こども園における保育料および入園料の算定の基準となる階層区分を定めるとともに、多子軽減制度を拡充する。 施行期日 平成２７年４月１日",
@@ -593,12 +691,18 @@ window.SHINAGAWA_DB.years["h27"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h27_01/h27_01t"
+        },
+        {
+          "type": "minutes",
+          "label": "3月27日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=416#one"
         }
-      ]
+      ],
+      "recordKey": "record-18ftc7m"
     },
     {
       "meetingId": "h27-1t",
-      "number": "",
+      "number": "第25号議案",
       "proposer": "区長提出",
       "title": "品川区立保育所における延長夜間保育等に関する条例の一部を改正する条例",
       "summary": "子ども・子育て支援新制度の創設に伴い、保育の短時間認定を受けた者に係る時間外保育利用料の額等を定める。 施行期日 平成２７年４月１日",
@@ -611,12 +715,18 @@ window.SHINAGAWA_DB.years["h27"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h27_01/h27_01t"
+        },
+        {
+          "type": "minutes",
+          "label": "3月27日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=416#one"
         }
-      ]
+      ],
+      "recordKey": "record-1ht84e9"
     },
     {
       "meetingId": "h27-1t",
-      "number": "",
+      "number": "第26号議案",
       "proposer": "区長提出",
       "title": "品川区私立認定こども園、私立幼稚園および特定地域型保育事業の利用者負担額に関する条例",
       "summary": "子ども・子育て支援新制度の創設に伴い、私立認定こども園、私立幼稚園および特定地域型保育事業における保護者の負担能力に応じた利用者負担額を定める。 施行期日 平成２７年４月１日",
@@ -629,12 +739,18 @@ window.SHINAGAWA_DB.years["h27"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h27_01/h27_01t"
+        },
+        {
+          "type": "minutes",
+          "label": "3月27日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=416#one"
         }
-      ]
+      ],
+      "recordKey": "record-1ms510p"
     },
     {
       "meetingId": "h27-1t",
-      "number": "",
+      "number": "第27号議案",
       "proposer": "区長提出",
       "title": "品川区介護保険制度に関する条例の一部を改正する条例",
       "summary": "平成２７年度から平成２９年度までにおける保険料率を定めるほか、リハビリサービス特別給付を地域支援事業に移行する。 (1) 第一号被保険者の保険料 〔基準額〕 月額５，３００円 (2) 保険料率の区分 〔現行〕 所得に応じて１３段階 〔改正後〕 所得に応じて１４段階 施行期日 平成２７年４月１日",
@@ -647,12 +763,19 @@ window.SHINAGAWA_DB.years["h27"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h27_01/h27_01t"
+        },
+        {
+          "type": "minutes",
+          "label": "3月27日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=416#one"
         }
-      ]
+      ],
+      "recordKey": "record-sl9whl",
+      "splitPartyVote": "賛成：自民、公明、民・改、無品（2人）、無所属議員5人。反対：共産。"
     },
     {
       "meetingId": "h27-1t",
-      "number": "",
+      "number": "第28号議案",
       "proposer": "区長提出",
       "title": "品川区指定地域密着型サービスの事業の人員、設備および運営の基準等に関する条例の一部を改正する条例",
       "summary": "介護保険法施行規則等が改正されたことに伴い、指定地域密着型サービスの事業の人員、設備および運営の基準等を見直す。 施行期日 平成２７年４月１日",
@@ -665,12 +788,19 @@ window.SHINAGAWA_DB.years["h27"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h27_01/h27_01t"
+        },
+        {
+          "type": "minutes",
+          "label": "3月27日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=416#one"
         }
-      ]
+      ],
+      "recordKey": "record-vwvzk4",
+      "splitPartyVote": "賛成：自民、公明、民・改、無品（2人）、無所属議員5人。反対：共産。"
     },
     {
       "meetingId": "h27-1t",
-      "number": "",
+      "number": "第29号議案",
       "proposer": "区長提出",
       "title": "品川区指定地域密着型介護予防サービスの事業の人員、設備および運営ならびに指定地域密着型介護予防サービスに係る介護予防のための効果的な支援の方法の基準等に関する条例の一部を改正する条例",
       "summary": "介護保険法施行規則等が改正されたことに伴い、指定地域密着型介護予防サービスの事業の人員、設備および運営ならびに指定地域密着型介護予防サービスに係る介護予防のための効果的な支援の方法の基準等を見直す。 施行期日 平成２７年４月１日",
@@ -683,12 +813,19 @@ window.SHINAGAWA_DB.years["h27"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h27_01/h27_01t"
+        },
+        {
+          "type": "minutes",
+          "label": "3月27日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=416#one"
         }
-      ]
+      ],
+      "recordKey": "record-1g93hgw",
+      "splitPartyVote": "賛成：自民、公明、民・改、無品（2人）、無所属議員5人。反対：共産。"
     },
     {
       "meetingId": "h27-1t",
-      "number": "",
+      "number": "第30号議案",
       "proposer": "区長提出",
       "title": "品川区指定介護予防支援等の事業の人員および運営ならびに指定介護予防支援等に係る介護予防のための効果的な支援の方法の基準等に関する条例",
       "summary": "地方分権改革の推進を図るため、介護保険法が改正されたことに伴い、指定介護予防支援等の事業の人員および運営ならびに指定介護予防支援等に係る介護予防のための効果的な支援の方法の基準等を定める。 施行期日 平成２７年４月１日",
@@ -701,12 +838,18 @@ window.SHINAGAWA_DB.years["h27"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h27_01/h27_01t"
+        },
+        {
+          "type": "minutes",
+          "label": "3月27日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=416#one"
         }
-      ]
+      ],
+      "recordKey": "record-1iqgih9"
     },
     {
       "meetingId": "h27-1t",
-      "number": "",
+      "number": "第31号議案",
       "proposer": "区長提出",
       "title": "品川区地域包括支援センターの包括的支援事業等の人員の基準等に関する条例",
       "summary": "地方分権改革の推進を図るため、介護保険法が改正されたことに伴い、地域包括支援センターの包括的支援事業等の人員の基準等を定める。 施行期日 平成２７年４月１日",
@@ -719,12 +862,18 @@ window.SHINAGAWA_DB.years["h27"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h27_01/h27_01t"
+        },
+        {
+          "type": "minutes",
+          "label": "3月27日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=416#one"
         }
-      ]
+      ],
+      "recordKey": "record-diojpp"
     },
     {
       "meetingId": "h27-1t",
-      "number": "",
+      "number": "第32号議案",
       "proposer": "区長提出",
       "title": "品川区立心身障害者福祉会館条例の一部を改正する条例",
       "summary": "貸出施設の一部を廃止するほか、訓練室の利用料金を見直す。 施行期日 平成２７年４月１日",
@@ -737,12 +886,19 @@ window.SHINAGAWA_DB.years["h27"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h27_01/h27_01t"
+        },
+        {
+          "type": "minutes",
+          "label": "3月27日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=416#one"
         }
-      ]
+      ],
+      "recordKey": "record-19irrc5",
+      "splitPartyVote": "賛成：自民、公明、民・改、無品（2人）、無所属議員5人。反対：共産。"
     },
     {
       "meetingId": "h27-1t",
-      "number": "",
+      "number": "第33号議案",
       "proposer": "区長提出",
       "title": "品川区障害者福祉手当条例の一部を改正する条例",
       "summary": "障害者福祉手当の額を引き上げる。 (1) 特殊疾病にり患している者以外に係る第二種手当 〔現行〕 ４，５００円 〔改正後〕 ８，５００円 (2) 特殊疾病にり患している者に係る第二種手当 〔現行〕 １０，０００円 〔改正後〕 １５，５００円 施行期日 平成２７年４月１日",
@@ -755,12 +911,18 @@ window.SHINAGAWA_DB.years["h27"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h27_01/h27_01t"
+        },
+        {
+          "type": "minutes",
+          "label": "3月27日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=416#one"
         }
-      ]
+      ],
+      "recordKey": "record-j7aoe8"
     },
     {
       "meetingId": "h27-1t",
-      "number": "",
+      "number": "第34号議案",
       "proposer": "区長提出",
       "title": "品川区手数料条例の一部を改正する条例",
       "summary": "受益者負担の適正化を図るため、手数料を新設するほか、組織改正に伴い規定を整備する。 (1) 「医薬品、医療機器等の品質、有効性及び安全性の確保等に関する法律」に基づく高度管理医療機器等の販売業または貸与業の許可の申請に係る審査手数料の新設 〔手数料の額〕 高度管理医療機器等販売業または貸与業許可申請手数料 ３４，１００円 (2) 「マンションの建替え等の円滑化に関する法律」に基づくマンション敷地売却事業に係る登記に関する証明書の交付手数料の新設 〔手数料の額〕 マンション敷地売却事業に係る区分所有権または敷地利用権の取得の登記に関する証明書交付手数料 ４００円 (3) 「建築基準法」に基づく建築物に係る特定構造計算基準等に関する適合審査手数料の新設 〔手数料の額〕 特定構造計算基準等適合審査手数料 床面積１，０００㎡以内 １５６，０００円 など 施行期日 平成２７年４月１日（マンション敷地売却事業に係る登記に関する証明書の交付手数料に関する改正規定は公布の日、建築物に係る特定構造計算基準等に関する適合審査手数料に関する改正規定は平成２７年６月１日）",
@@ -773,12 +935,19 @@ window.SHINAGAWA_DB.years["h27"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h27_01/h27_01t"
+        },
+        {
+          "type": "minutes",
+          "label": "3月27日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=416#one"
         }
-      ]
+      ],
+      "recordKey": "record-9am9wa",
+      "splitPartyVote": "賛成：自民、公明、民・改、無品（2人）、無所属議員5人。反対：共産。"
     },
     {
       "meetingId": "h27-1t",
-      "number": "",
+      "number": "第35号議案",
       "proposer": "区長提出",
       "title": "品川区立区民住宅条例の一部を改正する条例",
       "summary": "カリフール東中延、桃李邦、鏑木レジデンス、グラス・ハイムおよびアメニティ５５の借上期間が満了することから、公の施設としての位置付けを廃止する。 施行期日 カリフール東中延および桃李邦の廃止に係る改正規定は平成２７年７月１日、鏑木レジデンスの廃止に係る改正規定は平成２８年２月１日、グラス・ハイムおよびアメニティ５５の廃止に係る改正規定は同年４月１日",
@@ -791,12 +960,18 @@ window.SHINAGAWA_DB.years["h27"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h27_01/h27_01t"
+        },
+        {
+          "type": "minutes",
+          "label": "3月27日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=416#one"
         }
-      ]
+      ],
+      "recordKey": "record-13v3gie"
     },
     {
       "meetingId": "h27-1t",
-      "number": "",
+      "number": "第36号議案",
       "proposer": "区長提出",
       "title": "品川区建築審査会条例の一部を改正する条例",
       "summary": "「マンションの建替えの円滑化等に関する法律」が改正されたことに伴い建築審査会を招集すべき事案等を新たに定めるほか、組織改正に伴い規定を整備する。 施行期日 公布の日（組織改正に伴う改正規定は平成２７年４月１日）",
@@ -809,12 +984,19 @@ window.SHINAGAWA_DB.years["h27"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h27_01/h27_01t"
+        },
+        {
+          "type": "minutes",
+          "label": "3月27日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=416#one"
         }
-      ]
+      ],
+      "recordKey": "record-l78t5x",
+      "splitPartyVote": "賛成：自民、公明、民・改、無品（2人）、無所属議員5人。反対：共産。"
     },
     {
       "meetingId": "h27-1t",
-      "number": "",
+      "number": "第37号議案",
       "proposer": "区長提出",
       "title": "品川区教育に関する事務の職務権限の特例に関する条例の一部を改正する条例",
       "summary": "「地方教育行政の組織及び運営に関する法律」が改正されたことに伴い、規定を整備する。 施行期日 平成２７年４月１日",
@@ -827,12 +1009,18 @@ window.SHINAGAWA_DB.years["h27"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h27_01/h27_01t"
+        },
+        {
+          "type": "minutes",
+          "label": "3月27日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=416#one"
         }
-      ]
+      ],
+      "recordKey": "record-pevqf6"
     },
     {
       "meetingId": "h27-1t",
-      "number": "",
+      "number": "第38号議案",
       "proposer": "区長提出",
       "title": "品川区立幼稚園条例の一部を改正する条例",
       "summary": "子ども・子育て支援新制度の創設に伴い、区立幼稚園における保護者の負担能力に応じた保育料および入園料の算定の基準となる階層区分を定めるとともに、多子軽減制度を導入する。 施行期日 平成２７年４月１日",
@@ -845,12 +1033,18 @@ window.SHINAGAWA_DB.years["h27"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h27_01/h27_01t"
+        },
+        {
+          "type": "minutes",
+          "label": "3月27日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=416#one"
         }
-      ]
+      ],
+      "recordKey": "record-l8ehi2"
     },
     {
       "meetingId": "h27-1t",
-      "number": "",
+      "number": "第39号議案",
       "proposer": "区長提出",
       "title": "幼稚園教育職員の給与に関する条例の一部を改正する条例",
       "summary": "特別区人事委員会勧告を踏まえ、幼稚園教育職員の給与を改定する。 (1) 給料月額および地域手当の改定 (2) 管理職員特別勤務手当の改定 (3) 勤勉手当の支給月数に係る各期別の割振りの改定 施行期日 平成２７年４月１日",
@@ -863,12 +1057,18 @@ window.SHINAGAWA_DB.years["h27"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h27_01/h27_01t"
+        },
+        {
+          "type": "minutes",
+          "label": "3月27日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=416#one"
         }
-      ]
+      ],
+      "recordKey": "record-lcuw2w"
     },
     {
       "meetingId": "h27-1t",
-      "number": "",
+      "number": "第40号議案",
       "proposer": "区長提出",
       "title": "学校教育職員の給与に関する条例の一部を改正する条例",
       "summary": "特別区人事委員会勧告を踏まえ、学校教育職員の給与を改定する。 (1) 給料月額および地域手当の改定 (2) 管理職員特別勤務手当の改定 (3) 勤勉手当の支給月数に係る各期別の割振りの改定 施行期日 平成２７年４月１日",
@@ -881,12 +1081,18 @@ window.SHINAGAWA_DB.years["h27"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h27_01/h27_01t"
+        },
+        {
+          "type": "minutes",
+          "label": "3月27日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=416#one"
         }
-      ]
+      ],
+      "recordKey": "record-6ksq0o"
     },
     {
       "meetingId": "h27-1t",
-      "number": "",
+      "number": "第46号議案",
       "proposer": "区長提出",
       "title": "品川区国民健康保険条例の一部を改正する条例",
       "summary": "国民健康保険条例に所要の改正を行う。 (1)国民健康保険の基礎賦課額、後期高齢者支援金等賦課額および介護納付金賦課額の保険料率等について改定する。 [基礎賦課額] 所得割 現行 １００分の６．３０ 改正後 １００分の６．４５ 被保険者均等割 現行 ３２，４００円 改正後 ３３，９００円 基礎賦課限度額 現行 ５１万円 改正後 ５２万円 [後期高齢者支援金等賦課額] 所得割 現行 １００分の２．１７ 改正後 １００分の１．９８ 基礎賦課限度額 現行 １６万円 改正後 １７万円 [介護納付金賦課額] 所得割 現行 １００分の１．５９ 改正後 １００分の１．３４ 被保険者均等割 現行 １５，３００円 改正後 １４，７００円 基礎賦課限度額 現行 １４万円 改正後 １６万円 (2)低所得者の保険料軽減に係る所得基準額を引き上げる。 (3)一般被保険者に係る基礎賦課総額の算定において、保険財政共同安定化事業拠出金等を算定の基礎に含める特例措置を平成２７年度から恒久化する。 施行期日 平成２７年４月１日",
@@ -899,12 +1105,19 @@ window.SHINAGAWA_DB.years["h27"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h27_01/h27_01t"
+        },
+        {
+          "type": "minutes",
+          "label": "3月27日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=416#one"
         }
-      ]
+      ],
+      "recordKey": "record-nc4jou",
+      "splitPartyVote": "賛成：自民、公明、民・改、無品（2人）、無所属議員5人。反対：共産。"
     },
     {
       "meetingId": "h27-1t",
-      "number": "",
+      "number": "第41号議案",
       "proposer": "区長提出",
       "title": "勝島運河雨水貯留施設建設工事その２請負契約",
       "summary": "契約の方法 制限付き一般競争入札による契約 契約金額 ３億７，３５７万２，０００円 契約の相手方 清水建設株式会社 工期 契約締結の日の翌日～平成２８年３月２７日",
@@ -917,12 +1130,18 @@ window.SHINAGAWA_DB.years["h27"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h27_01/h27_01t"
+        },
+        {
+          "type": "minutes",
+          "label": "3月27日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=416#one"
         }
-      ]
+      ],
+      "recordKey": "record-1cpshtm"
     },
     {
       "meetingId": "h27-1t",
-      "number": "",
+      "number": "第42号議案",
       "proposer": "区長提出",
       "title": "指定管理者の指定について",
       "summary": "公の施設の管理を行わせるため、指定管理者を指定する。 施設の名称 品川区立大井認知症高齢者グループホーム 指定管理者 株式会社ケアサークル恵愛 指定期間 平成２７年８月１日～平成３２年７月３１日",
@@ -935,12 +1154,19 @@ window.SHINAGAWA_DB.years["h27"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h27_01/h27_01t"
+        },
+        {
+          "type": "minutes",
+          "label": "3月27日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=416#one"
         }
-      ]
+      ],
+      "recordKey": "record-r5et7z",
+      "splitPartyVote": "賛成：自民、公明、民・改、無品（2人）、無所属議員5人。反対：共産。"
     },
     {
       "meetingId": "h27-1t",
-      "number": "",
+      "number": "第43号議案",
       "proposer": "区長提出",
       "title": "指定管理者の指定について",
       "summary": "公の施設の管理を行わせるため、指定管理者を指定する。 施設の名称 品川区立品川健康センター 品川区立荏原健康センター 指定管理者 住友不動産エスフォルタ・ＮＴＴファシリティーズ・住友不動産共同事業体 指定期間 平成２７年４月１日～平成３１年３月３１日",
@@ -953,12 +1179,19 @@ window.SHINAGAWA_DB.years["h27"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h27_01/h27_01t"
+        },
+        {
+          "type": "minutes",
+          "label": "3月27日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=416#one"
         }
-      ]
+      ],
+      "recordKey": "record-rnr25k",
+      "splitPartyVote": "賛成：自民、公明、民・改、無品（2人）、無所属議員5人。反対：共産。"
     },
     {
       "meetingId": "h27-1t",
-      "number": "",
+      "number": "第44号議案",
       "proposer": "区長提出",
       "title": "専決処分の承認を求めることについて",
       "summary": "区民住宅の明渡し等を請求する民事訴訟の提起について 区民住宅の明渡しおよび未払使用料等の支払を請求する民事訴訟の提起について、平成２７年１月１４日に専決処分した。 訴訟内容 (1) 訴訟当事者 原告 品川区 被告 ファミーユ西五反田東館居住者 連帯保証人 (2) 訴訟の目的の価額 ６０５万９，２２５円",
@@ -971,12 +1204,18 @@ window.SHINAGAWA_DB.years["h27"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h27_01/h27_01t"
+        },
+        {
+          "type": "minutes",
+          "label": "3月27日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=416#one"
         }
-      ]
+      ],
+      "recordKey": "record-1xocwy1"
     },
     {
       "meetingId": "h27-1t",
-      "number": "",
+      "number": "第45号議案",
       "proposer": "区長提出",
       "title": "専決処分の承認を求めることについて",
       "summary": "区民住宅の明渡し等を請求する民事訴訟の提起について 区民住宅の明渡しおよび未払使用料等の支払を請求する民事訴訟の提起について、平成２７年１月１４日に専決処分した。 訴訟内容 (1) 訴訟当事者 原告 品川区 被告 ファミーユ西五反田東館居住者 連帯保証人 (2) 訴訟の目的の価額 ５９４万８，０３９円",
@@ -989,12 +1228,18 @@ window.SHINAGAWA_DB.years["h27"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h27_01/h27_01t"
+        },
+        {
+          "type": "minutes",
+          "label": "3月27日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=416#one"
         }
-      ]
+      ],
+      "recordKey": "record-o32eis"
     },
     {
       "meetingId": "h27-1t",
-      "number": "",
+      "number": "第1号議案",
       "proposer": "区長提出",
       "title": "平成２６年度品川区一般会計補正予算",
       "summary": "(1)歳入歳出予算補正額 １，４９６，６３８千円追加 （補正後の歳入歳出予算額 １４８，９３７，７１０千円） (2)繰越明許費 ４件 (3)債務負担行為補正件数 追加 ２３件 変更 ４件",
@@ -1007,12 +1252,19 @@ window.SHINAGAWA_DB.years["h27"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h27_01/h27_01t"
+        },
+        {
+          "type": "minutes",
+          "label": "3月5日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=414#one"
         }
-      ]
+      ],
+      "recordKey": "record-4pn9l5",
+      "splitPartyVote": "賛成：自民、公明、民・改、無品（2人）、無所属議員5人。反対：共産。"
     },
     {
       "meetingId": "h27-1t",
-      "number": "",
+      "number": "第2号議案",
       "proposer": "区長提出",
       "title": "平成２６年度品川区国民健康保険事業会計補正予算",
       "summary": "(1)歳入歳出予算補正額 １１，７８９千円追加 （補正後の歳入歳出予算額 ３８，６７７，８７９千円）",
@@ -1025,12 +1277,18 @@ window.SHINAGAWA_DB.years["h27"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h27_01/h27_01t"
+        },
+        {
+          "type": "minutes",
+          "label": "3月5日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=414#one"
         }
-      ]
+      ],
+      "recordKey": "record-1kfv7x4"
     },
     {
       "meetingId": "h27-1t",
-      "number": "",
+      "number": "第3号議案",
       "proposer": "区長提出",
       "title": "平成２６年度品川区後期高齢者医療特別会計補正予算",
       "summary": "(1)歳入歳出予算補正額 １７７，９２８千円減額 （補正後の歳入歳出予算額 ７，３５１，９７３千円）",
@@ -1043,12 +1301,18 @@ window.SHINAGAWA_DB.years["h27"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h27_01/h27_01t"
+        },
+        {
+          "type": "minutes",
+          "label": "3月5日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=414#one"
         }
-      ]
+      ],
+      "recordKey": "record-1lvmpk5"
     },
     {
       "meetingId": "h27-1t",
-      "number": "",
+      "number": "第4号議案",
       "proposer": "区長提出",
       "title": "平成２６年度品川区介護保険特別会計補正予算",
       "summary": "(1)歳入歳出予算補正額 ３５，５７５千円追加 （補正後の歳入歳出予算額 ２２，３５９，９８４千円）",
@@ -1061,12 +1325,19 @@ window.SHINAGAWA_DB.years["h27"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h27_01/h27_01t"
+        },
+        {
+          "type": "minutes",
+          "label": "3月5日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=414#one"
         }
-      ]
+      ],
+      "recordKey": "record-195apbq",
+      "splitPartyVote": "賛成：自民、公明、民・改、無品（2人）、無所属議員5人。反対：共産。"
     },
     {
       "meetingId": "h27-1t",
-      "number": "",
+      "number": "第5号議案",
       "proposer": "区長提出",
       "title": "平成２７年度品川区一般会計予算",
       "summary": "(1) 歳入歳出予算額 １５１，０３８，９００千円 (2) 債務負担行為 ２０件 (3) 一時借入金 最高額 ５０億円",
@@ -1079,12 +1350,19 @@ window.SHINAGAWA_DB.years["h27"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h27_01/h27_01t"
+        },
+        {
+          "type": "minutes",
+          "label": "3月27日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=416#one"
         }
-      ]
+      ],
+      "recordKey": "record-1qg3h4",
+      "splitPartyVote": "賛成：自民、公明、民・改、無品（2人）、無所属議員5人。反対：共産。"
     },
     {
       "meetingId": "h27-1t",
-      "number": "",
+      "number": "第6号議案",
       "proposer": "区長提出",
       "title": "平成２７年度品川区国民健康保険事業会計予算",
       "summary": "(1) 歳入歳出予算額 ４５，１２５，４１７千円",
@@ -1097,12 +1375,19 @@ window.SHINAGAWA_DB.years["h27"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h27_01/h27_01t"
+        },
+        {
+          "type": "minutes",
+          "label": "3月27日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=416#one"
         }
-      ]
+      ],
+      "recordKey": "record-1rnx8jq",
+      "splitPartyVote": "賛成：自民、公明、民・改、無品（2人）、無所属議員5人。反対：共産。"
     },
     {
       "meetingId": "h27-1t",
-      "number": "",
+      "number": "第7号議案",
       "proposer": "区長提出",
       "title": "平成２７年度品川区後期高齢者医療特別会計予算",
       "summary": "(1) 歳入歳出予算額 ７，６６１，０９６千円",
@@ -1115,12 +1400,19 @@ window.SHINAGAWA_DB.years["h27"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h27_01/h27_01t"
+        },
+        {
+          "type": "minutes",
+          "label": "3月27日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=416#one"
         }
-      ]
+      ],
+      "recordKey": "record-q007g4",
+      "splitPartyVote": "賛成：自民、公明、民・改、無品（2人）、無所属議員5人。反対：共産。"
     },
     {
       "meetingId": "h27-1t",
-      "number": "",
+      "number": "第8号議案",
       "proposer": "区長提出",
       "title": "平成２７年度品川区介護保険特別会計予算",
       "summary": "(1) 歳入歳出予算額 ２３，３８０，８５２千円",
@@ -1133,12 +1425,19 @@ window.SHINAGAWA_DB.years["h27"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h27_01/h27_01t"
+        },
+        {
+          "type": "minutes",
+          "label": "3月27日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=416#one"
         }
-      ]
+      ],
+      "recordKey": "record-bqhamc",
+      "splitPartyVote": "賛成：自民、公明、民・改、無品（2人）、無所属議員5人。反対：共産。"
     },
     {
       "meetingId": "h27-1t",
-      "number": "",
+      "number": "第47号議案",
       "proposer": "区長提出",
       "title": "副区長の選任同意について",
       "summary": "地方自治法第１６２条の規定により、中川原 史恵氏を副区長に選任することに同意した。",
@@ -1151,12 +1450,18 @@ window.SHINAGAWA_DB.years["h27"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h27_01/h27_01t"
+        },
+        {
+          "type": "minutes",
+          "label": "3月27日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=416#one"
         }
-      ]
+      ],
+      "recordKey": "record-mclsmc"
     },
     {
       "meetingId": "h27-1t",
-      "number": "",
+      "number": "第48号議案",
       "proposer": "区長提出",
       "title": "人権擁護委員の推薦につき意見を求めることについて",
       "summary": "人権擁護委員法第６条第３項の規定に基づき、松井 一雄氏を人権擁護委員に推薦することに同意した。",
@@ -1169,12 +1474,18 @@ window.SHINAGAWA_DB.years["h27"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h27_01/h27_01t"
+        },
+        {
+          "type": "minutes",
+          "label": "3月27日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=416#one"
         }
-      ]
+      ],
+      "recordKey": "record-15b6yb4"
     },
     {
       "meetingId": "h27-1t",
-      "number": "",
+      "number": "議員提出第1号議案",
       "proposer": "議員提出",
       "title": "品川区議会委員会条例の一部を改正する条例",
       "summary": "議会運営委員会を公開化するとともに、区の組織改正に伴い、常任委員会の所管事項を改める等の規定を整備する。 施行期日 平成２７年４月１日",
@@ -1187,12 +1498,18 @@ window.SHINAGAWA_DB.years["h27"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h27_01/h27_01t"
+        },
+        {
+          "type": "minutes",
+          "label": "3月27日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=416#one"
         }
-      ]
+      ],
+      "recordKey": "record-32xyal"
     },
     {
       "meetingId": "h27-1t",
-      "number": "",
+      "number": "議員提出第2号議案",
       "proposer": "議員提出",
       "title": "品川区議会における政務活動費の交付に関する条例の一部を改正する条例",
       "summary": "政務活動費の収支報告書について、これまでの四半期ごとの作成に加え、新たに１年間の報告書を作成することとする。 施行期日 平成２７年４月１日",
@@ -1205,8 +1522,14 @@ window.SHINAGAWA_DB.years["h27"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h27_01/h27_01t"
+        },
+        {
+          "type": "minutes",
+          "label": "3月27日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=416#one"
         }
-      ]
+      ],
+      "recordKey": "record-1buxt80"
     },
     {
       "meetingId": "h27-2t",

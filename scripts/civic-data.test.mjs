@@ -621,6 +621,26 @@ test("令和の表決は令和元年第1回臨時会から、公式PDFを確認�
   assert.equal(voteSessions["r08-3t"].groupNames["自民"], "品川区議会自民党・無所属の会");
 });
 
+test("平成27年第1回定例会の議案番号と18件の会派別賛否を照合する", () => {
+  const sandbox = createContext({ window: {} });
+  for (const file of ["data/site.js", "data/h27.js", "civic-data.js"]) {
+    runInContext(readFileSync(new URL("../" + file, import.meta.url), "utf8"), sandbox);
+  }
+  const bills = sandbox.window.SHINAGAWA_CIVIC.bills().filter(bill => bill.meetingId === "h27-1t");
+  const byNumber = new Map(bills.map(bill => [bill.number, bill]));
+  assert.equal(byNumber.size, 50);
+  for (let n = 1; n <= 48; n++) assert.ok(byNumber.has(`第${n}号議案`));
+  for (const n of [1, 2]) assert.ok(byNumber.has(`議員提出第${n}号議案`));
+  assert.equal(byNumber.get("第42号議案").id, "h27-1t:record-r5et7z");
+  assert.equal(byNumber.get("第43号議案").id, "h27-1t:record-rnr25k");
+  assert.equal(bills.filter(bill => bill.splitPartyVote).length, 18);
+  for (const n of [1, 4, 5, 6, 7, 8, 17, 20, 21, 27, 28, 29, 32, 34, 36, 42, 43, 46]) {
+    const bill = byNumber.get(`第${n}号議案`);
+    assert.equal(bill.splitPartyVote, "賛成：自民、公明、民・改、無品（2人）、無所属議員5人。反対：共産。");
+    assert.ok(bill.meeting.partyVoteSource.url.endsWith("/249.pdf#page=10"));
+  }
+});
+
 test("平成28年第1回定例会は区議会だより掲載の20議案だけに会派別賛否を持つ", () => {
   const sandbox = createContext({ window: {} });
   for (const file of ["data/site.js", "data/h28.js", "civic-data.js", "data/civic-sources.js", "data/votes.js"]) {
