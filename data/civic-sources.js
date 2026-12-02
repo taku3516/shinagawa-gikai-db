@@ -454,6 +454,76 @@ window.SHINAGAWA_CIVIC_SOURCES = {
     ]
   };
 
+  const may27R04Plenary = minutesUrl(772);
+  const may27R04Date = "2022-05-27";
+  civic.billDetails["r04-1r:第39号議案"] = {
+    timeline: [
+      { stage: "上程", date: may27R04Date, label: "追加日程第1として本会議で上程", url: may27R04Plenary },
+      { stage: "委員会付託", date: may27R04Date, label: "歳出予算の補正は所管の常任委員会、総合審査は総務委員会へ付託", url: may27R04Plenary },
+      ...[["区民委員会", 2928], ["厚生委員会", 3628], ["文教委員会", 5066]]
+        .map(([committee, documentId]) => (
+          { stage: "審査", date: may27R04Date, label: `本会議の休憩中に${committee}で所管分を審査・採決`, url: minutesUrl(documentId) }
+        )),
+      { stage: "審査", date: may27R04Date, label: "総務委員会で総合審査・採決", url: minutesUrl(2232) },
+      { stage: "表決", date: may27R04Date, label: "本会議で原案可決", url: may27R04Plenary }
+    ]
+  };
+
+  const june24R04Plenary = minutesUrl(632);
+  const july7R04Plenary = minutesUrl(634);
+  const july7R04Date = "2022-07-07";
+  const july7R04Decision = { stage: "表決", date: july7R04Date, label: "本会議で原案可決", url: july7R04Plenary };
+  for (const [committee, documentId, numbers] of [
+    ["総務委員会", 2236, [43, 44, 45, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 63]],
+    ["厚生委員会", 3632, [46, 47]],
+    ["建設委員会", 4352, [48, 62]],
+    ["文教委員会", 5070, [49, 50]]
+  ]) {
+    for (const number of numbers) {
+      // 6月24日の日程では第63号が第21、第62号が第22に並ぶ。
+      const agenda = number === 62 ? 22 : number === 63 ? 21 : number - 41;
+      civic.billDetails[`r04-2t:第${number}号議案`] = {
+        timeline: [
+          { stage: "上程", date: "2022-06-24", label: `日程第${agenda}として本会議で上程`, url: june24R04Plenary },
+          { stage: "委員会付託", date: "2022-06-24", label: `${committee}へ付託`, url: june24R04Plenary },
+          { stage: "審査", date: "2022-06-27", label: `${committee}で審査・採決`, url: minutesUrl(documentId) },
+          july7R04Decision
+        ]
+      };
+    }
+  }
+  civic.billDetails["r04-2t:第42号議案"] = {
+    timeline: [
+      { stage: "上程", date: "2022-06-24", label: "日程第23として本会議で上程", url: june24R04Plenary },
+      { stage: "委員会付託", date: "2022-06-24", label: "歳出予算の補正は所管の常任委員会、総合審査は総務委員会へ付託", url: june24R04Plenary },
+      ...[["区民委員会", 2932], ["建設委員会", 4352], ["文教委員会", 5070]]
+        .map(([committee, documentId]) => (
+          { stage: "審査", date: "2022-06-27", label: `${committee}で所管分を審査・採決`, url: minutesUrl(documentId) }
+        )),
+      { stage: "審査", date: "2022-06-28", label: "総務委員会で総合審査・採決", url: minutesUrl(2238) },
+      july7R04Decision
+    ]
+  };
+
+  for (const [id, agenda, date, url, label] of [
+    ["r04-1r:第40号議案", 2, may27R04Date, may27R04Plenary, "本会議で起立多数により原案に同意"],
+    ["r04-1r:第41号議案", 3, may27R04Date, may27R04Plenary, "本会議で起立多数により原案に同意"],
+    ...[64, 65, 66, 67, 68].map(number => [
+      `r04-2t:第${number}号議案`, number - 63, july7R04Date, july7R04Plenary,
+      "本会議で一括採決し、区長推薦のとおり賛成と決定"
+    ]),
+    ["r04-2t:議員提出第2号議案", 6, july7R04Date, july7R04Plenary, "本会議で原案可決"]
+  ]) {
+    civic.billDetails[id] = {
+      referral: "本会議で直ちに採決",
+      committeeResult: "上程後の委員会審査なし",
+      timeline: [
+        { stage: "上程", date, label: `追加日程第${agenda}として本会議で上程`, url },
+        { stage: "表決", date, label, url }
+      ]
+    };
+  }
+
   // 令和4年第3回定例会は、10月28日に推薦議案、11月2日に補正予算を議決した。
   const october28R04Plenary = minutesUrl(638);
   const november25R04Plenary = minutesUrl(642);
@@ -502,6 +572,37 @@ window.SHINAGAWA_CIVIC_SOURCES = {
       { stage: "表決", date: "2022-11-02", label: "本会議で原案可決", url: minutesUrl(640) }
     ]
   };
+
+  // 第3回定例会の日程第34〜38で上程された令和3年度決算。各会計の審査日だけを記録する。
+  const settlement2021Reviews = [
+    ["2022-11-08", 1516, [34]],
+    ["2022-11-09", 1518, [34]],
+    ["2022-11-11", 1520, [34, 35, 36, 37]],
+    ["2022-11-14", 1522, [34]],
+    ["2022-11-15", 1524, [34, 38]],
+    ["2022-11-17", 1526, [34]]
+  ];
+  for (const [key, agenda, outcome] of [
+    ["settlement-2021-general", 34, "一括採決の結果、起立多数により認定"],
+    ["settlement-2021-national-health", 35, "単独採決の結果、起立多数により認定"],
+    ["settlement-2021-late-elderly", 36, "一括採決の結果、起立多数により認定"],
+    ["settlement-2021-nursing-care", 37, "一括採決の結果、起立多数により認定"],
+    ["settlement-2021-disaster-recovery", 38, "異議なしにより認定"]
+  ]) {
+    const committeeResult = agenda === 38 ? "全会一致" : "賛成多数";
+    civic.billDetails[`r04-3t:${key}`] = {
+      timeline: [
+        { stage: "上程", date: "2022-10-28", label: `日程第${agenda}として本会議で上程`, url: october28R04Plenary },
+        { stage: "委員会付託", date: "2022-10-28", label: "決算特別委員会へ付託", url: october28R04Plenary },
+        ...settlement2021Reviews.filter(([, , agendas]) => agendas.includes(agenda))
+          .map(([date, documentId]) => (
+            { stage: "審査", date, label: "決算特別委員会で審査", url: minutesUrl(documentId) }
+          )),
+        { stage: "審査", date: "2022-11-22", label: `決算特別委員会で${committeeResult}により認定すべきものと決定`, url: minutesUrl(1528) },
+        { stage: "表決", date: "2022-11-25", label: `本会議で${outcome}`, url: november25R04Plenary }
+      ]
+    };
+  }
 
   // 第4回定例会の最終日は、翌年の1月12日。
   const december21R04Plenary = minutesUrl(646);
