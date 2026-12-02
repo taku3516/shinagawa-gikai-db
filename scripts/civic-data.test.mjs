@@ -1191,6 +1191,47 @@ test("令和8年第2回定例会の表決25件を公式PDFの記号どおりに�
   assert.equal(votes["r08-2t:第83号議案"].type, "unanimous");
 });
 
+test("令和5年第3・4回定例会と令和7年第2回臨時会の審議経過を照合する", () => {
+  const { billDetails } = context.window.SHINAGAWA_CIVIC_SOURCES;
+  const rows = id => billDetails[id].timeline;
+  const reviewIds = id => Array.from(rows(id).filter(row => row.stage === "審査"),
+    row => new URL(row.url).searchParams.get("Id"));
+  const bills = civic.bills();
+  const third = bills.filter(bill => bill.meetingId === "r05-3t");
+  const fourth = bills.filter(bill => bill.meetingId === "r05-4t");
+  const special = bills.filter(bill => bill.meetingId === "r07-2r");
+  assert.equal(third.length, 13);
+  assert.equal(fourth.length, 28);
+  assert.equal(special.length, 1);
+  for (const bill of third) {
+    const timeline = rows(bill.id);
+    assert.equal(timeline[0].stage, "上程");
+    assert.equal(timeline.at(-1).stage, "表決");
+    assert.equal(timeline.at(-1).date, /第(?:73|74)号議案$/.test(bill.id) ? "2023-09-22" : "2023-10-24");
+  }
+  for (const bill of fourth) {
+    const timeline = rows(bill.id);
+    assert.ok(timeline.some(row => row.stage === "上程"), bill.id);
+    assert.equal(timeline.at(-1).stage, "表決");
+    const early = /第(?:9[5-9]|10[0-2])号議案$/.test(bill.id);
+    assert.equal(timeline.at(-1).date, early ? "2023-11-30" : "2023-12-06", bill.id);
+    if (early) assert.equal(timeline.find(row => row.stage === "審査").date, "2023-11-28");
+  }
+  assert.deepEqual(reviewIds("r05-3t:第65号議案"), ["2968", "3670", "4388", "5108", "2278"]);
+  assert.deepEqual(reviewIds("r05-4t:第76号議案"), ["2974", "3676", "4394", "5114", "2284"]);
+  assert.equal(rows("r05-3t:第73号議案").length, 2);
+  assert.match(rows("r05-3t:議員提出第4号議案").at(-1).label, /起立少数.*否決/);
+  assert.match(rows("r05-4t:第94号議案")[0].label, /追加日程第1/);
+  assert.deepEqual(reviewIds("r05-4t:第101号議案"), ["5116"]);
+  const ordinance = billDetails["r05-4t:第80号議案"];
+  assert.equal(ordinance.timeline[0].stage, "提出");
+  assert.match(ordinance.related[0].url, /child-guidance-center/);
+  assert.deepEqual(reviewIds("r05-4t:第80号議案"), ["5114"]);
+  assert.equal(rows(special[0].id).at(-1).date, "2025-12-25");
+  assert.match(rows(special[0].id).at(-1).url, /Id=7247#one$/);
+  assert.deepEqual(reviewIds(special[0].id), ["7287", "7281", "7289"]);
+});
+
 test("令和6年第1回の44議案は先行議決と予算の審査経過を区別する", () => {
   const { billDetails } = context.window.SHINAGAWA_CIVIC_SOURCES;
   const regular = civic.bills().filter(bill => bill.meetingId === "r06-1t");
