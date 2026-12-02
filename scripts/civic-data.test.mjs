@@ -1191,6 +1191,23 @@ test("令和8年第2回定例会の表決25件を公式PDFの記号どおりに�
   assert.equal(votes["r08-2t:第83号議案"].type, "unanimous");
 });
 
+test("令和7年第1回定例会の69議案に審議経過がある", () => {
+  const { billDetails } = context.window.SHINAGAWA_CIVIC_SOURCES;
+  const bills = civic.bills().filter(bill => bill.meetingId === "r07-1t");
+  assert.equal(bills.length, 69);
+  for (const bill of bills) {
+    const rows = billDetails[bill.id].timeline;
+    assert.equal(rows[0].stage, "上程", bill.id);
+    assert.equal(rows.at(-1).stage, "表決", bill.id);
+    assert.ok(rows.every((row, i) => row.url && (!i || rows[i - 1].date <= row.date)), bill.id);
+  }
+  const rows = number => billDetails["r07-1t:" + number].timeline;
+  assert.equal(rows("第1号議案").at(-1).date, "2025-03-07");
+  assert.match(rows("第5号議案").at(-2).label, /修正案を一括して否決/);
+  assert.match(rows("第62号議案")[2].url, /Id=6983#one$/);
+  assert.equal(rows("議員提出第1号議案").at(-1).date, "2025-02-21");
+});
+
 test("令和7年5月と7月の全34議案に出典付きの審議経過がある", () => {
   const { billDetails } = context.window.SHINAGAWA_CIVIC_SOURCES;
   for (const [meeting, count, date] of [["r07-1r", 4, "2025-05-27"], ["r07-2t", 30, "2025-07-10"]]) {
