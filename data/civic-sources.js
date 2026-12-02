@@ -454,6 +454,140 @@ window.SHINAGAWA_CIVIC_SOURCES = {
     ]
   };
 
+  // 令和3年第1回定例会は、児童相談所の新築契約3件と前年度の補正予算4件を3月5日に議決した。
+  const february19R03Plenary = minutesUrl(596);
+  const march23R03Plenary = minutesUrl(600);
+  const march23R03Date = "2021-03-23";
+  const march5R03Decision = { stage: "表決", date: "2021-03-05", label: "本会議で原案可決", url: minutesUrl(598) };
+  const march23R03Decision = { stage: "表決", date: march23R03Date, label: "本会議で原案可決", url: march23R03Plenary };
+  for (const [committee, documentId, numbers] of [
+    ["総務委員会", 2190, [10, 11, 12, 13, 26, 27, 28]],
+    ["区民委員会", 2890, [14, 15]],
+    ["厚生委員会", 3588, [16, 17, 18, 19, 20, 21, 22, 23, 29, 30]],
+    ["建設委員会", 4314, [24]],
+    ["文教委員会", 5024, [25]]
+  ]) {
+    for (const number of numbers) {
+      const agenda = number === 30 ? "追加日程第1" : `日程第${number - 8}`;
+      civic.billDetails[`r03-1t:第${number}号議案`] = {
+        timeline: [
+          { stage: "上程", date: "2021-02-19", label: `${agenda}として本会議で上程`, url: february19R03Plenary },
+          { stage: "委員会付託", date: "2021-02-19", label: `${committee}へ付託`, url: february19R03Plenary },
+          { stage: "審査", date: "2021-02-22", label: `${committee}で審査・採決`, url: minutesUrl(documentId) },
+          number >= 26 && number <= 28 ? march5R03Decision : march23R03Decision
+        ]
+      };
+    }
+  }
+
+  const budget2021Reviews = [
+    ["2021-03-03", 1128, [5]],
+    ["2021-03-05", 1130, [5]],
+    ["2021-03-08", 1132, [5, 6, 7, 8]],
+    ["2021-03-09", 1134, [5]],
+    ["2021-03-11", 1136, [5, 9]],
+    ["2021-03-12", 1138, [5]]
+  ];
+  for (let number = 1; number <= 9; number++) {
+    const supplementary = number <= 4;
+    const reviews = supplementary
+      ? [{ stage: "審査", date: "2021-03-02", label: "予算特別委員会で補正予算を審査・採決", url: minutesUrl(1126) }]
+      : budget2021Reviews.filter(([, , numbers]) => numbers.includes(number))
+        .map(([date, documentId]) => ({ stage: "審査", date, label: "予算特別委員会で当初予算を審査", url: minutesUrl(documentId) }));
+    if (!supplementary) {
+      const result = number === 9 ? "全会一致" : "賛成多数";
+      reviews.push({ stage: "審査", date: "2021-03-17", label: `予算特別委員会で${result}により原案を可決すべきものと決定`, url: minutesUrl(1140) });
+    }
+    civic.billDetails[`r03-1t:第${number}号議案`] = {
+      timeline: [
+        { stage: "上程", date: "2021-02-19", label: `日程第${number + 21}として本会議で上程`, url: february19R03Plenary },
+        { stage: "委員会付託", date: "2021-02-19", label: "予算特別委員会へ付託", url: february19R03Plenary },
+        ...reviews,
+        supplementary ? march5R03Decision : march23R03Decision
+      ]
+    };
+  }
+
+  const may27R03Plenary = minutesUrl(768);
+  const may27R03Date = "2021-05-27";
+  for (const [number, agenda, committee, documentId] of [
+    [32, 1, "文教委員会", 5032],
+    [33, 2, "総務委員会", 2198]
+  ]) {
+    civic.billDetails[`r03-1r:第${number}号議案`] = {
+      timeline: [
+        { stage: "上程", date: may27R03Date, label: `追加日程第${agenda}として本会議で上程`, url: may27R03Plenary },
+        { stage: "委員会付託", date: may27R03Date, label: `${committee}へ付託`, url: may27R03Plenary },
+        { stage: "審査", date: may27R03Date, label: `本会議の休憩中に${committee}で審査・採決`, url: minutesUrl(documentId) },
+        { stage: "表決", date: may27R03Date, label: "本会議で専決処分を承認", url: may27R03Plenary }
+      ]
+    };
+  }
+  civic.billDetails["r03-1r:第31号議案"] = {
+    timeline: [
+      { stage: "上程", date: may27R03Date, label: "追加日程第3として本会議で上程", url: may27R03Plenary },
+      { stage: "委員会付託", date: may27R03Date, label: "歳出予算の補正は所管の常任委員会、総合審査は総務委員会へ付託", url: may27R03Plenary },
+      ...[["区民委員会", 2898], ["厚生委員会", 3596], ["文教委員会", 5032]]
+        .map(([committee, documentId]) => (
+          { stage: "審査", date: may27R03Date, label: `本会議の休憩中に${committee}で所管分を審査・採決`, url: minutesUrl(documentId) }
+        )),
+      { stage: "審査", date: may27R03Date, label: "総務委員会で総合審査・採決", url: minutesUrl(2198) },
+      { stage: "表決", date: may27R03Date, label: "本会議で原案可決", url: may27R03Plenary }
+    ]
+  };
+
+  const june24R03Plenary = minutesUrl(604);
+  const july14R03Plenary = minutesUrl(606);
+  const july14R03Date = "2021-07-14";
+  const july14R03Decision = { stage: "表決", date: july14R03Date, label: "本会議で原案可決", url: july14R03Plenary };
+  for (const [committee, documentId, numbers] of [
+    ["総務委員会", 2202, [37, 38, 45, 46, 47, 48, 49, 50]],
+    ["区民委員会", 2902, [39]],
+    ["厚生委員会", 3600, [40, 41, 42]],
+    ["建設委員会", 4324, [43]],
+    ["文教委員会", 5036, [44]]
+  ]) {
+    for (const number of numbers) {
+      civic.billDetails[`r03-2t:第${number}号議案`] = {
+        timeline: [
+          { stage: "上程", date: "2021-06-24", label: `日程第${number - 35}として本会議で上程`, url: june24R03Plenary },
+          { stage: "委員会付託", date: "2021-06-24", label: `${committee}へ付託`, url: june24R03Plenary },
+          { stage: "審査", date: "2021-07-06", label: `${committee}で審査・採決`, url: minutesUrl(documentId) },
+          july14R03Decision
+        ]
+      };
+    }
+  }
+  civic.billDetails["r03-2t:第36号議案"] = {
+    timeline: [
+      { stage: "上程", date: "2021-06-24", label: "日程第16として本会議で上程", url: june24R03Plenary },
+      { stage: "委員会付託", date: "2021-06-24", label: "歳出予算の補正は所管の常任委員会、総合審査は総務委員会へ付託", url: june24R03Plenary },
+      ...[["厚生委員会", 3600], ["建設委員会", 4324], ["文教委員会", 5036]]
+        .map(([committee, documentId]) => (
+          { stage: "審査", date: "2021-07-06", label: `${committee}で所管分を審査・採決`, url: minutesUrl(documentId) }
+        )),
+      { stage: "審査", date: "2021-07-07", label: "総務委員会で総合審査・採決", url: minutesUrl(2204) },
+      july14R03Decision
+    ]
+  };
+
+  for (const [id, agenda, date, url, label] of [
+    ["r03-1t:議員提出第1号議案", 1, march23R03Date, march23R03Plenary, "本会議で原案可決"],
+    ["r03-1r:第34号議案", 8, may27R03Date, may27R03Plenary, "本会議で原案に同意"],
+    ["r03-1r:第35号議案", 9, may27R03Date, may27R03Plenary, "本会議で起立多数により原案に同意"],
+    ["r03-1r:議員提出第2号議案", 10, may27R03Date, may27R03Plenary, "本会議で起立多数により原案可決"],
+    ["r03-2t:第51号議案", 1, july14R03Date, july14R03Plenary, "本会議で原案に同意"]
+  ]) {
+    civic.billDetails[id] = {
+      referral: "本会議で直ちに採決",
+      committeeResult: "上程後の委員会審査なし",
+      timeline: [
+        { stage: "上程", date, label: `追加日程第${agenda}として本会議で上程`, url },
+        { stage: "表決", date, label, url }
+      ]
+    };
+  }
+
   const september17R03Plenary = minutesUrl(610);
   const october20R03Plenary = minutesUrl(612);
   const october20R03Date = "2021-10-20";
