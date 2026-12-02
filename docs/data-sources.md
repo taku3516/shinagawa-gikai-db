@@ -4,6 +4,7 @@
 
 | 資料 | 取り込んだ範囲 |
 | --- | --- |
+| [令和6年11月22日](https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=6883#one)・[11月28日](https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=6887#one)・[12月5日の本会議録](https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=6889#one) | 第4回定例会の21議案。先行採決8件と補正予算の分担・総合審査を記録し、第87号の概要と議決結果を訂正 |
 | [令和7年2月21日](https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=6993#one)・[3月7日](https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=6995#one)・[3月26日の本会議録](https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=6997#one) | 第1回定例会の69議案。補正予算4件の先行採決、当初予算の審査日と修正案の否決、追加議案の休憩中審査・即決を照合 |
 | [令和7年5月27日の本会議](https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=7035#one)・[6月27日の本会議](https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=7069#one)・[7月10日の本会議](https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=7071#one) | 第1回臨時会4議案と第2回定例会30議案の審議経過を収録。補正予算の分担審査と総合審査、専決処分の承認、追加日程の任命・選任・推薦を照合 |
 | [令和7年11月27日の本会議](https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=7243#one)・[12月5日の本会議](https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=7245#one)・[令和8年5月27日の本会議](https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=7395#one) | 令和7年第4回定例会24議案と令和8年第1回臨時会3議案の審議経過を収録。先行採決10件、両会期の補正予算の分担審査と総合審査、臨時会の休憩中審査と監査委員選任の即決を照合 |

@@ -454,6 +454,44 @@ window.SHINAGAWA_CIVIC_SOURCES = {
     ]
   };
 
+  // 令和6年第4回定例会では、11月26日上程の議案を11月28日に先行して採決した。
+  const november22_2024Plenary = minutesUrl(6883);
+  const november26_2024Plenary = minutesUrl(6885);
+  const december5_2024Plenary = minutesUrl(6889);
+  const december5_2024Decision = { stage: "表決", date: "2024-12-05", label: "本会議で原案可決", url: december5_2024Plenary };
+  const november2024Reviews = [
+    ["区民委員会", 6911, [96], false],
+    ["文教委員会", 6905, [89, 90, 91, 97], false],
+    ["総務委員会", 6913, [88, 92, 93, 94, 95, 98, 99], false],
+    ["総務委員会", 6923, [100, 101, 102, 103, 104, 105], true],
+    ["文教委員会", 6915, [106, 107], true]
+  ];
+  for (const [committee, documentId, numbers, early] of november2024Reviews) {
+    const date = early ? "2024-11-26" : "2024-11-22";
+    const url = early ? november26_2024Plenary : november22_2024Plenary;
+    for (const number of numbers) {
+      civic.billDetails[`r06-4t:第${number}号議案`] = {
+        timeline: [
+          { stage: "上程", date, label: `日程第${early ? number - 99 : number - 86}として本会議で上程`, url },
+          { stage: "委員会付託", date, label: `${committee}へ付託`, url },
+          { stage: "審査", date: early ? "2024-11-26" : "2024-11-25", label: `${committee}で審査・採決`, url: minutesUrl(documentId) },
+          early ? { stage: "表決", date: "2024-11-28", label: "本会議で原案可決", url: minutesUrl(6887) } : december5_2024Decision
+        ]
+      };
+    }
+  }
+
+  civic.billDetails["r06-4t:第87号議案"] = {
+    timeline: [
+      { stage: "上程", date: "2024-11-22", label: "日程第14として本会議で上程", url: november22_2024Plenary },
+      { stage: "委員会付託", date: "2024-11-22", label: "歳出予算等の補正は所管の常任委員会、総合審査は総務委員会へ付託", url: november22_2024Plenary },
+      { stage: "審査", date: "2024-11-25", label: "建設委員会で所管分を審査・採決", url: minutesUrl(6907) },
+      { stage: "審査", date: "2024-11-25", label: "文教委員会で所管分を審査・採決", url: minutesUrl(6905) },
+      { stage: "審査", date: "2024-11-26", label: "総務委員会で総合審査・採決", url: minutesUrl(6923) },
+      december5_2024Decision
+    ]
+  };
+
   // 令和7年2月21日の付託、3月7日と26日の議決を委員会会議録と照合した。
   const february2025Plenary = minutesUrl(6993);
   const march7Decision = { stage: "表決", date: "2025-03-07", label: "本会議で原案可決", url: minutesUrl(6995) };

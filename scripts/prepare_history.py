@@ -131,6 +131,9 @@ def restore_row_starts(raw_html: str) -> str:
 
 
 def clean_soup(raw_html: str) -> BeautifulSoup:
+    # 令和6年第4回定例会の補正予算欄では、リスト末尾の余分な閉じタグで結果欄が表から外れる。
+    raw_html = re.sub(r'</span></div>(\s*</ol>\s*</td>\s*<td\s+class="kekka")',
+                      r"</span></li>\1", raw_html, flags=re.I)
     soup = BeautifulSoup(restore_row_starts(raw_html), "html.parser")
     for node in soup.find_all(string=lambda value: isinstance(value, Comment)):
         node.extract()

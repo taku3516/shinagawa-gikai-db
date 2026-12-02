@@ -87,6 +87,16 @@ class MissingRowTagTest(unittest.TestCase):
         bills, _ = prepare_history.parse_proposals_and_petitions(table, "u", "r03-1r")
         self.assertEqual([(bill["number"], bill["proposer"]) for bill in bills], [("議員提出 第2号 議案", "議員提出")])
 
+    def test_予算欄の余分な閉じタグで結果欄を失わない(self) -> None:
+        html = """<div class="entry-content"><h4>予算議案</h4><table><thead>
+        <tr><th>番号</th><th>議案名</th><th>内容等</th><th>結果</th></tr></thead>
+        <tr><td>第87号 議案</td><td>一般会計補正予算</td>
+        <td class="naiyo"><ol><li><span>55,707千円追加</span></div></ol></td>
+        <td class="kekka">原案可決</td></tr></table></div>"""
+        bills, _ = prepare_history.parse_proposals_and_petitions(html, "u", "r06-4t")
+        self.assertEqual([(bill["summary"], bill["result"]) for bill in bills],
+                         [("55,707千円追加", "原案可決")])
+
     def test_開きタグのある表は変わらない(self) -> None:
         intact = TABLE.replace("</tr>\n<td class=\"gnum\">第72号", "</tr>\n<tr>\n<td class=\"gnum\">第72号")
         self.assertEqual(prepare_history.parse_proposals_and_petitions(intact, "u", "r04-3t")[0],
