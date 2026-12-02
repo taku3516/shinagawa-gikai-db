@@ -3368,6 +3368,9 @@
   }
 ];
 
+  // 公式一覧から取り込めない案件は、年データにある正式会議録からの記録を使う。
+  year.bills.push(...(year.billsFromMinutes || []));
+
   const patches = [
   {
     "meetingId": "h30-1t",
@@ -4853,7 +4856,7 @@
     const petitionCount = year.petitions.filter((item) => item.meetingId === meeting.id).length;
     const meetingQuestions = year.questions.filter((item) => item.meetingId === meeting.id);
     const topicCount = meetingQuestions.reduce((sum, item) => sum + (item.topics || []).length, 0);
-    if (billCount) meeting.billsSection = { title: "提出議案（全件）", lead: `公式ページ掲載の${billCount}件を省略せず掲載しています。` };
+    if (billCount) meeting.billsSection = { title: "提出議案（全件）", lead: `公式資料で確認した${billCount}件を省略せず掲載しています。` };
     if (petitionCount) meeting.petitionsSection = { title: "請願・陳情（全件）", lead: `公式ページ掲載の${petitionCount}件を省略せず掲載しています。` };
     if (topicCount) meeting.questionsSection = {
       ...(meeting.questionsSection || {}),

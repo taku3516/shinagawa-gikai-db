@@ -308,6 +308,10 @@ window.SHINAGAWA_DB.years["h30"] = {
       ],
       "stats": [
         {
+          "value": "5会計",
+          "label": "決算認定"
+        },
+        {
           "value": "9名",
           "label": "代表・一般質問者"
         },
@@ -391,6 +395,153 @@ window.SHINAGAWA_DB.years["h30"] = {
     }
   ],
   "bills": [],
+  "billsFromMinutes": [
+    {
+      "meetingId": "h30-3t",
+      "number": "",
+      "recordKey": "settlement-2017-general",
+      "proposer": "区長提出",
+      "title": "平成29年度品川区一般会計歳入歳出決算",
+      "summary": "平成29年度の一般会計の歳入・歳出決算について認定を求める。",
+      "tags": [
+        "決算"
+      ],
+      "result": "認定",
+      "links": [
+        {
+          "type": "official",
+          "label": "第3回定例会の提出議案等",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h30_03/h30_03t"
+        },
+        {
+          "type": "minutes",
+          "label": "10月26日の本会議会議録（上程・付託）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=520#one"
+        },
+        {
+          "type": "minutes",
+          "label": "11月21日の本会議会議録（委員長報告・採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=522#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h30-3t",
+      "number": "",
+      "recordKey": "settlement-2017-national-health",
+      "proposer": "区長提出",
+      "title": "平成29年度品川区国民健康保険事業会計歳入歳出決算",
+      "summary": "平成29年度の国民健康保険事業会計の歳入・歳出決算について認定を求める。",
+      "tags": [
+        "決算"
+      ],
+      "result": "認定",
+      "links": [
+        {
+          "type": "official",
+          "label": "第3回定例会の提出議案等",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h30_03/h30_03t"
+        },
+        {
+          "type": "minutes",
+          "label": "10月26日の本会議会議録（上程・付託）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=520#one"
+        },
+        {
+          "type": "minutes",
+          "label": "11月21日の本会議会議録（委員長報告・採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=522#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h30-3t",
+      "number": "",
+      "recordKey": "settlement-2017-late-elderly",
+      "proposer": "区長提出",
+      "title": "平成29年度品川区後期高齢者医療特別会計歳入歳出決算",
+      "summary": "平成29年度の後期高齢者医療特別会計の歳入・歳出決算について認定を求める。",
+      "tags": [
+        "決算"
+      ],
+      "result": "認定",
+      "links": [
+        {
+          "type": "official",
+          "label": "第3回定例会の提出議案等",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h30_03/h30_03t"
+        },
+        {
+          "type": "minutes",
+          "label": "10月26日の本会議会議録（上程・付託）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=520#one"
+        },
+        {
+          "type": "minutes",
+          "label": "11月21日の本会議会議録（委員長報告・採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=522#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h30-3t",
+      "number": "",
+      "recordKey": "settlement-2017-nursing-care",
+      "proposer": "区長提出",
+      "title": "平成29年度品川区介護保険特別会計歳入歳出決算",
+      "summary": "平成29年度の介護保険特別会計の歳入・歳出決算について認定を求める。",
+      "tags": [
+        "決算"
+      ],
+      "result": "認定",
+      "links": [
+        {
+          "type": "official",
+          "label": "第3回定例会の提出議案等",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h30_03/h30_03t"
+        },
+        {
+          "type": "minutes",
+          "label": "10月26日の本会議会議録（上程・付託）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=520#one"
+        },
+        {
+          "type": "minutes",
+          "label": "11月21日の本会議会議録（委員長報告・採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=522#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h30-3t",
+      "number": "",
+      "recordKey": "settlement-2017-disaster-recovery",
+      "proposer": "区長提出",
+      "title": "平成29年度品川区災害復旧特別会計歳入歳出決算",
+      "summary": "平成29年度の災害復旧特別会計の歳入・歳出決算について認定を求める。",
+      "tags": [
+        "決算"
+      ],
+      "result": "認定",
+      "links": [
+        {
+          "type": "official",
+          "label": "第3回定例会の提出議案等",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h30_03/h30_03t"
+        },
+        {
+          "type": "minutes",
+          "label": "10月26日の本会議会議録（上程・付託）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=520#one"
+        },
+        {
+          "type": "minutes",
+          "label": "11月21日の本会議会議録（委員長報告・採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=522#one"
+        }
+      ]
+    }
+  ],
   "petitions": [],
   "questions": [
     {
