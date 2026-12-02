@@ -1228,6 +1228,42 @@ test("平成31年第1回定例会の35議案を2019年に収録し審議経過�
   assert.match(rows(members[1].id).at(-1).label, /起立全員.*可決/);
 });
 
+test("令和元年前半の44議案に審議経過を付け、2019年の収録議案を網羅する", () => {
+  const { billDetails } = context.window.SHINAGAWA_CIVIC_SOURCES;
+  const rows = id => billDetails[id]?.timeline;
+  const documents = timeline => Array.from(timeline, row => new URL(row.url).searchParams.get("Id"));
+  const bills = civic.bills().filter(bill => bill.yearId === "r01");
+  for (const [meeting, count, defaultDocument, defaultDate] of [
+    ["r01-1r", 3, "758", "2019-05-27"],
+    ["r01-2t", 41, "544", "2019-07-10"]
+  ]) {
+    const session = bills.filter(bill => bill.meetingId === meeting);
+    assert.equal(session.length, count);
+    for (const bill of session) {
+      const timeline = rows(bill.id);
+      assert.ok(timeline, bill.id);
+      assert.equal(timeline[0].stage, "上程");
+      assert.equal(timeline.at(-1).stage, "表決");
+      const firstDay = bill.id === "r01-2t:議員提出第4号議案";
+      const secondDay = /^r01-2t:(第6[89]号|議員提出第5号)議案$/.test(bill.id);
+      assert.equal(timeline.at(-1).date, firstDay ? "2019-06-27" : secondDay ? "2019-06-28" : defaultDate, bill.id);
+      assert.equal(documents(timeline.slice(-1))[0], firstDay ? "540" : secondDay ? "542" : defaultDocument, bill.id);
+    }
+  }
+  assert.match(rows("r01-1r:第35号議案").at(-1).label, /異議なし.*同意/);
+  assert.match(rows("r01-1r:第3号議案").at(-1).label, /起立多数.*推薦/);
+  assert.match(rows("r01-2t:議員提出第4号議案").at(-1).label, /起立多数.*賀詞を奉呈/);
+  assert.deepEqual(documents(rows("r01-2t:第36号議案")), ["542", "542", "2838", "4262", "2138", "544"]);
+  assert.deepEqual(documents(rows("r01-2t:第52号議案")), ["542", "542", "4262", "544"]);
+  assert.deepEqual(documents(rows("r01-2t:第58号議案")), ["542", "542", "2136", "544"]);
+  assert.deepEqual(documents(rows("r01-2t:第66号議案")), ["542", "542", "3536", "544"]);
+  assert.match(rows("r01-2t:第68号議案").at(-1).label, /起立多数.*同意/);
+  assert.match(rows("r01-2t:第74号議案")[0].label, /追加日程第5/);
+  assert.match(rows("r01-2t:第74号議案").at(-1).label, /区長推薦のとおり賛成/);
+  assert.equal(bills.length, 123);
+  assert.ok(bills.every(bill => rows(bill.id)?.at(-1)?.stage === "表決"));
+});
+
 test("令和元年秋冬の39議案の審議経過を採決日ごとに収録する", () => {
   const { billDetails } = context.window.SHINAGAWA_CIVIC_SOURCES;
   const rows = id => billDetails[id]?.timeline;
