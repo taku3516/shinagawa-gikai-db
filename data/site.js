@@ -285,7 +285,7 @@ window.SHINAGAWA_DB.site = {
     },
     {
       "id": "r01",
-      "label": "令和元年",
+      "label": "平成31年・令和元年",
       "file": "data/r01.js",
       "supplement": "data/r01-complete.js",
       "available": true,

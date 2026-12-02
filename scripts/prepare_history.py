@@ -326,6 +326,10 @@ def load_current_year(identifier: str) -> dict:
 
 
 def page_candidates(slug: str, page_number: int, identifier: str) -> list[str]:
+    if slug == "r01_01t":
+        # 2019年の第1回定例会は改元前の平成31年に開かれた。
+        suffix = "h31_01t" if page_number == 1 else f"h31_01t{page_number}"
+        return [f"{COUNCIL_BASE}h31_01/{suffix}"]
     if page_number == 1:
         suffixes = [slug, f"{slug}1"] if identifier == "r01" else [f"{slug}1", slug]
     else:
@@ -502,9 +506,13 @@ def prepare_year(identifier: str, refresh: bool = False) -> tuple[dict, list[dic
             except Exception:
                 continue
             bills, petitions = parse_proposals_and_petitions(page1, page1_url, meeting_id)
+            # 平成31年第1回定例会は議案を収録し、請願・陳情と質問は追補時に取り込む。
+            bills_only = meeting_id == "r01-1t"
+            if bills_only:
+                petitions = []
             questions: list[dict] = []
             page2_url = ""
-            if kind == "t":
+            if kind == "t" and not bills_only:
                 try:
                     page2, page2_url = fetch_first(candidates(2), refresh)
                     questions = parse_questions(page2, meeting_id, page2_url)

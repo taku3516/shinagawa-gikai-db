@@ -454,6 +454,87 @@ window.SHINAGAWA_CIVIC_SOURCES = {
     ]
   };
 
+  const february22H31Date = "2019-02-22";
+  const february22H31Plenary = minutesUrl(534);
+  const march26H31Date = "2019-03-26";
+  const march26H31Plenary = minutesUrl(538);
+  const march26H31Decision = { stage: "表決", date: march26H31Date, label: "本会議で原案可決", url: march26H31Plenary };
+  for (const [committee, documentId, numbers] of [
+    ["総務委員会", 2130, [10, 11, 12, 13, 14]],
+    ["厚生委員会", 3530, [20, 21, 30, 31]],
+    ["建設委員会", 4256, [22, 23, 24, 25]],
+    ["文教委員会", 4964, [15, 16, 17, 18, 19, 26, 27, 28, 29]]
+  ]) {
+    for (const number of numbers) {
+      const agenda = number >= 30 ? `追加日程第${number - 29}` : `日程第${number - 8}`;
+      civic.billDetails[`r01-1t:第${number}号議案`] = {
+        timeline: [
+          { stage: "上程", date: february22H31Date, label: `${agenda}として本会議で上程`, url: february22H31Plenary },
+          { stage: "委員会付託", date: february22H31Date, label: `${committee}へ付託`, url: february22H31Plenary },
+          { stage: "審査", date: "2019-02-25", label: `${committee}で審査・採決`, url: minutesUrl(documentId) },
+          march26H31Decision
+        ]
+      };
+    }
+  }
+
+  // 当初予算の審査日は会計によって異なる。
+  const budget2019Reviews = [
+    ["2019-03-05", 1092, [5]],
+    ["2019-03-07", 1094, [5]],
+    ["2019-03-08", 1096, [5, 6, 7, 8]],
+    ["2019-03-11", 1098, [5]],
+    ["2019-03-12", 1100, [5, 9]],
+    ["2019-03-13", 1102, [5]]
+  ];
+  const budget2019Outcomes = {
+    5: "一括採決の結果、起立多数により原案可決",
+    6: "単独採決の結果、起立多数により原案可決",
+    7: "一括採決の結果、起立多数により原案可決",
+    8: "一括採決の結果、起立多数により原案可決",
+    9: "異議なしにより原案可決"
+  };
+  for (let number = 1; number <= 9; number++) {
+    const supplementary = number <= 4;
+    const reviews = supplementary
+      ? [{ stage: "審査", date: "2019-03-04", label: "予算特別委員会で補正予算を審査・採決", url: minutesUrl(1090) }]
+      : budget2019Reviews.filter(([, , numbers]) => numbers.includes(number))
+        .map(([date, documentId]) => (
+          { stage: "審査", date, label: "予算特別委員会で当初予算を審査", url: minutesUrl(documentId) }
+        ));
+    if (!supplementary) {
+      const result = number === 9 ? "全会一致" : "賛成多数";
+      reviews.push({ stage: "審査", date: "2019-03-18", label: `予算特別委員会で${result}により原案を可決すべきものと決定`, url: minutesUrl(1104) });
+    }
+    const decision = supplementary
+      ? { stage: "表決", date: "2019-03-07", label: "本会議で一括採決し、起立多数により原案可決", url: minutesUrl(536) }
+      : { ...march26H31Decision, label: `本会議で${budget2019Outcomes[number]}` };
+    civic.billDetails[`r01-1t:第${number}号議案`] = {
+      timeline: [
+        { stage: "上程", date: february22H31Date, label: `日程第${number + 21}として本会議で上程`, url: february22H31Plenary },
+        { stage: "委員会付託", date: february22H31Date, label: "予算特別委員会へ付託", url: february22H31Plenary },
+        ...reviews,
+        decision
+      ]
+    };
+  }
+
+  for (const [id, agenda, outcome] of [
+    ["r01-1t:第32号議案", 1, "異議なしにより区長推薦のとおり賛成と決定"],
+    ["r01-1t:第33号議案", 2, "異議なしにより区長推薦のとおり賛成と決定"],
+    ["r01-1t:議員提出第1号議案", 3, "討論を経て、起立少数により原案を否決"],
+    ["r01-1t:議員提出第2号議案", 4, "討論を経て、起立全員により原案可決"]
+  ]) {
+    civic.billDetails[id] = {
+      referral: "本会議で直ちに採決",
+      committeeResult: "上程後の委員会審査なし",
+      timeline: [
+        { stage: "上程", date: march26H31Date, label: `追加日程第${agenda}として本会議で上程`, url: march26H31Plenary },
+        { ...march26H31Decision, label: `本会議で${outcome}` }
+      ]
+    };
+  }
+
   const february21R02Date = "2020-02-21";
   const february21R02Plenary = minutesUrl(562);
   const march27R02Date = "2020-03-27";
