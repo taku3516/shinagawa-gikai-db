@@ -1191,6 +1191,37 @@ test("令和8年第2回定例会の表決25件を公式PDFの記号どおりに�
   assert.equal(votes["r08-2t:第83号議案"].type, "unanimous");
 });
 
+test("令和4年第1回定例会の39議案は3月7日と25日の採決を区別する", () => {
+  const { billDetails } = context.window.SHINAGAWA_CIVIC_SOURCES;
+  const all = civic.bills().filter(bill => bill.yearId === "r04");
+  const bills = all.filter(bill => bill.meetingId === "r04-1t");
+  const rows = id => billDetails[id].timeline;
+  const reviews = id => Array.from(rows(id).filter(row => row.stage === "審査"),
+    row => new URL(row.url).searchParams.get("Id"));
+  assert.equal(bills.length, 39);
+  for (const bill of bills) {
+    const timeline = rows(bill.id);
+    const early = /:(?:第(?:[1-4]|31|33)号議案|議員提出第1号議案)$/.test(bill.id);
+    assert.equal(timeline[0].stage, "上程");
+    assert.equal(timeline.at(-1).stage, "表決");
+    assert.equal(timeline.at(-1).date, early ? "2022-03-07" : "2022-03-25", bill.id);
+    assert.match(timeline.at(-1).url, early ? /Id=626#one$/ : /Id=628#one$/);
+  }
+  assert.deepEqual(reviews("r04-1t:第1号議案"), ["1144"]);
+  assert.deepEqual(reviews("r04-1t:第5号議案"), ["1146", "1148", "1150", "1152", "1154", "1156", "1158"]);
+  assert.deepEqual(reviews("r04-1t:第6号議案"), ["1150", "1158"]);
+  assert.deepEqual(reviews("r04-1t:第9号議案"), ["1154", "1158"]);
+  assert.deepEqual(reviews("r04-1t:第31号議案"), ["2224"]);
+  assert.match(rows("r04-1t:第33号議案")[0].label, /追加日程第1/);
+  assert.deepEqual(reviews("r04-1t:第33号議案"), ["1144"]);
+  assert.match(rows("r04-1t:第34号議案")[0].label, /追加日程第2/);
+  assert.deepEqual(reviews("r04-1t:第34号議案"), ["3620"]);
+  assert.equal(rows("r04-1t:議員提出第1号議案").length, 2);
+  assert.match(rows("r04-1t:第35号議案").at(-1).label, /原案に同意/);
+  assert.match(rows("r04-1t:第38号議案").at(-1).label, /一括採決.*区長推薦.*賛成/);
+  assert.ok(all.every(bill => billDetails[bill.id]?.timeline?.some(step => step.stage === "表決")));
+});
+
 test("令和4年第2回定例会と第1回臨時会の31議案に正式会議録の経過を付ける", () => {
   const { billDetails } = context.window.SHINAGAWA_CIVIC_SOURCES;
   const rows = id => billDetails[id].timeline;

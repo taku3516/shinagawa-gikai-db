@@ -454,6 +454,78 @@ window.SHINAGAWA_CIVIC_SOURCES = {
     ]
   };
 
+  // 令和4年第1回定例会は、契約1件・補正予算5件・決議1件を3月7日に議決した。
+  const february21R04Plenary = minutesUrl(624);
+  const march7R04Plenary = minutesUrl(626);
+  const march25R04Plenary = minutesUrl(628);
+  const march7R04Decision = { stage: "表決", date: "2022-03-07", label: "本会議で原案可決", url: march7R04Plenary };
+  const march25R04Decision = { stage: "表決", date: "2022-03-25", label: "本会議で原案可決", url: march25R04Plenary };
+  for (const [committee, documentId, numbers] of [
+    ["総務委員会", 2224, [10, 11, 12, 13, 14, 15, 16, 31]],
+    ["文教委員会", 5058, [17, 18, 19, 20, 29, 30]],
+    ["厚生委員会", 3620, [21, 32, 34]],
+    ["建設委員会", 4342, [22, 23, 24, 25, 26, 27, 28]]
+  ]) {
+    for (const number of numbers) {
+      const agenda = number === 34 ? "追加日程第2" : `日程第${number - 8}`;
+      civic.billDetails[`r04-1t:第${number}号議案`] = {
+        timeline: [
+          { stage: "上程", date: "2022-02-21", label: `${agenda}として本会議で上程`, url: february21R04Plenary },
+          { stage: "委員会付託", date: "2022-02-21", label: `${committee}へ付託`, url: february21R04Plenary },
+          { stage: "審査", date: "2022-02-22", label: `${committee}で審査・採決`, url: minutesUrl(documentId) },
+          number === 31 ? march7R04Decision : march25R04Decision
+        ]
+      };
+    }
+  }
+
+  const budget2022Reviews = [
+    ["2022-03-03", 1146, [5]],
+    ["2022-03-07", 1148, [5]],
+    ["2022-03-08", 1150, [5, 6, 7, 8]],
+    ["2022-03-10", 1152, [5]],
+    ["2022-03-11", 1154, [5, 9]],
+    ["2022-03-14", 1156, [5]]
+  ];
+  for (const number of [1, 2, 3, 4, 5, 6, 7, 8, 9, 33]) {
+    const supplementary = number <= 4 || number === 33;
+    const agenda = number === 33 ? "追加日程第1" : `日程第${number + 24}`;
+    const reviews = supplementary
+      ? [{ stage: "審査", date: "2022-03-02", label: "予算特別委員会で補正予算を審査・採決", url: minutesUrl(1144) }]
+      : budget2022Reviews.filter(([, , numbers]) => numbers.includes(number))
+        .map(([date, documentId]) => ({ stage: "審査", date, label: "予算特別委員会で当初予算を審査", url: minutesUrl(documentId) }));
+    if (!supplementary) {
+      const result = number === 9 ? "全会一致" : "賛成多数";
+      reviews.push({ stage: "審査", date: "2022-03-22", label: `予算特別委員会で${result}により原案を可決すべきものと決定`, url: minutesUrl(1158) });
+    }
+    civic.billDetails[`r04-1t:第${number}号議案`] = {
+      timeline: [
+        { stage: "上程", date: "2022-02-21", label: `${agenda}として本会議で上程`, url: february21R04Plenary },
+        { stage: "委員会付託", date: "2022-02-21", label: "予算特別委員会へ付託", url: february21R04Plenary },
+        ...reviews,
+        supplementary ? march7R04Decision : march25R04Decision
+      ]
+    };
+  }
+
+  for (const [number, agenda, date, url, label] of [
+    ["議員提出第1号議案", 1, "2022-03-07", march7R04Plenary, "本会議で原案可決"],
+    ["第35号議案", 1, "2022-03-25", march25R04Plenary, "本会議で原案に同意"],
+    ...[36, 37, 38].map(number => [
+      `第${number}号議案`, number - 34, "2022-03-25", march25R04Plenary,
+      "本会議で一括採決し、区長推薦のとおり賛成と決定"
+    ])
+  ]) {
+    civic.billDetails[`r04-1t:${number}`] = {
+      referral: "本会議で直ちに採決",
+      committeeResult: "上程後の委員会審査なし",
+      timeline: [
+        { stage: "上程", date, label: `追加日程第${agenda}として本会議で上程`, url },
+        { stage: "表決", date, label, url }
+      ]
+    };
+  }
+
   const may27R04Plenary = minutesUrl(772);
   const may27R04Date = "2022-05-27";
   civic.billDetails["r04-1r:第39号議案"] = {
