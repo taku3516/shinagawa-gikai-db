@@ -1191,6 +1191,45 @@ test("令和8年第2回定例会の表決25件を公式PDFの記号どおりに�
   assert.equal(votes["r08-2t:第83号議案"].type, "unanimous");
 });
 
+test("令和3年前半の53議案に公式会議録の審議経過を付ける", () => {
+  const { billDetails } = context.window.SHINAGAWA_CIVIC_SOURCES;
+  const rows = id => billDetails[id].timeline;
+  const reviews = id => Array.from(rows(id).filter(row => row.stage === "審査"),
+    row => new URL(row.url).searchParams.get("Id"));
+  const all = civic.bills().filter(bill => bill.yearId === "r03");
+  for (const [meeting, count, date, document] of [
+    ["r03-1t", 31, "2021-03-23", "600"],
+    ["r03-1r", 6, "2021-05-27", "768"],
+    ["r03-2t", 16, "2021-07-14", "606"]
+  ]) {
+    const session = all.filter(bill => bill.meetingId === meeting);
+    assert.equal(session.length, count);
+    for (const bill of session) {
+      const timeline = rows(bill.id);
+      const early = /^r03-1t:第(?:[1-4]|26|27|28)号議案$/.test(bill.id);
+      assert.equal(timeline[0].stage, "上程");
+      assert.equal(timeline.at(-1).stage, "表決");
+      assert.equal(timeline.at(-1).date, early ? "2021-03-05" : date, bill.id);
+      assert.equal(new URL(timeline.at(-1).url).searchParams.get("Id"), early ? "598" : document);
+    }
+  }
+  assert.deepEqual(reviews("r03-1t:第1号議案"), ["1126"]);
+  assert.deepEqual(reviews("r03-1t:第5号議案"), ["1128", "1130", "1132", "1134", "1136", "1138", "1140"]);
+  assert.deepEqual(reviews("r03-1t:第26号議案"), ["2190"]);
+  assert.match(rows("r03-1t:第30号議案")[0].label, /追加日程第1/);
+  assert.deepEqual(reviews("r03-1t:第30号議案"), ["3588"]);
+  assert.equal(rows("r03-1t:議員提出第1号議案").length, 2);
+  assert.deepEqual(reviews("r03-1r:第31号議案"), ["2898", "3596", "5032", "2198"]);
+  assert.deepEqual(reviews("r03-1r:第32号議案"), ["5032"]);
+  assert.deepEqual(reviews("r03-1r:第33号議案"), ["2198"]);
+  assert.match(rows("r03-1r:第33号議案").at(-1).label, /専決処分を承認/);
+  assert.match(rows("r03-1r:第35号議案")[0].label, /追加日程第9/);
+  assert.deepEqual(reviews("r03-2t:第36号議案"), ["3600", "4324", "5036", "2204"]);
+  assert.deepEqual(reviews("r03-2t:第39号議案"), ["2902"]);
+  assert.match(rows("r03-2t:第51号議案").at(-1).label, /原案に同意/);
+  assert.ok(all.every(bill => billDetails[bill.id]?.timeline?.some(step => step.stage === "表決")));
+});
+
 test("令和3年秋冬の39議案に審議経過を付ける", () => {
   const { billDetails } = context.window.SHINAGAWA_CIVIC_SOURCES;
   const rows = id => billDetails[id].timeline;
