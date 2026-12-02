@@ -454,6 +454,132 @@ window.SHINAGAWA_CIVIC_SOURCES = {
     ]
   };
 
+  const september18R02Date = "2020-09-18";
+  const september18R02Plenary = minutesUrl(578);
+  const october22R02Date = "2020-10-22";
+  const october22R02Plenary = minutesUrl(582);
+  const october22R02Decision = { stage: "表決", date: october22R02Date, label: "本会議で原案可決", url: october22R02Plenary };
+  for (const [committee, documentId, numbers] of [
+    ["総務委員会", 2178, [62]],
+    ["区民委員会", 2878, [57]],
+    ["厚生委員会", 3576, [59]],
+    ["建設委員会", 4300, [60]],
+    ["文教委員会", 5012, [58, 61]]
+  ]) {
+    for (const number of numbers) {
+      civic.billDetails[`r02-3t:第${number}号議案`] = {
+        timeline: [
+          { stage: "上程", date: september18R02Date, label: `日程第${number - 55}として本会議で上程`, url: september18R02Plenary },
+          { stage: "委員会付託", date: september18R02Date, label: `${committee}へ付託`, url: september18R02Plenary },
+          { stage: "審査", date: "2020-09-23", label: `${committee}で審査・採決`, url: minutesUrl(documentId) },
+          october22R02Decision
+        ]
+      };
+    }
+  }
+  civic.billDetails["r02-3t:第56号議案"] = {
+    timeline: [
+      { stage: "上程", date: september18R02Date, label: "日程第8として本会議で上程", url: september18R02Plenary },
+      { stage: "委員会付託", date: september18R02Date, label: "歳出予算の補正は所管の常任委員会、総合審査は総務委員会へ付託", url: september18R02Plenary },
+      ...[["区民委員会", 2878], ["厚生委員会", 3576], ["建設委員会", 4300], ["文教委員会", 5012]]
+        .map(([committee, documentId]) => (
+          { stage: "審査", date: "2020-09-23", label: `${committee}で所管分を審査・採決`, url: minutesUrl(documentId) }
+        )),
+      { stage: "審査", date: "2020-09-24", label: "総務委員会で総合審査・採決", url: minutesUrl(2180) },
+      { stage: "表決", date: "2020-09-24", label: "本会議で原案可決", url: minutesUrl(580) }
+    ]
+  };
+  civic.billDetails["r02-3t:議員提出第2号議案"] = {
+    referral: "本会議で直ちに採決",
+    committeeResult: "上程後の委員会審査なし",
+    timeline: [
+      { stage: "上程", date: october22R02Date, label: "追加日程第1として本会議で上程", url: october22R02Plenary },
+      october22R02Decision
+    ]
+  };
+
+  // 各日の審査対象は、9月18日の本会議で上程された日程番号に対応する。
+  const settlement2019Reviews = [
+    ["2020-10-02", 1484, [9]],
+    ["2020-10-05", 1486, [9]],
+    ["2020-10-06", 1488, [9, 10, 11, 12]],
+    ["2020-10-09", 1490, [9]],
+    ["2020-10-12", 1492, [9, 13]],
+    ["2020-10-13", 1494, [9]]
+  ];
+  for (const [key, agenda, outcome] of [
+    ["settlement-2019-general", 9, "一括採決の結果、起立多数により認定"],
+    ["settlement-2019-national-health", 10, "単独採決の結果、起立多数により認定"],
+    ["settlement-2019-late-elderly", 11, "一括採決の結果、起立多数により認定"],
+    ["settlement-2019-nursing-care", 12, "一括採決の結果、起立多数により認定"],
+    ["settlement-2019-disaster-recovery", 13, "異議なしにより認定"]
+  ]) {
+    const committeeResult = agenda === 13 ? "全会一致" : "賛成多数";
+    civic.billDetails[`r02-3t:${key}`] = {
+      timeline: [
+        { stage: "上程", date: september18R02Date, label: `日程第${agenda}として本会議で上程`, url: september18R02Plenary },
+        { stage: "委員会付託", date: september18R02Date, label: "決算特別委員会へ付託", url: september18R02Plenary },
+        ...settlement2019Reviews.filter(([, , agendas]) => agendas.includes(agenda))
+          .map(([date, documentId]) => (
+            { stage: "審査", date, label: "決算特別委員会で審査", url: minutesUrl(documentId) }
+          )),
+        { stage: "審査", date: "2020-10-16", label: `決算特別委員会で${committeeResult}により認定すべきものと決定`, url: minutesUrl(1496) },
+        { stage: "表決", date: october22R02Date, label: `本会議で${outcome}`, url: october22R02Plenary }
+      ]
+    };
+  }
+
+  // 給与関係の追加議案6件は、11月30日に委員会と本会議で採決した。
+  const november27R02Date = "2020-11-27";
+  const november27R02Plenary = minutesUrl(586);
+  const november30R02Date = "2020-11-30";
+  const november30R02Decision = { stage: "表決", date: november30R02Date, label: "本会議で原案可決", url: minutesUrl(588) };
+  const december10R02Decision = { stage: "表決", date: "2020-12-10", label: "本会議で原案可決", url: minutesUrl(590) };
+  for (const [committee, documentId, numbers] of [
+    ["総務委員会", 2184, [68, 69, 70, 71, 72, 93, 94, 95, 96]],
+    ["区民委員会", 2884, [64, 65, 73, 74]],
+    ["厚生委員会", 3582, [67, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91]],
+    ["建設委員会", 4306, [92]],
+    ["文教委員会", 5018, [66, 75, 76, 97, 98]]
+  ]) {
+    for (const number of numbers) {
+      const agenda = number >= 93 ? `追加日程第${number - 92}` : `日程第${number - 62}`;
+      civic.billDetails[`r02-4t:第${number}号議案`] = {
+        timeline: [
+          { stage: "上程", date: november27R02Date, label: `${agenda}として本会議で上程`, url: november27R02Plenary },
+          { stage: "委員会付託", date: november27R02Date, label: `${committee}へ付託`, url: november27R02Plenary },
+          { stage: "審査", date: november30R02Date, label: `${committee}で審査・採決`, url: minutesUrl(documentId) },
+          number >= 93 ? november30R02Decision : december10R02Decision
+        ]
+      };
+    }
+  }
+  civic.billDetails["r02-4t:第63号議案"] = {
+    timeline: [
+      { stage: "上程", date: november27R02Date, label: "日程第31として本会議で上程", url: november27R02Plenary },
+      { stage: "委員会付託", date: november27R02Date, label: "歳出予算の補正は所管の常任委員会、総合審査は総務委員会へ付託", url: november27R02Plenary },
+      ...[["区民委員会", 2884], ["厚生委員会", 3582], ["文教委員会", 5018]]
+        .map(([committee, documentId]) => (
+          { stage: "審査", date: november30R02Date, label: `${committee}で所管分を審査・採決`, url: minutesUrl(documentId) }
+        )),
+      { stage: "審査", date: "2020-12-01", label: "総務委員会で総合審査・採決", url: minutesUrl(2186) },
+      december10R02Decision
+    ]
+  };
+
+  const december25R02Date = "2020-12-25";
+  const december25R02Plenary = minutesUrl(766);
+  civic.billDetails["r02-3r:第99号議案"] = {
+    timeline: [
+      { stage: "上程", date: "2020-12-23", label: "日程第2として本会議で上程", url: minutesUrl(764) },
+      { stage: "意見陳述", date: december25R02Date, label: "本会議で条例制定請求代表者5人が意見陳述", url: december25R02Plenary },
+      { stage: "委員会付託", date: december25R02Date, label: "建設委員会へ付託", url: december25R02Plenary },
+      { stage: "審査", date: december25R02Date, label: "本会議の休憩中に建設委員会で審査し、修正案と修正部分を除く原案はいずれも賛成多数で可決すべきものと決定", url: minutesUrl(4310) },
+      { stage: "修正案採決", date: december25R02Date, label: "本会議で起立少数により修正案を否決", url: december25R02Plenary },
+      { stage: "表決", date: december25R02Date, label: "本会議で起立少数により原案を否決", url: december25R02Plenary }
+    ]
+  };
+
   // 令和3年第1回定例会は、児童相談所の新築契約3件と前年度の補正予算4件を3月5日に議決した。
   const february19R03Plenary = minutesUrl(596);
   const march23R03Plenary = minutesUrl(600);
