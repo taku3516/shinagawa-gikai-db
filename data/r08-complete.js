@@ -2502,7 +2502,8 @@ firstQuestions.push(
       ...question,
       topics: secondQuestionTopics[question.memberId] || question.topics
     }));
-  year.questions = firstQuestions.concat(secondQuestions);
+  const fourthQuestions = (year.questions || []).filter((question) => question.meetingId === "r08-4t");
+  year.questions = firstQuestions.concat(secondQuestions, fourthQuestions);
 
 
   const firstRegular = year.meetings.find((meeting) => meeting.id === "r08-1t");
@@ -3215,5 +3216,5 @@ firstQuestions.push(
     ];
   }
 
-  year.updatedAt = "2026-11-27";
+  year.updatedAt = "2026-12-03";
 })();
