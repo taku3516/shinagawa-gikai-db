@@ -454,6 +454,91 @@ window.SHINAGAWA_CIVIC_SOURCES = {
     ]
   };
 
+  // 令和7年2月21日の付託、3月7日と26日の議決を委員会会議録と照合した。
+  const february2025Plenary = minutesUrl(6993);
+  const march7Decision = { stage: "表決", date: "2025-03-07", label: "本会議で原案可決", url: minutesUrl(6995) };
+  const march26Plenary = minutesUrl(6997);
+  const march26Decision = { stage: "表決", date: "2025-03-26", label: "本会議で原案可決", url: march26Plenary };
+  const february2025Reviews = [
+    ["総務委員会", 6961, [10, 11, 12, 13, 14, 15, 16, 35, 36, 37, 38, 39, 40, 52, 53, 54, 55]],
+    ["区民委員会", 6959, [17, 18]],
+    ["文教委員会", 6953, [19, 20, 21, 34, 57, 58, 59, 60, 61]],
+    ["厚生委員会", 6957, [22, 23, 24, 25, 26, 27, 28, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 56]],
+    ["建設委員会", 6955, [29, 30, 31, 32, 33]]
+  ];
+  for (const [committee, documentId, numbers] of february2025Reviews) {
+    for (const number of numbers) {
+      const agenda = number >= 52 ? `追加日程第${number - 51}` : `日程第${number - 8}`;
+      civic.billDetails[`r07-1t:第${number}号議案`] = {
+        timeline: [
+          { stage: "上程", date: "2025-02-21", label: `${agenda}として本会議で上程`, url: february2025Plenary },
+          { stage: "委員会付託", date: "2025-02-21", label: `${committee}へ付託`, url: february2025Plenary },
+          { stage: "審査", date: "2025-02-25", label: `${committee}で審査・採決`, url: minutesUrl(documentId) },
+          march26Decision
+        ]
+      };
+    }
+  }
+
+  const budget2025Reviews = [
+    ["2025-03-05", 7003, [5]],
+    ["2025-03-07", 7005, [5]],
+    ["2025-03-10", 7007, [5, 6, 7, 8]],
+    ["2025-03-11", 7009, [5]],
+    ["2025-03-13", 7011, [5, 9]],
+    ["2025-03-17", 7013, [5]]
+  ];
+  for (let number = 1; number <= 9; number++) {
+    const supplementary = number <= 4;
+    const reviews = supplementary
+      ? [{ stage: "審査", date: "2025-03-04", label: "予算特別委員会で補正予算を審査・採決", url: minutesUrl(7001) }]
+      : budget2025Reviews.filter(([, , numbers]) => numbers.includes(number))
+        .map(([date, documentId]) => ({ stage: "審査", date, label: "予算特別委員会で当初予算を審査", url: minutesUrl(documentId) }));
+    if (!supplementary) {
+      const label = number === 5 || number === 6
+        ? "予算特別委員会で第5・6号の修正案を一括して否決し、原案を可決"
+        : "予算特別委員会で原案を可決";
+      reviews.push({ stage: "審査", date: "2025-03-21", label, url: minutesUrl(7015) });
+    }
+    civic.billDetails[`r07-1t:第${number}号議案`] = {
+      timeline: [
+        { stage: "上程", date: "2025-02-21", label: `日程第${number + 43}として本会議で上程`, url: february2025Plenary },
+        { stage: "委員会付託", date: "2025-02-21", label: "予算特別委員会へ付託", url: february2025Plenary },
+        ...reviews,
+        supplementary ? march7Decision : march26Decision
+      ]
+    };
+  }
+
+  for (const number of [62, 63]) {
+    civic.billDetails[`r07-1t:第${number}号議案`] = {
+      timeline: [
+        { stage: "上程", date: "2025-03-26", label: `追加日程第${number - 61}として本会議で上程`, url: march26Plenary },
+        { stage: "委員会付託", date: "2025-03-26", label: "総務委員会へ付託", url: march26Plenary },
+        { stage: "審査", date: "2025-03-26", label: "本会議の休憩中に総務委員会で審査・採決", url: minutesUrl(6983) },
+        march26Decision
+      ]
+    };
+  }
+
+  for (const [number, agenda, decision] of [
+    ["議員提出第1号議案", 11, { stage: "表決", date: "2025-02-21", label: "本会議で原案可決", url: february2025Plenary }],
+    ["第64号議案", 3, { ...march26Decision, label: "本会議で区長推薦のとおり賛成と決定" }],
+    ["第65号議案", 4, { ...march26Decision, label: "本会議で区長推薦のとおり賛成と決定" }],
+    ["第66号議案", 5, { ...march26Decision, label: "本会議で区長推薦のとおり賛成と決定" }],
+    ["議員提出第2号議案", 6, march26Decision],
+    ["議員提出第3号議案", 7, march26Decision]
+  ]) {
+    civic.billDetails[`r07-1t:${number}`] = {
+      referral: "本会議で直ちに採決",
+      committeeResult: "上程後の委員会審査なし",
+      timeline: [
+        { stage: "上程", date: decision.date, label: `追加日程第${agenda}として本会議で上程`, url: decision.url },
+        decision
+      ]
+    };
+  }
+
   // 令和7年第1回臨時会では、休憩中に付託議案を審査し、同日に議決した。
   const may2025Plenary = minutesUrl(7035);
   const may2025BudgetReviews = [
