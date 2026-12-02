@@ -454,6 +454,73 @@ window.SHINAGAWA_CIVIC_SOURCES = {
     ]
   };
 
+  // 令和6年第3回定例会は、補正予算2件を10月10日に先行して議決した。
+  const september2024Plenary = minutesUrl(6807);
+  const october10Plenary = minutesUrl(6809);
+  const october25Plenary = minutesUrl(6811);
+  const october25Decision = { stage: "表決", date: "2024-10-25", label: "本会議で原案可決", url: october25Plenary };
+  for (const [committee, documentId, numbers] of [
+    ["総務委員会", 6823, [76, 80, 81, 82, 85]],
+    ["厚生委員会", 6819, [77, 84]],
+    ["建設委員会", 6817, [78]],
+    ["文教委員会", 6815, [79, 83]]
+  ]) {
+    for (const number of numbers) {
+      civic.billDetails[`r06-3t:第${number}号議案`] = {
+        timeline: [
+          { stage: "上程", date: "2024-09-20", label: `日程第${number - 74}として本会議で上程`, url: september2024Plenary },
+          { stage: "委員会付託", date: "2024-09-20", label: `${committee}へ付託`, url: september2024Plenary },
+          { stage: "審査", date: "2024-09-24", label: `${committee}で審査・採決`, url: minutesUrl(documentId) },
+          october25Decision
+        ]
+      };
+    }
+  }
+
+  const october10Decision = { stage: "表決", date: "2024-10-10", label: "本会議で原案可決", url: october10Plenary };
+  civic.billDetails["r06-3t:第75号議案"] = {
+    timeline: [
+      { stage: "上程", date: "2024-09-20", label: "日程第12として本会議で上程", url: september2024Plenary },
+      { stage: "委員会付託", date: "2024-09-20", label: "歳出予算等の補正は所管の常任委員会、総合審査は総務委員会へ付託", url: september2024Plenary },
+      ...[["区民委員会", 6821], ["厚生委員会", 6819], ["建設委員会", 6817], ["文教委員会", 6815]].map(([committee, id]) => ({
+        stage: "審査", date: "2024-09-24", label: `${committee}で所管分を審査・採決`, url: minutesUrl(id)
+      })),
+      { stage: "審査", date: "2024-09-25", label: "総務委員会で総合審査・採決", url: minutesUrl(6833) },
+      october10Decision
+    ]
+  };
+
+  civic.billDetails["r06-3t:第86号議案"] = {
+    timeline: [
+      { stage: "上程", date: "2024-10-10", label: "日程第2として本会議で上程", url: october10Plenary },
+      { stage: "委員会付託", date: "2024-10-10", label: "総務委員会へ付託", url: october10Plenary },
+      { stage: "審査", date: "2024-10-10", label: "本会議の休憩中に総務委員会で審査・採決", url: minutesUrl(6843) },
+      october10Decision
+    ]
+  };
+
+  civic.billDetails["r06-3t:議員提出第4号議案"] = {
+    referral: "本会議で直ちに採決",
+    committeeResult: "上程後の委員会審査なし",
+    timeline: [
+      { stage: "上程", date: "2024-10-25", label: "追加日程第1として本会議で上程", url: october25Plenary },
+      october25Decision
+    ]
+  };
+
+  const december25_2024Plenary = minutesUrl(6891);
+  civic.billDetails["r06-3r:第108号議案"] = {
+    timeline: [
+      { stage: "上程", date: "2024-12-25", label: "日程第2として本会議で上程", url: december25_2024Plenary },
+      { stage: "委員会付託", date: "2024-12-25", label: "歳出予算の補正は所管の常任委員会、総合審査は総務委員会へ付託", url: december25_2024Plenary },
+      ...[["区民委員会", 6901], ["厚生委員会", 6899], ["文教委員会", 6893]].map(([committee, id]) => ({
+        stage: "審査", date: "2024-12-25", label: `休憩中に${committee}で所管分を審査・採決`, url: minutesUrl(id)
+      })),
+      { stage: "審査", date: "2024-12-25", label: "休憩中に総務委員会で総合審査・採決", url: minutesUrl(6903) },
+      { stage: "表決", date: "2024-12-25", label: "本会議で原案可決", url: december25_2024Plenary }
+    ]
+  };
+
   // 令和6年第4回定例会では、11月26日上程の議案を11月28日に先行して採決した。
   const november22_2024Plenary = minutesUrl(6883);
   const november26_2024Plenary = minutesUrl(6885);

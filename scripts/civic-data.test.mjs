@@ -1191,6 +1191,25 @@ test("令和8年第2回定例会の表決25件を公式PDFの記号どおりに�
   assert.equal(votes["r08-2t:第83号議案"].type, "unanimous");
 });
 
+test("令和6年第3回定例会・第3回臨時会の採決日と補正予算の審査を区別する", () => {
+  const { billDetails } = context.window.SHINAGAWA_CIVIC_SOURCES;
+  const rows = id => billDetails[id].timeline;
+  const regular = civic.bills().filter(bill => bill.meetingId === "r06-3t");
+  assert.equal(regular.length, 13);
+  for (const bill of regular) {
+    const timeline = rows(bill.id);
+    assert.equal(timeline[0].stage, "上程");
+    assert.equal(timeline.at(-1).stage, "表決");
+    assert.equal(timeline.at(-1).date, /第(?:75|86)号議案$/.test(bill.id) ? "2024-10-10" : "2024-10-25");
+  }
+  assert.equal(rows("r06-3t:第75号議案").filter(row => row.stage === "審査").length, 5);
+  assert.match(rows("r06-3t:第86号議案")[2].url, /Id=6843#one$/);
+  assert.equal(rows("r06-3t:議員提出第4号議案").length, 2);
+  const special = rows("r06-3r:第108号議案");
+  assert.equal(special.filter(row => row.stage === "審査").length, 4);
+  assert.equal(special.at(-1).date, "2024-12-25");
+});
+
 test("令和6年第4回定例会の21議案は採決日と補正予算の審査を区別する", () => {
   const { billDetails } = context.window.SHINAGAWA_CIVIC_SOURCES;
   const bills = civic.bills().filter(bill => bill.meetingId === "r06-4t");
