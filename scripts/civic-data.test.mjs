@@ -1191,6 +1191,53 @@ test("令和8年第2回定例会の表決25件を公式PDFの記号どおりに�
   assert.equal(votes["r08-2t:第83号議案"].type, "unanimous");
 });
 
+test("令和2年前半の56議案に会議録の審議経過を付ける", () => {
+  const { billDetails } = context.window.SHINAGAWA_CIVIC_SOURCES;
+  const rows = id => billDetails[id]?.timeline;
+  const documents = timeline => Array.from(timeline, row => new URL(row.url).searchParams.get("Id"));
+  const reviews = id => documents(rows(id).filter(row => row.stage === "審査"));
+  const bills = civic.bills().filter(bill => bill.yearId === "r02");
+  for (const [meeting, count, day, document] of [
+    ["r02-1t", 31, "2020-03-27", "566"],
+    ["r02-1r", 5, "2020-05-12", "760"],
+    ["r02-2r", 2, "2020-05-27", "762"],
+    ["r02-2t", 18, "2020-07-08", "574"]
+  ]) {
+    const session = bills.filter(bill => bill.meetingId === meeting);
+    assert.equal(session.length, count);
+    for (const bill of session) {
+      const timeline = rows(bill.id);
+      assert.ok(timeline, bill.id);
+      assert.equal(timeline[0].stage, "上程", bill.id);
+      const final = timeline.at(-1);
+      assert.equal(final.stage, "表決", bill.id);
+      const earlyBudget = /^r02-1t:第[1-4]号議案$/.test(bill.id);
+      const juneBudget = bill.id === "r02-2t:第39号議案";
+      assert.equal(final.date, earlyBudget ? "2020-03-06" : juneBudget ? "2020-06-30" : day, bill.id);
+      assert.equal(documents([final])[0], earlyBudget ? "564" : juneBudget ? "572" : document);
+    }
+  }
+  assert.deepEqual(reviews("r02-1t:第1号議案"), ["1108"]);
+  assert.deepEqual(reviews("r02-1t:第5号議案"), ["1110", "1112", "1114", "1116", "1118", "1120", "1122"]);
+  assert.deepEqual(reviews("r02-1t:第6号議案"), ["1114", "1122"]);
+  assert.match(rows("r02-1t:第6号議案").at(-1).label, /単独採決.*起立多数/);
+  assert.deepEqual(reviews("r02-1t:第9号議案"), ["1118", "1122"]);
+  assert.match(rows("r02-1t:第9号議案").at(-1).label, /異議なし/);
+  assert.match(rows("r02-1t:第27号議案")[0].label, /追加日程第1/);
+  assert.deepEqual(reviews("r02-1t:第27号議案"), ["3556"]);
+  assert.deepEqual(reviews("r02-1t:第28号議案"), ["2862", "3560", "4996", "2162"]);
+  assert.match(rows("r02-1t:第29号議案").at(-1).label, /起立多数.*同意/);
+  assert.deepEqual(reviews("r02-1r:第32号議案"), ["2866", "3564", "5000", "2166"]);
+  assert.match(rows("r02-1r:第34号議案").at(-1).label, /専決処分を承認/);
+  assert.equal(rows("r02-2r:第37号議案").length, 2);
+  assert.match(rows("r02-2r:第38号議案").at(-1).label, /起立多数.*同意/);
+  assert.deepEqual(reviews("r02-2t:第39号議案"), ["2872", "3570", "4294", "5006", "2174"]);
+  assert.deepEqual(reviews("r02-2t:第53号議案"), ["2172"]);
+  assert.match(rows("r02-2t:第55号議案").at(-1).label, /区長推薦のとおり賛成/);
+  assert.match(rows("r02-2t:議員提出第1号議案")[0].label, /追加日程第3/);
+  assert.ok(bills.every(bill => rows(bill.id)?.at(-1)?.stage === "表決"));
+});
+
 test("令和2年秋冬の45議案に会議録の審議経過を付ける", () => {
   const { billDetails } = context.window.SHINAGAWA_CIVIC_SOURCES;
   const rows = id => billDetails[id]?.timeline;
