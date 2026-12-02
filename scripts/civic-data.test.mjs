@@ -1191,6 +1191,48 @@ test("令和8年第2回定例会の表決25件を公式PDFの記号どおりに�
   assert.equal(votes["r08-2t:第83号議案"].type, "unanimous");
 });
 
+test("令和6年第1回の44議案は先行議決と予算の審査経過を区別する", () => {
+  const { billDetails } = context.window.SHINAGAWA_CIVIC_SOURCES;
+  const regular = civic.bills().filter(bill => bill.meetingId === "r06-1t");
+  const special = civic.bills().filter(bill => bill.meetingId === "r06-1r");
+  const rows = id => billDetails[id].timeline;
+  const reviews = id => Array.from(rows(id).filter(row => row.stage === "審査"),
+    row => new URL(row.url).searchParams.get("Id"));
+  assert.equal(regular.length, 41);
+  assert.equal(special.length, 3);
+  for (const bill of [...regular, ...special]) {
+    const timeline = rows(bill.id);
+    assert.equal(timeline[0].stage, "上程");
+    assert.equal(timeline.at(-1).stage, "表決");
+    if (bill.meetingId === "r06-1r") {
+      assert.equal(timeline[0].date, "2024-04-23");
+      assert.equal(timeline.at(-1).date, "2024-04-23");
+      assert.match(timeline.at(-1).url, /Id=780#one$/);
+    } else {
+      const number = Number(bill.number.match(/\d+/)[0]);
+      const councilBill = bill.id.includes("議員提出");
+      const day = councilBill ? 27 : number === 17 ? 29 : number <= 4 || number === 37 ? 7 : 27;
+      const date = day === 29 ? "2024-02-29" : `2024-03-${String(day).padStart(2, "0")}`;
+      assert.equal(timeline.at(-1).date, date, bill.id);
+    }
+  }
+  assert.deepEqual(reviews("r06-1t:第1号議案"), ["6685"]);
+  assert.deepEqual(reviews("r06-1t:第5号議案"), ["6687", "6689", "6691", "6693", "6695", "6697", "6699"]);
+  for (const number of [6, 7, 8, 9]) {
+    assert.deepEqual(reviews(`r06-1t:第${number}号議案`), [number === 9 ? "6695" : "6691", "6699"]);
+  }
+  assert.match(rows("r06-1t:第6号議案").at(-2).label, /修正案.*否決/);
+  assert.deepEqual(reviews("r06-1t:第17号議案"), ["2982"]);
+  assert.match(rows("r06-1t:第35号議案")[0].label, /追加日程第1/);
+  assert.match(rows("r06-1t:第35号議案").at(-1).label, /特別多数議決/);
+  assert.match(rows("r06-1t:第40号議案").at(-1).label, /区長推薦.*賛成/);
+  assert.equal(rows("r06-1t:第37号議案").length, 2);
+  assert.deepEqual(reviews("r06-1r:第41号議案"), ["6677", "6673", "6679"]);
+  assert.deepEqual(reviews("r06-1r:第42号議案"), ["6679"]);
+  assert.match(rows("r06-1r:第42号議案").at(-1).label, /専決処分を承認/);
+  assert.equal(rows("r06-1r:議員提出第2号議案").length, 2);
+});
+
 test("令和6年第2回定例会と第2回臨時会の33議案を公式会議録の日付と結び付ける", () => {
   const { billDetails } = context.window.SHINAGAWA_CIVIC_SOURCES;
   const rows = id => billDetails[id].timeline;

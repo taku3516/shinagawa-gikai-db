@@ -454,6 +454,110 @@ window.SHINAGAWA_CIVIC_SOURCES = {
     ]
   };
 
+  // 令和6年第1回定例会は、2月29日と3月7日に一部の議案を先行議決した。
+  const february22Plenary = minutesUrl(688);
+  const march7R06Plenary = minutesUrl(692);
+  const march27R06Plenary = minutesUrl(694);
+  const march27R06Decision = { stage: "表決", date: "2024-03-27", label: "本会議で原案可決", url: march27R06Plenary };
+  for (const [committee, documentId, numbers] of [
+    ["総務委員会", 2290, [10, 11, 12, 13, 14, 15, 16, 31, 32, 35]],
+    ["区民委員会", 2982, [17]],
+    ["文教委員会", 5122, [18, 19, 20, 30, 33]],
+    ["厚生委員会", 3684, [21, 22, 23, 24, 25, 26, 27, 34, 36]],
+    ["建設委員会", 4400, [28, 29]]
+  ]) {
+    for (const number of numbers) {
+      const agenda = number >= 35 ? `追加日程第${number - 34}` : `日程第${number - 8}`;
+      let decision = march27R06Decision;
+      if (number === 17) {
+        decision = { stage: "表決", date: "2024-02-29", label: "本会議で原案可決", url: minutesUrl(690) };
+      }
+      if (number === 35) {
+        decision = { ...march27R06Decision, label: "本会議で特別多数議決により原案可決（賛成35票・反対5票）" };
+      }
+      civic.billDetails[`r06-1t:第${number}号議案`] = {
+        timeline: [
+          { stage: "上程", date: "2024-02-22", label: `${agenda}として本会議で上程`, url: february22Plenary },
+          { stage: "委員会付託", date: "2024-02-22", label: `${committee}へ付託`, url: february22Plenary },
+          { stage: "審査", date: "2024-02-26", label: `${committee}で審査・採決`, url: minutesUrl(documentId) },
+          decision
+        ]
+      };
+    }
+  }
+
+  const budget2024Reviews = [
+    ["2024-03-05", 6687, [5]],
+    ["2024-03-07", 6689, [5]],
+    ["2024-03-08", 6691, [5, 6, 7, 8]],
+    ["2024-03-11", 6693, [5]],
+    ["2024-03-12", 6695, [5, 9]],
+    ["2024-03-15", 6697, [5]]
+  ];
+  const march7R06Decision = { stage: "表決", date: "2024-03-07", label: "本会議で原案可決", url: march7R06Plenary };
+  for (let number = 1; number <= 9; number++) {
+    const supplementary = number <= 4;
+    const reviews = supplementary
+      ? [{ stage: "審査", date: "2024-03-04", label: "予算特別委員会で補正予算を審査・採決", url: minutesUrl(6685) }]
+      : budget2024Reviews.filter(([, , numbers]) => numbers.includes(number))
+        .map(([date, documentId]) => ({ stage: "審査", date, label: "予算特別委員会で当初予算を審査", url: minutesUrl(documentId) }));
+    if (!supplementary) {
+      const label = number === 5 || number === 6
+        ? "予算特別委員会で第5・6号の修正案を一括して否決し、原案を可決すべきものと決定"
+        : "予算特別委員会で原案を可決すべきものと決定";
+      reviews.push({ stage: "審査", date: "2024-03-21", label, url: minutesUrl(6699) });
+    }
+    civic.billDetails[`r06-1t:第${number}号議案`] = {
+      timeline: [
+        { stage: "上程", date: "2024-02-22", label: `日程第${number + 26}として本会議で上程`, url: february22Plenary },
+        { stage: "委員会付託", date: "2024-02-22", label: "予算特別委員会へ付託", url: february22Plenary },
+        ...reviews,
+        supplementary ? march7R06Decision : march27R06Decision
+      ]
+    };
+  }
+
+  const april23Plenary = minutesUrl(780);
+  for (const [id, agenda, date, url, label] of [
+    ["r06-1t:第37号議案", 1, "2024-03-07", march7R06Plenary, "本会議で起立多数により原案に同意"],
+    ["r06-1t:第38号議案", 1, "2024-03-27", march27R06Plenary, "本会議で原案に同意"],
+    ["r06-1t:第39号議案", 2, "2024-03-27", march27R06Plenary, "本会議で原案に同意"],
+    ["r06-1t:第40号議案", 3, "2024-03-27", march27R06Plenary, "本会議で区長推薦のとおり賛成と決定"],
+    ["r06-1t:議員提出第1号議案", 4, "2024-03-27", march27R06Plenary, "本会議で起立多数により原案可決"],
+    ["r06-1r:議員提出第2号議案", 1, "2024-04-23", april23Plenary, "本会議で起立多数により原案可決"]
+  ]) {
+    civic.billDetails[id] = {
+      referral: "本会議で直ちに採決",
+      committeeResult: "上程後の委員会審査なし",
+      timeline: [
+        { stage: "上程", date, label: `追加日程第${agenda}として本会議で上程`, url },
+        { stage: "表決", date, label, url }
+      ]
+    };
+  }
+
+  // 第1回臨時会は、休憩中に付託議案2件を審査した。
+  const april23Date = "2024-04-23";
+  const april23GeneralCommittee = minutesUrl(6679);
+  civic.billDetails["r06-1r:第42号議案"] = {
+    timeline: [
+      { stage: "上程", date: april23Date, label: "日程第2として本会議で上程", url: april23Plenary },
+      { stage: "委員会付託", date: april23Date, label: "総務委員会へ付託", url: april23Plenary },
+      { stage: "審査", date: april23Date, label: "本会議の休憩中に総務委員会で審査・採決", url: april23GeneralCommittee },
+      { stage: "表決", date: april23Date, label: "本会議で専決処分を承認", url: april23Plenary }
+    ]
+  };
+  civic.billDetails["r06-1r:第41号議案"] = {
+    timeline: [
+      { stage: "上程", date: april23Date, label: "日程第3として本会議で上程", url: april23Plenary },
+      { stage: "委員会付託", date: april23Date, label: "歳出予算の補正は所管の常任委員会、総合審査は総務委員会へ付託", url: april23Plenary },
+      { stage: "審査", date: april23Date, label: "本会議の休憩中に厚生委員会で所管分を審査・採決", url: minutesUrl(6677) },
+      { stage: "審査", date: april23Date, label: "本会議の休憩中に文教委員会で所管分を審査・採決", url: minutesUrl(6673) },
+      { stage: "審査", date: april23Date, label: "総務委員会で総合審査・採決", url: april23GeneralCommittee },
+      { stage: "表決", date: april23Date, label: "本会議で原案可決", url: april23Plenary }
+    ]
+  };
+
   // 令和6年第2回定例会は、6月28日に付託した29議案と7月10日に追加上程した2議案を議決した。
   const june28Plenary = minutesUrl(6739);
   const july10Plenary = minutesUrl(6741);
