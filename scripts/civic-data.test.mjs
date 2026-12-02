@@ -1191,6 +1191,40 @@ test("令和8年第2回定例会の表決25件を公式PDFの記号どおりに�
   assert.equal(votes["r08-2t:第83号議案"].type, "unanimous");
 });
 
+test("令和4年第3・4回定例会の56議案は先行議決と年をまたぐ採決を区別する", () => {
+  const { billDetails } = context.window.SHINAGAWA_CIVIC_SOURCES;
+  const rows = id => billDetails[id].timeline;
+  const reviews = id => Array.from(rows(id).filter(row => row.stage === "審査"),
+    row => new URL(row.url).searchParams.get("Id"));
+  const bills = civic.bills();
+  const third = bills.filter(bill => bill.meetingId === "r04-3t");
+  const fourth = bills.filter(bill => bill.meetingId === "r04-4t");
+  assert.equal(third.length, 34);
+  assert.equal(fourth.length, 22);
+  for (const bill of [...third, ...fourth]) {
+    assert.equal(rows(bill.id)[0].stage, "上程");
+    assert.equal(rows(bill.id).at(-1).stage, "表決");
+    const expectedDate = {
+      "r04-3t:第69号議案": "2022-11-02",
+      "r04-3t:議員提出第3号議案": "2022-10-28",
+      "r04-4t:第101号議案": "2022-12-23"
+    }[bill.id] || (bill.meetingId === "r04-3t" ? "2022-11-25" : "2023-01-12");
+    assert.equal(rows(bill.id).at(-1).date, expectedDate, bill.id);
+  }
+  assert.deepEqual(reviews("r04-3t:第69号議案"), ["2942", "3642", "5080", "2248"]);
+  assert.deepEqual(reviews("r04-3t:第92号議案"), ["2246"]);
+  assert.deepEqual(reviews("r04-3t:第97号議案"), ["2250"]);
+  assert.deepEqual(reviews("r04-3t:第100号議案"), ["5084"]);
+  assert.match(rows("r04-3t:第100号議案")[2].label, /休憩中/);
+  assert.deepEqual(reviews("r04-4t:第101号議案"), ["2946", "3646", "4366", "5086", "2254"]);
+  assert.deepEqual(reviews("r04-4t:議員提出第5号議案"), ["5492"]);
+  assert.equal(rows("r04-4t:議員提出第5号議案")[2].date, "2023-01-11");
+  assert.deepEqual(reviews("r04-4t:第119号議案"), ["3650", "2256"]);
+  assert.deepEqual(reviews("r04-4t:第120号議案"), ["2256"]);
+  assert.equal(rows("r04-4t:第121号議案").length, 2);
+  assert.match(rows("r04-4t:第121号議案").at(-1).label, /同意/);
+});
+
 test("令和5年第1回の35議案は先行議決、年度予算と臨時会2日間の経過を区別する", () => {
   const { billDetails } = context.window.SHINAGAWA_CIVIC_SOURCES;
   const rows = id => billDetails[id].timeline;
