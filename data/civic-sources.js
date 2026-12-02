@@ -454,6 +454,78 @@ window.SHINAGAWA_CIVIC_SOURCES = {
     ]
   };
 
+  // 令和5年第2回定例会は、6月30日の日程第2〜29と追加日程を照合した。
+  const june30R05Plenary = minutesUrl(664);
+  const july11R05Plenary = minutesUrl(666);
+  const july11R05Decision = { stage: "表決", date: "2023-07-11", label: "本会議で原案可決", url: july11R05Plenary };
+  for (const [committee, documentId, numbers] of [
+    ["総務委員会", 2268, [36, 37, 38, 39, 40, 41, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 62]],
+    ["区民委員会", 2960, [58, 59]],
+    ["厚生委員会", 3662, [42, 60]],
+    ["建設委員会", 4380, [43, 61]],
+    ["文教委員会", 5100, [44, 45, 46, 47]]
+  ]) {
+    for (const number of numbers) {
+      civic.billDetails[`r05-2t:第${number}号議案`] = {
+        timeline: [
+          { stage: "上程", date: "2023-06-30", label: `日程第${number - 34}として本会議で上程`, url: june30R05Plenary },
+          { stage: "委員会付託", date: "2023-06-30", label: `${committee}へ付託`, url: june30R05Plenary },
+          { stage: "審査", date: "2023-07-03", label: `${committee}で審査・採決`, url: minutesUrl(documentId) },
+          july11R05Decision
+        ]
+      };
+    }
+  }
+  civic.billDetails["r05-2t:第35号議案"] = {
+    timeline: [
+      { stage: "上程", date: "2023-06-30", label: "日程第29として本会議で上程", url: june30R05Plenary },
+      { stage: "委員会付託", date: "2023-06-30", label: "歳出予算の補正は所管の常任委員会、総合審査は総務委員会へ付託", url: june30R05Plenary },
+      ...[["区民委員会", 2960], ["厚生委員会", 3662], ["建設委員会", 4380], ["文教委員会", 5100]]
+        .map(([committee, documentId]) => (
+          { stage: "審査", date: "2023-07-03", label: `${committee}で所管分を審査・採決`, url: minutesUrl(documentId) }
+        )),
+      { stage: "審査", date: "2023-07-04", label: "総務委員会で総合審査・採決", url: minutesUrl(2270) },
+      july11R05Decision
+    ]
+  };
+  for (const [number, agenda, date, url, label] of [
+    ["第63号議案", 1, "2023-06-30", june30R05Plenary, "本会議で全会一致により原案に同意"],
+    ["議員提出第2号議案", 2, "2023-06-30", june30R05Plenary, "本会議で原案可決"],
+    ["第64号議案", 1, "2023-07-11", july11R05Plenary, "本会議で区長推薦のとおり賛成と決定"]
+  ]) {
+    civic.billDetails[`r05-2t:${number}`] = {
+      referral: "本会議で直ちに採決",
+      committeeResult: "上程後の委員会審査なし",
+      timeline: [
+        { stage: "上程", date, label: `追加日程第${agenda}として本会議で上程`, url },
+        { stage: "表決", date, label, url }
+      ]
+    };
+  }
+
+  const december27R05Plenary = minutesUrl(778);
+  const december27R05Date = "2023-12-27";
+  civic.billDetails["r05-2r:第104号議案"] = {
+    timeline: [
+      { stage: "上程", date: december27R05Date, label: "日程第2として本会議で上程", url: december27R05Plenary },
+      { stage: "委員会付託", date: december27R05Date, label: "厚生委員会へ付託", url: december27R05Plenary },
+      { stage: "審査", date: december27R05Date, label: "本会議の休憩中に厚生委員会で審査・採決", url: minutesUrl(3680) },
+      { stage: "表決", date: december27R05Date, label: "本会議で専決処分を承認", url: december27R05Plenary }
+    ]
+  };
+  civic.billDetails["r05-2r:第103号議案"] = {
+    timeline: [
+      { stage: "上程", date: december27R05Date, label: "日程第3として本会議で上程", url: december27R05Plenary },
+      { stage: "委員会付託", date: december27R05Date, label: "歳出予算等の補正は所管の常任委員会、総合審査は総務委員会へ付託", url: december27R05Plenary },
+      ...[["区民委員会", 2978], ["厚生委員会", 3680], ["文教委員会", 5118]]
+        .map(([committee, documentId]) => (
+          { stage: "審査", date: december27R05Date, label: `本会議の休憩中に${committee}で所管分を審査・採決`, url: minutesUrl(documentId) }
+        )),
+      { stage: "審査", date: december27R05Date, label: "総務委員会で総合審査・採決", url: minutesUrl(2286) },
+      { stage: "表決", date: december27R05Date, label: "本会議で原案可決", url: december27R05Plenary }
+    ]
+  };
+
   // 令和5年第3回定例会では、人事2件を9月22日に即決した。
   const september22R05Plenary = minutesUrl(670);
   const october24R05Plenary = minutesUrl(672);
@@ -487,6 +559,38 @@ window.SHINAGAWA_CIVIC_SOURCES = {
       october24R05Decision
     ]
   };
+
+  // 日程第10〜14の決算認定5会計。会議録に議案番号の記載がないため、会計別の識別子を使う。
+  const settlement2022Reviews = [
+    ["2023-10-02", 1532, [10]],
+    ["2023-10-03", 1534, [10]],
+    ["2023-10-05", 1536, [10, 11, 12, 13]],
+    ["2023-10-06", 1538, [10]],
+    ["2023-10-10", 1540, [10, 14]],
+    ["2023-10-16", 1542, [10]]
+  ];
+  for (const [key, agenda] of [
+    ["settlement-2022-general", 10],
+    ["settlement-2022-national-health", 11],
+    ["settlement-2022-late-elderly", 12],
+    ["settlement-2022-nursing-care", 13],
+    ["settlement-2022-disaster-recovery", 14]
+  ]) {
+    const unanimous = agenda === 14;
+    const committeeResult = unanimous ? "全会一致" : "賛成多数";
+    civic.billDetails[`r05-3t:${key}`] = {
+      timeline: [
+        { stage: "上程", date: "2023-09-22", label: `日程第${agenda}として本会議で上程`, url: september22R05Plenary },
+        { stage: "委員会付託", date: "2023-09-22", label: "決算特別委員会へ付託", url: september22R05Plenary },
+        ...settlement2022Reviews.filter(([, , agendas]) => agendas.includes(agenda))
+          .map(([date, documentId]) => (
+            { stage: "審査", date, label: "決算特別委員会で審査", url: minutesUrl(documentId) }
+          )),
+        { stage: "審査", date: "2023-10-19", label: `決算特別委員会で${committeeResult}により認定すべきものと決定`, url: minutesUrl(1544) },
+        { stage: "表決", date: "2023-10-24", label: unanimous ? "本会議で異議なしにより認定" : "本会議で一括採決の結果、起立多数により認定", url: october24R05Plenary }
+      ]
+    };
+  }
 
   // 第4回定例会の給与・報酬関係8議案は、11月28日に上程と委員会審査、30日に採決。
   const november24R05Plenary = minutesUrl(676);
