@@ -282,6 +282,10 @@ window.SHINAGAWA_DB.years["r05"] = {
           "label": "区長提出議案（第65号〜第75号）"
         },
         {
+          "value": "5会計",
+          "label": "令和4年度決算認定"
+        },
+        {
           "value": "2件",
           "label": "議員提出議案"
         },
@@ -688,6 +692,153 @@ window.SHINAGAWA_DB.years["r05"] = {
           "type": "official",
           "label": "公式資料を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/r05_04t/r05_04t1"
+        }
+      ]
+    }
+  ],
+  "billsFromMinutes": [
+    {
+      "meetingId": "r05-3t",
+      "number": "",
+      "recordKey": "settlement-2022-general",
+      "proposer": "区長提出",
+      "title": "令和4年度品川区一般会計歳入歳出決算",
+      "summary": "令和4年度の一般会計の歳入・歳出決算について認定を求める。",
+      "tags": [
+        "決算"
+      ],
+      "result": "認定",
+      "links": [
+        {
+          "type": "official",
+          "label": "第3回定例会の提出議案等",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/r05_03t/r05_03t1"
+        },
+        {
+          "type": "minutes",
+          "label": "9月22日の本会議会議録（上程・付託）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=670#one"
+        },
+        {
+          "type": "minutes",
+          "label": "10月24日の本会議会議録（委員長報告・採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=672#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "r05-3t",
+      "number": "",
+      "recordKey": "settlement-2022-national-health",
+      "proposer": "区長提出",
+      "title": "令和4年度品川区国民健康保険事業会計歳入歳出決算",
+      "summary": "令和4年度の国民健康保険事業会計の歳入・歳出決算について認定を求める。",
+      "tags": [
+        "決算"
+      ],
+      "result": "認定",
+      "links": [
+        {
+          "type": "official",
+          "label": "第3回定例会の提出議案等",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/r05_03t/r05_03t1"
+        },
+        {
+          "type": "minutes",
+          "label": "9月22日の本会議会議録（上程・付託）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=670#one"
+        },
+        {
+          "type": "minutes",
+          "label": "10月24日の本会議会議録（委員長報告・採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=672#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "r05-3t",
+      "number": "",
+      "recordKey": "settlement-2022-late-elderly",
+      "proposer": "区長提出",
+      "title": "令和4年度品川区後期高齢者医療特別会計歳入歳出決算",
+      "summary": "令和4年度の後期高齢者医療特別会計の歳入・歳出決算について認定を求める。",
+      "tags": [
+        "決算"
+      ],
+      "result": "認定",
+      "links": [
+        {
+          "type": "official",
+          "label": "第3回定例会の提出議案等",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/r05_03t/r05_03t1"
+        },
+        {
+          "type": "minutes",
+          "label": "9月22日の本会議会議録（上程・付託）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=670#one"
+        },
+        {
+          "type": "minutes",
+          "label": "10月24日の本会議会議録（委員長報告・採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=672#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "r05-3t",
+      "number": "",
+      "recordKey": "settlement-2022-nursing-care",
+      "proposer": "区長提出",
+      "title": "令和4年度品川区介護保険特別会計歳入歳出決算",
+      "summary": "令和4年度の介護保険特別会計の歳入・歳出決算について認定を求める。",
+      "tags": [
+        "決算"
+      ],
+      "result": "認定",
+      "links": [
+        {
+          "type": "official",
+          "label": "第3回定例会の提出議案等",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/r05_03t/r05_03t1"
+        },
+        {
+          "type": "minutes",
+          "label": "9月22日の本会議会議録（上程・付託）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=670#one"
+        },
+        {
+          "type": "minutes",
+          "label": "10月24日の本会議会議録（委員長報告・採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=672#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "r05-3t",
+      "number": "",
+      "recordKey": "settlement-2022-disaster-recovery",
+      "proposer": "区長提出",
+      "title": "令和4年度品川区災害復旧特別会計歳入歳出決算",
+      "summary": "令和4年度の災害復旧特別会計の歳入・歳出決算について認定を求める。",
+      "tags": [
+        "決算"
+      ],
+      "result": "認定",
+      "links": [
+        {
+          "type": "official",
+          "label": "第3回定例会の提出議案等",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/r05_03t/r05_03t1"
+        },
+        {
+          "type": "minutes",
+          "label": "9月22日の本会議会議録（上程・付託）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=670#one"
+        },
+        {
+          "type": "minutes",
+          "label": "10月24日の本会議会議録（委員長報告・採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=672#one"
         }
       ]
     }
