@@ -1191,6 +1191,45 @@ test("令和8年第2回定例会の表決25件を公式PDFの記号どおりに�
   assert.equal(votes["r08-2t:第83号議案"].type, "unanimous");
 });
 
+test("令和5年第1回の35議案は先行議決、年度予算と臨時会2日間の経過を区別する", () => {
+  const { billDetails } = context.window.SHINAGAWA_CIVIC_SOURCES;
+  const rows = id => billDetails[id].timeline;
+  const reviewIds = id => Array.from(rows(id).filter(row => row.stage === "審査"),
+    row => new URL(row.url).searchParams.get("Id"));
+  const regular = civic.bills().filter(bill => bill.meetingId === "r05-1t");
+  const special = civic.bills().filter(bill => bill.meetingId === "r05-1r");
+  assert.equal(regular.length, 30);
+  assert.equal(special.length, 5);
+  for (const bill of regular) {
+    const timeline = rows(bill.id);
+    assert.equal(timeline[0].stage, "上程");
+    assert.equal(timeline.at(-1).stage, "表決");
+    const early = /:第[1-4]号議案$/.test(bill.id);
+    assert.equal(timeline.at(-1).date, early ? "2023-03-09" : "2023-03-28", bill.id);
+  }
+  for (const bill of special) {
+    const timeline = rows(bill.id);
+    assert.equal(timeline[0].date, "2023-05-26");
+    assert.equal(timeline.at(-1).stage, "表決");
+    const referred = /:第3[12]号議案$/.test(bill.id);
+    assert.equal(timeline.at(-1).date, referred ? "2023-05-29" : "2023-05-26", bill.id);
+    assert.match(timeline.at(-1).url, referred ? /Id=776#one$/ : /Id=774#one$/);
+  }
+
+  assert.deepEqual(reviewIds("r05-1t:第1号議案"), ["1162"]);
+  assert.deepEqual(reviewIds("r05-1t:第5号議案"), ["1164", "1166", "1168", "1170", "1172", "1174", "1176"]);
+  assert.deepEqual(reviewIds("r05-1t:第6号議案"), ["1168", "1176"]);
+  assert.deepEqual(reviewIds("r05-1t:第9号議案"), ["1172", "1176"]);
+  assert.match(rows("r05-1t:第28号議案")[0].label, /追加日程第1/);
+  assert.deepEqual(reviewIds("r05-1t:第28号議案"), ["3654"]);
+  assert.match(rows("r05-1t:第30号議案").at(-1).label, /区長推薦.*賛成/);
+  assert.deepEqual(reviewIds("r05-1r:第31号議案"), ["2956", "3658", "4376", "5096", "2264"]);
+  assert.equal(rows("r05-1r:第31号議案").at(-2).date, "2023-05-29");
+  assert.deepEqual(reviewIds("r05-1r:第32号議案"), ["5096"]);
+  assert.match(rows("r05-1r:第32号議案").at(-1).label, /専決処分を承認/);
+  assert.equal(rows("r05-1r:議員提出第1号議案").length, 2);
+});
+
 test("令和5年第2回定例会と第2回臨時会の33議案は採決日と所管別審査を区別する", () => {
   const { billDetails } = context.window.SHINAGAWA_CIVIC_SOURCES;
   const rows = id => billDetails[id].timeline;

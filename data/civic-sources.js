@@ -454,6 +454,102 @@ window.SHINAGAWA_CIVIC_SOURCES = {
     ]
   };
 
+  // 令和5年第1回定例会は、前年度の補正予算4議案を3月9日に先行議決した。
+  const february24R05Plenary = minutesUrl(656);
+  const march28R05Plenary = minutesUrl(660);
+  const march9R05Decision = { stage: "表決", date: "2023-03-09", label: "本会議で原案可決", url: minutesUrl(658) };
+  const march28R05Decision = { stage: "表決", date: "2023-03-28", label: "本会議で原案可決", url: march28R05Plenary };
+  for (const [committee, documentId, numbers] of [
+    ["総務委員会", 2260, [10, 27]],
+    ["区民委員会", 2952, [11]],
+    ["文教委員会", 5092, [12, 13, 14, 15, 16, 26]],
+    ["厚生委員会", 3654, [17, 18, 19, 20, 28]],
+    ["建設委員会", 4372, [21, 22, 23, 24, 25]]
+  ]) {
+    for (const number of numbers) {
+      const agenda = number === 28 ? "追加日程第1" : `日程第${number - 8}`;
+      civic.billDetails[`r05-1t:第${number}号議案`] = {
+        timeline: [
+          { stage: "上程", date: "2023-02-24", label: `${agenda}として本会議で上程`, url: february24R05Plenary },
+          { stage: "委員会付託", date: "2023-02-24", label: `${committee}へ付託`, url: february24R05Plenary },
+          { stage: "審査", date: "2023-02-27", label: `${committee}で審査・採決`, url: minutesUrl(documentId) },
+          march28R05Decision
+        ]
+      };
+    }
+  }
+
+  const budget2023Reviews = [
+    ["2023-03-07", 1164, [5]],
+    ["2023-03-09", 1166, [5]],
+    ["2023-03-10", 1168, [5, 6, 7, 8]],
+    ["2023-03-13", 1170, [5]],
+    ["2023-03-15", 1172, [5, 9]],
+    ["2023-03-16", 1174, [5]]
+  ];
+  for (let number = 1; number <= 9; number++) {
+    const supplementary = number <= 4;
+    const reviews = supplementary
+      ? [{ stage: "審査", date: "2023-03-06", label: "予算特別委員会で補正予算を審査・採決", url: minutesUrl(1162) }]
+      : budget2023Reviews.filter(([, , numbers]) => numbers.includes(number))
+        .map(([date, documentId]) => ({ stage: "審査", date, label: "予算特別委員会で当初予算を審査", url: minutesUrl(documentId) }));
+    if (!supplementary) {
+      const result = number === 9 ? "全会一致" : "賛成多数";
+      reviews.push({ stage: "審査", date: "2023-03-22", label: `予算特別委員会で${result}により原案を可決すべきものと決定`, url: minutesUrl(1176) });
+    }
+    civic.billDetails[`r05-1t:第${number}号議案`] = {
+      timeline: [
+        { stage: "上程", date: "2023-02-24", label: `日程第${number + 19}として本会議で上程`, url: february24R05Plenary },
+        { stage: "委員会付託", date: "2023-02-24", label: "予算特別委員会へ付託", url: february24R05Plenary },
+        ...reviews,
+        supplementary ? march9R05Decision : march28R05Decision
+      ]
+    };
+  }
+
+  const may26R05Plenary = minutesUrl(774);
+  const may29R05Plenary = minutesUrl(776);
+  const may26R05Date = "2023-05-26";
+  const may29R05Date = "2023-05-29";
+  for (const [id, agenda, date, url, label] of [
+    ["r05-1t:第29号議案", 1, "2023-03-28", march28R05Plenary, "本会議で起立多数により原案に同意"],
+    ["r05-1t:第30号議案", 2, "2023-03-28", march28R05Plenary, "本会議で区長推薦のとおり賛成と決定"],
+    ["r05-1r:第33号議案", 1, may26R05Date, may26R05Plenary, "本会議で起立多数により原案に同意"],
+    ["r05-1r:第34号議案", 2, may26R05Date, may26R05Plenary, "本会議で起立多数により原案に同意"],
+    ["r05-1r:議員提出第1号議案", 3, may26R05Date, may26R05Plenary, "本会議で起立多数により原案可決"]
+  ]) {
+    civic.billDetails[id] = {
+      referral: "本会議で直ちに採決",
+      committeeResult: "上程後の委員会審査なし",
+      timeline: [
+        { stage: "上程", date, label: `追加日程第${agenda}として本会議で上程`, url },
+        { stage: "表決", date, label, url }
+      ]
+    };
+  }
+
+  // 第1回臨時会は5月26日の散会後に所管別審査、5月29日に総合審査と本会議の採決を行った。
+  civic.billDetails["r05-1r:第32号議案"] = {
+    timeline: [
+      { stage: "上程", date: may26R05Date, label: "追加日程第9として本会議で上程", url: may26R05Plenary },
+      { stage: "委員会付託", date: may26R05Date, label: "文教委員会へ付託", url: may26R05Plenary },
+      { stage: "審査", date: may26R05Date, label: "本会議の散会後に文教委員会で審査・採決", url: minutesUrl(5096) },
+      { stage: "表決", date: may29R05Date, label: "本会議で専決処分を承認", url: may29R05Plenary }
+    ]
+  };
+  civic.billDetails["r05-1r:第31号議案"] = {
+    timeline: [
+      { stage: "上程", date: may26R05Date, label: "追加日程第10として本会議で上程", url: may26R05Plenary },
+      { stage: "委員会付託", date: may26R05Date, label: "歳出予算の補正は所管の常任委員会、総合審査は総務委員会へ付託", url: may26R05Plenary },
+      ...[["区民委員会", 2956], ["厚生委員会", 3658], ["建設委員会", 4376], ["文教委員会", 5096]]
+        .map(([committee, documentId]) => (
+          { stage: "審査", date: may26R05Date, label: `本会議の散会後に${committee}で所管分を審査・採決`, url: minutesUrl(documentId) }
+        )),
+      { stage: "審査", date: may29R05Date, label: "総務委員会で総合審査・採決", url: minutesUrl(2264) },
+      { stage: "表決", date: may29R05Date, label: "本会議で原案可決", url: may29R05Plenary }
+    ]
+  };
+
   // 令和5年第2回定例会は、6月30日の日程第2〜29と追加日程を照合した。
   const june30R05Plenary = minutesUrl(664);
   const july11R05Plenary = minutesUrl(666);
