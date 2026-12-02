@@ -1191,6 +1191,66 @@ test("令和8年第2回定例会の表決25件を公式PDFの記号どおりに�
   assert.equal(votes["r08-2t:第83号議案"].type, "unanimous");
 });
 
+test("令和2年秋冬の45議案に会議録の審議経過を付ける", () => {
+  const { billDetails } = context.window.SHINAGAWA_CIVIC_SOURCES;
+  const rows = id => billDetails[id]?.timeline;
+  const documents = timeline => Array.from(timeline, row => new URL(row.url).searchParams.get("Id"));
+  const bills = civic.bills();
+  for (const [meeting, count, date, document] of [
+    ["r02-3t", 8, "2020-10-22", "582"],
+    ["r02-4t", 36, "2020-12-10", "590"],
+    ["r02-3r", 1, "2020-12-25", "766"]
+  ]) {
+    const session = bills.filter(bill => bill.meetingId === meeting && bill.number);
+    assert.equal(session.length, count);
+    for (const bill of session) {
+      const timeline = rows(bill.id);
+      assert.ok(timeline, bill.id);
+      assert.equal(timeline[0].stage, "上程");
+      assert.equal(timeline.at(-1).stage, "表決");
+      const septemberBudget = bill.id === "r02-3t:第56号議案";
+      const salary = /^r02-4t:第9[3-8]号議案$/.test(bill.id);
+      assert.equal(timeline.at(-1).date, septemberBudget ? "2020-09-24" : salary ? "2020-11-30" : date, bill.id);
+      assert.equal(documents(timeline.slice(-1))[0], septemberBudget ? "580" : salary ? "588" : document);
+    }
+  }
+  assert.deepEqual(documents(rows("r02-3t:第56号議案")), ["578", "578", "2878", "3576", "4300", "5012", "2180", "580"]);
+  assert.equal(rows("r02-3t:議員提出第2号議案").length, 2);
+  assert.deepEqual(documents(rows("r02-4t:第63号議案")), ["586", "586", "2884", "3582", "5018", "2186", "590"]);
+  assert.match(rows("r02-4t:第98号議案")[0].label, /追加日程第6/);
+  const referendum = rows("r02-3r:第99号議案");
+  assert.deepEqual(documents(referendum), ["764", "766", "766", "4310", "766", "766"]);
+  assert.match(referendum[1].label, /請求代表者.*意見陳述/);
+  assert.match(referendum[3].label, /修正案と修正部分を除く原案/);
+  assert.match(referendum[4].label, /修正案を否決/);
+  assert.match(referendum[5].label, /原案を否決/);
+});
+
+test("令和元年度決算を5会計別に収録し審査日と採決方法を区別する", () => {
+  const { billDetails } = context.window.SHINAGAWA_CIVIC_SOURCES;
+  const session = civic.bills().filter(bill => bill.meetingId === "r02-3t" && !bill.number);
+  assert.equal(session.length, 5);
+  for (const [key, agenda, documents, outcome] of [
+    ["general", 9, ["1484", "1486", "1488", "1490", "1492", "1494"], /一括採決.*起立多数/],
+    ["national-health", 10, ["1488"], /単独採決.*起立多数/],
+    ["late-elderly", 11, ["1488"], /一括採決.*起立多数/],
+    ["nursing-care", 12, ["1488"], /一括採決.*起立多数/],
+    ["disaster-recovery", 13, ["1492"], /異議なし/]
+  ]) {
+    const id = `r02-3t:settlement-2019-${key}`;
+    const bill = session.find(item => item.id === id);
+    assert.match(bill.title, /^令和元年度品川区.*歳入歳出決算$/);
+    assert.equal(bill.result, "認定");
+    const { timeline } = billDetails[id];
+    assert.match(timeline[0].label, new RegExp(`日程第${agenda}`));
+    assert.equal(timeline.at(-1).date, "2020-10-22");
+    assert.match(timeline.at(-1).label, outcome);
+    assert.match(timeline.at(-2).label, key === "disaster-recovery" ? /全会一致/ : /賛成多数/);
+    assert.deepEqual(Array.from(timeline, row => new URL(row.url).searchParams.get("Id")),
+      ["578", "578", ...documents, "1496", "582"]);
+  }
+});
+
 test("令和3年前半の53議案に公式会議録の審議経過を付ける", () => {
   const { billDetails } = context.window.SHINAGAWA_CIVIC_SOURCES;
   const rows = id => billDetails[id].timeline;
