@@ -1191,6 +1191,54 @@ test("令和8年第2回定例会の表決25件を公式PDFの記号どおりに�
   assert.equal(votes["r08-2t:第83号議案"].type, "unanimous");
 });
 
+test("令和6年第2回定例会と第2回臨時会の33議案を公式会議録の日付と結び付ける", () => {
+  const { billDetails } = context.window.SHINAGAWA_CIVIC_SOURCES;
+  const rows = id => billDetails[id].timeline;
+  const regular = civic.bills().filter(bill => bill.meetingId === "r06-2t");
+  const special = civic.bills().filter(bill => bill.meetingId === "r06-2r");
+  assert.equal(regular.length, 31);
+  assert.equal(special.length, 2);
+
+  const committeeIds = [
+    6753, 6753, 6753, 6745, 6745, 6745, 6745, 6745, 6745, 6749, 6749, 6749, 6747, 6747,
+    6745, 6745, 6753, 6753, 6753, 6753, 6753, 6753, 6753, 6745, 6749, 6749, 6753, 6753
+  ];
+  for (const bill of regular) {
+    const timeline = rows(bill.id);
+    const number = Number(bill.number.match(/\d+/)[0]);
+    assert.equal(timeline[0].stage, "上程");
+    assert.equal(timeline.at(-1).stage, "表決");
+    assert.equal(timeline.at(-1).date, "2024-07-10");
+    assert.match(timeline.at(-1).url, /Id=6741#one$/);
+    if (number >= 46 && number <= 73) {
+      assert.match(timeline[0].label, new RegExp(`^日程第${number - 44}として`));
+      assert.equal(timeline[1].stage, "委員会付託");
+      assert.equal(timeline[2].date, "2024-07-01");
+      assert.equal(new URL(timeline[2].url).searchParams.get("Id"), String(committeeIds[number - 46]));
+    }
+  }
+
+  const budget = rows("r06-2t:第45号議案");
+  assert.match(budget[0].label, /日程第30/);
+  assert.deepEqual(Array.from(budget.filter(row => row.stage === "審査"), row => new URL(row.url).searchParams.get("Id")),
+    ["6751", "6749", "6747", "6745", "6763"]);
+  assert.equal(budget.at(-2).date, "2024-07-02");
+  assert.equal(rows("r06-2t:第74号議案").length, 2);
+  assert.match(rows("r06-2t:第74号議案").at(-1).label, /同意/);
+  assert.equal(rows("r06-2t:議員提出第3号議案").length, 2);
+
+  for (const [index, number] of [43, 44].entries()) {
+    const bill = special.find(bill => bill.id === `r06-2r:第${number}号議案`);
+    assert.ok(bill);
+    const timeline = rows(bill.id);
+    assert.equal(timeline.length, 2);
+    assert.match(timeline[0].label, new RegExp(`追加日程第${index + 1}`));
+    assert.equal(timeline.at(-1).date, "2024-05-27");
+    assert.match(timeline.at(-1).label, /起立多数.*同意/);
+    assert.match(timeline.at(-1).url, /Id=6651#one$/);
+  }
+});
+
 test("令和6年第3回定例会・第3回臨時会の採決日と補正予算の審査を区別する", () => {
   const { billDetails } = context.window.SHINAGAWA_CIVIC_SOURCES;
   const rows = id => billDetails[id].timeline;
