@@ -454,6 +454,71 @@ window.SHINAGAWA_CIVIC_SOURCES = {
     ]
   };
 
+  // 令和6年第2回定例会は、6月28日に付託した29議案と7月10日に追加上程した2議案を議決した。
+  const june28Plenary = minutesUrl(6739);
+  const july10Plenary = minutesUrl(6741);
+  const july10Decision = { stage: "表決", date: "2024-07-10", label: "本会議で原案可決", url: july10Plenary };
+  for (const [committee, documentId, numbers] of [
+    ["総務委員会", 6753, [46, 47, 48, 62, 63, 64, 65, 66, 67, 68, 72, 73]],
+    ["文教委員会", 6745, [49, 50, 51, 52, 53, 54, 60, 61, 69]],
+    ["厚生委員会", 6749, [55, 56, 57, 70, 71]],
+    ["建設委員会", 6747, [58, 59]]
+  ]) {
+    for (const number of numbers) {
+      civic.billDetails[`r06-2t:第${number}号議案`] = {
+        timeline: [
+          { stage: "上程", date: "2024-06-28", label: `日程第${number - 44}として本会議で上程`, url: june28Plenary },
+          { stage: "委員会付託", date: "2024-06-28", label: `${committee}へ付託`, url: june28Plenary },
+          { stage: "審査", date: "2024-07-01", label: `${committee}で審査・採決`, url: minutesUrl(documentId) },
+          july10Decision
+        ]
+      };
+    }
+  }
+
+  civic.billDetails["r06-2t:第45号議案"] = {
+    timeline: [
+      { stage: "上程", date: "2024-06-28", label: "日程第30として本会議で上程", url: june28Plenary },
+      { stage: "委員会付託", date: "2024-06-28", label: "歳出予算等の補正は所管の常任委員会、総合審査は総務委員会へ付託", url: june28Plenary },
+      ...[["区民委員会", 6751], ["厚生委員会", 6749], ["建設委員会", 6747], ["文教委員会", 6745]]
+        .map(([committee, documentId]) => (
+          { stage: "審査", date: "2024-07-01", label: `${committee}で所管分を審査・採決`, url: minutesUrl(documentId) }
+        )),
+      { stage: "審査", date: "2024-07-02", label: "総務委員会で総合審査・採決", url: minutesUrl(6763) },
+      july10Decision
+    ]
+  };
+
+  civic.billDetails["r06-2t:第74号議案"] = {
+    referral: "本会議で直ちに採決",
+    committeeResult: "上程後の委員会審査なし",
+    timeline: [
+      { stage: "上程", date: "2024-07-10", label: "追加日程第1として本会議で上程", url: july10Plenary },
+      { stage: "表決", date: "2024-07-10", label: "本会議で原案に同意", url: july10Plenary }
+    ]
+  };
+  civic.billDetails["r06-2t:議員提出第3号議案"] = {
+    referral: "本会議で直ちに採決",
+    committeeResult: "上程後の委員会審査なし",
+    timeline: [
+      { stage: "上程", date: "2024-07-10", label: "追加日程第2として本会議で上程", url: july10Plenary },
+      july10Decision
+    ]
+  };
+
+  // 令和6年第2回臨時会の監査委員選任2件は、5月27日の追加日程でそれぞれ即決した。
+  const may27Plenary = minutesUrl(6651);
+  for (const [number, agenda] of [[43, 1], [44, 2]]) {
+    civic.billDetails[`r06-2r:第${number}号議案`] = {
+      referral: "本会議で直ちに採決",
+      committeeResult: "上程後の委員会審査なし",
+      timeline: [
+        { stage: "上程", date: "2024-05-27", label: `追加日程第${agenda}として本会議で上程`, url: may27Plenary },
+        { stage: "表決", date: "2024-05-27", label: "本会議で起立多数により原案に同意", url: may27Plenary }
+      ]
+    };
+  }
+
   // 令和6年第3回定例会は、補正予算2件を10月10日に先行して議決した。
   const september2024Plenary = minutesUrl(6807);
   const october10Plenary = minutesUrl(6809);
