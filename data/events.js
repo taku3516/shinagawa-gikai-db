@@ -1,6 +1,6 @@
 // 自動生成ファイル。scripts/collect_events.py で更新する。
 window.SHINAGAWA_EVENTS = {
-  "generatedAt": "2026-12-01T07:54:31.046422Z",
+  "generatedAt": "2026-12-02T14:38:07.992387Z",
   "events": [
     {
       "id": "8c8e2e66944f32bfab29",
@@ -2712,32 +2712,25 @@ window.SHINAGAWA_EVENTS = {
       "endDate": "2026-12-20"
     },
     {
-      "id": "e4b4f645c3b9efd24af6",
+      "id": "da21c658c4ccf9cc6526",
       "title": "国際美術展 TOKYO ATLAS (東京アトラス）",
-      "summary": ": 2026年10月10日(土)~12月20日(日)10:00~17:00 月曜休(但し、10月12日(祝)、11月23日(祝)は開場、翌火曜休)(最終入場16時30分) 会場: アイルしながわ(品川区東品川2-3-2) WHAT MUSEUM(品川区東品川2-6-10 寺田倉庫 G号) 料金: 入場無料 (WHAT",
-      "url": "https://shinagawa-kanko.or.jp/event/tokyo-atlas/",
-      "sourceId": "kanko",
+      "summary": "2026年10月10日（土）～12月20日（日）、天王洲・台場・青海エリアで「国際美術展 TOKYO ATLAS」 が開催中です。 本イベントでは、東京の臨海エリアに国内外のアーティストが集い、都市と水辺が響き合うダイナミックな空間で“新しい東京の風景”をアートとして描き出します。",
+      "url": "https://shinagawa-kanko.or.jp/event/tokyo-atlas",
+      "sourceId": "news",
       "source": "しながわ観光協会",
-      "category": "文化・観光・スポーツ",
+      "category": "地域イベント",
       "dates": [
         "2026-10-10",
         "2026-12-20"
       ],
-      "startTime": "10:00",
-      "endTime": "17:00",
-      "timeText": ": 2026年10月10日(土)~12月20日(日)10:00~17:00 月曜休(但し、10月12日(祝)、11月23日(祝)は開場、翌火曜休)(最終入場16",
-      "place": "",
+      "startTime": "",
+      "endTime": "",
+      "timeText": "",
+      "place": "天王洲",
       "application": "",
       "deadline": "",
-      "confidence": "published",
-      "alsoSeenIn": [
-        {
-          "sourceId": "news",
-          "source": "しながわ観光協会",
-          "url": "https://shinagawa-kanko.or.jp/event/tokyo-atlas",
-          "title": "国際美術展 TOKYO ATLAS (東京アトラス）"
-        }
-      ],
+      "confidence": "estimated",
+      "newsId": "6c3a27597d0453b17adc",
       "startDate": "2026-10-10",
       "endDate": "2026-12-20"
     },
@@ -2807,29 +2800,6 @@ window.SHINAGAWA_EVENTS = {
       "newsId": "49352511603b6f5cdd3c",
       "startDate": "2026-10-15",
       "endDate": "2026-10-25"
-    },
-    {
-      "id": "64ea010f04316ae93f92",
-      "title": "終活専門家相談会を開催します",
-      "summary": "日時：10月23日（金）午後1時30分～4時30分 場所：社会福祉協議会（大井1-14-1） 定員：３名（予約制・先着順） 申込期限：10月16日（金）まで ファイナンシャルプランナーによる終活無料相談会（１人４５分程度）を開催します。 お申し込みは、お電話で、品川成年後見センター（03-3718-7174）へ。",
-      "url": "https://shinashakyo.jp/news/2026/10/post-63768.html",
-      "sourceId": "news",
-      "source": "品川区社会福祉協議会",
-      "category": "地域イベント",
-      "dates": [
-        "2026-10-16",
-        "2026-10-23"
-      ],
-      "startTime": "13:30",
-      "endTime": "16:30",
-      "timeText": "",
-      "place": "大井",
-      "application": "",
-      "deadline": "",
-      "confidence": "estimated",
-      "newsId": "48027ec351a17575ebb0",
-      "startDate": "2026-10-16",
-      "endDate": "2026-10-23"
     },
     {
       "id": "cf8ed90355c0171bbee5",
@@ -3471,13 +3441,14 @@ window.SHINAGAWA_EVENTS = {
     {
       "id": "0fdf4a53173e91f6b621",
       "title": "大井町イルミネーション 2026",
-      "summary": "2026年10月31日(土)~2027年1月11日(月・祝) 17:00~23:00 開催場所 大井町駅前中央通り 交通アクセス JR・りんかい線・東急大井町線 大井町駅 徒歩1分 マップ イベントカレンダー一覧に戻る 周辺スポット スポット 泊まれるサウナ屋さん 品川サウナ 2025年4月6日 泊まれる、ととのう",
+      "summary": "2026年10月31日(土)~2027年1月11日(月・祝) 17:00~23:00 開催場所 大井町駅前中央通り 交通アクセス JR・りんかい線・東急大井町線 大井町駅 徒歩1分 マップ イベントカレンダー一覧に戻る 周辺スポット スポット 暖欒 大井町店 2026年11月26日 大井町のシーシャカフェ&バー 遊ぶ",
       "url": "https://shinagawa-kanko.or.jp/event/ooiillumi2026/",
       "sourceId": "kanko",
       "source": "しながわ観光協会",
       "category": "文化・観光・スポーツ",
       "dates": [
         "2026-10-31",
+        "2026-11-26",
         "2027-01-11"
       ],
       "startTime": "17:00",
@@ -4232,7 +4203,7 @@ window.SHINAGAWA_EVENTS = {
     {
       "id": "7fa1c23a6e1845a37603",
       "title": "第8回 品川国際映画祭 2026",
-      "summary": "2026年11月9日(月)~14日(土) 開催場所 品川インターシティ 東京都港区港南2-15-2 交通アクセス JR 品川駅 港南口 徒歩5分 料金 入場無料 URL マップ イベントカレンダー一覧に戻る 周辺スポット スポット SHINAGAWA",
+      "summary": "2026年11月9日(月)~14日(土) 開催場所 品川インターシティ 東京都港区港南2-15-2 交通アクセス JR 品川駅 港南口 徒歩5分 料金 入場無料 URL マップ イベントカレンダー一覧に戻る 周辺スポット スポット SKY ART J",
       "url": "https://shinagawa-kanko.or.jp/event/international-cinema-fes2026/",
       "sourceId": "kanko",
       "source": "しながわ観光協会",
@@ -4402,7 +4373,7 @@ window.SHINAGAWA_EVENTS = {
     {
       "id": "02cb779466e040ca1e46",
       "title": "【終了】立会川龍馬通り繁栄会「龍馬祭」",
-      "summary": "2026年11月14日(土) 11:00~16:00 開催場所 立会川駅周辺 交通アクセス 京急線 立会川駅 徒歩1分 URL マップ イベントカレンダー一覧に戻る 周辺スポット スポット プレミアム日本酒バー INANAKI(イナナキ)",
+      "summary": "2026年11月14日(土) 11:00~16:00 開催場所 立会川駅周辺 交通アクセス 京急線 立会川駅 徒歩1分 URL マップ イベントカレンダー一覧に戻る 周辺スポット スポット しながわ花海道 2018年3月9日 春は菜の花",
       "url": "https://shinagawa-kanko.or.jp/event/ryoumasai2026/",
       "sourceId": "kanko",
       "source": "しながわ観光協会",
@@ -5130,7 +5101,7 @@ window.SHINAGAWA_EVENTS = {
     {
       "id": "3bdf0afa6cf4dad8469c",
       "title": "【終了】小山八幡神社 「新嘗祭」・「ご飯に合うおかずフェス」",
-      "summary": "2026年11月22日(日) 開催場所 小山八幡神社 東京都品川区荏原7-5-14 交通アクセス 東急目黒線 西小山駅 徒歩7分 URL 備考 ※状況により内容が変更される場合があります。 マップ イベントカレンダー一覧に戻る 周辺スポット スポット 小山八幡神社",
+      "summary": "2026年11月22日(日) 開催場所 小山八幡神社 東京都品川区荏原7-5-14 交通アクセス 東急目黒線 西小山駅 徒歩7分 URL 備考 ※状況により内容が変更される場合があります。 マップ イベントカレンダー一覧に戻る 周辺スポット スポット バルピパル 2",
       "url": "https://shinagawa-kanko.or.jp/event/koyama-niname2026/",
       "sourceId": "kanko",
       "source": "しながわ観光協会",
@@ -5404,28 +5375,6 @@ window.SHINAGAWA_EVENTS = {
       "endDate": "2026-11-28"
     },
     {
-      "id": "98470598085b5ee83403",
-      "title": "立正大学「仏教オールスター寄席」",
-      "summary": "2026年11月28日（土）、立正大学ロータスホールにて、「仏教オールスター寄席」が開催されます。 仏教・和の伝統文化・エンタメなど、各界から6人のスーパースターがロータスホールに集います。学生の方から、お子様、ご年配の方まで、楽しめるイベントです。",
-      "url": "https://shinagawa-kanko.or.jp/event/ris-rakugo",
-      "sourceId": "news",
-      "source": "しながわ観光協会",
-      "category": "地域イベント",
-      "dates": [
-        "2026-11-28"
-      ],
-      "startTime": "",
-      "endTime": "",
-      "timeText": "",
-      "place": "",
-      "application": "",
-      "deadline": "",
-      "confidence": "estimated",
-      "newsId": "bb7f61734085de39d24b",
-      "startDate": "2026-11-28",
-      "endDate": "2026-11-28"
-    },
-    {
       "id": "49214523415862492a71",
       "title": "若者向け新イベント「出張版しなわかカフェ」",
       "summary": "「しなわかカフェ」は児童センターを中心に実施しているイベントですが、令和8年度からは、高校生や大学生世代の若者を対象として、「出張版しなわかカフェ」を新たに開催します。（年3回予定）心やからだ、性のことについて気軽に話し考え、自分自身をケアする方法を探したり、相談先につながるきっかけとなるよう、セルフケア体験会やワークショップを実施します。第2回の開催テーマは「カードゲームでゆるっと話す、恋とセルフケア」です。お一人でも、お友達と一緒でも、ぜひお気軽にご参加ください。",
@@ -5472,7 +5421,7 @@ window.SHINAGAWA_EVENTS = {
     {
       "id": "01f012ce60bdd775f861",
       "title": "【終了】第10回 大井蔵王権現神社「ごんげん市」",
-      "summary": "2026年11月29日(日) 12:00~18:00 開催場所 大井蔵王権現神社前 東京都品川区大井1-14-8 交通アクセス JR・東急大井町線・りんかい線 大井町駅西口 徒歩5分 マップ イベントカレンダー一覧に戻る 周辺スポット スポット SCHAFT(シャフト) 2023年7月7日 まろやかな口どけ、飽きのこ",
+      "summary": "2026年11月29日(日) 12:00~18:00 開催場所 大井蔵王権現神社前 東京都品川区大井1-14-8 交通アクセス JR・東急大井町線・りんかい線 大井町駅西口 徒歩5分 マップ イベントカレンダー一覧に戻る 周辺スポット スポット COFFEE & SWEETS AWAYA(アワヤ洋菓子店) 2022年",
       "url": "https://shinagawa-kanko.or.jp/event/gongenichi10/",
       "sourceId": "kanko",
       "source": "しながわ観光協会",
@@ -6267,6 +6216,35 @@ window.SHINAGAWA_EVENTS = {
       "endDate": "2026-12-11"
     },
     {
+      "id": "6a7f8aefcf74f2cb5ad6",
+      "title": "info＆cafe SQUARE「品川区を舞台にしたRoblox ゲーム体験会」",
+      "summary": "2026年12月12日(土)11:00~16:00の間、出入り自由 開催場所 info&cafe SQUARE(インフォアンドカフェスクエア) 東京都品川区荏原4-5-28 スクエア荏原1F 交通アクセス 東急目黒線 武蔵小山駅・東急池上線 戸越銀座駅、荏原中延駅 徒歩10分 都営浅草線 戸越駅 徒歩12分 料金 無",
+      "url": "https://shinagawa-kanko.or.jp/event/info%ef%bc%86cafe-square-roblox/",
+      "sourceId": "kanko",
+      "source": "しながわ観光協会",
+      "category": "文化・観光・スポーツ",
+      "dates": [
+        "2026-12-12"
+      ],
+      "startTime": "11:00",
+      "endTime": "16:00",
+      "timeText": "2026年12月12日(土)11:00~16:00の間、出入り自由 開催場所 info&cafe SQUARE(インフォアンドカフェスクエア) 東京都品川区荏原",
+      "place": "",
+      "application": "",
+      "deadline": "",
+      "confidence": "published",
+      "alsoSeenIn": [
+        {
+          "sourceId": "news",
+          "source": "しながわ観光協会",
+          "url": "https://shinagawa-kanko.or.jp/event/info%ef%bc%86cafe-square-roblox",
+          "title": "info＆cafe SQUARE「品川区を舞台にしたRoblox ゲーム体験会」"
+        }
+      ],
+      "startDate": "2026-12-12",
+      "endDate": "2026-12-12"
+    },
+    {
       "id": "d83813ddeb8726c161f5",
       "title": "「しながわ人権のひろば2026」 法律相談",
       "summary": "「しながわ人権のひろば2026」での女性弁護士による法律相談 午前の部 午前9時30分～正午 午後の部 午後1時30分～午後4時 プライバシーはかたく守ります。 相談の際は、お一人でご入室いただきます。（託児はありません）※相談員に弁護士業務等を依頼することはできません。また、弁護士の紹介もいたしません。",
@@ -6749,6 +6727,7 @@ window.SHINAGAWA_EVENTS = {
       "deadline": "2026-12-13",
       "periods": [],
       "confidence": "official",
+      "alsoSeenIn": [],
       "startDate": "2027-01-06",
       "endDate": "2027-01-06"
     },
