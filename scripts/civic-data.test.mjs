@@ -1191,13 +1191,75 @@ test("令和8年第2回定例会の表決25件を公式PDFの記号どおりに�
   assert.equal(votes["r08-2t:第83号議案"].type, "unanimous");
 });
 
+test("令和4年第2回定例会と第1回臨時会の31議案に正式会議録の経過を付ける", () => {
+  const { billDetails } = context.window.SHINAGAWA_CIVIC_SOURCES;
+  const rows = id => billDetails[id].timeline;
+  const reviews = id => Array.from(rows(id).filter(row => row.stage === "審査"),
+    row => new URL(row.url).searchParams.get("Id"));
+  const regular = civic.bills().filter(bill => bill.meetingId === "r04-2t");
+  const special = civic.bills().filter(bill => bill.meetingId === "r04-1r");
+  assert.equal(regular.length, 28);
+  assert.equal(special.length, 3);
+  for (const bill of [...regular, ...special]) {
+    const timeline = rows(bill.id);
+    const isSpecial = bill.meetingId === "r04-1r";
+    assert.equal(timeline[0].stage, "上程");
+    assert.equal(timeline.at(-1).stage, "表決");
+    assert.equal(timeline.at(-1).date, isSpecial ? "2022-05-27" : "2022-07-07");
+    assert.match(timeline.at(-1).url, isSpecial ? /Id=772#one$/ : /Id=634#one$/);
+  }
+  assert.deepEqual(reviews("r04-2t:第42号議案"), ["2932", "4352", "5070", "2238"]);
+  assert.match(rows("r04-2t:第62号議案")[0].label, /日程第22/);
+  assert.deepEqual(reviews("r04-2t:第62号議案"), ["4352"]);
+  assert.match(rows("r04-2t:第63号議案")[0].label, /日程第21/);
+  assert.deepEqual(reviews("r04-2t:第63号議案"), ["2236"]);
+  for (const number of [64, 65, 66, 67, 68]) {
+    const timeline = rows(`r04-2t:第${number}号議案`);
+    assert.equal(timeline.length, 2);
+    assert.match(timeline.at(-1).label, /区長推薦.*賛成/);
+  }
+  assert.match(rows("r04-2t:議員提出第2号議案")[0].label, /追加日程第6/);
+  assert.deepEqual(reviews("r04-1r:第39号議案"), ["2928", "3628", "5066", "2232"]);
+  assert.match(rows("r04-1r:第41号議案").at(-1).label, /起立多数.*同意/);
+});
+
+test("令和4年第3回定例会の令和3年度決算を5会計に分けて認定経過を収録する", () => {
+  const { billDetails } = context.window.SHINAGAWA_CIVIC_SOURCES;
+  const settlements = civic.bills().filter(bill => bill.meetingId === "r04-3t" && bill.result === "認定");
+  assert.equal(settlements.length, 5);
+  assert.equal(new Set(settlements.map(bill => bill.id)).size, 5);
+  assert.match(settlements[0].meeting.billsSection.lead, /39件/);
+  const expectations = [
+    ["一般会計", ["1516", "1518", "1520", "1522", "1524", "1526", "1528"], /一括採決.*起立多数/],
+    ["国民健康保険事業会計", ["1520", "1528"], /単独採決.*起立多数/],
+    ["後期高齢者医療特別会計", ["1520", "1528"], /一括採決.*起立多数/],
+    ["介護保険特別会計", ["1520", "1528"], /一括採決.*起立多数/],
+    ["災害復旧特別会計", ["1524", "1528"], /異議なし/]
+  ];
+  for (const [index, [account, reviewIds, voteLabel]] of expectations.entries()) {
+    const bill = settlements.find(item => item.title === `令和3年度品川区${account}歳入歳出決算`);
+    assert.ok(bill, account);
+    assert.equal(bill.number, "");
+    assert.ok(bill.tags.includes("決算"));
+    const timeline = billDetails[bill.id].timeline;
+    assert.equal(timeline[0].date, "2022-10-28");
+    assert.match(timeline[0].label, new RegExp(`日程第${34 + index}`));
+    assert.equal(timeline[1].label, "決算特別委員会へ付託");
+    assert.deepEqual(Array.from(timeline.filter(step => step.stage === "審査"),
+      step => new URL(step.url).searchParams.get("Id")), reviewIds);
+    assert.equal(timeline.at(-1).date, "2022-11-25");
+    assert.match(timeline.at(-1).label, voteLabel);
+    assert.match(timeline.at(-1).url, /Id=642#one$/);
+  }
+});
+
 test("令和4年第3・4回定例会の56議案は先行議決と年をまたぐ採決を区別する", () => {
   const { billDetails } = context.window.SHINAGAWA_CIVIC_SOURCES;
   const rows = id => billDetails[id].timeline;
   const reviews = id => Array.from(rows(id).filter(row => row.stage === "審査"),
     row => new URL(row.url).searchParams.get("Id"));
   const bills = civic.bills();
-  const third = bills.filter(bill => bill.meetingId === "r04-3t");
+  const third = bills.filter(bill => bill.meetingId === "r04-3t" && bill.number);
   const fourth = bills.filter(bill => bill.meetingId === "r04-4t");
   assert.equal(third.length, 34);
   assert.equal(fourth.length, 22);
