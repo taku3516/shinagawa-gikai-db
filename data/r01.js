@@ -2,13 +2,53 @@
 window.SHINAGAWA_DB = window.SHINAGAWA_DB || { site: null, years: {} };
 window.SHINAGAWA_DB.years["r01"] = {
   "id": "r01",
-  "label": "令和元年",
-  "updatedAt": "2026-07-15",
+  "label": "平成31年・令和元年",
+  "updatedAt": "2026-12-03",
   "yearSummary": {
-    "title": "令和元年（2019年）の流れ",
-    "text": "改元年（2019年5月〜）。第2回定例会以降の議案（議決結果つき）・請願陳情・一般質問を掲載しています（第1回定例会は平成31年のため対象外）。中継サイトの録画は保存期間終了のため掲載していません。正確な情報は必ず公式サイトを確認してください。"
+    "title": "平成31年・令和元年（2019年）の流れ",
+    "text": "平成31年第1回定例会から令和元年第4回定例会までの議案・議決結果を掲載しています。請願・陳情と質問の収録内容は会期ごとの詳細で確認できます。"
   },
   "meetings": [
+    {
+      "id": "r01-1t",
+      "monthLabel": "2月〜3月",
+      "name": "平成31年第1回定例会",
+      "type": "定例会",
+      "summary": "2019年2月20日から3月26日まで。公式の提出議案一覧と会議録をもとに、35議案の審議経過と議決結果を掲載しています。",
+      "links": [
+        {
+          "type": "official",
+          "label": "本会議資料を見る",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h31_01"
+        },
+        {
+          "type": "official",
+          "label": "提出議案・請願・陳情等を見る",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h31_01/h31_01t"
+        },
+        {
+          "type": "official",
+          "label": "代表質問・一般質問の発言事項を見る",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h31_01/h31_01t2"
+        },
+        {
+          "type": "minutes",
+          "label": "2月22日の本会議会議録を読む",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=534#one"
+        }
+      ],
+      "events": [],
+      "stats": [
+        {
+          "value": "33件",
+          "label": "区長提出議案"
+        },
+        {
+          "value": "2件",
+          "label": "議員提出議案"
+        }
+      ]
+    },
     {
       "id": "r01-1r",
       "monthLabel": "5月",

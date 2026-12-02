@@ -11,6 +11,7 @@ import importlib.util
 import sys
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
@@ -101,6 +102,34 @@ class MissingRowTagTest(unittest.TestCase):
         intact = TABLE.replace("</tr>\n<td class=\"gnum\">第72号", "</tr>\n<tr>\n<td class=\"gnum\">第72号")
         self.assertEqual(prepare_history.parse_proposals_and_petitions(intact, "u", "r04-3t")[0],
                          prepare_history.parse_proposals_and_petitions(TABLE, "u", "r04-3t")[0])
+
+
+@unittest.skipUnless(HAS_BS4, "beautifulsoup4 が無い環境では公式一覧の収集を試さない")
+class EraTransitionTest(unittest.TestCase):
+    def test_平成31年第1回定例会の議案を2019年の台帳に取り込む(self) -> None:
+        official_url = prepare_history.COUNCIL_BASE + "h31_01/h31_01t"
+        page = TABLE.replace("</div>", """
+        <table>
+        <thead><tr><th>付託委員会</th><th>請願・陳情件名</th><th>受理番号</th><th>結果</th></tr></thead>
+        <tbody><tr><td>厚生委員会</td><td>審査対象の請願</td><td>平成31年 請願第1号</td><td>採択</td></tr></tbody>
+        </table></div>""")
+        self.assertEqual(len(prepare_history.parse_proposals_and_petitions(page, official_url, "r01-1t")[1]), 1)
+
+        def fetch_only_first_session(urls: list[str], refresh: bool) -> tuple[str, str]:
+            if official_url in urls:
+                return page, official_url
+            raise OSError("検査対象外のページ")
+
+        with patch.object(prepare_history, "fetch_first", side_effect=fetch_only_first_session) as fetch, \
+             patch.object(prepare_history, "minutes_index", return_value={}):
+            payload, queue = prepare_history.prepare_year("r01")
+        self.assertNotIn([official_url + "2"], [call.args[0] for call in fetch.call_args_list])
+
+        self.assertEqual(len(payload["bills"]), 3)
+        self.assertEqual({bill["meetingId"] for bill in payload["bills"]}, {"r01-1t"})
+        self.assertEqual(payload["meetings"]["r01-1t"]["officialBillsUrl"], official_url)
+        self.assertEqual(payload["petitions"], [])
+        self.assertEqual(queue, [])
 
 
 if __name__ == "__main__":

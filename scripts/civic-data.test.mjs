@@ -1191,6 +1191,43 @@ test("令和8年第2回定例会の表決25件を公式PDFの記号どおりに�
   assert.equal(votes["r08-2t:第83号議案"].type, "unanimous");
 });
 
+test("平成31年第1回定例会の35議案を2019年に収録し審議経過を付ける", () => {
+  const { billDetails } = context.window.SHINAGAWA_CIVIC_SOURCES;
+  const rows = id => billDetails[id].timeline;
+  const documents = timeline => Array.from(timeline, row => new URL(row.url).searchParams.get("Id"));
+  const bills = civic.bills().filter(bill => bill.meetingId === "r01-1t");
+  const mayor = bills.filter(bill => bill.proposer === "区長提出");
+  const members = bills.filter(bill => bill.proposer === "議員提出");
+  assert.equal(bills.length, 35);
+  assert.deepEqual(Array.from(mayor, bill => Number(/第(\d+)号/.exec(bill.id)[1])).sort((a, b) => a - b),
+    Array.from({ length: 33 }, (_, i) => i + 1));
+  assert.deepEqual(Array.from(members, bill => bill.id), ["r01-1t:議員提出第1号議案", "r01-1t:議員提出第2号議案"]);
+  assert.equal(db.site.years.find(year => year.id === "r01").label, "平成31年・令和元年");
+  for (const bill of bills) {
+    assert.equal(bill.yearId, "r01");
+    assert.equal(bill.meeting.name, "平成31年第1回定例会");
+    assert.ok(bill.links.some(link => link.url.endsWith("/h31_01/h31_01t")));
+    assert.ok(bill.links.some(link => link.url.endsWith(".pdf")));
+    const timeline = rows(bill.id);
+    const early = /^r01-1t:第[1-4]号議案$/.test(bill.id);
+    assert.equal(timeline[0].stage, "上程");
+    assert.equal(timeline.at(-1).stage, "表決");
+    assert.equal(timeline.at(-1).date, early ? "2019-03-07" : "2019-03-26", bill.id);
+    assert.equal(documents(timeline.slice(-1))[0], early ? "536" : "538");
+  }
+  assert.deepEqual(documents(rows("r01-1t:第1号議案")), ["534", "534", "1090", "536"]);
+  assert.deepEqual(documents(rows("r01-1t:第5号議案")), ["534", "534", "1092", "1094", "1096", "1098", "1100", "1102", "1104", "538"]);
+  assert.match(rows("r01-1t:第6号議案").at(-1).label, /単独採決.*起立多数/);
+  assert.match(rows("r01-1t:第9号議案").at(-1).label, /異議なし/);
+  assert.match(rows("r01-1t:第30号議案")[0].label, /追加日程第1/);
+  assert.deepEqual(documents(rows("r01-1t:第31号議案")), ["534", "534", "3530", "538"]);
+  assert.match(rows("r01-1t:第32号議案").at(-1).label, /区長推薦のとおり賛成/);
+  assert.equal(members[0].result, "原案否決");
+  assert.match(rows(members[0].id).at(-1).label, /起立少数.*否決/);
+  assert.equal(members[1].result, "原案可決");
+  assert.match(rows(members[1].id).at(-1).label, /起立全員.*可決/);
+});
+
 test("令和2年前半の56議案に会議録の審議経過を付ける", () => {
   const { billDetails } = context.window.SHINAGAWA_CIVIC_SOURCES;
   const rows = id => billDetails[id]?.timeline;

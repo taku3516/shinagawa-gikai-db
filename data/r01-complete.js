@@ -6,6 +6,811 @@
 
   year.bills = [
   {
+    "meetingId": "r01-1t",
+    "number": "第１０号 議案",
+    "proposer": "区長提出",
+    "title": "第１０号 議案 品川区行政手続における特定の個人を識別するための番号の利用等に関する法律に基づく個人番号の利用および特定個人情報の提供に関する条例の一部を改正する条例",
+    "summary": "「行政手続における特定の個人を識別するための番号の利用等に関する法律」の改正および個人番号を利用する事務の終了に伴い、個人番号の利用範囲を改める。 施行期日 平成3 1年4月1日",
+    "tags": [
+      "条例議案"
+    ],
+    "result": "原案可決",
+    "links": [
+      {
+        "type": "official",
+        "label": "公式の議案一覧を見る",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h31_01/h31_01t"
+      },
+      {
+        "type": "official",
+        "label": "議案資料PDF",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/h31_10.pdf"
+      }
+    ]
+  },
+  {
+    "meetingId": "r01-1t",
+    "number": "第１１号 議案",
+    "proposer": "区長提出",
+    "title": "第１１号 議案 品川区職員定数条例の一部を改正する条例",
+    "summary": "児童相談所の開設準備および行財政の見直しに伴い、職員の定数上の措置を行う。 〔現 行〕 2,4 8 0人 〔改正後〕 2,4 8 9 人 (平成 3 2年3月3 1日までは、 7 0 人を限度として定数外とする。) 施行期日 平成3 1年4月1日",
+    "tags": [
+      "条例議案"
+    ],
+    "result": "原案可決",
+    "links": [
+      {
+        "type": "official",
+        "label": "公式の議案一覧を見る",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h31_01/h31_01t"
+      },
+      {
+        "type": "official",
+        "label": "議案資料PDF",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/h31_11.pdf"
+      }
+    ]
+  },
+  {
+    "meetingId": "r01-1t",
+    "number": "第１２号 議案",
+    "proposer": "区長提出",
+    "title": "第１２号 議案 職員の勤務時間、休日、休暇等に関する条例の一部を改正する条例",
+    "summary": "職員の超過勤務に関し上限時間等を定める。 その他 付則において「職員の給与に関する条例」の一部を改正する。 施行期日 平成31年4月1日",
+    "tags": [
+      "条例議案"
+    ],
+    "result": "原案可決",
+    "links": [
+      {
+        "type": "official",
+        "label": "公式の議案一覧を見る",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h31_01/h31_01t"
+      },
+      {
+        "type": "official",
+        "label": "議案資料PDF",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/h31_12.pdf"
+      }
+    ]
+  },
+  {
+    "meetingId": "r01-1t",
+    "number": "第１３号 議案",
+    "proposer": "区長提出",
+    "title": "第１３号 議案 公益的法人等への職員の派遣等に関する条例の一部を改正する条例",
+    "summary": "「公益的法人等への一般職の地方公務員の派遣等に関する法律」に基づき職員を派遣することができる団体を追加する。 〔追加する団体〕 ⑴公益社団法人品川区シルバー人材センター ⑵公益財団法人品川文化振興事業団 ⑶公益財団法人品川区国際友好協会 ⑷公益財団法人品川区スポーツ協会 ⑸社会福祉法人品川区社会福祉協議会 施行期日 平成31年4月1日",
+    "tags": [
+      "条例議案"
+    ],
+    "result": "原案可決",
+    "links": [
+      {
+        "type": "official",
+        "label": "公式の議案一覧を見る",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h31_01/h31_01t"
+      },
+      {
+        "type": "official",
+        "label": "議案資料PDF",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/h31_13.pdf"
+      }
+    ]
+  },
+  {
+    "meetingId": "r01-1t",
+    "number": "第１４号 議案",
+    "proposer": "区長提出",
+    "title": "第１４号 議案 品川区職員住宅資金融資あつ旋条例を廃止する条例",
+    "summary": "職員住宅資金融資あっ旋制度を廃止する。 施行期日 平成31年4月1日",
+    "tags": [
+      "条例議案"
+    ],
+    "result": "原案可決",
+    "links": [
+      {
+        "type": "official",
+        "label": "公式の議案一覧を見る",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h31_01/h31_01t"
+      },
+      {
+        "type": "official",
+        "label": "議案資料PDF",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/h31_14.pdf"
+      }
+    ]
+  },
+  {
+    "meetingId": "r01-1t",
+    "number": "第１５号 議案",
+    "proposer": "区長提出",
+    "title": "第１５号 議案 品川区子ども・子育て会議条例の一部を改正する条例",
+    "summary": "子ども・子育て会議の庶務を処理する課を変更する。 〔現行〕子ども未来部子ども育成課 〔改正後〕子ども未来部保育課 その他 付則において「品川区附属機関の構成員の報酬および費用弁償に関する条例」の一部を改正する。 施行期日 平成31年4月1日",
+    "tags": [
+      "条例議案"
+    ],
+    "result": "原案可決",
+    "links": [
+      {
+        "type": "official",
+        "label": "公式の議案一覧を見る",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h31_01/h31_01t"
+      },
+      {
+        "type": "official",
+        "label": "議案資料PDF",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/h31_15.pdf"
+      }
+    ]
+  },
+  {
+    "meetingId": "r01-1t",
+    "number": "第１６号 議案",
+    "proposer": "区長提出",
+    "title": "第１６号 議案 品川区女性福祉資金貸付条例を廃止する条例",
+    "summary": "女性福祉資金の貸付制度を廃止する。 施行期日 平成3 1年4月1日",
+    "tags": [
+      "条例議案"
+    ],
+    "result": "原案可決",
+    "links": [
+      {
+        "type": "official",
+        "label": "公式の議案一覧を見る",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h31_01/h31_01t"
+      },
+      {
+        "type": "official",
+        "label": "議案資料PDF",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/h31_16.pdf"
+      }
+    ]
+  },
+  {
+    "meetingId": "r01-1t",
+    "number": "第１７号 議案",
+    "proposer": "区長提出",
+    "title": "第１７号 議案 品川区児童育成手当条例の一部を改正する条例",
+    "summary": "所得税法が改正されたことに伴い、規定を整備する。 施行期日 公布の日",
+    "tags": [
+      "条例議案"
+    ],
+    "result": "原案可決",
+    "links": [
+      {
+        "type": "official",
+        "label": "公式の議案一覧を見る",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h31_01/h31_01t"
+      },
+      {
+        "type": "official",
+        "label": "議案資料PDF",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/h31_17.pdf"
+      }
+    ]
+  },
+  {
+    "meetingId": "r01-1t",
+    "number": "第１８号 議案",
+    "proposer": "区長提出",
+    "title": "第１８号 議案 品川区ひとり親家庭等の医療費の助成に関する条例の一部を改正する条例",
+    "summary": "所得税法が改正されたことに伴い、規定を整備する。 施行期日 公布の日",
+    "tags": [
+      "条例議案"
+    ],
+    "result": "原案可決",
+    "links": [
+      {
+        "type": "official",
+        "label": "公式の議案一覧を見る",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h31_01/h31_01t"
+      },
+      {
+        "type": "official",
+        "label": "議案資料PDF",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/h31_18.pdf"
+      }
+    ]
+  },
+  {
+    "meetingId": "r01-1t",
+    "number": "第１９号 議案",
+    "proposer": "区長提出",
+    "title": "第１９号 議案 品川区子どもの医療費の助成に関する条例の一部を改正する条例",
+    "summary": "子育て支援のさらなる充実を図るため、入院に係る医療費の助成対象の範囲を高校生まで拡大する。 施行期日 平成31年4月1日",
+    "tags": [
+      "条例議案"
+    ],
+    "result": "原案可決",
+    "links": [
+      {
+        "type": "official",
+        "label": "公式の議案一覧を見る",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h31_01/h31_01t"
+      },
+      {
+        "type": "official",
+        "label": "議案資料PDF",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/h31_19.pdf"
+      }
+    ]
+  },
+  {
+    "meetingId": "r01-1t",
+    "number": "第２０号 議案",
+    "proposer": "区長提出",
+    "title": "第２０号 議案 品川区立高齢者住宅条例の一部を改正する条例",
+    "summary": "バンブーガーデンの使用料を改める。 〔現 行〕月額 7 万 5,000円 〔改正後〕月額 7 万 2,000円 施行期日 平成3 1年8月1日",
+    "tags": [
+      "条例議案"
+    ],
+    "result": "原案可決",
+    "links": [
+      {
+        "type": "official",
+        "label": "公式の議案一覧を見る",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h31_01/h31_01t"
+      },
+      {
+        "type": "official",
+        "label": "議案資料PDF",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/h31_20.pdf"
+      }
+    ]
+  },
+  {
+    "meetingId": "r01-1t",
+    "number": "第２１号 議案",
+    "proposer": "区長提出",
+    "title": "第２１号 議案 品川区障害者福祉手当条例の一部を改正する条例",
+    "summary": "所得税法が改正されたことに伴い、規定を整備する。 施行期日 公布の日",
+    "tags": [
+      "条例議案"
+    ],
+    "result": "原案可決",
+    "links": [
+      {
+        "type": "official",
+        "label": "公式の議案一覧を見る",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h31_01/h31_01t"
+      },
+      {
+        "type": "official",
+        "label": "議案資料PDF",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/h31_21.pdf"
+      }
+    ]
+  },
+  {
+    "meetingId": "r01-1t",
+    "number": "第２２号 議案",
+    "proposer": "区長提出",
+    "title": "第２２号 議案 品川区手数料条例の一部を改正する条例",
+    "summary": "建築基準法が改正されたことに伴い、受益者負担の適正化を図るため、手数料を新設する。 〔手数料の額〕 ⑴用途地域における建築物の建築の特例許可に関する審査手数料 9 万 2,000円 ⑵建築物の用途を変更して一時的に興行場等として使用する場合の制限の緩和に係る許可に関する審査手数料 10万8,000円 など 施行期日 建築基準法の一部を改正する法律の施行の日またはこの条例の公布の日のいずれか遅い日",
+    "tags": [
+      "条例議案"
+    ],
+    "result": "原案可決",
+    "links": [
+      {
+        "type": "official",
+        "label": "公式の議案一覧を見る",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h31_01/h31_01t"
+      },
+      {
+        "type": "official",
+        "label": "議案資料PDF",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/h31_22.pdf"
+      }
+    ]
+  },
+  {
+    "meetingId": "r01-1t",
+    "number": "第２３号 議案",
+    "proposer": "区長提出",
+    "title": "第２３号 議案 品川区道路占用料等徴収条例の一部を改正する条例",
+    "summary": "道路占用料の額を改定するほか、新たな占用物件として地下に設ける食事施設等を加える。 施行期日 平成3 1年4月1日",
+    "tags": [
+      "条例議案"
+    ],
+    "result": "原案可決",
+    "links": [
+      {
+        "type": "official",
+        "label": "公式の議案一覧を見る",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h31_01/h31_01t"
+      },
+      {
+        "type": "official",
+        "label": "議案資料PDF",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/h31_23.pdf"
+      }
+    ]
+  },
+  {
+    "meetingId": "r01-1t",
+    "number": "第２４号 議案",
+    "proposer": "区長提出",
+    "title": "第２４号 議案 品川区法定外公共物管理条例の一部を改正する条例",
+    "summary": "法定外公共物の占用料の額を改定する。 施行期日 平成3 1年4月1日",
+    "tags": [
+      "条例議案"
+    ],
+    "result": "原案可決",
+    "links": [
+      {
+        "type": "official",
+        "label": "公式の議案一覧を見る",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h31_01/h31_01t"
+      },
+      {
+        "type": "official",
+        "label": "議案資料PDF",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/h31_24.pdf"
+      }
+    ]
+  },
+  {
+    "meetingId": "r01-1t",
+    "number": "第２５号 議案",
+    "proposer": "区長提出",
+    "title": "第２５号 議案 品川区立公園条例の一部を改正する条例",
+    "summary": "区立公園の占用料の限度額を改定するほか、公園施設の建築面積の基準を見直す。 施行期日 平成3 1年4月1日",
+    "tags": [
+      "条例議案"
+    ],
+    "result": "原案可決",
+    "links": [
+      {
+        "type": "official",
+        "label": "公式の議案一覧を見る",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h31_01/h31_01t"
+      },
+      {
+        "type": "official",
+        "label": "議案資料PDF",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/h31_25.pdf"
+      }
+    ]
+  },
+  {
+    "meetingId": "r01-1t",
+    "number": "第２６号 議案",
+    "proposer": "区長提出",
+    "title": "第２６号 議案 品川区立学校の学校医、学校歯科医および学校薬剤師の公務災害補償に関する条例の一部を改正する条例",
+    "summary": "「都立学校の学校医、学校歯科医及び学校薬剤師の公務災害補償に関する条例」が改正されたことを踏まえ、補償基礎額を改める。 施行期日 平成31年4月1日",
+    "tags": [
+      "条例議案"
+    ],
+    "result": "原案可決",
+    "links": [
+      {
+        "type": "official",
+        "label": "公式の議案一覧を見る",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h31_01/h31_01t"
+      },
+      {
+        "type": "official",
+        "label": "議案資料PDF",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/h31_26.pdf"
+      }
+    ]
+  },
+  {
+    "meetingId": "r01-1t",
+    "number": "第２７号 議案",
+    "proposer": "区長提出",
+    "title": "第２７号 議案 幼稚園教育職員の勤務時間、休日、休暇等に関する条例の一部を改正する条例",
+    "summary": "幼稚園教育職員の超過勤務に関し上限時間等を定める。 その他 付則において「幼稚園教育職員の給与に関する条例」の一部を改正する。 施行期日 平成31年4月1日",
+    "tags": [
+      "条例議案"
+    ],
+    "result": "原案可決",
+    "links": [
+      {
+        "type": "official",
+        "label": "公式の議案一覧を見る",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h31_01/h31_01t"
+      },
+      {
+        "type": "official",
+        "label": "議案資料PDF",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/h31_27.pdf"
+      }
+    ]
+  },
+  {
+    "meetingId": "r01-1t",
+    "number": "第２８号 議案",
+    "proposer": "区長提出",
+    "title": "第２８号 議案 学校教育職員の勤務時間、休日、休暇等に関する条例の一部を改正する条例",
+    "summary": "学校教育職員の超過勤務に関し上限時間等を定める。 その他 付則において「学校教育職員の給与等に関する特別措置に関する条例」の一部を改正する。 施行期日 平成31年4月1日",
+    "tags": [
+      "条例議案"
+    ],
+    "result": "原案可決",
+    "links": [
+      {
+        "type": "official",
+        "label": "公式の議案一覧を見る",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h31_01/h31_01t"
+      },
+      {
+        "type": "official",
+        "label": "議案資料PDF",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/h31_28.pdf"
+      }
+    ]
+  },
+  {
+    "meetingId": "r01-1t",
+    "number": "第２９号 議案",
+    "proposer": "区長提出",
+    "title": "第２９号 議案 学校教育職員の給与に関する条例の一部を改正する条例",
+    "summary": "特別区人事委員会勧告を踏まえ、学校教育職員の給与を改定する。 施行期日 平成31年4月1日",
+    "tags": [
+      "条例議案"
+    ],
+    "result": "原案可決",
+    "links": [
+      {
+        "type": "official",
+        "label": "公式の議案一覧を見る",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h31_01/h31_01t"
+      },
+      {
+        "type": "official",
+        "label": "議案資料PDF",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/h31_29.pdf"
+      }
+    ]
+  },
+  {
+    "meetingId": "r01-1t",
+    "number": "第３０号 議案",
+    "proposer": "区長提出",
+    "title": "第３０号 議案 品川区国民健康保険条例の一部を改正する条例",
+    "summary": "国民健康保険条例に所要の改正を行う。 (1)国民健康保険の基礎賦課額および後期高齢者支援金等賦課額の保険料率等について改める。 〔基礎賦課額〕 現 行 所得割 １００分の７．３２ 均等割 ３万９，０００円 賦課限度額 ５８万０，０００円 改正後 所得割 １００分の７．２５ 均等割 ３万９，９００円 賦課限度額 ６１万０，０００円 〔後期高齢者支援金等賦課額〕 現 行 所得割 １００分の２．２２ 均等割 １万２，０００円 改正後 所得割 １００分の２．２４ 均等割 １万２，３００円 (2) 低所得者の保険料軽減に係る所得基準額を引き上げる。 施行期日 平成３１年４月１日",
+    "tags": [
+      "条例議案"
+    ],
+    "result": "原案可決",
+    "links": [
+      {
+        "type": "official",
+        "label": "公式の議案一覧を見る",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h31_01/h31_01t"
+      },
+      {
+        "type": "official",
+        "label": "議案資料PDF",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/h31_30.pdf"
+      }
+    ]
+  },
+  {
+    "meetingId": "r01-1t",
+    "number": "第３１号 議案",
+    "proposer": "区長提出",
+    "title": "第３１号 議案 指定管理者の指定について",
+    "summary": "公の施設の管理を行わせるため、指定管理者を指定する。 施設の名称 品川区立障害児者総合支援施設 指定管理者 社会福祉法人ゆうゆう 社会福祉法人グロー 社会福祉法人愛成会 指定期間 平成３１年１０月１日～平成３４年９月３０日",
+    "tags": [
+      "事件議案"
+    ],
+    "result": "原案可決",
+    "links": [
+      {
+        "type": "official",
+        "label": "公式の議案一覧を見る",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h31_01/h31_01t"
+      },
+      {
+        "type": "official",
+        "label": "議案資料PDF",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/h31_31.pdf"
+      }
+    ]
+  },
+  {
+    "meetingId": "r01-1t",
+    "number": "第１号 議案",
+    "proposer": "区長提出",
+    "title": "第１号 議案 平成３０年度品川区一般会計補正予算",
+    "summary": "⑴歳入歳出予算補正額 １，０２１，９８１千円追加 (補正後の歳入歳出予算額 １７５，９９２，７８９千円) ⑵債務負担行為補正件数 追加 10件 変更 4件",
+    "tags": [
+      "予算議案"
+    ],
+    "result": "原案可決",
+    "links": [
+      {
+        "type": "official",
+        "label": "公式の議案一覧を見る",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h31_01/h31_01t"
+      },
+      {
+        "type": "official",
+        "label": "議案資料PDF",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/h31_0104.pdf"
+      }
+    ]
+  },
+  {
+    "meetingId": "r01-1t",
+    "number": "第２号 議案",
+    "proposer": "区長提出",
+    "title": "第２号 議案 平成３０年度品川区国民健康保険事業会計補正予算",
+    "summary": "⑴ 歳入歳出予算補正額 ７８，１０２千円追加 （補正後の歳入歳出予算額 ３８，０４０，８７５千円）",
+    "tags": [
+      "予算議案"
+    ],
+    "result": "原案可決",
+    "links": [
+      {
+        "type": "official",
+        "label": "公式の議案一覧を見る",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h31_01/h31_01t"
+      },
+      {
+        "type": "official",
+        "label": "議案資料PDF",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/h31_0104.pdf"
+      }
+    ]
+  },
+  {
+    "meetingId": "r01-1t",
+    "number": "第３号 議案",
+    "proposer": "区長提出",
+    "title": "第３号 議案 平成３０年度品川区後期高齢者医療特別会計補正予算",
+    "summary": "⑴ 歳入歳出予算補正額 ２４，７９３千円減額 （補正後の歳入歳出予算額 ８，３１６，４７１千円）",
+    "tags": [
+      "予算議案"
+    ],
+    "result": "原案可決",
+    "links": [
+      {
+        "type": "official",
+        "label": "公式の議案一覧を見る",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h31_01/h31_01t"
+      },
+      {
+        "type": "official",
+        "label": "議案資料PDF",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/h31_0104.pdf"
+      }
+    ]
+  },
+  {
+    "meetingId": "r01-1t",
+    "number": "第４号 議案",
+    "proposer": "区長提出",
+    "title": "第４号 議案 平成３０年度品川区介護保険特別会計補正予算",
+    "summary": "⑴ 歳入歳出予算補正額 ８００，０１０千円追加 （補正後の歳入歳出予算額 ２５，２７５，７５９千円）",
+    "tags": [
+      "予算議案"
+    ],
+    "result": "原案可決",
+    "links": [
+      {
+        "type": "official",
+        "label": "公式の議案一覧を見る",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h31_01/h31_01t"
+      },
+      {
+        "type": "official",
+        "label": "議案資料PDF",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/h31_0104.pdf"
+      }
+    ]
+  },
+  {
+    "meetingId": "r01-1t",
+    "number": "第５号 議案",
+    "proposer": "区長提出",
+    "title": "第５号 議案 平成３１年度品川区一般会計予算",
+    "summary": "⑴ 歳入歳出予算額 １８７，７５４，０００千円 ⑵ 債務負担行為 ３６件 ⑶ 一時借入金 最高額 ５０億円",
+    "tags": [
+      "予算議案"
+    ],
+    "result": "原案可決",
+    "links": [
+      {
+        "type": "official",
+        "label": "公式の議案一覧を見る",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h31_01/h31_01t"
+      },
+      {
+        "type": "official",
+        "label": "議案資料PDF",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/h31_0509.pdf"
+      }
+    ]
+  },
+  {
+    "meetingId": "r01-1t",
+    "number": "第６号 議案",
+    "proposer": "区長提出",
+    "title": "第６号 議案 平成３１年度品川区国民健康保険事業会計予算",
+    "summary": "⑴ 歳入歳出予算額 ３６，４１７，８１５千円",
+    "tags": [
+      "予算議案"
+    ],
+    "result": "原案可決",
+    "links": [
+      {
+        "type": "official",
+        "label": "公式の議案一覧を見る",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h31_01/h31_01t"
+      },
+      {
+        "type": "official",
+        "label": "議案資料PDF",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/h31_0509.pdf"
+      }
+    ]
+  },
+  {
+    "meetingId": "r01-1t",
+    "number": "第７号 議案",
+    "proposer": "区長提出",
+    "title": "第７号 議案 平成３１年度品川区後期高齢者医療特別会計予算",
+    "summary": "⑴ 歳入歳出予算額 ８，６４６，８６５千円",
+    "tags": [
+      "予算議案"
+    ],
+    "result": "原案可決",
+    "links": [
+      {
+        "type": "official",
+        "label": "公式の議案一覧を見る",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h31_01/h31_01t"
+      },
+      {
+        "type": "official",
+        "label": "議案資料PDF",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/h31_0509.pdf"
+      }
+    ]
+  },
+  {
+    "meetingId": "r01-1t",
+    "number": "第８号 議案",
+    "proposer": "区長提出",
+    "title": "第８号 議案 平成３１年度品川区介護保険特別会計予算",
+    "summary": "⑴ 歳入歳出予算額 ２５，４９２，５０８千円",
+    "tags": [
+      "予算議案"
+    ],
+    "result": "原案可決",
+    "links": [
+      {
+        "type": "official",
+        "label": "公式の議案一覧を見る",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h31_01/h31_01t"
+      },
+      {
+        "type": "official",
+        "label": "議案資料PDF",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/h31_0509.pdf"
+      }
+    ]
+  },
+  {
+    "meetingId": "r01-1t",
+    "number": "第９号 議案",
+    "proposer": "区長提出",
+    "title": "第９号 議案 平成３１年度品川区災害復旧特別会計予算",
+    "summary": "⑴ 歳入歳出予算額 １，５００，０００千円",
+    "tags": [
+      "予算議案"
+    ],
+    "result": "原案可決",
+    "links": [
+      {
+        "type": "official",
+        "label": "公式の議案一覧を見る",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h31_01/h31_01t"
+      },
+      {
+        "type": "official",
+        "label": "議案資料PDF",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/h31_0509.pdf"
+      }
+    ]
+  },
+  {
+    "meetingId": "r01-1t",
+    "number": "第３２号 議案",
+    "proposer": "区長提出",
+    "title": "第３２号 議案 人権擁護委員の推薦につき意見を求めることについて",
+    "summary": "人権擁護委員法第６条第３項の規定に基づき、後藤 基氏を人権擁護委員に推薦することに同意した。",
+    "tags": [
+      "その他の議案"
+    ],
+    "result": "原案可決",
+    "links": [
+      {
+        "type": "official",
+        "label": "公式の議案一覧を見る",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h31_01/h31_01t"
+      },
+      {
+        "type": "official",
+        "label": "議案資料PDF",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/h31_32.pdf"
+      }
+    ]
+  },
+  {
+    "meetingId": "r01-1t",
+    "number": "第３３号 議案",
+    "proposer": "区長提出",
+    "title": "第３３号 議案 人権擁護委員の推薦につき意見を求めることについて",
+    "summary": "人権擁護委員法第６条第３項の規定に基づき、長谷川 一也氏を人権擁護委員に推薦することに同意した。",
+    "tags": [
+      "その他の議案"
+    ],
+    "result": "原案可決",
+    "links": [
+      {
+        "type": "official",
+        "label": "公式の議案一覧を見る",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h31_01/h31_01t"
+      },
+      {
+        "type": "official",
+        "label": "議案資料PDF",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/h31_33.pdf"
+      }
+    ]
+  },
+  {
+    "meetingId": "r01-1t",
+    "number": "議員提出 第１号 議案",
+    "proposer": "議員提出",
+    "title": "議員提出 第１号 議案 品川上空を飛行する羽田新飛行ルート計画に反対する決議",
+    "summary": "議員提出の意見書・決議です。",
+    "tags": [
+      "◯議員提案"
+    ],
+    "result": "原案否決",
+    "links": [
+      {
+        "type": "official",
+        "label": "公式の議案一覧を見る",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h31_01/h31_01t"
+      },
+      {
+        "type": "official",
+        "label": "議案資料PDF",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/h31_032601.pdf"
+      }
+    ]
+  },
+  {
+    "meetingId": "r01-1t",
+    "number": "議員提出 第２号 議案",
+    "proposer": "議員提出",
+    "title": "議員提出 第２号 議案 品川上空を飛行する羽田新飛行ルート計画に関する決議",
+    "summary": "議員提出の意見書・決議です。",
+    "tags": [
+      "◯議員提案"
+    ],
+    "result": "原案可決",
+    "links": [
+      {
+        "type": "official",
+        "label": "公式の議案一覧を見る",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h31_01/h31_01t"
+      },
+      {
+        "type": "official",
+        "label": "議案資料PDF",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/h31_032602.pdf"
+      }
+    ]
+  },
+  {
     "meetingId": "r01-2t",
     "number": "第３７号 議案",
     "proposer": "区長提出",
@@ -4166,5 +4971,5 @@
       lead: `公式掲載の${meetingQuestions.length}名・${topicCount}項目を省略せず掲載し、正式会議録から質問と答弁の要点をまとめています。`
     };
   }
-  year.updatedAt = "2026-07-20";
+  year.updatedAt = "2026-12-03";
 })();
