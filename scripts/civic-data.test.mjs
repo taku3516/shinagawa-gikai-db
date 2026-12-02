@@ -1191,6 +1191,22 @@ test("令和8年第2回定例会の表決25件を公式PDFの記号どおりに�
   assert.equal(votes["r08-2t:第83号議案"].type, "unanimous");
 });
 
+test("令和6年第4回定例会の21議案は採決日と補正予算の審査を区別する", () => {
+  const { billDetails } = context.window.SHINAGAWA_CIVIC_SOURCES;
+  const bills = civic.bills().filter(bill => bill.meetingId === "r06-4t");
+  assert.equal(bills.length, 21);
+  for (const bill of bills) {
+    const timeline = billDetails[bill.id].timeline;
+    assert.equal(timeline[0].stage, "上程");
+    assert.equal(timeline.at(-1).stage, "表決");
+    assert.equal(timeline.at(-1).date, Number(bill.number.match(/\d+/)[0]) >= 100 ? "2024-11-28" : "2024-12-05");
+  }
+  const budget = bills.find(bill => bill.id === "r06-4t:第87号議案");
+  assert.equal(budget.result, "原案可決");
+  assert.match(budget.summary, /５５，７０７千円/);
+  assert.deepEqual(Array.from(billDetails[budget.id].timeline.filter(step => step.stage === "審査"), row => new URL(row.url).searchParams.get("Id")), ["6907", "6905", "6923"]);
+});
+
 test("令和7年第1回定例会の69議案に審議経過がある", () => {
   const { billDetails } = context.window.SHINAGAWA_CIVIC_SOURCES;
   const bills = civic.bills().filter(bill => bill.meetingId === "r07-1t");
