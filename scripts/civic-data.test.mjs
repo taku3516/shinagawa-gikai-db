@@ -386,6 +386,28 @@ test("令和8年の税軽減に関する意見書を会議録に明記された�
   }
 });
 
+test("平成25年秋冬31案件は施設別の指定管理、決算認定、議決不要を区別する", () => {
+  const { billDetails } = context.window.SHINAGAWA_CIVIC_SOURCES;
+  const bills = civic.bills().filter(bill => ["h25-3t", "h25-4t"].includes(bill.meetingId));
+  assert.equal(bills.length, 31);
+  for (const bill of bills) {
+    const timeline = billDetails[bill.id]?.timeline;
+    assert.ok(timeline?.length, bill.id);
+    assert.equal(timeline[0].stage, "上程", bill.id);
+    assert.ok(timeline.every((step, i) => !i || timeline[i - 1].date <= step.date), bill.id);
+    assert.equal(timeline.at(-1).stage, bill.result === "議決不要" ? "議事処理" : "表決", bill.id);
+  }
+  const rows = id => billDetails[id].timeline;
+  assert.match(rows("h25-4t:record-1pxoopy")[0].label, /第72号議案/);
+  assert.match(rows("h25-4t:record-1pxoopy")[2].url, /Id=4808#one$/);
+  assert.match(rows("h25-4t:record-1btuoxk")[0].label, /第74号議案/);
+  assert.match(rows("h25-4t:record-1btuoxk")[2].url, /Id=3372#one$/);
+  assert.match(rows("h25-4t:record-tr8mfr").at(-1).label, /一事不再議.*議決不要/);
+  assert.match(rows("h25-3t:fy2012-general").at(-1).label, /一括.*起立多数.*認定/);
+  assert.equal(bills.filter(bill => bill.result === "認定").length, 4);
+  assert.equal(bills.find(bill => bill.id === "h25-4t:record-1nr83hi").result, "推薦に賛成");
+});
+
 test("平成26年秋冬49案件は会期内の異なる採決日と決算認定を区別する", () => {
   const { billDetails } = context.window.SHINAGAWA_CIVIC_SOURCES;
   const bills = civic.bills().filter(bill => ["h26-3t", "h26-4t"].includes(bill.meetingId));
