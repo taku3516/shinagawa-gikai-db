@@ -409,6 +409,10 @@ window.SHINAGAWA_CIVIC_SOURCES = {
   };
 
   const historicalSessions = {
+    "h17-1t": { introduced: ["2005-02-24", 112], reviewed: "2005-02-28", voted: ["2005-03-29", 116] },
+    "h17-2t": { introduced: ["2005-06-23", 120], reviewed: "2005-07-04", voted: ["2005-07-14", 122] },
+    "h17-3t": { introduced: ["2005-09-22", 126], reviewed: "2005-09-26", voted: ["2005-10-21", 130] },
+    "h17-4t": { introduced: ["2005-11-25", 134], reviewed: "2005-11-28", voted: ["2005-12-08", 136] },
     "h18-1t": { introduced: ["2006-02-24", 142], reviewed: "2006-02-27", voted: ["2006-03-28", 146] },
     "h18-2t": { introduced: ["2006-06-23", 150], reviewed: "2006-06-26", voted: ["2006-07-07", 154] },
     "h18-3t": { introduced: ["2006-09-22", 158], reviewed: "2006-09-25", voted: ["2006-10-27", 164] },
@@ -440,6 +444,46 @@ window.SHINAGAWA_CIVIC_SOURCES = {
   };
   // 議事日程と委員長報告で旧来の詳細IDを照合し、本会議の採決方法を記録する。
   const historicalRegularBills = [
+    ["h17-1t", "総務委員会", 1676, [
+      [10, "atf9cv"], [11, "eqmzzj"], [12, "19gqls6"], [13, "a3wxeh"], [14, "fjmi08"],
+      [24, "jch7l3"], [25, "1rvp65n"], [26, "lejedb"]
+    ], [10, 12, 24]],
+    ["h17-1t", "区民委員会", 2416, [[15, "jduhb4"], [16, "5heetc"], [17, "gmiyxv"], [18, "1t2hstj"], [22, "1efxycc"]], [18]],
+    ["h17-1t", "厚生委員会", 3102, [[19, "krka1i"], [20, "wu8vet"], [21, "f3h1g6"]], [20]],
+    ["h17-1t", "建設委員会", 3808, [[23, "gsqxmb"]], []],
+    ["h17-1t", "自治制度特別委員会", 5562, [[27, "1uxh0b1"], [28, "nxhd8e"], [29, "6u3j62"]], [], { reviewed: "2005-03-02" }],
+    ["h17-2t", "総務委員会", 1688, [
+      [40, "fpgqe0"], [41, "1mw9htg"], [42, "10l02rf"], [43, "1avb9q9"], [44, "14ig8sf"],
+      [45, "gd0rdm"], [46, "17tsonj"], [47, "n83hcs"], [48, "1nwtgcn"], [49, "to3z60"],
+      [50, "1thp5km"]
+    ], [41, 42, 43, 44, 45]],
+    ["h17-2t", "区民委員会", 2428, [[33, "16ld0pz"], [37, "920txi"], [38, "14n97nu"]], [33]],
+    ["h17-2t", "厚生委員会", 3114, [[34, "1kd6p2v"], [35, "wtgcck"], [36, "3qt1s9"]], []],
+    ["h17-2t", "建設委員会", 3820, [[39, "ei2a3h"]], [39]],
+    ["h17-3t", "総務委員会", 1696, [[72, "1vwvaxy"], [73, "1jrmod9"], [74, "x6wpej"], [75, "1p61twp"]], []],
+    ["h17-3t", "区民委員会", 2436, [[54, "1t0560u"], [55, "1mnk32b"], [56, "1qm92xw"]], [54]],
+    ["h17-3t", "厚生委員会", 3122, [
+      [57, "1mbcwkh"], [58, "nlm9nb"], [60, "ih8vlh"], [61, "12yom70"], [62, "3x1olk"],
+      [63, "rwk287"], [64, "173ji1c"]
+    ], []],
+    ["h17-3t", "厚生委員会", 3122, [[59, "1v9bcu4"]], [59], { voted: ["2005-09-27", 128] }],
+    ["h17-3t", "建設委員会", 3828, [[65, "gkb7i8"], [66, "kr9pms"], [67, "15yr0j5"], [68, "h4y2g9"]], [66, 67, 68]],
+    ["h17-3t", "文教委員会", 4548, [[69, "8vjvu3"], [70, "1sxmzj"], [71, "tpe6s3"]], [69]],
+    ["h17-4t", "総務委員会", 1702, [[77, "1swdgbi"], [78, "1ptwc2q"], [84, "16obveq"]], []],
+    ["h17-4t", "区民委員会", 2442, [[79, "bl845a"], [85, "7ryk32"]], [85]],
+    ["h17-4t", "厚生委員会", 3128, [
+      [80, "1ajzc2q"], [83, "1ib4l3w"], [86, "1ukq8yr"], [87, "fw8iea"], [88, "duowew"],
+      [89, "mchlsq"], [90, "ij1n57"], [91, "1jqcpsk"], [92, "ck1xab"], [93, "kw5cpi"],
+      [94, "bodpba"], [95, "12v65zz"], [96, "1t60khe"], [97, "1xaex9n"], [98, "cgac58"],
+      [99, "1ap2smu"], [100, "1trvtdo"]
+    ], [83]],
+    ["h17-4t", "建設委員会", 3836, [
+      [81, "18utok6"], [82, "1kfdpet"], [101, "gqx9mc"], [102, "qkj5n1"], [103, "1vs2t8z"],
+      [104, "eqzv0x"]
+    ], [101, 102, 103, 104]],
+    ["h17-4t", "文教委員会", 4554, [[105, "nurjwb"]], []],
+    ["h17-4t", "総務委員会", 1706, [[106, "i2fphp"]], [], { introduced: ["2005-12-08", 136], reviewed: "2005-12-08" }],
+    ["h17-4t", "文教委員会", 4558, [[107, "i3w7m5"]], [], { introduced: ["2005-12-08", 136], reviewed: "2005-12-08" }],
     ["h18-1t", "総務委員会", 1712, [
       [9, "jntc29"], [10, "ztqatf"], [11, "m6pqhm"], [12, "1ujpl1a"], [13, "fy1hk8"],
       [14, "1m4aq3c"], [15, "1gns5zr"], [16, "1ushej8"], [17, "zsj4xm"], [18, "1p92zgs"],
@@ -647,6 +691,70 @@ window.SHINAGAWA_CIVIC_SOURCES = {
     }
   }
 
+  const h17BudgetReviews = [
+    ["2005-03-08", 840, "歳入・議会費・公債費・予備費など"],
+    ["2005-03-10", 842, "総務費"],
+    ["2005-03-11", 844, "民生費"],
+    ["2005-03-14", 846, "衛生費・産業経済費"],
+    ["2005-03-15", 848, "土木費"],
+    ["2005-03-16", 850, "教育費"]
+  ];
+  const h17BudgetKeys = ["1u3e01d", "zi12t3", "b5u86y", "171opno", "1hfsy2w", "17cbeei", "qnv6s", "ixy4vn", "5jwd4x"];
+  for (const [index, key] of h17BudgetKeys.entries()) {
+    const number = index + 1;
+    const supplemental = number <= 4;
+    const scopedReviews = number === 5 ? h17BudgetReviews : [
+      number === 9 ? ["2005-03-10", 842, "当該会計の歳入・歳出"] : ["2005-03-11", 844, "当該会計の歳入・歳出"]
+    ];
+    const reviews = supplemental
+      ? [{ stage: "審査", date: "2005-03-07", label: "予算特別委員会で補正予算を審査・採決", url: minutesUrl(838) }]
+      : [
+        ...scopedReviews.map(([date, id, subject]) => ({
+          stage: "審査", date, label: `予算特別委員会で${subject}を審査`, url: minutesUrl(id)
+        })),
+        { stage: "審査", date: "2005-03-22", url: minutesUrl(852),
+          label: number === 5 ? "予算特別委員会で総括質疑後に修正案を起立少数で否決し、原案を含む3件を一括採決" :
+            [7, 9].includes(number) ? "予算特別委員会で総括質疑後に2件を一括採決" : "予算特別委員会で総括質疑後に3件を一括採決" }
+      ];
+    const method = supplemental || [7, 9].includes(number) ? "異議なし" : "起立多数";
+    civic.billDetails[`h17-1t:record-${key}`] = {
+      timeline: [
+        { stage: "上程", date: "2005-02-24", label: `本会議で第${number}号議案を上程`, url: minutesUrl(112) },
+        { stage: "委員会付託", date: "2005-02-24", label: "予算特別委員会を設置し審査を付託", url: minutesUrl(112) },
+        ...reviews,
+        { stage: "表決", date: supplemental ? "2005-03-10" : "2005-03-29",
+          label: `本会議で${method}により原案可決`, url: minutesUrl(supplemental ? 114 : 116) }
+      ]
+    };
+  }
+
+  const h17SettlementReviews = [
+    ["2005-10-03", 1244, "歳入全般・議会費など"],
+    ["2005-10-04", 1246, "総務費"],
+    ["2005-10-05", 1248, "民生費"],
+    ["2005-10-11", 1250, "衛生費・産業経済費"],
+    ["2005-10-12", 1252, "土木費"],
+    ["2005-10-13", 1254, "教育費"]
+  ];
+  for (const account of ["general", "national-health", "old-age-medical", "long-term-care", "land"]) {
+    const reviews = account === "general" ? h17SettlementReviews : [
+      account === "land" ? ["2005-10-04", 1246, "当該会計の歳入・歳出"] : ["2005-10-05", 1248, "当該会計の歳入・歳出"]
+    ];
+    const group = account === "old-age-medical" || account === "land"
+      ? "2会計を一括採決し、異議なしで" : "3会計を一括採決し、起立多数で";
+    civic.billDetails[`h17-3t:fy2004-${account}`] = {
+      timeline: [
+        { stage: "上程", date: "2005-09-22", label: "本会議で5会計の決算を一括上程", url: minutesUrl(126) },
+        { stage: "委員会付託", date: "2005-09-22", label: "決算特別委員会を設置し審査を付託", url: minutesUrl(126) },
+        ...reviews.map(([date, id, subject]) => ({
+          stage: "審査", date, label: `決算特別委員会で${subject}を審査`, url: minutesUrl(id)
+        })),
+        { stage: "審査", date: "2005-10-17", label: `決算特別委員会で総括質疑後に${group}認定すべきものと決定`, url: minutesUrl(1256) },
+        { stage: "表決", date: "2005-10-21", label: `本会議で${group}認定`, url: minutesUrl(130) }
+      ]
+    };
+  }
+
   const h18BudgetReviews = [
     ["2006-03-07", 858, "歳入・議会費・公債費・予備費など"],
     ["2006-03-09", 860, "総務費"],
@@ -755,6 +863,9 @@ window.SHINAGAWA_CIVIC_SOURCES = {
   };
 
   for (const [meeting, key, item, method, result, earlyVote] of [
+    ["h17-1t", "1sg1b7e", "第30号議案を", "起立多数", "原案に同意"],
+    ["h17-2t", "d69ixy", "第51号議案を", "起立多数", "原案に同意"],
+    ["h17-3t", "3g6fad", "第76号議案を", "異議なし", "区長推薦のとおり賛成と決定"],
     ["h18-1t", "jfvf4m", "第42号議案を", "異議なし", "原案に同意"],
     ["h18-2t", "1x72r5p", "議員提出第3号議案を", "起立多数", "原案可決"],
     ["h18-3t", "13dy0vg", "第72号議案を", "異議なし", "原案に同意"],
@@ -1187,6 +1298,8 @@ window.SHINAGAWA_CIVIC_SOURCES = {
   }
 
   for (const [meeting, key, number, committees, overallDate, overallId, method, earlyVote] of [
+    ["h17-3t", "10ww0gd", 52, [["厚生", 3122], ["文教", 4548]], "2005-09-27", 1698, "異議なし"],
+    ["h17-3t", "1oibqvp", 53, [["厚生", 3122]], "2005-09-27", 1698, "起立多数"],
     ["h18-3t", "1peiopm", 63, [["区民", 2468], ["厚生", 3156], ["建設", 3860], ["文教", 4582]], "2006-09-26", 1732, "起立多数"],
     ["h18-3t", "ej2yc8", 64, [["区民", 2468]], "2006-09-26", 1732, "起立多数"],
     ["h18-3t", "1q0xlli", 65, [["厚生", 3156]], "2006-09-26", 1732, "異議なし"],
