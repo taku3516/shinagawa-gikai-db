@@ -832,6 +832,30 @@ test("平成27年第4回の修正可決と平成28年第1回臨時会の議決�
   assert.match(special.find(bill => bill.title === "議員派遣の件").splitPartyVote, /反対：共産、維・無、ネット/);
 });
 
+test("平成28年前半87案件の会議録で予算審査と同意・推薦を区別する", () => {
+  const { billDetails } = context.window.SHINAGAWA_CIVIC_SOURCES;
+  const bills = civic.bills().filter(bill => ["h28-1t", "h28-1r", "h28-2t"].includes(bill.meetingId));
+  assert.equal(bills.length, 87);
+  for (const bill of bills) {
+    const timeline = billDetails[bill.id]?.timeline;
+    assert.ok(timeline?.length, bill.id);
+    assert.equal(timeline[0].stage, "上程", bill.id);
+    assert.equal(timeline.at(-1).stage, "表決", bill.id);
+  }
+  const rows = key => billDetails[key].timeline;
+  const docs = key => Array.from(rows(key), item => item.url.match(/Id=(\d+)/)[1]);
+  assert.deepEqual(docs("h28-1t:第5号議案"), ["442", "442", "1038", "1040", "1042", "1044", "1046", "1048", "1050", "446"]);
+  assert.deepEqual(docs("h28-2t:第52号議案"), ["450", "450", "2754", "3448", "4172", "4886", "2050", "452"]);
+  assert.deepEqual(docs("h28-2t:第53号議案"), ["450", "450", "3448", "2050", "452"]);
+  assert.deepEqual(docs("h28-2t:第77号議案"), ["450", "450", "2050", "452"]);
+  const results = new Map(bills.map(bill => [bill.id, bill.result]));
+  assert.equal(results.get("h28-1t:第49号議案"), "同意");
+  assert.equal(results.get("h28-1t:第50号議案"), "推薦に賛成");
+  assert.equal(results.get("h28-2t:第78号議案"), "同意");
+  assert.equal(results.get("h28-2t:第84号議案"), "推薦に賛成");
+  assert.match(rows("h28-1r:rio-delegation").at(-1).label, /討論後、起立多数/);
+});
+
 test("平成28年第1回定例会は区議会だより掲載の20議案だけに会派別賛否を持つ", () => {
   const sandbox = createContext({ window: {} });
   for (const file of ["data/site.js", "data/h28.js", "civic-data.js", "data/civic-sources.js", "data/votes.js"]) {
@@ -839,7 +863,7 @@ test("平成28年第1回定例会は区議会だより掲載の20議案だけに
   }
   const bills = sandbox.window.SHINAGAWA_CIVIC.bills().filter(bill => bill.meetingId === "h28-1t");
   assert.equal(bills.length, 51);
-  assert.ok(bills.every(bill => bill.result === "原案可決"));
+  assert.equal(bills.filter(bill => bill.result === "原案可決").length, 49);
   const reported = bills.filter(bill => bill.splitPartyVote);
   const numbers = rows => Array.from(rows, bill => Number(bill.number.match(/第(\d+)号/)[1])).sort((a, b) => a - b);
   assert.deepEqual(numbers(reported), [1, 2, 5, 6, 7, 8, 11, 12, 13, 16, 19, 21, 22, 23, 24, 30, 32, 39, 40, 41]);
