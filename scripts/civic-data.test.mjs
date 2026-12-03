@@ -386,6 +386,28 @@ test("令和8年の税軽減に関する意見書を会議録に明記された�
   }
 });
 
+test("平成25年前半55案件は予算の審査日と本会議の採決方法を区別する", () => {
+  const { billDetails } = context.window.SHINAGAWA_CIVIC_SOURCES;
+  const bills = civic.bills().filter(bill => ["h25-1t", "h25-2t"].includes(bill.meetingId));
+  assert.equal(bills.length, 55);
+  for (const bill of bills) {
+    const timeline = billDetails[bill.id]?.timeline;
+    assert.ok(timeline?.length, bill.id);
+    assert.equal(timeline[0].stage, "上程", bill.id);
+    assert.equal(timeline.at(-1).stage, "表決", bill.id);
+    assert.ok(timeline.every((step, i) => !i || timeline[i - 1].date <= step.date), bill.id);
+  }
+  const rows = id => billDetails[id].timeline;
+  const docs = id => Array.from(rows(id), item => item.url.match(/Id=(\d+)/)[1]);
+  assert.deepEqual(docs("h25-1t:record-hej3b8"), ["352", "352", "984", "986", "988", "990", "992", "994", "996", "356"]);
+  assert.deepEqual(docs("h25-1t:record-lptphp"), ["352", "352", "988", "996", "356"]);
+  assert.match(rows("h25-1t:record-1tytuvf").at(-1).label, /起立少数.*否決/);
+  assert.match(rows("h25-2t:record-wiiwr9").at(-1).label, /起立全員.*可決/);
+  assert.deepEqual(docs("h25-2t:record-110k50u"), ["364", "364", "1954", "364"]);
+  assert.equal(bills.find(bill => bill.id === "h25-1t:record-1bcb5c5").result, "推薦に賛成");
+  assert.equal(bills.find(bill => bill.id === "h25-2t:record-1cyp7jg").result, "同意");
+});
+
 test("平成25年秋冬31案件は施設別の指定管理、決算認定、議決不要を区別する", () => {
   const { billDetails } = context.window.SHINAGAWA_CIVIC_SOURCES;
   const bills = civic.bills().filter(bill => ["h25-3t", "h25-4t"].includes(bill.meetingId));
