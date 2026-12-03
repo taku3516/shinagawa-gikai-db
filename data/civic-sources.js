@@ -408,6 +408,91 @@ window.SHINAGAWA_CIVIC_SOURCES = {
     ]
   };
 
+  const february23H30Plenary = minutesUrl(506);
+  const march8H30Plenary = minutesUrl(508);
+  const march27H30Plenary = minutesUrl(510);
+  const february23H30Date = "2018-02-23";
+  const march8H30Date = "2018-03-08";
+  const march27H30Date = "2018-03-27";
+  const firstH30Intro = { stage: "上程", date: february23H30Date, label: "本会議で上程", url: february23H30Plenary };
+  const firstH30Committees = [
+    ["総務委員会", 2100, [10, 11, 12, 13, 37, 41]],
+    ["区民委員会", 2802, [14]],
+    ["厚生委員会", 3498, [19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 38]],
+    ["建設委員会", 4224, [30, 31, 32, 33]],
+    ["文教委員会", 4934, [15, 16, 17, 18, 34, 35, 36, 39, 40]]
+  ];
+  const firstH30Majority = new Set([10, 20, 21, 22, 29, 33, 39, 40]);
+  for (const [committee, documentId, numbers] of firstH30Committees) {
+    for (const number of numbers) {
+      const early = number === 29;
+      const outcome = early ? "討論後、起立多数" : firstH30Majority.has(number) ? "起立多数" : "異議なし";
+      civic.billDetails[`h30-1t:第${number}号議案`] = {
+        timeline: [
+          number === 41 ? { ...firstH30Intro, label: "追加日程第1として本会議で上程" } : firstH30Intro,
+          { stage: "委員会付託", date: february23H30Date, label: `${committee}へ付託`, url: february23H30Plenary },
+          { stage: "審査", date: "2018-02-26", label: `${committee}で審査・採決`, url: minutesUrl(documentId) },
+          { stage: "表決", date: early ? march8H30Date : march27H30Date, label: `本会議で${outcome}により原案可決`, url: early ? march8H30Plenary : march27H30Plenary }
+        ]
+      };
+    }
+  }
+
+  const firstH30BudgetReview = [
+    ["2018-03-06", 1074, "歳入・議会費・公債費・予備費など", [5]],
+    ["2018-03-08", 1076, "総務費", [5]],
+    ["2018-03-09", 1078, "民生費", [5]],
+    ["2018-03-09", 1078, "当該会計の歳入・歳出", [6, 7, 8]],
+    ["2018-03-12", 1080, "衛生費・産業経済費", [5]],
+    ["2018-03-13", 1082, "土木費", [5]],
+    ["2018-03-13", 1082, "災害復旧特別会計の歳入・歳出", [9]],
+    ["2018-03-14", 1084, "教育費", [5]]
+  ];
+  for (const number of [1, 2, 3, 4, 5, 6, 7, 8, 9]) {
+    const supplemental = number <= 4;
+    const reviews = supplemental
+      ? [{ stage: "審査", date: "2018-03-05", label: "予算特別委員会で補正予算を審査・採決", url: minutesUrl(1072) }]
+      : [
+        ...firstH30BudgetReview.filter(([, , , numbers]) => numbers.includes(number)).map(([date, documentId, subject]) => ({
+          stage: "審査", date, label: `予算特別委員会で${subject}を審査`, url: minutesUrl(documentId)
+        })),
+        { stage: "審査", date: "2018-03-19", label: "予算特別委員会で総括質疑・採決", url: minutesUrl(1086) }
+      ];
+    civic.billDetails[`h30-1t:第${number}号議案`] = {
+      timeline: [
+        firstH30Intro,
+        { stage: "委員会付託", date: february23H30Date, label: "予算特別委員会を設置し付託", url: february23H30Plenary },
+        ...reviews,
+        { stage: "表決", date: supplemental ? march8H30Date : march27H30Date, label: `本会議で${number === 3 ? "異議なし" : "起立多数"}により原案可決`, url: supplemental ? march8H30Plenary : march27H30Plenary }
+      ]
+    };
+  }
+
+  civic.billDetails["h30-1t:第42号議案"] = {
+    timeline: [
+      { stage: "上程", date: march8H30Date, label: "追加日程第1として本会議で上程", url: march8H30Plenary },
+      { stage: "委員会付託", date: march8H30Date, label: "厚生委員会へ付託", url: march8H30Plenary },
+      { stage: "審査", date: "2018-03-15", label: "厚生委員会で審査・採決", url: minutesUrl(3502) },
+      { stage: "表決", date: march27H30Date, label: "本会議で討論後、起立多数により原案可決", url: march27H30Plenary }
+    ]
+  };
+  civic.billDetails["h30-1t:第43号議案"] = {
+    referral: "本会議で直ちに採決",
+    committeeResult: "上程後の委員会審査なし",
+    timeline: [
+      { stage: "上程", date: march27H30Date, label: "追加日程第1として本会議で上程", url: march27H30Plenary },
+      { stage: "表決", date: march27H30Date, label: "本会議で異議なしにより原案に同意", url: march27H30Plenary }
+    ]
+  };
+  civic.billDetails["h30-1r:chair-no-confidence"] = {
+    referral: "本会議で直ちに採決",
+    committeeResult: "上程後の委員会審査なし",
+    timeline: [
+      { stage: "上程", date: "2018-05-29", label: "追加日程（3）第1として本会議で上程", url: minutesUrl(754) },
+      { stage: "表決", date: "2018-05-29", label: "無記名投票で賛成19票、反対10票、棄権7票により可決", url: minutesUrl(754) }
+    ]
+  };
+
   // 平成30年6月29日の日程第2〜30と、7月11日の日程第1〜29・追加日程第1を照合した。
   const june2018Plenary = minutesUrl(514);
   const july2018Plenary = minutesUrl(516);

@@ -1308,6 +1308,31 @@ test("平成31年第1回定例会の35議案を2019年に収録し審議経過�
   assert.match(rows(members[1].id).at(-1).label, /起立全員.*可決/);
 });
 
+test("平成30年前半の44議案は付託先と本会議の採決を公式会議録で追える", () => {
+  const { billDetails } = context.window.SHINAGAWA_CIVIC_SOURCES;
+  const bills = civic.bills().filter(bill => ["h30-1t", "h30-1r"].includes(bill.meetingId));
+  assert.equal(bills.length, 44);
+  for (const bill of bills) {
+    const timeline = billDetails[bill.id]?.timeline;
+    assert.ok(timeline?.length, bill.id);
+    assert.equal(timeline[0].stage, "上程", bill.id);
+    assert.equal(timeline.at(-1).stage, "表決", bill.id);
+    for (const step of timeline) assert.match(step.url, /Template=document&Id=\d+#one$/);
+  }
+  const rows = number => billDetails[`h30-1t:第${number}号議案`].timeline;
+  const documents = number => Array.from(rows(number), item => item.url.match(/Id=(\d+)/)[1]);
+  assert.deepEqual(documents(3), ["506", "506", "1072", "508"]);
+  assert.match(rows(3).at(-1).label, /異議なし/);
+  assert.deepEqual(documents(5), ["506", "506", "1074", "1076", "1078", "1080", "1082", "1084", "1086", "510"]);
+  assert.deepEqual(documents(9), ["506", "506", "1082", "1086", "510"]);
+  assert.deepEqual(documents(29), ["506", "506", "3498", "508"]);
+  assert.deepEqual(documents(42), ["508", "508", "3502", "510"]);
+  assert.deepEqual(documents(43), ["510", "510"]);
+  assert.match(rows(43).at(-1).label, /原案に同意/);
+  const noConfidence = billDetails["h30-1r:chair-no-confidence"].timeline;
+  assert.match(noConfidence.at(-1).label, /無記名投票.*19票.*10票.*7票/);
+});
+
 test("平成30年秋冬の29議案と平成29年度決算認定5会計に審議経過を付ける", () => {
   const { billDetails } = context.window.SHINAGAWA_CIVIC_SOURCES;
   const rows = id => billDetails[id]?.timeline;
