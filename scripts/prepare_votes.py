@@ -652,6 +652,9 @@ def load_people() -> tuple[list[dict], dict[str, list[str]]]:
 
 def schedule_url(meeting_id: str) -> str:
     era, rest = meeting_id.split("-")
+    if meeting_id == "r01-1t":
+        # 2019年の第1回定例会は改元前に開催された。
+        era = "h31"
     # 平成の定例会の入口は、令和の入口と違って末尾に t が付かない。
     suffix = "" if era.startswith("h") and rest[1] == "t" else rest[1]
     return f"{SITE}/katsudou/honkaigi-schedule/{era}_0{rest[0]}{suffix}"

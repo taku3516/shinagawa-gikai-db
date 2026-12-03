@@ -288,6 +288,7 @@ class LinkTest(unittest.TestCase):
         for meeting_id, slug in [
             ("h30-2t", "h30_02"),
             ("h30-2r", "h30_02r"),
+            ("r01-1t", "h31_01"),
             ("r06-4t", "r06_04t"),
             ("r05-1r", "r05_01r"),
         ]:

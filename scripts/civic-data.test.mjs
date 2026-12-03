@@ -608,7 +608,7 @@ test("令和の表決は令和元年第1回臨時会から、公式PDFを確認�
   assert.ok(ids.includes("r03-2t"));
   assert.ok(ids.includes("r06-4t"));
   // 令和元年〜令和8年の45会期すべて（修正案と原案の2回採決がある令和2年第3回臨時会を含む）
-  assert.equal(ids.filter(id => id.startsWith("r")).length, 45);
+  assert.equal(ids.filter(id => id.startsWith("r") && id !== "r01-1t").length, 45);
   // 議案台帳の抜けを補った会期（行の開きタグの抜け・「議　　案」の空白・「第57号」の書き方）
   for (const id of ["r01-2t", "r03-1r", "r04-1t", "r04-3t", "r08-1r"]) assert.ok(ids.includes(id), id);
   for (const [id, session] of Object.entries(voteSessions)) {
@@ -619,6 +619,23 @@ test("令和の表決は令和元年第1回臨時会から、公式PDFを確認�
     }
   }
   assert.equal(voteSessions["r08-3t"].groupNames["自民"], "品川区議会自民党・無所属の会");
+});
+
+test("平成31年第1回定例会は改元前の39列で全35議案の賛否を収録する", () => {
+  const { votes, voteSessions } = context.window.SHINAGAWA_CIVIC_SOURCES;
+  const session = voteSessions["r01-1t"];
+  assert.match(session.source.url, /\/h31_02t\.pdf$/);
+  assert.equal(session.roster.length, 39);
+  assert.equal(session.roster[session.chairColumn].memberId, "x-matsuzawa-toshiyuki");
+  const numbers = Array.from({ length: 33 }, (_, i) => `第${i + 1}号議案`);
+  numbers.push("議員提出第1号議案", "議員提出第2号議案");
+  assert.equal(Object.keys(votes).filter(id => id.startsWith("r01-1t:")).length, 35);
+  for (const number of numbers) {
+    assert.match(votes[`r01-1t:${number}`].symbols, /^[〇×]{38}長$/, number);
+  }
+  for (const [number, yes] of [["第1号議案", 30], ["議員提出第1号議案", 13], ["議員提出第2号議案", 38]]) {
+    assert.equal(votes[`r01-1t:${number}`].symbols.match(/〇/g).length, yes, number);
+  }
 });
 
 test("審議経過は即決・休憩中の審査・修正案の採決を区別する", () => {
