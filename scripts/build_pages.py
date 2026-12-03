@@ -24,7 +24,7 @@ PRIVATE_DIRECTORIES = {"docs", "scripts"}
 # 公開しないファイル。リポジトリ直下に置いたものは、ディレクトリと違って
 # そのまま配信されてしまうため、名前で除く。
 # `AGENTS.md` は AI エージェント向けの作業規約で、画面からは参照していない。
-PRIVATE_FILES = {"AGENTS.md"}
+PRIVATE_FILES = {"AGENTS.md", "wrangler.json"}
 
 
 def tracked_files() -> list[Path]:

@@ -1,0 +1,6 @@
+# GitHub Pagesと同じ公開範囲にする。
+/.*
+/AGENTS.md
+/docs/
+/scripts/
+/wrangler.json
