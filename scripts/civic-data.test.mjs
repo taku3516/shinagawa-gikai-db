@@ -386,6 +386,26 @@ test("令和8年の税軽減に関する意見書を会議録に明記された�
   }
 });
 
+test("平成26年秋冬49案件は会期内の異なる採決日と決算認定を区別する", () => {
+  const { billDetails } = context.window.SHINAGAWA_CIVIC_SOURCES;
+  const bills = civic.bills().filter(bill => ["h26-3t", "h26-4t"].includes(bill.meetingId));
+  assert.equal(bills.length, 49);
+  for (const bill of bills) {
+    const timeline = billDetails[bill.id]?.timeline;
+    assert.ok(timeline?.length, bill.id);
+    assert.equal(timeline[0].stage, "上程", bill.id);
+    assert.equal(timeline.at(-1).stage, "表決", bill.id);
+  }
+  const rows = key => billDetails[key].timeline;
+  const docs = key => Array.from(rows(key), item => item.url.match(/Id=(\d+)/)[1]);
+  assert.deepEqual(docs("h26-3t:record-y3j94h"), ["396", "396", "2708", "3398", "4120", "4836", "1998", "398"]);
+  assert.deepEqual(docs("h26-3t:record-1e074gp"), ["396", "396", "3398", "1998", "400"]);
+  assert.deepEqual(docs("h26-3t:第78号議案"), ["400", "400", "2000", "400"]);
+  assert.deepEqual(docs("h26-3t:fy2013-long-term-care"), ["396", "396", "1392", "1400", "400"]);
+  assert.match(rows("h26-3t:auckland-delegation").at(-1).label, /起立多数/);
+  assert.equal(bills.find(bill => bill.id === "h26-3t:record-runkgd").result, "同意");
+});
+
 test("平成27年秋冬61案件は既存IDを保ち修正案と原案の採決を区別する", () => {
   const { billDetails } = context.window.SHINAGAWA_CIVIC_SOURCES;
   const bills = civic.bills().filter(bill => ["h27-3t", "h27-4t"].includes(bill.meetingId));
