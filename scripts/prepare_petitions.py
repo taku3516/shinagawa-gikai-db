@@ -573,10 +573,15 @@ def build_items(records: list[dict], references: list[dict], official: list[dict
         item["firstMeetingLabel"] = first["meetingName"]
         item["latestResult"] = last["result"]
         item["latestMeetingLabel"] = last["meetingName"]
-        if not item["latestResult"]:
+        official_data = item.get("official", {})
+        plenary_result = official_data.get("plenaryResult", "")
+        if result_status(last["result"]) == "継続審査" and result_status(plenary_result) == "審議未了":
+            # 会期での継続審査は履歴に残し、案件全体には公式一覧の結末を使う。
+            item["latestResult"] = plenary_result
+            item["latestResultSourceLabel"] = official_data.get("plenaryVoteDate") or "公式一覧"
+        elif not item["latestResult"]:
             # 年データの取り込みで議決結果が欠けている行は、公式ページの結果で補う
-            official_data = item.get("official", {})
-            fallback = official_data.get("plenaryResult") or official_data.get("committeeResult") or ""
+            fallback = plenary_result or official_data.get("committeeResult") or ""
             if fallback:
                 item["latestResult"] = fallback
                 item["notes"] = [

@@ -460,7 +460,7 @@
             ${official.note ? `<dt>備考</dt><dd>${esc(official.note)}</dd>` : ""}
             ${meetingNames.length
               ? `<dt>${archiveNeeded ? "資料を確認した定例会" : "付託された定例会"}</dt><dd>${esc(meetingNames.join(" → "))}</dd>
-                 <dt>最新の議決結果</dt><dd>${esc(itemResultLabel(item))}（${esc(item.latestMeetingLabel)}）</dd>`
+                 <dt>最新の議決結果</dt><dd>${esc(itemResultLabel(item))}（${esc(item.latestResultSourceLabel || item.latestMeetingLabel)}）</dd>`
               : ""}
             <dt>審査した委員会</dt><dd>${esc(item.committeeNames.join("・") || "収録データからは特定できていません")}</dd>
           </dl>

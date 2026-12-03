@@ -2722,6 +2722,383 @@
 ];
   year.petitions = [
   {
+    "meetingId": "r01-1t",
+    "number": "平成31年 陳情第6号",
+    "title": "情報公開請求の開示文書に漏れがないよう検証を求める陳情",
+    "result": "継続審査",
+    "links": [
+      {
+        "type": "official",
+        "label": "公式資料を見る",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h31_01/h31_01t"
+      }
+    ]
+  },
+  {
+    "meetingId": "r01-1t",
+    "number": "平成31年 請願第6号",
+    "title": "国保料引下げと子どもの国保料無料化を求める請願",
+    "result": "不採択",
+    "links": [
+      {
+        "type": "official",
+        "label": "公式資料を見る",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h31_01/h31_01t"
+      }
+    ]
+  },
+  {
+    "meetingId": "r01-1t",
+    "number": "平成31年 請願第7号",
+    "title": "特養ホームと老健施設の増設を求める請願",
+    "result": "不採択",
+    "links": [
+      {
+        "type": "official",
+        "label": "公式資料を見る",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h31_01/h31_01t"
+      }
+    ]
+  },
+  {
+    "meetingId": "r01-1t",
+    "number": "平成28年 陳情第5号",
+    "title": "受動喫煙防止条例の早期制定に関する陳情",
+    "result": "不採択",
+    "links": [
+      {
+        "type": "official",
+        "label": "公式資料を見る",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h31_01/h31_01t"
+      }
+    ]
+  },
+  {
+    "meetingId": "r01-1t",
+    "number": "平成28年 陳情第6号",
+    "title": "品川区における、バランスのとれた受動喫煙防止対策を求める陳情",
+    "result": "継続審査",
+    "links": [
+      {
+        "type": "official",
+        "label": "公式資料を見る",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h31_01/h31_01t"
+      }
+    ]
+  },
+  {
+    "meetingId": "r01-1t",
+    "number": "平成28年 陳情第7号",
+    "title": "東京都品川区における、バランスのとれた受動喫煙防止対策を求める陳情",
+    "result": "継続審査",
+    "links": [
+      {
+        "type": "official",
+        "label": "公式資料を見る",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h31_01/h31_01t"
+      }
+    ]
+  },
+  {
+    "meetingId": "r01-1t",
+    "number": "平成28年 陳情第8号",
+    "title": "品川区における受動喫煙防止に関する陳情",
+    "result": "継続審査",
+    "links": [
+      {
+        "type": "official",
+        "label": "公式資料を見る",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h31_01/h31_01t"
+      }
+    ]
+  },
+  {
+    "meetingId": "r01-1t",
+    "number": "平成31年 陳情第3号",
+    "title": "東五反田事件について相談支援の対応に問題がなかったか検証を求める陳情",
+    "result": "趣旨採択",
+    "links": [
+      {
+        "type": "official",
+        "label": "公式資料を見る",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h31_01/h31_01t"
+      }
+    ]
+  },
+  {
+    "meetingId": "r01-1t",
+    "number": "平成31年 陳情第5号",
+    "title": "「野良猫対策」及び「区政の更なる質の向上」に関する陳情（陳情項目１、２）",
+    "result": "継続審査",
+    "links": [
+      {
+        "type": "official",
+        "label": "公式資料を見る",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h31_01/h31_01t"
+      }
+    ]
+  },
+  {
+    "meetingId": "r01-1t",
+    "number": "平成30年 請願第17号",
+    "title": "区が羽田空港増便による新低空飛行ルート撤回を国に強く要請することに関する請願",
+    "result": "継続審査",
+    "links": [
+      {
+        "type": "official",
+        "label": "公式資料を見る",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h31_01/h31_01t"
+      }
+    ]
+  },
+  {
+    "meetingId": "r01-1t",
+    "number": "平成30年 請願第18号",
+    "title": "区が羽田空港増便による新低空飛行ルート計画のアンケート調査をすること、区独自の教室型説明会を開催することに関する請願",
+    "result": "継続審査",
+    "links": [
+      {
+        "type": "official",
+        "label": "公式資料を見る",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h31_01/h31_01t"
+      }
+    ]
+  },
+  {
+    "meetingId": "r01-1t",
+    "number": "平成30年 請願第21号",
+    "title": "都営地下鉄中延駅（東中延２丁目口）のエレベーターなどの設置に向け、品川区が東京都と連携して取り組むことを求める請願",
+    "result": "継続審査",
+    "links": [
+      {
+        "type": "official",
+        "label": "公式資料を見る",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h31_01/h31_01t"
+      }
+    ]
+  },
+  {
+    "meetingId": "r01-1t",
+    "number": "平成30年 請願第22号",
+    "title": "コミュニティバスの運行を求める請願",
+    "result": "継続審査",
+    "links": [
+      {
+        "type": "official",
+        "label": "公式資料を見る",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h31_01/h31_01t"
+      }
+    ]
+  },
+  {
+    "meetingId": "r01-1t",
+    "number": "平成31年 請願第1号",
+    "title": "羽田空港の増便とルート変更計画で、国交省と区長が面談して理解あるいは容認をしたと聞くが、品川区民の生命及び健康を損なう、大型ジェット旅客機が発する低周波音公害の調査をし、住民の理解を得るべく周知徹底を求める請願",
+    "result": "継続審査",
+    "links": [
+      {
+        "type": "official",
+        "label": "公式資料を見る",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h31_01/h31_01t"
+      }
+    ]
+  },
+  {
+    "meetingId": "r01-1t",
+    "number": "平成31年 請願第2号",
+    "title": "再開発高層マンション・ビルへの補助金の見直しを求める請願",
+    "result": "不採択",
+    "links": [
+      {
+        "type": "official",
+        "label": "公式資料を見る",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h31_01/h31_01t"
+      }
+    ]
+  },
+  {
+    "meetingId": "r01-1t",
+    "number": "平成31年 請願第3号",
+    "title": "国の方針に従い補助２９号線の見直しを求める請願",
+    "result": "不採択",
+    "links": [
+      {
+        "type": "official",
+        "label": "公式資料を見る",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h31_01/h31_01t"
+      }
+    ]
+  },
+  {
+    "meetingId": "r01-1t",
+    "number": "平成31年 請願第4号",
+    "title": "航空機騒音が健康被害をもたらすという世界保健機関（WHO）の知見により、新飛行ルート撤回を区長が国と交渉することに関する請願",
+    "result": "継続審査",
+    "links": [
+      {
+        "type": "official",
+        "label": "公式資料を見る",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h31_01/h31_01t"
+      }
+    ]
+  },
+  {
+    "meetingId": "r01-1t",
+    "number": "平成31年 請願第9号",
+    "title": "特定整備路線 放射２号線の計画を見直し中止を求める請願",
+    "result": "不採択",
+    "links": [
+      {
+        "type": "official",
+        "label": "公式資料を見る",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h31_01/h31_01t"
+      }
+    ]
+  },
+  {
+    "meetingId": "r01-1t",
+    "number": "平成31年 請願第10号",
+    "title": "東京都に「柏崎刈羽原発に頼らない脱炭素の『東京再生可能エネルギー計画』策定を求める意見書」の提出を求める請願",
+    "result": "不採択",
+    "links": [
+      {
+        "type": "official",
+        "label": "公式資料を見る",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h31_01/h31_01t"
+      }
+    ]
+  },
+  {
+    "meetingId": "r01-1t",
+    "number": "平成30年 陳情第12号",
+    "title": "区長が、羽田空港増便による新飛行ルートについて、国に対し見直しを求める交渉をすることに関する陳情",
+    "result": "継続審査",
+    "links": [
+      {
+        "type": "official",
+        "label": "公式資料を見る",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h31_01/h31_01t"
+      }
+    ]
+  },
+  {
+    "meetingId": "r01-1t",
+    "number": "平成30年 陳情第13号",
+    "title": "羽田空港新ルート見直しと説明会開催に関する陳情",
+    "result": "継続審査",
+    "links": [
+      {
+        "type": "official",
+        "label": "公式資料を見る",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h31_01/h31_01t"
+      }
+    ]
+  },
+  {
+    "meetingId": "r01-1t",
+    "number": "平成30年 陳情第20号",
+    "title": "コミュニティバスの運行を求める陳情",
+    "result": "継続審査",
+    "links": [
+      {
+        "type": "official",
+        "label": "公式資料を見る",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h31_01/h31_01t"
+      }
+    ]
+  },
+  {
+    "meetingId": "r01-1t",
+    "number": "平成31年 陳情第4号",
+    "title": "羽田新飛行ルート計画の教室型説明会を報道機関に公開するよう求める陳情",
+    "result": "継続審査",
+    "links": [
+      {
+        "type": "official",
+        "label": "公式資料を見る",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h31_01/h31_01t"
+      }
+    ]
+  },
+  {
+    "meetingId": "r01-1t",
+    "number": "平成31年 請願第5号",
+    "title": "一人ひとりの子どもが大切にされる品川区を求める請願",
+    "result": "不採択",
+    "links": [
+      {
+        "type": "official",
+        "label": "公式資料を見る",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h31_01/h31_01t"
+      }
+    ]
+  },
+  {
+    "meetingId": "r01-1t",
+    "number": "平成31年 請願第11号",
+    "title": "小中学校の給食費の無償化を求める請願",
+    "result": "不採択",
+    "links": [
+      {
+        "type": "official",
+        "label": "公式資料を見る",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h31_01/h31_01t"
+      }
+    ]
+  },
+  {
+    "meetingId": "r01-1t",
+    "number": "平成31年 陳情第5-2号",
+    "title": "「野良猫対策」及び「区政の更なる質の向上」に関する陳情（陳情項目３、４）",
+    "result": "継続審査",
+    "links": [
+      {
+        "type": "official",
+        "label": "公式資料を見る",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h31_01/h31_01t"
+      }
+    ]
+  },
+  {
+    "meetingId": "r01-1t",
+    "number": "平成31年 請願第8号",
+    "title": "都営住宅跡は特養ホームなど区民の願い実現の活用を求める請願",
+    "result": "継続審査",
+    "links": [
+      {
+        "type": "official",
+        "label": "公式資料を見る",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h31_01/h31_01t"
+      }
+    ]
+  },
+  {
+    "meetingId": "r01-1t",
+    "number": "平成31年 陳情第2号",
+    "title": "「小山台公園の都市計画変更」について住民への丁寧な説明を求める陳情",
+    "result": "継続審査",
+    "links": [
+      {
+        "type": "official",
+        "label": "公式資料を見る",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h31_01/h31_01t"
+      }
+    ]
+  },
+  {
+    "meetingId": "r01-1t",
+    "number": "平成30年 請願第4号",
+    "title": "第３２回オリンピック競技大会（２０２０／東京）における競技施設等工事において、労働災害防止および「持続可能性に配慮した調達コード（長時間労働の禁止等）」順守の徹底を求める意見書提出に対する請願",
+    "result": "継続審査",
+    "links": [
+      {
+        "type": "official",
+        "label": "公式資料を見る",
+        "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h31_01/h31_01t"
+      }
+    ]
+  },
+  {
     "meetingId": "r01-2t",
     "number": "令和元年",
     "title": "沖縄県民投票の結果を尊重し、対話による解決を求める意見書の採択を求める請願",
@@ -4968,7 +5345,7 @@
     const topicCount = meetingQuestions.reduce((sum, item) => sum + (item.topics || []).length, 0);
     if (billCount) meeting.billsSection = { title: "提出議案（全件）", lead: `公式資料で確認した${billCount}件を省略せず掲載しています。` };
     if (petitionCount) meeting.petitionsSection = { title: "請願・陳情（全件）", lead: `公式ページ掲載の${petitionCount}件を省略せず掲載しています。` };
-    if (topicCount) meeting.questionsSection = {
+    if (topicCount && meetingQuestions.every((item) => item.qaSummaries?.length === item.topics?.length)) meeting.questionsSection = {
       ...(meeting.questionsSection || {}),
       title: "代表質問・一般質問（全項目・答弁要約）",
       lead: `公式掲載の${meetingQuestions.length}名・${topicCount}項目を省略せず掲載し、正式会議録から質問と答弁の要点をまとめています。`

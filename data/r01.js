@@ -37,6 +37,10 @@ window.SHINAGAWA_DB.years["r01"] = {
           "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=534#one"
         }
       ],
+      "questionsSection": {
+        "title": "代表質問・一般質問（全項目と正式会議録）",
+        "lead": "公式の発言事項55項目を掲載しています。質問と答弁は各質問者の正式会議録から確認できます。"
+      },
       "events": [],
       "stats": [
         {
@@ -1531,6 +1535,321 @@ window.SHINAGAWA_DB.years["r01"] = {
     }
   ],
   "questions": [
+    {
+      "meetingId": "r01-1t",
+      "date": "2月20日",
+      "kind": "代表質問",
+      "member": "渡部茂",
+      "party": "自・未",
+      "topics": [
+        "施政方針を受けて",
+        "にぎわいの拡充について",
+        "防災対策について",
+        "福祉と健康の充実について",
+        "子育て支援と教育の推進について"
+      ],
+      "links": [
+        {
+          "type": "official",
+          "label": "公式の発言事項を見る",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h31_01/h31_01t2"
+        },
+        {
+          "type": "minutes",
+          "label": "公式会議録を読む",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=530#one"
+        }
+      ],
+      "memberId": "x-watabe-shigeru",
+      "fullText": {
+        "sessionId": "r01-20190220-honkaigi",
+        "voiceIndex": 8
+      }
+    },
+    {
+      "meetingId": "r01-1t",
+      "date": "2月20日",
+      "kind": "代表質問",
+      "member": "若林ひろき",
+      "party": "公明",
+      "topics": [
+        "政策・財政運営の基本的考え方と羽田新飛行ルートについて ① 政策・財政運営の基本的考え方について ② 羽田新飛行ルートについて",
+        "防災対策について ① 防災リーダーについて ② 情報について ③ ブロック塀等対策について ④ 電源確保について",
+        "人権問題としての性的マイノリティについて",
+        "子育て支援について ① 幼児教育無償化について ② 保育園待機児童対策について ③ 在宅子育て支援について",
+        "障がい児者支援について ① 障害児者総合支援施設について ② 自立支援協議会について",
+        "健康について ① インフルエンザについて ② 高校生の医療費助成について ③ 受動喫煙防止について",
+        "商品券について",
+        "学校体育館の空調整備について"
+      ],
+      "links": [
+        {
+          "type": "official",
+          "label": "公式の発言事項を見る",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h31_01/h31_01t2"
+        },
+        {
+          "type": "minutes",
+          "label": "公式会議録を読む",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=530#one"
+        }
+      ],
+      "memberId": "hiroki_wakabayashi",
+      "fullText": {
+        "sessionId": "r01-20190220-honkaigi",
+        "voiceIndex": 18
+      }
+    },
+    {
+      "meetingId": "r01-1t",
+      "date": "2月20日",
+      "kind": "代表質問",
+      "member": "安藤たい作",
+      "party": "共産",
+      "topics": [
+        "新しい長期基本計画は、安倍政権の暮らし破壊の悪政から区民を守る防波堤となる計画に",
+        "情報公開は区民参加の大前提 長期基本計画に区政への区民参加を位置づけよ",
+        "羽田新ルート計画の実施まであと１年に迫るなか、 区民の意思表明のため品川区民投票の実施を求める",
+        "防災への税金投入は、超高層再開発・巨大道路でなく、 住宅の耐震化の拡充にこそ",
+        "若者が希望を抱いて働き、暮らせる品川を ワーキングプア解消、待機児ゼロ、住宅支援を求める",
+        "競争で子どもを追い込む品川「教育改革」から、 子どもの権利条約活かした教育への転換を",
+        "大軍拡、安倍９条改憲 「戦争する国づくり」に反対しない区長をただす"
+      ],
+      "links": [
+        {
+          "type": "official",
+          "label": "公式の発言事項を見る",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h31_01/h31_01t2"
+        },
+        {
+          "type": "minutes",
+          "label": "公式会議録を読む",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=530#one"
+        }
+      ],
+      "memberId": "taisaku_ando",
+      "fullText": {
+        "sessionId": "r01-20190220-honkaigi",
+        "voiceIndex": 29
+      }
+    },
+    {
+      "meetingId": "r01-1t",
+      "date": "2月21日",
+      "kind": "代表質問",
+      "member": "石田しんご",
+      "party": "民・無",
+      "topics": [
+        "公契約条例について",
+        "新たな時代への取り組みについて",
+        "まちづくりについて",
+        "東京２０２０オリンピック・パラリンピックについて",
+        "防災対策について",
+        "子育て・福祉について",
+        "教育について"
+      ],
+      "links": [
+        {
+          "type": "official",
+          "label": "公式の発言事項を見る",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h31_01/h31_01t2"
+        },
+        {
+          "type": "minutes",
+          "label": "公式会議録を読む",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=532#one"
+        }
+      ],
+      "memberId": "x-ishida-shingo",
+      "fullText": {
+        "sessionId": "r01-20190221-honkaigi",
+        "voiceIndex": 4
+      }
+    },
+    {
+      "meetingId": "r01-1t",
+      "date": "2月21日",
+      "kind": "一般質問",
+      "member": "新妻さえ子",
+      "party": "公明",
+      "topics": [
+        "さらなる防災対策について",
+        "がん対策について",
+        "教育について"
+      ],
+      "links": [
+        {
+          "type": "official",
+          "label": "公式の発言事項を見る",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h31_01/h31_01t2"
+        },
+        {
+          "type": "minutes",
+          "label": "公式会議録を読む",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=532#one"
+        }
+      ],
+      "memberId": "saeko_niizuma",
+      "fullText": {
+        "sessionId": "r01-20190221-honkaigi",
+        "voiceIndex": 17
+      }
+    },
+    {
+      "meetingId": "r01-1t",
+      "date": "2月21日",
+      "kind": "一般質問",
+      "member": "石田ちひろ",
+      "party": "共産",
+      "topics": [
+        "質問にまともに答えない、何を聞いても配布資料を読み上げるだけ 羽田新ルート計画の教室型説明会は抜本的に改善を",
+        "高すぎる国保料は値上げではなく、引き下げこそ 子どもの国保料は品川区でも無料に",
+        "２３区で最低の整備率の改善へ ５００人もの特養待機者をゼロにする増設計画をつくれ",
+        "障害者の尊厳守り日常生活を保障する相談支援体制や 施設整備など抜本的拡充を",
+        "今でも悲鳴を上げている商店街や区民の暮らしを壊す 消費税１０％は中止を",
+        "誰もが安心して使えるよう新馬場駅南口エレベーター設置を 区長から京急に求めよ"
+      ],
+      "links": [
+        {
+          "type": "official",
+          "label": "公式の発言事項を見る",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h31_01/h31_01t2"
+        },
+        {
+          "type": "minutes",
+          "label": "公式会議録を読む",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=532#one"
+        }
+      ],
+      "memberId": "chihiro_ishida",
+      "fullText": {
+        "sessionId": "r01-20190221-honkaigi",
+        "voiceIndex": 23
+      }
+    },
+    {
+      "meetingId": "r01-1t",
+      "date": "2月21日",
+      "kind": "一般質問",
+      "member": "高橋伸明",
+      "party": "自・未",
+      "topics": [
+        "配偶者によるドメスティックバイオレンスについて",
+        "スクールゾーンの形骸化の是正について",
+        "タワーマンションの発災時の在宅避難について",
+        "聴覚障害者支援について",
+        "わ！しながわ巡り（ココシル品川）について",
+        "環境保全活動について"
+      ],
+      "links": [
+        {
+          "type": "official",
+          "label": "公式の発言事項を見る",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h31_01/h31_01t2"
+        },
+        {
+          "type": "minutes",
+          "label": "公式会議録を読む",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=532#one"
+        }
+      ],
+      "memberId": "nobuaki_takahashi",
+      "fullText": {
+        "sessionId": "r01-20190221-honkaigi",
+        "voiceIndex": 38
+      }
+    },
+    {
+      "meetingId": "r01-1t",
+      "date": "2月21日",
+      "kind": "一般質問",
+      "member": "松永よしひろ",
+      "party": "民・無",
+      "topics": [
+        "人口増加による課題対策について",
+        "福祉政策の強化、推進について",
+        "犯罪対策、家族の問題について",
+        "防災力の向上について"
+      ],
+      "links": [
+        {
+          "type": "official",
+          "label": "公式の発言事項を見る",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h31_01/h31_01t2"
+        },
+        {
+          "type": "minutes",
+          "label": "公式会議録を読む",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=532#one"
+        }
+      ],
+      "memberId": "yoshihiro_matsunaga",
+      "fullText": {
+        "sessionId": "r01-20190221-honkaigi",
+        "voiceIndex": 47
+      }
+    },
+    {
+      "meetingId": "r01-1t",
+      "date": "2月21日",
+      "kind": "一般質問",
+      "member": "つる伸一郎",
+      "party": "公明",
+      "topics": [
+        "「非核平和都市品川宣言」について",
+        "「持続可能な開発目標（SDGs）」への品川区の取り組みについて",
+        "オリンピック・パラリンピックの推進について",
+        "健康・福祉都市品川について",
+        "いつまでも住み続けられる品川区について"
+      ],
+      "links": [
+        {
+          "type": "official",
+          "label": "公式の発言事項を見る",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h31_01/h31_01t2"
+        },
+        {
+          "type": "minutes",
+          "label": "公式会議録を読む",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=532#one"
+        }
+      ],
+      "memberId": "shinichiro_tsuru",
+      "fullText": {
+        "sessionId": "r01-20190221-honkaigi",
+        "voiceIndex": 54
+      }
+    },
+    {
+      "meetingId": "r01-1t",
+      "date": "2月22日",
+      "kind": "一般質問",
+      "member": "芹澤裕次郎",
+      "party": "自・未",
+      "topics": [
+        "防災について",
+        "福祉・衛生について",
+        "教育支援について",
+        "観光について"
+      ],
+      "links": [
+        {
+          "type": "official",
+          "label": "公式の発言事項を見る",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h31_01/h31_01t2"
+        },
+        {
+          "type": "minutes",
+          "label": "公式会議録を読む",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=534#one"
+        }
+      ],
+      "memberId": "x-serizawa-yujiro",
+      "fullText": {
+        "sessionId": "r01-20190222-honkaigi",
+        "voiceIndex": 4
+      }
+    },
     {
       "meetingId": "r01-2t",
       "kind": "一般質問",
