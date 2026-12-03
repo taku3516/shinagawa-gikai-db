@@ -386,6 +386,29 @@ test("令和8年の税軽減に関する意見書を会議録に明記された�
   }
 });
 
+test("平成21年の96案件は同名補正予算と会期途中の採決を区別する", () => {
+  const { billDetails } = context.window.SHINAGAWA_CIVIC_SOURCES;
+  const bills = civic.bills().filter(bill => bill.yearId === "h21");
+  assert.equal(bills.length, 96);
+  for (const bill of bills) {
+    const timeline = billDetails[bill.id]?.timeline;
+    assert.ok(timeline?.length, bill.id);
+    assert.equal(timeline[0].stage, "上程", bill.id);
+    assert.equal(timeline.at(-1).stage, "表決", bill.id);
+    assert.ok(timeline.every((step, i) => !i || timeline[i - 1].date <= step.date), bill.id);
+  }
+  const rows = id => billDetails[id].timeline;
+  const docs = id => Array.from(rows(id), item => item.url.match(/Id=(\d+)/)[1]);
+  assert.match(rows("h21-1t:record-72hvkr")[0].label, /第3号議案/);
+  assert.match(rows("h21-1t:record-raqlmg")[0].label, /第48号議案/);
+  assert.deepEqual(docs("h21-1t:record-raqlmg"), ["234", "234", "910", "236"]);
+  assert.match(rows("h21-1t:record-10qhvos").at(-1).label, /起立少数.*否決/);
+  assert.deepEqual(docs("h21-3t:record-rm5gej"), ["248", "248", "2560", "3246", "3956", "4680", "1834", "250"]);
+  assert.deepEqual(docs("h21-4t:record-h2wjmz"), ["256", "256", "1838", "258"]);
+  assert.match(rows("h21-3t:fy2008-old-age-medical").at(-1).label, /5会計を一括.*起立多数.*認定/);
+  assert.equal(bills.filter(bill => bill.result === "認定").length, 5);
+});
+
 test("平成22年の112案件は同名の専決処分と施設、採決日を区別する", () => {
   const { billDetails } = context.window.SHINAGAWA_CIVIC_SOURCES;
   const bills = civic.bills().filter(bill => bill.yearId === "h22");
