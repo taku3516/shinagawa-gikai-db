@@ -443,18 +443,19 @@ window.SHINAGAWA_CIVIC_SOURCES = {
       ["総務委員会", 1986, [36, 49, 50], []],
       ["区民委員会", 2698, [51], [51]],
       ["厚生委員会", 3388, [41, 42, 43, 52, 53], []],
-      ["建設委員会", 4108, [44, 45, 46, 47, 54], [46, 54]],
+      ["建設委員会", 4108, [44, 45, 46, 47, 54], [46]],
       ["文教委員会", 4826, [37, 38, 39, 40, 48], [38, 39, 40]]
     ]]
   ]) {
     for (const [committee, documentId, numbers, majority] of committees) {
       for (const number of numbers) {
+        const voteMethod = number === 54 ? "起立全員" : majority.includes(number) ? "起立多数" : "異議なし";
         civic.billDetails[`${meeting}:record-${h26FirstRecords[number]}`] = {
           timeline: [
             { stage: "上程", date: introDate, label: "本会議で上程", url: introUrl },
             { stage: "委員会付託", date: introDate, label: `${committee}へ付託`, url: introUrl },
             { stage: "審査", date: reviewDate, label: `${committee}で審査・採決`, url: minutesUrl(documentId) },
-            { stage: "表決", date: voteDate, label: `本会議で${majority.includes(number) ? "起立多数" : "異議なし"}により原案可決`, url: voteUrl }
+            { stage: "表決", date: voteDate, label: `本会議で${voteMethod}により原案可決`, url: voteUrl }
           ]
         };
       }

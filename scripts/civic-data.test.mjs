@@ -893,6 +893,8 @@ test("平成26年前半56案件は休憩中の審査と否決案件の採決を�
   assert.deepEqual(docs("h26-2t:record-164kgge"), ["390", "390", "2698", "3388", "4108", "4826", "1988", "392"]);
   assert.deepEqual(docs("h26-2t:record-2xbal5"), ["390", "390", "3388", "392"]);
   assert.match(rows("h26-2t:record-2xbal5").at(-1).label, /起立少数.*否決/);
+  assert.match(rows("h26-2t:record-fczakp").at(-1).label, /起立全員.*原案可決/);
+  assert.match(rows("h26-2t:record-4aftpl").at(-1).label, /起立多数.*原案可決/);
   assert.equal(bills.find(bill => bill.id === "h26-1t:record-u8pl1z").result, "同意");
   assert.equal(bills.find(bill => bill.id === "h26-2t:record-3w0fhq").result, "推薦に賛成");
 });
