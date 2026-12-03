@@ -1250,6 +1250,56 @@ test("平成31年第1回定例会の35議案を2019年に収録し審議経過�
   assert.match(rows(members[1].id).at(-1).label, /起立全員.*可決/);
 });
 
+test("平成30年秋冬の29議案と平成29年度決算認定5会計に審議経過を付ける", () => {
+  const { billDetails } = context.window.SHINAGAWA_CIVIC_SOURCES;
+  const rows = id => billDetails[id]?.timeline;
+  const documents = timeline => Array.from(timeline, step => new URL(step.url).searchParams.get("Id"));
+  const bills = civic.bills().filter(bill => bill.yearId === "h30");
+  for (const [meeting, count, date, document] of [
+    ["h30-2r", 2, "2018-08-24", "756"],
+    ["h30-3t", 11, "2018-11-21", "522"],
+    ["h30-4t", 16, "2018-12-19", "528"]
+  ]) {
+    const session = bills.filter(bill => bill.meetingId === meeting && bill.number);
+    assert.equal(session.length, count);
+    for (const bill of session) {
+      const timeline = rows(bill.id);
+      assert.ok(timeline, bill.id);
+      assert.equal(timeline[0].stage, "上程");
+      assert.equal(timeline.at(-1).stage, "表決");
+      const dates = {
+        "h30-3t:議員提出第3号議案": ["2018-10-25", "518"],
+        "h30-3t:第82号議案": ["2018-10-26", "520"]
+      };
+      const [expectedDate, expectedDoc] = dates[bill.id] || [date, document];
+      assert.equal(timeline.at(-1).date, expectedDate, bill.id);
+      assert.equal(documents(timeline.slice(-1))[0], expectedDoc, bill.id);
+    }
+  }
+  assert.match(rows("h30-2r:議員提出第2号議案").at(-1).label, /無記名.*賛成26票.*反対9票/);
+  assert.match(rows("h30-3t:議員提出第3号議案").at(-1).label, /無記名.*棄権7票/);
+  assert.deepEqual(documents(rows("h30-3t:第74号議案")), ["520", "520", "3520", "4246", "4954", "2122", "522"]);
+  assert.deepEqual(documents(rows("h30-4t:第98号議案")), ["526", "526", "4958", "528"]);
+  const settlements = bills.filter(bill => bill.meetingId === "h30-3t" && !bill.number);
+  assert.equal(settlements.length, 5);
+  for (const [key, agenda, reviewDocs] of [
+    ["general", 11, ["1452", "1454", "1456", "1458", "1460", "1462"]],
+    ["national-health", 12, ["1456"]],
+    ["late-elderly", 13, ["1456"]],
+    ["nursing-care", 14, ["1456"]],
+    ["disaster-recovery", 15, ["1454"]]
+  ]) {
+    const id = `h30-3t:settlement-2017-${key}`;
+    const bill = settlements.find(bill => bill.id === id);
+    assert.equal(bill.result, "認定");
+    assert.match(bill.title, /^平成29年度品川区.*歳入歳出決算$/);
+    const timeline = rows(id);
+    assert.match(timeline[0].label, new RegExp(`日程第${agenda}`));
+    assert.deepEqual(documents(timeline), ["520", "520", ...reviewDocs, "1464", "522"]);
+    assert.match(timeline.at(-1).label, agenda === 15 ? /異議なし/ : /4件を一括採決.*起立多数/);
+  }
+});
+
 test("令和元年前半の44議案に審議経過を付け、2019年の収録議案を網羅する", () => {
   const { billDetails } = context.window.SHINAGAWA_CIVIC_SOURCES;
   const rows = id => billDetails[id]?.timeline;
