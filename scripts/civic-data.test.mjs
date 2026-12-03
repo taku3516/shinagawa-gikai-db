@@ -386,6 +386,30 @@ test("令和8年の税軽減に関する意見書を会議録に明記された�
   }
 });
 
+test("平成23年の76案件は同名施設、起立全員、老人保健医療の単独認定を区別する", () => {
+  const { billDetails } = context.window.SHINAGAWA_CIVIC_SOURCES;
+  const bills = civic.bills().filter(bill => bill.yearId === "h23");
+  assert.equal(bills.length, 76);
+  for (const bill of bills) {
+    const timeline = billDetails[bill.id]?.timeline;
+    assert.ok(timeline?.length, bill.id);
+    assert.equal(timeline[0].stage, "上程", bill.id);
+    assert.equal(timeline.at(-1).stage, "表決", bill.id);
+    assert.ok(timeline.every((step, i) => !i || timeline[i - 1].date <= step.date), bill.id);
+  }
+  const rows = id => billDetails[id].timeline;
+  const docs = id => Array.from(rows(id), item => item.url.match(/Id=(\d+)/)[1]);
+  assert.deepEqual(docs("h23-1t:record-1k5fvlu"), ["294", "294", "948", "950", "952", "954", "956", "958", "960", "298"]);
+  assert.match(rows("h23-2t:record-1g70bp5").at(-1).label, /起立全員.*可決/);
+  assert.match(rows("h23-4t:record-urr06p")[0].label, /第64号議案/);
+  assert.match(rows("h23-4t:record-1gd9me7")[0].label, /第69号議案/);
+  assert.match(rows("h23-4t:record-17niviu").at(-1).label, /起立少数.*否決/);
+  assert.deepEqual(docs("h23-3t:fy2010-old-age-medical"), ["308", "308", "1344", "1352", "310"]);
+  assert.match(rows("h23-3t:fy2010-old-age-medical").at(-1).label, /単独.*異議なし.*認定/);
+  assert.match(rows("h23-3t:fy2010-general").at(-1).label, /一括.*起立多数.*認定/);
+  assert.equal(bills.filter(bill => bill.result === "認定").length, 5);
+});
+
 test("平成24年の95案件は撤回承認、再提出、決算認定を区別する", () => {
   const { billDetails } = context.window.SHINAGAWA_CIVIC_SOURCES;
   const bills = civic.bills().filter(bill => bill.yearId === "h24");
