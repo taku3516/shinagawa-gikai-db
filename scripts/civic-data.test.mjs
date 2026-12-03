@@ -386,6 +386,28 @@ test("令和8年の税軽減に関する意見書を会議録に明記された�
   }
 });
 
+test("平成20年の87案件は休憩中審査、議員派遣、会計別の決算認定を区別する", () => {
+  const { billDetails } = context.window.SHINAGAWA_CIVIC_SOURCES;
+  const bills = civic.bills().filter(bill => bill.yearId === "h20");
+  assert.equal(bills.length, 87);
+  for (const bill of bills) {
+    const timeline = billDetails[bill.id]?.timeline;
+    assert.ok(timeline?.length, bill.id);
+    assert.equal(timeline[0].stage, "上程", bill.id);
+    assert.equal(timeline.at(-1).stage, "表決", bill.id);
+    assert.ok(timeline.every((step, i) => !i || timeline[i - 1].date <= step.date), bill.id);
+  }
+  const rows = id => billDetails[id].timeline;
+  const docs = id => Array.from(rows(id), item => item.url.match(/Id=(\d+)/)[1]);
+  assert.deepEqual(docs("h20-1t:record-ygej8a"), ["210", "210", "3198", "210"]);
+  assert.match(rows("h20-1t:record-ygej8a")[2].label, /休憩中/);
+  assert.match(rows("h20-2t:record-yosqow").at(-1).label, /派遣を決定/);
+  assert.match(rows("h20-4t:record-osuat4")[0].label, /第89号議案/);
+  assert.match(rows("h20-3t:fy2007-old-age-medical").at(-1).label, /単独.*異議なし.*認定/);
+  assert.match(rows("h20-3t:fy2007-general").at(-1).label, /3会計を一括.*起立多数.*認定/);
+  assert.equal(bills.filter(bill => bill.result === "認定").length, 4);
+});
+
 test("平成21年の96案件は同名補正予算と会期途中の採決を区別する", () => {
   const { billDetails } = context.window.SHINAGAWA_CIVIC_SOURCES;
   const bills = civic.bills().filter(bill => bill.yearId === "h21");
