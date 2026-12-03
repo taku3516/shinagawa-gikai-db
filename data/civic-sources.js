@@ -646,6 +646,105 @@ window.SHINAGAWA_CIVIC_SOURCES = {
     }
   }
 
+  const september22H29Date = "2017-09-22";
+  const september29H29Date = "2017-09-29";
+  const october19H29Date = "2017-10-19";
+  const september22H29Plenary = minutesUrl(488);
+  const september29H29Plenary = minutesUrl(490);
+  const october19H29Plenary = minutesUrl(492);
+  const november27H29Date = "2017-11-27";
+  const november29H29Date = "2017-11-29";
+  const december7H29Date = "2017-12-07";
+  const november27H29Plenary = minutesUrl(496);
+  const november29H29Plenary = minutesUrl(498);
+  const december7H29Plenary = minutesUrl(500);
+
+  // 会期ごとに、同じ日程・審査先・採決方法の議案をまとめる。
+  for (const [meeting, introduction, review, decision, groups] of [
+    ["h29-3t", [september22H29Date, september22H29Plenary], "2017-09-25", [october19H29Date, october19H29Plenary], [
+      ["総務委員会", 2086, [64, 65, 66, 67, 68, 69, 70], "異議なし"],
+      ["建設委員会", 4212, [60, 61], "異議なし"],
+      ["文教委員会", 4922, [62], "異議なし"],
+      ["文教委員会", 4922, [63], "討論後、起立多数"]
+    ]],
+    ["h29-4t", [november27H29Date, november27H29Plenary], "2017-11-28", [december7H29Date, december7H29Plenary], [
+      ["総務委員会", 2094, [72, 74], "異議なし"],
+      ["区民委員会", 2796, [75], "異議なし"],
+      ["建設委員会", 4218, [73], "異議なし"],
+      ["建設委員会", 4218, [76, 77], "起立多数"]
+    ]],
+    ["h29-4t", [november29H29Date, november29H29Plenary], november29H29Date, [november29H29Date, november29H29Plenary], [
+      ["総務委員会", 2096, [78, 79, 80, 81, 82], "起立多数"],
+      ["文教委員会", 4930, [83, 84], "起立多数"]
+    ]]
+  ]) {
+    const [introDate, introUrl] = introduction;
+    const [voteDate, voteUrl] = decision;
+    for (const [committee, documentId, numbers, outcome] of groups) {
+      for (const number of numbers) {
+        civic.billDetails[`${meeting}:第${number}号議案`] = {
+          timeline: [
+            { stage: "上程", date: introDate, label: "本会議で上程", url: introUrl },
+            { stage: "委員会付託", date: introDate, label: `${committee}へ付託`, url: introUrl },
+            { stage: "審査", date: review, label: `${review === introDate ? "本会議の休憩中に" : ""}${committee}で審査・採決`, url: minutesUrl(documentId) },
+            { stage: "表決", date: voteDate, label: `本会議で${outcome}により原案可決`, url: voteUrl }
+          ]
+        };
+      }
+    }
+  }
+
+  civic.billDetails["h29-3t:第59号議案"] = {
+    timeline: [
+      { stage: "上程", date: september22H29Date, label: "日程第13として本会議で上程", url: september22H29Plenary },
+      { stage: "委員会付託", date: september22H29Date, label: "歳出の補正は所管の常任委員会、総合審査は総務委員会へ付託", url: september22H29Plenary },
+      ...[["区民委員会", 2790], ["厚生委員会", 3486], ["建設委員会", 4212], ["文教委員会", 4922]]
+        .map(([committee, documentId]) => ({ stage: "審査", date: "2017-09-25", label: `${committee}で所管分を審査・採決`, url: minutesUrl(documentId) })),
+      { stage: "審査", date: "2017-09-26", label: "総務委員会で総合審査・採決", url: minutesUrl(2088) },
+      { stage: "表決", date: september29H29Date, label: "本会議で起立多数により原案可決", url: september29H29Plenary }
+    ]
+  };
+  civic.billDetails["h29-3t:第71号議案"] = {
+    timeline: [
+      { stage: "上程", date: september29H29Date, label: "日程第2として本会議で上程", url: september29H29Plenary },
+      { stage: "委員会付託", date: september29H29Date, label: "総務委員会へ付託", url: september29H29Plenary },
+      { stage: "審査", date: september29H29Date, label: "本会議の休憩中に総務委員会で審査・採決", url: minutesUrl(2090) },
+      { stage: "表決", date: september29H29Date, label: "本会議で異議なしにより原案可決", url: september29H29Plenary }
+    ]
+  };
+
+  for (const [meeting, number, agenda, date, url, outcome] of [
+    ["h29-3t", 1, 1, october19H29Date, october19H29Plenary, "異議なし"],
+    ["h29-3t", 2, 2, october19H29Date, october19H29Plenary, "異議なし"],
+    ["h29-4t", 3, 1, december7H29Date, december7H29Plenary, "起立多数"]
+  ]) {
+    civic.billDetails[`${meeting}:議員提出第${number}号議案`] = {
+      referral: "本会議で直ちに採決",
+      committeeResult: "上程後の委員会審査なし",
+      timeline: [
+        { stage: "上程", date, label: `追加日程第${agenda}として本会議で上程`, url },
+        { stage: "表決", date, label: `本会議で${outcome}により原案可決`, url }
+      ]
+    };
+  }
+
+  const settlement2016Reviews = [
+    ["2017-10-02", 1436], ["2017-10-03", 1438], ["2017-10-05", 1440],
+    ["2017-10-06", 1442], ["2017-10-10", 1444], ["2017-10-11", 1446]
+  ];
+  for (const [key, agenda] of [["general", 14], ["national-health", 15], ["late-elderly", 16], ["nursing-care", 17]]) {
+    const meetings = key === "general" ? settlement2016Reviews : [["2017-10-05", 1440]];
+    civic.billDetails[`h29-3t:settlement-2016-${key}`] = {
+      timeline: [
+        { stage: "上程", date: september22H29Date, label: `日程第${agenda}として本会議で上程`, url: september22H29Plenary },
+        { stage: "委員会付託", date: september22H29Date, label: "決算特別委員会へ付託", url: september22H29Plenary },
+        ...meetings.map(([date, documentId]) => ({ stage: "審査", date, label: "決算特別委員会で審査", url: minutesUrl(documentId) })),
+        { stage: "審査", date: "2017-10-16", label: "決算特別委員会で総括質疑の後、4会計を一括して起立多数により認定すべきものと決定", url: minutesUrl(1448) },
+        { stage: "表決", date: october19H29Date, label: "本会議で4会計を一括採決し、起立多数により認定", url: october19H29Plenary }
+      ]
+    };
+  }
+
   const february22H31Date = "2019-02-22";
   const february22H31Plenary = minutesUrl(534);
   const march26H31Date = "2019-03-26";
