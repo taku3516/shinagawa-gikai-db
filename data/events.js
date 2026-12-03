@@ -1,6 +1,6 @@
 // 自動生成ファイル。scripts/collect_events.py で更新する。
 window.SHINAGAWA_EVENTS = {
-  "generatedAt": "2026-12-02T14:38:07.992387Z",
+  "generatedAt": "2026-12-03T19:03:16.171025Z",
   "events": [
     {
       "id": "8c8e2e66944f32bfab29",
@@ -2510,29 +2510,6 @@ window.SHINAGAWA_EVENTS = {
       "endDate": "2026-12-31"
     },
     {
-      "id": "4f7447b371c977695ed5",
-      "title": "ARTE TOKYO（アルテ トーキョー）",
-      "summary": "2026年10月10日（土）～12月31日（木）、「ARTE TOKYO （東京国際文化芸術祭） 」が開催されます。 ARTE TOKYOは、東京で催されるアート、演劇、音楽、イルミネーション、エンターテインメントなど多彩なプログラムを結び合わせ、ひとつひとつの輝きを都市全体の魅力として描き出すフェスティバルです。初開催となる2026年は、臨海エリア、日比谷・丸の内エリア、代々木・渋谷エリアをコアエリアとして、東京2020大会文化プログラムのリバイバルをはじめとする多数のア…",
-      "url": "https://shinagawa-kanko.or.jp/event/arte-tokjyo",
-      "sourceId": "news",
-      "source": "しながわ観光協会",
-      "category": "地域イベント",
-      "dates": [
-        "2026-10-10",
-        "2026-12-31"
-      ],
-      "startTime": "",
-      "endTime": "",
-      "timeText": "",
-      "place": "",
-      "application": "",
-      "deadline": "",
-      "confidence": "estimated",
-      "newsId": "ed91bf4ad80a95881ef4",
-      "startDate": "2026-10-10",
-      "endDate": "2026-12-31"
-    },
-    {
       "id": "9d7bb548df958313a2aa",
       "title": "「食物繊維と青魚のダブルの力」からだがととのう ちょっといいごはん",
       "summary": "【テーマ】気にしていますか“血糖値” 鮭と野菜の焼き浸し 青菜のおろしポン酢和え もずくのみそ汁 きのこの混ぜご飯 豆花",
@@ -2712,29 +2689,6 @@ window.SHINAGAWA_EVENTS = {
       "endDate": "2026-12-20"
     },
     {
-      "id": "da21c658c4ccf9cc6526",
-      "title": "国際美術展 TOKYO ATLAS (東京アトラス）",
-      "summary": "2026年10月10日（土）～12月20日（日）、天王洲・台場・青海エリアで「国際美術展 TOKYO ATLAS」 が開催中です。 本イベントでは、東京の臨海エリアに国内外のアーティストが集い、都市と水辺が響き合うダイナミックな空間で“新しい東京の風景”をアートとして描き出します。",
-      "url": "https://shinagawa-kanko.or.jp/event/tokyo-atlas",
-      "sourceId": "news",
-      "source": "しながわ観光協会",
-      "category": "地域イベント",
-      "dates": [
-        "2026-10-10",
-        "2026-12-20"
-      ],
-      "startTime": "",
-      "endTime": "",
-      "timeText": "",
-      "place": "天王洲",
-      "application": "",
-      "deadline": "",
-      "confidence": "estimated",
-      "newsId": "6c3a27597d0453b17adc",
-      "startDate": "2026-10-10",
-      "endDate": "2026-12-20"
-    },
-    {
       "id": "1a5c9dbc657b792b2bdc",
       "title": "第48回 荏原第四地区子どもまつり（品川区民まつり）開催のお知らせ",
       "summary": "令和8年度荏原第四地区子どもまつり（品川区民まつり）を開催します。前半の部【午前10時から正午】 模擬店 ジュース、ベビーカステラ、ポップコーン、チョコバナナ 子どもコーナー おかしすくい、宝釣り、ペットボトルボウリング、コイン落とし、ストラックアウト 児童センター子どもコーナー ティーンズ放送局後半の部【午後4時から午後7時30分】 模擬店 午後4時から午後6時30分 ジュース、ベビーカステラ、ヨーヨーつり、豚汁、焼きそば、フランクフルト 児童センター子どもコーナー 午後…",
@@ -2800,28 +2754,6 @@ window.SHINAGAWA_EVENTS = {
       "newsId": "49352511603b6f5cdd3c",
       "startDate": "2026-10-15",
       "endDate": "2026-10-25"
-    },
-    {
-      "id": "cf8ed90355c0171bbee5",
-      "title": "【終了】大井町トラックス「第2回 鉄道FESTA！」",
-      "summary": "2026年10 月17 日（土）、OIMACHI TRACKS内、TRACKS PARK にて「第2回 鉄道FESTA」が開催されます。 今年4月に大盛況に終わった「鉄道FESTA！」が、さらにパワーアップ。今回は、大井町にゆかりのあるJR東日本、JR東日本ステーションサービス、東急電鉄、東京臨海高速鉄道の4社が大集合して、鉄道の魅力を楽しく体験できるイベントを開催します。",
-      "url": "https://shinagawa-kanko.or.jp/event/trainfesta2",
-      "sourceId": "news",
-      "source": "しながわ観光協会",
-      "category": "地域イベント",
-      "dates": [
-        "2026-10-17"
-      ],
-      "startTime": "",
-      "endTime": "",
-      "timeText": "",
-      "place": "大井",
-      "application": "",
-      "deadline": "",
-      "confidence": "estimated",
-      "newsId": "22fd391481d793ba07a8",
-      "startDate": "2026-10-17",
-      "endDate": "2026-10-17"
     },
     {
       "id": "738594db6f21af4cffed",
@@ -3441,14 +3373,13 @@ window.SHINAGAWA_EVENTS = {
     {
       "id": "0fdf4a53173e91f6b621",
       "title": "大井町イルミネーション 2026",
-      "summary": "2026年10月31日(土)~2027年1月11日(月・祝) 17:00~23:00 開催場所 大井町駅前中央通り 交通アクセス JR・りんかい線・東急大井町線 大井町駅 徒歩1分 マップ イベントカレンダー一覧に戻る 周辺スポット スポット 暖欒 大井町店 2026年11月26日 大井町のシーシャカフェ&バー 遊ぶ",
+      "summary": "2026年10月31日(土)~2027年1月11日(月・祝) 17:00~23:00 開催場所 大井町駅前中央通り 交通アクセス JR・りんかい線・東急大井町線 大井町駅 徒歩1分 マップ イベントカレンダー一覧に戻る 周辺スポット スポット 【休館中】日本ペイント明治記念館 2018年3月11日 明治の面影を残す赤",
       "url": "https://shinagawa-kanko.or.jp/event/ooiillumi2026/",
       "sourceId": "kanko",
       "source": "しながわ観光協会",
       "category": "文化・観光・スポーツ",
       "dates": [
         "2026-10-31",
-        "2026-11-26",
         "2027-01-11"
       ],
       "startTime": "17:00",
@@ -4203,7 +4134,7 @@ window.SHINAGAWA_EVENTS = {
     {
       "id": "7fa1c23a6e1845a37603",
       "title": "第8回 品川国際映画祭 2026",
-      "summary": "2026年11月9日(月)~14日(土) 開催場所 品川インターシティ 東京都港区港南2-15-2 交通アクセス JR 品川駅 港南口 徒歩5分 料金 入場無料 URL マップ イベントカレンダー一覧に戻る 周辺スポット スポット SKY ART J",
+      "summary": "2026年11月9日(月)~14日(土) 開催場所 品川インターシティ 東京都港区港南2-15-2 交通アクセス JR 品川駅 港南口 徒歩5分 料金 入場無料 URL マップ イベントカレンダー一覧に戻る 周辺スポット スポット 御殿山庭園 202",
       "url": "https://shinagawa-kanko.or.jp/event/international-cinema-fes2026/",
       "sourceId": "kanko",
       "source": "しながわ観光協会",
@@ -4373,7 +4304,7 @@ window.SHINAGAWA_EVENTS = {
     {
       "id": "02cb779466e040ca1e46",
       "title": "【終了】立会川龍馬通り繁栄会「龍馬祭」",
-      "summary": "2026年11月14日(土) 11:00~16:00 開催場所 立会川駅周辺 交通アクセス 京急線 立会川駅 徒歩1分 URL マップ イベントカレンダー一覧に戻る 周辺スポット スポット しながわ花海道 2018年3月9日 春は菜の花",
+      "summary": "2026年11月14日(土) 11:00~16:00 開催場所 立会川駅周辺 交通アクセス 京急線 立会川駅 徒歩1分 URL マップ イベントカレンダー一覧に戻る 周辺スポット スポット 坂本龍馬像 2018年3月9日 立会川で過ごした",
       "url": "https://shinagawa-kanko.or.jp/event/ryoumasai2026/",
       "sourceId": "kanko",
       "source": "しながわ観光協会",
@@ -5101,7 +5032,7 @@ window.SHINAGAWA_EVENTS = {
     {
       "id": "3bdf0afa6cf4dad8469c",
       "title": "【終了】小山八幡神社 「新嘗祭」・「ご飯に合うおかずフェス」",
-      "summary": "2026年11月22日(日) 開催場所 小山八幡神社 東京都品川区荏原7-5-14 交通アクセス 東急目黒線 西小山駅 徒歩7分 URL 備考 ※状況により内容が変更される場合があります。 マップ イベントカレンダー一覧に戻る 周辺スポット スポット バルピパル 2",
+      "summary": "2026年11月22日(日) 開催場所 小山八幡神社 東京都品川区荏原7-5-14 交通アクセス 東急目黒線 西小山駅 徒歩7分 URL 備考 ※状況により内容が変更される場合があります。 マップ イベントカレンダー一覧に戻る 周辺スポット スポット 【移転】Pas",
       "url": "https://shinagawa-kanko.or.jp/event/koyama-niname2026/",
       "sourceId": "kanko",
       "source": "しながわ観光協会",
@@ -5421,7 +5352,7 @@ window.SHINAGAWA_EVENTS = {
     {
       "id": "01f012ce60bdd775f861",
       "title": "【終了】第10回 大井蔵王権現神社「ごんげん市」",
-      "summary": "2026年11月29日(日) 12:00~18:00 開催場所 大井蔵王権現神社前 東京都品川区大井1-14-8 交通アクセス JR・東急大井町線・りんかい線 大井町駅西口 徒歩5分 マップ イベントカレンダー一覧に戻る 周辺スポット スポット COFFEE & SWEETS AWAYA(アワヤ洋菓子店) 2022年",
+      "summary": "2026年11月29日(日) 12:00~18:00 開催場所 大井蔵王権現神社前 東京都品川区大井1-14-8 交通アクセス JR・東急大井町線・りんかい線 大井町駅西口 徒歩5分 マップ イベントカレンダー一覧に戻る 周辺スポット スポット 仙台味噌醸造所 2018年5月18日 寛永2年からの歴史を受け継ぐ 老舗",
       "url": "https://shinagawa-kanko.or.jp/event/gongenichi10/",
       "sourceId": "kanko",
       "source": "しながわ観光協会",
@@ -5547,9 +5478,9 @@ window.SHINAGAWA_EVENTS = {
       "endDate": "2026-12-28"
     },
     {
-      "id": "62b418c33180e37697ec",
-      "title": "12月2日開催の委員会の予定を掲載。",
-      "summary": "12月2日開催の委員会の予定を掲載。 は 品川区議会 で公開された投稿です。",
+      "id": "335435bc4515ec281541",
+      "title": "12月2日開催の委員会の結果を掲載。",
+      "summary": "12月2日開催の委員会の結果を掲載。 は 品川区議会 で公開された投稿です。",
       "url": "https://gikai.city.shinagawa.tokyo.jp/info/21038.html",
       "sourceId": "news",
       "source": "品川区議会",
@@ -5623,28 +5554,6 @@ window.SHINAGAWA_EVENTS = {
       "endDate": "2026-12-16"
     },
     {
-      "id": "d8251e2fa297d54a9dec",
-      "title": "令和8年度マンション管理セミナー（第一回）参加者募集（申込み11月19日まで）",
-      "summary": "みなさんの管理規約は改正区分所有法に対応していますか？※講演＋グループ討議の2部構成",
-      "url": "https://www.city.shinagawa.tokyo.jp/kurashi/sumai/1009380/1011964.html",
-      "sourceId": "city-calendar",
-      "source": "品川区 イベントカレンダー",
-      "category": "くらし",
-      "dates": [
-        "2026-12-02"
-      ],
-      "startTime": "18:30",
-      "endTime": "20:00",
-      "timeText": "午後6時30分から午後8時00分まで （午後6時受付開始）",
-      "place": "品川区役所第二庁舎5階 251会議室",
-      "application": "",
-      "deadline": "2026-11-19",
-      "periods": [],
-      "confidence": "official",
-      "startDate": "2026-12-02",
-      "endDate": "2026-12-02"
-    },
-    {
       "id": "62f1ec872865075d0ea0",
       "title": "令和8年度思春期講演会",
       "summary": "令和8年度のテーマは「思春期のこころとからだ～親が知っておきたい性の話～」です。思春期の変化を理解し、かかわりに役立つヒントを一緒に学びませんか。",
@@ -5669,7 +5578,7 @@ window.SHINAGAWA_EVENTS = {
     {
       "id": "dc574bbc937b6b4ec5a6",
       "title": "議会運営委員会",
-      "summary": "○令和８年第４回定例会について ○令和９年第１回定例会の日程について ○その他 ※上記の件名は、当日変更となる場合があります。",
+      "summary": "○令和８年第４回定例会について ○令和９年第１回定例会の日程について ○その他",
       "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/inkai-schedule/gikai_unei",
       "sourceId": "gikai-committee",
       "source": "品川区議会",
@@ -6163,6 +6072,28 @@ window.SHINAGAWA_EVENTS = {
       "confidence": "official",
       "startDate": "2026-12-10",
       "endDate": "2026-12-10"
+    },
+    {
+      "id": "a55663241c7cf2150d6c",
+      "title": "【品川区】五反田TOCビルで入場無料の親子イベント「リトル・ママフェスタ」が12/11・12に開催されます",
+      "summary": "マタニティから未就学児のいるファミリーを対象にした親子イベント「リトル・ママフェスタ 五反田2026Dec.」が、2026年12月11日（金）・12日（土）の2日間、五反田TOCビル13階展示ホールで開催されます。入場は […]",
+      "url": "https://shinagawa.goguynet.jp/2026/12/03/little-mama-festa-gotanda",
+      "sourceId": "news",
+      "source": "号外NET 品川区",
+      "category": "地域イベント",
+      "dates": [
+        "2026-12-11"
+      ],
+      "startTime": "",
+      "endTime": "",
+      "timeText": "",
+      "place": "",
+      "application": "",
+      "deadline": "",
+      "confidence": "estimated",
+      "newsId": "ba98b757b036b00ccaa7",
+      "startDate": "2026-12-11",
+      "endDate": "2026-12-11"
     },
     {
       "id": "f6e7c4ec76ed44f091f5",
@@ -7487,7 +7418,7 @@ window.SHINAGAWA_EVENTS = {
       "sourceId": "city-calendar",
       "source": "品川区 イベントカレンダー",
       "status": "ok",
-      "accepted": 98
+      "accepted": 97
     },
     {
       "sourceId": "gikai-committee",
@@ -7507,7 +7438,7 @@ window.SHINAGAWA_EVENTS = {
       "sourceId": "news",
       "source": "区のニュース",
       "status": "ok",
-      "accepted": 106
+      "accepted": 104
     }
   ]
 };
