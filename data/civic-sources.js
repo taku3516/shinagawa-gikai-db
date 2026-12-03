@@ -408,14 +408,43 @@ window.SHINAGAWA_CIVIC_SOURCES = {
     ]
   };
 
-  const h24Sessions = {
+  const historicalSessions = {
+    "h23-1t": { introduced: ["2011-02-25", 294], reviewed: "2011-02-28", voted: ["2011-03-29", 298] },
+    "h23-2t": { introduced: ["2011-06-24", 302], reviewed: "2011-06-27", voted: ["2011-07-06", 304] },
+    "h23-3t": { introduced: ["2011-09-22", 308], reviewed: "2011-09-26", voted: ["2011-10-21", 310] },
+    "h23-4t": { introduced: ["2011-11-25", 314], reviewed: "2011-11-28", voted: ["2011-12-07", 316] },
     "h24-1t": { introduced: ["2012-02-24", 322], reviewed: "2012-02-27", voted: ["2012-03-23", 326] },
     "h24-2t": { introduced: ["2012-06-22", 330], reviewed: "2012-06-25", voted: ["2012-07-05", 332] },
     "h24-3t": { introduced: ["2012-09-21", 336], reviewed: "2012-09-24", voted: ["2012-10-19", 338] },
     "h24-4t": { introduced: ["2012-11-22", 342], reviewed: "2012-11-26", voted: ["2012-12-07", 346] }
   };
   // 議事日程と委員長報告で旧来の詳細IDを照合し、本会議の採決方法を記録する。
-  const h24RegularBills = [
+  const historicalRegularBills = [
+    ["h23-1t", "総務委員会", 1878, [
+      [10, "1h87kf7"], [11, "1s312iq"], [12, "11zuiqa"], [13, "1q0fs6s"],
+      [14, "r213zw"], [15, "l0q7mo"], [16, "1r1ogt4"], [17, "1pgau7m"]
+    ], [10, 11, 12]],
+    ["h23-1t", "区民委員会", 2602, [[18, "1uij6a5"]], []],
+    ["h23-1t", "厚生委員会", 3290, [[19, "1c3h5y6"], [20, "wqxjp8"], [21, "1co6x47"]], [21]],
+    ["h23-1t", "建設委員会", 4002, [[22, "1esdedt"], [23, "qs9epx"], [24, "1n00z6w"]], [22]],
+    ["h23-1t", "文教委員会", 4724, [[25, "1weoyi4"], [26, "1eov86o"], [27, "19fnn35"]], []],
+    ["h23-2t", "総務委員会", 1884, [
+      [33, "vcrjia"], [34, "1xthtbg"], [37, "1sbilgg"], [38, "4wyqfx"], [39, "1g70bp5", "起立全員"],
+      [40, "e0ke4e"], [41, "amd7u7"], [42, "mbrk7g"], [43, "uv8rek"], [44, "1axhs46"]
+    ], [40, 41, 42, 43]],
+    ["h23-2t", "区民委員会", 2608, [[35, "bxate7"]], [35]],
+    ["h23-2t", "文教委員会", 4730, [[36, "1ves7kl"]], []],
+    ["h23-3t", "総務委員会", 1892, [[48, "136ztxp"]], [48]],
+    ["h23-3t", "文教委員会", 4738, [[49, "1cous1b"]], [49]],
+    ["h23-3t", "厚生委員会", 3304, [[50, "1jdgp74"], [51, "1f5dm6k"]], []],
+    ["h23-3t", "建設委員会", 4016, [[52, "16hqcne"]], []],
+    ["h23-4t", "総務委員会", 1898, [[54, "1f8ybsh"], [61, "7va2d1"]], []],
+    ["h23-4t", "区民委員会", 2622, [[55, "19lgu44"], [56, "g89el1"]], [55]],
+    ["h23-4t", "厚生委員会", 3310, [[62, "1a3w65j"], [63, "zfvp43"], [64, "urr06p"], [65, "1kex3bg"]], []],
+    ["h23-4t", "建設委員会", 4024, [[58, "kktteb"], [66, "16hwlbg"], [67, "1ln3ly2"], [68, "76lcr2"], [69, "1gd9me7"]], [66, 68, 69]],
+    ["h23-4t", "文教委員会", 4744, [[57, "9mutto"], [59, "31hiy9"], [60, "8onbr9"]], [60]],
+    ["h23-4t", "総務委員会", 1902, [[70, "1lril1m"]], [], { introduced: ["2011-12-07", 316], reviewed: "2011-12-07" }],
+    ["h23-4t", "文教委員会", 4748, [[71, "asz7oy"], [72, "1db8zuu"]], [], { introduced: ["2011-12-07", 316], reviewed: "2011-12-07" }],
     ["h24-1t", "総務委員会", 1906, [[9, "1x7wvt2"], [10, "tij887"], [41, "1w15wx3"], [42, "qswr17"], [43, "8mr77r"]], [10]],
     ["h24-1t", "区民委員会", 2628, [[11, "u3au8p"], [12, "145w5wl"], [13, "je6crv"], [14, "122k9ix"], [15, "14bcrvp"], [16, "1j20f1e"], [17, "1qiruvj"]], [11, 12]],
     ["h24-1t", "厚生委員会", 3316,
@@ -443,12 +472,12 @@ window.SHINAGAWA_CIVIC_SOURCES = {
     ["h24-4t", "文教委員会", 4780, [[90, "15yw28j"], [91, "1grr8ch"]], [], { introduced: ["2012-12-07", 346], reviewed: "2012-12-07" }]
   ];
 
-  for (const [meeting, committee, reviewId, records, majority, changes] of h24RegularBills) {
+  for (const [meeting, committee, reviewId, records, majority, changes] of historicalRegularBills) {
     const { introduced: [introDate, introId], reviewed, voted: [voteDate, voteId] } =
-      { ...h24Sessions[meeting], ...changes };
+      { ...historicalSessions[meeting], ...changes };
     const reviewPrefix = introDate === reviewed ? "本会議休憩中に" : "";
-    for (const [number, key] of records) {
-      const method = majority.includes(number) ? "起立多数" : "異議なし";
+    for (const [number, key, recordedMethod] of records) {
+      const method = recordedMethod || (majority.includes(number) ? "起立多数" : "異議なし");
       civic.billDetails[`${meeting}:record-${key}`] = {
         timeline: [
           { stage: "上程", date: introDate, label: `本会議で第${number}号議案を上程`, url: minutesUrl(introId) },
@@ -458,6 +487,93 @@ window.SHINAGAWA_CIVIC_SOURCES = {
         ]
       };
     }
+  }
+
+  const h23BudgetReviews = [
+    ["2011-03-08", 948, "歳入・議会費・公債費・予備費などを審査"],
+    ["2011-03-10", 950, "総務費を審査"],
+    ["2011-03-11", 952, "民生費を審査"],
+    ["2011-03-14", 954, "民生費の審査を続け、衛生費・産業経済費・土木費・教育費の説明を聴取"],
+    ["2011-03-15", 956, "衛生費・産業経済費・教育費を審査"],
+    ["2011-03-16", 958, "土木費と地震関連を審査"]
+  ];
+  const h23BudgetKeys = ["1cef5b1", "1jlo3gv", "pskx9p", "6v8tac", "rk4gox", "1k5fvlu", "y7rdxm", "i22box", "9umt81"];
+  for (const [index, key] of h23BudgetKeys.entries()) {
+    const number = index + 1;
+    const supplemental = number <= 5;
+    const scopedReviews = number === 6 ? h23BudgetReviews : [["2011-03-11", 952, "当該会計の歳入・歳出を審査"]];
+    const reviews = supplemental
+      ? [{ stage: "審査", date: "2011-03-07", label: "予算特別委員会で補正予算を審査・採決", url: minutesUrl(946) }]
+      : [
+        ...scopedReviews.map(([date, id, label]) => ({
+          stage: "審査", date, label: `予算特別委員会で${label}`, url: minutesUrl(id)
+        })),
+        { stage: "審査", date: "2011-03-22", label: "予算特別委員会で総括質疑・一括採決", url: minutesUrl(960) }
+      ];
+    const method = number === 3 ? "異議なし" : "起立多数";
+    civic.billDetails[`h23-1t:record-${key}`] = {
+      timeline: [
+        { stage: "上程", date: "2011-02-25", label: `本会議で第${number}号議案を上程`, url: minutesUrl(294) },
+        { stage: "委員会付託", date: "2011-02-25", label: "予算特別委員会を設置し審査を付託", url: minutesUrl(294) },
+        ...reviews,
+        { stage: "表決", date: supplemental ? "2011-03-10" : "2011-03-29",
+          label: `本会議で${method}により原案可決`, url: minutesUrl(supplemental ? 296 : 298) }
+      ]
+    };
+  }
+
+  for (const [meeting, key, number, date, documentId, result] of [
+    ["h23-1t", "8u827v", 28, "2011-03-29", 298, "原案に同意"],
+    ["h23-2t", "1goavh8", 45, "2011-07-06", 304, "区長推薦のとおり賛成と決定"],
+    ["h23-3t", "1fwydoh", 53, "2011-09-22", 308, "原案に同意"]
+  ]) {
+    const url = minutesUrl(documentId);
+    civic.billDetails[`${meeting}:record-${key}`] = {
+      referral: "本会議で直ちに採決",
+      timeline: [
+        { stage: "上程", date, label: `本会議で第${number}号議案を上程`, url },
+        { stage: "表決", date, label: `本会議で異議なしにより${result}`, url }
+      ]
+    };
+  }
+
+  for (const [meeting, key, number, committee, reviewId] of [
+    ["h23-1t", "um98ee", 1, "厚生委員会", 3290],
+    ["h23-4t", "17niviu", 5, "建設委員会", 4024]
+  ]) {
+    const { introduced: [date, introId], reviewed, voted: [voteDate, voteId] } = historicalSessions[meeting];
+    civic.billDetails[`${meeting}:record-${key}`] = {
+      timeline: [
+        { stage: "上程", date, label: `本会議で議員提出第${number}号議案を上程`, url: minutesUrl(introId) },
+        { stage: "委員会付託", date, label: `${committee}へ付託`, url: minutesUrl(introId) },
+        { stage: "審査", date: reviewed, label: `${committee}で否決すべきものと決定`, url: minutesUrl(reviewId) },
+        { stage: "表決", date: voteDate, label: "本会議で原案を採決し、起立少数により否決", url: minutesUrl(voteId) }
+      ]
+    };
+  }
+
+  const h23SettlementReviews = [
+    ["2011-10-03", 1340, "歳入全般・議会費など"],
+    ["2011-10-04", 1342, "総務費"],
+    ["2011-10-05", 1344, "民生費"],
+    ["2011-10-11", 1346, "衛生費・産業経済費"],
+    ["2011-10-12", 1348, "土木費"],
+    ["2011-10-13", 1350, "教育費"]
+  ];
+  for (const account of ["general", "national-health", "old-age-medical", "elderly-health", "long-term-care"]) {
+    const reviews = account === "general" ? h23SettlementReviews : [["2011-10-05", 1344, "当該会計の歳入・歳出"]];
+    const method = account === "old-age-medical" ? "単独で採決し、異議なし" : "4会計を一括採決し、起立多数";
+    civic.billDetails[`h23-3t:fy2010-${account}`] = {
+      timeline: [
+        { stage: "上程", date: "2011-09-22", label: "本会議で5会計の決算を一括上程", url: minutesUrl(308) },
+        { stage: "委員会付託", date: "2011-09-22", label: "決算特別委員会を設置し審査を付託", url: minutesUrl(308) },
+        ...reviews.map(([date, id, subject]) => ({
+          stage: "審査", date, label: `決算特別委員会で${subject}を審査`, url: minutesUrl(id)
+        })),
+        { stage: "審査", date: "2011-10-17", label: `決算特別委員会で総括質疑の後、${method}により認定すべきものと決定`, url: minutesUrl(1352) },
+        { stage: "表決", date: "2011-10-21", label: `本会議で${method}により認定`, url: minutesUrl(310) }
+      ]
+    };
   }
 
   // 補正予算の先行採決と当初予算の会計別審査を区別する。
@@ -495,10 +611,13 @@ window.SHINAGAWA_CIVIC_SOURCES = {
   }
 
   for (const [meeting, key, number, committees, overallDate, overallId, method] of [
+    ["h23-2t", "1gx6x1g", 32, [["区民", 2608], ["厚生", 3296], ["建設", 4008], ["文教", 4730]], "2011-06-28", 1886, "異議なし"],
+    ["h23-3t", "b04ctt", 46, [["区民", 2616], ["厚生", 3304], ["建設", 4016], ["文教", 4738]], "2011-09-27", 1894, "起立多数"],
+    ["h23-3t", "1divrxy", 47, [["厚生", 3304]], "2011-09-27", 1894, "異議なし"],
     ["h24-2t", "1jfod24", 48, [["厚生", 3326], ["建設", 4040]], "2012-06-26", 1918, "異議なし"],
     ["h24-3t", "eer965", 59, [["区民", 2646], ["厚生", 3334], ["建設", 4050], ["文教", 4770]], "2012-09-25", 1926, "起立多数"]
   ]) {
-    const { introduced: [date, introId], reviewed, voted: [voteDate, voteId] } = h24Sessions[meeting];
+    const { introduced: [date, introId], reviewed, voted: [voteDate, voteId] } = historicalSessions[meeting];
     civic.billDetails[`${meeting}:record-${key}`] = {
       timeline: [
         { stage: "上程", date, label: `本会議で第${number}号議案を上程`, url: minutesUrl(introId) },
@@ -517,7 +636,7 @@ window.SHINAGAWA_CIVIC_SOURCES = {
     ["h24-1t", "1ncf697", 46, "区長推薦のとおり賛成と決定"],
     ["h24-2t", "clnk8w", 58, "原案に同意"]
   ]) {
-    const [date, id] = h24Sessions[meeting].voted;
+    const [date, id] = historicalSessions[meeting].voted;
     const url = minutesUrl(id);
     civic.billDetails[`${meeting}:record-${key}`] = {
       referral: "本会議で直ちに採決",
