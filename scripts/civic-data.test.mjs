@@ -876,6 +876,27 @@ test("平成27年第4回の修正可決と平成28年第1回臨時会の議決�
   assert.match(special.find(bill => bill.title === "議員派遣の件").splitPartyVote, /反対：共産、維・無、ネット/);
 });
 
+test("平成26年前半56案件は休憩中の審査と否決案件の採決を確認できる", () => {
+  const { billDetails } = context.window.SHINAGAWA_CIVIC_SOURCES;
+  const bills = civic.bills().filter(bill => ["h26-1t", "h26-2t"].includes(bill.meetingId));
+  assert.equal(bills.length, 56);
+  for (const bill of bills) {
+    const timeline = billDetails[bill.id]?.timeline;
+    assert.ok(timeline?.length, bill.id);
+    assert.equal(timeline[0].stage, "上程", bill.id);
+    assert.equal(timeline.at(-1).stage, "表決", bill.id);
+  }
+  const rows = key => billDetails[key].timeline;
+  const docs = key => Array.from(rows(key), item => item.url.match(/Id=(\d+)/)[1]);
+  assert.deepEqual(docs("h26-1t:record-71oxxh"), ["382", "382", "1002", "1004", "1006", "1008", "1010", "1012", "1014", "386"]);
+  assert.deepEqual(docs("h26-1t:record-uolrt3"), ["386", "386", "1978", "386"]);
+  assert.deepEqual(docs("h26-2t:record-164kgge"), ["390", "390", "2698", "3388", "4108", "4826", "1988", "392"]);
+  assert.deepEqual(docs("h26-2t:record-2xbal5"), ["390", "390", "3388", "392"]);
+  assert.match(rows("h26-2t:record-2xbal5").at(-1).label, /起立少数.*否決/);
+  assert.equal(bills.find(bill => bill.id === "h26-1t:record-u8pl1z").result, "同意");
+  assert.equal(bills.find(bill => bill.id === "h26-2t:record-3w0fhq").result, "推薦に賛成");
+});
+
 test("平成27年前半73案件から正式会議録と複数日にわたる審査を確認できる", () => {
   const { billDetails } = context.window.SHINAGAWA_CIVIC_SOURCES;
   const bills = civic.bills().filter(bill => ["h27-1t", "h27-1r", "h27-2t"].includes(bill.meetingId));
