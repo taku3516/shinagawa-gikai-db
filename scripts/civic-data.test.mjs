@@ -1191,6 +1191,28 @@ test("令和8年第2回定例会の表決25件を公式PDFの記号どおりに�
   assert.equal(votes["r08-2t:第83号議案"].type, "unanimous");
 });
 
+test("令和8年第4回定例会の公開済み議案と質問通告を収録する", () => {
+  const { billDetails, votes } = context.window.SHINAGAWA_CIVIC_SOURCES;
+  const session = civic.bills().filter(bill => bill.meetingId === "r08-4t");
+  assert.deepEqual(Array.from(session, bill => Number(/第(\d+)号/.exec(bill.id)[1])).sort((a, b) => a - b),
+    Array.from({ length: 14 }, (_, i) => i + 107));
+  for (const bill of session) {
+    assert.equal(bill.meeting.name, "令和8年第4回定例会");
+    assert.equal(bill.result, "");
+    assert.ok(bill.links.some(link => link.url.endsWith("/r08_04t/r08_04t1")));
+    assert.equal(votes[bill.id], undefined);
+    assert.ok(!billDetails[bill.id]?.timeline?.some(step => step.stage === "表決" && !step.planned));
+  }
+  const questions = db.years.r08.questions.filter(question => question.meetingId === "r08-4t");
+  assert.equal(new Set(questions.map(question => question.memberId)).size, 9);
+  assert.equal(questions.reduce((sum, question) => sum + question.topics.length, 0), 36);
+  assert.equal(questions.filter(question => question.date === "12月3日").length, 5);
+  assert.equal(questions.filter(question => question.date === "12月4日").length, 4);
+  assert.ok(questions.every(question => !question.qaSummaries?.length
+    && question.links.some(link => link.url.endsWith("/r08_04t/r08_04t2"))));
+  assert.ok(db.years.r08.questions.some(question => question.meetingId === "r08-2t" && question.qaSummaries.length));
+});
+
 test("平成31年第1回定例会の35議案を2019年に収録し審議経過を付ける", () => {
   const { billDetails } = context.window.SHINAGAWA_CIVIC_SOURCES;
   const rows = id => billDetails[id].timeline;

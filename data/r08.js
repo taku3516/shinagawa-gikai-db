@@ -3,7 +3,7 @@ window.SHINAGAWA_DB = window.SHINAGAWA_DB || { site: null, years: {} };
 window.SHINAGAWA_DB.years["r08"] = {
   "id": "r08",
   "label": "令和8年",
-  "updatedAt": "2026-07-15",
+  "updatedAt": "2026-12-03",
   "yearSummary": {
     "title": "令和8年の流れ",
     "text": "第1回定例会で施政方針・代表質問・予算審査、第1回臨時会で本会議、第2回定例会で一般質問・議案審査、秋の第3回定例会で決算審査が予定されています。月例の常任委員会・特別委員会も並行して開かれます。"
@@ -1068,9 +1068,318 @@ window.SHINAGAWA_DB.years["r08"] = {
           "label": "提出議案・請願・陳情"
         }
       ]
+    },
+    {
+      "id": "r08-4t",
+      "monthLabel": "12月",
+      "name": "令和8年第4回定例会",
+      "type": "定例会",
+      "summary": "公式の提出議案と一般質問の通告を掲載しています。",
+      "detailLead": "会期は12月3日から17日までの予定です。一般質問は公式通告に基づきます。議決結果と質問・答弁の要約は公式資料を確認でき次第追加します。",
+      "links": [
+        {
+          "type": "official",
+          "label": "本会議資料を見る",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/r08_04t"
+        },
+        {
+          "type": "official",
+          "label": "提出議案を見る",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/r08_04t/r08_04t1"
+        },
+        {
+          "type": "official",
+          "label": "質問者・発言事項を見る",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/r08_04t/r08_04t2"
+        },
+        {
+          "type": "official",
+          "label": "日程を見る",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/schedule/20843.html"
+        }
+      ],
+      "stats": [
+        {
+          "value": "14件",
+          "label": "公開済みの区長提出議案"
+        },
+        {
+          "value": "9人・36項目",
+          "label": "一般質問の通告"
+        }
+      ],
+      "events": [
+        {
+          "date": "12月3日",
+          "title": "一般質問（公式予定）",
+          "description": "5人が通告しています。"
+        },
+        {
+          "date": "12月4日",
+          "title": "一般質問・議案上程（公式予定）",
+          "description": "4人が一般質問を通告しています。"
+        },
+        {
+          "date": "12月17日",
+          "title": "委員長報告・表決（公式予定）",
+          "description": "本会議の日程は公式資料で確認できます。"
+        }
+      ]
     }
   ],
   "bills": [
+    {
+      "meetingId": "r08-4t",
+      "number": "第108号 議案",
+      "proposer": "区長提出",
+      "title": "第108号 議案 品川区情報公開条例の一部を改正する条例",
+      "summary": "区民の知る権利を尊重するため情報提供施策のさらなる充実を図るとともに、行政情報の公開を受けた者による当該行政情報の不当な使用を禁止するほか、公務員等の氏名に係る情報を公開する範囲を見直す。 施行期日 令和９年４月１日",
+      "tags": [
+        "条例議案"
+      ],
+      "result": "",
+      "links": [
+        {
+          "type": "official",
+          "label": "公式の議案一覧を見る",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/r08_04t/r08_04t1"
+        }
+      ]
+    },
+    {
+      "meetingId": "r08-4t",
+      "number": "第109号 議案",
+      "proposer": "区長提出",
+      "title": "第109号 議案 品川区廃棄物の処理および再利用に関する条例の一部を改正する条例",
+      "summary": "廃棄物処理手数料の額を改定する。 〔廃棄物処理手数料の額〕 ⑴ １日平均１０キログラムを超える量の家庭廃棄物の廃棄物処理手数料 〔現 行〕１キログラムにつき ４６円 〔改正後〕１キログラムにつき ５３円 ⑵ 粗大ごみの廃棄物処理手数料 〔現 行〕１品目につき ２，８００円を限度として品目別に定める額 〔改正後〕１品目につき ３，２００円を限度として品目別に定める額 ⑶ 事業系一般廃棄物または一般廃棄物と併せて処理する産業廃棄物の廃棄物処理手数料 〔現 行〕１キログラムにつき ４６円 〔改正後〕１キログラムにつき ５３円 施行期日 令和９年１０月１日",
+      "tags": [
+        "条例議案"
+      ],
+      "result": "",
+      "links": [
+        {
+          "type": "official",
+          "label": "公式の議案一覧を見る",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/r08_04t/r08_04t1"
+        }
+      ]
+    },
+    {
+      "meetingId": "r08-4t",
+      "number": "第110号 議案",
+      "proposer": "区長提出",
+      "title": "第110号 議案 品川区北品川一、三丁目付近再構築工事請負契約",
+      "summary": "○契約の方法 制限付き一般競争入札による契約 ○契約金額 １億９，７３４万円 ○契約の相手方 株式会社松本組東京支店 ○工期 契約締結の日の翌日～令和１０年２月９日",
+      "tags": [
+        "契約議案"
+      ],
+      "result": "",
+      "links": [
+        {
+          "type": "official",
+          "label": "公式の議案一覧を見る",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/r08_04t/r08_04t1"
+        }
+      ]
+    },
+    {
+      "meetingId": "r08-4t",
+      "number": "第111号 議案",
+      "proposer": "区長提出",
+      "title": "第111号 議案 勝島地区雨水管整備工事請負契約の変更について",
+      "summary": "契約金額の変更について 〔変更前〕 ８億３，７２４万３，０００円 〔変更後〕 ９億４８０万５，０００円",
+      "tags": [
+        "契約議案"
+      ],
+      "result": "",
+      "links": [
+        {
+          "type": "official",
+          "label": "公式の議案一覧を見る",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/r08_04t/r08_04t1"
+        }
+      ]
+    },
+    {
+      "meetingId": "r08-4t",
+      "number": "第112号 議案",
+      "proposer": "区長提出",
+      "title": "第112号 議案 源氏前小学校改築電気設備工事請負契約の変更について",
+      "summary": "契約金額の変更について 〔変更前〕 ９億５，０５３万２，０００円 〔変更後〕 １０億３１６万７，０００円",
+      "tags": [
+        "契約議案"
+      ],
+      "result": "",
+      "links": [
+        {
+          "type": "official",
+          "label": "公式の議案一覧を見る",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/r08_04t/r08_04t1"
+        }
+      ]
+    },
+    {
+      "meetingId": "r08-4t",
+      "number": "第113号 議案",
+      "proposer": "区長提出",
+      "title": "第113号 議案 臨海部広域斎場組合規約の変更について",
+      "summary": "臨海部広域斎場組合における施設整備基金積立金に係る組織区の負担金の負担割合の算定方法を変更するため、同組合の規約を変更する。",
+      "tags": [
+        "事件議案"
+      ],
+      "result": "",
+      "links": [
+        {
+          "type": "official",
+          "label": "公式の議案一覧を見る",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/r08_04t/r08_04t1"
+        }
+      ]
+    },
+    {
+      "meetingId": "r08-4t",
+      "number": "第114号 議案",
+      "proposer": "区長提出",
+      "title": "第114号 議案 介護用ベッド他の買入れについて",
+      "summary": "○種類および数量 特別養護老人ホームおよび認知症高齢者グループホーム運営用製品一式 ○買入価格 ６，１０５万円 ○契約の方法 制限付き一般競争入札による契約 ○契約の相手方 株式会社ウチダシステムズ ○納期 令和９年８月３１日",
+      "tags": [
+        "事件議案"
+      ],
+      "result": "",
+      "links": [
+        {
+          "type": "official",
+          "label": "公式の議案一覧を見る",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/r08_04t/r08_04t1"
+        }
+      ]
+    },
+    {
+      "meetingId": "r08-4t",
+      "number": "第115号 議案",
+      "proposer": "区長提出",
+      "title": "第115号 議案 介護浴槽他の買入れについて",
+      "summary": "○種類および数量 特別養護老人ホームおよび認知症高齢者グループホーム運営用製品一式 ○買入価格 ５，７７５万円 ○契約の方法 制限付き一般競争入札による契約 ○契約の相手方 アビリティーズ・ケアネット株式会社 ○納期 令和９年８月３１日",
+      "tags": [
+        "事件議案"
+      ],
+      "result": "",
+      "links": [
+        {
+          "type": "official",
+          "label": "公式の議案一覧を見る",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/r08_04t/r08_04t1"
+        }
+      ]
+    },
+    {
+      "meetingId": "r08-4t",
+      "number": "第116号 議案",
+      "proposer": "区長提出",
+      "title": "第116号 議案 指定管理者の指定について",
+      "summary": "公の施設の管理を行わせるため、指定管理者を指定する。 ○施設の名称 南大井六丁目区営住宅 荏原七丁目区営住宅 西中延区営住宅 二葉一丁目区営住宅 西大井六丁目区営住宅 南大井一丁目区営住宅 南大井五丁目区営住宅 中延一丁目区営住宅 西大井六丁目第二区営住宅 東大井三丁目区営住宅 西五反田五丁目区営住宅 西大井六丁目第三区営住宅 大井二丁目区営住宅 ○指定管理者 株式会社品川宅建管理センター ○指定期間 令和９年４月１日～令和１４年３月３１日",
+      "tags": [
+        "事件議案"
+      ],
+      "result": "",
+      "links": [
+        {
+          "type": "official",
+          "label": "公式の議案一覧を見る",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/r08_04t/r08_04t1"
+        }
+      ]
+    },
+    {
+      "meetingId": "r08-4t",
+      "number": "第117号 議案",
+      "proposer": "区長提出",
+      "title": "第117号 議案 指定管理者の指定について",
+      "summary": "公の施設の管理を行わせるため、指定管理者を指定する。 ○施設の名称 品川区立ファミーユ小山 品川区立ファミーユ大井 品川区立ファミーユ旗の台 品川区立ファミーユ南大井 品川区立ファミーユ下神明 品川区立ファミーユ西品川 ○指定管理者 株式会社品川宅建管理センター ○指定期間 令和９年４月１日～令和１４年３月３１日",
+      "tags": [
+        "事件議案"
+      ],
+      "result": "",
+      "links": [
+        {
+          "type": "official",
+          "label": "公式の議案一覧を見る",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/r08_04t/r08_04t1"
+        }
+      ]
+    },
+    {
+      "meetingId": "r08-4t",
+      "number": "第118号 議案",
+      "proposer": "区長提出",
+      "title": "第118号 議案 指定管理者の指定について",
+      "summary": "公の施設の管理を行わせるため、指定管理者を指定する。 ○施設の名称 品川区立環境学習交流施設 ○指定管理者 アクティオ株式会社 ○指定期間 令和９年４月１日～令和１４年３月３１日",
+      "tags": [
+        "事件議案"
+      ],
+      "result": "",
+      "links": [
+        {
+          "type": "official",
+          "label": "公式の議案一覧を見る",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/r08_04t/r08_04t1"
+        }
+      ]
+    },
+    {
+      "meetingId": "r08-4t",
+      "number": "第119号 議案",
+      "proposer": "区長提出",
+      "title": "第119号 議案 指定管理者の指定について",
+      "summary": "公の施設の管理を行わせるため、指定管理者を指定する。 ○施設の名称 大井町駅東口区営自転車等駐車場 大井町駅西口区営自転車等駐車場 大井町駅西口第２区営自転車等駐車場 戸越公園駅第１区営自転車等駐車場 戸越公園駅第２区営自転車等駐車場 地下鉄戸越駅第１区営自転車等駐車場 地下鉄中延駅第２区営自転車等駐車場 地下鉄中延駅第３区営自転車等駐車場 新馬場駅区営自転車等駐車場 旗の台駅第１区営自転車等駐車場 旗の台駅第２区営自転車等駐車場 五反田駅区営自転車等駐車場 大井競馬場前駅区営自転車等駐車場 下神明駅区営自転車等駐車場 戸越銀座駅区営自転車等駐車場 天王洲アイル駅第１区営自転車等駐車場 天王洲アイル駅第２区営自転車等駐車場 品川シーサイド駅区営自転車等駐車場 大森駅水神口区営自転車等駐車場 西大井駅区営自転車等駐車場 荏原町駅区営自転車等駐車場 青物横丁駅区営自転車等駐車場 立会川駅区営自転車等駐車場 ○指定管理者 ＮＣＤ株式会社 ○指定期間 令和９年４月１日～令和１４年３月３１日",
+      "tags": [
+        "事件議案"
+      ],
+      "result": "",
+      "links": [
+        {
+          "type": "official",
+          "label": "公式の議案一覧を見る",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/r08_04t/r08_04t1"
+        }
+      ]
+    },
+    {
+      "meetingId": "r08-4t",
+      "number": "第120号 議案",
+      "proposer": "区長提出",
+      "title": "第120号 議案 熱風消毒保管庫他の買入れについて",
+      "summary": "○種類および数量 学校給食業務用製品一式 ○買入価格 ７，６１７万７，２００円 ○契約の方法 制限付き一般競争入札による契約 ○契約の相手方 株式会社ブロス品川営業所 ○納期 令和９年３月２６日",
+      "tags": [
+        "事件議案"
+      ],
+      "result": "",
+      "links": [
+        {
+          "type": "official",
+          "label": "公式の議案一覧を見る",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/r08_04t/r08_04t1"
+        }
+      ]
+    },
+    {
+      "meetingId": "r08-4t",
+      "number": "第107号 議案",
+      "proposer": "区長提出",
+      "title": "第107号 議案 令和８年度品川区一般会計補正予算",
+      "summary": "⑴ 歳入歳出予算補正額 １５６，８８３千円減額 （補正後の歳入歳出予算額 ２３９，３７８，３０１千円） ⑵ 債務負担行為補正件数 追加 ４件",
+      "tags": [
+        "予算議案"
+      ],
+      "result": "",
+      "links": [
+        {
+          "type": "official",
+          "label": "公式の議案一覧を見る",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/r08_04t/r08_04t1"
+        }
+      ]
+    },
     {
       "meetingId": "r08-1t",
       "number": "第10号",
@@ -1555,6 +1864,195 @@ window.SHINAGAWA_DB.years["r08"] = {
     }
   ],
   "questions": [
+    {
+      "meetingId": "r08-4t",
+      "member": "鈴木 ひろ子",
+      "party": "共産",
+      "date": "12月3日",
+      "kind": "一般質問",
+      "topics": [
+        "第10期介護保険料の引き下げと地域包括支援センターの質・量ともに充実、重層的支援の総合相談窓口の設置を",
+        "障害福祉の抜本拡充へ、計画の充実と現庁舎跡地等への障害児者総合支援施設の建設を 中・重度グループホームや放課後等デイ等の必要量を示し具体化を",
+        "物価高で暮らしが大変。家賃助成、飲食店支援、子どもの国保料無償化など区としてできる対策を",
+        "リニア新幹線 区道隆起事故に加えシールドマシンの損傷で工事停止 区主催でJR東海を呼んだ教室型説明会を開催し住民の疑問や不安に応えよ"
+      ],
+      "memberId": "hiroko_suzuki",
+      "links": [
+        {
+          "type": "official",
+          "label": "質問者・発言事項（公式通告）",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/r08_04t/r08_04t2"
+        }
+      ]
+    },
+    {
+      "meetingId": "r08-4t",
+      "member": "つる 伸一郎",
+      "party": "公明",
+      "date": "12月3日",
+      "kind": "一般質問",
+      "topics": [
+        "ベーシックサービスの展開について",
+        "品川区の物価高対策について",
+        "平和施策について",
+        "シェードポリシーの策定と気候変動対策について"
+      ],
+      "memberId": "shinichiro_tsuru",
+      "links": [
+        {
+          "type": "official",
+          "label": "質問者・発言事項（公式通告）",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/r08_04t/r08_04t2"
+        }
+      ]
+    },
+    {
+      "meetingId": "r08-4t",
+      "member": "筒井 ようすけ",
+      "party": "未来",
+      "date": "12月3日",
+      "kind": "一般質問",
+      "topics": [
+        "小池都政とのさらなる連携強化を",
+        "支援は幅広く全世代型で還元を",
+        "新しい危機への対策を",
+        "受動喫煙防止の徹底を",
+        "ＡＩ時代にこそ文化芸術振興を"
+      ],
+      "memberId": "tsutsui_yosuke",
+      "links": [
+        {
+          "type": "official",
+          "label": "質問者・発言事項（公式通告）",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/r08_04t/r08_04t2"
+        }
+      ]
+    },
+    {
+      "meetingId": "r08-4t",
+      "member": "松本 ときひろ",
+      "party": "維新",
+      "date": "12月3日",
+      "kind": "一般質問",
+      "topics": [
+        "シルバーパス購入費助成の懸念",
+        "公共施設整備と区の財政",
+        "新庁舎整備のコスト削減策"
+      ],
+      "memberId": "tokihiro_matsumoto",
+      "links": [
+        {
+          "type": "official",
+          "label": "質問者・発言事項（公式通告）",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/r08_04t/r08_04t2"
+        }
+      ]
+    },
+    {
+      "meetingId": "r08-4t",
+      "member": "高橋 しんじ",
+      "party": "無所属",
+      "date": "12月3日",
+      "kind": "一般質問",
+      "topics": [
+        "区政運営について",
+        "子ども施策について",
+        "教育施策について",
+        "産業振興施策について"
+      ],
+      "memberId": "shinji_takahashi",
+      "links": [
+        {
+          "type": "official",
+          "label": "質問者・発言事項（公式通告）",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/r08_04t/r08_04t2"
+        }
+      ]
+    },
+    {
+      "meetingId": "r08-4t",
+      "member": "藤原 正則",
+      "party": "未来",
+      "date": "12月4日",
+      "kind": "一般質問",
+      "topics": [
+        "森沢区長の重要政策について",
+        "西大井駅周辺の課題について",
+        "職員のハラスメント対策とコンプライアンス体制について"
+      ],
+      "memberId": "masanori_fujiwara",
+      "links": [
+        {
+          "type": "official",
+          "label": "質問者・発言事項（公式通告）",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/r08_04t/r08_04t2"
+        }
+      ]
+    },
+    {
+      "meetingId": "r08-4t",
+      "member": "えのした 正人",
+      "party": "自民",
+      "date": "12月4日",
+      "kind": "一般質問",
+      "topics": [
+        "区長が目指す「未来に希望が持てる社会」とは",
+        "防災庁発足を契機とした防災対策の強化について",
+        "伝統文化と地域コミュニティ支援について",
+        "しながわシティランの次なるステージと展望について"
+      ],
+      "memberId": "masato_enoshita",
+      "links": [
+        {
+          "type": "official",
+          "label": "質問者・発言事項（公式通告）",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/r08_04t/r08_04t2"
+        }
+      ]
+    },
+    {
+      "meetingId": "r08-4t",
+      "member": "須貝 行宏",
+      "party": "無所属",
+      "date": "12月4日",
+      "kind": "一般質問",
+      "topics": [
+        "区民の所得が増えないのに、支える側にいる区長、議員、公務員等の給与が毎年増えるのはおかしい",
+        "物価高騰が止まらない。区民が困っている。これは非常事態ではないのか"
+      ],
+      "memberId": "yukihiro_sugai",
+      "links": [
+        {
+          "type": "official",
+          "label": "質問者・発言事項（公式通告）",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/r08_04t/r08_04t2"
+        }
+      ]
+    },
+    {
+      "meetingId": "r08-4t",
+      "member": "若林 ひろき",
+      "party": "公明",
+      "date": "12月4日",
+      "kind": "一般質問",
+      "topics": [
+        "目黒川の特性を踏まえた水害情報について",
+        "企業と共に築く地域防災等について",
+        "地域公共交通の再構築について",
+        "三木小学校と大崎中学校の施設更新について",
+        "特別支援教育の充実について",
+        "富岡町との交流について",
+        "自治体間の政策交流と全国への発信について"
+      ],
+      "memberId": "hiroki_wakabayashi",
+      "links": [
+        {
+          "type": "official",
+          "label": "質問者・発言事項（公式通告）",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/r08_04t/r08_04t2"
+        }
+      ]
+    },
     {
       "meetingId": "r08-1t",
       "member": "まつざわ 和昌",
