@@ -1308,6 +1308,29 @@ test("平成31年第1回定例会の35議案を2019年に収録し審議経過�
   assert.match(rows(members[1].id).at(-1).label, /起立全員.*可決/);
 });
 
+test("平成29年前半の58議案は会計ごとの審査と臨時会の即決も追える", () => {
+  const { billDetails } = context.window.SHINAGAWA_CIVIC_SOURCES;
+  const sessions = ["h29-1t", "h29-1r", "h29-2t"];
+  const bills = civic.bills().filter(bill => sessions.includes(bill.meetingId));
+  assert.equal(bills.length, 58);
+  for (const bill of bills) {
+    const timeline = billDetails[bill.id]?.timeline;
+    assert.ok(timeline?.length, bill.id);
+    assert.equal(timeline[0].stage, "上程", bill.id);
+    assert.equal(timeline.at(-1).stage, "表決", bill.id);
+  }
+  const rows = key => billDetails[key].timeline;
+  const docs = key => Array.from(rows(key), item => item.url.match(/Id=(\d+)/)[1]);
+  assert.deepEqual(docs("h29-1t:第3号議案"), ["474", "474", "1054", "476"]);
+  assert.deepEqual(docs("h29-1t:第5号議案"), ["474", "474", "1056", "1058", "1060", "1062", "1064", "1066", "1068", "478"]);
+  assert.deepEqual(docs("h29-1t:第9号議案"), ["474", "474", "1058", "1068", "478"]);
+  assert.deepEqual(docs("h29-1t:第36号議案"), ["476", "476", "3472", "478"]);
+  assert.deepEqual(docs("h29-1r:第38号議案"), ["752", "752", "2076", "752"]);
+  assert.match(rows("h29-1r:第39号議案").at(-1).label, /起立多数.*同意/);
+  assert.deepEqual(docs("h29-2t:第41号議案"), ["482", "482", "3480", "4916", "2082", "484"]);
+  assert.match(rows("h29-2t:第58号議案").at(-1).label, /区長推薦のとおり賛成/);
+});
+
 test("平成30年前半の44議案は付託先と本会議の採決を公式会議録で追える", () => {
   const { billDetails } = context.window.SHINAGAWA_CIVIC_SOURCES;
   const bills = civic.bills().filter(bill => ["h30-1t", "h30-1r"].includes(bill.meetingId));

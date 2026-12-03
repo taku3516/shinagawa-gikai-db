@@ -408,6 +408,122 @@ window.SHINAGAWA_CIVIC_SOURCES = {
     ]
   };
 
+  const february24H29Date = "2017-02-24";
+  const march9H29Date = "2017-03-09";
+  const march28H29Date = "2017-03-28";
+  const may26H29Date = "2017-05-26";
+  const july7H29Date = "2017-07-07";
+  const july19H29Date = "2017-07-19";
+  const february24H29Plenary = minutesUrl(474);
+  const march9H29Plenary = minutesUrl(476);
+  const march28H29Plenary = minutesUrl(478);
+  const may26H29Plenary = minutesUrl(752);
+  const july7H29Plenary = minutesUrl(482);
+  const july19H29Plenary = minutesUrl(484);
+
+  for (const [meeting, introDate, introUrl, reviewDate, voteDate, voteUrl, committees] of [
+    ["h29-1t", february24H29Date, february24H29Plenary, "2017-02-27", march28H29Date, march28H29Plenary, [
+      ["総務委員会", 2068, [10, 11, 12, 13, 14, 15, 16, 17, 18, 34, 35], [10, 11, 12, 16, 17, 18]],
+      ["区民委員会", 2774, [19], []],
+      ["厚生委員会", 3468, [22, 23, 24, 25], [23, 24, 25]],
+      ["建設委員会", 4194, [26, 27, 28], []],
+      ["文教委員会", 4906, [20, 21, 29, 30, 31, 32, 33], [31, 33]]
+    ]],
+    ["h29-2t", july7H29Date, july7H29Plenary, "2017-07-10", july19H29Date, july19H29Plenary, [
+      ["総務委員会", 2080, [42, 43, 49, 50, 51, 52, 53, 54, 55, 56], []],
+      ["文教委員会", 4916, [44, 45, 46], []],
+      ["厚生委員会", 3480, [47], []],
+      ["建設委員会", 4204, [48], [48]]
+    ]]
+  ]) {
+    for (const [committee, documentId, numbers, majority] of committees) {
+      for (const number of numbers) {
+        civic.billDetails[`${meeting}:第${number}号議案`] = {
+          timeline: [
+            { stage: "上程", date: introDate, label: "本会議で上程", url: introUrl },
+            { stage: "委員会付託", date: introDate, label: `${committee}へ付託`, url: introUrl },
+            { stage: "審査", date: reviewDate, label: `${committee}で審査・採決`, url: minutesUrl(documentId) },
+            { stage: "表決", date: voteDate, label: `本会議で${majority.includes(number) ? "起立多数" : "異議なし"}により原案可決`, url: voteUrl }
+          ]
+        };
+      }
+    }
+  }
+
+  const firstH29BudgetReviews = [
+    ["2017-03-07", 1056, "歳入・議会費・公債費・予備費など", [5]],
+    ["2017-03-09", 1058, "総務費", [5]],
+    ["2017-03-09", 1058, "災害復旧特別会計の歳入・歳出", [9]],
+    ["2017-03-10", 1060, "民生費", [5]],
+    ["2017-03-10", 1060, "当該会計の歳入・歳出", [6, 7, 8]],
+    ["2017-03-13", 1062, "衛生費・産業経済費", [5]],
+    ["2017-03-14", 1064, "土木費", [5]],
+    ["2017-03-15", 1066, "教育費", [5]]
+  ];
+  for (const number of [1, 2, 3, 4, 5, 6, 7, 8, 9]) {
+    const supplemental = number <= 4;
+    const reviews = supplemental
+      ? [{ stage: "審査", date: "2017-03-06", label: "予算特別委員会で補正予算を審査・採決", url: minutesUrl(1054) }]
+      : [
+        ...firstH29BudgetReviews.filter(([, , , numbers]) => numbers.includes(number)).map(([date, documentId, subject]) => ({
+          stage: "審査", date, label: `予算特別委員会で${subject}を審査`, url: minutesUrl(documentId)
+        })),
+        { stage: "審査", date: "2017-03-22", label: "予算特別委員会で総括質疑の後、5会計を一括採決", url: minutesUrl(1068) }
+      ];
+    civic.billDetails[`h29-1t:第${number}号議案`] = {
+      timeline: [
+        { stage: "上程", date: february24H29Date, label: "本会議で上程", url: february24H29Plenary },
+        { stage: "委員会付託", date: february24H29Date, label: "予算特別委員会を設置し付託", url: february24H29Plenary },
+        ...reviews,
+        { stage: "表決", date: supplemental ? march9H29Date : march28H29Date, label: `本会議で${number === 3 ? "異議なし" : "起立多数"}により原案可決`, url: supplemental ? march9H29Plenary : march28H29Plenary }
+      ]
+    };
+  }
+
+  civic.billDetails["h29-1t:第36号議案"] = {
+    timeline: [
+      { stage: "上程", date: march9H29Date, label: "追加日程第1として本会議で上程", url: march9H29Plenary },
+      { stage: "委員会付託", date: march9H29Date, label: "厚生委員会へ付託", url: march9H29Plenary },
+      { stage: "審査", date: "2017-03-17", label: "厚生委員会で審査・採決", url: minutesUrl(3472) },
+      { stage: "表決", date: march28H29Date, label: "本会議で起立多数により原案可決", url: march28H29Plenary }
+    ]
+  };
+  civic.billDetails["h29-1r:第38号議案"] = {
+    timeline: [
+      { stage: "上程", date: may26H29Date, label: "追加日程第1として本会議で上程", url: may26H29Plenary },
+      { stage: "委員会付託", date: may26H29Date, label: "総務委員会へ付託", url: may26H29Plenary },
+      { stage: "審査", date: may26H29Date, label: "本会議の休憩中に総務委員会で審査・採決", url: minutesUrl(2076) },
+      { stage: "表決", date: may26H29Date, label: "本会議で異議なしにより原案可決", url: may26H29Plenary }
+    ]
+  };
+  civic.billDetails["h29-2t:第41号議案"] = {
+    timeline: [
+      { stage: "上程", date: july7H29Date, label: "日程第17として本会議で上程", url: july7H29Plenary },
+      { stage: "委員会付託", date: july7H29Date, label: "歳出の補正は所管の常任委員会、総合審査は総務委員会へ付託", url: july7H29Plenary },
+      { stage: "審査", date: "2017-07-10", label: "厚生委員会で所管分を審査・採決", url: minutesUrl(3480) },
+      { stage: "審査", date: "2017-07-10", label: "文教委員会で所管分を審査・採決", url: minutesUrl(4916) },
+      { stage: "審査", date: "2017-07-11", label: "総務委員会で総合審査・採決", url: minutesUrl(2082) },
+      { stage: "表決", date: july19H29Date, label: "本会議で異議なしにより原案可決", url: july19H29Plenary }
+    ]
+  };
+
+  for (const [id, agenda, date, url, outcome] of [
+    ["h29-1t:第37号議案", 1, march28H29Date, march28H29Plenary, "起立多数により原案に同意"],
+    ["h29-1r:第39号議案", 6, may26H29Date, may26H29Plenary, "渡辺裕一議員の除斥後、起立多数により原案に同意"],
+    ["h29-1r:第40号議案", 7, may26H29Date, may26H29Plenary, "大倉たかひろ議員の除斥後、起立多数により原案に同意"],
+    ["h29-2t:第57号議案", 1, july19H29Date, july19H29Plenary, "異議なしにより原案に同意"],
+    ["h29-2t:第58号議案", 2, july19H29Date, july19H29Plenary, "異議なしにより区長推薦のとおり賛成と決定"]
+  ]) {
+    civic.billDetails[id] = {
+      referral: "本会議で直ちに採決",
+      committeeResult: "上程後の委員会審査なし",
+      timeline: [
+        { stage: "上程", date, label: `追加日程第${agenda}として本会議で上程`, url },
+        { stage: "表決", date, label: `本会議で${outcome}`, url }
+      ]
+    };
+  }
+
   const february23H30Plenary = minutesUrl(506);
   const march8H30Plenary = minutesUrl(508);
   const march27H30Plenary = minutesUrl(510);
