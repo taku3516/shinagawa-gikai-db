@@ -386,6 +386,27 @@ test("令和8年の税軽減に関する意見書を会議録に明記された�
   }
 });
 
+test("平成28年秋冬の40件は決算の採決単位と即決案件を区別する", () => {
+  const { billDetails } = context.window.SHINAGAWA_CIVIC_SOURCES;
+  const bills = civic.bills().filter(bill => ["h28-3t", "h28-4t"].includes(bill.meetingId));
+  assert.equal(bills.length, 40);
+  for (const bill of bills) {
+    const timeline = billDetails[bill.id]?.timeline;
+    assert.ok(timeline?.length, bill.id);
+    assert.equal(timeline[0].stage, "上程", bill.id);
+    assert.equal(timeline.at(-1).stage, "表決", bill.id);
+  }
+  const rows = key => billDetails[key].timeline;
+  const docs = key => Array.from(rows(key), item => item.url.match(/Id=(\d+)/)[1]);
+  assert.deepEqual(docs("h28-3t:第85号議案"), ["458", "458", "2762", "3456", "4894", "2058", "460"]);
+  assert.match(rows("h28-3t:fy2015-general").at(-1).label, /単独.*認定/);
+  assert.match(rows("h28-3t:fy2015-long-term-care").at(-1).label, /3会計を一括.*認定/);
+  assert.deepEqual(docs("h28-3t:urban-conference-delegation"), ["458", "458"]);
+  assert.deepEqual(docs("h28-4t:第94号議案"), ["464", "464", "3462", "4188", "4900", "2064", "468"]);
+  assert.deepEqual(docs("h28-4t:第114号議案"), ["464", "464", "4900", "466"]);
+  assert.equal(bills.find(bill => bill.id === "h28-4t:第116号議案").result, "推薦に賛成");
+});
+
 test("平成29年秋冬の29議案と平成28年度決算4会計に正式会議録をひも付ける", () => {
   const { billDetails } = context.window.SHINAGAWA_CIVIC_SOURCES;
   const bills = civic.bills().filter(bill => ["h29-3t", "h29-4t"].includes(bill.meetingId));
@@ -873,7 +894,9 @@ test("平成28年第4回定例会の羽田空港意見書と11件の会派別賛
   }
   const bills = sandbox.window.SHINAGAWA_CIVIC.bills().filter(bill => bill.meetingId === "h28-4t");
   assert.equal(bills.length, 24);
-  assert.ok(bills.every(bill => bill.result === "原案可決"));
+  for (const bill of bills) {
+    assert.equal(bill.result, bill.id === "h28-4t:第116号議案" ? "推薦に賛成" : "原案可決", bill.id);
+  }
   const opinion = bills.find(bill => bill.number === "議員提出第4号議案");
   assert.equal(opinion.title, "羽田空港飛行経路についての意見書");
   const reported = bills.filter(bill => bill.splitPartyVote);
