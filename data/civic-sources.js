@@ -409,6 +409,10 @@ window.SHINAGAWA_CIVIC_SOURCES = {
   };
 
   const historicalSessions = {
+    "h19-1t": { introduced: ["2007-02-23", 176], reviewed: "2007-02-26", voted: ["2007-03-27", 180] },
+    "h19-2t": { introduced: ["2007-06-22", 184], reviewed: "2007-06-25", voted: ["2007-07-04", 186] },
+    "h19-3t": { introduced: ["2007-09-21", 190], reviewed: "2007-09-25", voted: ["2007-10-19", 194] },
+    "h19-4t": { introduced: ["2007-11-22", 198], reviewed: "2007-11-26", voted: ["2007-12-07", 200] },
     "h20-1t": { introduced: ["2008-02-22", 206], reviewed: "2008-02-25", voted: ["2008-03-27", 210] },
     "h20-2t": { introduced: ["2008-06-20", 214], reviewed: "2008-06-23", voted: ["2008-07-03", 216] },
     "h20-3t": { introduced: ["2008-09-26", 220], reviewed: "2008-09-29", voted: ["2008-10-22", 222] },
@@ -432,6 +436,30 @@ window.SHINAGAWA_CIVIC_SOURCES = {
   };
   // 議事日程と委員長報告で旧来の詳細IDを照合し、本会議の採決方法を記録する。
   const historicalRegularBills = [
+    ["h19-1t", "総務委員会", 1746, [[9, "sihi82"], [10, "jb5dwy"], [11, "b17jd"], [32, "1id5871"], [33, "xjb3t2"]], [10]],
+    ["h19-1t", "総務委員会", 1746, [[34, "1wwoba5"], [35, "r37gq9"]], [], { voted: ["2007-03-08", 178] }],
+    ["h19-1t", "区民委員会", 2482, [[12, "bwjr10"], [13, "tvw6az"], [14, "1pkow54"], [16, "x9k3ro"], [26, "1hoekid"]], [16]],
+    ["h19-1t", "区民委員会", 2482, [[36, "133bps1"]], [], { voted: ["2007-03-08", 178] }],
+    ["h19-1t", "厚生委員会", 3168, [
+      [17, "1hxr6yz"], [18, "lmbum1"], [19, "4bmz4p"], [20, "19t8026"], [21, "1m3kg7"],
+      [22, "8ir300"], [23, "18faqec"], [24, "1ayu5bb"], [25, "17ichp0"], [37, "hwic76"]
+    ], []],
+    ["h19-1t", "建設委員会", 3874, [[27, "qu8opj"], [28, "1pni4uc"], [29, "1kbsba6"], [30, "1wq0ocv"]], []],
+    ["h19-1t", "文教委員会", 4598, [[31, "nfo81k"]], []],
+    ["h19-1t", "自治制度特別委員会", 5612, [[38, "jlmfe7"]], [], { reviewed: "2007-02-28", voted: ["2007-03-08", 178] }],
+    ["h19-2t", "総務委員会", 1752, [[49, "cpnq9h"], [57, "1obhjxq"], [58, "v3m1wu"], [59, "1nlde9k"]], [49]],
+    ["h19-2t", "区民委員会", 2488, [[50, "15wt8em"]], [50]],
+    ["h19-2t", "厚生委員会", 3174, [[51, "111bnqm"], [52, "o07ml4"], [53, "1l8hsx4"], [54, "pnr91s"]], [52, 53, 54]],
+    ["h19-2t", "建設委員会", 3880, [[55, "18xq3vd"], [60, "wkdzcs"]], []],
+    ["h19-2t", "文教委員会", 4604, [[56, "6wj6g7"]], []],
+    ["h19-3t", "総務委員会", 1760, [[65, "g30lrr"], [66, "1bqyf2m"], [73, "nn3atc"], [74, "6rh8pt"], [75, "peqlpb"], [76, "l44w6h"]], [76]],
+    ["h19-3t", "区民委員会", 2496, [[67, "9ob1ik"]], [], { voted: ["2007-09-26", 192] }],
+    ["h19-3t", "区民委員会", 2496, [[68, "5yqf90"], [70, "1qxt6ob"]], [70]],
+    ["h19-3t", "厚生委員会", 3182, [[69, "kdqz2j"]], []],
+    ["h19-3t", "建設委員会", 3888, [[71, "1tkuydr"], [72, "u4b3do"], [77, "bipefu"], [78, "vjl5f7"]], [72, 77]],
+    ["h19-4t", "総務委員会", 1766, [[81, "fu6rf7"], [85, "1bjjwvo"], [86, "gbv8m7"]], [81]],
+    ["h19-4t", "建設委員会", 3896, [[83, "1gigwnp"], [87, "2gr4qg"], [88, "2016md"]], []],
+    ["h19-4t", "文教委員会", 4618, [[82, "wsxplw"], [84, "16rlsbt"]], [82, 84]],
     ["h20-1t", "総務委員会", 1776, [[11, "sb6au0"], [12, "6hd4xz"], [13, "1rfukab"], [14, "25qy4y"], [15, "5f2jn9"], [25, "16buylt"]], [11]],
     ["h20-1t", "区民委員会", 2508, [[16, "1v6crrq"], [21, "1wm4ycz"]], [16]],
     ["h20-1t", "厚生委員会", 3194, [[17, "1w7havq"], [18, "1d9uvci"], [19, "1auee00"], [20, "3yhjhp"]], [17, 19]],
@@ -581,6 +609,104 @@ window.SHINAGAWA_CIVIC_SOURCES = {
         ]
       };
     }
+  }
+
+  const h19BudgetReviews = [
+    ["2007-03-06", 876, "歳入・議会費・公債費・予備費など"],
+    ["2007-03-08", 878, "総務費"],
+    ["2007-03-09", 880, "民生費"],
+    ["2007-03-12", 882, "衛生費・産業経済費"],
+    ["2007-03-13", 884, "土木費"],
+    ["2007-03-14", 886, "教育費"]
+  ];
+  const h19BudgetKeys = ["14t3n3z", "37a0xs", "1cvwqx5", "1lj70ty", "11g5afp", "u44uru", "10fw8ix", "1e2fv2t"];
+  for (const [index, key] of h19BudgetKeys.entries()) {
+    const number = index + 1;
+    const supplemental = number <= 4;
+    const scopedReviews = number === 5 ? h19BudgetReviews : [["2007-03-09", 880, "当該会計の歳入・歳出"]];
+    const reviews = supplemental
+      ? [{ stage: "審査", date: "2007-03-05", label: "予算特別委員会で補正予算を審査・採決", url: minutesUrl(874) }]
+      : [
+        ...scopedReviews.map(([date, id, subject]) => ({
+          stage: "審査", date, label: `予算特別委員会で${subject}を審査`, url: minutesUrl(id)
+        })),
+        { stage: "審査", date: "2007-03-19", url: minutesUrl(888),
+          label: number === 5 ? "予算特別委員会で総括質疑後に修正案を起立少数で否決し、原案を含む3件を一括採決" :
+            number === 7 ? "予算特別委員会で総括質疑後に単独で採決" : "予算特別委員会で総括質疑後に3件を一括採決" }
+      ];
+    const method = supplemental || number === 7 ? "異議なし" : "起立多数";
+    civic.billDetails[`h19-1t:record-${key}`] = {
+      timeline: [
+        { stage: "上程", date: "2007-02-23", label: `本会議で第${number}号議案を上程`, url: minutesUrl(176) },
+        { stage: "委員会付託", date: "2007-02-23", label: "予算特別委員会を設置し審査を付託", url: minutesUrl(176) },
+        ...reviews,
+        { stage: "表決", date: supplemental ? "2007-03-08" : "2007-03-27",
+          label: `本会議で${method}により原案可決`, url: minutesUrl(supplemental ? 178 : 180) }
+      ]
+    };
+  }
+
+  civic.billDetails["h19-1t:record-110ubfj"] = {
+    timeline: [
+      { stage: "上程", date: "2007-02-23", label: "本会議で第15号議案を上程", url: minutesUrl(176) },
+      { stage: "委員会付託", date: "2007-02-23", label: "建設委員会へ付託", url: minutesUrl(176) },
+      { stage: "審査", date: "2007-02-26", label: "建設委員会で審査し、翌日に継続", url: minutesUrl(3874) },
+      { stage: "審査", date: "2007-02-27", label: "建設委員会で継続審査・採決し、附帯決議を付すことを決定", url: minutesUrl(3876) },
+      { stage: "表決", date: "2007-03-27", label: "本会議で起立多数により原案可決", url: minutesUrl(180) }
+    ]
+  };
+
+  for (const [meeting, key, item, method, result, earlyVote] of [
+    ["h19-1t", "197qxpd", "第39号議案を", "異議なし", "原案に同意"],
+    ["h19-1t", "1cklsi1", "第40号から第45号までの議案を一括", "異議なし", "区長推薦のとおり賛成と決定"],
+    ["h19-1t", "krorhf", "議員提出第2号議案を", "異議なし", "原案可決"],
+    ["h19-1t", "1d7yjfn", "議員提出第3号議案を", "異議なし", "原案可決"],
+    ["h19-2t", "1ywvkna", "第61号・第62号議案を一括", "異議なし", "区長推薦のとおり賛成と決定"],
+    ["h19-2t", "1jzw8ir", "議員提出第6号議案を", "異議なし", "原案可決", ["2007-06-22", 184]],
+    ["h19-3t", "cb4v13", "第79号議案を", "起立多数", "原案に同意", ["2007-09-21", 190]],
+    ["h19-4t", "17qqnxz", "第89号議案を", "異議なし", "区長推薦のとおり賛成と決定"]
+  ]) {
+    const [date, documentId] = earlyVote || historicalSessions[meeting].voted;
+    const url = minutesUrl(documentId);
+    civic.billDetails[`${meeting}:record-${key}`] = {
+      referral: "本会議で直ちに採決",
+      timeline: [
+        { stage: "上程", date, label: `本会議で${item}上程`, url },
+        { stage: "表決", date, label: `本会議で${method}により${result}`, url }
+      ]
+    };
+  }
+
+  civic.billDetails["h19-4t:record-109c1pp"] = {
+    timeline: [
+      { stage: "上程", date: "2007-11-22", label: "本会議で議員提出第16号議案を上程", url: minutesUrl(198) },
+      { stage: "委員会付託", date: "2007-11-22", label: "区民委員会へ付託", url: minutesUrl(198) },
+      { stage: "審査", date: "2007-11-26", label: "区民委員会で審査・採決", url: minutesUrl(2502) },
+      { stage: "表決", date: "2007-12-07", label: "本会議で異議なしにより原案可決", url: minutesUrl(200) }
+    ]
+  };
+
+  const h19SettlementReviews = [
+    ["2007-10-02", 1276, "歳入全般・議会費など"],
+    ["2007-10-03", 1278, "総務費"],
+    ["2007-10-04", 1280, "民生費"],
+    ["2007-10-05", 1282, "衛生費・産業経済費"],
+    ["2007-10-09", 1284, "土木費"],
+    ["2007-10-10", 1286, "教育費"]
+  ];
+  for (const account of ["general", "national-health", "old-age-medical", "long-term-care"]) {
+    const reviews = account === "general" ? h19SettlementReviews : [["2007-10-04", 1280, "当該会計の歳入・歳出"]];
+    civic.billDetails[`h19-3t:fy2006-${account}`] = {
+      timeline: [
+        { stage: "上程", date: "2007-09-21", label: "本会議で4会計の決算を一括上程", url: minutesUrl(190) },
+        { stage: "委員会付託", date: "2007-09-21", label: "決算特別委員会を設置し審査を付託", url: minutesUrl(190) },
+        ...reviews.map(([date, id, subject]) => ({
+          stage: "審査", date, label: `決算特別委員会で${subject}を審査`, url: minutesUrl(id)
+        })),
+        { stage: "審査", date: "2007-10-15", label: "決算特別委員会で総括質疑後に4会計を一括採決し、起立多数で認定すべきものと決定", url: minutesUrl(1288) },
+        { stage: "表決", date: "2007-10-19", label: "本会議で4会計を一括採決し、起立多数で認定", url: minutesUrl(194) }
+      ]
+    };
   }
 
   const h20BudgetReviews = [
@@ -884,6 +1010,8 @@ window.SHINAGAWA_CIVIC_SOURCES = {
   }
 
   for (const [meeting, key, number, committee, reviewId] of [
+    ["h19-3t", "98lmnr", 7, "区民委員会", 2496],
+    ["h19-4t", "1j0di6f", 17, "厚生委員会", 3188],
     ["h23-1t", "um98ee", 1, "厚生委員会", 3290],
     ["h23-4t", "17niviu", 5, "建設委員会", 4024]
   ]) {
@@ -957,6 +1085,9 @@ window.SHINAGAWA_CIVIC_SOURCES = {
   }
 
   for (const [meeting, key, number, committees, overallDate, overallId, method, earlyVote] of [
+    ["h19-3t", "m7s1na", 63, [["区民", 2496], ["厚生", 3182], ["建設", 3888], ["文教", 4612]], "2007-09-26", 1762, "起立多数"],
+    ["h19-3t", "9y9np2", 64, [["厚生", 3182]], "2007-09-26", 1762, "異議なし"],
+    ["h19-4t", "j70r90", 80, [["建設", 3896]], "2007-11-27", 1768, "異議なし"],
     ["h20-2t", "1ez51fw", 44, [["区民", 2520], ["厚生", 3206], ["建設", 3914], ["文教", 4636]], "2008-06-24", 1790, "起立多数"],
     ["h20-3t", "1wncr2h", 62, [["区民", 2528], ["厚生", 3214], ["建設", 3922], ["文教", 4644]], "2008-09-30", 1798, "起立多数"],
     ["h20-3t", "k0rg28", 63, [["区民", 2528]], "2008-09-30", 1798, "異議なし"],

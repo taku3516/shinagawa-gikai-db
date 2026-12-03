@@ -386,6 +386,31 @@ test("令和8年の税軽減に関する意見書を会議録に明記された�
   }
 });
 
+test("平成19年の90案件は先行採決、継続審査、推薦、決算認定を区別する", () => {
+  const { billDetails } = context.window.SHINAGAWA_CIVIC_SOURCES;
+  const bills = civic.bills().filter(bill => bill.yearId === "h19");
+  assert.equal(bills.length, 90);
+  for (const bill of bills) {
+    const timeline = billDetails[bill.id]?.timeline;
+    assert.ok(timeline?.length, bill.id);
+    assert.equal(timeline[0].stage, "上程", bill.id);
+    assert.equal(timeline.at(-1).stage, "表決", bill.id);
+    assert.ok(timeline.every((step, i) => !i || timeline[i - 1].date <= step.date), bill.id);
+  }
+  const rows = id => billDetails[id].timeline;
+  const docs = id => Array.from(rows(id), item => item.url.match(/Id=(\d+)/)[1]);
+  assert.deepEqual(docs("h19-1t:record-14t3n3z"), ["176", "176", "874", "178"]);
+  assert.deepEqual(docs("h19-1t:record-110ubfj"), ["176", "176", "3874", "3876", "180"]);
+  assert.match(rows("h19-1t:record-11g5afp").find(step => step.date === "2007-03-19").label, /修正案/);
+  assert.match(rows("h19-2t:record-1ywvkna").at(-1).label, /区長推薦のとおり賛成/);
+  assert.match(rows("h19-3t:record-cb4v13").at(-1).label, /起立多数.*同意/);
+  assert.equal(bills.filter(bill => bill.result === "同意").length, 5);
+  assert.deepEqual(docs("h19-3t:record-9ob1ik"), ["190", "190", "2496", "192"]);
+  assert.match(rows("h19-4t:record-1j0di6f").at(-1).label, /起立少数.*否決/);
+  assert.equal(bills.filter(bill => bill.result === "認定").length, 4);
+  assert.match(rows("h19-3t:fy2006-old-age-medical").at(-1).label, /4会計を一括.*起立多数.*認定/);
+});
+
 test("平成20年の87案件は休憩中審査、議員派遣、会計別の決算認定を区別する", () => {
   const { billDetails } = context.window.SHINAGAWA_CIVIC_SOURCES;
   const bills = civic.bills().filter(bill => bill.yearId === "h20");
