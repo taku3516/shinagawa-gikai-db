@@ -1516,7 +1516,7 @@ window.SHINAGAWA_DB.years["h27"] = {
       "tags": [
         "その他の議案"
       ],
-      "result": "原案可決",
+      "result": "同意",
       "links": [
         {
           "type": "official",
@@ -1540,7 +1540,7 @@ window.SHINAGAWA_DB.years["h27"] = {
       "tags": [
         "その他の議案"
       ],
-      "result": "原案可決",
+      "result": "推薦に賛成",
       "links": [
         {
           "type": "official",

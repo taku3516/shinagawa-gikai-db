@@ -408,6 +408,147 @@ window.SHINAGAWA_CIVIC_SOURCES = {
     ]
   };
 
+  const february20H27Date = "2015-02-20";
+  const march5H27Date = "2015-03-05";
+  const march27H27Date = "2015-03-27";
+  const may26H27Date = "2015-05-26";
+  const may27H27Date = "2015-05-27";
+  const june26H27Date = "2015-06-26";
+  const july8H27Date = "2015-07-08";
+  const february20H27Plenary = minutesUrl(412);
+  const march5H27Plenary = minutesUrl(414);
+  const march27H27Plenary = minutesUrl(416);
+  const may26H27Plenary = minutesUrl(746);
+  const may27H27Plenary = minutesUrl(748);
+  const june26H27Plenary = minutesUrl(420);
+  const july8H27Plenary = minutesUrl(422);
+  const h27FirstRecords = {
+    1: "4pn9l5", 2: "1kfv7x4", 3: "1lvmpk5", 4: "195apbq", 5: "1qg3h4", 6: "1rnx8jq",
+    7: "q007g4", 8: "bqhamc", 9: "z6ibd1", 10: "1lswtno", 11: "1r7vaqu", 12: "1wgjl4p",
+    13: "2iojgy", 14: "qqwk6g", 15: "1hqyqbt", 16: "120fjnd", 17: "l4kirx", 18: "10ccwhu",
+    19: "1mmk8kc", 20: "1bghugv", 21: "3eh3hk", 22: "vdna15", 23: "ooikra", 24: "18ftc7m",
+    25: "1ht84e9", 26: "1ms510p", 27: "sl9whl", 28: "vwvzk4", 29: "1g93hgw", 30: "1iqgih9",
+    31: "diojpp", 32: "19irrc5", 33: "j7aoe8", 34: "9am9wa", 35: "13v3gie", 36: "l78t5x",
+    37: "pevqf6", 38: "l8ehi2", 39: "lcuw2w", 40: "6ksq0o", 41: "1cpshtm", 42: "r5et7z",
+    43: "rnr25k", 44: "1xocwy1", 45: "o32eis", 46: "nc4jou", 47: "mclsmc", 48: "15b6yb4",
+    55: "1h84lkw", 56: "1f9qf1f", 57: "1h38x6v", 58: "1716pmg", 59: "13dkxa7", 60: "1xev30r",
+    61: "17z9yu6", 62: "1v7qmdv", 63: "19v6t7z", 64: "1dcftvj", 65: "12zfnbl", 66: "1m3didl"
+  };
+
+  for (const [meeting, introDate, introUrl, reviewDate, voteDate, voteUrl, committees] of [
+    ["h27-1t", february20H27Date, february20H27Plenary, "2015-02-23", march27H27Date, march27H27Plenary, [
+      ["総務委員会", 2010, [9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 41], [17]],
+      ["区民委員会", 2718, [20], [20]],
+      ["厚生委員会", 3408, [27, 28, 29, 30, 31, 32, 33, 42, 43], [27, 28, 29, 32, 42, 43]],
+      ["建設委員会", 4132, [34, 35, 36, 44, 45], [34, 36]],
+      ["文教委員会", 4848, [21, 22, 23, 24, 25, 26, 37, 38, 39, 40], [21]]
+    ]],
+    ["h27-2t", june26H27Date, june26H27Plenary, "2015-06-29", july8H27Date, july8H27Plenary, [
+      ["総務委員会", 2018, [56, 64, 65, 66], []],
+      ["区民委員会", 2724, [57], [57]],
+      ["厚生委員会", 3418, [60], []],
+      ["建設委員会", 4138, [61], [61]],
+      ["文教委員会", 4856, [58, 59, 62, 63], [59, 63]]
+    ]]
+  ]) {
+    for (const [committee, documentId, numbers, majority] of committees) {
+      for (const number of numbers) {
+        civic.billDetails[`${meeting}:record-${h27FirstRecords[number]}`] = {
+          timeline: [
+            { stage: "上程", date: introDate, label: "本会議で上程", url: introUrl },
+            { stage: "委員会付託", date: introDate, label: `${committee}へ付託`, url: introUrl },
+            { stage: "審査", date: reviewDate, label: `${committee}で審査・採決`, url: minutesUrl(documentId) },
+            { stage: "表決", date: voteDate, label: `本会議で${majority.includes(number) ? "起立多数" : "異議なし"}により原案可決`, url: voteUrl }
+          ]
+        };
+      }
+    }
+  }
+
+  const firstH27BudgetReviews = [
+    ["2015-03-03", 1020, "歳入・議会費・公債費・予備費など", [5]],
+    ["2015-03-05", 1022, "総務費", [5]],
+    ["2015-03-06", 1024, "民生費", [5]],
+    ["2015-03-06", 1024, "当該会計の歳入・歳出", [6, 7, 8]],
+    ["2015-03-09", 1026, "衛生費・産業経済費", [5]],
+    ["2015-03-10", 1028, "土木費", [5]],
+    ["2015-03-11", 1030, "教育費", [5]]
+  ];
+  for (const number of [1, 2, 3, 4, 5, 6, 7, 8]) {
+    const supplemental = number <= 4;
+    const outcome = [2, 3].includes(number) ? "異議なし" : "起立多数";
+    const reviews = supplemental
+      ? [{ stage: "審査", date: "2015-03-02", label: "予算特別委員会で補正予算を審査・採決", url: minutesUrl(1018) }]
+      : [
+        ...firstH27BudgetReviews.filter(([, , , numbers]) => numbers.includes(number)).map(([date, documentId, subject]) => ({
+          stage: "審査", date, label: `予算特別委員会で${subject}を審査`, url: minutesUrl(documentId)
+        })),
+        { stage: "審査", date: "2015-03-17", label: "予算特別委員会で総括質疑・採決", url: minutesUrl(1032) }
+      ];
+    civic.billDetails[`h27-1t:record-${h27FirstRecords[number]}`] = {
+      timeline: [
+        { stage: "上程", date: february20H27Date, label: "本会議で上程", url: february20H27Plenary },
+        { stage: "委員会付託", date: february20H27Date, label: "予算特別委員会を設置し付託", url: february20H27Plenary },
+        ...reviews,
+        { stage: "表決", date: supplemental ? march5H27Date : march27H27Date, label: `本会議で${outcome}により原案可決`, url: supplemental ? march5H27Plenary : march27H27Plenary }
+      ]
+    };
+  }
+
+  for (const [id, agenda, introDate, introUrl, committee, reviewDate, documentId, voteDate, voteUrl, outcome] of [
+    [`h27-1t:record-${h27FirstRecords[46]}`, 1, march5H27Date, march5H27Plenary, "厚生委員会", "2015-03-18", 3412, march27H27Date, march27H27Plenary, "起立多数"],
+    ["h27-1r:第50号議案", 10, may26H27Date, may26H27Plenary, "厚生委員会", may26H27Date, 3414, may27H27Date, may27H27Plenary, "異議なし"],
+    ["h27-1r:第51号議案", 11, may26H27Date, may26H27Plenary, "総務委員会", may27H27Date, 2014, may27H27Date, may27H27Plenary, "異議なし"]
+  ]) {
+    civic.billDetails[id] = {
+      timeline: [
+        { stage: "上程", date: introDate, label: `追加日程第${agenda}として本会議で上程`, url: introUrl },
+        { stage: "委員会付託", date: introDate, label: `${committee}へ付託`, url: introUrl },
+        { stage: "審査", date: reviewDate, label: `${committee}で審査・採決`, url: minutesUrl(documentId) },
+        { stage: "表決", date: voteDate, label: `本会議で${outcome}により原案可決`, url: voteUrl }
+      ]
+    };
+  }
+
+  for (const [id, agenda, introDate, introUrl, reviewDate, groups, finalReviewDate, finalReviewDoc, voteDate, voteUrl, outcome] of [
+    ["h27-1r:第49号議案", "追加日程第12", may26H27Date, may26H27Plenary, may26H27Date, [["文教委員会", 4852]], may27H27Date, 2014, may27H27Date, may27H27Plenary, "異議なし"],
+    [`h27-2t:record-${h27FirstRecords[55]}`, "日程第13", june26H27Date, june26H27Plenary, "2015-06-29", [["区民委員会", 2724], ["厚生委員会", 3418], ["建設委員会", 4138], ["文教委員会", 4856]], "2015-06-30", 2020, july8H27Date, july8H27Plenary, "起立多数"]
+  ]) {
+    civic.billDetails[id] = {
+      timeline: [
+        { stage: "上程", date: introDate, label: `${agenda}として本会議で上程`, url: introUrl },
+        { stage: "委員会付託", date: introDate, label: "所管の常任委員会と総務委員会へ付託", url: introUrl },
+        ...groups.map(([committee, documentId]) => ({ stage: "審査", date: reviewDate, label: `${committee}で所管分を審査・採決`, url: minutesUrl(documentId) })),
+        { stage: "審査", date: finalReviewDate, label: "総務委員会で総合審査・採決", url: minutesUrl(finalReviewDoc) },
+        { stage: "表決", date: voteDate, label: `本会議で${outcome}により原案可決`, url: voteUrl }
+      ]
+    };
+  }
+
+  for (const [id, agenda, date, url, outcome] of [
+    [`h27-1t:record-${h27FirstRecords[47]}`, 1, march27H27Date, march27H27Plenary, "異議なしにより原案に同意"],
+    [`h27-1t:record-${h27FirstRecords[48]}`, 2, march27H27Date, march27H27Plenary, "異議なしにより区長推薦のとおり賛成と決定"],
+    ["h27-1t:record-32xyal", 3, march27H27Date, march27H27Plenary, "2件を一括採決し、異議なしにより原案可決"],
+    ["h27-1t:record-1buxt80", 4, march27H27Date, march27H27Plenary, "2件を一括採決し、異議なしにより原案可決"],
+    ["h27-1r:第52号議案", 1, may26H27Date, may26H27Plenary, "鈴木真澄議員の除斥後、起立多数により原案に同意"],
+    ["h27-1r:第53号議案", 2, may26H27Date, may26H27Plenary, "いながわ貴之議員の除斥後、起立多数により原案に同意"],
+    ["h27-1r:議員提出第3号議案", 3, may26H27Date, may26H27Plenary, "本多健信議員の除斥後、起立多数により候補者への推薦を決定"],
+    ["h27-1r:第54号議案", 9, may26H27Date, may26H27Plenary, "異議なしにより原案に同意"],
+    ["h27-2t:record-4hv9d6", 1, june26H27Date, june26H27Plenary, "異議なしにより議員派遣を決定"],
+    ["h27-2t:record-fp3iu1", 1, july8H27Date, july8H27Plenary, "2件を一括採決し、異議なしにより原案可決"],
+    ["h27-2t:record-1juq1kp", 2, july8H27Date, july8H27Plenary, "2件を一括採決し、異議なしにより原案可決"],
+    ["h27-2t:議員提出第7号議案", 3, july8H27Date, july8H27Plenary, "討論後、起立多数により原案可決"]
+  ]) {
+    civic.billDetails[id] = {
+      referral: "本会議で直ちに採決",
+      committeeResult: "上程後の委員会審査なし",
+      timeline: [
+        { stage: "上程", date, label: `追加日程第${agenda}として本会議で上程`, url },
+        { stage: "表決", date, label: `本会議で${outcome}`, url }
+      ]
+    };
+  }
+
   const february19H28Date = "2016-02-19";
   const march4H28Date = "2016-03-04";
   const march23H28Date = "2016-03-23";
