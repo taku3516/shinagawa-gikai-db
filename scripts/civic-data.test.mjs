@@ -856,6 +856,29 @@ test("平成27年第4回の修正可決と平成28年第1回臨時会の議決�
   assert.match(special.find(bill => bill.title === "議員派遣の件").splitPartyVote, /反対：共産、維・無、ネット/);
 });
 
+test("平成27年前半73案件から正式会議録と複数日にわたる審査を確認できる", () => {
+  const { billDetails } = context.window.SHINAGAWA_CIVIC_SOURCES;
+  const bills = civic.bills().filter(bill => ["h27-1t", "h27-1r", "h27-2t"].includes(bill.meetingId));
+  assert.equal(bills.length, 73);
+  for (const bill of bills) {
+    const timeline = billDetails[bill.id]?.timeline;
+    assert.ok(timeline?.length, bill.id);
+    assert.equal(timeline[0].stage, "上程", bill.id);
+    assert.equal(timeline.at(-1).stage, "表決", bill.id);
+  }
+  const billAt = (meeting, number) => bills.find(bill => bill.meetingId === meeting && bill.number === number);
+  const rows = key => billDetails[key].timeline;
+  const docs = key => Array.from(rows(key), item => item.url.match(/Id=(\d+)/)[1]);
+  assert.deepEqual(docs(billAt("h27-1t", "第5号議案").id), ["412", "412", "1020", "1022", "1024", "1026", "1028", "1030", "1032", "416"]);
+  assert.deepEqual(docs("h27-1t:record-nc4jou"), ["414", "414", "3412", "416"]);
+  assert.deepEqual(docs("h27-1r:第49号議案"), ["746", "746", "4852", "2014", "748"]);
+  assert.deepEqual(docs("h27-2t:record-1h84lkw"), ["420", "420", "2724", "3418", "4138", "4856", "2020", "422"]);
+  assert.match(rows("h27-1r:第52号議案").at(-1).label, /除斥.*同意/);
+  assert.match(rows("h27-2t:議員提出第7号議案").at(-1).label, /討論後、起立多数/);
+  assert.equal(billAt("h27-1t", "第47号議案").result, "同意");
+  assert.equal(billAt("h27-1t", "第48号議案").result, "推薦に賛成");
+});
+
 test("平成28年前半87案件の会議録で予算審査と同意・推薦を区別する", () => {
   const { billDetails } = context.window.SHINAGAWA_CIVIC_SOURCES;
   const bills = civic.bills().filter(bill => ["h28-1t", "h28-1r", "h28-2t"].includes(bill.meetingId));
