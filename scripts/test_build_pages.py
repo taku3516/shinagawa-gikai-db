@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 
+import json
 import sys
 from pathlib import Path
 
@@ -10,10 +11,22 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import tempfile
 import unittest
 
-from build_pages import GOOGLE_API_KEY, PRIVATE_DIRECTORIES, PRIVATE_FILES, build
+from build_pages import GOOGLE_API_KEY, PRIVATE_DIRECTORIES, PRIVATE_FILES, ROOT, build
 
 
 class BuildPagesTest(unittest.TestCase):
+    def test_workers_preview_keeps_the_static_publication_scope(self) -> None:
+        config_path = ROOT / "wrangler.json"
+        config = json.loads(config_path.read_text(encoding="utf-8"))
+        self.assertEqual(config["assets"]["directory"], ".")
+        self.assertEqual(config["previews"], {})
+        ignored = set((ROOT / ".assetsignore").read_text(encoding="utf-8").splitlines())
+        self.assertTrue({f"/{name}/" for name in PRIVATE_DIRECTORIES} <= ignored)
+        self.assertTrue({f"/{name}" for name in PRIVATE_FILES} <= ignored)
+        self.assertIn("/.*", ignored)
+        self.assertNotIn("/exports/", ignored)
+        self.assertIn(config_path.name, PRIVATE_FILES)
+
     def test_excludes_private_directories_but_keeps_exports(self) -> None:
         api_key = "AIza" + "A" * 35
         with tempfile.TemporaryDirectory() as directory:
