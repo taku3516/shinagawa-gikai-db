@@ -205,7 +205,7 @@ def parse_proposals_and_petitions(raw_html: str, page_url: str, meeting_id: str)
                     value for value in before_result
                     if value
                     and not re.fullmatch(RECEIPT_YEAR_PATTERN, value)
-                    and not re.fullmatch(r"(?:請願|陳情)?第?\d+号", value)
+                    and not re.fullmatch(rf"(?:{RECEIPT_YEAR_PATTERN}\s*)?(?:請願|陳情)?第?\d+(?:-\d+)?号", value)
                     and not ("委員会" in value and len(value) <= 12)
                 ]
                 title = max(title_candidates, key=len, default="")
@@ -506,13 +506,9 @@ def prepare_year(identifier: str, refresh: bool = False) -> tuple[dict, list[dic
             except Exception:
                 continue
             bills, petitions = parse_proposals_and_petitions(page1, page1_url, meeting_id)
-            # 平成31年第1回定例会は議案を収録し、請願・陳情と質問は追補時に取り込む。
-            bills_only = meeting_id == "r01-1t"
-            if bills_only:
-                petitions = []
             questions: list[dict] = []
             page2_url = ""
-            if kind == "t" and not bills_only:
+            if kind == "t":
                 try:
                     page2, page2_url = fetch_first(candidates(2), refresh)
                     questions = parse_questions(page2, meeting_id, page2_url)
@@ -556,7 +552,7 @@ def prepare_year(identifier: str, refresh: bool = False) -> tuple[dict, list[dic
             "topicCount": len(question["topics"]),
             "officialQuestionUrl": question["officialQuestionUrl"],
             "minutesUrl": find_minutes_url(index, iso_date),
-            "summaryStatus": "pending",
+            "summaryStatus": "transcript" if current_match.get("fullText") else "pending",
             "qaSummaries": [],
         })
 

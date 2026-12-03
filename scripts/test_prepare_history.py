@@ -17,6 +17,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 HAS_BS4 = importlib.util.find_spec("bs4") is not None
 if HAS_BS4:
+    import build_history_supplements  # noqa: E402
     import prepare_history  # noqa: E402
 
 TABLE = """
@@ -106,7 +107,7 @@ class MissingRowTagTest(unittest.TestCase):
 
 @unittest.skipUnless(HAS_BS4, "beautifulsoup4 が無い環境では公式一覧の収集を試さない")
 class EraTransitionTest(unittest.TestCase):
-    def test_平成31年第1回定例会の議案を2019年の台帳に取り込む(self) -> None:
+    def test_平成31年第1回定例会の議案と請願を2019年の台帳に取り込む(self) -> None:
         official_url = prepare_history.COUNCIL_BASE + "h31_01/h31_01t"
         page = TABLE.replace("</div>", """
         <table>
@@ -123,13 +124,32 @@ class EraTransitionTest(unittest.TestCase):
         with patch.object(prepare_history, "fetch_first", side_effect=fetch_only_first_session) as fetch, \
              patch.object(prepare_history, "minutes_index", return_value={}):
             payload, queue = prepare_history.prepare_year("r01")
-        self.assertNotIn([official_url + "2"], [call.args[0] for call in fetch.call_args_list])
+        self.assertIn([official_url + "2"], [call.args[0] for call in fetch.call_args_list])
 
         self.assertEqual(len(payload["bills"]), 3)
         self.assertEqual({bill["meetingId"] for bill in payload["bills"]}, {"r01-1t"})
         self.assertEqual(payload["meetings"]["r01-1t"]["officialBillsUrl"], official_url)
-        self.assertEqual(payload["petitions"], [])
+        self.assertEqual(len(payload["petitions"]), 1)
+        petition = payload["petitions"][0]
+        self.assertEqual((petition["meetingId"], petition["number"], petition["result"]),
+                         ("r01-1t", "平成31年 請願第1号", "採択"))
+        self.assertEqual(petition["title"], "審査対象の請願")
+        self.assertEqual(petition["links"][0]["url"], official_url)
         self.assertEqual(queue, [])
+
+    def test_正式会議録の発言位置を持つ質問は原文への案内で追補できる(self) -> None:
+        meeting = {"id": "r01-1t"}
+        question = {"meetingId": "r01-1t", "memberId": "x-watabe-shigeru", "topics": ["区政について"],
+                    "fullText": {"sessionId": "r01-20190220-honkaigi", "voiceIndex": 8}}
+        item = dict(question, yearId="r01", summaryStatus="transcript", qaSummaries=[],
+                    minutesUrl=f"{prepare_history.MINUTES_BASE}?Template=document&Id=530#one")
+        official = {"meetings": {"r01-1t": {"bills": [], "petitions": [], "questions": [item]}}}
+        current = {"meetings": [meeting], "questions": [question]}
+        validate = build_history_supplements.validate_year
+        self.assertEqual(validate("r01", official, [item], current), [])
+        self.assertTrue(validate("r01", official, [dict(item, summaryStatus="pending")], current))
+        self.assertTrue(validate("r01", official, [dict(item, minutesUrl="")], current))
+        self.assertTrue(validate("r01", official, [item], dict(current, questions=[dict(question, fullText={})])))
 
 
 if __name__ == "__main__":

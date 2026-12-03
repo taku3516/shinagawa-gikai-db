@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""全件データと要約が揃った年度だけ <年ID>-complete.js を生成する。
+"""全件データと質問の確認資料が揃った年度だけ <年ID>-complete.js を生成する。
 
 prepare_history.py が生成した qa_queue.json の各項目に、topics と同じ順で
 qaSummaries（title / question / answer）を入力してから実行する。未入力、件数違い、
 公式データとの不一致、会議メタデータ不足が1件でもあれば出力しない。
+基礎データに正式会議録の発言位置がある質問は、原文への案内で掲載できる。
 
 実行例:
   python3 scripts/build_history_supplements.py --years r07
@@ -86,7 +87,14 @@ def validate_year(identifier: str, official: dict, queue: list[dict], current: d
         current_topics = current_question.get("topics", [])
         if [normalized(x) for x in topics] != [normalized(x) for x in current_topics]:
             errors.append(f"{prefix}: 質問項目が現行データと不一致")
+        if not item.get("minutesUrl"):
+            errors.append(f"{prefix}: 公式会議録URLがありません")
         summaries = item.get("qaSummaries", [])
+        if not summaries and item.get("summaryStatus") == "transcript":
+            start = current_question.get("fullText") or {}
+            if not start.get("sessionId") or not start.get("voiceIndex"):
+                errors.append(f"{prefix}: 正式会議録の発言位置がありません")
+            continue
         if len(summaries) != len(topics):
             errors.append(f"{prefix}: 要約 {len(summaries)}/{len(topics)}件")
             continue
@@ -97,8 +105,6 @@ def validate_year(identifier: str, official: dict, queue: list[dict], current: d
                 errors.append(f"{prefix} 項目{topic_index}: question が空です")
             if not summary.get("answer", "").strip():
                 errors.append(f"{prefix} 項目{topic_index}: answer が空です")
-        if not item.get("minutesUrl"):
-            errors.append(f"{prefix}: 公式会議録URLがありません")
     return errors
 
 
@@ -145,7 +151,7 @@ def build_js(identifier: str, official: dict, queue: list[dict]) -> str:
     const topicCount = meetingQuestions.reduce((sum, item) => sum + (item.topics || []).length, 0);
     if (billCount) meeting.billsSection = {{ title: "提出議案（全件）", lead: `公式資料で確認した${{billCount}}件を省略せず掲載しています。` }};
     if (petitionCount) meeting.petitionsSection = {{ title: "請願・陳情（全件）", lead: `公式ページ掲載の${{petitionCount}}件を省略せず掲載しています。` }};
-    if (topicCount) meeting.questionsSection = {{
+    if (topicCount && meetingQuestions.every((item) => item.qaSummaries?.length === item.topics?.length)) meeting.questionsSection = {{
       ...(meeting.questionsSection || {{}}),
       title: "代表質問・一般質問（全項目・答弁要約）",
       lead: `公式掲載の${{meetingQuestions.length}}名・${{topicCount}}項目を省略せず掲載し、正式会議録から質問と答弁の要点をまとめています。`

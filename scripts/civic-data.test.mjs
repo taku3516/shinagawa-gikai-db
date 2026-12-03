@@ -386,6 +386,47 @@ test("令和8年の税軽減に関する意見書を会議録に明記された�
   }
 });
 
+test("平成31年第1回定例会の請願・陳情29件は会期別結果を受理年と枝番ごとに保持する", () => {
+  const { meetings, items } = context.window.SHINAGAWA_PETITIONS;
+  const meetingId = "r01-1t";
+  const officialUrl = "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h31_01/h31_01t";
+  assert.equal(meetings[meetingId].name, "平成31年第1回定例会");
+  assert.ok(meetings[meetingId].links.some(link => link.url === officialUrl));
+  const history = new Map(items.flatMap(item => item.history.filter(entry => entry.meetingId === meetingId)
+    .map(entry => [item.id, entry])));
+  assert.equal(history.size, 29);
+  assert.equal(db.years.r01.petitions.filter(item => item.meetingId === meetingId).length, 29);
+  for (const [id, result] of [["p-h28-c5", "不採択"], ["p-h30-s17", "継続審査"], ["p-h31-c3", "趣旨採択"],
+    ["p-h31-s6", "不採択"], ["p-h31-c5", "継続審査"], ["p-h31-c5-2", "継続審査"]]) {
+    assert.equal(history.get(id)?.result, result, id);
+  }
+  const unfinished = items.find(item => item.id === "p-h31-c5-2");
+  assert.equal(unfinished.official.plenaryResult, "審議未了※");
+  assert.equal(unfinished.latestResult, "審議未了※");
+  assert.equal(unfinished.status, "審議未了");
+  assert.equal(unfinished.latestMeetingLabel, "平成31年第1回定例会");
+  assert.equal(unfinished.latestResultSourceLabel, "公式一覧");
+});
+
+test("平成31年第1回定例会の質問55項目から質問者ごとの正式会議録に進める", () => {
+  const year = db.years.r01;
+  load("data/r01-plenary-minutes.js");
+  const questions = year.questions.filter(item => item.meetingId === "r01-1t");
+  assert.equal(questions.length, 10);
+  assert.equal(questions.reduce((count, item) => count + item.topics.length, 0), 55);
+  assert.equal(questions.filter(item => item.kind === "代表質問").length, 4);
+  assert.match(year.meetings.find(meeting => meeting.id === "r01-1t").questionsSection.title, /正式会議録/);
+  for (const question of questions) {
+    const { sessionId, voiceIndex } = question.fullText;
+    const filename = `../data/minutes/r01/${sessionId}.js`;
+    const source = readFileSync(new URL(filename, import.meta.url), "utf8");
+    const payload = JSON.parse(source.match(/registerMinutes\((\{.*\})\);/s)[1]);
+    assert.equal(payload.sourceType, "formal", question.member);
+    assert.equal(payload.voices[voiceIndex - 1].speaker, `${question.member}君`);
+    assert.ok(question.links.some(link => link.type === "minutes" && link.url === payload.sourceUrl));
+  }
+});
+
 test("平成14年の請願7件は委員会の判断と意見書を掲載し本会議結果を空欄にする", () => {
   const { meetings, items } = context.window.SHINAGAWA_PETITIONS;
   const sourceContext = createContext({ window: {} });
