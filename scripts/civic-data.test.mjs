@@ -386,6 +386,35 @@ test("令和8年の税軽減に関する意見書を会議録に明記された�
   }
 });
 
+test("平成24年の95案件は撤回承認、再提出、決算認定を区別する", () => {
+  const { billDetails } = context.window.SHINAGAWA_CIVIC_SOURCES;
+  const bills = civic.bills().filter(bill => bill.yearId === "h24");
+  assert.equal(bills.length, 95);
+  for (const bill of bills) {
+    const timeline = billDetails[bill.id]?.timeline;
+    assert.ok(timeline?.length, bill.id);
+    assert.equal(timeline[0].stage, "上程", bill.id);
+    assert.equal(timeline.at(-1).stage, "表決", bill.id);
+    assert.ok(timeline.every((step, i) => !i || timeline[i - 1].date <= step.date), bill.id);
+    assert.ok(timeline.every(step => /Template=document&Id=\d+#one$/.test(step.url)), bill.id);
+  }
+  const rows = id => billDetails[id].timeline;
+  const docs = id => Array.from(rows(id), item => item.url.match(/Id=(\d+)/)[1]);
+  assert.deepEqual(docs("h24-1t:record-1m71nt7"), ["322", "322", "966", "968", "970", "972", "974", "976", "978", "326"]);
+  assert.deepEqual(docs("h24-2t:record-1jfod24"), ["330", "330", "3326", "4040", "1918", "332"]);
+  assert.match(rows("h24-2t:record-19m3eu0").at(-1).label, /起立少数.*否決/);
+  assert.match(rows("h24-3t:record-145hqe").at(-1).label, /撤回.*承認/);
+  assert.match(rows("h24-4t:record-x7exlz").at(-1).label, /原案可決/);
+  assert.deepEqual(docs("h24-4t:record-n6b8y9"), ["342", "342", "1930", "346"]);
+  assert.deepEqual(docs("h24-4t:record-5xt70m"), ["342", "342", "4058", "346"]);
+  assert.deepEqual(docs("h24-4t:record-rtyx6x"), ["342", "342", "1930", "344"]);
+  assert.match(rows("h24-4t:record-17bvc43")[2].label, /休憩中/);
+  assert.match(rows("h24-3t:fy2011-general").at(-1).label, /一括.*起立多数.*認定/);
+  assert.equal(bills.filter(bill => bill.result === "認定").length, 4);
+  assert.equal(bills.find(bill => bill.id === "h24-1t:record-2xqgnu").result, "同意");
+  assert.equal(bills.find(bill => bill.id === "h24-1t:record-1ncf697").result, "推薦に賛成");
+});
+
 test("平成25年前半55案件は予算の審査日と本会議の採決方法を区別する", () => {
   const { billDetails } = context.window.SHINAGAWA_CIVIC_SOURCES;
   const bills = civic.bills().filter(bill => ["h25-1t", "h25-2t"].includes(bill.meetingId));

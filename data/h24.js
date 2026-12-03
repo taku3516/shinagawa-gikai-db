@@ -1114,7 +1114,7 @@ window.SHINAGAWA_DB.years["h24"] = {
       "tags": [
         "その他の議案"
       ],
-      "result": "原案可決",
+      "result": "同意",
       "links": [
         {
           "type": "official",
@@ -1132,7 +1132,7 @@ window.SHINAGAWA_DB.years["h24"] = {
       "tags": [
         "その他の議案"
       ],
-      "result": "原案可決",
+      "result": "推薦に賛成",
       "links": [
         {
           "type": "official",
@@ -1330,7 +1330,7 @@ window.SHINAGAWA_DB.years["h24"] = {
       "tags": [
         "その他の議案"
       ],
-      "result": "原案可決",
+      "result": "同意",
       "links": [
         {
           "type": "official",
@@ -1950,6 +1950,82 @@ window.SHINAGAWA_DB.years["h24"] = {
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h24_04/h24_04t"
         }
       ]
+    },
+    {
+      "meetingId": "h24-3t",
+      "number": "",
+      "proposer": "区長提出",
+      "title": "平成23年度品川区一般会計歳入歳出決算",
+      "summary": "本会議で4会計の決算を一括採決し、起立多数で認定しました。",
+      "tags": [
+        "決算"
+      ],
+      "result": "認定",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "10月19日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=338#one"
+        }
+      ],
+      "recordKey": "fy2011-general"
+    },
+    {
+      "meetingId": "h24-3t",
+      "number": "",
+      "proposer": "区長提出",
+      "title": "平成23年度品川区国民健康保険事業会計歳入歳出決算",
+      "summary": "本会議で4会計の決算を一括採決し、起立多数で認定しました。",
+      "tags": [
+        "決算"
+      ],
+      "result": "認定",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "10月19日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=338#one"
+        }
+      ],
+      "recordKey": "fy2011-national-health"
+    },
+    {
+      "meetingId": "h24-3t",
+      "number": "",
+      "proposer": "区長提出",
+      "title": "平成23年度品川区後期高齢者医療特別会計歳入歳出決算",
+      "summary": "本会議で4会計の決算を一括採決し、起立多数で認定しました。",
+      "tags": [
+        "決算"
+      ],
+      "result": "認定",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "10月19日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=338#one"
+        }
+      ],
+      "recordKey": "fy2011-elderly-health"
+    },
+    {
+      "meetingId": "h24-3t",
+      "number": "",
+      "proposer": "区長提出",
+      "title": "平成23年度品川区介護保険特別会計歳入歳出決算",
+      "summary": "本会議で4会計の決算を一括採決し、起立多数で認定しました。",
+      "tags": [
+        "決算"
+      ],
+      "result": "認定",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "10月19日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=338#one"
+        }
+      ],
+      "recordKey": "fy2011-long-term-care"
     }
   ],
   "petitions": [
