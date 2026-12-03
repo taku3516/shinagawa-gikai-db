@@ -386,6 +386,35 @@ test("令和8年の税軽減に関する意見書を会議録に明記された�
   }
 });
 
+test("平成17年の既掲載105案件と平成16年度決算5会計の審議経過を表示する", () => {
+  const { billDetails } = context.window.SHINAGAWA_CIVIC_SOURCES;
+  const bills = civic.bills().filter(bill => bill.yearId === "h17");
+  assert.equal(bills.length, 110);
+  for (const bill of bills) {
+    const timeline = billDetails[bill.id]?.timeline;
+    assert.ok(timeline?.length, bill.id);
+    assert.equal(timeline[0].stage, "上程", bill.id);
+    assert.equal(timeline.at(-1).stage, "表決", bill.id);
+    assert.ok(timeline.every((step, i) => !i || timeline[i - 1].date <= step.date), bill.id);
+  }
+  const rows = id => billDetails[id].timeline;
+  assert.match(rows("h17-4t:record-7ryk32")[0].label, /第85号/);
+  assert.match(rows("h17-4t:record-nurjwb")[0].label, /第105号/);
+  assert.match(rows("h17-3t:record-3g6fad").at(-1).label, /区長推薦のとおり賛成/);
+  assert.match(rows("h17-1t:record-1hfsy2w").find(step => step.date === "2005-03-22").label, /修正案/);
+  const settlements = bills.filter(bill => bill.result === "認定");
+  assert.equal(settlements.length, 5);
+  for (const bill of settlements) {
+    const timeline = rows(bill.id);
+    assert.match(timeline[0].url, /Id=126#/);
+    assert.match(timeline[1].url, /Id=126#/);
+    assert.match(timeline.at(-1).url, /Id=130#/);
+    assert.match(timeline.at(-1).label, /old-age-medical|land/.test(bill.id)
+      ? /2会計を一括.*異議なし.*認定/
+      : /3会計を一括.*起立多数.*認定/);
+  }
+});
+
 test("平成18年の既掲載78案件と平成17年度決算5会計の審議経過を表示する", () => {
   const { billDetails } = context.window.SHINAGAWA_CIVIC_SOURCES;
   const bills = civic.bills().filter(bill => bill.yearId === "h18");
