@@ -386,6 +386,32 @@ test("令和8年の税軽減に関する意見書を会議録に明記された�
   }
 });
 
+test("平成29年秋冬の29議案と平成28年度決算4会計に正式会議録をひも付ける", () => {
+  const { billDetails } = context.window.SHINAGAWA_CIVIC_SOURCES;
+  const bills = civic.bills().filter(bill => ["h29-3t", "h29-4t"].includes(bill.meetingId));
+  assert.equal(bills.length, 33);
+  for (const bill of bills) {
+    const timeline = billDetails[bill.id]?.timeline;
+    assert.ok(timeline?.length, bill.id);
+    assert.equal(timeline[0].stage, "上程", bill.id);
+    assert.equal(timeline.at(-1).stage, "表決", bill.id);
+  }
+  const rows = key => billDetails[key].timeline;
+  const documents = key => Array.from(rows(key), item => item.url.match(/Id=(\d+)/)[1]);
+  assert.deepEqual(documents("h29-3t:第59号議案"), ["488", "488", "2790", "3486", "4212", "4922", "2088", "490"]);
+  assert.deepEqual(documents("h29-3t:第71号議案"), ["490", "490", "2090", "490"]);
+  assert.deepEqual(documents("h29-4t:第83号議案"), ["498", "498", "4930", "498"]);
+  assert.match(rows("h29-4t:議員提出第3号議案").at(-1).label, /起立多数/);
+  const settlements = bills.filter(bill => bill.id.includes("settlement-2016-"));
+  assert.equal(settlements.length, 4);
+  for (const bill of settlements) {
+    assert.equal(bill.number, "");
+    assert.equal(bill.result, "認定");
+    assert.match(rows(bill.id).at(-1).label, /4会計を一括.*認定/);
+  }
+  assert.deepEqual(documents("h29-3t:settlement-2016-general"), ["488", "488", "1436", "1438", "1440", "1442", "1444", "1446", "1448", "492"]);
+});
+
 test("平成31年第1回定例会の請願・陳情29件は会期別結果を受理年と枝番ごとに保持する", () => {
   const { meetings, items } = context.window.SHINAGAWA_PETITIONS;
   const meetingId = "r01-1t";
@@ -932,7 +958,7 @@ test("平成29年第3回定例会は原本の番号の飛びをまたいで38人
   assert.equal(session.chairColumn, 7);
   assert.deepEqual(Array.from(session.roster.slice(31, 35), entry => entry.memberId),
     ["yukihiro_sugai", "masanori_fujiwara", "x-tanaka-sayaka", "yumiko_yoshida"]);
-  const bills = civic.bills().filter(bill => bill.meetingId === "h29-3t");
+  const bills = civic.bills().filter(bill => bill.meetingId === "h29-3t" && bill.number);
   assert.equal(bills.length, 15);
   assert.ok(bills.every(bill => votes[bill.id]?.symbols.length === 38 && votes[bill.id].symbols[7] === "長"));
   assert.deepEqual(Array.from(bills.filter(bill => votes[bill.id].type === "split"), bill => bill.id).sort(),

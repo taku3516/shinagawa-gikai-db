@@ -390,6 +390,102 @@ window.SHINAGAWA_DB.years["h29"] = {
   ],
   "bills": [
     {
+      "meetingId": "h29-3t",
+      "number": "",
+      "recordKey": "settlement-2016-general",
+      "proposer": "区長提出",
+      "title": "平成28年度品川区一般会計歳入歳出決算",
+      "summary": "平成28年度の一般会計の歳入・歳出決算について認定を求める。",
+      "tags": [
+        "決算"
+      ],
+      "result": "認定",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "9月22日の本会議会議録（上程・付託）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=488#one"
+        },
+        {
+          "type": "minutes",
+          "label": "10月19日の本会議会議録（委員長報告・採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=492#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h29-3t",
+      "number": "",
+      "recordKey": "settlement-2016-national-health",
+      "proposer": "区長提出",
+      "title": "平成28年度品川区国民健康保険事業会計歳入歳出決算",
+      "summary": "平成28年度の国民健康保険事業会計の歳入・歳出決算について認定を求める。",
+      "tags": [
+        "決算"
+      ],
+      "result": "認定",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "9月22日の本会議会議録（上程・付託）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=488#one"
+        },
+        {
+          "type": "minutes",
+          "label": "10月19日の本会議会議録（委員長報告・採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=492#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h29-3t",
+      "number": "",
+      "recordKey": "settlement-2016-late-elderly",
+      "proposer": "区長提出",
+      "title": "平成28年度品川区後期高齢者医療特別会計歳入歳出決算",
+      "summary": "平成28年度の後期高齢者医療特別会計の歳入・歳出決算について認定を求める。",
+      "tags": [
+        "決算"
+      ],
+      "result": "認定",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "9月22日の本会議会議録（上程・付託）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=488#one"
+        },
+        {
+          "type": "minutes",
+          "label": "10月19日の本会議会議録（委員長報告・採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=492#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h29-3t",
+      "number": "",
+      "recordKey": "settlement-2016-nursing-care",
+      "proposer": "区長提出",
+      "title": "平成28年度品川区介護保険特別会計歳入歳出決算",
+      "summary": "平成28年度の介護保険特別会計の歳入・歳出決算について認定を求める。",
+      "tags": [
+        "決算"
+      ],
+      "result": "認定",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "9月22日の本会議会議録（上程・付託）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=488#one"
+        },
+        {
+          "type": "minutes",
+          "label": "10月19日の本会議会議録（委員長報告・採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=492#one"
+        }
+      ]
+    },
+    {
       "meetingId": "h29-1t",
       "number": "第１０号 議案",
       "proposer": "区長提出",
