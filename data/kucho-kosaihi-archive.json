@@ -2,6 +2,231 @@
  "note": "scripts/prepare_kucho_kosaihi.py --refresh-archive が旧区サイトの Web Archive 保存版から作る。手で直さないこと。",
  "fiscalYears": [
   {
+   "id": "r04",
+   "label": "令和4年度",
+   "complete": true,
+   "sourceUrl": "https://warp.ndl.go.jp/web/20260207010251/https://www.city.shinagawa.tokyo.jp/PC/kuseizyoho/kuseizyoho-siryo/kuseizyoho-siryo-zaisei/kuseizyoho-siryo-zaisei-shinagawa/kuseizyoho-siryo-zaisei-shinagawa-kuchokousaihi/sisyutuzyoukyou/reiwa4.html",
+   "archive": {
+    "original": "https://www.city.shinagawa.tokyo.jp/PC/kuseizyoho/kuseizyoho-siryo/kuseizyoho-siryo-zaisei/kuseizyoho-siryo-zaisei-shinagawa/kuseizyoho-siryo-zaisei-shinagawa-kuchokousaihi/sisyutuzyoukyou/reiwa4.html",
+    "capturedAt": "2026-02-07",
+    "service": "warp",
+    "snapshot": "20260207010251"
+   },
+   "periods": [
+    {
+     "id": "r04-04",
+     "label": "4月",
+     "count": 0,
+     "amount": 0
+    },
+    {
+     "id": "r04-05",
+     "label": "5月",
+     "count": 0,
+     "amount": 0
+    },
+    {
+     "id": "r04-06",
+     "label": "6月",
+     "count": 0,
+     "amount": 0
+    },
+    {
+     "id": "r04-07",
+     "label": "7月",
+     "count": 0,
+     "amount": 0
+    },
+    {
+     "id": "r04-08",
+     "label": "8月",
+     "count": 0,
+     "amount": 0
+    },
+    {
+     "id": "r04-09",
+     "label": "9月",
+     "count": 0,
+     "amount": 0
+    },
+    {
+     "id": "r04-10",
+     "label": "10月",
+     "count": 0,
+     "amount": 0
+    },
+    {
+     "id": "r04-11",
+     "label": "11月",
+     "count": 2,
+     "amount": 5000,
+     "document": {
+      "label": "11月分の明細（PDF・保存版）",
+      "url": "https://warp.ndl.go.jp/20260207/20260206160251/https://www.city.shinagawa.tokyo.jp/ct/pdf/reiwa4_1.pdf"
+     },
+     "items": [
+      {
+       "day": 19,
+       "title": "三木小学校開校100周年を祝う会",
+       "amount": 2000
+      },
+      {
+       "day": 27,
+       "title": "視覚障害者福祉協会創立50周年記念式典",
+       "amount": 3000
+      }
+     ]
+    },
+    {
+     "id": "r04-12",
+     "label": "12月",
+     "count": 0,
+     "amount": 0
+    },
+    {
+     "id": "r04-01",
+     "label": "1月",
+     "count": 10,
+     "amount": 101000,
+     "document": {
+      "label": "1月分の明細（PDF・保存版）",
+      "url": "https://warp.ndl.go.jp/20260207/20260206160251/https://www.city.shinagawa.tokyo.jp/ct/pdf/reiwa4_2.pdf"
+     },
+     "items": [
+      {
+       "day": 5,
+       "title": "品川歯科医師会・荏原歯科医師会新年会",
+       "amount": 15000
+      },
+      {
+       "day": 10,
+       "title": "商店街連合会・商店街振興組合連合会新年賀詞交歓会",
+       "amount": 8000
+      },
+      {
+       "day": 17,
+       "title": "武蔵小山商店街振興組合新年祝賀会",
+       "amount": 10000
+      },
+      {
+       "day": 20,
+       "title": "品川納税貯蓄組合連合会新年意見交換会",
+       "amount": 5000
+      },
+      {
+       "day": 20,
+       "title": "東京都行政書士会品川支部新年賀詞交歓会",
+       "amount": 10000
+      },
+      {
+       "day": 23,
+       "title": "東京都理容生活衛生同業組合品川支部新年会",
+       "amount": 15000
+      },
+      {
+       "day": 25,
+       "title": "荏原町商店街振興組合新年賀詞交歓会",
+       "amount": 10000
+      },
+      {
+       "day": 26,
+       "title": "東京商工会議所品川支部新年賀詞交歓会",
+       "amount": 13000
+      },
+      {
+       "day": 28,
+       "title": "五反田商店街振興組合新年賀詞交歓会",
+       "amount": 10000
+      },
+      {
+       "day": 28,
+       "title": "日本ボーイスカウト東京連盟つばさ地区協議会新年会",
+       "amount": 5000
+      }
+     ]
+    },
+    {
+     "id": "r04-02",
+     "label": "2月",
+     "count": 9,
+     "amount": 74000,
+     "document": {
+      "label": "2月分の明細（PDF・保存版）",
+      "url": "https://warp.ndl.go.jp/20260207/20260206160251/https://www.city.shinagawa.tokyo.jp/ct/pdf/reiwa4_3.pdf"
+     },
+     "items": [
+      {
+       "day": 1,
+       "title": "荏原法人会新年賀詞交歓会",
+       "amount": 3000
+      },
+      {
+       "day": 2,
+       "title": "東京青年会議所品川区委員会新年賀詞交歓会",
+       "amount": 13000
+      },
+      {
+       "day": 3,
+       "title": "品川建設防災協議会新年賀詞交歓会",
+       "amount": 1000
+      },
+      {
+       "day": 5,
+       "title": "五反田料飲組合連合会新年賀詞交歓会",
+       "amount": 15000
+      },
+      {
+       "day": 6,
+       "title": "環境衛生協会賀詞交歓会",
+       "amount": 10000
+      },
+      {
+       "day": 8,
+       "title": "品川食品衛生協会新年賀詞交歓会",
+       "amount": 10000
+      },
+      {
+       "day": 10,
+       "title": "私立幼稚園協会新年幼児教育懇談会",
+       "amount": 10000
+      },
+      {
+       "day": 12,
+       "title": "トリム体操連盟会長会",
+       "amount": 2000
+      },
+      {
+       "day": 16,
+       "title": "豊島区長香典",
+       "amount": 10000
+      }
+     ]
+    },
+    {
+     "id": "r04-03",
+     "label": "3月",
+     "count": 2,
+     "amount": 20000,
+     "document": {
+      "label": "3月分の明細（PDF・保存版）",
+      "url": "https://warp.ndl.go.jp/20260207/20260206160251/https://www.city.shinagawa.tokyo.jp/ct/pdf/reiwa4_4.pdf"
+     },
+     "items": [
+      {
+       "day": 16,
+       "title": "元区議会議員叙勲受章祝賀会",
+       "amount": 10000
+      },
+      {
+       "day": 30,
+       "title": "東京商工会議所品川支部懇談会",
+       "amount": 10000
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "r03",
    "label": "令和3年度",
    "complete": true,

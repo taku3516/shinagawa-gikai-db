@@ -6,6 +6,7 @@
 
 from __future__ import annotations
 
+import re
 import sys
 import unittest
 from pathlib import Path
@@ -86,10 +87,136 @@ class HeiseiPageTest(unittest.TestCase):
         self.assertEqual(period["discrepancy"]["breakdownAmount"], 62920)
         self.assertIn("合計行", period["discrepancy"]["note"])
 
-    def test_page_list_includes_heisei_and_archived_reiwa3(self) -> None:
+    def test_page_list_includes_heisei_and_archived_years(self) -> None:
         urls = [url for url, _ in gicho.PAST_PAGES]
         self.assertEqual(urls[0], gicho.BASE_URL + "/r3")
-        self.assertEqual(urls[1:], [f"{gicho.BASE_URL}/h{year}" for year in range(29, 22, -1)])
+        # 平成23〜29年度は区議会サイトに現存する（保存版を使わない）
+        live = [url for url, snapshot in gicho.PAST_PAGES if snapshot is None]
+        self.assertEqual(live, [f"{gicho.BASE_URL}/h{year}" for year in range(29, 22, -1)])
+
+
+OLD_H22_PAGE = """<table border="1">
+<caption>平成22年度支出状況（平成22年10月～12月）</caption>
+<thead><tr><th colspan="2">支出項目</th><th>件　数</th><th>金額（円）</th><th>備　考</th></tr></thead>
+<tbody>
+<tr><th colspan="2" rowspan="2">会　費</th><td rowspan="2" class="count">９</td><td rowspan="2" class="price">55,000</td><td>品川区少年野球大会閉会式懇親会</td></tr>
+<tr><td>江戸伝統芸能まつり</td></tr>
+<tr><th rowspan="2">儀　礼</th><th>お祝い</th><td valign="center" align="center">&nbsp;</td><td valign="center" align="right">&nbsp;</td><td>&nbsp;</td></tr>
+<tr><th>香典等</th><td class="count">２</td><td class="price">20,000</td><td>元議員死亡に伴う香典、生花代</td></tr>
+<tr><th colspan="2">接遇経費</th><td valign="center" align="center">&nbsp;</td><td valign="center" align="right">&nbsp;</td><td>&nbsp;</td></tr>
+<tr><th colspan="2">合　計</th><td class="count">11</td><td class="price">75,000</td><td valign="top" align="center">&nbsp;</td></tr>
+</tbody></table>"""
+
+
+class ReiwaGannenAndOldTableTest(unittest.TestCase):
+    """平成30年度〜令和2年度と平成22年度は、区議会サイトから消えたページを国立国会図書館の保存版（WARP）から読む。"""
+
+    def test_gannen_caption_and_mixed_era_period(self) -> None:
+        # 令和元年度の見出しは「元」を使い、4〜6月は平成31年4月から令和元年6月までにまたがる
+        self.assertEqual(gicho.parse_caption("令和元年度支出状況（平成31年4月～令和元年6月)"),
+                         ("r01", "令和元年度", "r01-q1", "4月〜6月", 4))
+        self.assertEqual(gicho.parse_caption("令和元年度支出状況（令和元年7月～令和元年9月)"),
+                         ("r01", "令和元年度", "r01-q2", "7月〜9月", 7))
+        self.assertEqual(gicho.parse_caption("令和元年度支出状況（令和２年1月～3月)"),
+                         ("r01", "令和元年度", "r01-q4", "1月〜3月", 1))
+        self.assertEqual(gicho.parse_caption("平成30年度支出状況（平成30年10月〜12月)"),
+                         ("h30", "平成30年度", "h30-q3", "10月〜12月", 10))
+
+    def test_old_table_keeps_official_categories_and_notes(self) -> None:
+        [period] = gicho.parse_tables(OLD_H22_PAGE)
+        self.assertEqual((period["id"], period["count"], period["amount"]), ("h22-q3", 11, 75000))
+        self.assertEqual([r["category"] for r in period["breakdown"]], ["会費", "儀礼(お祝い)", "儀礼(香典等)", "接遇経費"])
+        self.assertEqual(period["breakdown"][0]["notes"], ["品川区少年野球大会閉会式懇親会", "江戸伝統芸能まつり"])
+        self.assertEqual((period["breakdown"][0]["count"], period["breakdown"][0]["amount"]), (9, 55000))
+        self.assertEqual(period["breakdown"][1], {"category": "儀礼(お祝い)", "count": 0, "amount": 0, "notes": []})
+        self.assertEqual(period["breakdown"][2]["notes"], ["元議員死亡に伴う香典、生花代"])
+
+    def test_old_table_total_mismatch_is_an_error(self) -> None:
+        with self.assertRaises(ValueError):
+            gicho.parse_tables(OLD_H22_PAGE.replace('<td class="price">75,000</td>', '<td class="price">76,000</td>'))
+
+    def test_warp_pages_are_listed_with_their_snapshot(self) -> None:
+        # WARP に保存されていた当時の元のURL（区議会サイトの旧い構成で、/about/role は付かない）
+        old = "https://gikai.city.shinagawa.tokyo.jp/spending"
+        self.assertEqual({url: snapshot for url, snapshot in gicho.WARP_PAGES}, {
+            f"{old}/r2": "20210808213732",
+            f"{old}/r1": "20210808213742",
+            f"{old}/h30": "20210808213752",
+            f"{old}/h22": "20160212164208",
+        })
+
+    def test_year_from_warp_points_to_the_warp_snapshot(self) -> None:
+        url = "https://gikai.city.shinagawa.tokyo.jp/spending/h30"
+        [year] = gicho.build_years([(url, table("平成30年度支出状況（平成30年4月〜6月)", row("会費", "1", "5,000") + row("合計", "1", "5,000")),
+                                     "20210808213752", "warp")])
+        self.assertEqual(year["archive"], {"original": url, "capturedAt": "2021-08-08", "service": "warp", "snapshot": "20210808213752"})
+        self.assertEqual(year["sourceUrl"], f"https://warp.ndl.go.jp/web/20210808213752/{url}")
+
+    def test_year_from_web_archive_keeps_its_url_form(self) -> None:
+        url = f"{gicho.BASE_URL}/r3"
+        [year] = gicho.build_years([(url, table("令和3年度支出状況（令和3年4月～6月)", row("会費", "1", "5,000") + row("合計", "1", "5,000")),
+                                     "20260123041556")])
+        self.assertEqual(year["archive"], {"original": url, "capturedAt": "2026-01-23"})
+        self.assertEqual(year["sourceUrl"], f"https://web.archive.org/web/20260123/{url}")
+
+
+class WarpArchiveTest(unittest.TestCase):
+    """WARP は robots.txt で機械取得を禁じているので、通信せず、保存済みのHTMLからだけ読む。"""
+
+    def test_archive_file_holds_the_warp_years(self) -> None:
+        years = gicho.load_archive_years()
+        self.assertEqual([year["id"] for year in years], ["r02", "r01", "h30", "h22"])
+        for year in years:
+            self.assertEqual(year["archive"]["service"], "warp", year["id"])
+            self.assertEqual(year["sourceUrl"], f"https://warp.ndl.go.jp/web/{year['archive']['snapshot']}/{year['archive']['original']}")
+            self.assertTrue(year["complete"], year["id"])
+            self.assertEqual([period["id"] for period in year["periods"]], [f"{year['id']}-q{n}" for n in range(1, 5)])
+
+    def test_import_reads_saved_pages_without_network(self) -> None:
+        import tempfile
+        pages = {"r2": "令和2年度支出状況（令和2年4月～6月)", "r1": "令和元年度支出状況（平成31年4月～令和元年6月)",
+                 "h30": "平成30年度支出状況（平成30年4月〜6月)", "h22": "平成22年度支出状況（平成22年4月〜6月)"}
+        original = gicho.fetch
+        gicho.fetch = lambda url: self.fail("保存済みのHTMLから読むはずが、通信しています")
+        try:
+            with tempfile.TemporaryDirectory() as folder:
+                for name, caption in pages.items():
+                    Path(folder, f"{name}.html").write_text(table(caption, row("会費", "1", "5,000") + row("合計", "1", "5,000")), encoding="utf-8")
+                years = gicho.import_warp_pages(Path(folder))
+        finally:
+            gicho.fetch = original
+        self.assertEqual([year["id"] for year in years], ["r02", "r01", "h30", "h22"])
+
+    def test_missing_saved_page_is_an_error(self) -> None:
+        import tempfile
+        with tempfile.TemporaryDirectory() as folder, self.assertRaises(FileNotFoundError):
+            gicho.import_warp_pages(Path(folder))
+
+    def test_import_only_writes_the_archive_and_does_not_update_from_the_network(self) -> None:
+        import tempfile
+        from unittest import mock
+        written: dict[str, object] = {}
+        with tempfile.TemporaryDirectory() as folder, \
+                mock.patch.object(gicho, "import_warp_pages", lambda path: [{"id": "h30"}]), \
+                mock.patch.object(gicho, "write_archive", lambda years: written.setdefault("archive", years)), \
+                mock.patch.object(gicho, "load_pages", lambda from_dir: self.fail("取り込み専用なのに通常の更新へ進んでいます")), \
+                mock.patch.object(sys, "argv", ["prepare_gicho_kosaihi.py", "--import-warp", folder]):
+            self.assertEqual(gicho.main(), 0)
+        self.assertEqual(written, {"archive": [{"id": "h30"}]})
+
+    def test_normal_update_merges_the_archive_and_never_calls_warp(self) -> None:
+        import tempfile
+        from unittest import mock
+        live = [(f"{gicho.BASE_URL}/r7", table("令和7年度支出状況（令和7年4月～6月)", row("会費", "1", "5,000") + row("合計", "1", "5,000")))]
+        with tempfile.TemporaryDirectory() as folder, \
+                mock.patch.object(gicho, "load_pages", lambda from_dir: live), \
+                mock.patch.object(gicho, "ROOT", Path(folder)), \
+                mock.patch.object(gicho, "OUTPUT", Path(folder, "out.js")), \
+                mock.patch.object(gicho, "fetch", lambda url: self.fail(f"通信しています: {url}")), \
+                mock.patch.object(sys, "argv", ["prepare_gicho_kosaihi.py", "--checked-at", "2026-12-04"]):
+            gicho.main()
+            written = Path(folder, "out.js").read_text(encoding="utf-8")
+        self.assertEqual(re.findall(r'"id": "([rh]\d\d)"', written), ["r07", "r02", "r01", "h30", "h22"])
 
 
 class SplitNotesTest(unittest.TestCase):

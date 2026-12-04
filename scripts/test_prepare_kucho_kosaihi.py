@@ -134,10 +134,15 @@ class ArchiveFileTest(unittest.TestCase):
 
     def test_archive_file_holds_the_old_years(self) -> None:
         years = kucho.load_archive_years()
-        self.assertEqual([year["id"] for year in years], ["r03", "r02", "r01", "h30", "h29"])
+        self.assertEqual([year["id"] for year in years], ["r04", "r03", "r02", "r01", "h30", "h29"])
         for year in years:
             self.assertIn("archive", year)
-            self.assertTrue(year["sourceUrl"].startswith("https://web.archive.org/web/"))
+            if year["id"] == "r04":
+                # 令和4年度だけは国立国会図書館の WARP の保存版（Web Archive には年度の途中の保存しか無い）
+                self.assertEqual(year["archive"]["service"], "warp")
+                self.assertEqual(year["sourceUrl"], f"https://warp.ndl.go.jp/web/{year['archive']['snapshot']}/{year['archive']['original']}")
+            else:
+                self.assertTrue(year["sourceUrl"].startswith("https://web.archive.org/web/"))
 
     def test_normal_update_does_not_touch_web_archive(self) -> None:
         # 区サイトの年度だけを取り、過年度はファイルから合流させる。Web Archive を呼んだら失敗にする
@@ -150,7 +155,7 @@ class ArchiveFileTest(unittest.TestCase):
             kucho.main(["--checked-at", "2026-11-30"])
         finally:
             kucho.build_years, kucho.build_old_years, kucho.write_output = original
-        self.assertEqual(calls["years"], ["r08", "r03", "r02", "r01", "h30", "h29"])
+        self.assertEqual(calls["years"], ["r08", "r04", "r03", "r02", "r01", "h30", "h29"])
 
     def test_refresh_rebuilds_the_archive_file_only_when_asked(self) -> None:
         original = (kucho.build_years, kucho.build_old_years, kucho.write_output, kucho.write_archive)
@@ -163,7 +168,88 @@ class ArchiveFileTest(unittest.TestCase):
             kucho.main(["--refresh-archive", "--checked-at", "2026-11-30"])
         finally:
             kucho.build_years, kucho.build_old_years, kucho.write_output, kucho.write_archive = original
-        self.assertEqual(written, {"archive": ["h29"], "output": ["h29"]})
+        # WARP の年度（令和4年度）は取り直せないので、Web Archive から作り直すときも残す
+        self.assertEqual(written, {"archive": ["r04", "h29"], "output": ["r04", "h29"]})
+
+
+WARP_YEAR_PAGE = """
+<title>令和4年度分｜品川区</title>
+<div id="contents-detail"><h2>令和4年度分</h2>
+<table class="base-data"><tbody>
+<tr><td><strong>年</strong></td><td><strong>月</strong></td><td><strong>件数</strong></td><td><strong>金額（円）</strong></td></tr>
+<tr><td rowspan="9">令和4年</td><td>10月</td><td>0</td><td>0</td></tr>
+<tr><td>11月</td><td>2</td><td>5,000</td></tr>
+<tr><td>令和5年</td><td>3月</td><td>0</td><td>0</td></tr>
+</tbody></table>
+<a href="/20260207/20260206160251/https://www.city.shinagawa.tokyo.jp/ct/pdf/reiwa4_1.pdf">令和4年11月分(PDF : 38KB)</a>
+</div>"""
+
+
+class WarpYearTest(unittest.TestCase):
+    """令和4年度は WARP の保存版から読む。WARP は robots.txt で機械取得を禁じているので、通信せず保存済みのファイルだけを読む。"""
+
+    def test_warp_year_is_listed(self) -> None:
+        self.assertEqual([year_id for year_id, *_ in kucho.WARP_YEARS], ["r04"])
+        for _, url, snapshot in kucho.WARP_YEARS:
+            self.assertTrue(url.endswith("/sisyutuzyoukyou/reiwa4.html"))
+            self.assertRegex(snapshot, r"^\d{14}$")
+
+    def test_replay_url_is_the_one_the_pdf_was_read_from(self) -> None:
+        # 閲覧URLの日時（日本時間）から、保存されたPDFを引ける再生用のURL（日付/世界時の14桁）を作る
+        self.assertEqual(kucho.warp_replay("20260207010251", "https://example.test/a.pdf"),
+                         "https://warp.ndl.go.jp/20260207/20260206160251/https://example.test/a.pdf")
+
+    def test_strip_warp_restores_original_links(self) -> None:
+        page = kucho.strip_warp(WARP_YEAR_PAGE)
+        self.assertIn('href="https://www.city.shinagawa.tokyo.jp/ct/pdf/reiwa4_1.pdf"', page)
+        self.assertNotIn("warp.ndl.go.jp", page)
+
+    def test_import_reads_saved_files_and_checks_totals(self) -> None:
+        import tempfile
+        from unittest import mock
+        items = [{"day": 19, "title": "三木小学校開校100周年を祝う会", "amount": 2000},
+                 {"day": 27, "title": "視覚障害者福祉協会創立50周年記念式典", "amount": 3000}]
+        with tempfile.TemporaryDirectory() as folder, \
+                mock.patch.object(kucho, "WARP_YEARS", [("r04", OLD_YEAR_URL.replace("reiwa1", "reiwa4"), "20260207010251")]), \
+                mock.patch.object(kucho, "fetch", lambda url: self.fail(f"通信しています: {url}")), \
+                mock.patch.object(kucho, "parse_detail_pdf", lambda data: (items, (2, 5000))):
+            Path(folder, "reiwa4.html").write_text(WARP_YEAR_PAGE, encoding="utf-8")
+            Path(folder, "pdf").mkdir()
+            Path(folder, "pdf", "reiwa4_1.pdf").write_bytes(b"%PDF")
+            [year] = kucho.import_warp_years(Path(folder))
+        self.assertEqual((year["id"], year["complete"]), ("r04", True))
+        self.assertEqual(year["archive"], {"original": OLD_YEAR_URL.replace("reiwa1", "reiwa4"), "capturedAt": "2026-02-07",
+                                           "service": "warp", "snapshot": "20260207010251"})
+        self.assertEqual(year["sourceUrl"], f"https://warp.ndl.go.jp/web/20260207010251/{year['archive']['original']}")
+        november = [period for period in year["periods"] if period["id"] == "r04-11"][0]
+        self.assertEqual(november["items"], items)
+        self.assertEqual(november["document"], {
+            "label": "11月分の明細（PDF・保存版）",
+            "url": "https://warp.ndl.go.jp/20260207/20260206160251/https://www.city.shinagawa.tokyo.jp/ct/pdf/reiwa4_1.pdf"})
+
+    def test_import_only_does_not_update_from_the_ward_site(self) -> None:
+        import tempfile
+        from unittest import mock
+        written: dict[str, object] = {}
+        with tempfile.TemporaryDirectory() as folder, \
+                mock.patch.object(kucho, "import_warp_years", lambda path: [{"id": "r04", "archive": {"service": "warp"}}]), \
+                mock.patch.object(kucho, "write_archive", lambda years: written.setdefault("archive", [y["id"] for y in years])), \
+                mock.patch.object(kucho, "build_years", lambda source: self.fail("取り込み専用なのに通常の更新へ進んでいます")), \
+                mock.patch.object(kucho, "write_output", lambda *a: self.fail("取り込み専用なのに出力を書いています")):
+            self.assertEqual(kucho.main(["--import-warp", folder]), 0)
+        self.assertIn("r04", written["archive"])
+
+    def test_import_stops_when_detail_does_not_match_the_month_table(self) -> None:
+        import tempfile
+        from unittest import mock
+        with tempfile.TemporaryDirectory() as folder, \
+                mock.patch.object(kucho, "WARP_YEARS", [("r04", OLD_YEAR_URL.replace("reiwa1", "reiwa4"), "20260207010251")]), \
+                mock.patch.object(kucho, "parse_detail_pdf", lambda data: ([{"day": 1, "title": "件名", "amount": 4000}], (1, 4000))):
+            Path(folder, "reiwa4.html").write_text(WARP_YEAR_PAGE, encoding="utf-8")
+            Path(folder, "pdf").mkdir()
+            Path(folder, "pdf", "reiwa4_1.pdf").write_bytes(b"%PDF")
+            with self.assertRaises(ValueError):
+                kucho.import_warp_years(Path(folder))
 
 
 class OldYearsProgressTest(unittest.TestCase):

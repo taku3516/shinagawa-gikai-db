@@ -22,12 +22,13 @@ const OLD_URL_PREFIXES = [
  * 文字列に含まれる旧URLの件数を数える。
  * 次の2つは押しても404にならないので数えない（区のサイトから消えた意見募集の令和3年度分など）。
  * - Web Archive の保存版URL（https://web.archive.org/web/20240621022203/https://www.city…/PC/…）
+ * - 国立国会図書館 WARP の保存版URL（閲覧用 https://warp.ndl.go.jp/web/20260207010251/https://www.city…、再生用 https://warp.ndl.go.jp/20260207/20260206160251/https://www.city…）
  * - 保存版の元URLを記録する "original" 欄（画面ではリンクにしない）
  */
 function countOldUrls(text) {
   return OLD_URL_PREFIXES.reduce((total, prefix) => {
     const escaped = prefix.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&");
-    const live = new RegExp(`(?<!web\\.archive\\.org/web/\\d{14}(?:id_)?/)(?<!"original": ")${escaped}`, "g");
+    const live = new RegExp(`(?<!(?:web\\.archive\\.org|warp\\.ndl\\.go\\.jp)/(?:web/)?(?:\\d{8}/)?\\d{14}(?:id_)?/)(?<!"original": ")${escaped}`, "g");
     return total + (text.match(live) || []).length;
   }, 0);
 }
@@ -37,6 +38,9 @@ test("旧URLの数え方：保存版URLと元URLの記録は数えない", () =>
   assert.equal(countOldUrls(`"url": "${old}"`), 1);
   assert.equal(countOldUrls(`"url": "https://web.archive.org/web/20240621022203/${old}"`), 0);
   assert.equal(countOldUrls(`"original": "${old}"`), 0);
+  // 国立国会図書館 WARP の保存版（閲覧用・再生用）も押して開ける
+  assert.equal(countOldUrls(`"url": "https://warp.ndl.go.jp/web/20260207010251/${old}"`), 0);
+  assert.equal(countOldUrls(`"url": "https://warp.ndl.go.jp/20260207/20260206160251/${old}"`), 0);
   assert.equal(countOldUrls(`<a href="${old}">`), 1);
 });
 

@@ -238,6 +238,13 @@ python3 scripts/prepare_gicho_kosaihi.py
 
 - 区分別の行の和が合計行と合わない表があると止まる。公式の表の誤りなら黙って直さず、食い違いを記録してから扱いを決める
 - 備考欄の `<br>` は項目の区切りにも折り返しにも使われる。「・」で始まる行がある欄では「・」の無い行を前の項目の続きとみなす
+- 平成30年度〜令和2年度と平成22年度は区議会サイトから消えていて、国立国会図書館インターネット資料収集保存事業（WARP）の保存版にだけある。**WARP は robots.txt で `/web/`・`/search`・`/20…` の機械取得を禁じている**ので、スクリプトは WARP に通信しない。ブラウザで閲覧URL（`https://warp.ndl.go.jp/web/{日時}/{元のURL}`。一覧は `WARP_PAGES`）を開いて保存した HTML（`r2.html`・`r1.html`・`h30.html`・`h22.html`）を次で読み、結果を `data/gicho-kosaihi-archive.json` に持つ。ふだんの更新はこのファイルを合流させるだけで、WARP には触れない
+
+```bash
+python3 scripts/prepare_gicho_kosaihi.py --import-warp 保存したHTMLのフォルダ
+```
+
+- 平成22年度の表は書き方が古い（備考が1行ずつ別の行）。`parse_old_rows` が読み、区分名は現行と同じ「儀礼(お祝い)」「儀礼(香典等)」にそろえる。平成21年度以前は WARP にも見つかっていない
 
 ## 区長交際費
 
@@ -257,6 +264,11 @@ python3 scripts/prepare_kucho_kosaihi.py --refresh-archive
 ```
 
 - 旧URLと保存日時は `scripts/kucho_kosaihi_archive.py`、年度ページの月別表の既知の誤り（平成31年1月）はスクリプト内の `YEAR_TABLE_ERRORS` にある
+- 令和4年度は Web Archive の保存が年度の途中（令和4年7月）だけなので、年度終了後（令和5年4月の更新後）に保存された WARP の年度ページと明細PDF4本から読む（`WARP_YEARS`）。WARP は機械取得を禁じているので通信せず、ブラウザで保存した `reiwa4.html` と `pdf/reiwa4_1.pdf`〜を次で読んで、同じ `data/kucho-kosaihi-archive.json` に加える。`--refresh-archive` で Web Archive から読み直しても、WARP の年度は残る
+
+```bash
+python3 scripts/prepare_kucho_kosaihi.py --import-warp 保存したファイルのフォルダ
+```
 
 ## 町会・自治会
 

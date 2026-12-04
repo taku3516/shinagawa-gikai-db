@@ -8,6 +8,7 @@
     python3 scripts/prepare_kucho_kosaihi.py              # 公式サイトから取得（PDFごとに2秒あける）
     python3 scripts/prepare_kucho_kosaihi.py --from-dir D # 保存済みの index.html・年度ページ・pdf/ を読む
     python3 scripts/prepare_kucho_kosaihi.py --refresh-archive  # 過年度を Web Archive から読み直す（ふだんは不要）
+    python3 scripts/prepare_kucho_kosaihi.py --import-warp D    # WARP で保存した令和4年度の HTML・PDF（通信しない）を読み、過年度ファイルへ加える
 
 明細PDFに区分の欄は無いので、区分は作らない。
 明細の件数・金額の和が、PDFの合計行と年度ページの月別表の両方と合わなければ止める。
@@ -17,7 +18,10 @@
 月ごとのページ（日・件名・金額の表）の保存版から読む（OLD_MONTH_PAGES）。どちらも月別表と照合する。
 保存版は変わらないので、読んだ結果は data/kucho-kosaihi-archive.json に持ち、ふだんの更新ではそれを合流させる
 （Web Archive を80回ほど取りに行かずに済み、Web Archive の不調で最新年度の更新が止まらない）。
-令和4年度は年度ページの保存版が年度の途中のものしか無いため載せない（docs/historical-data-roadmap.md）。
+令和4年度は Web Archive の保存版が年度の途中（令和4年7月）のものしか無い。国立国会図書館の WARP が
+年度の終了後（令和5年4月の更新後）に保存した年度ページと明細PDF4本から読む（WARP_YEARS）。
+WARP は robots.txt で機械取得を禁じているので、通信しない。ブラウザで開いて保存した HTML と PDF
+（reiwa4.html、pdf/reiwa4_1.pdf〜）を --import-warp で読み、結果を同じ archive.json に持つ。
 """
 
 from __future__ import annotations
@@ -30,7 +34,7 @@ import sys
 import time
 import unicodedata
 import urllib.request
-from datetime import date
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from urllib.parse import urljoin
 
@@ -64,7 +68,7 @@ TRANSCRIBED = {
 
 
 # 旧区サイトの年度ページ・月ごとのページの所在（URLと保存版の日時）は kucho_kosaihi_archive.py にある
-from kucho_kosaihi_archive import OLD_MONTH_PAGES, OLD_SITE, OLD_YEARS  # noqa: E402,F401
+from kucho_kosaihi_archive import OLD_MONTH_PAGES, OLD_SITE, OLD_YEARS, WARP_YEARS  # noqa: E402,F401
 
 ERAS = {"令和": ("r", 2018), "平成": ("h", 1988)}
 # 旧区サイトの年度ページの月別表の誤り。別々の資料2つで裏付けを取った値に直し、表の値を discrepancy に残す
@@ -470,6 +474,50 @@ def build_old_years() -> list[dict]:
     return years
 
 
+def warp_inner(snapshot: str) -> str:
+    """閲覧URLの日時（日本時間）を、再生用のURLに使う世界時の14桁にする。"""
+    return (datetime.strptime(snapshot, "%Y%m%d%H%M%S") - timedelta(hours=9)).strftime("%Y%m%d%H%M%S")
+
+
+def warp_replay(snapshot: str, url: str) -> str:
+    """WARP が保存したファイル（PDFなど）を直接引ける再生用のURL。"""
+    return f"https://warp.ndl.go.jp/{snapshot[:8]}/{warp_inner(snapshot)}/{url}"
+
+
+def strip_warp(page: str) -> str:
+    """WARP が書き換えたリンク（/日付/世界時14桁/元のURL）を、元のURLに戻す。"""
+    return re.sub(r'(href|src)="/\d{8}/\d{14}[a-z_]*/(https?://[^"]+)"', r'\1="\2"', page)
+
+
+def import_warp_years(folder: Path) -> list[dict]:
+    """WARP で保存した年度ページとPDF（folder/reiwa4.html、folder/pdf/reiwa4_1.pdf など）から過年度を作る。通信しない。"""
+    years = []
+    for year_id, url, snapshot in WARP_YEARS:
+        page = strip_warp((folder / url.rsplit("/", 1)[-1]).read_text(encoding="utf-8"))
+        year = parse_old_year_page(page, url)
+        if year["id"] != year_id:
+            raise ValueError(f"{url}: 年度が {year['id']} です（{year_id} のはず）")
+        periods = []
+        for month in year["months"]:
+            correct_year_table(month)
+            period = {key: month[key] for key in ("id", "label", "count", "amount", "discrepancy") if key in month}
+            if month["count"]:
+                if not month["pdf"]:
+                    raise ValueError(f"{month['id']}: 支出があるのに明細PDFがありません")
+                items, total = parse_detail_pdf((folder / "pdf" / month["pdf"].rsplit("/", 1)[-1]).read_bytes())
+                verify_month(month, items, total)
+                period["document"] = {"label": f"{month['label']}分の明細（PDF・保存版）", "url": warp_replay(snapshot, month["pdf"])}
+                period["items"] = items
+            periods.append(period)
+        years.append({"id": year["id"], "label": year["label"],
+                      "complete": any(period["id"].endswith("-03") for period in periods),
+                      "sourceUrl": f"https://warp.ndl.go.jp/web/{snapshot}/{url}",
+                      "archive": {"original": url, "capturedAt": f"{snapshot[:4]}-{snapshot[4:6]}-{snapshot[6:8]}",
+                                  "service": "warp", "snapshot": snapshot},
+                      "periods": periods})
+    return years
+
+
 def render(years: list[dict], checked_at: str) -> str:
     dataset = {
         "id": "kucho",
@@ -514,11 +562,23 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--from-dir", type=Path, help="保存済みの index.html・年度ページ（1005166.html など）・pdf/ のフォルダ")
     parser.add_argument("--checked-at", default=date.today().isoformat())
     parser.add_argument("--refresh-archive", action="store_true",
-                        help="過年度を Web Archive から読み直して data/kucho-kosaihi-archive.json を作り直す")
+                        help="過年度を Web Archive から読み直して data/kucho-kosaihi-archive.json を作り直す（WARP の年度は残す）")
+    parser.add_argument("--import-warp", type=Path, dest="import_warp",
+                        help="WARP で保存した年度ページ・PDF（reiwa4.html と pdf/）のフォルダ。通信せず過年度ファイルへ加える")
     args = parser.parse_args(argv)
-    if args.refresh_archive:
-        old_years = build_old_years()
+    if args.refresh_archive or args.import_warp:
+        kept = [year for year in load_archive_years() if year["archive"].get("service") == "warp"] if args.refresh_archive else load_archive_years()
+        if args.refresh_archive:
+            old_years = build_old_years() + kept
+        else:
+            replaced = {year["id"] for year in import_warp_years(args.import_warp)}
+            old_years = [year for year in kept if year["id"] not in replaced] + import_warp_years(args.import_warp)
+        old_years.sort(key=lambda year: (year["id"][0] == "r", year["id"]), reverse=True)
         write_archive(old_years)
+        if args.import_warp and not args.refresh_archive:
+            # 取り込み専用。区サイトへの通常の更新には進まない（通信しない）
+            print(f"{ARCHIVE.relative_to(ROOT)}: {len(old_years)}年度を書き出しました（通信なし。data/kucho-kosaihi.js は通常の更新で作り直します）")
+            return 0
     else:
         old_years = load_archive_years()
     years = build_years(Source(args.from_dir)) + old_years

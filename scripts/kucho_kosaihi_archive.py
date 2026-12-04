@@ -28,3 +28,10 @@ OLD_MONTH_PAGES = {
     "r01-02": (OLD_SITE + "hpg000033227202002.html", "20220126042808"),
     "r02-07": (OLD_SITE + "hpg000033227202007.html", "20220126052242"),
 }
+
+# 令和4年度は Web Archive に年度の途中（令和4年7月）の保存しか無い。国立国会図書館の WARP が年度終了後
+# （令和5年4月の更新後）に保存した年度ページを使う（年度ID, 元のURL, 閲覧URLの日時＝日本時間の14桁）。
+# WARP は robots.txt で機械取得を禁じているので、通信はせず、ブラウザで保存したHTMLとPDFを読む
+WARP_YEARS = [
+    ("r04", OLD_SITE + "sisyutuzyoukyou/reiwa4.html", "20260207010251"),
+]
