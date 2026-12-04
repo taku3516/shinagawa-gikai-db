@@ -409,6 +409,10 @@ window.SHINAGAWA_CIVIC_SOURCES = {
   };
 
   const historicalSessions = {
+    "h15-1t": { introduced: ["2003-02-28", 54], reviewed: "2003-03-03", voted: ["2003-03-28", 58] },
+    "h15-2t": { introduced: ["2003-06-27", 62], reviewed: "2003-06-30", voted: ["2003-07-11", 64] },
+    "h15-3t": { introduced: ["2003-09-26", 68], reviewed: "2003-09-29", voted: ["2003-10-24", 72] },
+    "h15-4t": { introduced: ["2003-11-21", 76], reviewed: "2003-11-25", voted: ["2003-12-05", 78] },
     "h16-1t": { introduced: ["2004-02-27", 84], reviewed: "2004-03-01", voted: ["2004-03-24", 88] },
     "h16-2t": { introduced: ["2004-06-28", 92], reviewed: "2004-06-29", voted: ["2004-07-08", 94] },
     "h16-3t": { introduced: ["2004-09-24", 98], reviewed: "2004-09-27", voted: ["2004-10-22", 100] },
@@ -448,6 +452,32 @@ window.SHINAGAWA_CIVIC_SOURCES = {
   };
   // 議事日程と委員長報告で旧来の詳細IDを照合し、本会議の採決方法を記録する。
   const historicalRegularBills = [
+    ["h15-1t", "総務委員会", 1610, [[10, "tl68h8"], [11, "ywpk7b"], [12, "io6ddm"]], [10]],
+    ["h15-1t", "区民委員会", 2352, [
+      [13, "5r1qjb"], [14, "12zesyv", "記名投票(賛成31票・反対なし)"], [15, "1kqjw1j"], [16, "ccwaqq"],
+      [17, "upv0bp"], [18, "fh114p"], [23, "1mineso"]
+    ], [16, 18]],
+    ["h15-1t", "厚生委員会", 3042, [[19, "i9ifrh"], [20, "ztl17y"]], []],
+    ["h15-1t", "建設委員会", 3746, [[21, "3wjipp"], [22, "1vei5uh"], [24, "1dza7gp"]], [22]],
+    ["h15-2t", "総務委員会", 1618, [[30, "dpywfa"], [35, "xe6g4t"], [37, "1mngvvo"]], []],
+    ["h15-2t", "総務委員会", 1620, [[36, "zm87ex"]], [], { reviewed: "2003-07-01" }],
+    ["h15-2t", "区民委員会", 2360, [[31, "1h02ejd"]], [31], { reviewed: "2003-06-27", voted: ["2003-06-27", 62] }],
+    ["h15-2t", "厚生委員会", 3050, [[32, "i17i23"]], []],
+    ["h15-2t", "建設委員会", 3754, [[33, "1qk0uq2"]], []],
+    ["h15-2t", "文教委員会", 4472, [[34, "rclmmb"]], []],
+    ["h15-3t", "総務委員会", 1626, [[39, "1m17ar7"], [40, "1qmbl9w"], [49, "e18fn6"]], [39]],
+    ["h15-3t", "区民委員会", 2370, [[41, "12xbdin"]], []],
+    ["h15-3t", "厚生委員会", 3058, [[42, "e1m83t"], [43, "269cyj"]], []],
+    ["h15-3t", "建設委員会", 3762, [[45, "1x0nu3e"], [46, "c5z5rx"]], []],
+    ["h15-3t", "文教委員会", 4480, [[47, "wg209y"], [48, "1eir1qf"]], [48]],
+    ["h15-3t", "清掃制度特別委員会", 5624, [[44, "1i72ssb"]], [], { reviewed: "2003-10-02" }],
+    ["h15-4t", "総務委員会", 1632, [[59, "2ztnvw"], [60, "14wmn31"]], []],
+    ["h15-4t", "区民委員会", 2376, [[52, "5sn8c4"], [53, "ab46cd"]], []],
+    ["h15-4t", "厚生委員会", 3064, [[54, "1ovyb8x"], [55, "b8h0xu"], [56, "1lnq4gf"]], [54, 55, 56]],
+    ["h15-4t", "建設委員会", 3768, [[57, "aurrm0"]], []],
+    ["h15-4t", "文教委員会", 4488, [[58, "16tky86"]], [58]],
+    ["h15-4t", "総務委員会", 1636, [[61, "5ybwq8"], [62, "fwpvlp"]], [], { introduced: ["2003-12-05", 78], reviewed: "2003-12-05" }],
+    ["h15-4t", "文教委員会", 4492, [[63, "1qtybi9"]], [], { introduced: ["2003-12-05", 78], reviewed: "2003-12-05" }],
     ["h16-1t", "総務委員会", 1640, [[10, "1b3mo0s"], [11, "uybz4o"], [12, "15h8dhl"], [13, "1a0yzxx"]], [11]],
     ["h16-1t", "区民委員会", 2382, [[14, "1qeg5u0"], [15, "15moz88"], [30, "16a622w"]], [15]],
     ["h16-1t", "厚生委員会", 3070, [[16, "198a5nj"], [17, "18sgfeq"], [18, "1uqmhob"], [31, "4d492t"], [32, "1u9j0dn"]], [16, 17, 18, 31, 32]],
@@ -714,6 +744,87 @@ window.SHINAGAWA_CIVIC_SOURCES = {
     }
   }
 
+  const h15BudgetReviews = [
+    ["2003-03-10", 804, "歳入・議会費・職員費・公債費など"],
+    ["2003-03-11", 806, "総務費"],
+    ["2003-03-12", 808, "民生費"],
+    ["2003-03-13", 810, "衛生費・産業経済費"],
+    ["2003-03-14", 812, "土木費"],
+    ["2003-03-17", 814, "教育費"]
+  ];
+  const h15BudgetKeys = ["eiv46x", "1xoeary", "154s6t7", "pko2e0", "zhqy2p", "1hxfd5t", "1c6pv48", "r7iyiy", "y642ob"];
+  for (const [index, key] of h15BudgetKeys.entries()) {
+    const number = index + 1;
+    const supplemental = number <= 4;
+    const scopedReviews = number === 5 ? h15BudgetReviews : [
+      number === 9 ? ["2003-03-11", 806, "当該会計の歳入・歳出"] : ["2003-03-12", 808, "当該会計の歳入・歳出"]
+    ];
+    const reviews = supplemental
+      ? [{ stage: "審査", date: "2003-03-07", label: "予算特別委員会で補正予算を審査・採決", url: minutesUrl(802) }]
+      : [
+        ...scopedReviews.map(([date, id, subject]) => ({
+          stage: "審査", date, label: `予算特別委員会で${subject}を審査`, url: minutesUrl(id)
+        })),
+        { stage: "審査", date: "2003-03-24", url: minutesUrl(816),
+          label: number === 5 ? "予算特別委員会で総括質疑後に修正案を賛成少数で否決し、原案を含む5件を賛成多数で可決すべきものと決定" :
+            "予算特別委員会で総括質疑後に5件を一括して賛成多数で可決すべきものと決定" }
+      ];
+    const method = number === 1 ? "異議なし" : "起立多数";
+    civic.billDetails[`h15-1t:record-${key}`] = {
+      timeline: [
+        { stage: "上程", date: "2003-02-28", label: `本会議で第${number}号議案を上程`, url: minutesUrl(54) },
+        { stage: "委員会付託", date: "2003-02-28", label: "予算特別委員会を設置し審査を付託", url: minutesUrl(54) },
+        ...reviews,
+        { stage: "表決", date: supplemental ? "2003-03-11" : "2003-03-28",
+          label: `本会議で${method}により原案可決`, url: minutesUrl(supplemental ? 56 : 58) }
+      ]
+    };
+  }
+
+  // 第3回の一般会計補正予算は、第38号の議決と同じ日に、選挙費の第51号を追加で議決している。
+  civic.billDetails["h15-3t:record-kfmnyc"] = {
+    timeline: [
+      { stage: "上程", date: "2003-09-26", label: "本会議で第38号議案を上程", url: minutesUrl(68) },
+      { stage: "委員会付託", date: "2003-09-26", label: "所管の常任委員会・総務委員会へ付託", url: minutesUrl(68) },
+      ...[["区民", 2370], ["厚生", 3058], ["建設", 3762], ["文教", 4480]].map(([name, id]) => ({
+        stage: "審査", date: "2003-09-29", label: `${name}委員会で所管分を審査・採決`, url: minutesUrl(id)
+      })),
+      { stage: "審査", date: "2003-09-30", label: "総務委員会で総合審査・採決", url: minutesUrl(1628) },
+      { stage: "表決", date: "2003-10-14", label: "本会議で第38号議案を異議なしにより原案可決", url: minutesUrl(70) },
+      { stage: "表決", date: "2003-10-14", label: "衆議院解散に伴う選挙費の第51号議案を追加上程し、直ちに異議なしにより原案可決", url: minutesUrl(70) }
+    ]
+  };
+
+  const h15SettlementReviews = [
+    ["2003-10-06", 1212, "歳入全般・議会費など"],
+    ["2003-10-07", 1214, "総務費"],
+    ["2003-10-09", 1216, "民生費"],
+    ["2003-10-10", 1218, "衛生費・産業経済費"],
+    ["2003-10-14", 1220, "土木費"],
+    ["2003-10-15", 1222, "教育費"]
+  ];
+  for (const account of ["general", "national-health", "old-age-medical", "long-term-care", "land"]) {
+    const land = account === "land";
+    const unanimous = land || account === "national-health";
+    const reviews = account === "general" ? h15SettlementReviews : [
+      land ? ["2003-10-07", 1214, "当該会計の歳入・歳出"] : ["2003-10-09", 1216, "当該会計の歳入・歳出"]
+    ];
+    civic.billDetails[`h15-3t:fy2002-${account}`] = {
+      timeline: [
+        { stage: "上程", date: "2003-09-26", label: "本会議で5会計の決算を一括上程", url: minutesUrl(68) },
+        { stage: "委員会付託", date: "2003-09-26", label: "決算特別委員会を設置し審査を付託", url: minutesUrl(68) },
+        ...reviews.map(([date, id, subject]) => ({
+          stage: "審査", date, label: `決算特別委員会で${subject}を審査`, url: minutesUrl(id)
+        })),
+        { stage: "審査", date: "2003-10-20", url: minutesUrl(1224),
+          label: `決算特別委員会で総括質疑後に${unanimous ? "全会一致" : "賛成多数"}で認定すべきものと決定` },
+        { stage: "表決", date: "2003-10-24", url: minutesUrl(72),
+          label: unanimous ? "本会議で国民健康保険・用地の2会計を一括採決し、異議なしにより認定" :
+            "本会議で一般・老人保健医療・介護保険の3会計を一括採決し、起立多数により認定" }
+      ]
+    };
+  }
+
   const h16BudgetReviews = [
     ["2004-03-08", 822, "歳入・議会費・職員費・公債費など"],
     ["2004-03-09", 824, "総務費"],
@@ -950,6 +1061,7 @@ window.SHINAGAWA_CIVIC_SOURCES = {
   };
 
   for (const [meeting, key, item, method, result, earlyVote] of [
+    ["h15-3t", "omedba", "第50号議案を", "異議なし", "原案に同意", ["2003-09-26", 68]],
     ["h16-1t", "15maw1y", "第35号議案を", "起立多数", "原案に同意"],
     ["h16-1t", "150lw8v", "第36号から第42号までの議案を一括", "異議なし", "区長推薦のとおり賛成と決定"],
     ["h16-2t", "wawcj3", "第62号議案を", "異議なし", "原案に同意"],
@@ -1316,6 +1428,8 @@ window.SHINAGAWA_CIVIC_SOURCES = {
   }
 
   for (const [meeting, key, number, committee, reviewId] of [
+    ["h15-1t", "1cnpzgm", 1, "総務委員会", 1610],
+    ["h15-1t", "nws65h", 2, "厚生委員会", 3042],
     ["h19-3t", "98lmnr", 7, "区民委員会", 2496],
     ["h19-4t", "1j0di6f", 17, "厚生委員会", 3188],
     ["h23-1t", "um98ee", 1, "厚生委員会", 3290],
@@ -1391,6 +1505,7 @@ window.SHINAGAWA_CIVIC_SOURCES = {
   }
 
   for (const [meeting, key, number, committees, overallDate, overallId, method, earlyVote] of [
+    ["h15-2t", "wm1y27", 29, [["建設", 3754]], "2003-07-01", 1620, "異議なし"],
     ["h16-3t", "20mnby", 64, [["区民", 2404], ["厚生", 3090], ["文教", 4516]], "2004-09-28", 1666, "異議なし"],
     ["h17-3t", "10ww0gd", 52, [["厚生", 3122], ["文教", 4548]], "2005-09-27", 1698, "異議なし"],
     ["h17-3t", "1oibqvp", 53, [["厚生", 3122]], "2005-09-27", 1698, "起立多数"],

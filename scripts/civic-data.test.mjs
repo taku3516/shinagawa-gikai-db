@@ -386,6 +386,82 @@ test("令和8年の税軽減に関する意見書を会議録に明記された�
   }
 });
 
+test("平成15年の既掲載60案件と平成14年度決算5会計の審議経過を表示する", () => {
+  const { billDetails } = context.window.SHINAGAWA_CIVIC_SOURCES;
+  const bills = civic.bills().filter(bill => bill.yearId === "h15");
+  assert.equal(bills.length, 65);
+  for (const bill of bills) {
+    const timeline = billDetails[bill.id]?.timeline;
+    assert.ok(timeline?.length, bill.id);
+    assert.equal(timeline[0].stage, "上程", bill.id);
+    assert.equal(timeline.at(-1).stage, "表決", bill.id);
+    assert.ok(timeline.every((step, i) => !i || timeline[i - 1].date <= step.date), bill.id);
+  }
+  const rows = id => billDetails[id].timeline;
+  // 第1回定例会: 組織条例は総務委員会、3月3日に審査し、3月28日に議決
+  assert.match(rows("h15-1t:record-tl68h8")[0].label, /第10号/);
+  assert.match(rows("h15-1t:record-tl68h8")[1].label, /総務委員会/);
+  assert.equal(rows("h15-1t:record-tl68h8")[2].date, "2003-03-03");
+  assert.match(rows("h15-1t:record-tl68h8").at(-1).label, /起立多数/);
+  assert.equal(rows("h15-1t:record-tl68h8").at(-1).date, "2003-03-28");
+  // 歩行喫煙の防止条例は記名投票で採決された
+  assert.match(rows("h15-1t:record-12zesyv").at(-1).label, /記名投票.*賛成31票/);
+  assert.match(rows("h15-1t:record-1vei5uh").at(-1).label, /起立多数/);
+  // 補正予算は3月7日に採決、3月11日の本会議で議決。国保など3特別会計は起立多数
+  assert.equal(rows("h15-1t:record-eiv46x").at(-1).date, "2003-03-11");
+  assert.match(rows("h15-1t:record-eiv46x").at(-1).label, /異議なし/);
+  assert.match(rows("h15-1t:record-1xoeary").at(-1).label, /起立多数/);
+  // 一般会計予算は共産党の修正案を総括質疑後に否決
+  const budget = rows("h15-1t:record-zhqy2p");
+  assert.match(budget.find(step => step.date === "2003-03-24").label, /修正案/);
+  assert.equal(budget.at(-1).date, "2003-03-28");
+  assert.equal(rows("h15-1t:record-y642ob").find(step => step.date === "2003-03-11").url.match(/Id=(\d+)/)[1], "806");
+  // 議員提出の2条例は委員会で否決され、本会議でも起立少数で否決
+  assert.match(rows("h15-1t:record-1cnpzgm")[1].label, /総務委員会/);
+  assert.match(rows("h15-1t:record-1cnpzgm").at(-1).label, /起立少数により否決/);
+  assert.match(rows("h15-1t:record-nws65h")[1].label, /厚生委員会/);
+  // 第2回: 税条例は本会議休憩中に審査して同日議決、目黒川工事のみ7月1日に審査
+  assert.ok(rows("h15-2t:record-1h02ejd").every(step => step.date === "2003-06-27"));
+  assert.match(rows("h15-2t:record-1h02ejd")[2].label, /本会議休憩中/);
+  assert.match(rows("h15-2t:record-1h02ejd").at(-1).label, /起立多数/);
+  assert.equal(rows("h15-2t:record-zm87ex")[2].date, "2003-07-01");
+  assert.ok(rows("h15-2t:record-wm1y27").some(step => step.date === "2003-07-01" && /総合審査/.test(step.label)));
+  assert.equal(rows("h15-2t:record-wm1y27").at(-1).date, "2003-07-11");
+  // 第3回: 廃棄物条例は清掃制度特別委員会、教育委員の任命は本会議で直ちに同意
+  assert.match(rows("h15-3t:record-1i72ssb")[1].label, /清掃制度特別委員会/);
+  assert.equal(rows("h15-3t:record-1i72ssb")[2].date, "2003-10-02");
+  assert.match(rows("h15-3t:record-1eir1qf").at(-1).label, /起立多数/);
+  const education = bills.find(bill => bill.id === "h15-3t:record-omedba");
+  assert.equal(education.result, "同意");
+  assert.equal(rows(education.id).length, 2);
+  assert.match(rows(education.id).at(-1).label, /異議なしにより原案に同意/);
+  assert.equal(rows(education.id).at(-1).date, "2003-09-26");
+  // 補正予算は10月14日に議決され、同日に選挙費の第51号を追加上程して議決
+  const supplement = rows("h15-3t:record-kfmnyc");
+  assert.ok(supplement.some(step => step.date === "2003-09-30" && /総合審査/.test(step.label)));
+  assert.equal(supplement.at(-1).date, "2003-10-14");
+  assert.match(supplement.at(-1).label, /第51号/);
+  // 第4回: 給与条例の3件は12月5日に追加上程し、休憩中の委員会で審査して同日議決
+  for (const key of ["5ybwq8", "fwpvlp", "1qtybi9"]) {
+    assert.ok(rows(`h15-4t:record-${key}`).every(step => step.date === "2003-12-05"), key);
+  }
+  assert.match(rows("h15-4t:record-5ybwq8")[2].label, /本会議休憩中/);
+  assert.match(rows("h15-4t:record-1ovyb8x").at(-1).label, /起立多数/);
+  assert.match(rows("h15-4t:record-16tky86").at(-1).label, /起立多数/);
+  // 平成14年度決算: 一般・老人保健・介護の3会計は起立多数、国保・用地は異議なし
+  const settlements = bills.filter(bill => bill.result === "認定");
+  assert.equal(settlements.length, 5);
+  for (const bill of settlements) {
+    const timeline = rows(bill.id);
+    assert.match(timeline[0].url, /Id=68#/);
+    assert.match(timeline[1].url, /Id=68#/);
+    assert.ok(timeline.some(step => step.date === "2003-10-20" && /Id=1224#/.test(step.url)));
+    assert.match(timeline.at(-1).url, /Id=72#/);
+    const unanimous = /national-health|land/.test(bill.id);
+    assert.match(timeline.at(-1).label, unanimous ? /2会計を一括.*異議なし.*認定/ : /3会計を一括.*起立多数.*認定/);
+  }
+});
+
 test("平成16年の既掲載56案件と平成15年度決算5会計の審議経過を表示する", () => {
   const { billDetails } = context.window.SHINAGAWA_CIVIC_SOURCES;
   const bills = civic.bills().filter(bill => bill.yearId === "h16");
