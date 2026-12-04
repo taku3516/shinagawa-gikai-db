@@ -227,6 +227,18 @@ class WarpYearTest(unittest.TestCase):
             "label": "11月分の明細（PDF・保存版）",
             "url": "https://warp.ndl.go.jp/20260207/20260206160251/https://www.city.shinagawa.tokyo.jp/ct/pdf/reiwa4_1.pdf"})
 
+    def test_import_only_does_not_update_from_the_ward_site(self) -> None:
+        import tempfile
+        from unittest import mock
+        written: dict[str, object] = {}
+        with tempfile.TemporaryDirectory() as folder, \
+                mock.patch.object(kucho, "import_warp_years", lambda path: [{"id": "r04", "archive": {"service": "warp"}}]), \
+                mock.patch.object(kucho, "write_archive", lambda years: written.setdefault("archive", [y["id"] for y in years])), \
+                mock.patch.object(kucho, "build_years", lambda source: self.fail("取り込み専用なのに通常の更新へ進んでいます")), \
+                mock.patch.object(kucho, "write_output", lambda *a: self.fail("取り込み専用なのに出力を書いています")):
+            self.assertEqual(kucho.main(["--import-warp", folder]), 0)
+        self.assertIn("r04", written["archive"])
+
     def test_import_stops_when_detail_does_not_match_the_month_table(self) -> None:
         import tempfile
         from unittest import mock

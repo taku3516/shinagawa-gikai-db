@@ -575,6 +575,10 @@ def main(argv: list[str] | None = None) -> int:
             old_years = [year for year in kept if year["id"] not in replaced] + import_warp_years(args.import_warp)
         old_years.sort(key=lambda year: (year["id"][0] == "r", year["id"]), reverse=True)
         write_archive(old_years)
+        if args.import_warp and not args.refresh_archive:
+            # 取り込み専用。区サイトへの通常の更新には進まない（通信しない）
+            print(f"{ARCHIVE.relative_to(ROOT)}: {len(old_years)}年度を書き出しました（通信なし。data/kucho-kosaihi.js は通常の更新で作り直します）")
+            return 0
     else:
         old_years = load_archive_years()
     years = build_years(Source(args.from_dir)) + old_years

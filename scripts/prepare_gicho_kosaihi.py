@@ -377,7 +377,11 @@ def main() -> int:
     parser.add_argument("--checked-at", default=date.today().isoformat())
     args = parser.parse_args()
     if args.import_warp:
-        write_archive(import_warp_pages(args.import_warp))
+        # 取り込み専用。公式サイトや Web Archive への通常の更新には進まない（通信しない）
+        archived = import_warp_pages(args.import_warp)
+        write_archive(archived)
+        print(f"{ARCHIVE.relative_to(ROOT)}: {len(archived)}年度を書き出しました（通信なし。data/gicho-kosaihi.js は通常の更新で作り直します）")
+        return 0
     years = sort_years(build_years(load_pages(args.from_dir)) + load_archive_years())
     OUTPUT.write_text(render(years, args.checked_at), encoding="utf-8")
     periods = sum(len(year["periods"]) for year in years)

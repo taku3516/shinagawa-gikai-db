@@ -192,6 +192,18 @@ class WarpArchiveTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder, self.assertRaises(FileNotFoundError):
             gicho.import_warp_pages(Path(folder))
 
+    def test_import_only_writes_the_archive_and_does_not_update_from_the_network(self) -> None:
+        import tempfile
+        from unittest import mock
+        written: dict[str, object] = {}
+        with tempfile.TemporaryDirectory() as folder, \
+                mock.patch.object(gicho, "import_warp_pages", lambda path: [{"id": "h30"}]), \
+                mock.patch.object(gicho, "write_archive", lambda years: written.setdefault("archive", years)), \
+                mock.patch.object(gicho, "load_pages", lambda from_dir: self.fail("取り込み専用なのに通常の更新へ進んでいます")), \
+                mock.patch.object(sys, "argv", ["prepare_gicho_kosaihi.py", "--import-warp", folder]):
+            self.assertEqual(gicho.main(), 0)
+        self.assertEqual(written, {"archive": [{"id": "h30"}]})
+
     def test_normal_update_merges_the_archive_and_never_calls_warp(self) -> None:
         import tempfile
         from unittest import mock
