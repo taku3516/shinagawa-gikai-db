@@ -5177,6 +5177,60 @@ window.SHINAGAWA_CIVIC_SOURCES = {
     ]
   };
 
+  // 令和8年第3回定例会。正式会議録の公開前なので、区議会サイトの校正原稿（PDF）で照合した。
+  // 9月18日の日程第6〜28（第84〜106号議案）と、9月24・25日の各委員会、10月23日の委員長報告・表決を確認した。
+  /** @param {string} name @returns {string} */
+  const draftPdf = name => `https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/${name}.pdf`;
+  const sept2026Plenary = draftPdf("2026.09.18t2");
+  const oct2026Plenary = draftPdf("2026.10.23t3");
+  const oct2026Decision = { stage: "表決", date: "2026-10-23", label: "本会議で委員長の報告のとおり可決", url: oct2026Plenary };
+  const sept2026Reviews = [
+    ["区民委員会", "ku", [85, 96]],
+    ["文教委員会", "bu", [86, 87, 88, 89, 90, 91]],
+    ["総務委員会", "so", [92, 93, 94, 95, 97]],
+    ["厚生委員会", "ko", [98, 99, 100, 101, 102, 103, 104, 105]],
+    ["建設委員会", "ke", [106]]
+  ];
+  for (const [committee, code, numbers] of sept2026Reviews) {
+    for (const number of numbers) {
+      civic.billDetails[`r08-3t:第${number}号議案`] = {
+        timeline: [
+          { stage: "上程", date: "2026-09-18", label: `日程第${number - 79}として本会議で上程`, url: sept2026Plenary },
+          { stage: "委員会付託", date: "2026-09-18", label: `${committee}へ付託`, url: sept2026Plenary },
+          { stage: "審査", date: "2026-09-24", label: `${committee}で審査・採決`, url: draftPdf(`2026.09.24${code}`) },
+          number === 106
+            ? { ...oct2026Decision, label: "本会議で起立多数により委員長の報告のとおり可決" }
+            : oct2026Decision
+        ]
+      };
+    }
+  }
+
+  // 第84号議案（補正予算）。本会議の表決は10月23日の日程第23。第106号議案だけが起立採決で、ほかは異議なし。
+  civic.billDetails["r08-3t:第84号議案"] = {
+    timeline: [
+      { stage: "上程", date: "2026-09-18", label: "日程第28として本会議で上程", url: sept2026Plenary },
+      { stage: "委員会付託", date: "2026-09-18", label: "歳出予算の補正等は所管の常任委員会、総合審査は総務委員会へ付託", url: sept2026Plenary },
+      { stage: "審査", date: "2026-09-24", label: "文教委員会で所管分を審査・採決", url: draftPdf("2026.09.24bu") },
+      { stage: "審査", date: "2026-09-24", label: "建設委員会で所管分を審査・採決", url: draftPdf("2026.09.24ke") },
+      { stage: "審査", date: "2026-09-24", label: "厚生委員会で所管分を審査・採決", url: draftPdf("2026.09.24ko") },
+      { stage: "審査", date: "2026-09-25", label: "総務委員会で総合審査・採決", url: draftPdf("2026.09.25so") },
+      { ...oct2026Decision, label: "本会議で各委員長の報告のとおり可決" }
+    ]
+  };
+
+  // 追加日程第1。請願2件の採択（9月24日）と案文審議（9月25日）の後、直ちに採決した。
+  civic.billDetails["r08-3t:議員提出第3号議案"] = {
+    referral: "本会議で直ちに採決",
+    committeeResult: "提出後の委員会審査なし",
+    timeline: [
+      { date: "2026-09-24", label: "総務委員会で関連の請願2件を採択", url: draftPdf("2026.09.24so") },
+      { date: "2026-09-25", label: "総務委員会で意見書案文を審議", url: draftPdf("2026.09.25so") },
+      { stage: "上程", date: "2026-10-23", label: "追加日程第1として本会議で上程", url: oct2026Plenary },
+      { stage: "表決", date: "2026-10-23", label: "本会議で原案可決", url: oct2026Plenary }
+    ]
+  };
+
   // 平成26年第2回臨時会では、休憩中の委員会審査を経て同日に議決した。
   const salarySession = minutesUrl(744);
   for (const [number, agenda, committee] of [[79, 2, "総務委員会"], [80, 3, "文教委員会"], [81, 4, "文教委員会"]]) {

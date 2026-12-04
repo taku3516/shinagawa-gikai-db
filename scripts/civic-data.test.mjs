@@ -321,6 +321,36 @@ test("令和7年第3回定例会の議案は個別の審査日と採決日を持
   assert.deepEqual(stages(immediate, "委員会付託"), []);
 });
 
+test("令和8年第3回定例会の議案は9月18日の付託から10月23日の表決まで校正原稿で追える", () => {
+  const { billDetails } = context.window.SHINAGAWA_CIVIC_SOURCES;
+  const bills = civic.bills().filter(bill => bill.meetingId === "r08-3t");
+  assert.equal(bills.length, 24);
+  const draftPdf = /^https:\/\/gikai\.city\.shinagawa\.tokyo\.jp\/wp-content\/themes\/shinagawakugikai\/pdf\/2026\.\d\d\.\d\d[a-z0-9]+\.pdf$/;
+  for (const bill of bills) {
+    const timeline = billDetails[bill.id].timeline;
+    assert.ok(timeline.length >= 2, bill.id);
+    assert.ok(timeline.every(step => draftPdf.test(step.url)), bill.id);
+    assert.ok(timeline.every(step => /^2026-(09|10)-\d\d$/.test(step.date)), bill.id);
+  }
+  const stages = (id, stage) => Array.from(billDetails[id].timeline.filter(step => step.stage === stage), step => step.date);
+  // 区民・文教・総務・厚生・建設の各委員会は9月24日に審査・採決し、本会議の表決は10月23日。
+  for (const [number, committee] of [[85, "区民委員会"], [86, "文教委員会"], [92, "総務委員会"], [98, "厚生委員会"], [106, "建設委員会"]]) {
+    const timeline = billDetails[`r08-3t:第${number}号議案`].timeline;
+    assert.deepEqual(Array.from(timeline, step => step.stage), ["上程", "委員会付託", "審査", "表決"], number);
+    assert.match(timeline[1].label, new RegExp(committee), number);
+    assert.deepEqual([timeline[0].date, timeline[1].date, timeline[2].date, timeline[3].date],
+      ["2026-09-18", "2026-09-18", "2026-09-24", "2026-10-23"], number);
+  }
+  // 補正予算は所管3委員会が9月24日、総務委員会の総合審査が9月25日。
+  assert.deepEqual(stages("r08-3t:第84号議案", "審査"), ["2026-09-24", "2026-09-24", "2026-09-24", "2026-09-25"]);
+  assert.match(billDetails["r08-3t:第106号議案"].timeline.at(-1).label, /起立多数/);
+  // 意見書案は請願採択（9月24日）と案文審議（9月25日）の後、追加日程で直ちに採決した。
+  const immediate = billDetails["r08-3t:議員提出第3号議案"];
+  assert.match(immediate.referral, /直ちに採決/);
+  assert.deepEqual(stages("r08-3t:議員提出第3号議案", "委員会付託"), []);
+  assert.equal(immediate.timeline.at(-1).date, "2026-10-23");
+});
+
 test("平成30年第2回定例会の審議経過は補正予算の総合審査と即決を区別する", () => {
   const { billDetails } = context.window.SHINAGAWA_CIVIC_SOURCES;
   const bills = civic.bills().filter(bill => bill.meetingId === "h30-2t");
