@@ -2545,7 +2545,7 @@ firstQuestions.push(
   }
 
   // 令和8年第3回定例会：公式の提出議案ページ（2026-11-27 閲覧）の全24件。
-  // 決算の認定は番号が無く、各議員の賛否の表にも載らないため、他の会期と同じく掲載しない。
+  // 決算の認定5会計は議案番号が無く、各議員の賛否の表にも載らない。会議録の日程番号から会計別の識別子で追加する。
   const thirdRegularBills = [
     {
       "meetingId": "r08-3t",
@@ -3195,6 +3195,151 @@ firstQuestions.push(
           "type": "official",
           "label": "議案資料Wordを見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/document/r08_03t_g03.docx"
+        }
+      ]
+    },
+    {
+      "meetingId": "r08-3t",
+      "number": "",
+      "recordKey": "settlement-2025-general",
+      "proposer": "区長提出",
+      "title": "令和7年度品川区一般会計歳入歳出決算",
+      "summary": "令和7年度の一般会計の歳入・歳出決算について認定を求める。",
+      "tags": [
+        "決算"
+      ],
+      "result": "認定",
+      "links": [
+        {
+          "type": "official",
+          "label": "第3回定例会の提出議案等",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/r08_03t/r08_03t1"
+        },
+        {
+          "type": "official",
+          "label": "9月18日の本会議（上程・付託）の校正原稿",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/2026.09.18t2.pdf"
+        },
+        {
+          "type": "official",
+          "label": "10月23日の本会議（委員長報告・採決）の校正原稿",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/2026.10.23t3.pdf"
+        }
+      ]
+    },
+    {
+      "meetingId": "r08-3t",
+      "number": "",
+      "recordKey": "settlement-2025-national-health",
+      "proposer": "区長提出",
+      "title": "令和7年度品川区国民健康保険事業会計歳入歳出決算",
+      "summary": "令和7年度の国民健康保険事業会計の歳入・歳出決算について認定を求める。",
+      "tags": [
+        "決算"
+      ],
+      "result": "認定",
+      "links": [
+        {
+          "type": "official",
+          "label": "第3回定例会の提出議案等",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/r08_03t/r08_03t1"
+        },
+        {
+          "type": "official",
+          "label": "9月18日の本会議（上程・付託）の校正原稿",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/2026.09.18t2.pdf"
+        },
+        {
+          "type": "official",
+          "label": "10月23日の本会議（委員長報告・採決）の校正原稿",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/2026.10.23t3.pdf"
+        }
+      ]
+    },
+    {
+      "meetingId": "r08-3t",
+      "number": "",
+      "recordKey": "settlement-2025-late-elderly",
+      "proposer": "区長提出",
+      "title": "令和7年度品川区後期高齢者医療特別会計歳入歳出決算",
+      "summary": "令和7年度の後期高齢者医療特別会計の歳入・歳出決算について認定を求める。",
+      "tags": [
+        "決算"
+      ],
+      "result": "認定",
+      "links": [
+        {
+          "type": "official",
+          "label": "第3回定例会の提出議案等",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/r08_03t/r08_03t1"
+        },
+        {
+          "type": "official",
+          "label": "9月18日の本会議（上程・付託）の校正原稿",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/2026.09.18t2.pdf"
+        },
+        {
+          "type": "official",
+          "label": "10月23日の本会議（委員長報告・採決）の校正原稿",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/2026.10.23t3.pdf"
+        }
+      ]
+    },
+    {
+      "meetingId": "r08-3t",
+      "number": "",
+      "recordKey": "settlement-2025-nursing-care",
+      "proposer": "区長提出",
+      "title": "令和7年度品川区介護保険特別会計歳入歳出決算",
+      "summary": "令和7年度の介護保険特別会計の歳入・歳出決算について認定を求める。",
+      "tags": [
+        "決算"
+      ],
+      "result": "認定",
+      "links": [
+        {
+          "type": "official",
+          "label": "第3回定例会の提出議案等",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/r08_03t/r08_03t1"
+        },
+        {
+          "type": "official",
+          "label": "9月18日の本会議（上程・付託）の校正原稿",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/2026.09.18t2.pdf"
+        },
+        {
+          "type": "official",
+          "label": "10月23日の本会議（委員長報告・採決）の校正原稿",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/2026.10.23t3.pdf"
+        }
+      ]
+    },
+    {
+      "meetingId": "r08-3t",
+      "number": "",
+      "recordKey": "settlement-2025-disaster-recovery",
+      "proposer": "区長提出",
+      "title": "令和7年度品川区災害復旧特別会計歳入歳出決算",
+      "summary": "令和7年度の災害復旧特別会計の歳入・歳出決算について認定を求める。",
+      "tags": [
+        "決算"
+      ],
+      "result": "認定",
+      "links": [
+        {
+          "type": "official",
+          "label": "第3回定例会の提出議案等",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/r08_03t/r08_03t1"
+        },
+        {
+          "type": "official",
+          "label": "9月18日の本会議（上程・付託）の校正原稿",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/2026.09.18t2.pdf"
+        },
+        {
+          "type": "official",
+          "label": "10月23日の本会議（委員長報告・採決）の校正原稿",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/2026.10.23t3.pdf"
         }
       ]
     }
