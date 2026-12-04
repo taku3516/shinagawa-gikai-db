@@ -70,7 +70,7 @@ test("出典付き財政データの歳入・歳出は同じ年度の当初予�
   load("data/votes.js");
   const { budgets } = context.window.SHINAGAWA_CIVIC_SOURCES;
   const totals = {
-    "fy-h29": 164536000000, "fy-h30": 174578000000, "fy-r01": 187754000000,
+    "fy-h28": 167898500000, "fy-h29": 164536000000, "fy-h30": 174578000000, "fy-r01": 187754000000,
     "fy-r02": 188325000000, "fy-r03": 182480000000, "fy-r04": 189072000000,
     "fy-r05": 198794000000, "fy-r06": 203656000000, "fy-r07": 234763000000, "fy-r08": 236914000000
   };
@@ -141,7 +141,8 @@ test("款別表示は対象年度と単位を切り替え、同じ款の前年�
   assert.match(result.innerHTML, /2017-04-01時点の人口 385,122人/);
   assert.match(result.innerHTML, /自動車取得税交付金/);
   assert.match(result.innerHTML, /実質収支（一般会計）<\/dt><dd>16,104円/);
-  assert.doesNotMatch(result.innerHTML, /前年度比|NaN/);
+  assert.match(result.innerHTML, /前年度比/);
+  assert.doesNotMatch(result.innerHTML, /NaN/);
 
   for (const [id, figures] of [
     ["fy-h30", ["175,992,789,000円", "172,068,424,182円", "166,880,435,850円", "5,187,988,332円", "1,716億8,802万円"]],
@@ -157,8 +158,11 @@ test("款別表示は対象年度と単位を切り替え、同じ款の前年�
 
   form.values = { year: "fy-h28", unit: "person" };
   listeners.change();
-  assert.match(result.innerHTML, /款別比較は未収録/);
-  assert.match(result.innerHTML, /実質収支（普通会計）<\/dt><dd>未収録/);
+  assert.match(result.innerHTML, /2016-04-01時点の人口 380,293人/);
+  assert.match(result.innerHTML, /当初予算・歳入/);
+  assert.match(result.innerHTML, /当初予算・歳出/);
+  assert.match(result.innerHTML, /特別区税 113,903円/);
+  assert.doesNotMatch(result.innerHTML, /前年度比|NaN/);
 
   load("civic-catalog.js");
   const financeRows = context.window.SHINAGAWA_CATALOG.datasets.finance.rows();

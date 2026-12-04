@@ -24,7 +24,8 @@ window.SHINAGAWA_CIVIC_SOURCES = {
       "fy-r02": { count: 404823, date: "2020-04-01", url: "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/2020.06.08.ko03.pdf" },
       "fy-r01": { count: 396996, date: "2019-04-01", url: "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/2020.06.08.ko03.pdf" },
       "fy-h30": { count: 390397, date: "2018-04-01", url: "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/2020.06.08.ko03.pdf" },
-      "fy-h29": { count: 385122, date: "2017-04-01", url: "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/2020.06.08.ko03.pdf" }
+      "fy-h29": { count: 385122, date: "2017-04-01", url: "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/2020.06.08.ko03.pdf" },
+      "fy-h28": { count: 380293, date: "2016-04-01", url: "https://www.city.shinagawa.tokyo.jp/ct/pdf/hpg000021818_31.pdf#page=12" }
     },
     years: {
       "fy-r08": {
@@ -222,6 +223,26 @@ window.SHINAGAWA_CIVIC_SOURCES = {
           ["議会費",845732000], ["総務費",18630727000], ["民生費",74635429000],
           ["衛生費",11820337000], ["産業経済費",3211986000], ["土木費",36990579000],
           ["教育費",16247048000], ["公債費",1854162000], ["予備費",300000000]
+        ]
+      },
+      "fy-h28": {
+        sources: [
+          { label: "平成28年度の歳入予算", url: "https://www.city.shinagawa.tokyo.jp/_res/projects/default_project/_page_/001/005/663/2902soukatusainyu.pdf#page=11", locator: "平成29年度予算説明書47頁・歳入総括の前年度予算額", checkedAt: "2026-12-04" },
+          { label: "平成28年度の歳出予算", url: "https://www.city.shinagawa.tokyo.jp/kusei/zaisei/1005653/1005663.html", locator: "一般会計 歳出・平成28年度の列", checkedAt: "2026-12-04" }
+        ],
+        income: [
+          ["特別区税",43316600000], ["地方譲与税",520000000], ["利子割交付金",300000000],
+          ["配当割交付金",800000000], ["株式等譲渡所得割交付金",520000000], ["地方消費税交付金",9200000000],
+          ["自動車取得税交付金",170000000], ["地方特例交付金",150000000], ["特別区交付金",37400000000],
+          ["交通安全対策特別交付金",32000000], ["分担金及び負担金",2944469000], ["使用料及び手数料",4217807000],
+          ["国庫支出金",36177994000], ["都支出金",13062980000], ["財産収入",784712000],
+          ["寄附金",8401000], ["繰入金",10383791000], ["繰越金",2500000000],
+          ["諸収入",5409746000], ["特別区債",0]
+        ],
+        spending: [
+          ["議会費",837355000], ["総務費",17882331000], ["民生費",74208320000],
+          ["衛生費",11393860000], ["産業経済費",2666353000], ["土木費",44786069000],
+          ["教育費",13669831000], ["公債費",2154381000], ["予備費",300000000]
         ]
       }
     }
