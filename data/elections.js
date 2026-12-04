@@ -1897,7 +1897,7 @@ window.SHINAGAWA_DB.electionsData = {
       "district": "品川区全域",
       "seats": 1,
       "candidateCount": 3,
-      "electorate": "",
+      "electorate": "322,699",
       "turnout": "32.71",
       "previousTurnout": "23.22",
       "candidates": [
@@ -1957,7 +1957,7 @@ window.SHINAGAWA_DB.electionsData = {
       "district": "品川区全域",
       "seats": 2,
       "candidateCount": 5,
-      "electorate": "",
+      "electorate": "322,699",
       "turnout": "32.7",
       "previousTurnout": "40.08",
       "candidates": [
