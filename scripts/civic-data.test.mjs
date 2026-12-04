@@ -321,6 +321,25 @@ test("令和7年第3回定例会の議案は個別の審査日と採決日を持
   assert.deepEqual(stages(immediate, "委員会付託"), []);
 });
 
+test("平成13・14年の請願は委員会の採択と本会議の審査結果報告書のとおりの決定から結果を採択とする", () => {
+  const petitionContext = createContext({ window: {} });
+  runInContext(readFileSync(new URL("../data/petitions.js", import.meta.url), "utf8"), petitionContext);
+  const items = petitionContext.window.SHINAGAWA_PETITIONS.items;
+  const labels = ["平成13年請願第10号", "平成13年請願第11号", "平成14年請願第5号", "平成14年請願第8号",
+    "平成14年請願第15号", "平成14年請願第16号", "平成14年請願第17号", "平成14年請願第18号", "平成14年請願第19号"];
+  for (const label of labels) {
+    const item = items.find(entry => entry.numberLabel === label);
+    assert.ok(item, label);
+    assert.equal(item.history.at(-1).result, "採択", label);
+    assert.match(item.notes.join(""), /審査結果報告書のとおり決定/, label);
+    assert.doesNotMatch(item.notes.join(""), /確認が必要/, label);
+  }
+  // 平成13・14年の請願で、結果が空のまま残る案件はない。
+  const blank = items.filter(entry => entry.kind === "請願" && entry.sortYear <= 2002
+    && !entry.history.at(-1)?.result && !entry.official?.plenaryResult);
+  assert.deepEqual(Array.from(blank, entry => entry.numberLabel), []);
+});
+
 test("令和8年第3回定例会の議案は9月18日の付託から10月23日の表決まで校正原稿で追える", () => {
   const { billDetails } = context.window.SHINAGAWA_CIVIC_SOURCES;
   const bills = civic.bills().filter(bill => bill.meetingId === "r08-3t");
@@ -390,7 +409,7 @@ test("平成13年第2回定例会は正式会議録で確認できた議案と�
   }
 });
 
-test("平成13年の税軽減に関する請願2件は委員会の判断と意見書を記録し本会議結果は空欄とする", () => {
+test("平成13年の税軽減に関する請願2件は委員会の判断と意見書を記録し本会議結果は採択とする", () => {
   const { meetings, items } = context.window.SHINAGAWA_PETITIONS;
   const sourceContext = createContext({ window: {} });
   runInContext(readFileSync(new URL("../data/civic-sources.js", import.meta.url), "utf8"), sourceContext);
@@ -399,7 +418,7 @@ test("平成13年の税軽減に関する請願2件は委員会の判断と意�
     const item = items.find(petition => petition.id === id);
     assert.ok(item, id);
     assert.equal(item.history[0].meetingId, "h13-4t");
-    assert.equal(item.latestResult, "");
+    assert.equal(item.latestResult, "採択");
     assert.match(item.notes.join(""), /11月6日.*区民委員会.*採択すべき/);
     assert.match(meetings["h13-4t"].links[0].url, /Id=18#one$/);
     assert.equal(petitionFollowup[id][0].date, "2001-12-07");
@@ -1153,7 +1172,7 @@ test("平成31年第1回定例会の質問55項目から質問者ごとの正式
   }
 });
 
-test("平成14年の請願7件は委員会の判断と意見書を掲載し本会議結果を空欄にする", () => {
+test("平成14年の請願7件は委員会の判断と意見書を掲載し本会議結果を採択とする", () => {
   const { meetings, items } = context.window.SHINAGAWA_PETITIONS;
   const sourceContext = createContext({ window: {} });
   runInContext(readFileSync(new URL("../data/civic-sources.js", import.meta.url), "utf8"), sourceContext);
@@ -1169,7 +1188,7 @@ test("平成14年の請願7件は委員会の判断と意見書を掲載し本�
       const id = `p-h14-s${number}`;
       const item = items.find(petition => petition.id === id);
       assert.ok(item, id);
-      assert.equal(item.latestResult, "");
+      assert.equal(item.latestResult, "採択");
       assert.deepEqual(Array.from(item.history, entry => entry.meetingId), [meeting]);
       assert.match(item.notes.join(""), new RegExp(committee + ".*全会一致.*採択"));
       const [event] = petitionFollowup[id];
