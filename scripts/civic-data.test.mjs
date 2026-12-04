@@ -343,7 +343,7 @@ test("平成13・14年の請願は委員会の採択と本会議の審査結果�
 test("令和8年第3回定例会の議案は9月18日の付託から10月23日の表決まで校正原稿で追える", () => {
   const { billDetails } = context.window.SHINAGAWA_CIVIC_SOURCES;
   const bills = civic.bills().filter(bill => bill.meetingId === "r08-3t");
-  assert.equal(bills.length, 24);
+  assert.equal(bills.length, 29);
   const draftPdf = /^https:\/\/gikai\.city\.shinagawa\.tokyo\.jp\/wp-content\/themes\/shinagawakugikai\/pdf\/2026\.\d\d\.\d\d[a-z0-9]+\.pdf$/;
   for (const bill of bills) {
     const timeline = billDetails[bill.id].timeline;
@@ -368,6 +368,28 @@ test("令和8年第3回定例会の議案は9月18日の付託から10月23日�
   assert.match(immediate.referral, /直ちに採決/);
   assert.deepEqual(stages("r08-3t:議員提出第3号議案", "委員会付託"), []);
   assert.equal(immediate.timeline.at(-1).date, "2026-10-23");
+});
+
+test("令和8年第3回定例会の決算5会計は9月18日の付託から10月23日の認定まで校正原稿で追える", () => {
+  const { billDetails } = context.window.SHINAGAWA_CIVIC_SOURCES;
+  const keys = ["general", "national-health", "late-elderly", "nursing-care", "disaster-recovery"];
+  const bills = civic.bills().filter(bill => bill.meetingId === "r08-3t" && /settlement-2025-/.test(bill.id));
+  assert.deepEqual(Array.from(bills, bill => bill.id).sort(), keys.map(key => `r08-3t:settlement-2025-${key}`).sort());
+  assert.ok(bills.every(bill => bill.result === "認定"));
+  const dates = (key, stage) => Array.from(billDetails[`r08-3t:settlement-2025-${key}`].timeline.filter(step => step.stage === stage), step => step.date);
+  // 一般会計は決算特別委員会の7日間すべてで審査。国保・後期高齢・介護は10月6日、災害復旧は10月15日に審査し、10月20日に全会計を採決した。
+  assert.deepEqual(dates("general", "審査"), ["2026-10-02", "2026-10-05", "2026-10-06", "2026-10-14", "2026-10-15", "2026-10-16", "2026-10-20"]);
+  for (const key of ["national-health", "late-elderly", "nursing-care"]) assert.deepEqual(dates(key, "審査"), ["2026-10-06", "2026-10-20"], key);
+  assert.deepEqual(dates("disaster-recovery", "審査"), ["2026-10-15", "2026-10-20"]);
+  for (const key of keys) {
+    const timeline = billDetails[`r08-3t:settlement-2025-${key}`].timeline;
+    assert.deepEqual([timeline[0].stage, timeline[0].date, timeline[1].stage, timeline[1].date], ["上程", "2026-09-18", "委員会付託", "2026-09-18"], key);
+    assert.equal(timeline.at(-1).date, "2026-10-23", key);
+    assert.ok(timeline.every(step => step.url.startsWith("https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/2026.")), key);
+  }
+  assert.match(billDetails["r08-3t:settlement-2025-disaster-recovery"].timeline.at(-1).label, /異議なし/);
+  assert.match(billDetails["r08-3t:settlement-2025-general"].timeline.at(-1).label, /起立多数/);
+  assert.match(billDetails["r08-3t:settlement-2025-late-elderly"].timeline.at(-1).label, /一括/);
 });
 
 test("平成30年第2回定例会の審議経過は補正予算の総合審査と即決を区別する", () => {

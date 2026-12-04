@@ -5231,6 +5231,36 @@ window.SHINAGAWA_CIVIC_SOURCES = {
     ]
   };
 
+  // 令和7年度決算の認定5会計（日程第29〜33）。議案番号が無いので会計別の識別子を使う。
+  // 決算特別委員会は10月2日から20日までの7日間。一般会計は全日、国保・後期高齢・介護は6日、災害復旧は15日に審査した。
+  const settlement2025Reviews = [
+    ["2026-10-02", "2026.10.02k1", [29]],
+    ["2026-10-05", "2026.10.05k2", [29]],
+    ["2026-10-06", "2026.10.06k3", [29, 30, 31, 32]],
+    ["2026-10-14", "2026.10.14k4", [29]],
+    ["2026-10-15", "2026.10.15k5", [29, 33]],
+    ["2026-10-16", "2026.10.16k6", [29]]
+  ];
+  for (const [key, agenda, outcome] of [
+    ["settlement-2025-general", 29, "本会議で単独採決の結果、起立多数により認定"],
+    ["settlement-2025-national-health", 30, "本会議で単独採決の結果、起立多数により認定"],
+    ["settlement-2025-late-elderly", 31, "本会議で2会計を一括採決し、起立多数により認定"],
+    ["settlement-2025-nursing-care", 32, "本会議で2会計を一括採決し、起立多数により認定"],
+    ["settlement-2025-disaster-recovery", 33, "本会議で異議なしにより認定"]
+  ]) {
+    const unanimous = agenda === 33;
+    civic.billDetails[`r08-3t:${key}`] = {
+      timeline: [
+        { stage: "上程", date: "2026-09-18", label: `日程第${agenda}として本会議で上程`, url: sept2026Plenary },
+        { stage: "委員会付託", date: "2026-09-18", label: "決算特別委員会へ付託", url: sept2026Plenary },
+        ...settlement2025Reviews.filter(([, , agendas]) => agendas.includes(agenda))
+          .map(([date, name]) => ({ stage: "審査", date, label: "決算特別委員会で審査", url: draftPdf(name) })),
+        { stage: "審査", date: "2026-10-20", label: unanimous ? "決算特別委員会で異議なしにより認定すべきものと決定" : "決算特別委員会で起立多数により認定すべきものと決定", url: draftPdf("2026.10.20k7") },
+        { stage: "表決", date: "2026-10-23", label: outcome, url: oct2026Plenary }
+      ]
+    };
+  }
+
   // 平成26年第2回臨時会では、休憩中の委員会審査を経て同日に議決した。
   const salarySession = minutesUrl(744);
   for (const [number, agenda, committee] of [[79, 2, "総務委員会"], [80, 3, "文教委員会"], [81, 4, "文教委員会"]]) {
