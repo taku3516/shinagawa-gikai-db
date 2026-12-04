@@ -3017,6 +3017,258 @@ window.SHINAGAWA_DB.years["h14"] = {
           "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=34#one"
         }
       ]
+    },
+    {
+      "meetingId": "h14-1t",
+      "number": "13年 請願第13号",
+      "title": "政府の医療制度改革に対する意見書の提出を求める請願",
+      "result": "不採択",
+      "note": "2002年1月22日の厚生委員会で不採択と決定しました（会議録で確認）。平成13年11月26日の厚生委員会では継続としていました。本会議の議決は、審査結果報告書の別紙が会議録に載らないため個別には確認できず、委員会の結論を結果として記録しています。",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "2002年1月22日の厚生委員会の会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=3008#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h14-2t",
+      "number": "13年 請願第5号",
+      "title": "住友不動産による「仮称大崎５丁目マンション」超高層、高さ１００ｍ、３０階建てに対する請願",
+      "result": "趣旨採択",
+      "note": "2002年5月8日の建設委員会で趣旨採択と決定しました（会議録で確認）。請願項目1〜3は趣旨採択、項目4は不採択とする決定です。平成13年7月3日と9月25日、平成14年3月5日の建設委員会では継続審査としていました。本会議の議決は、審査結果報告書の別紙が会議録に載らないため個別には確認できず、委員会の結論を結果として記録しています。",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "2002年5月8日の建設委員会の会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=3718#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h14-2t",
+      "number": "13年 請願第6号",
+      "title": "石井ビル建築計画に関する請願",
+      "result": "趣旨採択",
+      "note": "2002年5月8日の建設委員会で趣旨採択と決定しました（会議録で確認）。平成13年7月3日の建設委員会では継続審査としていました。本会議の議決は、審査結果報告書の別紙が会議録に載らないため個別には確認できず、委員会の結論を結果として記録しています。",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "2002年5月8日の建設委員会の会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=3718#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h14-1t",
+      "number": "平成14年 請願第1号",
+      "title": "大崎駅東口・西口自転車等駐車場に関する請願",
+      "result": "趣旨採択",
+      "note": "2002年3月5日の建設委員会で趣旨採択と決定しました（会議録で確認）。本会議の議決は、審査結果報告書の別紙が会議録に載らないため個別には確認できず、委員会の結論を結果として記録しています。",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "2002年3月5日の建設委員会の会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=3714#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h14-1t",
+      "number": "平成14年 陳情第5号",
+      "title": "ゲートボール場新設の陳情",
+      "result": "趣旨採択",
+      "note": "2002年3月5日の建設委員会で趣旨採択と決定しました（会議録で確認）。本会議の議決は、審査結果報告書の別紙が会議録に載らないため個別には確認できず、委員会の結論を結果として記録しています。",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "2002年3月5日の建設委員会の会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=3714#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h14-2t",
+      "number": "平成14年 請願第3号",
+      "title": "小山七丁目の跨線人道橋にエレベーター設置を要望する請願",
+      "result": "採択",
+      "note": "2002年7月1日の建設委員会で採択と決定しました（会議録で確認）。本会議の議決は、審査結果報告書の別紙が会議録に載らないため個別には確認できず、委員会の結論を結果として記録しています。",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "2002年7月1日の建設委員会の会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=3726#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h14-2t",
+      "number": "平成14年 請願第4号",
+      "title": "大井第三地域センターのエレベーター設置に関する請願",
+      "result": "不採択",
+      "note": "2002年7月1日の区民委員会で不採択と決定しました（会議録で確認）。本会議の議決は、審査結果報告書の別紙が会議録に載らないため個別には確認できず、委員会の結論を結果として記録しています。",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "2002年7月1日の区民委員会の会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=2332#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h14-2t",
+      "number": "平成14年 請願第10号",
+      "title": "「医療関連法案」廃案の意見書提出を求める請願",
+      "result": "不採択",
+      "note": "2002年7月1日の厚生委員会で不採択と決定しました（会議録で確認）。本会議の議決は、審査結果報告書の別紙が会議録に載らないため個別には確認できず、委員会の結論を結果として記録しています。",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "2002年7月1日の厚生委員会の会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=3022#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h14-3t",
+      "number": "平成14年 請願第12号",
+      "title": "品川区私立幼稚園保護者負担教育費軽減のための請願",
+      "result": "採択",
+      "note": "2002年9月25日の総務委員会で採択と決定しました（会議録で確認）。本会議の議決は、審査結果報告書の別紙が会議録に載らないため個別には確認できず、委員会の結論を結果として記録しています。",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "2002年9月25日の総務委員会の会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=1596#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h14-3t",
+      "number": "平成14年 請願第13号",
+      "title": "中小企業の当面する金融上の困難を解消し、「金融アセスメント法」の制定を求める意見書の決議を要望することについての請願",
+      "result": "趣旨採択",
+      "note": "2002年9月24日の区民委員会で趣旨採択と決定しました（会議録で確認）。本会議の議決は、審査結果報告書の別紙が会議録に載らないため個別には確認できず、委員会の結論を結果として記録しています。",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "2002年9月24日の区民委員会の会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=2340#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h14-3t",
+      "number": "平成14年 請願第14号",
+      "title": "旗の台四丁目「秋田放送跡地公園予定地」との通り抜け工事に反対する請願",
+      "result": "趣旨採択",
+      "note": "2002年9月24日の建設委員会で趣旨採択と決定しました（会議録で確認）。本会議の議決は、審査結果報告書の別紙が会議録に載らないため個別には確認できず、委員会の結論を結果として記録しています。",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "2002年9月24日の建設委員会の会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=3734#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h14-3t",
+      "number": "平成14年 請願第20号",
+      "title": "学童保育クラブ育成室へのクーラー設置を願う請願",
+      "result": "趣旨採択",
+      "note": "2002年9月24日の厚生委員会で趣旨採択と決定しました（会議録で確認）。本会議の議決は、審査結果報告書の別紙が会議録に載らないため個別には確認できず、委員会の結論を結果として記録しています。",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "2002年9月24日の厚生委員会の会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=3030#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h14-3t",
+      "number": "平成14年 請願第21号",
+      "title": "「環境住宅リフォーム助成制度」における助成対象工事の拡大に関する請願",
+      "result": "趣旨採択",
+      "note": "2002年9月24日の建設委員会で趣旨採択と決定しました（会議録で確認）。本会議の議決は、審査結果報告書の別紙が会議録に載らないため個別には確認できず、委員会の結論を結果として記録しています。",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "2002年9月24日の建設委員会の会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=3734#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h14-2t",
+      "number": "平成14年 請願第7号",
+      "title": "「中央環状品川線」都市計画素案に関する請願",
+      "result": "採択",
+      "note": "2002年7月1日の建設委員会で採択と決定しました（会議録で確認）。異議なしによる決定です。本会議の議決は、審査結果報告書の別紙が会議録に載らないため個別には確認できず、委員会の結論を結果として記録しています。",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "2002年7月1日の建設委員会の会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=3726#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h14-2t",
+      "number": "平成14年 請願第9号",
+      "title": "有事関連三法案の廃案を求める意見書を国会に提出するよう求める請願",
+      "result": "不採択",
+      "note": "2002年7月1日の総務委員会で不採択と決定しました（会議録で確認）。賛成者少数による決定です。本会議の議決は、審査結果報告書の別紙が会議録に載らないため個別には確認できず、委員会の結論を結果として記録しています。",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "2002年7月1日の総務委員会の会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=1586#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h14-2t",
+      "number": "平成14年 請願第11号",
+      "title": "有事関連三法案を廃案にするよう国会へ意見書の提出を求める請願",
+      "result": "不採択",
+      "note": "2002年7月1日の総務委員会で不採択と決定しました（会議録で確認）。賛成者少数による決定です。会議録の1か所に「平成10年請願第11号」とありますが、同じ議題の「平成14年請願第11号」の誤記と判断しました。本会議の議決は、審査結果報告書の別紙が会議録に載らないため個別には確認できず、委員会の結論を結果として記録しています。",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "2002年7月1日の総務委員会の会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=1586#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h14-2t",
+      "number": "平成14年 陳情第7号",
+      "title": "ゲートボール場の確保についての陳情",
+      "result": "採択",
+      "note": "2002年7月1日の建設委員会で採択と決定しました（会議録で確認）。異議なしによる決定です。本会議の議決は、審査結果報告書の別紙が会議録に載らないため個別には確認できず、委員会の結論を結果として記録しています。",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "2002年7月1日の建設委員会の会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=3726#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h14-2t",
+      "number": "平成14年 陳情第12号",
+      "title": "「公共工事における資金等を確保する条例」（公契約条例）制定にむけた陳情",
+      "result": "不採択",
+      "note": "2002年7月2日の総務委員会で不採択と決定しました（会議録で確認）。趣旨採択に賛成する者が少数だったため、不採択と決定しました。本会議の議決は、審査結果報告書の別紙が会議録に載らないため個別には確認できず、委員会の結論を結果として記録しています。",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "2002年7月2日の総務委員会の会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=1588#one"
+        }
+      ]
     }
   ],
   "questions": [

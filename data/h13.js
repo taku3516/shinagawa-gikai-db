@@ -1264,6 +1264,132 @@ window.SHINAGAWA_DB.years["h13"] = {
           "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=18#one"
         }
       ]
+    },
+    {
+      "meetingId": "h13-2t",
+      "number": "平成13年 請願第7号",
+      "title": "乳幼児医療費助成制度の所得制限の撤廃を求める請願",
+      "result": "不採択",
+      "note": "2001年7月2日の厚生委員会で不採択と決定しました（会議録で確認）。本会議の議決は、審査結果報告書の別紙が会議録に載らないため個別には確認できず、委員会の結論を結果として記録しています。",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "2001年7月2日の厚生委員会の会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=2990#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h13-3t",
+      "number": "平成13年 請願第8号",
+      "title": "品川区私立幼稚園児保護者負担教育費軽減の為の請願",
+      "result": "趣旨採択",
+      "note": "2001年9月25日の総務委員会で趣旨採択と決定しました（会議録で確認）。本会議の議決は、審査結果報告書の別紙が会議録に載らないため個別には確認できず、委員会の結論を結果として記録しています。",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "2001年9月25日の総務委員会の会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=1558#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h13-4t",
+      "number": "平成13年 請願第16号",
+      "title": "精神障害者の社会復帰支援に関する請願",
+      "result": "採択",
+      "note": "2001年11月27日の厚生委員会で採択と決定しました（会議録で確認）。本会議の議決は、審査結果報告書の別紙が会議録に載らないため個別には確認できず、委員会の結論を結果として記録しています。",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "2001年11月27日の厚生委員会の会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=3006#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h13-4t",
+      "number": "平成13年 請願第17号",
+      "title": "こどもたちひとりひとりの発達を保障するために保育施策の改善を求める請願",
+      "result": "不採択",
+      "note": "2001年11月26日の厚生委員会で不採択と決定しました（会議録で確認）。趣旨採択を諮りましたが賛成者が少数だったため、不採択と決定しました。本会議の議決は、審査結果報告書の別紙が会議録に載らないため個別には確認できず、委員会の結論を結果として記録しています。",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "2001年11月26日の厚生委員会の会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=3004#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h13-2t",
+      "number": "平成13年 請願第4号",
+      "title": "大崎ゲートシティのタワーから発生する、有害で高い音圧の目に見えない耳に聴こえない低周波音の防止に関する請願",
+      "result": "不採択",
+      "note": "2001年7月2日の区民委員会で不採択と決定しました（会議録で確認）。賛成少数による決定です。本会議の議決は、審査結果報告書の別紙が会議録に載らないため個別には確認できず、委員会の結論を結果として記録しています。",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "2001年7月2日の区民委員会の会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=2298#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h13-3t",
+      "number": "平成13年 請願第9号",
+      "title": "「抜本的な地球温暖化防止政策の推進と京都議定書の早期批准・発効を求める意見書」を国に提出することを求める請願",
+      "result": "趣旨採択",
+      "note": "2001年9月25日の区民委員会で趣旨採択と決定しました（会議録で確認）。本会議の議決は、審査結果報告書の別紙が会議録に載らないため個別には確認できず、委員会の結論を結果として記録しています。",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "2001年9月25日の区民委員会の会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=2306#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h13-4t",
+      "number": "平成13年 請願第15号",
+      "title": "品川の子どもたちにゆきとどいた教育をすすめるための請願",
+      "result": "不採択",
+      "note": "2001年11月26日の文教委員会で不採択と決定しました（会議録で確認）。賛成者少数による決定です。本会議の議決は、審査結果報告書の別紙が会議録に載らないため個別には確認できず、委員会の結論を結果として記録しています。",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "2001年11月26日の文教委員会の会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=4422#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h13-2t",
+      "number": "平成13年 陳情第12号",
+      "title": "安全で住みよい品川区づくりに関する条例制定の陳情",
+      "result": "趣旨採択",
+      "note": "2001年7月2日の区民委員会で趣旨採択と決定しました（会議録で確認）。改選前の委員会で継続していた陳情です。本会議の議決は、審査結果報告書の別紙が会議録に載らないため個別には確認できず、委員会の結論を結果として記録しています。",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "2001年7月2日の区民委員会の会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=2298#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h13-4t",
+      "number": "平成13年 陳情第24号",
+      "title": "2002年度教育予算編成に関する陳情",
+      "result": "不採択",
+      "note": "2001年11月6日の文教委員会で不採択と決定しました（会議録で確認）。趣旨採択に賛成する者が少数だったため、不採択と決定しました。本会議の議決は、審査結果報告書の別紙が会議録に載らないため個別には確認できず、委員会の結論を結果として記録しています。",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "2001年11月6日の文教委員会の会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=4420#one"
+        }
+      ]
     }
   ],
   "questions": [

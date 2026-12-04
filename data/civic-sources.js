@@ -5177,6 +5177,36 @@ window.SHINAGAWA_CIVIC_SOURCES = {
     ]
   };
 
+  // 令和5・6年度決算の認定5会計。決算特別委員会は7日間で、一般会計は全日、国保・後期高齢・介護は3日目、災害復旧は5日目に審査した。
+  // 最終日に全会計を採決し、本会議では災害復旧を異議なし、一般会計を単独、国保・後期高齢・介護の3会計を一括の起立で認定した。
+  for (const { meeting, fiscal, referral, vote, decision, referralId, voteId, firstAgenda, days } of [
+    { meeting: "r06-3t", fiscal: 2023, referral: "2024-09-20", vote: "2024-10-25", decision: "2024-10-21", referralId: 6807, voteId: 6811, firstAgenda: 13,
+      days: [["2024-10-02", 6849, [0]], ["2024-10-03", 6851, [0]], ["2024-10-07", 6853, [0, 1, 2, 3]], ["2024-10-08", 6855, [0]], ["2024-10-10", 6857, [0, 4]], ["2024-10-11", 6859, [0]], ["2024-10-21", 6861, [0, 1, 2, 3, 4]]] },
+    { meeting: "r07-3t", fiscal: 2024, referral: "2025-09-19", vote: "2025-10-23", decision: "2025-10-20", referralId: 7203, voteId: 7207, firstAgenda: 26,
+      days: [["2025-09-30", 7251, [0]], ["2025-10-02", 7253, [0]], ["2025-10-03", 7255, [0, 1, 2, 3]], ["2025-10-06", 7257, [0]], ["2025-10-07", 7259, [0, 4]], ["2025-10-15", 7261, [0]], ["2025-10-20", 7263, [0, 1, 2, 3, 4]]] }
+  ]) {
+    ["general", "national-health", "late-elderly", "nursing-care", "disaster-recovery"].forEach((key, index) => {
+      const outcome = [
+        "本会議で単独採決の結果、起立多数により認定",
+        "本会議で3会計を一括採決し、起立多数により認定",
+        "本会議で3会計を一括採決し、起立多数により認定",
+        "本会議で3会計を一括採決し、起立多数により認定",
+        "本会議で異議なしにより認定"
+      ][index];
+      const result = index === 4 ? "異議なしにより" : index === 0 ? "起立多数により" : "3会計を一括して起立多数により";
+      civic.billDetails[`${meeting}:settlement-${fiscal}-${key}`] = {
+        timeline: [
+          { stage: "上程", date: referral, label: `日程第${firstAgenda + index}として本会議で上程`, url: minutesUrl(referralId) },
+          { stage: "委員会付託", date: referral, label: "決算特別委員会へ付託", url: minutesUrl(referralId) },
+          ...days.filter(([date, , accounts]) => accounts.includes(index) && date !== decision)
+            .map(([date, documentId]) => ({ stage: "審査", date, label: "決算特別委員会で審査", url: minutesUrl(documentId) })),
+          { stage: "審査", date: decision, label: `決算特別委員会で${result}認定すべきものと決定`, url: minutesUrl(days.at(-1)[1]) },
+          { stage: "表決", date: vote, label: outcome, url: minutesUrl(voteId) }
+        ]
+      };
+    });
+  }
+
   // 令和8年第3回定例会。正式会議録の公開前なので、区議会サイトの校正原稿（PDF）で照合した。
   // 9月18日の日程第6〜28（第84〜106号議案）と、9月24・25日の各委員会、10月23日の委員長報告・表決を確認した。
   /** @param {string} name @returns {string} */
