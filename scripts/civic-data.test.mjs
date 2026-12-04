@@ -386,6 +386,95 @@ test("令和8年の税軽減に関する意見書を会議録に明記された�
   }
 });
 
+test("平成13年の既掲載39案件と平成12年度決算5会計の審議経過を表示する", () => {
+  const { billDetails } = context.window.SHINAGAWA_CIVIC_SOURCES;
+  const bills = civic.bills().filter(bill => bill.yearId === "h13");
+  assert.equal(bills.length, 39);
+  for (const bill of bills) {
+    const timeline = billDetails[bill.id]?.timeline;
+    assert.ok(timeline?.length, bill.id);
+    assert.equal(timeline[0].stage, "上程", bill.id);
+    assert.equal(timeline.at(-1).stage, "表決", bill.id);
+    assert.ok(timeline.every((step, i) => !i || timeline[i - 1].date <= step.date), bill.id);
+  }
+  const rows = id => billDetails[id].timeline;
+  const idOf = (meeting, number) => `${meeting}:${number}`;
+  // 第1回臨時会: 監査委員2人の選任同意を5月25日に直ちに採決
+  for (const number of ["第59号議案", "第60号議案"]) {
+    const timeline = rows(idOf("h13-1r", number));
+    assert.equal(timeline.length, 2, number);
+    assert.ok(timeline.every(step => step.date === "2001-05-25" && /Id=696#/.test(step.url)), number);
+    assert.match(timeline.at(-1).label, /異議なしにより原案に同意/, number);
+  }
+  // 第2回: 常任委員会は7月2日に審査し、7月13日に全会一致で議決
+  const tax = rows(idOf("h13-2t", "第61号議案"));
+  assert.equal(tax[0].date, "2001-06-29");
+  assert.match(tax[1].label, /区民委員会/);
+  assert.equal(tax[2].date, "2001-07-02");
+  assert.match(tax[2].url, /Id=2298#/);
+  assert.equal(tax.at(-1).date, "2001-07-13");
+  assert.match(tax.at(-1).label, /異議なし/);
+  assert.match(rows(idOf("h13-2t", "第65号議案"))[2].url, /Id=1550#/);
+  assert.match(rows(idOf("h13-2t", "第63号議案"))[2].url, /Id=2990#/);
+  // 議員提出第5号は6月29日に追加上程し、厚生委員会・本会議とも否決
+  const infants = rows(idOf("h13-2t", "議員提出第5号議案"));
+  assert.match(infants[1].label, /厚生委員会/);
+  assert.equal(infants[2].date, "2001-07-02");
+  assert.match(infants.at(-1).label, /起立少数により否決/);
+  // 教育委員の任命同意と人権擁護委員の推薦は7月13日に直ちに採決
+  const education = bills.find(bill => bill.id === idOf("h13-2t", "第68号議案"));
+  assert.equal(education.result, "同意");
+  assert.equal(rows(education.id).length, 2);
+  assert.match(rows(education.id).at(-1).label, /異議なしにより原案に同意/);
+  const rights = bills.find(bill => bill.id === idOf("h13-2t", "第69号議案"));
+  assert.equal(rights.result, "推薦に賛成");
+  assert.equal(rows(rights.id).at(-1).date, "2001-07-13");
+  // 第3回: 常任委員会は9月25日、街づくり特別委員会は9月27日に審査し、10月19日に議決
+  assert.equal(rows(idOf("h13-3t", "第71号議案"))[2].date, "2001-09-25");
+  assert.match(rows(idOf("h13-3t", "第71号議案")).at(-1).label, /異議なし/);
+  for (const number of ["第72号議案", "第73号議案"]) {
+    assert.match(rows(idOf("h13-3t", number)).at(-1).label, /起立多数/, number);
+  }
+  assert.match(rows(idOf("h13-3t", "第74号議案")).at(-1).label, /異議なし/);
+  assert.equal(rows(idOf("h13-3t", "第75号議案"))[2].date, "2001-09-27");
+  assert.match(rows(idOf("h13-3t", "第75号議案"))[1].label, /街づくり特別委員会/);
+  assert.match(rows(idOf("h13-3t", "第75号議案")).at(-1).label, /起立多数/);
+  assert.match(rows(idOf("h13-3t", "第83号議案"))[1].label, /建設委員会/);
+  // 補正予算は4常任委員会の分担審査と総務委員会の総合審査(いずれも9月25日)
+  const supplement = rows(idOf("h13-3t", "第70号議案"));
+  assert.equal(supplement.filter(step => step.stage === "審査").length, 5);
+  assert.ok(supplement.some(step => step.date === "2001-09-25" && /総合審査/.test(step.label)));
+  assert.equal(supplement.at(-1).date, "2001-10-19");
+  // 人権擁護委員、会議規則、テロ決議は10月19日に直ちに採決
+  const rights2 = bills.find(bill => bill.id === idOf("h13-3t", "第84号議案"));
+  assert.equal(rights2.result, "推薦に賛成");
+  for (const number of ["第84号議案", "議員提出第6号議案", "議員提出第7号議案"]) {
+    assert.equal(rows(idOf("h13-3t", number)).length, 2, number);
+    assert.equal(rows(idOf("h13-3t", number)).at(-1).date, "2001-10-19", number);
+  }
+  // 第4回: 給与条例2件は12月7日に追加上程し、休憩中の委員会で審査して同日議決
+  for (const number of ["第85号議案", "第86号議案"]) {
+    assert.ok(rows(idOf("h13-4t", number)).every(step => step.date === "2001-12-07"), number);
+  }
+  assert.match(rows(idOf("h13-4t", "第85号議案"))[2].label, /本会議休憩中.*総務委員会/);
+  assert.match(rows(idOf("h13-4t", "第86号議案"))[2].label, /本会議休憩中.*文教委員会/);
+  for (const number of [8, 9, 10]) {
+    assert.equal(rows(idOf("h13-4t", `議員提出第${number}号議案`)).length, 2, number);
+  }
+  // 平成12年度決算: 4会計は起立多数、用地特別会計は全会一致・異議なし
+  const settlements = bills.filter(bill => bill.result === "認定");
+  assert.equal(settlements.length, 5);
+  for (const bill of settlements) {
+    const timeline = rows(bill.id);
+    assert.match(timeline[0].url, /Id=10#/);
+    assert.match(timeline[1].url, /Id=10#/);
+    assert.ok(timeline.some(step => step.date === "2001-10-12" && /Id=1192#/.test(step.url)));
+    assert.match(timeline.at(-1).url, /Id=12#/);
+    const land = /17k0xcq/.test(bill.id);
+    assert.match(timeline.at(-1).label, land ? /用地.*異議なし.*認定/ : /4会計を一括.*起立多数.*認定/);
+  }
+});
+
 test("平成14年の既掲載88案件と平成13年度決算5会計の審議経過を表示する", () => {
   const { billDetails } = context.window.SHINAGAWA_CIVIC_SOURCES;
   const bills = civic.bills().filter(bill => bill.yearId === "h14");
