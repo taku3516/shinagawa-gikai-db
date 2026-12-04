@@ -6390,6 +6390,155 @@
     return { ...question, topics: patch.topics, qaSummaries: patch.qaSummaries, links };
   });
 
+  // 令和6年度決算の認定5会計。議案番号が無いため、会計別の識別子で追加する。
+  year.bills.push(
+    {
+      "meetingId": "r07-3t",
+      "number": "",
+      "recordKey": "settlement-2024-general",
+      "proposer": "区長提出",
+      "title": "令和6年度品川区一般会計歳入歳出決算",
+      "summary": "令和6年度の一般会計の歳入・歳出決算について認定を求める。",
+      "tags": [
+        "決算"
+      ],
+      "result": "認定",
+      "links": [
+        {
+          "type": "official",
+          "label": "第3回定例会の提出議案等",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/r07_03t/r07_03t1"
+        },
+        {
+          "type": "minutes",
+          "label": "9月19日の本会議会議録（上程・付託）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=7203#one"
+        },
+        {
+          "type": "minutes",
+          "label": "10月23日の本会議会議録（委員長報告・採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=7207#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "r07-3t",
+      "number": "",
+      "recordKey": "settlement-2024-national-health",
+      "proposer": "区長提出",
+      "title": "令和6年度品川区国民健康保険事業会計歳入歳出決算",
+      "summary": "令和6年度の国民健康保険事業会計の歳入・歳出決算について認定を求める。",
+      "tags": [
+        "決算"
+      ],
+      "result": "認定",
+      "links": [
+        {
+          "type": "official",
+          "label": "第3回定例会の提出議案等",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/r07_03t/r07_03t1"
+        },
+        {
+          "type": "minutes",
+          "label": "9月19日の本会議会議録（上程・付託）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=7203#one"
+        },
+        {
+          "type": "minutes",
+          "label": "10月23日の本会議会議録（委員長報告・採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=7207#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "r07-3t",
+      "number": "",
+      "recordKey": "settlement-2024-late-elderly",
+      "proposer": "区長提出",
+      "title": "令和6年度品川区後期高齢者医療特別会計歳入歳出決算",
+      "summary": "令和6年度の後期高齢者医療特別会計の歳入・歳出決算について認定を求める。",
+      "tags": [
+        "決算"
+      ],
+      "result": "認定",
+      "links": [
+        {
+          "type": "official",
+          "label": "第3回定例会の提出議案等",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/r07_03t/r07_03t1"
+        },
+        {
+          "type": "minutes",
+          "label": "9月19日の本会議会議録（上程・付託）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=7203#one"
+        },
+        {
+          "type": "minutes",
+          "label": "10月23日の本会議会議録（委員長報告・採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=7207#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "r07-3t",
+      "number": "",
+      "recordKey": "settlement-2024-nursing-care",
+      "proposer": "区長提出",
+      "title": "令和6年度品川区介護保険特別会計歳入歳出決算",
+      "summary": "令和6年度の介護保険特別会計の歳入・歳出決算について認定を求める。",
+      "tags": [
+        "決算"
+      ],
+      "result": "認定",
+      "links": [
+        {
+          "type": "official",
+          "label": "第3回定例会の提出議案等",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/r07_03t/r07_03t1"
+        },
+        {
+          "type": "minutes",
+          "label": "9月19日の本会議会議録（上程・付託）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=7203#one"
+        },
+        {
+          "type": "minutes",
+          "label": "10月23日の本会議会議録（委員長報告・採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=7207#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "r07-3t",
+      "number": "",
+      "recordKey": "settlement-2024-disaster-recovery",
+      "proposer": "区長提出",
+      "title": "令和6年度品川区災害復旧特別会計歳入歳出決算",
+      "summary": "令和6年度の災害復旧特別会計の歳入・歳出決算について認定を求める。",
+      "tags": [
+        "決算"
+      ],
+      "result": "認定",
+      "links": [
+        {
+          "type": "official",
+          "label": "第3回定例会の提出議案等",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/r07_03t/r07_03t1"
+        },
+        {
+          "type": "minutes",
+          "label": "9月19日の本会議会議録（上程・付託）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=7203#one"
+        },
+        {
+          "type": "minutes",
+          "label": "10月23日の本会議会議録（委員長報告・採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=7207#one"
+        }
+      ]
+    }
+  );
+
   for (const meeting of year.meetings || []) {
     const billCount = year.bills.filter((item) => item.meetingId === meeting.id).length;
     const petitionCount = year.petitions.filter((item) => item.meetingId === meeting.id).length;

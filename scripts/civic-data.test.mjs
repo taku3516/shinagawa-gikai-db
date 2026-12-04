@@ -305,7 +305,7 @@ test("公式資料と結び付けた議案・事業IDが台帳に存在する", 
 test("令和7年第3回定例会の議案は個別の審査日と採決日を持つ", () => {
   const { billDetails } = context.window.SHINAGAWA_CIVIC_SOURCES;
   const bills = civic.bills().filter(bill => bill.meetingId === "r07-3t");
-  assert.equal(bills.length, 21);
+  assert.equal(bills.length, 26);  // 議案21件と決算認定5会計
   for (const bill of bills) {
     const timeline = billDetails[bill.id].timeline;
     assert.ok(timeline.some(step => step.stage === "上程"), bill.id);
@@ -340,6 +340,29 @@ test("平成13・14年の請願は委員会の採択と本会議の審査結果�
   assert.deepEqual(Array.from(blank, entry => entry.numberLabel), []);
 });
 
+test("平成13・14年の請願・陳情27件は委員会会議録の採決から結果を記録する", () => {
+  const petitionContext = createContext({ window: {} });
+  runInContext(readFileSync(new URL("../data/petitions.js", import.meta.url), "utf8"), petitionContext);
+  const items = petitionContext.window.SHINAGAWA_PETITIONS.items;
+  const expected = {
+    "平成13年請願第5号": "趣旨採択", "平成13年請願第6号": "趣旨採択", "平成13年請願第7号": "不採択", "平成13年請願第8号": "趣旨採択",
+    "平成13年請願第13号": "不採択", "平成13年請願第16号": "採択", "平成13年請願第17号": "不採択",
+    "平成14年請願第1号": "趣旨採択", "平成14年請願第3号": "採択", "平成14年請願第4号": "不採択", "平成14年請願第10号": "不採択",
+    "平成14年請願第12号": "採択", "平成14年請願第13号": "趣旨採択", "平成14年請願第14号": "趣旨採択", "平成14年請願第20号": "趣旨採択",
+    "平成14年請願第21号": "趣旨採択", "平成14年陳情第5号": "趣旨採択",
+    // 議事録データの議題一覧に無く、委員会会議録の本文から見つかった案件
+    "平成13年請願第4号": "不採択", "平成13年請願第9号": "趣旨採択", "平成13年請願第15号": "不採択", "平成13年陳情第12号": "趣旨採択",
+    "平成13年陳情第24号": "不採択", "平成14年請願第7号": "採択", "平成14年請願第9号": "不採択", "平成14年請願第11号": "不採択",
+    "平成14年陳情第7号": "採択", "平成14年陳情第12号": "不採択"
+  };
+  for (const [label, result] of Object.entries(expected)) {
+    const matches = items.filter(entry => entry.numberLabel === label);
+    assert.equal(matches.length, 1, label);
+    assert.equal(matches[0].history.at(-1).result, result, label);
+    assert.match(matches[0].notes.join(""), /会議録で確認/, label);
+  }
+});
+
 test("令和8年第3回定例会の議案は9月18日の付託から10月23日の表決まで校正原稿で追える", () => {
   const { billDetails } = context.window.SHINAGAWA_CIVIC_SOURCES;
   const bills = civic.bills().filter(bill => bill.meetingId === "r08-3t");
@@ -368,6 +391,37 @@ test("令和8年第3回定例会の議案は9月18日の付託から10月23日�
   assert.match(immediate.referral, /直ちに採決/);
   assert.deepEqual(stages("r08-3t:議員提出第3号議案", "委員会付託"), []);
   assert.equal(immediate.timeline.at(-1).date, "2026-10-23");
+});
+
+test("令和6・7年第3回定例会の決算5会計は付託から認定まで正式会議録で追える", () => {
+  const { billDetails } = context.window.SHINAGAWA_CIVIC_SOURCES;
+  const keys = ["general", "national-health", "late-elderly", "nursing-care", "disaster-recovery"];
+  const cases = [
+    { meeting: "r06-3t", fiscal: 2023, referral: "2024-09-20", vote: "2024-10-25", decision: "2024-10-21",
+      general: ["2024-10-02", "2024-10-03", "2024-10-07", "2024-10-08", "2024-10-10", "2024-10-11"], welfare: "2024-10-07", disaster: "2024-10-10", agenda: 13 },
+    { meeting: "r07-3t", fiscal: 2024, referral: "2025-09-19", vote: "2025-10-23", decision: "2025-10-20",
+      general: ["2025-09-30", "2025-10-02", "2025-10-03", "2025-10-06", "2025-10-07", "2025-10-15"], welfare: "2025-10-03", disaster: "2025-10-07", agenda: 26 }
+  ];
+  for (const c of cases) {
+    const bills = civic.bills().filter(bill => bill.meetingId === c.meeting && bill.id.includes("settlement-"));
+    assert.deepEqual(Array.from(bills, bill => bill.id).sort(), keys.map(key => `${c.meeting}:settlement-${c.fiscal}-${key}`).sort(), c.meeting);
+    assert.ok(bills.every(bill => bill.result === "認定"), c.meeting);
+    const detail = key => billDetails[`${c.meeting}:settlement-${c.fiscal}-${key}`].timeline;
+    const dates = (key, stage) => Array.from(detail(key).filter(step => step.stage === stage), step => step.date);
+    assert.deepEqual(dates("general", "審査"), [...c.general, c.decision], c.meeting);
+    for (const key of ["national-health", "late-elderly", "nursing-care"]) assert.deepEqual(dates(key, "審査"), [c.welfare, c.decision], `${c.meeting} ${key}`);
+    assert.deepEqual(dates("disaster-recovery", "審査"), [c.disaster, c.decision], c.meeting);
+    keys.forEach((key, index) => {
+      const timeline = detail(key);
+      assert.deepEqual([timeline[0].stage, timeline[0].date, timeline[1].stage, timeline[1].date], ["上程", c.referral, "委員会付託", c.referral], key);
+      assert.match(timeline[0].label, new RegExp(`日程第${c.agenda + index}として`), key);
+      assert.equal(timeline.at(-1).date, c.vote, key);
+      assert.ok(timeline.every(step => step.url.startsWith("https://kaigiroku.city.shinagawa.tokyo.jp/")), key);
+    });
+    assert.match(detail("disaster-recovery").at(-1).label, /異議なし/, c.meeting);
+    assert.match(detail("general").at(-1).label, /起立多数/, c.meeting);
+    assert.match(detail("nursing-care").at(-1).label, /3会計を一括/, c.meeting);
+  }
 });
 
 test("令和8年第3回定例会の決算5会計は9月18日の付託から10月23日の認定まで校正原稿で追える", () => {
@@ -2905,7 +2959,7 @@ test("令和6年第3回定例会・第3回臨時会の採決日と補正予算�
   const { billDetails } = context.window.SHINAGAWA_CIVIC_SOURCES;
   const rows = id => billDetails[id].timeline;
   const regular = civic.bills().filter(bill => bill.meetingId === "r06-3t");
-  assert.equal(regular.length, 13);
+  assert.equal(regular.length, 18);  // 議案13件と決算認定5会計
   for (const bill of regular) {
     const timeline = rows(bill.id);
     assert.equal(timeline[0].stage, "上程");
