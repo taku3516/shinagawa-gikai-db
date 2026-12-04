@@ -97,7 +97,7 @@
         <small>${esc(note)}</small>
         ${year.sourceUrl ? `<a href="${esc(year.sourceUrl)}" target="_blank" rel="noopener">${year.archive ? "公式の年度ページ（保存版）" : "公式の年度ページ"} ↗</a>` : ""}
       </div>
-      ${year.archive ? `<p class="period-note">この年度のページは公式サイトから削除されたため、${esc(jaDate(year.archive.capturedAt))}に Web Archive が保存したものから載せています。</p>` : ""}
+      ${year.archive ? `<p class="period-note">この年度のページは公式サイトから削除されたため、${esc(jaDate(year.archive.capturedAt))}に${year.archive.service === "warp" ? "国立国会図書館のインターネット資料収集保存事業（WARP）" : "Web Archive"}が保存したものから載せています。</p>` : ""}
       ${year.periods.map(renderPeriod).join("")}
     </section>`;
   }
@@ -110,7 +110,7 @@
     }
     const gaps = missingYears(dataset.fiscalYears);
     const gapNote = gaps.length
-      ? `<p class="period-note">${esc(gaps.join("・"))}は収録していません（公式サイトにも Web Archive の保存版にも、年度全体を確かめられるページが残っていません）。</p>` : "";
+      ? `<p class="period-note">${esc(gaps.join("・"))}は収録していません（公式サイトにも、Web Archive や国立国会図書館（WARP）の保存版にも、年度全体を確かめられるページが見つかっていません）。</p>` : "";
     return gapNote + dataset.fiscalYears.map(renderYear).join("");
   }
 
