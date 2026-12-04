@@ -386,6 +386,55 @@ test("令和8年の税軽減に関する意見書を会議録に明記された�
   }
 });
 
+test("平成16年の既掲載56案件と平成15年度決算5会計の審議経過を表示する", () => {
+  const { billDetails } = context.window.SHINAGAWA_CIVIC_SOURCES;
+  const bills = civic.bills().filter(bill => bill.yearId === "h16");
+  assert.equal(bills.length, 61);
+  for (const bill of bills) {
+    const timeline = billDetails[bill.id]?.timeline;
+    assert.ok(timeline?.length, bill.id);
+    assert.equal(timeline[0].stage, "上程", bill.id);
+    assert.equal(timeline.at(-1).stage, "表決", bill.id);
+    assert.ok(timeline.every((step, i) => !i || timeline[i - 1].date <= step.date), bill.id);
+  }
+  const rows = id => billDetails[id].timeline;
+  // 第1回定例会: 組織条例は総務委員会、保育料は厚生委員会、手数料条例のみ翌日に審査
+  assert.match(rows("h16-1t:record-1b3mo0s")[0].label, /第10号/);
+  assert.match(rows("h16-1t:record-1b3mo0s")[1].label, /総務委員会/);
+  assert.equal(rows("h16-1t:record-1b3mo0s").at(-1).date, "2004-03-24");
+  assert.equal(rows("h16-1t:record-1ggn5qc")[2].date, "2004-03-02");
+  assert.match(rows("h16-1t:record-1ggn5qc").at(-1).label, /異議なし/);
+  assert.match(rows("h16-1t:record-18sgfeq").at(-1).label, /起立多数/);
+  // 指定管理者の2件は別の施設で、議案番号が違う
+  assert.match(rows("h16-1t:record-4d492t")[0].label, /第31号/);
+  assert.match(rows("h16-1t:record-1u9j0dn")[0].label, /第32号/);
+  // 補正予算は3月5日に採決、3月9日の本会議で議決。一般会計予算の修正案は否決
+  assert.equal(rows("h16-1t:record-gm0eln").at(-1).date, "2004-03-09");
+  assert.equal(rows("h16-1t:record-asodl6").at(-1).label, "本会議で起立多数により原案可決");
+  const budget = rows("h16-1t:record-4yv504");
+  assert.match(budget.find(step => step.date === "2004-03-17").label, /修正案/);
+  assert.equal(budget.at(-1).date, "2004-03-24");
+  // 人事案件は本会議で直ちに採決
+  assert.equal(rows("h16-1t:record-15maw1y").length, 2);
+  assert.match(rows("h16-1t:record-150lw8v")[0].label, /第36号から第42号/);
+  assert.match(rows("h16-3t:record-xs6b26").at(-1).label, /起立多数により原案に同意/);
+  assert.equal(rows("h16-3t:record-xs6b26").at(-1).date, "2004-09-24");
+  // 第4回定例会の条例は全員起立、専決処分は街づくり特別委員会
+  assert.match(rows("h16-4t:record-vr93z9").at(-1).label, /全員起立/);
+  assert.match(rows("h16-4t:record-1jfv2o5")[1].label, /街づくり特別委員会/);
+  // 第3回定例会の補正予算は所管委員会の審査と総務委員会の総合審査
+  assert.ok(rows("h16-3t:record-20mnby").some(step => step.date === "2004-09-28" && /総合審査/.test(step.label)));
+  const settlements = bills.filter(bill => bill.result === "認定");
+  assert.equal(settlements.length, 5);
+  for (const bill of settlements) {
+    const timeline = rows(bill.id);
+    assert.match(timeline[0].url, /Id=98#/);
+    assert.match(timeline[1].url, /Id=98#/);
+    assert.match(timeline.at(-1).url, /Id=100#/);
+    assert.match(timeline.at(-1).label, /land/.test(bill.id) ? /異議なし.*認定/ : /4会計を一括.*起立多数.*認定/);
+  }
+});
+
 test("平成17年の既掲載105案件と平成16年度決算5会計の審議経過を表示する", () => {
   const { billDetails } = context.window.SHINAGAWA_CIVIC_SOURCES;
   const bills = civic.bills().filter(bill => bill.yearId === "h17");
