@@ -1,6 +1,6 @@
 // 自動生成ファイル。scripts/collect_events.py で更新する。
 window.SHINAGAWA_EVENTS = {
-  "generatedAt": "2026-12-03T19:03:16.171025Z",
+  "generatedAt": "2026-12-04T14:06:04.498822Z",
   "events": [
     {
       "id": "8c8e2e66944f32bfab29",
@@ -1721,6 +1721,29 @@ window.SHINAGAWA_EVENTS = {
       "endDate": "2026-10-14"
     },
     {
+      "id": "0fdf4a53173e91f6b621",
+      "title": "大井町イルミネーション 2026",
+      "summary": "2026年10月31日(土)~2027年1月11日(月・祝) 17:00~23:00 開催場所 大井町駅前中央通り 交通アクセス JR・りんかい線・東急大井町線 大井町駅 徒歩1分 マップ イベントカレンダー一覧に戻る 周辺スポット スポット The TAILOR YARD MAIN DINING 2026年9月9日",
+      "url": "https://shinagawa-kanko.or.jp/event/ooiillumi2026/",
+      "sourceId": "kanko",
+      "source": "しながわ観光協会",
+      "category": "文化・観光・スポーツ",
+      "dates": [
+        "2026-09-09",
+        "2026-10-31",
+        "2027-01-11"
+      ],
+      "startTime": "17:00",
+      "endTime": "23:00",
+      "timeText": "2026年10月31日(土)~2027年1月11日(月・祝) 17:00~23:00 開催場所 大井町駅前中央通り 交通アクセス JR・りんかい線・東急大井町線",
+      "place": "",
+      "application": "",
+      "deadline": "",
+      "confidence": "published",
+      "startDate": "2026-09-09",
+      "endDate": "2027-01-11"
+    },
+    {
       "id": "204c4123b9566b851ade",
       "title": "難病療養支援教室のご案内（大井保健センター）",
       "summary": "各保健センターにて、難病で在宅療養をされている方向けにリハビリ教室や音楽療法、交流会を開催しております。リハビリ教室ではパーキンソン病や脊髄小脳変性症などの神経難病の患者さんとそのご家族が参加できます。音楽療法やつどいでは難病患者さんやそのご家族が参加できます。療養生活における情報交換や悩みなどを話し合い、生きがいや楽しみを見つける場として開催しています。お気軽にご参加ください。事業内容やお申し込みなどについては、各保健センターへお問い合わせください。",
@@ -2528,28 +2551,6 @@ window.SHINAGAWA_EVENTS = {
       "deadline": "2026-09-15",
       "periods": [],
       "confidence": "official",
-      "startDate": "2026-10-10",
-      "endDate": "2026-10-10"
-    },
-    {
-      "id": "13a7d0aa423ddee5f3e9",
-      "title": "【終了】品川ハロウィン（シナハロ） 2026",
-      "summary": "2026年10月10日（土）～18日（日）、品川シーズンテラスおよび近隣エリアにて「品川ハロウィン2026」が開催されます。品川港南エリアの住民・企業が連携し、楽しいお祭りを、みんなが出会い交流できる場をつくろう！と始まった「品川ハロウィン」。子どもが安心できるまちづくりを目指し開催される楽しいイベントです。 【公式】しながわ観光協会 SHINAGAWA TOURISM ASSOCIATION [OFFICIAL](@shinagawonder)がシェアした投稿",
-      "url": "https://shinagawa-kanko.or.jp/event/shinahallo2026",
-      "sourceId": "news",
-      "source": "しながわ観光協会",
-      "category": "地域イベント",
-      "dates": [
-        "2026-10-10"
-      ],
-      "startTime": "",
-      "endTime": "",
-      "timeText": "",
-      "place": "",
-      "application": "",
-      "deadline": "",
-      "confidence": "estimated",
-      "newsId": "9611f23817dff95859cb",
       "startDate": "2026-10-10",
       "endDate": "2026-10-10"
     },
@@ -3371,36 +3372,6 @@ window.SHINAGAWA_EVENTS = {
       "endDate": "2026-10-31"
     },
     {
-      "id": "0fdf4a53173e91f6b621",
-      "title": "大井町イルミネーション 2026",
-      "summary": "2026年10月31日(土)~2027年1月11日(月・祝) 17:00~23:00 開催場所 大井町駅前中央通り 交通アクセス JR・りんかい線・東急大井町線 大井町駅 徒歩1分 マップ イベントカレンダー一覧に戻る 周辺スポット スポット 【休館中】日本ペイント明治記念館 2018年3月11日 明治の面影を残す赤",
-      "url": "https://shinagawa-kanko.or.jp/event/ooiillumi2026/",
-      "sourceId": "kanko",
-      "source": "しながわ観光協会",
-      "category": "文化・観光・スポーツ",
-      "dates": [
-        "2026-10-31",
-        "2027-01-11"
-      ],
-      "startTime": "17:00",
-      "endTime": "23:00",
-      "timeText": "2026年10月31日(土)~2027年1月11日(月・祝) 17:00~23:00 開催場所 大井町駅前中央通り 交通アクセス JR・りんかい線・東急大井町線",
-      "place": "",
-      "application": "",
-      "deadline": "",
-      "confidence": "published",
-      "alsoSeenIn": [
-        {
-          "sourceId": "news",
-          "source": "しながわ観光協会",
-          "url": "https://shinagawa-kanko.or.jp/event/ooiillumi2026",
-          "title": "大井町イルミネーション 2026"
-        }
-      ],
-      "startDate": "2026-10-31",
-      "endDate": "2027-01-11"
-    },
-    {
       "id": "39d7a5ef70e419ed4e36",
       "title": "大井競馬場再整備で最後の「東京メガイルミ」 近隣在住、在勤学者に特典も",
       "summary": "イルミネーションイベント「東京メガイルミ2026-2027」が10月31日、東京シティ競馬（大井競馬場、品川区勝島2）で始まった。 #品川経済新聞",
@@ -3551,9 +3522,9 @@ window.SHINAGAWA_EVENTS = {
       "startTime": "10:00",
       "endTime": "12:30",
       "timeText": "午前10時00分から午後0時30分まで （最終受付は正午です）",
-      "place": "（第1回）荏原第一区民集会所 （小山3-14-1） ※第1回は終了しました。（第2回）大崎第二区民集会所（大崎2-9-4 大崎ウエストシティタワーズ貢献施設棟2階）（第3回）こみゅにてぃぷらざ八潮（八潮5-9-11）（第4回）大井第三区民集会所（西大井2-10-3）",
+      "place": "（第1回）荏原第一区民集会所 （小山3-14-1） ※第1回は終了しました。（第2回）大崎第二区民集会所（大崎2-9-4 大崎ウエストシティタワーズ貢献施設棟2階） ※第2回の申込受付は終了しました。（第3回）こみゅにてぃぷらざ八潮（八潮5-9-11）（第4回）大井第三区民集会所（西大井2-10-3）",
       "application": "必要",
-      "deadline": "2026-11-15",
+      "deadline": "2027-01-07",
       "periods": [],
       "confidence": "official",
       "startDate": "2026-11-03",
@@ -4182,28 +4153,6 @@ window.SHINAGAWA_EVENTS = {
       "endDate": "2026-11-09"
     },
     {
-      "id": "e627c75de87b8d0b0e24",
-      "title": "高校生からも「選挙の推し活化」「情報の偏り」を懸念する声。公平・中立な政策比較の場として『品川区長選挙ネット討論会』開催【11月9日(月)20:30～配信】",
-      "summary": "[公益社団法人東京青年会議所] [画像:",
-      "url": "https://prtimes.jp/main/html/rd/p/000000373.000073012.html",
-      "sourceId": "news",
-      "source": "PR TIMES",
-      "category": "地域イベント",
-      "dates": [
-        "2026-11-09"
-      ],
-      "startTime": "20:30",
-      "endTime": "",
-      "timeText": "",
-      "place": "",
-      "application": "",
-      "deadline": "",
-      "confidence": "estimated",
-      "newsId": "164d53c3c6dbbc00b151",
-      "startDate": "2026-11-09",
-      "endDate": "2026-11-09"
-    },
-    {
       "id": "dadd1136c8d1893871a4",
       "title": "立正大学しながわ学「食と農の未来を考える」（11月11日～18日実施）",
       "summary": "あらゆる世代に多彩な生涯学習講座を提供する「しながわ学びの杜」。品川区内および近隣区の学校と連携して、各学校の特色を生かし、様々な文化における専門的な講座を行います。令和8年度立正大学しながわ学は、「食と農の未来を考える－都市と農村をつなぐ視点から－」をテーマとし実施します。",
@@ -4304,7 +4253,7 @@ window.SHINAGAWA_EVENTS = {
     {
       "id": "02cb779466e040ca1e46",
       "title": "【終了】立会川龍馬通り繁栄会「龍馬祭」",
-      "summary": "2026年11月14日(土) 11:00~16:00 開催場所 立会川駅周辺 交通アクセス 京急線 立会川駅 徒歩1分 URL マップ イベントカレンダー一覧に戻る 周辺スポット スポット 坂本龍馬像 2018年3月9日 立会川で過ごした",
+      "summary": "2026年11月14日(土) 11:00~16:00 開催場所 立会川駅周辺 交通アクセス 京急線 立会川駅 徒歩1分 URL マップ イベントカレンダー一覧に戻る 周辺スポット スポット しながわ区民公園 2018年3月15日 水族館も",
       "url": "https://shinagawa-kanko.or.jp/event/ryoumasai2026/",
       "sourceId": "kanko",
       "source": "しながわ観光協会",
@@ -5032,7 +4981,7 @@ window.SHINAGAWA_EVENTS = {
     {
       "id": "3bdf0afa6cf4dad8469c",
       "title": "【終了】小山八幡神社 「新嘗祭」・「ご飯に合うおかずフェス」",
-      "summary": "2026年11月22日(日) 開催場所 小山八幡神社 東京都品川区荏原7-5-14 交通アクセス 東急目黒線 西小山駅 徒歩7分 URL 備考 ※状況により内容が変更される場合があります。 マップ イベントカレンダー一覧に戻る 周辺スポット スポット 【移転】Pas",
+      "summary": "2026年11月22日(日) 開催場所 小山八幡神社 東京都品川区荏原7-5-14 交通アクセス 東急目黒線 西小山駅 徒歩7分 URL 備考 ※状況により内容が変更される場合があります。 マップ イベントカレンダー一覧に戻る 周辺スポット スポット 丸吉飯店(まる",
       "url": "https://shinagawa-kanko.or.jp/event/koyama-niname2026/",
       "sourceId": "kanko",
       "source": "しながわ観光協会",
@@ -5352,7 +5301,7 @@ window.SHINAGAWA_EVENTS = {
     {
       "id": "01f012ce60bdd775f861",
       "title": "【終了】第10回 大井蔵王権現神社「ごんげん市」",
-      "summary": "2026年11月29日(日) 12:00~18:00 開催場所 大井蔵王権現神社前 東京都品川区大井1-14-8 交通アクセス JR・東急大井町線・りんかい線 大井町駅西口 徒歩5分 マップ イベントカレンダー一覧に戻る 周辺スポット スポット 仙台味噌醸造所 2018年5月18日 寛永2年からの歴史を受け継ぐ 老舗",
+      "summary": "2026年11月29日(日) 12:00~18:00 開催場所 大井蔵王権現神社前 東京都品川区大井1-14-8 交通アクセス JR・東急大井町線・りんかい線 大井町駅西口 徒歩5分 マップ イベントカレンダー一覧に戻る 周辺スポット スポット Pain de kakko(パン・ド・カッコ) 2023年4月3日 大井",
       "url": "https://shinagawa-kanko.or.jp/event/gongenichi10/",
       "sourceId": "kanko",
       "source": "しながわ観光協会",
@@ -5955,6 +5904,48 @@ window.SHINAGAWA_EVENTS = {
       "endDate": "2026-12-06"
     },
     {
+      "id": "da37310f2e893c1c8ba8",
+      "title": "区民委員会",
+      "summary": "○第１１３号議案 臨海部広域斎場組合規約の変更について ○令和８年請願第１４－２号インボイス制度の廃止及び中小零細事業者の負担軽減を求める意見書の提出に関する請願（請願項目４） ○令和８年請願第１６号区内小規模事業者の経営実態調査を求める請願 ○令和８年請願第１７号区内小規模事業者の返済負担の緩和と再創業支援を求める請願 ○令和８年陳情第４３号区内事業者を取り巻く経済情勢の影響に関する電子アンケートの実施を求める陳情 ○令和８年陳情第４４号住民基本台帳の閲覧に伴う個人情報保…",
+      "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/inkai-schedule/kumin",
+      "sourceId": "gikai-committee",
+      "source": "品川区議会",
+      "category": "区議会",
+      "dates": [
+        "2026-12-07"
+      ],
+      "startTime": "",
+      "endTime": "",
+      "timeText": "",
+      "place": "品川区議会議事堂",
+      "application": "",
+      "deadline": "",
+      "confidence": "published",
+      "startDate": "2026-12-07",
+      "endDate": "2026-12-07"
+    },
+    {
+      "id": "7d8090ebd96dd6ef0817",
+      "title": "厚生委員会",
+      "summary": "○議員提出第４号議案 品川区旅館業に関する条例の一部を改正する条例 ○議員提出第５号議案 品川区住宅宿泊事業の適正な運営の確保に関する条例の一部を改正する条例 ○令和８年請願第１５号 国民健康保険料の徴収における生活困窮者への配慮及び差押財産の換価判断の適正化を求める請願",
+      "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/inkai-schedule/kosei",
+      "sourceId": "gikai-committee",
+      "source": "品川区議会",
+      "category": "区議会",
+      "dates": [
+        "2026-12-07"
+      ],
+      "startTime": "",
+      "endTime": "",
+      "timeText": "",
+      "place": "品川区議会議事堂",
+      "application": "",
+      "deadline": "",
+      "confidence": "published",
+      "startDate": "2026-12-07",
+      "endDate": "2026-12-07"
+    },
+    {
       "id": "e6b1bd5392abe34dcf1d",
       "title": "品川区主催 空き家バンク相談会",
       "summary": "",
@@ -5975,6 +5966,174 @@ window.SHINAGAWA_EVENTS = {
       "confidence": "official",
       "startDate": "2026-12-07",
       "endDate": "2026-12-07"
+    },
+    {
+      "id": "d1291b0e0af6aa461aff",
+      "title": "建設委員会",
+      "summary": "○第１０９号議案 品川区廃棄物の処理および再利用に関する条例の一部を改正する条例 ○第１１６号議案 指定管理者の指定について ○第１１７号議案 指定管理者の指定について ○第１１８号議案 指定管理者の指定について ○第１１９号議案 指定管理者の指定について ○第１０７号議案 令和８年度品川区一般会計補正予算（歳出 建設委員会所管分） ○令和８年陳情第４６号 JR東海のリニアトンネル工事について。当該自治体の品川区として、積極的かつ真摯な対応で住民の不安などに向き合っていただ…",
+      "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/inkai-schedule/kensetsu",
+      "sourceId": "gikai-committee",
+      "source": "品川区議会",
+      "category": "区議会",
+      "dates": [
+        "2026-12-07"
+      ],
+      "startTime": "",
+      "endTime": "",
+      "timeText": "",
+      "place": "品川区議会議事堂",
+      "application": "",
+      "deadline": "",
+      "confidence": "published",
+      "startDate": "2026-12-07",
+      "endDate": "2026-12-07"
+    },
+    {
+      "id": "bf170e81ca3274e23ee5",
+      "title": "文教委員会",
+      "summary": "○第１２８号議案 学校教育職員の給与に関する条例の一部を改正する条例 ○第１２９号議案 幼稚園教育職員の給与に関する条例の一部を改正する条例 ○第１０７号議案 令和８年度品川区一般会計補正予算（歳出等 文教委員会所管分） ○令和８年請願第２０号 品川区私立幼稚園保護者負担教育費の軽減に関する請願 ○令和８年請願第２１号 包括的性教育の推進を求める意見書の提出を求める請願 ○令和８年請願第２２号 品川区の全ての子どもたちに包括的性教育の実施を求める請願 ○令和８年陳情第４５号…",
+      "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/inkai-schedule/bunkyo",
+      "sourceId": "gikai-committee",
+      "source": "品川区議会",
+      "category": "区議会",
+      "dates": [
+        "2026-12-07"
+      ],
+      "startTime": "",
+      "endTime": "",
+      "timeText": "",
+      "place": "品川区議会議事堂",
+      "application": "",
+      "deadline": "",
+      "confidence": "published",
+      "startDate": "2026-12-07",
+      "endDate": "2026-12-07"
+    },
+    {
+      "id": "9c00f529bd5491fc6d0a",
+      "title": "総務委員会",
+      "summary": "○第１０８号議案 品川区情報公開条例の一部を改正する条例 ○第１１０号議案 品川区北品川一、三丁目付近再構築工事請負契約 ○第１１１号議案 勝島地区雨水管整備工事請負契約の変更について ○第１１２号議案 源氏前小学校改築電気設備工事請負契約の変更について ○第１１４号議案 介護用ベッド他の買入れについて ○第１１５号議案 介護浴槽他の買入れについて ○第１２０号議案 熱風消毒保管庫他の買入れについて ○第１２１号議案 品川区議会議員の議員報酬、費用弁償及び期末手当に関する条…",
+      "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/inkai-schedule/soumu",
+      "sourceId": "gikai-committee",
+      "source": "品川区議会",
+      "category": "区議会",
+      "dates": [
+        "2026-12-07"
+      ],
+      "startTime": "",
+      "endTime": "",
+      "timeText": "",
+      "place": "品川区議会議事堂",
+      "application": "",
+      "deadline": "",
+      "confidence": "published",
+      "startDate": "2026-12-07",
+      "endDate": "2026-12-07"
+    },
+    {
+      "id": "43790faf595eef9ab33a",
+      "title": "区民委員会",
+      "summary": "○ストーカー・ＤＶ支援パッケージの推進状況について ○東京ナイトタイム推進プロジェクトについて ○ねんりんピックChōju東京2028の開催について ※上記の件名は、当日変更となる場合があります。",
+      "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/inkai-schedule/kumin",
+      "sourceId": "gikai-committee",
+      "source": "品川区議会",
+      "category": "区議会",
+      "dates": [
+        "2026-12-08"
+      ],
+      "startTime": "",
+      "endTime": "",
+      "timeText": "",
+      "place": "品川区議会議事堂",
+      "application": "",
+      "deadline": "",
+      "confidence": "published",
+      "startDate": "2026-12-08",
+      "endDate": "2026-12-08"
+    },
+    {
+      "id": "139dddacce513a4d2de0",
+      "title": "厚生委員会",
+      "summary": "○「第十期品川区介護保険事業計画（骨子案）」に係るパブリックコメントの実施について ○「しながわオレンジ計画（品川区認知症施策推進計画）（素案）」に係るパブリックコメントの実施について ○予防接種に関する事務における「特定個人情報保護評価」の実施結果について ※上記の件名は、当日変更となる場合があります。 ○高齢者福祉について",
+      "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/inkai-schedule/kosei",
+      "sourceId": "gikai-committee",
+      "source": "品川区議会",
+      "category": "区議会",
+      "dates": [
+        "2026-12-08"
+      ],
+      "startTime": "",
+      "endTime": "",
+      "timeText": "",
+      "place": "品川区議会議事堂",
+      "application": "",
+      "deadline": "",
+      "confidence": "published",
+      "startDate": "2026-12-08",
+      "endDate": "2026-12-08"
+    },
+    {
+      "id": "2cc04e090249f03c4181",
+      "title": "建設委員会",
+      "summary": "○｢品川区大規模データセンターの建築に係る計画の早期周知に関する指導要綱｣等の制定について ○令和９年１月区営住宅入居者募集について ○車両運行管理システムの運用開始およびごみ収集状況の公開について ○（仮称）勝島人道橋上部工整備工事について ○勝島地区雨水管整備工事について ○下水道管老朽化対策事業（再構築事業）について ※上記の件名は、当日変更となる場合があります。 ○市街地再開発事業について",
+      "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/inkai-schedule/kensetsu",
+      "sourceId": "gikai-committee",
+      "source": "品川区議会",
+      "category": "区議会",
+      "dates": [
+        "2026-12-08"
+      ],
+      "startTime": "",
+      "endTime": "",
+      "timeText": "",
+      "place": "品川区議会議事堂",
+      "application": "",
+      "deadline": "",
+      "confidence": "published",
+      "startDate": "2026-12-08",
+      "endDate": "2026-12-08"
+    },
+    {
+      "id": "1e345dd9acf38a1667c9",
+      "title": "文教委員会",
+      "summary": "○「品川区特別支援教育推進計画（素案）」に係るパブリックコメントの実施について ○こども性暴力防止法の施行に伴う対応について ※上記の件名は、当日変更となる場合があります。 ○里親養育包括支援事業について",
+      "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/inkai-schedule/bunkyo",
+      "sourceId": "gikai-committee",
+      "source": "品川区議会",
+      "category": "区議会",
+      "dates": [
+        "2026-12-08"
+      ],
+      "startTime": "",
+      "endTime": "",
+      "timeText": "",
+      "place": "品川区議会議事堂",
+      "application": "",
+      "deadline": "",
+      "confidence": "published",
+      "startDate": "2026-12-08",
+      "endDate": "2026-12-08"
+    },
+    {
+      "id": "58f9ab878e9554ee2dde",
+      "title": "総務委員会",
+      "summary": "○第１０７号議案 令和８年度品川区一般会計補正予算 ○ケーブルテレビ品川の株式売却について ○特別区民税・都民税・森林環境税及び軽自動車税の納付に係る地方税統一ＱＲコード及びｅＬ番号によるキャッシュレス納付の利用促進について ○令和８年熊本地震義援金の配分について ○品川区制80周年記念事業について ○こども性暴力防止法の施行に伴う対応について ○令和8年11月15日執行 品川区長選挙の結果について ○地方公共団体の議会の議員及び長の選挙期日等の臨時特例に関する法律の概要…",
+      "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/inkai-schedule/soumu",
+      "sourceId": "gikai-committee",
+      "source": "品川区議会",
+      "category": "区議会",
+      "dates": [
+        "2026-12-08"
+      ],
+      "startTime": "",
+      "endTime": "",
+      "timeText": "",
+      "place": "品川区議会議事堂",
+      "application": "",
+      "deadline": "",
+      "confidence": "published",
+      "startDate": "2026-12-08",
+      "endDate": "2026-12-08"
     },
     {
       "id": "3a23dc9e46b9ad9ddc13",
@@ -6260,6 +6419,57 @@ window.SHINAGAWA_EVENTS = {
           "source": "しながわ観光協会",
           "url": "https://shinagawa-kanko.or.jp/event/weiweitheatre",
           "title": "きゅりあん「ウェイウェイ・ウー来日35周年記念コンサート ウェイウェイズ シアター」"
+        }
+      ],
+      "startDate": "2026-12-12",
+      "endDate": "2026-12-12"
+    },
+    {
+      "id": "af9e1dd6f0aa66243965",
+      "title": "令和8年12月12日（土曜日）開催「輪の品マルシェ」東京メガイルミ2026-2027",
+      "summary": "まごころとこだわりのつまった手作り製品を中心に販売する「輪の品マルシェ」を開催します。 区内障害者就労関係事業所がセレクトした製品を販売しますので、お気に入りのアイテムを探しに来てください。 ※全ての商品は手作りであるため、数に限りがあります。 売り切れの際は、ご容赦ください。 ※来場には入場料がかかります。詳細は公式サイトをご確認ください。 小人（小・中・高校生） ￥400～（未就学児無料）",
+      "url": "https://www.city.shinagawa.tokyo.jp/kenko/shogai/1002766/1002781/1009482/1012595.html",
+      "sourceId": "news",
+      "source": "品川区 新着情報",
+      "category": "地域イベント",
+      "dates": [
+        "2026-12-12"
+      ],
+      "startTime": "",
+      "endTime": "",
+      "timeText": "",
+      "place": "",
+      "application": "",
+      "deadline": "",
+      "confidence": "estimated",
+      "newsId": "4b3f2085ebd2b93003f2",
+      "startDate": "2026-12-12",
+      "endDate": "2026-12-12"
+    },
+    {
+      "id": "c27fb77565205156113c",
+      "title": "武蔵小山 THE MALL「みんなの防災展by THE MALL」",
+      "summary": "2026年12月12日(土) 11:00~15:00 開催場所 THE MALL(ザ・モール)(武蔵小山駅前) 品川区小山3-15-1 交通アクセス 東急目黒線 武蔵小山駅 徒歩1分 料金 入場無料 URL マップ イベントカレンダー一覧に戻る 周辺スポット スポッ",
+      "url": "https://shinagawa-kanko.or.jp/event/themallbousai/",
+      "sourceId": "kanko",
+      "source": "しながわ観光協会",
+      "category": "文化・観光・スポーツ",
+      "dates": [
+        "2026-12-12"
+      ],
+      "startTime": "11:00",
+      "endTime": "15:00",
+      "timeText": "2026年12月12日(土) 11:00~15:00 開催場所 THE MALL(ザ・モール)(武蔵小山駅前) 品川区小山3-15-1 交通アクセス 東急目黒線",
+      "place": "",
+      "application": "",
+      "deadline": "",
+      "confidence": "published",
+      "alsoSeenIn": [
+        {
+          "sourceId": "news",
+          "source": "しながわ観光協会",
+          "url": "https://shinagawa-kanko.or.jp/event/themallbousai",
+          "title": "武蔵小山 THE MALL「みんなの防災展by THE MALL」"
         }
       ],
       "startDate": "2026-12-12",
@@ -7424,21 +7634,21 @@ window.SHINAGAWA_EVENTS = {
       "sourceId": "gikai-committee",
       "source": "品川区議会 委員会日程",
       "status": "ok",
-      "accepted": 77,
+      "accepted": 87,
       "failed": 0
     },
     {
       "sourceId": "kanko",
       "source": "しながわ観光協会",
       "status": "ok",
-      "accepted": 34,
+      "accepted": 35,
       "scanned": 39
     },
     {
       "sourceId": "news",
       "source": "区のニュース",
       "status": "ok",
-      "accepted": 104
+      "accepted": 103
     }
   ]
 };
