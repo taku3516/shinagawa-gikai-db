@@ -386,6 +386,146 @@ test("令和8年の税軽減に関する意見書を会議録に明記された�
   }
 });
 
+test("平成14年の既掲載88案件と平成13年度決算5会計の審議経過を表示する", () => {
+  const { billDetails } = context.window.SHINAGAWA_CIVIC_SOURCES;
+  const bills = civic.bills().filter(bill => bill.yearId === "h14");
+  assert.equal(bills.length, 88);
+  for (const bill of bills) {
+    const timeline = billDetails[bill.id]?.timeline;
+    assert.ok(timeline?.length, bill.id);
+    assert.equal(timeline[0].stage, "上程", bill.id);
+    assert.equal(timeline.at(-1).stage, "表決", bill.id);
+    assert.ok(timeline.every((step, i) => !i || timeline[i - 1].date <= step.date), bill.id);
+  }
+  const rows = id => billDetails[id].timeline;
+  const idOf = (meeting, number) => `${meeting}:${number}`;
+  // 第1回定例会: 職員関係の条例は総務委員会が3月4日に審査し、3月28日に議決
+  const org = rows(idOf("h14-1t", "第11号議案"));
+  assert.match(org[0].label, /第11号/);
+  assert.match(org[1].label, /総務委員会/);
+  assert.equal(org[2].date, "2002-03-04");
+  assert.match(org.at(-1).label, /異議なし/);
+  assert.equal(org.at(-1).date, "2002-03-28");
+  assert.match(rows(idOf("h14-1t", "第13号議案")).at(-1).label, /起立多数/);
+  assert.match(rows(idOf("h14-1t", "第19号議案")).at(-1).label, /起立多数/);
+  assert.match(rows(idOf("h14-1t", "第23号議案")).at(-1).label, /起立多数/);
+  assert.match(rows(idOf("h14-1t", "第24号議案")).at(-1).label, /異議なし/);
+  // 目黒川工事の契約だけ3月5日に審査
+  assert.equal(rows(idOf("h14-1t", "第31号議案"))[2].date, "2002-03-05");
+  assert.match(rows(idOf("h14-1t", "第31号議案"))[2].url, /Id=1574#/);
+  // 基金条例は3月11日の本会議で先に議決
+  assert.equal(rows(idOf("h14-1t", "第26号議案")).at(-1).date, "2002-03-11");
+  assert.match(rows(idOf("h14-1t", "第26号議案")).at(-1).url, /Id=26#/);
+  // 補正予算は3月7日に採決し、介護保険だけ起立多数
+  assert.equal(rows(idOf("h14-1t", "第1号議案")).at(-1).date, "2002-03-11");
+  assert.match(rows(idOf("h14-1t", "第1号議案")).at(-1).label, /異議なし/);
+  assert.match(rows(idOf("h14-1t", "第4号議案")).at(-1).label, /起立多数/);
+  assert.match(rows(idOf("h14-1t", "第1号議案"))[2].url, /Id=784#/);
+  // 当初予算は3月22日の総括質疑のあと採決。介護保険特別会計の修正案は否決
+  const general = rows(idOf("h14-1t", "第6号議案"));
+  assert.match(general.find(step => step.date === "2002-03-22").label, /総括質疑/);
+  assert.equal(general.at(-1).date, "2002-03-28");
+  assert.match(general.at(-1).label, /起立多数/);
+  const longTerm = rows(idOf("h14-1t", "第9号議案"));
+  assert.match(longTerm.find(step => step.date === "2002-03-22").label, /修正案.*起立少数.*否決/);
+  assert.equal(rows(idOf("h14-1t", "第7号議案")).find(step => step.date === "2002-03-12").url.match(/Id=(\d+)/)[1], "790");
+  assert.equal(rows(idOf("h14-1t", "第10号議案")).find(step => step.date === "2002-03-11").url.match(/Id=(\d+)/)[1], "788");
+  assert.match(rows(idOf("h14-1t", "第10号議案")).at(-1).label, /異議なし/);
+  // 議員提出第1号は厚生委員会で否決、本会議でも起立少数で否決
+  const care = rows(idOf("h14-1t", "議員提出第1号議案"));
+  assert.match(care[1].label, /厚生委員会/);
+  assert.equal(care[2].date, "2002-03-04");
+  assert.match(care.at(-1).label, /起立少数により否決/);
+  // 指定金融機関は3月28日に追加上程し、本会議休憩中に総務委員会で審査
+  const bank = rows(idOf("h14-1t", "第32号議案"));
+  assert.ok(bank.every(step => step.date === "2002-03-28"));
+  assert.match(bank[2].label, /本会議休憩中.*総務委員会/);
+  // 教育委員の任命同意と議員提出の決議は本会議で直ちに採決
+  const education = bills.find(bill => bill.id === idOf("h14-1t", "第33号議案"));
+  assert.equal(education.result, "同意");
+  assert.equal(rows(education.id).length, 2);
+  assert.match(rows(education.id).at(-1).label, /異議なしにより原案に同意/);
+  assert.equal(rows(education.id).at(-1).date, "2002-03-28");
+  assert.equal(rows(idOf("h14-1t", "議員提出第2号議案")).length, 2);
+  // 第1回臨時会: 専決処分の承認、規則改正、監査委員2人の同意をその日に採決
+  for (const number of ["第34号議案", "議員提出第3号議案", "第35号議案", "第36号議案"]) {
+    const timeline = rows(idOf("h14-1r", number));
+    assert.equal(timeline.length, 2, number);
+    assert.ok(timeline.every(step => step.date === "2002-05-31" && /Id=698#/.test(step.url)), number);
+  }
+  assert.match(rows(idOf("h14-1r", "第34号議案")).at(-1).label, /承認/);
+  assert.match(rows(idOf("h14-1r", "第35号議案")).at(-1).label, /同意/);
+  // 第2回: 常任委員会は7月1日に審査、7月12日に議決。税条例だけ起立多数
+  const lawyer = rows(idOf("h14-2t", "第37号議案"));
+  assert.equal(lawyer[0].date, "2002-06-28");
+  assert.equal(lawyer[2].date, "2002-07-01");
+  assert.match(lawyer[2].url, /Id=1586#/);
+  assert.equal(lawyer.at(-1).date, "2002-07-12");
+  assert.match(rows(idOf("h14-2t", "第38号議案")).at(-1).label, /起立多数/);
+  assert.match(rows(idOf("h14-2t", "第43号議案"))[1].label, /建設委員会/);
+  // 議員派遣は6月28日に討論のうえ起立多数、意見書2件は7月12日に直ちに採決
+  const dispatch = rows(idOf("h14-2t", "議員提出第4号議案"));
+  assert.equal(dispatch.length, 2);
+  assert.equal(dispatch.at(-1).date, "2002-06-28");
+  assert.match(dispatch.at(-1).label, /起立多数/);
+  for (const number of ["議員提出第5号議案", "議員提出第6号議案"]) {
+    assert.equal(rows(idOf("h14-2t", number)).length, 2, number);
+    assert.equal(rows(idOf("h14-2t", number)).at(-1).date, "2002-07-12", number);
+  }
+  // 第3回: 住基ネット条例は9月24日・25日・10月10日の審査。修正案は否決、附帯決議を付して可決
+  const network = rows(idOf("h14-3t", "第53号議案"));
+  assert.equal(network.filter(step => step.stage === "審査").map(step => step.date).join(","), "2002-09-24,2002-09-25,2002-10-10");
+  assert.match(network.find(step => step.date === "2002-10-10").label, /修正案.*賛成少数.*否決.*附帯決議/);
+  assert.equal(network.at(-1).date, "2002-10-17");
+  assert.equal(rows(idOf("h14-3t", "議員提出第8号議案")).length, 2);
+  // 国保条例とひとり親医療費は9月25日の本会議で起立多数。再開発地区計画は街づくり特別委員会
+  for (const number of ["第55号議案", "第56号議案"]) {
+    assert.equal(rows(idOf("h14-3t", number)).at(-1).date, "2002-09-25", number);
+    assert.match(rows(idOf("h14-3t", number)).at(-1).label, /起立多数/, number);
+  }
+  assert.equal(rows(idOf("h14-3t", "第57号議案"))[2].date, "2002-09-26");
+  assert.match(rows(idOf("h14-3t", "第57号議案"))[1].label, /街づくり特別委員会/);
+  assert.match(rows(idOf("h14-3t", "第61号議案")).at(-1).label, /起立多数/);
+  assert.match(rows(idOf("h14-3t", "第60号議案")).at(-1).label, /異議なし/);
+  // 補正予算は4常任委員会の分担審査と9月25日の総合審査
+  const supplement = rows(idOf("h14-3t", "第52号議案"));
+  assert.ok(supplement.some(step => step.date === "2002-09-25" && /総合審査/.test(step.label)));
+  assert.equal(supplement.at(-1).date, "2002-10-17");
+  // 乳幼児医療費の条例は議員提出で、厚生委員会・本会議とも否決
+  const infants = rows(idOf("h14-3t", "議員提出第7号議案"));
+  assert.match(infants[1].label, /厚生委員会/);
+  assert.match(infants.at(-1).label, /起立少数により否決/);
+  const rights = bills.find(bill => bill.id === idOf("h14-3t", "第62号議案"));
+  assert.equal(rights.result, "推薦に賛成");
+  assert.equal(rows(rights.id).length, 2);
+  assert.equal(rows(rights.id).at(-1).date, "2002-10-17");
+  for (const number of [9, 10, 11, 12, 13]) {
+    assert.equal(rows(idOf("h14-3t", `議員提出第${number}号議案`)).length, 2, number);
+  }
+  // 第4回: 11月25日に審査、12月5日に議決。地区計画条例だけ街づくり特別委員会で起立多数
+  assert.equal(rows("h14-4t:record-1fjrrc")[2].date, "2002-11-25");
+  assert.match(rows("h14-4t:record-1fjrrc").at(-1).label, /異議なし/);
+  assert.equal(rows("h14-4t:record-sfnvtb")[2].date, "2002-11-27");
+  assert.match(rows("h14-4t:record-sfnvtb").at(-1).label, /起立多数/);
+  // 給与条例2件は12月5日に追加上程し、休憩中の委員会で審査して同日議決
+  for (const key of ["14nv50q", "79nprf"]) {
+    assert.ok(rows(`h14-4t:record-${key}`).every(step => step.date === "2002-12-05"), key);
+  }
+  assert.match(rows("h14-4t:record-14nv50q")[2].label, /本会議休憩中/);
+  // 平成13年度決算: 4会計は起立多数、用地特別会計は全会一致・異議なし
+  const settlements = bills.filter(bill => bill.result === "認定");
+  assert.equal(settlements.length, 5);
+  for (const bill of settlements) {
+    const timeline = rows(bill.id);
+    assert.match(timeline[0].url, /Id=38#/);
+    assert.match(timeline[1].url, /Id=38#/);
+    assert.ok(timeline.some(step => step.date === "2002-10-11" && /Id=1208#/.test(step.url)));
+    assert.match(timeline.at(-1).url, /Id=42#/);
+    const land = /8ilket/.test(bill.id);
+    assert.match(timeline.at(-1).label, land ? /用地.*異議なし.*認定/ : /4会計を一括.*起立多数.*認定/);
+  }
+});
+
 test("平成15年の既掲載60案件と平成14年度決算5会計の審議経過を表示する", () => {
   const { billDetails } = context.window.SHINAGAWA_CIVIC_SOURCES;
   const bills = civic.bills().filter(bill => bill.yearId === "h15");

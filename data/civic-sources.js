@@ -408,7 +408,15 @@ window.SHINAGAWA_CIVIC_SOURCES = {
     ]
   };
 
+  // 平成14年までの案件は旧来の識別子(第11号議案など)のまま。記録キーなら record- を付ける。
+  const historicalBillId = (meeting, key) =>
+    /^[0-9a-z]+$/.test(key) ? `${meeting}:record-${key}` : `${meeting}:${key}`;
+
   const historicalSessions = {
+    "h14-1t": { introduced: ["2002-03-01", 24], reviewed: "2002-03-04", voted: ["2002-03-28", 28] },
+    "h14-2t": { introduced: ["2002-06-28", 32], reviewed: "2002-07-01", voted: ["2002-07-12", 34] },
+    "h14-3t": { introduced: ["2002-09-20", 38], reviewed: "2002-09-24", voted: ["2002-10-17", 42] },
+    "h14-4t": { introduced: ["2002-11-22", 46], reviewed: "2002-11-25", voted: ["2002-12-05", 48] },
     "h15-1t": { introduced: ["2003-02-28", 54], reviewed: "2003-03-03", voted: ["2003-03-28", 58] },
     "h15-2t": { introduced: ["2003-06-27", 62], reviewed: "2003-06-30", voted: ["2003-07-11", 64] },
     "h15-3t": { introduced: ["2003-09-26", 68], reviewed: "2003-09-29", voted: ["2003-10-24", 72] },
@@ -452,6 +460,29 @@ window.SHINAGAWA_CIVIC_SOURCES = {
   };
   // 議事日程と委員長報告で旧来の詳細IDを照合し、本会議の採決方法を記録する。
   const historicalRegularBills = [
+    ["h14-1t", "総務委員会", 1572, [[11, "第11号議案"], [12, "第12号議案"], [13, "第13号議案"], [14, "第14号議案"], [15, "第15号議案"], [16, "第16号議案"], [17, "第17号議案"]], [13]],
+    ["h14-1t", "総務委員会", 1574, [[31, "第31号議案"]], [], { reviewed: "2002-03-05" }],
+    ["h14-1t", "総務委員会", 28, [[32, "第32号議案"]], [], { introduced: ["2002-03-28", 28], reviewed: "2002-03-28" }],
+    ["h14-1t", "区民委員会", 2318, [[18, "第18号議案"], [19, "第19号議案"], [20, "第20号議案"], [21, "第21号議案"]], [19]],
+    ["h14-1t", "区民委員会", 2318, [[26, "第26号議案"]], [], { voted: ["2002-03-11", 26] }],
+    ["h14-1t", "厚生委員会", 3010, [[22, "第22号議案"], [23, "第23号議案"], [24, "第24号議案"], [25, "第25号議案"]], [23]],
+    ["h14-1t", "建設委員会", 3712, [[27, "第27号議案"], [28, "第28号議案"]], []],
+    ["h14-1t", "文教委員会", 4430, [[29, "第29号議案"], [30, "第30号議案"]], []],
+    ["h14-2t", "総務委員会", 1586, [[37, "第37号議案"], [46, "第46号議案"], [47, "第47号議案"], [48, "第48号議案"], [49, "第49号議案"]], []],
+    ["h14-2t", "区民委員会", 2332, [[38, "第38号議案"]], [38]],
+    ["h14-2t", "厚生委員会", 3022, [[39, "第39号議案"], [40, "第40号議案"], [41, "第41号議案"], [42, "第42号議案"]], []],
+    ["h14-2t", "建設委員会", 3726, [[43, "第43号議案"], [44, "第44号議案"], [50, "第50号議案"], [51, "第51号議案"]], []],
+    ["h14-2t", "文教委員会", 4442, [[45, "第45号議案"]], []],
+    ["h14-3t", "総務委員会", 1594, [[58, "第58号議案"], [59, "第59号議案"], [60, "第60号議案"], [61, "第61号議案"]], [61]],
+    ["h14-3t", "区民委員会", 2340, [[54, "第54号議案"]], []],
+    ["h14-3t", "区民委員会", 2340, [[55, "第55号議案"]], [55], { voted: ["2002-09-25", 40] }],
+    ["h14-3t", "厚生委員会", 3030, [[56, "第56号議案"]], [56], { voted: ["2002-09-25", 40] }],
+    ["h14-3t", "街づくり特別委員会", 6242, [[57, "第57号議案"]], [57], { reviewed: "2002-09-26" }],
+    ["h14-4t", "総務委員会", 1602, [[67, "s8eha4"], [68, "x5k4dd"]], []],
+    ["h14-4t", "建設委員会", 3740, [[63, "1fjrrc"], [64, "38rzo5"], [66, "ic4arx"]], []],
+    ["h14-4t", "街づくり特別委員会", 6246, [[65, "sfnvtb"]], [65], { reviewed: "2002-11-27" }],
+    ["h14-4t", "総務委員会", 1606, [[69, "14nv50q"]], [], { introduced: ["2002-12-05", 48], reviewed: "2002-12-05" }],
+    ["h14-4t", "文教委員会", 4460, [[70, "79nprf"]], [], { introduced: ["2002-12-05", 48], reviewed: "2002-12-05" }],
     ["h15-1t", "総務委員会", 1610, [[10, "tl68h8"], [11, "ywpk7b"], [12, "io6ddm"]], [10]],
     ["h15-1t", "区民委員会", 2352, [
       [13, "5r1qjb"], [14, "12zesyv", "記名投票(賛成31票・反対なし)"], [15, "1kqjw1j"], [16, "ccwaqq"],
@@ -733,7 +764,7 @@ window.SHINAGAWA_CIVIC_SOURCES = {
     const reviewPrefix = introDate === reviewed ? "本会議休憩中に" : "";
     for (const [number, key, recordedMethod] of records) {
       const method = recordedMethod || (majority.includes(number) ? "起立多数" : "異議なし");
-      civic.billDetails[`${meeting}:record-${key}`] = {
+      civic.billDetails[historicalBillId(meeting, key)] = {
         timeline: [
           { stage: "上程", date: introDate, label: `本会議で第${number}号議案を上程`, url: minutesUrl(introId) },
           { stage: "委員会付託", date: introDate, label: `${committee}へ付託`, url: minutesUrl(introId) },
@@ -742,6 +773,89 @@ window.SHINAGAWA_CIVIC_SOURCES = {
         ]
       };
     }
+  }
+
+  const h14BudgetReviews = [
+    ["2002-03-08", 786, "歳入・議会費・職員費・公債費など"],
+    ["2002-03-11", 788, "総務費"],
+    ["2002-03-12", 790, "民生費"],
+    ["2002-03-13", 792, "衛生費・産業経済費"],
+    ["2002-03-15", 794, "土木費"],
+    ["2002-03-18", 796, "教育費"]
+  ];
+  // 第1〜5号が補正予算、第6〜10号が当初予算。第9号(介護保険)にだけ共産党の修正案が出た。
+  for (const number of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]) {
+    const supplemental = number <= 5;
+    const scopedReviews = number === 6 ? h14BudgetReviews : [
+      number === 10 ? ["2002-03-11", 788, "当該会計の歳入・歳出"] : ["2002-03-12", 790, "当該会計の歳入・歳出"]
+    ];
+    const reviews = supplemental
+      ? [{ stage: "審査", date: "2002-03-07", label: "予算特別委員会で補正予算を審査・採決", url: minutesUrl(784) }]
+      : [
+        ...scopedReviews.map(([date, id, subject]) => ({
+          stage: "審査", date, label: `予算特別委員会で${subject}を審査`, url: minutesUrl(id)
+        })),
+        { stage: "審査", date: "2002-03-22", url: minutesUrl(798),
+          label: number === 9 ? "予算特別委員会で総括質疑後に修正案を起立少数で否決し、原案を起立多数で可決すべきものと決定" :
+            number === 6 ? "予算特別委員会で総括質疑後に起立多数で可決すべきものと決定" :
+              "予算特別委員会で総括質疑後に異議なしで可決すべきものと決定" }
+      ];
+    const method = [4, 6, 9].includes(number) ? "起立多数" : "異議なし";
+    civic.billDetails[`h14-1t:第${number}号議案`] = {
+      timeline: [
+        { stage: "上程", date: "2002-03-01", label: `本会議で第${number}号議案を上程`, url: minutesUrl(24) },
+        { stage: "委員会付託", date: "2002-03-01", label: "予算特別委員会を設置し審査を付託", url: minutesUrl(24) },
+        ...reviews,
+        { stage: "表決", date: supplemental ? "2002-03-11" : "2002-03-28",
+          label: `本会議で${method}により原案可決`, url: minutesUrl(supplemental ? 26 : 28) }
+      ]
+    };
+  }
+
+  // 第3回定例会の一般会計補正予算(第52号)は、歳出を所管の常任委員会が審査し、総務委員会が総合審査した。
+  // 住基ネット条例(第53号)は修正案が出て、9月24日・25日の審査のあと10月10日に採決した。
+  civic.billDetails["h14-3t:第53号議案"] = {
+    timeline: [
+      { stage: "上程", date: "2002-09-20", label: "本会議で第53号議案を上程", url: minutesUrl(38) },
+      { stage: "委員会付託", date: "2002-09-20", label: "総務委員会へ付託", url: minutesUrl(38) },
+      { stage: "審査", date: "2002-09-24", label: "総務委員会で審査", url: minutesUrl(1594) },
+      { stage: "審査", date: "2002-09-25", label: "総務委員会で審査を継続", url: minutesUrl(1596) },
+      { stage: "審査", date: "2002-10-10", url: minutesUrl(1598),
+        label: "総務委員会で共産党の修正案を賛成少数で否決し、附帯決議を付して原案を可決すべきものと決定" },
+      { stage: "表決", date: "2002-10-17", label: "本会議で異議なしにより原案可決", url: minutesUrl(42) }
+    ]
+  };
+
+  const h14SettlementReviews = [
+    ["2002-10-02", 1196, "歳入全般・議会費など"],
+    ["2002-10-03", 1198, "総務費"],
+    ["2002-10-04", 1200, "民生費"],
+    ["2002-10-07", 1202, "衛生費・産業経済費"],
+    ["2002-10-08", 1204, "土木費"],
+    ["2002-10-09", 1206, "教育費"]
+  ];
+  for (const [key, account] of [
+    ["1c3kt6l", "general"], ["b55wrr", "national-health"], ["t0miwp", "old-age-medical"],
+    ["hm24e7", "long-term-care"], ["8ilket", "land"]
+  ]) {
+    const land = account === "land";
+    const reviews = account === "general" ? h14SettlementReviews : [
+      land ? ["2002-10-03", 1198, "当該会計の歳入・歳出"] : ["2002-10-04", 1200, "当該会計の歳入・歳出"]
+    ];
+    civic.billDetails[`h14-3t:record-${key}`] = {
+      timeline: [
+        { stage: "上程", date: "2002-09-20", label: "本会議で5会計の決算を一括上程", url: minutesUrl(38) },
+        { stage: "委員会付託", date: "2002-09-20", label: "決算特別委員会を設置し審査を付託", url: minutesUrl(38) },
+        ...reviews.map(([date, id, subject]) => ({
+          stage: "審査", date, label: `決算特別委員会で${subject}を審査`, url: minutesUrl(id)
+        })),
+        { stage: "審査", date: "2002-10-11", url: minutesUrl(1208),
+          label: `決算特別委員会で総括質疑後に${land ? "全会一致" : "賛成多数"}で認定すべきものと決定` },
+        { stage: "表決", date: "2002-10-17", url: minutesUrl(42),
+          label: land ? "本会議で用地特別会計を異議なしにより認定" :
+            "本会議で一般・国民健康保険・老人保健医療・介護保険の4会計を一括採決し、起立多数により認定" }
+      ]
+    };
   }
 
   const h15BudgetReviews = [
@@ -1068,6 +1182,22 @@ window.SHINAGAWA_CIVIC_SOURCES = {
     ["h16-2t", "1ak18q9", "第63号議案を", "異議なし", "区長推薦のとおり賛成と決定"],
     ["h16-3t", "xs6b26", "第71号議案を", "起立多数", "原案に同意", ["2004-09-24", 98]],
     ["h16-3t", "b4hun4", "第72号議案を", "異議なし", "区長推薦のとおり賛成と決定"],
+    ["h14-1t", "第33号議案", "第33号議案を", "異議なし", "原案に同意"],
+    ["h14-1t", "議員提出第2号議案", "議員提出第2号議案を", "異議なし", "原案可決"],
+    ["h14-1r", "第34号議案", "第34号議案を", "異議なし", "原案のとおり承認", ["2002-05-31", 698]],
+    ["h14-1r", "議員提出第3号議案", "議員提出第3号議案を", "異議なし", "原案可決", ["2002-05-31", 698]],
+    ["h14-1r", "第35号議案", "第35号議案を", "異議なし", "原案に同意", ["2002-05-31", 698]],
+    ["h14-1r", "第36号議案", "第36号議案を", "異議なし", "原案に同意", ["2002-05-31", 698]],
+    ["h14-2t", "議員提出第4号議案", "議員提出第4号議案を", "起立多数", "原案可決", ["2002-06-28", 32]],
+    ["h14-2t", "議員提出第5号議案", "議員提出第5号議案を", "異議なし", "原案可決"],
+    ["h14-2t", "議員提出第6号議案", "議員提出第6号議案を", "異議なし", "原案可決"],
+    ["h14-3t", "第62号議案", "第62号議案を", "異議なし", "区長推薦のとおり賛成と決定"],
+    ["h14-3t", "議員提出第8号議案", "議員提出第8号議案を", "異議なし", "原案可決"],
+    ["h14-3t", "議員提出第9号議案", "議員提出第9号議案を", "異議なし", "原案可決"],
+    ["h14-3t", "議員提出第10号議案", "議員提出第10号議案を", "異議なし", "原案可決"],
+    ["h14-3t", "議員提出第11号議案", "議員提出第11号議案を", "異議なし", "原案可決"],
+    ["h14-3t", "議員提出第12号議案", "議員提出第12号議案を", "異議なし", "原案可決"],
+    ["h14-3t", "議員提出第13号議案", "議員提出第13号議案を", "異議なし", "原案可決"],
     ["h17-1t", "1sg1b7e", "第30号議案を", "起立多数", "原案に同意"],
     ["h17-2t", "d69ixy", "第51号議案を", "起立多数", "原案に同意"],
     ["h17-3t", "3g6fad", "第76号議案を", "異議なし", "区長推薦のとおり賛成と決定"],
@@ -1086,7 +1216,7 @@ window.SHINAGAWA_CIVIC_SOURCES = {
   ]) {
     const [date, documentId] = earlyVote || historicalSessions[meeting].voted;
     const url = minutesUrl(documentId);
-    civic.billDetails[`${meeting}:record-${key}`] = {
+    civic.billDetails[historicalBillId(meeting, key)] = {
       referral: "本会議で直ちに採決",
       timeline: [
         { stage: "上程", date, label: `本会議で${item}上程`, url },
@@ -1430,13 +1560,15 @@ window.SHINAGAWA_CIVIC_SOURCES = {
   for (const [meeting, key, number, committee, reviewId] of [
     ["h15-1t", "1cnpzgm", 1, "総務委員会", 1610],
     ["h15-1t", "nws65h", 2, "厚生委員会", 3042],
+    ["h14-1t", "議員提出第1号議案", 1, "厚生委員会", 3010],
+    ["h14-3t", "議員提出第7号議案", 7, "厚生委員会", 3030],
     ["h19-3t", "98lmnr", 7, "区民委員会", 2496],
     ["h19-4t", "1j0di6f", 17, "厚生委員会", 3188],
     ["h23-1t", "um98ee", 1, "厚生委員会", 3290],
     ["h23-4t", "17niviu", 5, "建設委員会", 4024]
   ]) {
     const { introduced: [date, introId], reviewed, voted: [voteDate, voteId] } = historicalSessions[meeting];
-    civic.billDetails[`${meeting}:record-${key}`] = {
+    civic.billDetails[historicalBillId(meeting, key)] = {
       timeline: [
         { stage: "上程", date, label: `本会議で議員提出第${number}号議案を上程`, url: minutesUrl(introId) },
         { stage: "委員会付託", date, label: `${committee}へ付託`, url: minutesUrl(introId) },
@@ -1507,6 +1639,7 @@ window.SHINAGAWA_CIVIC_SOURCES = {
   for (const [meeting, key, number, committees, overallDate, overallId, method, earlyVote] of [
     ["h15-2t", "wm1y27", 29, [["建設", 3754]], "2003-07-01", 1620, "異議なし"],
     ["h16-3t", "20mnby", 64, [["区民", 2404], ["厚生", 3090], ["文教", 4516]], "2004-09-28", 1666, "異議なし"],
+    ["h14-3t", "第52号議案", 52, [["区民", 2340], ["厚生", 3030], ["文教", 4450]], "2002-09-25", 1596, "異議なし"],
     ["h17-3t", "10ww0gd", 52, [["厚生", 3122], ["文教", 4548]], "2005-09-27", 1698, "異議なし"],
     ["h17-3t", "1oibqvp", 53, [["厚生", 3122]], "2005-09-27", 1698, "起立多数"],
     ["h18-3t", "1peiopm", 63, [["区民", 2468], ["厚生", 3156], ["建設", 3860], ["文教", 4582]], "2006-09-26", 1732, "起立多数"],
@@ -1538,7 +1671,7 @@ window.SHINAGAWA_CIVIC_SOURCES = {
   ]) {
     const { introduced: [date, introId], reviewed, voted } = historicalSessions[meeting];
     const [voteDate, voteId] = earlyVote || voted;
-    civic.billDetails[`${meeting}:record-${key}`] = {
+    civic.billDetails[historicalBillId(meeting, key)] = {
       timeline: [
         { stage: "上程", date, label: `本会議で第${number}号議案を上程`, url: minutesUrl(introId) },
         { stage: "委員会付託", date, label: "所管の常任委員会・総務委員会へ付託", url: minutesUrl(introId) },
