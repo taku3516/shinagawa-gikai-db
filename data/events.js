@@ -1,6 +1,6 @@
 // 自動生成ファイル。scripts/collect_events.py で更新する。
 window.SHINAGAWA_EVENTS = {
-  "generatedAt": "2026-12-05T14:40:44.438977Z",
+  "generatedAt": "2026-12-05T23:27:16.995060Z",
   "events": [
     {
       "id": "8c8e2e66944f32bfab29",
@@ -1721,6 +1721,29 @@ window.SHINAGAWA_EVENTS = {
       "endDate": "2026-10-14"
     },
     {
+      "id": "0fdf4a53173e91f6b621",
+      "title": "大井町イルミネーション 2026",
+      "summary": "2026年10月31日(土)~2027年1月11日(月・祝) 17:00~23:00 開催場所 大井町駅前中央通り 交通アクセス JR・りんかい線・東急大井町線 大井町駅 徒歩1分 マップ イベントカレンダー一覧に戻る 周辺スポット スポット そば道 OIMACHI TRACKS店 2026年9月9日 北海道産そば粉",
+      "url": "https://shinagawa-kanko.or.jp/event/ooiillumi2026/",
+      "sourceId": "kanko",
+      "source": "しながわ観光協会",
+      "category": "文化・観光・スポーツ",
+      "dates": [
+        "2026-09-09",
+        "2026-10-31",
+        "2027-01-11"
+      ],
+      "startTime": "17:00",
+      "endTime": "23:00",
+      "timeText": "2026年10月31日(土)~2027年1月11日(月・祝) 17:00~23:00 開催場所 大井町駅前中央通り 交通アクセス JR・りんかい線・東急大井町線",
+      "place": "",
+      "application": "",
+      "deadline": "",
+      "confidence": "published",
+      "startDate": "2026-09-09",
+      "endDate": "2027-01-11"
+    },
+    {
       "id": "204c4123b9566b851ade",
       "title": "難病療養支援教室のご案内（大井保健センター）",
       "summary": "各保健センターにて、難病で在宅療養をされている方向けにリハビリ教室や音楽療法、交流会を開催しております。リハビリ教室ではパーキンソン病や脊髄小脳変性症などの神経難病の患者さんとそのご家族が参加できます。音楽療法やつどいでは難病患者さんやそのご家族が参加できます。療養生活における情報交換や悩みなどを話し合い、生きがいや楽しみを見つける場として開催しています。お気軽にご参加ください。事業内容やお申し込みなどについては、各保健センターへお問い合わせください。",
@@ -3260,28 +3283,6 @@ window.SHINAGAWA_EVENTS = {
       "endDate": "2026-10-31"
     },
     {
-      "id": "0fdf4a53173e91f6b621",
-      "title": "大井町イルミネーション 2026",
-      "summary": "2026年10月31日(土)~2027年1月11日(月・祝) 17:00~23:00 開催場所 大井町駅前中央通り 交通アクセス JR・りんかい線・東急大井町線 大井町駅 徒歩1分 マップ イベントカレンダー一覧に戻る 周辺スポット スポット 西品川温泉 宮城湯 2018年3月18日 露天風呂から新幹線が見える天然温",
-      "url": "https://shinagawa-kanko.or.jp/event/ooiillumi2026/",
-      "sourceId": "kanko",
-      "source": "しながわ観光協会",
-      "category": "文化・観光・スポーツ",
-      "dates": [
-        "2026-10-31",
-        "2027-01-11"
-      ],
-      "startTime": "17:00",
-      "endTime": "23:00",
-      "timeText": "2026年10月31日(土)~2027年1月11日(月・祝) 17:00~23:00 開催場所 大井町駅前中央通り 交通アクセス JR・りんかい線・東急大井町線",
-      "place": "",
-      "application": "",
-      "deadline": "",
-      "confidence": "published",
-      "startDate": "2026-10-31",
-      "endDate": "2027-01-11"
-    },
-    {
       "id": "39d7a5ef70e419ed4e36",
       "title": "大井競馬場再整備で最後の「東京メガイルミ」 近隣在住、在勤学者に特典も",
       "summary": "イルミネーションイベント「東京メガイルミ2026-2027」が10月31日、東京シティ競馬（大井競馬場、品川区勝島2）で始まった。 #品川経済新聞",
@@ -4015,7 +4016,7 @@ window.SHINAGAWA_EVENTS = {
     {
       "id": "7fa1c23a6e1845a37603",
       "title": "第8回 品川国際映画祭 2026",
-      "summary": "2026年11月9日(月)~14日(土) 開催場所 品川インターシティ 東京都港区港南2-15-2 交通アクセス JR 品川駅 港南口 徒歩5分 料金 入場無料 URL マップ イベントカレンダー一覧に戻る 周辺スポット スポット 翡翠原石館 201",
+      "summary": "2026年11月9日(月)~14日(土) 開催場所 品川インターシティ 東京都港区港南2-15-2 交通アクセス JR 品川駅 港南口 徒歩5分 料金 入場無料 URL マップ イベントカレンダー一覧に戻る 周辺スポット スポット nanairo b",
       "url": "https://shinagawa-kanko.or.jp/event/international-cinema-fes2026/",
       "sourceId": "kanko",
       "source": "しながわ観光協会",
@@ -4163,7 +4164,7 @@ window.SHINAGAWA_EVENTS = {
     {
       "id": "02cb779466e040ca1e46",
       "title": "【終了】立会川龍馬通り繁栄会「龍馬祭」",
-      "summary": "2026年11月14日(土) 11:00~16:00 開催場所 立会川駅周辺 交通アクセス 京急線 立会川駅 徒歩1分 URL マップ イベントカレンダー一覧に戻る 周辺スポット スポット ヤマキいとう 2018年3月9日 坂本龍馬ゆかり",
+      "summary": "2026年11月14日(土) 11:00~16:00 開催場所 立会川駅周辺 交通アクセス 京急線 立会川駅 徒歩1分 URL マップ イベントカレンダー一覧に戻る 周辺スポット スポット そば会席 立会川 吉田家 2018年3月9日 旧",
       "url": "https://shinagawa-kanko.or.jp/event/ryoumasai2026/",
       "sourceId": "kanko",
       "source": "しながわ観光協会",
@@ -4891,7 +4892,7 @@ window.SHINAGAWA_EVENTS = {
     {
       "id": "3bdf0afa6cf4dad8469c",
       "title": "【終了】小山八幡神社 「新嘗祭」・「ご飯に合うおかずフェス」",
-      "summary": "2026年11月22日(日) 開催場所 小山八幡神社 東京都品川区荏原7-5-14 交通アクセス 東急目黒線 西小山駅 徒歩7分 URL 備考 ※状況により内容が変更される場合があります。 マップ イベントカレンダー一覧に戻る 周辺スポット スポット I LAUGH",
+      "summary": "2026年11月22日(日) 開催場所 小山八幡神社 東京都品川区荏原7-5-14 交通アクセス 東急目黒線 西小山駅 徒歩7分 URL 備考 ※状況により内容が変更される場合があります。 マップ イベントカレンダー一覧に戻る 周辺スポット スポット 三谷八幡神社",
       "url": "https://shinagawa-kanko.or.jp/event/koyama-niname2026/",
       "sourceId": "kanko",
       "source": "しながわ観光協会",
@@ -5211,7 +5212,7 @@ window.SHINAGAWA_EVENTS = {
     {
       "id": "01f012ce60bdd775f861",
       "title": "【終了】第10回 大井蔵王権現神社「ごんげん市」",
-      "summary": "2026年11月29日(日) 12:00~18:00 開催場所 大井蔵王権現神社前 東京都品川区大井1-14-8 交通アクセス JR・東急大井町線・りんかい線 大井町駅西口 徒歩5分 マップ イベントカレンダー一覧に戻る 周辺スポット スポット 大衆酒場 こいさご 大井町本店 2024年7月12日 昼飲み・夜飲み、ひ",
+      "summary": "2026年11月29日(日) 12:00~18:00 開催場所 大井蔵王権現神社前 東京都品川区大井1-14-8 交通アクセス JR・東急大井町線・りんかい線 大井町駅西口 徒歩5分 マップ イベントカレンダー一覧に戻る 周辺スポット スポット The TAILOR YARD MAIN DINING 2026年9月9",
       "url": "https://shinagawa-kanko.or.jp/event/gongenichi10/",
       "sourceId": "kanko",
       "source": "しながわ観光協会",
@@ -5580,31 +5581,24 @@ window.SHINAGAWA_EVENTS = {
       "endDate": "2026-12-05"
     },
     {
-      "id": "18f5630fc4a768c65b6f",
+      "id": "44c8f10afc6f07341643",
       "title": "info＆cafe SQUARE「ボードゲームで学ぶ」",
-      "summary": "2026年12月5日(土)13:00~15:00の間、出入り自由 開催場所 info&cafe SQUARE(インフォアンドカフェスクエア) 東京都品川区荏原4-5-28 スクエア荏原1F 交通アクセス 東急目黒線 武蔵小山駅・東急池上線 戸越銀座駅、荏原中延駅 徒歩10分 都営浅草線 戸越駅 徒歩12分 料金 無料",
-      "url": "https://shinagawa-kanko.or.jp/event/infows20261205/",
-      "sourceId": "kanko",
+      "summary": "2026年12月5日（土）、スクエア荏原1階 info＆cafe SQUARE（インフォアンドカフェスクエア）にて「ボードゲームで学ぶ」が開催されます。 世界のボードゲームの中から厳選した、誰でもできるボードゲームが10種類以上！無料で体験できます。",
+      "url": "https://shinagawa-kanko.or.jp/event/infows20261205",
+      "sourceId": "news",
       "source": "しながわ観光協会",
-      "category": "文化・観光・スポーツ",
+      "category": "地域イベント",
       "dates": [
         "2026-12-05"
       ],
-      "startTime": "13:00",
-      "endTime": "15:00",
-      "timeText": "2026年12月5日(土)13:00~15:00の間、出入り自由 開催場所 info&cafe SQUARE(インフォアンドカフェスクエア) 東京都品川区荏原4",
-      "place": "",
+      "startTime": "",
+      "endTime": "",
+      "timeText": "",
+      "place": "荏原 スクエア荏原",
       "application": "",
       "deadline": "",
-      "confidence": "published",
-      "alsoSeenIn": [
-        {
-          "sourceId": "news",
-          "source": "しながわ観光協会",
-          "url": "https://shinagawa-kanko.or.jp/event/infows20261205",
-          "title": "info＆cafe SQUARE「ボードゲームで学ぶ」"
-        }
-      ],
+      "confidence": "estimated",
+      "newsId": "021cc0eaa68e69953e70",
       "startDate": "2026-12-05",
       "endDate": "2026-12-05"
     },
@@ -6275,6 +6269,28 @@ window.SHINAGAWA_EVENTS = {
       ],
       "startDate": "2026-12-12",
       "endDate": "2026-12-14"
+    },
+    {
+      "id": "4c0f2513b7af4f7612c2",
+      "title": "【品川区】今季で見納めの「東京メガイルミ」で、焚き火やキッチンカーを楽しめる「Outdoor Xmas Week」が12/12～23に開かれます",
+      "summary": "大井競馬場の冬のイルミネーション「東京メガイルミ」で、2026年12月12日（土）から23日（水）まで、アウトドアとクリスマスを合わせたイベント「Outdoor Xmas Week」が開かれます。キャンプ・アウトドアWE […]",
+      "url": "https://shinagawa.goguynet.jp/2026/12/05/megairumi-outdoor-xmas",
+      "sourceId": "news",
+      "source": "号外NET 品川区",
+      "category": "地域イベント",
+      "dates": [
+        "2026-12-12"
+      ],
+      "startTime": "",
+      "endTime": "",
+      "timeText": "",
+      "place": "大井 大井競馬場",
+      "application": "",
+      "deadline": "",
+      "confidence": "estimated",
+      "newsId": "5f2a3be7a9bc9a81c03c",
+      "startDate": "2026-12-12",
+      "endDate": "2026-12-12"
     },
     {
       "id": "456233b6d9487308bfb6",
@@ -7551,14 +7567,14 @@ window.SHINAGAWA_EVENTS = {
       "sourceId": "kanko",
       "source": "しながわ観光協会",
       "status": "ok",
-      "accepted": 35,
+      "accepted": 34,
       "scanned": 39
     },
     {
       "sourceId": "news",
       "source": "区のニュース",
       "status": "ok",
-      "accepted": 99
+      "accepted": 100
     }
   ]
 };
