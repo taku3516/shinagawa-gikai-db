@@ -1,6 +1,6 @@
 // 自動生成ファイル。scripts/collect_events.py で更新する。
 window.SHINAGAWA_EVENTS = {
-  "generatedAt": "2026-12-05T00:08:57.915972Z",
+  "generatedAt": "2026-12-05T14:40:44.438977Z",
   "events": [
     {
       "id": "8c8e2e66944f32bfab29",
@@ -2711,29 +2711,6 @@ window.SHINAGAWA_EVENTS = {
       "endDate": "2026-10-14"
     },
     {
-      "id": "4e355b5d006ba0784583",
-      "title": "とごしぎんざハロウィン2026",
-      "summary": "2026年10月25日（日）、「とごしぎんざハロウィン2026 」が開催されます。 お菓子の配布は、中学生以下のお子様が対象。10月15日（木）～10月25日（日）の期間中に「ほっとスポット戸越銀座」で参加用紙を入手しご参加ください（数に限り有り、無くなり次第終了）。詳しくは こちら",
-      "url": "https://shinagawa-kanko.or.jp/event/togoshihallo2026",
-      "sourceId": "news",
-      "source": "しながわ観光協会",
-      "category": "地域イベント",
-      "dates": [
-        "2026-10-15",
-        "2026-10-25"
-      ],
-      "startTime": "",
-      "endTime": "",
-      "timeText": "",
-      "place": "戸越",
-      "application": "",
-      "deadline": "",
-      "confidence": "estimated",
-      "newsId": "49352511603b6f5cdd3c",
-      "startDate": "2026-10-15",
-      "endDate": "2026-10-25"
-    },
-    {
       "id": "738594db6f21af4cffed",
       "title": "ユニバーサルスポーツフェスタ【10月17日(土曜日)開催】",
       "summary": "令和8年度第2回ユニバーサルスポーツフェスタを10月17日(土曜日)に開催いたします。広報しながわ10月1日号にも掲載しておりますので併せてご確認ください。",
@@ -2990,50 +2967,6 @@ window.SHINAGAWA_EVENTS = {
       "deadline": "2026-10-04",
       "periods": [],
       "confidence": "official",
-      "startDate": "2026-10-25",
-      "endDate": "2026-10-25"
-    },
-    {
-      "id": "a3017222dc9d4a05a090",
-      "title": "中延ハロウィンスタンプラリー 2026",
-      "summary": "2026年10月25日（日）、中延商店街「なかのぶスキップロード」にて「中延ハロウィンスタンプラリー」が開催されます。 商店街にちりばめられたネームスタンプを5個集めると、お菓子のつかみどりができます。混雑解消のため整理券を配布。イベントの詳細は 公式ホームページ よりご確認ください。",
-      "url": "https://shinagawa-kanko.or.jp/event/nakanobuhallo2026",
-      "sourceId": "news",
-      "source": "しながわ観光協会",
-      "category": "地域イベント",
-      "dates": [
-        "2026-10-25"
-      ],
-      "startTime": "",
-      "endTime": "",
-      "timeText": "",
-      "place": "中延",
-      "application": "",
-      "deadline": "",
-      "confidence": "estimated",
-      "newsId": "86a6fcaceab2cb381ff4",
-      "startDate": "2026-10-25",
-      "endDate": "2026-10-25"
-    },
-    {
-      "id": "e62c8278d30cbbaeabc5",
-      "title": "五反田 ハロウィンスタンプラリー 2026",
-      "summary": "2026年10月25日（日）五反田 目黒川沿いの一角で「五反田ハロウィンスタンプラリー」が開催されます。 お菓子やくじ引きなど、子どもから大人まで楽しめる地域イベント。お子様（15歳以下）には、お菓子の詰め合わせをプレゼント（先着600名様）",
-      "url": "https://shinagawa-kanko.or.jp/event/gotandahallow2026",
-      "sourceId": "news",
-      "source": "しながわ観光協会",
-      "category": "地域イベント",
-      "dates": [
-        "2026-10-25"
-      ],
-      "startTime": "",
-      "endTime": "",
-      "timeText": "",
-      "place": "",
-      "application": "",
-      "deadline": "",
-      "confidence": "estimated",
-      "newsId": "71ceedf3656586e42d03",
       "startDate": "2026-10-25",
       "endDate": "2026-10-25"
     },
@@ -3329,7 +3262,7 @@ window.SHINAGAWA_EVENTS = {
     {
       "id": "0fdf4a53173e91f6b621",
       "title": "大井町イルミネーション 2026",
-      "summary": "2026年10月31日(土)~2027年1月11日(月・祝) 17:00~23:00 開催場所 大井町駅前中央通り 交通アクセス JR・りんかい線・東急大井町線 大井町駅 徒歩1分 マップ イベントカレンダー一覧に戻る 周辺スポット スポット MITSUMATA COFFEE(ミツマタコーヒー) 2025年7月1日",
+      "summary": "2026年10月31日(土)~2027年1月11日(月・祝) 17:00~23:00 開催場所 大井町駅前中央通り 交通アクセス JR・りんかい線・東急大井町線 大井町駅 徒歩1分 マップ イベントカレンダー一覧に戻る 周辺スポット スポット 西品川温泉 宮城湯 2018年3月18日 露天風呂から新幹線が見える天然温",
       "url": "https://shinagawa-kanko.or.jp/event/ooiillumi2026/",
       "sourceId": "kanko",
       "source": "しながわ観光協会",
@@ -4082,7 +4015,7 @@ window.SHINAGAWA_EVENTS = {
     {
       "id": "7fa1c23a6e1845a37603",
       "title": "第8回 品川国際映画祭 2026",
-      "summary": "2026年11月9日(月)~14日(土) 開催場所 品川インターシティ 東京都港区港南2-15-2 交通アクセス JR 品川駅 港南口 徒歩5分 料金 入場無料 URL マップ イベントカレンダー一覧に戻る 周辺スポット スポット T.Y.HARBO",
+      "summary": "2026年11月9日(月)~14日(土) 開催場所 品川インターシティ 東京都港区港南2-15-2 交通アクセス JR 品川駅 港南口 徒歩5分 料金 入場無料 URL マップ イベントカレンダー一覧に戻る 周辺スポット スポット 翡翠原石館 201",
       "url": "https://shinagawa-kanko.or.jp/event/international-cinema-fes2026/",
       "sourceId": "kanko",
       "source": "しながわ観光協会",
@@ -4958,7 +4891,7 @@ window.SHINAGAWA_EVENTS = {
     {
       "id": "3bdf0afa6cf4dad8469c",
       "title": "【終了】小山八幡神社 「新嘗祭」・「ご飯に合うおかずフェス」",
-      "summary": "2026年11月22日(日) 開催場所 小山八幡神社 東京都品川区荏原7-5-14 交通アクセス 東急目黒線 西小山駅 徒歩7分 URL 備考 ※状況により内容が変更される場合があります。 マップ イベントカレンダー一覧に戻る 周辺スポット スポット 摩耶寺 201",
+      "summary": "2026年11月22日(日) 開催場所 小山八幡神社 東京都品川区荏原7-5-14 交通アクセス 東急目黒線 西小山駅 徒歩7分 URL 備考 ※状況により内容が変更される場合があります。 マップ イベントカレンダー一覧に戻る 周辺スポット スポット I LAUGH",
       "url": "https://shinagawa-kanko.or.jp/event/koyama-niname2026/",
       "sourceId": "kanko",
       "source": "しながわ観光協会",
@@ -5278,7 +5211,7 @@ window.SHINAGAWA_EVENTS = {
     {
       "id": "01f012ce60bdd775f861",
       "title": "【終了】第10回 大井蔵王権現神社「ごんげん市」",
-      "summary": "2026年11月29日(日) 12:00~18:00 開催場所 大井蔵王権現神社前 東京都品川区大井1-14-8 交通アクセス JR・東急大井町線・りんかい線 大井町駅西口 徒歩5分 マップ イベントカレンダー一覧に戻る 周辺スポット スポット 魚菜 由良(ゆら) 2号店 2024年7月12日 大井町 旬の食材を使用",
+      "summary": "2026年11月29日(日) 12:00~18:00 開催場所 大井蔵王権現神社前 東京都品川区大井1-14-8 交通アクセス JR・東急大井町線・りんかい線 大井町駅西口 徒歩5分 マップ イベントカレンダー一覧に戻る 周辺スポット スポット 大衆酒場 こいさご 大井町本店 2024年7月12日 昼飲み・夜飲み、ひ",
       "url": "https://shinagawa-kanko.or.jp/event/gongenichi10/",
       "sourceId": "kanko",
       "source": "しながわ観光協会",
@@ -7625,7 +7558,7 @@ window.SHINAGAWA_EVENTS = {
       "sourceId": "news",
       "source": "区のニュース",
       "status": "ok",
-      "accepted": 102
+      "accepted": 99
     }
   ]
 };
