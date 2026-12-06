@@ -252,7 +252,7 @@ test("2025年分の政治資金報告書は団体ごとに公式PDFと掲載元�
   load("data/seijishikin.js");
   const { organizations, sources } = context.window.SHINAGAWA_SEIJISHIKIN;
   const reports = organizations.flatMap(org => (org.reports || []).filter(report => report.year === "2025年分"));
-  assert.equal(organizations.length, 105);
+  assert.equal(organizations.length, 106);
   assert.equal(reports.length, 97);
   assert.equal(new Set(reports.map(report => report.url)).size, reports.length);
   const officialIndex = sources.latestTokyoReports.url + "/";
@@ -270,16 +270,20 @@ test("2025年分の政治資金報告書は団体ごとに公式PDFと掲載元�
   assert.equal(party.reports[1].year, "2024年分");
 });
 
-test("解散分と訂正公表の索引で確認した7団体に東京都の公式掲載元をひも付ける", () => {
+test("解散分と訂正公表の索引で確認した8団体に東京都の公式掲載元をひも付ける", () => {
   load("data/seijishikin.js");
   const { organizations, sources } = context.window.SHINAGAWA_SEIJISHIKIN;
   const matches = organizations.filter(org => org.reportIndex);
   assert.deepEqual(Array.from(matches, org => org.id), [
-    "party-02", "party-06", "party-08", "other-006", "other-010", "other-076", "other-080"
+    "party-02", "party-06", "party-08", "party-19", "other-006", "other-010", "other-076", "other-080"
   ]);
   for (const org of matches) {
     const { url, label } = org.reportIndex;
-    if (["party-06", "other-006"].includes(org.id)) {
+    if (org.id === "party-19") {
+      // 令和6年中に解散した団体。最後の報告は2024年分で、令和7年10月30日公表の解散分一覧に載る
+      assert.ok(url.startsWith("https://www.senkyo.metro.tokyo.lg.jp/organization/shuushihoukoku-syokan/seijishikin-kaisan20251030/"), org.id);
+      assert.match(label, /2024年分（解散分）/, org.id);
+    } else if (["party-06", "other-006"].includes(org.id)) {
       assert.ok(url.startsWith(sources.latestTokyoReports.url + "/"), org.id);
       assert.match(label, /2025年分（訂正あり）/, org.id);
     } else {
