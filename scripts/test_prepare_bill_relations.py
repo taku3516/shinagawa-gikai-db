@@ -35,6 +35,28 @@ class BillNumbersInTopicTest(unittest.TestCase):
     def test_請願の併記は議案にしない(self) -> None:
         self.assertEqual(relations.bill_numbers("令和８年請願第１号・第２号"), set())
 
+    def test_審査順の説明で言及されただけの番号は拾わない(self) -> None:
+        # 委員長の「審査順を変更します」という発言が、そのまま議題名になっている会議がある
+        self.assertEqual(relations.bill_numbers("第１０号議案からの審査でありますが、会議の運営上、順番を入れかえ、第２２号議案"),
+                         {("区長提出", 22)})
+        self.assertEqual(relations.bill_numbers(
+            "では、(1)の第５４号議案からの審査ではありますが、会議の運営上、順番を入れ替え、審査を行います。 まず、(6)第６６号議案 しながわ区民公園管理棟・売店改築工事請負契約"),
+            {("区長提出", 66)})
+        # 順番を入れ替えるとだけ言い、どの議案を審査したかが議題名に無ければ、結ばない
+        self.assertEqual(relations.bill_numbers("予定表では、(1)の第４２号議案からの審査でありますが、運営上、順番を入れ替えさせていただきます"), set())
+        self.assertEqual(relations.bill_numbers("議案審査の(7)の第７２号議案なのですが、先に(10)、第７５号議案を先にいたしますので、よろしくお願いいたします。"),
+                         {("区長提出", 75)})
+
+    def test_でありますがと断った議案は拾わない(self) -> None:
+        self.assertEqual(relations.bill_numbers(
+            "の順番では、(1)第３６号議案 職員の配偶者同行休業に関する条例でありますが、本日は、先に(3)第５０号議案 土地の取得"),
+            {("区長提出", 50)})
+
+    def test_順番を入れ替えて先に行う複数の議案を拾う(self) -> None:
+        self.assertEqual(relations.bill_numbers(
+            "６号議案からの審査ではありますが、会議の運営上、審査の順番を入れ替えまして、(3)第６５号議案および(4)第６６号議案を先に行います。 まず"),
+            {("区長提出", 65), ("区長提出", 66)})
+
     def test_議員提出は区長提出と区別する(self) -> None:
         self.assertEqual(relations.bill_numbers("議員提出第４号議案 意見書の提出について"), {("議員提出", 4)})
         self.assertEqual(relations.bill_numbers("第４号議案 条例の一部改正"), {("区長提出", 4)})
@@ -133,6 +155,12 @@ class GeneratedDataTest(unittest.TestCase):
     def test_令和8年の公告式条例議案は総務委員会の議題につながる(self) -> None:
         rows = self.data["bills"]["r08-1t:第10号議案"]["committees"]
         self.assertTrue(any(row["sessionId"] == "r08-20260224-5" for row in rows))
+
+    def test_審査順の説明に出てきただけの議案は結ばれない(self) -> None:
+        # 令和2年2月25日の議題1は「第10号議案からの審査でありますが…第22号議案」。実際の第10号の審査は議題2
+        rows = self.data["bills"]["r02-1t:第10号議案"]["committees"]
+        self.assertNotIn(("r02-20200225-5", "topic-01"), [(row["sessionId"], row["topicId"]) for row in rows])
+        self.assertIn(("r02-20200225-5", "topic-02"), [(row["sessionId"], row["topicId"]) for row in rows])
 
     def test_すべての関連の議題が実在し議題名に議案番号がある(self) -> None:
         sessions = {}

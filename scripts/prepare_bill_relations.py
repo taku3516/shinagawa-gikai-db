@@ -45,6 +45,13 @@ BASIS_SAME_TOPIC = "同じ議題で審査"
 # （「令和８年請願第１号・第２号」のような請願・陳情の並びは「議案」で終わらないので拾わない）
 BILL_RUN_RE = re.compile(r"((?:議員提出)?第\d{1,3}号(?:[・、](?:議員提出)?第\d{1,3}号)*)議案")
 BILL_TOKEN_RE = re.compile(r"(議員提出)?第(\d{1,3})号")
+# 委員長の「審査順を変更します」という発言が、そのまま議題名になっている会議がある。
+# そこに出てくる番号は、審査する議案ではなく、順番の説明で触れただけのもの。
+# ・「順番を入れ替え」までの部分に出てくる番号は、審査順の説明なので捨てる
+# ・「第10号議案からの審査」「第72号議案なのですが」のように、説明のために挙げた番号も捨てる
+ORDER_CHANGE_RE = re.compile(r"順(?:番|序)[^。]{0,12}?(?:入れ[替か]え|変更|変え)(?:さ?せて?いただき|て|、|ます)?")
+MENTION_ONLY_RE = re.compile(
+    r"(?:議員提出)?第\d{1,3}号議案(?:から(?:の)?審査|なのですが|[^。第]{0,40}?でありますが)")
 BILL_KEY = tuple[str, int]
 
 
@@ -56,7 +63,12 @@ def compact(value: str) -> str:
 def bill_numbers(topic_title: str) -> set[BILL_KEY]:
     """議題名に書かれた議案番号を（提出者の区分, 番号）の集合で返す。請願・陳情の番号は拾わない。"""
     found: set[BILL_KEY] = set()
-    for run in BILL_RUN_RE.finditer(compact(topic_title)):
+    text = compact(topic_title)
+    change = ORDER_CHANGE_RE.search(text)
+    if change:
+        text = text[change.end():]
+    text = MENTION_ONLY_RE.sub("", text)
+    for run in BILL_RUN_RE.finditer(text):
         tokens = list(BILL_TOKEN_RE.finditer(run.group(1)))
         # 前置きの無い番号は、並びの先頭と同じ提出者とみなす（「議員提出第１号・第２号議案」）
         default = "議員提出" if tokens[0].group(1) else "区長提出"
