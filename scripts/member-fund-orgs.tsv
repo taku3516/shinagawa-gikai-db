@@ -14,8 +14,8 @@ tokihiro_matsumoto	link	other-073	団体名「松本ときひろ後援会」が�
 satoshi_yanagisawa	link	other-079	団体名「やなぎさわ聡後援会」が議員名と一致
 saeko_niizuma	link	other-064	団体名「新妻佐江子後援会」が議員名と一致
 yumiko_yoshida	link	other-084	団体名「吉田ゆみことまちの未来をつくる会」に議員名が入る
-naoko_nishimura	review	-	「西村なおこ後援会」（other-065）の代表者が鈴木直子で、議員の姓と異なる
-yasuyuki_yamamoto	review	-	「品川の未来を考える会」（other-033）の代表者が山本康行。団体名に議員名がなく、かな表記との同定ができない
+naoko_nishimura	link	other-065	団体名「西村なおこ後援会」が議員名と一致（代表者は鈴木直子で姓が異なるが、利用者の確認により同一人物として紐付け）
+yasuyuki_yamamoto	link	other-033	代表者が山本康行（団体名に議員名はないが、利用者の確認により同一人物として紐付け）
 taisaku_ando	none	-	団体名簿に氏名が一致する団体なし
 chihiro_ishida	none	-	団体名簿に氏名が一致する団体なし
 kengo_kimura	none	-	団体名簿に氏名が一致する団体なし（「架け橋の会」の代表者は木村寛紀で、名が異なる）
