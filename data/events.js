@@ -1,6 +1,6 @@
 // 自動生成ファイル。scripts/collect_events.py で更新する。
 window.SHINAGAWA_EVENTS = {
-  "generatedAt": "2026-12-05T23:27:16.995060Z",
+  "generatedAt": "2026-12-06T14:40:15.218999Z",
   "events": [
     {
       "id": "8c8e2e66944f32bfab29",
@@ -1721,27 +1721,34 @@ window.SHINAGAWA_EVENTS = {
       "endDate": "2026-10-14"
     },
     {
-      "id": "0fdf4a53173e91f6b621",
-      "title": "大井町イルミネーション 2026",
-      "summary": "2026年10月31日(土)~2027年1月11日(月・祝) 17:00~23:00 開催場所 大井町駅前中央通り 交通アクセス JR・りんかい線・東急大井町線 大井町駅 徒歩1分 マップ イベントカレンダー一覧に戻る 周辺スポット スポット そば道 OIMACHI TRACKS店 2026年9月9日 北海道産そば粉",
-      "url": "https://shinagawa-kanko.or.jp/event/ooiillumi2026/",
+      "id": "01f012ce60bdd775f861",
+      "title": "【終了】第10回 大井蔵王権現神社「ごんげん市」",
+      "summary": "2026年11月29日(日) 12:00~18:00 開催場所 大井蔵王権現神社前 東京都品川区大井1-14-8 交通アクセス JR・東急大井町線・りんかい線 大井町駅西口 徒歩5分 マップ イベントカレンダー一覧に戻る 周辺スポット スポット おにぎり戸越屋 OIMACHI TRACKS店 2026年9月9日 40",
+      "url": "https://shinagawa-kanko.or.jp/event/gongenichi10/",
       "sourceId": "kanko",
       "source": "しながわ観光協会",
       "category": "文化・観光・スポーツ",
       "dates": [
         "2026-09-09",
-        "2026-10-31",
-        "2027-01-11"
+        "2026-11-29"
       ],
-      "startTime": "17:00",
-      "endTime": "23:00",
-      "timeText": "2026年10月31日(土)~2027年1月11日(月・祝) 17:00~23:00 開催場所 大井町駅前中央通り 交通アクセス JR・りんかい線・東急大井町線",
+      "startTime": "12:00",
+      "endTime": "18:00",
+      "timeText": "2026年11月29日(日) 12:00~18:00 開催場所 大井蔵王権現神社前 東京都品川区大井1-14-8 交通アクセス JR・東急大井町線・りんかい線 ",
       "place": "",
       "application": "",
       "deadline": "",
       "confidence": "published",
+      "alsoSeenIn": [
+        {
+          "sourceId": "news",
+          "source": "しながわ観光協会",
+          "url": "https://shinagawa-kanko.or.jp/event/gongenichi10",
+          "title": "【終了】第10回 大井蔵王権現神社「ごんげん市」"
+        }
+      ],
       "startDate": "2026-09-09",
-      "endDate": "2027-01-11"
+      "endDate": "2026-11-29"
     },
     {
       "id": "204c4123b9566b851ade",
@@ -3283,6 +3290,28 @@ window.SHINAGAWA_EVENTS = {
       "endDate": "2026-10-31"
     },
     {
+      "id": "0fdf4a53173e91f6b621",
+      "title": "大井町イルミネーション 2026",
+      "summary": "2026年10月31日(土)~2027年1月11日(月・祝) 17:00~23:00 開催場所 大井町駅前中央通り 交通アクセス JR・りんかい線・東急大井町線 大井町駅 徒歩1分 マップ イベントカレンダー一覧に戻る 周辺スポット スポット GROVE Cafe&Green 2022年5月25日 住宅街に佇む人気カ",
+      "url": "https://shinagawa-kanko.or.jp/event/ooiillumi2026/",
+      "sourceId": "kanko",
+      "source": "しながわ観光協会",
+      "category": "文化・観光・スポーツ",
+      "dates": [
+        "2026-10-31",
+        "2027-01-11"
+      ],
+      "startTime": "17:00",
+      "endTime": "23:00",
+      "timeText": "2026年10月31日(土)~2027年1月11日(月・祝) 17:00~23:00 開催場所 大井町駅前中央通り 交通アクセス JR・りんかい線・東急大井町線",
+      "place": "",
+      "application": "",
+      "deadline": "",
+      "confidence": "published",
+      "startDate": "2026-10-31",
+      "endDate": "2027-01-11"
+    },
+    {
       "id": "39d7a5ef70e419ed4e36",
       "title": "大井競馬場再整備で最後の「東京メガイルミ」 近隣在住、在勤学者に特典も",
       "summary": "イルミネーションイベント「東京メガイルミ2026-2027」が10月31日、東京シティ競馬（大井競馬場、品川区勝島2）で始まった。 #品川経済新聞",
@@ -4016,7 +4045,7 @@ window.SHINAGAWA_EVENTS = {
     {
       "id": "7fa1c23a6e1845a37603",
       "title": "第8回 品川国際映画祭 2026",
-      "summary": "2026年11月9日(月)~14日(土) 開催場所 品川インターシティ 東京都港区港南2-15-2 交通アクセス JR 品川駅 港南口 徒歩5分 料金 入場無料 URL マップ イベントカレンダー一覧に戻る 周辺スポット スポット nanairo b",
+      "summary": "2026年11月9日(月)~14日(土) 開催場所 品川インターシティ 東京都港区港南2-15-2 交通アクセス JR 品川駅 港南口 徒歩5分 料金 入場無料 URL マップ イベントカレンダー一覧に戻る 周辺スポット スポット SKY ART J",
       "url": "https://shinagawa-kanko.or.jp/event/international-cinema-fes2026/",
       "sourceId": "kanko",
       "source": "しながわ観光協会",
@@ -4164,7 +4193,7 @@ window.SHINAGAWA_EVENTS = {
     {
       "id": "02cb779466e040ca1e46",
       "title": "【終了】立会川龍馬通り繁栄会「龍馬祭」",
-      "summary": "2026年11月14日(土) 11:00~16:00 開催場所 立会川駅周辺 交通アクセス 京急線 立会川駅 徒歩1分 URL マップ イベントカレンダー一覧に戻る 周辺スポット スポット そば会席 立会川 吉田家 2018年3月9日 旧",
+      "summary": "2026年11月14日(土) 11:00~16:00 開催場所 立会川駅周辺 交通アクセス 京急線 立会川駅 徒歩1分 URL マップ イベントカレンダー一覧に戻る 周辺スポット スポット 鈴ヶ森刑場跡・題目供養塔 2018年3月9日 八",
       "url": "https://shinagawa-kanko.or.jp/event/ryoumasai2026/",
       "sourceId": "kanko",
       "source": "しながわ観光協会",
@@ -4892,7 +4921,7 @@ window.SHINAGAWA_EVENTS = {
     {
       "id": "3bdf0afa6cf4dad8469c",
       "title": "【終了】小山八幡神社 「新嘗祭」・「ご飯に合うおかずフェス」",
-      "summary": "2026年11月22日(日) 開催場所 小山八幡神社 東京都品川区荏原7-5-14 交通アクセス 東急目黒線 西小山駅 徒歩7分 URL 備考 ※状況により内容が変更される場合があります。 マップ イベントカレンダー一覧に戻る 周辺スポット スポット 三谷八幡神社",
+      "summary": "2026年11月22日(日) 開催場所 小山八幡神社 東京都品川区荏原7-5-14 交通アクセス 東急目黒線 西小山駅 徒歩7分 URL 備考 ※状況により内容が変更される場合があります。 マップ イベントカレンダー一覧に戻る 周辺スポット スポット S/S/A/W",
       "url": "https://shinagawa-kanko.or.jp/event/koyama-niname2026/",
       "sourceId": "kanko",
       "source": "しながわ観光協会",
@@ -5206,35 +5235,6 @@ window.SHINAGAWA_EVENTS = {
       "deadline": "",
       "confidence": "estimated",
       "newsId": "b664dde9f1863dda018c",
-      "startDate": "2026-11-29",
-      "endDate": "2026-11-29"
-    },
-    {
-      "id": "01f012ce60bdd775f861",
-      "title": "【終了】第10回 大井蔵王権現神社「ごんげん市」",
-      "summary": "2026年11月29日(日) 12:00~18:00 開催場所 大井蔵王権現神社前 東京都品川区大井1-14-8 交通アクセス JR・東急大井町線・りんかい線 大井町駅西口 徒歩5分 マップ イベントカレンダー一覧に戻る 周辺スポット スポット The TAILOR YARD MAIN DINING 2026年9月9",
-      "url": "https://shinagawa-kanko.or.jp/event/gongenichi10/",
-      "sourceId": "kanko",
-      "source": "しながわ観光協会",
-      "category": "文化・観光・スポーツ",
-      "dates": [
-        "2026-11-29"
-      ],
-      "startTime": "12:00",
-      "endTime": "18:00",
-      "timeText": "2026年11月29日(日) 12:00~18:00 開催場所 大井蔵王権現神社前 東京都品川区大井1-14-8 交通アクセス JR・東急大井町線・りんかい線 ",
-      "place": "",
-      "application": "",
-      "deadline": "",
-      "confidence": "published",
-      "alsoSeenIn": [
-        {
-          "sourceId": "news",
-          "source": "しながわ観光協会",
-          "url": "https://shinagawa-kanko.or.jp/event/gongenichi10",
-          "title": "【終了】第10回 大井蔵王権現神社「ごんげん市」"
-        }
-      ],
       "startDate": "2026-11-29",
       "endDate": "2026-11-29"
     },
@@ -5691,28 +5691,6 @@ window.SHINAGAWA_EVENTS = {
       "endDate": "2026-12-06"
     },
     {
-      "id": "fbda3deef1f7a4a53d1e",
-      "title": "エシカルカフェ第5回「アップサイクルレザークラフトワークショップ」",
-      "summary": "本来なら捨てられてしまう端材レザーを活かして、ステキなデザインのアクセサリーや小物へとアップサイクルしてみませんか。大人可愛いレザークラフト体験を通じて、不要になったものを工夫してアップサイクルするヒントが見つかります。イベント当日に、アクセサリーケース・レザーピアス 2色セット（※イヤリングに変更可）・名刺入れから、お一つお選びいただけます。各アイテムの希望数が準備数を上回った場合には、くじに決定いたします。くじに外れた方は、その時点で残っているアイテムから選択していただ…",
-      "url": "https://www.city.shinagawa.tokyo.jp/kurashi/sumai/1003539/1011826.html",
-      "sourceId": "city-calendar",
-      "source": "品川区 イベントカレンダー",
-      "category": "くらし",
-      "dates": [
-        "2026-12-06"
-      ],
-      "startTime": "13:00",
-      "endTime": "15:30",
-      "timeText": "午後1時00分から午後3時30分まで",
-      "place": "エコルとごし 多目的ルーム（東京都品川区豊町2-1-30）",
-      "application": "必要",
-      "deadline": "2026-11-25",
-      "periods": [],
-      "confidence": "official",
-      "startDate": "2026-12-06",
-      "endDate": "2026-12-06"
-    },
-    {
       "id": "f6fd72d1df519e692ddf",
       "title": "下神明天祖神社「神明雅楽 霜月」",
       "summary": "2026年12月6日(日)18:00~ ※雨天時は社殿にて催行 開催場所 下神明天祖神社 境内 「榧前(かやさき)の庭」 品川区二葉1-3-24 交通アクセス 東急大井町線 下神明駅 徒歩5分 JR京浜東北線 大井町駅 徒歩15分 JR横須賀線 西大井駅 徒歩10分 料金 無料 電話番号 03-3783-2371 U",
@@ -6161,7 +6139,7 @@ window.SHINAGAWA_EVENTS = {
     {
       "id": "f6e7c4ec76ed44f091f5",
       "title": "五反田 TOC「徳の市」",
-      "summary": "2026年12月11日(金)、12日(土)、13日(日) 開催場所 五反田TOCビル 品川区西五反田7-22-17 交通アクセス JR・都営地下鉄・東急池上線 五反田駅 徒歩8分 東急目黒線 不動前駅 徒歩6分 東急池上線 大崎広小路駅 徒歩5分 URL 備考 ※期間中は",
+      "summary": "2026年12月11日(金)、12日(土)、13日(日) 各日10:00~17:00 ※店舗により営業時間が異なる場合があります。 開催場所 五反田TOCビル 品川区西五反田7-22-17 交通アクセス JR・都営地下鉄・東急池上線 五反田駅 徒歩8分 東急目黒線 不動前駅 徒歩6分 東急池上線 大崎広小路駅 徒歩5",
       "url": "https://shinagawa-kanko.or.jp/event/toctokunoichi202611/",
       "sourceId": "kanko",
       "source": "しながわ観光協会",
@@ -6169,9 +6147,9 @@ window.SHINAGAWA_EVENTS = {
       "dates": [
         "2026-12-11"
       ],
-      "startTime": "",
-      "endTime": "",
-      "timeText": "2026年12月11日(金)、12日(土)、13日(日) 開催場所 五反田TOCビル 品川区西五反田7-22-17 交通アクセス JR・都営地下鉄・東急池上線 ",
+      "startTime": "10:00",
+      "endTime": "17:00",
+      "timeText": "2026年12月11日(金)、12日(土)、13日(日) 各日10:00~17:00 ※店舗により営業時間が異なる場合があります。 開催場所 五反田TOCビル ",
       "place": "",
       "application": "",
       "deadline": "",
@@ -6206,6 +6184,27 @@ window.SHINAGAWA_EVENTS = {
       "deadline": "",
       "confidence": "estimated",
       "newsId": "8172b9e2f663be93ef83",
+      "startDate": "2026-12-11",
+      "endDate": "2026-12-11"
+    },
+    {
+      "id": "646c58c58b558ba1b836",
+      "title": "目黒街角 heart&art クリスマス 2026",
+      "summary": "2026年12月11日(金)、12(土)、13日(日) 11日(金)16:00〜21:00 12日(土)11:00〜20:00 13日(日)11:00〜19:00 開催場所 目黒 studio EASE 品川区西五反田3-1-2 交通アクセス JR 目黒駅西口 徒歩3分 料金 入場料:1,500円(中学生以下無料)",
+      "url": "https://shinagawa-kanko.or.jp/event/megurochristmas2026/",
+      "sourceId": "kanko",
+      "source": "しながわ観光協会",
+      "category": "文化・観光・スポーツ",
+      "dates": [
+        "2026-12-11"
+      ],
+      "startTime": "16:00",
+      "endTime": "",
+      "timeText": "2026年12月11日(金)、12(土)、13日(日) 11日(金)16:00〜21:00 12日(土)11:00〜20:00 13日(日)11:00〜19:0",
+      "place": "",
+      "application": "",
+      "deadline": "",
+      "confidence": "published",
       "startDate": "2026-12-11",
       "endDate": "2026-12-11"
     },
@@ -6610,6 +6609,28 @@ window.SHINAGAWA_EVENTS = {
       "confidence": "published",
       "startDate": "2026-12-19",
       "endDate": "2027-01-16"
+    },
+    {
+      "id": "bed5688d2d663e832889",
+      "title": "目黒MARC「THE SNOW CHRISTMAS 2026」（ザ・スノー・クリスマス）",
+      "summary": "2026年12月19日（土）、20日（日）、MEGURO MARCにて「「THE SNOW CHRISTMAS 2026」（ザ・スノー・クリスマス）が開催されます。 会場には、今年も雪を使った「Play Snow Park」が登場。雪だるまづくりなど、都心にいながら雪にふれる特別な体験を楽しめます。またクリスマスマーケットやキッチンカー、アートワークショップなど、クリスマスシーズンを楽しむイベントが盛りだくさんです。",
+      "url": "https://shinagawa-kanko.or.jp/event/megurochristmas2026-2",
+      "sourceId": "news",
+      "source": "しながわ観光協会",
+      "category": "地域イベント",
+      "dates": [
+        "2026-12-19"
+      ],
+      "startTime": "",
+      "endTime": "",
+      "timeText": "",
+      "place": "目黒",
+      "application": "",
+      "deadline": "",
+      "confidence": "estimated",
+      "newsId": "c030836ae6d0fa9bcb8d",
+      "startDate": "2026-12-19",
+      "endDate": "2026-12-19"
     },
     {
       "id": "1739c6e383dd17803bdb",
@@ -7554,7 +7575,7 @@ window.SHINAGAWA_EVENTS = {
       "sourceId": "city-calendar",
       "source": "品川区 イベントカレンダー",
       "status": "ok",
-      "accepted": 97
+      "accepted": 96
     },
     {
       "sourceId": "gikai-committee",
@@ -7567,14 +7588,14 @@ window.SHINAGAWA_EVENTS = {
       "sourceId": "kanko",
       "source": "しながわ観光協会",
       "status": "ok",
-      "accepted": 34,
+      "accepted": 35,
       "scanned": 39
     },
     {
       "sourceId": "news",
       "source": "区のニュース",
       "status": "ok",
-      "accepted": 100
+      "accepted": 101
     }
   ]
 };
