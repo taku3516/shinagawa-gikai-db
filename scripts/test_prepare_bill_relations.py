@@ -63,6 +63,11 @@ class BuildRelationsTest(unittest.TestCase):
         self.assertEqual(row["committee"], "総務委員会")
         self.assertEqual(row["basis"], relations.BASIS_TOPIC_NUMBER)
 
+    def test_recordKeyのある議案は画面と同じIDで結ぶ(self) -> None:
+        # 画面の billId() は既存URLを保つため recordKey を番号より優先する
+        bills = [{"meetingId": "r08-1t", "number": "第10号 議案", "recordKey": "record-abc", "title": "例"}]
+        self.assertEqual(list(relations.build_relations("r08", bills, self.SESSIONS, {})), ["r08-1t:record-abc"])
+
     def test_全文のある会議では最初の質疑の発言番号を持つ(self) -> None:
         # 全文掲載済みの会議は議題の見出しが画面に出ない。最初の質疑の発言へ飛べるようにする
         sessions = [{**self.SESSIONS[0], "hasFullText": True, "topics": [
@@ -119,15 +124,18 @@ class GeneratedDataTest(unittest.TestCase):
 
     def test_すべての関連の議題が実在し議題名に議案番号がある(self) -> None:
         sessions = {}
+        bills = {}
         for year_id in {key.split("-")[0] for key in self.data["bills"]}:
             for session in relations.load_committee_sessions(year_id):
                 sessions[session["id"]] = session
+            meta = next(item for item in relations.pp.load_site()["years"] if item["id"] == year_id)
+            for bill in relations.load_bills(meta):
+                bills[relations.bill_id(bill)] = bill
         for bill_id, entry in self.data["bills"].items():
             for row in entry["committees"]:
                 session = sessions[row["sessionId"]]
                 topic = next(item for item in session["topics"] if item["id"] == row["topicId"])
-                number = relations.bill_key({"number": bill_id.split(":", 1)[1]})
-                self.assertIn(number, relations.bill_numbers(topic["title"]), bill_id)
+                self.assertIn(relations.bill_key(bills[bill_id]), relations.bill_numbers(topic["title"]), bill_id)
                 self.assertEqual(row["topicTitle"], topic["title"])
                 if "voiceIndex" in row:
                     self.assertTrue(session.get("hasFullText"), bill_id)

@@ -67,9 +67,10 @@ def bill_key(bill: dict) -> Optional[BILL_KEY]:
 
 
 def bill_id(bill: dict) -> str:
-    """画面（civic-data.js の billId）と同じ議案ID。番号は NFKC にして空白を除く。"""
+    """画面（civic-data.js の billId）と同じ議案ID。既存URLを保つため recordKey を番号より優先する。
+    番号は NFKC にして空白を除く。"""
     number = re.sub(r"\s+", "", str(bill.get("number", "")).translate(pp.ZEN_DIGITS)).lower()
-    return f"{bill['meetingId']}:{number}"
+    return f"{bill['meetingId']}:{bill.get('recordKey') or number}"
 
 
 def build_relations(year_id: str, bills: list[dict], sessions: list[dict],
