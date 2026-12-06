@@ -23,6 +23,18 @@ class BillNumbersInTopicTest(unittest.TestCase):
         self.assertEqual(relations.bill_numbers(title),
                          {("区長提出", 100), ("区長提出", 102), ("区長提出", 103)})
 
+    def test_併記された議案番号をすべて読む(self) -> None:
+        # 「第１９号・第２１号議案」のように、末尾にだけ「議案」が付く併記形式がある
+        self.assertEqual(relations.bill_numbers("第１９号・第２１号議案、指定管理者の指定について"),
+                         {("区長提出", 19), ("区長提出", 21)})
+        self.assertEqual(relations.bill_numbers("第２２号、第２３号議案"),
+                         {("区長提出", 22), ("区長提出", 23)})
+        self.assertEqual(relations.bill_numbers("議員提出第１号・第２号議案"),
+                         {("議員提出", 1), ("議員提出", 2)})
+
+    def test_請願の併記は議案にしない(self) -> None:
+        self.assertEqual(relations.bill_numbers("令和８年請願第１号・第２号"), set())
+
     def test_議員提出は区長提出と区別する(self) -> None:
         self.assertEqual(relations.bill_numbers("議員提出第４号議案 意見書の提出について"), {("議員提出", 4)})
         self.assertEqual(relations.bill_numbers("第４号議案 条例の一部改正"), {("区長提出", 4)})

@@ -40,8 +40,11 @@ OUT_PATH = DATA / "bill-relations.js"
 BASIS_TOPIC_NUMBER = "委員会の議題名に議案番号あり"
 BASIS_SAME_TOPIC = "同じ議題で審査"
 
-# 議題名の中の議案番号。「議員提出第４号議案」と「第４号議案」は別の議案なので、前置きで区別する
-BILL_NUMBER_RE = re.compile(r"(議員提出)?第(\d{1,3})号議案")
+# 議題名の中の議案番号。「議員提出第４号議案」と「第４号議案」は別の議案なので、前置きで区別する。
+# 「第１９号・第２１号議案」のように、末尾にだけ「議案」が付く併記もある。末尾が「議案」で終わる並びだけを拾う
+# （「令和８年請願第１号・第２号」のような請願・陳情の並びは「議案」で終わらないので拾わない）
+BILL_RUN_RE = re.compile(r"((?:議員提出)?第\d{1,3}号(?:[・、](?:議員提出)?第\d{1,3}号)*)議案")
+BILL_TOKEN_RE = re.compile(r"(議員提出)?第(\d{1,3})号")
 BILL_KEY = tuple[str, int]
 
 
@@ -53,8 +56,12 @@ def compact(value: str) -> str:
 def bill_numbers(topic_title: str) -> set[BILL_KEY]:
     """議題名に書かれた議案番号を（提出者の区分, 番号）の集合で返す。請願・陳情の番号は拾わない。"""
     found: set[BILL_KEY] = set()
-    for match in BILL_NUMBER_RE.finditer(compact(topic_title)):
-        found.add(("議員提出" if match.group(1) else "区長提出", int(match.group(2))))
+    for run in BILL_RUN_RE.finditer(compact(topic_title)):
+        tokens = list(BILL_TOKEN_RE.finditer(run.group(1)))
+        # 前置きの無い番号は、並びの先頭と同じ提出者とみなす（「議員提出第１号・第２号議案」）
+        default = "議員提出" if tokens[0].group(1) else "区長提出"
+        for token in tokens:
+            found.add(("議員提出" if token.group(1) else default, int(token.group(2))))
     return found
 
 
