@@ -102,6 +102,87 @@
     return window[name];
   }
 
+  /** 事業名の照合キー。data/jigyo-relations.js の生成側（scripts/prepare_jigyo_relations.py の normalize_text）と同じ規則。
+   * @param {string} name @returns {string} */
+  function relationKey(name) {
+    return String(name || "").normalize("NFKC").replace(/\s+/g, "").toLowerCase();
+  }
+
+  /** 事業名に言及した質疑・請願（data/jigyo-relations.js）。読み込めなければ null を返し、欄ごと出さない。
+   * @returns {Promise<Object<string, {q?: Array, p?: Array}>|null>} */
+  async function relationData() {
+    try {
+      if (!window.SHINAGAWA_JIGYO_RELATIONS) await civic.loadScript("data/jigyo-relations.js");
+      return window.SHINAGAWA_JIGYO_RELATIONS?.names || null;
+    } catch (error) {
+      console.warn(error);
+      return null;
+    }
+  }
+
+  /** この事業の事業名に言及した質疑（発言・議題名）と、件名に事業名のある請願・陳情。
+   * @param {Object<string, {q?: Array, p?: Array}>|null} names @param {object} item
+   * @returns {{questions: Array, petitions: Array}} */
+  function relatedFor(names, item) {
+    const entry = names?.[relationKey(item.name)];
+    return { questions: entry?.q || [], petitions: entry?.p || [] };
+  }
+
+  /** 発言者の議員IDから氏名を引く表。名簿は、議員IDのある発言があるときだけ読む。
+   * @param {Array} questions @returns {Promise<Map<string, string>>} */
+  async function memberNames(questions) {
+    if (!questions.some(hit => hit[5])) return new Map();
+    try {
+      await Promise.all(["members", "former-members"].map(name => civic.loadScript("data/" + name + ".js")));
+    } catch (error) {
+      console.warn(error);
+      return new Map();
+    }
+    // 名簿の氏名には現在の役職（「大倉　たかひろ（副議長）」）が付く。質疑の当時の役職とは限らないので落とす
+    return new Map([...db.membersData.members, ...db.formerMembersData.members]
+      .map(member => [member.id, String(member.name).replace(/[（(][^）)]*[）)]\s*$/, "").replace(/\s+/g, " ").trim()]));
+  }
+
+  /** 会議録の発言（委員会 committee-<会議ID>-v0139、本会議 plenary-<会議ID>-v0008）へのリンク先。
+   * 発言番号が無い（全文が無い）会議は、会議そのものを開く。 @param {Array} hit @returns {string} */
+  function hitUrl(hit) {
+    const [kind, sessionId, voice] = hit;
+    return `kaigiroku.html#${kind === "p" ? "plenary" : "committee"}-${sessionId}${voice ? "-v" + String(voice).padStart(4, "0") : ""}`;
+  }
+
+  /** @param {string} iso 2025-02-01 @returns {string} 2025年2月1日 */
+  function dateText(iso) {
+    const [year, month, day] = String(iso).split("-").map(Number);
+    return `${year}年${month}月${day}日`;
+  }
+
+  /** 関連質疑の1件。 @param {Array} hit @param {Map<string, string>} members @returns {string} */
+  function hitRow(hit, members) {
+    const [kind, , , dateIso, speaker, memberId, venue] = hit;
+    const who = kind === "t" ? "議題名に事業名がある審査"
+      : memberId && members.has(memberId)
+        ? link(members.get(memberId), "giin-katsudo.html?" + new URLSearchParams({ id: memberId, year: "all" }))
+        : esc(speaker);
+    return `${esc(dateText(dateIso))} ${esc(venue)} ${who}（${link("会議録", hitUrl(hit))}）`;
+  }
+
+  /** 事業詳細の「この事業名に言及した質疑」「関連請願」。根拠のあるものだけを出し、無ければ欄ごと出さない。
+   * @param {{questions: Array, petitions: Array}} related @param {Map<string, string>} members @returns {string} */
+  function relatedHtml(related, members) {
+    const { questions, petitions } = related;
+    const visible = 20;
+    // 新しい質疑が上に来るよう逆順にする。多い事業は先頭20件だけ開いておく
+    const rows = [...questions].reverse().map(hit => hitRow(hit, members));
+    const questionSection = !rows.length ? "" : `<h3>この事業名に言及した質疑（${rows.length}件）</h3>
+        ${list(rows.slice(0, visible))}
+        ${rows.length > visible ? `<details><summary>残り${rows.length - visible}件を表示</summary>${list(rows.slice(visible))}</details>` : ""}
+        <p class="civic-note">議員の発言（本会議・委員会）に、この事業名がそのまま書かれているものを機械的に拾っています。この事業を主題にした質疑とは限らず、答弁や進行の発言は含めません。同じ評価年度に同名の事業がある場合や事業名が短い場合は、どの事業の話か決められないため結んでいません。</p>`;
+    const petitionSection = !petitions.length ? "" : `<h3>関連請願・陳情（${petitions.length}件）</h3>
+        ${list(petitions.map(row => link(`${row.numberLabel} ${row.title}`, "seigan.html#" + encodeURIComponent(row.id))))}
+        <p class="civic-note">件名にこの事業名が書かれている請願・陳情です。</p>`;
+    return questionSection + petitionSection;
+  }
+
   /** 評価年度のキー（r07）から実施年度の表記（令和6年度）。 @param {string} key @returns {string} */
   function fiscalLabel(key) {
     return `令和${Number(key.slice(1)) - 1}年度`;
@@ -198,19 +279,24 @@
     return Number.isFinite(value) ? value.toFixed(1) + "%" : missing;
   }
 
-  /** 一覧の1行に添える、議案とのつながり（根拠の条例の議案・手でつないだ記録）。 @param {object} sheets @param {object} item @returns {string} */
-  function billLinks(sheets, item) {
+  /** 一覧の1行に添える、議案・質疑・請願とのつながり（根拠の条例の議案・事業名に言及した質疑・手でつないだ記録）。
+   * @param {object} sheets @param {object} item @param {Object<string, {q?: Array, p?: Array}>|null} names @returns {string} */
+  function billLinks(sheets, item, names) {
     const count = ordinanceBillCount(sheets, item);
     const curated = curatedFor(item);
+    const related = relatedFor(names, item);
     const parts = [
       count ? `根拠の条例の議案 ${count}件` : "",
+      related.questions.length ? `質疑 ${related.questions.length}件` : "",
+      related.petitions.length ? `請願 ${related.petitions.length}件` : "",
       curated ? link(curated.name + "の記録", "jigyo.html?id=" + encodeURIComponent(curated.id)) : ""
     ].filter(Boolean);
     return parts.length ? `<p>${parts.join(" ／ ")}</p>` : "";
   }
 
-  /** 事業ごとの記録の一覧（評価シート全件。議案とつながる事業は行の中で示す）。 @param {HTMLElement} root @param {object} sheets @returns {void} */
-  function projectList(root, sheets) {
+  /** 事業ごとの記録の一覧（評価シート全件。議案・質疑・請願とつながる事業は行の中で示す）。
+   * @param {HTMLElement} root @param {object} sheets @param {Object<string, {q?: Array, p?: Array}>|null} names @returns {void} */
+  function projectList(root, sheets, names) {
     const years = sheetYears.map(([key, label]) => key === sheets.key
       ? `<strong aria-current="page">${esc(label)}</strong>` : link(label, "jigyo.html?year=" + key));
     const departments = [...new Set(sheets.projects.map(item => item.department))];
@@ -220,7 +306,8 @@
     root.innerHTML = `<p>品川区の${esc(sheets.evaluationYear)}事務事業評価で評価された、${esc(sheets.fiscalYear)}実施の${sheets.count}事業（小事業）を、事業ごとに見られます。
         予算現額・決算額・執行率・成果指標・最終評価は、区が公開している評価シート（PDF）から機械的に読み取った値です。各事業の評価シートの該当頁へのリンクを付けています。</p>
       <p class="civic-note">これは区の事務事業評価そのものではなく、その結果を事業ごとに引けるようにした当サイトの記録です。年度ごとの評価資料は${link("事務事業評価", "gyosei.html")}を見てください。</p>
-      <p>評価シートが根拠に挙げる条例を審議した議案とつながる事業には、行に件数を添えています。「議案とのつながり」で、つながる事業だけに絞り込めます。</p>
+      <p>評価シートが根拠に挙げる条例を審議した議案とつながる事業には、行に件数を添えています。「議案とのつながり」で、つながる事業だけに絞り込めます。
+        議員の質疑で事業名に言及された事業と、件名に事業名のある請願・陳情も、行に件数を添えています（「質疑・請願とのつながり」で絞り込めます）。</p>
       <h2>${esc(sheets.evaluationYear)}評価の全事業</h2>
       <nav aria-label="評価年度"><p>評価年度：${years.join(" ／ ")}</p></nav>
       <form class="civic-controls">${input("q", "事業名・目的", query.get("q") || "")}
@@ -228,6 +315,7 @@
         ${select("evaluation", "最終評価", [["", "すべて"], ...codes], query.get("evaluation") || "")}
         ${select("kaikei", "会計", [["", "すべて"], ...accounts], query.get("kaikei") || "")}
         ${select("bills", "議案とのつながり", [["", "すべて"], ["linked", "議案とつながる事業"]], query.get("bills") || "")}
+        ${names ? select("related", "質疑・請願とのつながり", [["", "すべて"], ["questions", "質疑で言及された事業"], ["petitions", "請願の件名にある事業"]], query.get("related") || "") : ""}
         ${select("sort", "並び順", [["sheet", "評価シートの順"], ["budget", "予算現額の多い順"], ["rate", "執行率の低い順"]], query.get("sort") || "sheet")}</form>
       <p role="status" data-count></p><div class="civic-results" data-results></div>
       <p><button type="button" data-more hidden>さらに表示</button></p>
@@ -240,7 +328,7 @@
     let rows = [];
     const draw = () => {
       results.innerHTML = rows.slice(0, shown).map(item => `<section class="civic-result-row">
-          <div><h3>${link(item.name, "jigyo.html?id=" + encodeURIComponent(item.id))}</h3><p>${esc(item.department)} ${esc(item.section)}</p>${billLinks(sheets, item)}</div>
+          <div><h3>${link(item.name, "jigyo.html?id=" + encodeURIComponent(item.id))}</h3><p>${esc(item.department)} ${esc(item.section)}</p>${billLinks(sheets, item, names)}</div>
           <p>予算現額 ${money(item.budgetYen)}<br>決算額 ${money(item.settledYen)}（執行率 ${rateText(item.rate)}）</p>
           <p class="civic-result-row__result">${esc(evaluationText(item.evaluation))}</p></section>`).join("");
       more.hidden = rows.length <= shown;
@@ -253,6 +341,7 @@
         (!settings.get("evaluation") || item.evaluation?.code === settings.get("evaluation")) &&
         (!settings.get("kaikei") || item.kaikei === settings.get("kaikei")) &&
         (!settings.get("bills") || ordinanceBillCount(sheets, item) > 0 || Boolean(curatedFor(item))) &&
+        (!settings.get("related") || relatedFor(names, item)[settings.get("related") === "petitions" ? "petitions" : "questions"].length > 0) &&
         matches([item.name, item.jigyo, item.purpose, item.overview, item.section], settings.get("q")));
       if (sort === "budget") rows = [...rows].sort((a, b) => (b.budgetYen ?? -1) - (a.budgetYen ?? -1));
       const before = rows.length;
@@ -268,8 +357,8 @@
     render();
   }
 
-  /** 評価シート1頁分（小事業）の記録。 @param {HTMLElement} root @param {object} sheets @param {object} item @param {{item: object, field: string}[]|null} comments @returns {void} */
-  function sheetProject(root, sheets, item, comments) {
+  /** 評価シート1頁分（小事業）の記録。 @param {HTMLElement} root @param {object} sheets @param {object} item @param {{item: object, field: string}[]|null} comments @param {string} relatedSection 事業名に言及した質疑・請願の欄 @returns {void} */
+  function sheetProject(root, sheets, item, comments, relatedSection) {
     // 意見募集とつながる事業は652件中20件ほど。該当のない頁に「見つかりません」を並べないよう、あるときだけ出す
     const commentSection = !comments?.length ? "" : `<h3>この事業が挙げる計画の意見募集</h3>
         ${list(comments.map(entry => `${link(entry.item.title, "kumin-no-koe.html?nendo=" + entry.item.fiscalYear + "#pc-" + entry.item.id)}（案件番号${esc(entry.item.id)}・評価シートの${esc(entry.field)}に記載）`))}
@@ -305,6 +394,7 @@
         ${terms([["評価結果", esc(evaluationText(evaluation))],
           // 令和5年度評価の様式には「今後の取組の方向性」の欄が無い
           ["今後の方向性", esc(evaluation?.direction || (evaluation ? "評価シートに記載欄なし" : ""))]])}
+        ${relatedSection}
         ${commentSection}
         <h3>出典</h3>${sources([item.source, { label: `${sheets.evaluationYear}事務事業評価結果（品川区）`, url: sheets.resultUrl }])}
         <p>${link(sheets.fiscalYear + "の区全体の予算・決算", fiscalPage(sheets.key))} ／ ${link(sheets.evaluationYear + "評価の全事業", "jigyo.html?year=" + sheets.key)} ／ ${link("年度別の事務事業評価", "gyosei.html")}</p>
@@ -318,8 +408,13 @@
     if (!project) {
       const sheets = await sheetData(id ? sheetYearOf(id) : sheetYearOf(query.get("year")));
       const sheet = id ? sheets.projects.find(item => item.id === id) : null;
-      if (sheet) return sheetProject(root, sheets, sheet, await commentsFor(sheet.id));
-      projectList(root, sheets);
+      const names = await relationData();
+      if (sheet) {
+        const related = relatedFor(names, sheet);
+        const members = await memberNames(related.questions);
+        return sheetProject(root, sheets, sheet, await commentsFor(sheet.id), relatedHtml(related, members));
+      }
+      projectList(root, sheets, names);
       if (id) root.insertAdjacentHTML("afterbegin", `<p role="alert">指定された事業は未収録です。</p>`);
       return;
     }
