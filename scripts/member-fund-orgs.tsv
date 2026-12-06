@@ -1,0 +1,27 @@
+# 現職議員と政治団体（data/seijishikin.js）の対応表。scripts/build_member_fund_reports.py が読む。
+# 列: 議員ID<TAB>状態<TAB>団体ID（カンマ区切り）<TAB>根拠・理由
+# 状態:
+#   link   … 団体名に議員の表記がそのまま入る後援会など、同一人物と確認できるもの。画面に出す
+#   review … 団体名簿に候補はあるが、同一人物と確認できていないもの。画面には出さず、理由だけ示す
+#   none   … 団体名簿に、氏名が一致する団体がないもの。画面には出さず、理由だけ示す
+# data/members.js の fundReports が既にある議員は書かない（二重に出さないため）。
+ayaka_ogino	link	other-014	団体名「おぎのあやか後援会」が議員名と一致
+mao_seraku	link	other-041	団体名「せらく真央後援会」が議員名と一致
+shinji_takahashi	link	other-045	団体名「高橋しんじ後援会」が議員名と一致（代表者が同じ other-034 は団体名に議員名がないため載せない）
+takeshi_tanaka	link	other-048	団体名「田中たけし後援会」が議員名と一致（代表者が同じ other-060 は団体名に議員名がないため載せない）
+yoshihiro_matsunaga	link	other-072	団体名「松永よしひろ後援会」が議員名と一致
+tokihiro_matsumoto	link	other-073	団体名「松本ときひろ後援会」が議員名と一致
+satoshi_yanagisawa	link	other-079	団体名「やなぎさわ聡後援会」が議員名と一致
+saeko_niizuma	link	other-064	団体名「新妻佐江子後援会」が議員名と一致
+yumiko_yoshida	link	other-084	団体名「吉田ゆみことまちの未来をつくる会」に議員名が入る
+naoko_nishimura	review	-	「西村なおこ後援会」（other-065）の代表者が鈴木直子で、議員の姓と異なる
+yasuyuki_yamamoto	review	-	「品川の未来を考える会」（other-033）の代表者が山本康行。団体名に議員名がなく、かな表記との同定ができない
+taisaku_ando	none	-	団体名簿に氏名が一致する団体なし
+chihiro_ishida	none	-	団体名簿に氏名が一致する団体なし
+kengo_kimura	none	-	団体名簿に氏名が一致する団体なし（「架け橋の会」の代表者は木村寛紀で、名が異なる）
+hiroko_suzuki	none	-	団体名簿に氏名が一致する団体なし
+mari_seo	none	-	団体名簿に氏名が一致する団体なし
+ryo_nakatsuka	none	-	団体名簿に氏名が一致する団体なし
+toshifumi_nodate	none	-	団体名簿に氏名が一致する団体なし
+masaharu_yukita	none	-	団体名簿に氏名が一致する団体なし
+yuichi_watanabe	none	-	団体名簿に氏名が一致する団体なし
