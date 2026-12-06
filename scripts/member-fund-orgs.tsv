@@ -7,21 +7,21 @@
 # data/members.js の fundReports が既にある議員は書かない（二重に出さないため）。
 ayaka_ogino	link	other-014	団体名「おぎのあやか後援会」が議員名と一致
 mao_seraku	link	other-041	団体名「せらく真央後援会」が議員名と一致
-shinji_takahashi	link	other-045	団体名「高橋しんじ後援会」が議員名と一致（代表者が同じ other-034 は団体名に議員名がないため載せない）
-takeshi_tanaka	link	other-048	団体名「田中たけし後援会」が議員名と一致（代表者が同じ other-060 は団体名に議員名がないため載せない）
+shinji_takahashi	link	other-045,other-034	「高橋しんじ後援会」が議員名と一致。other-034 は代表者（髙橋慎司）が同じ。既存の議員と同じく、代表者が議員本人の団体も載せる
+takeshi_tanaka	link	other-048,other-060	「田中たけし後援会」が議員名と一致。other-060 は代表者（田中豪）が同じ
 yoshihiro_matsunaga	link	other-072	団体名「松永よしひろ後援会」が議員名と一致
 tokihiro_matsumoto	link	other-073	団体名「松本ときひろ後援会」が議員名と一致
 satoshi_yanagisawa	link	other-079	団体名「やなぎさわ聡後援会」が議員名と一致
 saeko_niizuma	link	other-064	団体名「新妻佐江子後援会」が議員名と一致
 yumiko_yoshida	link	other-084	団体名「吉田ゆみことまちの未来をつくる会」に議員名が入る
-naoko_nishimura	link	other-065	団体名「西村なおこ後援会」が議員名と一致（代表者は鈴木直子で姓が異なるが、利用者の確認により同一人物として紐付け）
+naoko_nishimura	link	other-065,party-11	「西村なおこ後援会」が議員名と一致（代表者は鈴木直子で姓が異なるが、利用者の確認により同一人物）。自由民主党東京都品川区第三十五支部も代表者が同じ鈴木直子
 yasuyuki_yamamoto	link	other-033	代表者が山本康行（団体名に議員名はないが、利用者の確認により同一人物として紐付け）
 taisaku_ando	none	-	団体名簿に氏名が一致する団体なし
 chihiro_ishida	none	-	団体名簿に氏名が一致する団体なし
 kengo_kimura	none	-	団体名簿に氏名が一致する団体なし（「架け橋の会」の代表者は木村寛紀で、名が異なる）
 hiroko_suzuki	none	-	団体名簿に氏名が一致する団体なし
-mari_seo	none	-	団体名簿に氏名が一致する団体なし
+mari_seo	link	other-032,other-050,other-075	代表者が妹尾麻里（せお麻里と姓の表記違い・名は同じ）の3団体。団体名にも「妹尾麻里」「みらい」を含む
 ryo_nakatsuka	none	-	団体名簿に氏名が一致する団体なし
 toshifumi_nodate	none	-	団体名簿に氏名が一致する団体なし
-masaharu_yukita	none	-	団体名簿に氏名が一致する団体なし
+masaharu_yukita	link	other-081	団体名「行田政春後援会」（ゆきた政春の漢字表記）、代表者も行田政春
 yuichi_watanabe	none	-	団体名簿に氏名が一致する団体なし
