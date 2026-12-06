@@ -161,6 +161,39 @@ class BuildRelationsTest(unittest.TestCase):
         self.assertEqual(petition["basis"], relations.BASIS_SAME_TOPIC)
 
 
+class YearBoundaryTest(unittest.TestCase):
+    """1月の委員会は、前年の第4回定例会などで付託された議案を審査する。議案番号は暦年ごとの連番なので、
+    会議の開催年の議案に結ぶと、同じ番号の別の議案に結んでしまう。"""
+
+    def test_1月の会議は前年の議案を探す(self) -> None:
+        january = {"id": "r05-20230111-10", "dateIso": "2023-01-11", "topics": []}
+        february = {"id": "r05-20230224-5", "dateIso": "2023-02-24", "topics": []}
+        self.assertTrue(relations.is_year_end_review(january))
+        self.assertFalse(relations.is_year_end_review(february))
+        self.assertFalse(relations.is_year_end_review({"id": "x", "dateIso": ""}))
+
+    def test_年またぎの審査は前年の同番号議案に結ぶ(self) -> None:
+        previous = [{"meetingId": "r04-4t", "number": "議員提出第5号議案", "title": "個人情報の保護に関する条例"}]
+        current = [{"meetingId": "r05-4t", "number": "議員提出第5号議案", "title": "ガザ地区の即時停戦を求める決議"}]
+        sessions = [{"id": "r05-20230111-10", "dateIso": "2023-01-11", "committee": "総務委員会", "date": "2023年1月11日",
+                     "topics": [{"id": "topic-02", "title": "議員提出第５号議案、品川区議会個人情報の保護に関する条例"}]}]
+        result = relations.build_year_relations(current, previous, sessions, {})
+        self.assertEqual(list(result), ["r04-4t:議員提出第5号議案"])
+
+    def test_1月以外の会議は当年の議案に結ぶ(self) -> None:
+        previous = [{"meetingId": "r04-4t", "number": "第5号 議案", "title": "前年"}]
+        current = [{"meetingId": "r05-1t", "number": "第5号 議案", "title": "当年"}]
+        sessions = [{"id": "r05-20230224-5", "dateIso": "2023-02-24", "committee": "総務委員会", "date": "2023年2月24日",
+                     "topics": [{"id": "topic-01", "title": "第５号議案、条例の一部改正"}]}]
+        self.assertEqual(list(relations.build_year_relations(current, previous, sessions, {})), ["r05-1t:第5号議案"])
+
+    def test_前年が無ければ1月の議題は結ばない(self) -> None:
+        current = [{"meetingId": "h13-1t", "number": "第5号 議案", "title": "当年"}]
+        sessions = [{"id": "h13-20010111-1", "dateIso": "2001-01-11", "committee": "総務委員会", "date": "2001年1月11日",
+                     "topics": [{"id": "topic-01", "title": "第５号議案、条例の一部改正"}]}]
+        self.assertEqual(relations.build_year_relations(current, [], sessions, {}), {})
+
+
 class GeneratedDataTest(unittest.TestCase):
     """生成済みの data/bill-relations.js が、元データと食い違っていない。"""
 
@@ -171,6 +204,13 @@ class GeneratedDataTest(unittest.TestCase):
     def test_令和8年の公告式条例議案は総務委員会の議題につながる(self) -> None:
         rows = self.data["bills"]["r08-1t:第10号議案"]["committees"]
         self.assertTrue(any(row["sessionId"] == "r08-20260224-5" for row in rows))
+
+    def test_年またぎの審査は会議の開催年の同番号議案に結ばれない(self) -> None:
+        # 令和5年1月11日の議題2は、令和4年第4回定例会の議員提出第5号議案（個人情報保護条例）の審査
+        rows = self.data["bills"]["r04-4t:議員提出第5号議案"]["committees"]
+        self.assertIn(("r05-20230111-10", "topic-02"), [(row["sessionId"], row["topicId"]) for row in rows])
+        gaza = self.data["bills"].get("r05-4t:議員提出第5号議案", {"committees": []})["committees"]
+        self.assertNotIn("r05-20230111-10", [row["sessionId"] for row in gaza])
 
     def test_審査順の説明に出てきただけの議案は結ばれない(self) -> None:
         # 令和2年2月25日の議題1は「第10号議案からの審査でありますが…第22号議案」。実際の第10号の審査は議題2

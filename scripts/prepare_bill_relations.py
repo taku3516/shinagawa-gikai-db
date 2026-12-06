@@ -147,6 +147,34 @@ def build_relations(year_id: str, bills: list[dict], sessions: list[dict],
     return result
 
 
+def is_year_end_review(session: dict) -> bool:
+    """1月の委員会か。議案番号は暦年ごとの連番で、1月は前年の第4回定例会などで付託された議案を審査する。
+    当年の議案は、第1回定例会（2月）より前には提出されていない。"""
+    return str(session.get("dateIso", ""))[5:7] == "01"
+
+
+def merge_relations(into: dict[str, dict], found: dict[str, dict]) -> None:
+    """議案IDごとの関連を足し合わせる。前年の議案には、前年自身の会議と翌年1月の会議の両方から結ばれる。"""
+    for key, entry in found.items():
+        merged = into.setdefault(key, {"committees": []})
+        merged["committees"] = sorted(merged["committees"] + entry["committees"],
+                                      key=lambda row: (row["dateIso"], row["topicId"]))
+        if entry.get("petitions"):
+            known = {row["id"] for row in merged.get("petitions", [])}
+            merged.setdefault("petitions", []).extend(row for row in entry["petitions"] if row["id"] not in known)
+
+
+def build_year_relations(bills: list[dict], previous_bills: list[dict], sessions: list[dict],
+                         petitions_by_topic: dict[tuple[str, str], list[dict]]) -> dict[str, dict]:
+    """1年分の委員会会議を、結ぶ議案の年を分けて突き合わせる。
+    1月の会議は前年の議案に、2月以降の会議は当年の議案に結ぶ（年をまたぐ審査を同番号の別の議案に結ばない）。"""
+    year_end = [session for session in sessions if is_year_end_review(session)]
+    ordinary = [session for session in sessions if not is_year_end_review(session)]
+    result = build_relations("", bills, ordinary, petitions_by_topic)
+    merge_relations(result, build_relations("", previous_bills, year_end, petitions_by_topic))
+    return result
+
+
 def load_bills(meta: dict) -> list[dict]:
     """年データ本体の議案を読み、`-complete.js` があればそちらの全件に差し替える（画面と同じ順）。"""
     year = pp.load_year(meta)
@@ -177,17 +205,19 @@ def load_petitions_by_topic() -> dict[tuple[str, str], list[dict]]:
 def build_all() -> tuple[dict[str, dict], dict[str, dict]]:
     """全年の関連と、年ごとの件数（報告用）を返す。"""
     petitions_by_topic = load_petitions_by_topic()
+    years = pp.load_site()["years"]  # 新しい年が先頭。次の要素が前年
+    all_bills = {meta["id"]: load_bills(meta) for meta in years}
     relations: dict[str, dict] = {}
     stats: dict[str, dict] = {}
-    for meta in pp.load_site()["years"]:
+    for index, meta in enumerate(years):
         year_id = meta["id"]
-        bills = load_bills(meta)
+        bills = all_bills[year_id]
+        previous = all_bills[years[index + 1]["id"]] if index + 1 < len(years) else []
         sessions = load_committee_sessions(year_id)
-        found = build_relations(year_id, bills, sessions, petitions_by_topic)
-        relations.update(found)
-        unique = {bill_id(bill) for bill in bills}
+        found = build_year_relations(bills, previous, sessions, petitions_by_topic)
+        merge_relations(relations, found)
         stats[year_id] = {
-            "bills": len(unique),
+            "bills": len({bill_id(bill) for bill in bills}),
             "numbered": len({bill_id(bill) for bill in bills if bill_key(bill)}),
             "related": len(found),
             "withPetitions": sum(1 for entry in found.values() if entry.get("petitions")),
