@@ -57,6 +57,22 @@ class BillNumbersInTopicTest(unittest.TestCase):
             "６号議案からの審査ではありますが、会議の運営上、審査の順番を入れ替えまして、(3)第６５号議案および(4)第６６号議案を先に行います。 まず"),
             {("区長提出", 65), ("区長提出", 66)})
 
+    def test_採決済みの議案への振り返りは拾わない(self) -> None:
+        self.assertEqual(relations.bill_numbers(
+            "ただいま、第９０号議案 品川区立保育所条例の一部を改正する条例が可決されましたので、次に、(4)第９１号議案 保育料の減免"),
+            {("区長提出", 91)})
+
+    def test_最後の接続語より後ろに番号があればそこだけを審査対象とする(self) -> None:
+        self.assertEqual(relations.bill_numbers("第３号議案は先ほど終わりました。続きまして、第４号議案、条例の一部改正"),
+                         {("区長提出", 4)})
+
+    def test_接続語の後ろに番号が無ければ前の番号を捨てない(self) -> None:
+        # 「それでは、第６１号議案…」のように接続語が番号より前にあるのが普通の形
+        self.assertEqual(relations.bill_numbers("それでは、第６１号議案、品川区特別区税条例の一部を改正する条例"),
+                         {("区長提出", 61)})
+        self.assertEqual(relations.bill_numbers("第６２号議案、条例の一部改正。それでは、審査に入ります"),
+                         {("区長提出", 62)})
+
     def test_議員提出は区長提出と区別する(self) -> None:
         self.assertEqual(relations.bill_numbers("議員提出第４号議案 意見書の提出について"), {("議員提出", 4)})
         self.assertEqual(relations.bill_numbers("第４号議案 条例の一部改正"), {("区長提出", 4)})

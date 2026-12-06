@@ -50,6 +50,9 @@ BILL_TOKEN_RE = re.compile(r"(議員提出)?第(\d{1,3})号")
 # ・「順番を入れ替え」までの部分に出てくる番号は、審査順の説明なので捨てる
 # ・「第10号議案からの審査」「第72号議案なのですが」のように、説明のために挙げた番号も捨てる
 ORDER_CHANGE_RE = re.compile(r"順(?:番|序)[^。]{0,12}?(?:入れ[替か]え|変更|変え)(?:さ?せて?いただき|て|、|ます)?")
+# 前の議案の採決結果や、直前の議案の終了を告げてから「次に」「まず」と続ける発言も同じ。
+# 最後の接続語より後ろに議案番号があれば、審査するのはその後ろの議案。前に出てくる番号は振り返りで触れただけ
+TRANSITION_RE = re.compile(r"次に|続きまして|引き続き|それでは|まず|初めに|はじめに")
 MENTION_ONLY_RE = re.compile(
     r"(?:議員提出)?第\d{1,3}号議案(?:から(?:の)?審査|なのですが|[^。第]{0,40}?でありますが)")
 BILL_KEY = tuple[str, int]
@@ -68,6 +71,10 @@ def bill_numbers(topic_title: str) -> set[BILL_KEY]:
     if change:
         text = text[change.end():]
     text = MENTION_ONLY_RE.sub("", text)
+    # 最後の接続語の後ろに議案番号があるときだけ切る（無ければ、前の番号を捨てすぎない）
+    transitions = list(TRANSITION_RE.finditer(text))
+    if transitions and BILL_RUN_RE.search(text[transitions[-1].end():]):
+        text = text[transitions[-1].end():]
     for run in BILL_RUN_RE.finditer(text):
         tokens = list(BILL_TOKEN_RE.finditer(run.group(1)))
         # 前置きの無い番号は、並びの先頭と同じ提出者とみなす（「議員提出第１号・第２号議案」）
