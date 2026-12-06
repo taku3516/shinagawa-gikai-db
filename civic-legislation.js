@@ -81,6 +81,38 @@
       <p class="civic-note">事務事業評価シートの根拠法令・目的・概要に、この条例名が書かれている事業です。複数の年度にある事業は、最新の評価年度だけを載せています。</p>`;
   }
 
+  /** 議題名を、関連資料の一覧に収まる長さにする。委員長の発言がそのまま議題名になっている会議がある。
+   * @param {string} title @returns {string} */
+  function shortTopic(title) {
+    const text = String(title || "").replace(/\s+/g, " ").trim();
+    return text.length > 40 ? text.slice(0, 40) + "…" : text;
+  }
+
+  /** 委員会の議題名にこの議案の番号がある審査。会議録ページの議題へつなぐ（data/bill-relations.js）。
+   * @param {object} bill @returns {Array<{label: string, url: string, locator: string}>} */
+  function relatedCommittees(bill) {
+    const rows = window.SHINAGAWA_BILL_RELATIONS?.bills?.[bill.id]?.committees || [];
+    // 全文掲載済みの会議は議題の見出しが画面に無いので、最初の質疑の発言（committee-<会議ID>-v0139）へ飛ぶ。
+    // 発言番号が無い会議は、会議そのもの（committee-<会議ID>）を開く
+    const anchor = row => row.voiceIndex
+      ? `committee-${row.sessionId}-v${String(row.voiceIndex).padStart(4, "0")}`
+      : `committee-${row.sessionId}`;
+    return rows.map(row => ({
+      label: `${row.committee} ${row.date}の審査（会議録）`,
+      url: `kaigiroku.html#${anchor(row)}`,
+      locator: `${row.basis}。議題：${shortTopic(row.topicTitle)}`
+    }));
+  }
+
+  /** この議案と同じ議題で審査された請願・陳情。根拠のあるものだけを出し、無ければ欄ごと出さない。
+   * @param {object} bill @returns {string} */
+  function relatedPetitions(bill) {
+    const rows = window.SHINAGAWA_BILL_RELATIONS?.bills?.[bill.id]?.petitions || [];
+    if (!rows.length) return "";
+    return `<h3>関連請願（${rows.length}件）</h3>
+      ${list(rows.map(row => `${link(`${row.numberLabel} ${row.title}`, "seigan.html#" + encodeURIComponent(row.id))}（${esc(row.basis)}）`))}`;
+  }
+
   /** @param {object} bill @returns {string} */
   function billDetail(bill) {
     const configured = data.billDetails?.[bill.id] || {};
@@ -131,7 +163,8 @@
       </section>
       <h3>案件別の時系列</h3>
       ${list(timeline.map(item => `${esc(item.date)} ${esc(item.planned ? "予定" : "実績")} ${link(item.label, item.url)}`), "案件別の日付は未収録")}
-      <h3>関連資料</h3>${sources(configured.related)}
+      <h3>関連資料</h3>${sources([...(configured.related || []), ...relatedCommittees(bill)])}
+      ${relatedPetitions(bill)}
       <details><summary>同じ会議の議案（${sameSession.length}件）</summary>${list(sameSession.map(item => link(item.title, civic.billUrl(item))))}</details>
       <h3>公式資料・出典</h3>${sources([...proof, ...data.reviewedSources?.[bill.id] || []])}
       ${review(data.reviews[bill.id])}</article>`;
@@ -164,6 +197,8 @@
       if (bill && data.votes[bill.id]) await civic.loadScript("data/people.js");
       // 条例の議案と事業ごとの記録の対応（data/jimujigyo-bills.js）。読めなくても議案の頁は出す
       if (bill) await civic.loadScript("data/jimujigyo-bills.js").catch(error => console.warn("事業との対応を読み込めませんでした", error));
+      // 議案と委員会の議題・請願の対応（data/bill-relations.js）。読めなくても議案の頁は出す
+      if (bill) await civic.loadScript("data/bill-relations.js").catch(error => console.warn("委員会の議題との対応を読み込めませんでした", error));
       root.innerHTML = bill ? billDetail(bill) : `<p>指定された議案は収録されていません。</p><p>${link("議案一覧", "gian.html")}</p>`;
       if (bill) {
         document.title = bill.title + " | 品川区議会DB";

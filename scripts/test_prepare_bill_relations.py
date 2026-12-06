@@ -1,0 +1,138 @@
+"""議案と委員会議題・請願の関連づけの検査。
+
+関連は、画面に出せる確実な根拠があるものだけを結ぶ。
+- 委員会の議題名に、その議案の番号が書かれている（議題名＝公式会議録の見出し）
+- 同じ議題（同じ会議・同じ議題ID）で請願・陳情も審査された
+同じ委員会・同じ日に審査されただけの組み合わせは、結ばない。
+"""
+
+from __future__ import annotations
+
+import unittest
+
+from scripts import prepare_bill_relations as relations
+
+
+class BillNumbersInTopicTest(unittest.TestCase):
+    def test_単独の議案番号を読む(self) -> None:
+        self.assertEqual(relations.bill_numbers("第８０号議案 児童相談所を設置する特別区における措置費共同経理課の共同設置"),
+                         {("区長提出", 80)})
+
+    def test_複数の議案番号を読む(self) -> None:
+        title = "第１００号議案、⑸第１０２号議案および⑹第１０３号議案、指定管理者の指定について の３議案"
+        self.assertEqual(relations.bill_numbers(title),
+                         {("区長提出", 100), ("区長提出", 102), ("区長提出", 103)})
+
+    def test_議員提出は区長提出と区別する(self) -> None:
+        self.assertEqual(relations.bill_numbers("議員提出第４号議案 意見書の提出について"), {("議員提出", 4)})
+        self.assertEqual(relations.bill_numbers("第４号議案 条例の一部改正"), {("区長提出", 4)})
+
+    def test_議案番号の無い議題は空(self) -> None:
+        self.assertEqual(relations.bill_numbers("議員提出議案"), set())
+        self.assertEqual(relations.bill_numbers("しながわシティランの開催に向けた進捗"), set())
+        # 請願・陳情の番号を議案と取り違えない
+        self.assertEqual(relations.bill_numbers("令和８年請願第１号、子どもが大切にされる品川区を求める請願"), set())
+
+    def test_議案の番号を持つ議案だけを数える(self) -> None:
+        self.assertEqual(relations.bill_key({"number": "第108号 議案"}), ("区長提出", 108))
+        self.assertEqual(relations.bill_key({"number": "議員提出第4号議案"}), ("議員提出", 4))
+        self.assertIsNone(relations.bill_key({"number": ""}))
+        self.assertIsNone(relations.bill_key({"number": "第3号"}))
+
+
+class BuildRelationsTest(unittest.TestCase):
+    BILLS = [
+        {"meetingId": "r08-1t", "number": "第10号 議案", "title": "公告式条例の一部改正"},
+        {"meetingId": "r08-1t", "number": "第11号 議案", "title": "別の条例"},
+        {"meetingId": "r08-1t", "number": "", "title": "番号の無い議案"},
+    ]
+    SESSIONS = [{
+        "id": "r08-20260224-5", "meetingId": "r08-m02", "committee": "総務委員会",
+        "date": "2026年2月24日", "dateIso": "2026-02-24",
+        "topics": [
+            {"id": "topic-01", "title": "第１０号議案 品川区公告式条例の一部を改正する条例"},
+            {"id": "topic-02", "title": "令和８年請願第２号、インボイス制度見直しの意見書提出を要望する請願"},
+        ],
+    }]
+
+    def test_議題名に番号のある議案だけが結ばれる(self) -> None:
+        result = relations.build_relations("r08", self.BILLS, self.SESSIONS, {})
+        self.assertEqual(list(result), ["r08-1t:第10号議案"])
+        row = result["r08-1t:第10号議案"]["committees"][0]
+        self.assertEqual((row["sessionId"], row["topicId"]), ("r08-20260224-5", "topic-01"))
+        self.assertEqual(row["committee"], "総務委員会")
+        self.assertEqual(row["basis"], relations.BASIS_TOPIC_NUMBER)
+
+    def test_全文のある会議では最初の質疑の発言番号を持つ(self) -> None:
+        # 全文掲載済みの会議は議題の見出しが画面に出ない。最初の質疑の発言へ飛べるようにする
+        sessions = [{**self.SESSIONS[0], "hasFullText": True, "topics": [
+            {"id": "topic-01", "title": "第１０号議案 条例", "exchanges": [{"voiceIndex": 141}, {"voiceIndex": 139}]},
+        ]}]
+        row = relations.build_relations("r08", self.BILLS, sessions, {})["r08-1t:第10号議案"]["committees"][0]
+        self.assertEqual(row["voiceIndex"], 139)
+
+    def test_全文の無い会議には発言番号を付けない(self) -> None:
+        sessions = [{**self.SESSIONS[0], "hasFullText": False, "topics": [
+            {"id": "topic-01", "title": "第１０号議案 条例", "exchanges": [{"voiceIndex": 5}]},
+        ]}]
+        row = relations.build_relations("r08", self.BILLS, sessions, {})["r08-1t:第10号議案"]["committees"][0]
+        self.assertNotIn("voiceIndex", row)
+
+    def test_同じ年に同じ番号の議案が2つあれば結ばない(self) -> None:
+        # 臨時会と定例会で番号が重なる年がある。どちらの議案か決められないので、推測で結ばない
+        bills = [
+            {"meetingId": "r08-1r", "number": "第10号 議案", "title": "臨時会の議案"},
+            {"meetingId": "r08-1t", "number": "第10号 議案", "title": "定例会の議案"},
+        ]
+        self.assertEqual(relations.build_relations("r08", bills, self.SESSIONS, {}), {})
+
+    def test_同じ議案が重複して載っていても結ぶ(self) -> None:
+        bills = [self.BILLS[0], dict(self.BILLS[0])]
+        self.assertEqual(list(relations.build_relations("r08", bills, self.SESSIONS, {})), ["r08-1t:第10号議案"])
+
+    def test_同じ日に審査された請願は結ばない(self) -> None:
+        # topic-02 は別の議題。同じ会議にあるだけでは関連請願にしない
+        result = relations.build_relations("r08", self.BILLS, self.SESSIONS, {
+            ("r08-20260224-5", "topic-02"): [{"id": "p-r08-s2", "numberLabel": "令和8年請願第2号", "title": "インボイス"}],
+        })
+        self.assertEqual(result["r08-1t:第10号議案"].get("petitions", []), [])
+
+    def test_同じ議題で審査された請願は結ぶ(self) -> None:
+        result = relations.build_relations("r08", self.BILLS, self.SESSIONS, {
+            ("r08-20260224-5", "topic-01"): [{"id": "p-r08-s9", "numberLabel": "令和8年請願第9号", "title": "例"}],
+        })
+        petition = result["r08-1t:第10号議案"]["petitions"][0]
+        self.assertEqual(petition["id"], "p-r08-s9")
+        self.assertEqual(petition["basis"], relations.BASIS_SAME_TOPIC)
+
+
+class GeneratedDataTest(unittest.TestCase):
+    """生成済みの data/bill-relations.js が、元データと食い違っていない。"""
+
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.data = relations.read_generated()
+
+    def test_令和8年の公告式条例議案は総務委員会の議題につながる(self) -> None:
+        rows = self.data["bills"]["r08-1t:第10号議案"]["committees"]
+        self.assertTrue(any(row["sessionId"] == "r08-20260224-5" for row in rows))
+
+    def test_すべての関連の議題が実在し議題名に議案番号がある(self) -> None:
+        sessions = {}
+        for year_id in {key.split("-")[0] for key in self.data["bills"]}:
+            for session in relations.load_committee_sessions(year_id):
+                sessions[session["id"]] = session
+        for bill_id, entry in self.data["bills"].items():
+            for row in entry["committees"]:
+                session = sessions[row["sessionId"]]
+                topic = next(item for item in session["topics"] if item["id"] == row["topicId"])
+                number = relations.bill_key({"number": bill_id.split(":", 1)[1]})
+                self.assertIn(number, relations.bill_numbers(topic["title"]), bill_id)
+                self.assertEqual(row["topicTitle"], topic["title"])
+                if "voiceIndex" in row:
+                    self.assertTrue(session.get("hasFullText"), bill_id)
+                    self.assertIn(row["voiceIndex"], [item.get("voiceIndex") for item in topic["exchanges"]], bill_id)
+
+
+if __name__ == "__main__":
+    unittest.main()
