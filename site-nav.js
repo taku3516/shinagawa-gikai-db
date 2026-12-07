@@ -29,6 +29,7 @@
         { label: "議案トラッカー", url: "gian.html" },
         { label: "会派別・議員別の賛否", url: "sanpi.html" },
         { label: "請願・陳情", url: "seigan.html" },
+        { label: "一般質問のその後", url: "shitsumon-sonogo.html" },
         { label: "意見書・決議", url: "ikensho.html" }
       ]
     },

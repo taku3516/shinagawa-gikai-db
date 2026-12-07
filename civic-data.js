@@ -111,16 +111,44 @@
   function petitionProgress(item, entries) {
     if (!["採択", "趣旨採択"].includes(item.latestResult)) return null;
     const list = entries || [];
-    const ranked = list.filter(entry => PROGRESS_RANK[entry.progress]);
-    if (ranked.length) {
-      const top = Math.max(...ranked.map(entry => PROGRESS_RANK[entry.progress]));
-      const label = Object.keys(PROGRESS_RANK).find(name => PROGRESS_RANK[name] === top);
-      return { key: PROGRESS_KEY[label], label, entries: ranked };
-    }
+    const ranked = rankedProgress(list);
+    if (ranked) return ranked;
     const opinions = list.filter(entry => entry.stage === "議会からの意見書");
     if (opinions.length) return { key: "council", label: "議会の対応（意見書）", entries: opinions };
     return { key: "unknown", label: "未確認", entries: [] };
   }
+
+  /** progress の付いた根拠のうち最も進んだ区分を返す。根拠が無ければ null。 */
+  function rankedProgress(list) {
+    const ranked = list.filter(entry => PROGRESS_RANK[entry.progress]);
+    if (!ranked.length) return null;
+    const top = Math.max(...ranked.map(entry => PROGRESS_RANK[entry.progress]));
+    const label = Object.keys(PROGRESS_RANK).find(name => PROGRESS_RANK[name] === top);
+    return { key: PROGRESS_KEY[label], label, entries: ranked };
+  }
+
+  /**
+   * 一般質問の答弁（約束）の「その後」の区分を決める。区分は根拠の記録からだけ決め、無ければ未確認。
+   * 期限（due.end）を過ぎても根拠が無いときは overdue を立てる。実施されていないという意味ではない。
+   * @param {{due?: {end: string}|null, followup?: object[]}} item
+   * @param {string} [today] YYYY-MM-DD。省略時は今日
+   * @returns {{key: string, label: string, entries: object[], overdue: boolean}}
+   */
+  function promiseStatus(item, today) {
+    const day = today || new Date().toISOString().slice(0, 10);
+    const ranked = rankedProgress(item.followup || []);
+    if (ranked) return { ...ranked, overdue: false };
+    const overdue = Boolean(item.due && item.due.end && item.due.end < day);
+    return { key: "unknown", label: "未確認", entries: [], overdue };
+  }
+
+  /** 予算の款を、利用者向けの政策分野の言葉に置き換える。 */
+  const POLICY_AREA = {
+    民生費: "福祉・子ども", 衛生費: "健康・環境", 総務費: "区政・DX", 土木費: "まちづくり・防災",
+    産業経済費: "産業・商店街", 教育費: "教育"
+  };
+  /** @param {string} kan @returns {string} */
+  function policyArea(kan) { return POLICY_AREA[kan] || "その他"; }
 
   /** @param {Record<string,string|number|null>[]} rows @param {string[]} [keys] @returns {string} */
   function csv(rows, keys = Object.keys(rows[0] || {})) {
@@ -191,5 +219,5 @@
     };
   }
 
-  window.SHINAGAWA_CIVIC = { billId, billUrl, bills, csv, districtTowns, download, loadScript, loadYears, memberVote, normalize, petitionProgress, sessionProgress, today, voteEntries };
+  window.SHINAGAWA_CIVIC = { billId, billUrl, bills, csv, districtTowns, download, loadScript, loadYears, memberVote, normalize, petitionProgress, policyArea, promiseStatus, sessionProgress, today, voteEntries };
 })();

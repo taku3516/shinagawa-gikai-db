@@ -358,6 +358,7 @@
   <script src="data/news-items.js"></script>
   <script src="data/resolutions.js"></script>
   <script src="data/public-comments.js"></script>
+  <script src="data/promises.js"></script>
   <script src="data/public-comment-council.js"></script>
   <script src="kensaku-public-comments.js"></script>
   <script src="civic-content.js"></script>
@@ -928,6 +929,28 @@
 
     // 区長交際費・議長交際費。項目づくりは kensaku-kosaihi.js（scripts/kosaihi-search.test.mjs で確認）
     for (const item of window.SHINAGAWA_KOSAIHI_SEARCH.items(window.SHINAGAWA_KOSAIHI)) addItem(item);
+
+    // 一般質問のその後。答弁の原文を引き、状態は根拠のある記録からだけ決める（civic.promiseStatus）
+    for (const promise of (window.SHINAGAWA_PROMISES || { items: [] }).items) {
+      const status = window.SHINAGAWA_CIVIC.promiseStatus(promise);
+      addItem({
+        id: `promise-${promise.id}`,
+        category: "council",
+        type: "一般質問のその後",
+        year: Number(promise.dateIso.slice(0, 4)),
+        date: promise.dateIso,
+        title: `${promise.title}（${status.label}）`,
+        meta: [promise.meetingName, `${promise.member}議員の${promise.kind}`, promise.speaker].join("／"),
+        body: promise.quote,
+        source: "品川区議会 会議録",
+        primary: [promise.title, promise.member, "一般質問のその後", status.label, window.SHINAGAWA_CIVIC.policyArea(promise.kan)],
+        tags: ["一般質問のその後", status.label],
+        links: [
+          { type: "internal", label: "一般質問のその後で見る", url: `shitsumon-sonogo.html#${promise.id}` },
+          { type: "internal", label: "会議録の原文を読む", url: `kaigiroku.html#plenary-${promise.sessionId}-v${String(promise.voice).padStart(4, "0")}` }
+        ]
+      });
+    }
 
     const resolutionData = window.SHINAGAWA_RESOLUTIONS || { items: [] };
     for (const resolution of resolutionData.items || []) {
