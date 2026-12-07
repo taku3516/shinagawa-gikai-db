@@ -51,6 +51,7 @@ SETTLEMENT_TOPIC_TITLE = "決算全体の審査"
 BASIS_RECOVERED_NUMBER = "委員会の議題名に議案番号あり（番号は同じ会議の本会議の会議録で件名と対応）"
 BASIS_MINUTES_INTRO = "委員長の導入・採決の発言に議案番号と件名あり（議題名には番号が残っていない会議）"
 MINUTES_INTRO_TOPIC_TITLE = "議案の審査（会議録の発言から）"
+BASIS_MINUTES_HEADING = "会議録の議事の見出しに議案番号と件名あり（議題名には番号が残っておらず、導入の発言も拾えない会議）"
 # 議事日程の説明（議会運営委員会）や決算の審査（決算特別委員会）は、議案ごとの審査ではない
 INTRO_EXCLUDED_COMMITTEES = ("議会運営委員会", "決算特別委員会")
 
@@ -297,7 +298,11 @@ def settlement_relations(bills: list[dict], sessions: list[dict],
 
 # 委員長の導入（「…を議題に供します」）と採決（「…を採決いたします」）の発言。議案番号の後ろ200字・同じ文の内に動詞がある
 INTRO_NUMBER_RE = re.compile(r"(議員提出)?(?:議案第(\d{1,3})号|第(\d{1,3})号議案)")
-INTRO_VERB_RE = re.compile(r"議題に供|議題とし|採決")
+INTRO_VERB_RE = re.compile(r"議題に供|議題とし|議題と(?:いた|致)し|採決|説明を?(?:お願|願|求め)|可決決定")
+# 議事の見出し。「(8) 第91号議案 件名」のように、括弧つきの議事番号から始まる行
+HEADING_RE = re.compile(r"\((\d+)\)(?:の)?(議員提出)?第(\d{1,3})号議案")
+HEADING_TITLE_HEAD = 6
+HEADING_WINDOW = 60
 INTRO_WINDOW = 200
 INTRO_TITLE_HEAD = 10
 INTRO_TITLE_PREFIX_RE = re.compile(r"^(?:議員提出)?第\d+号議案")
@@ -324,6 +329,31 @@ def intro_title_head(title: object) -> str:
     """件名の照合に使う先頭部分。番号の接頭辞を除く。短すぎる件名は空（取り違えを避けて照合しない）。"""
     head = INTRO_TITLE_PREFIX_RE.sub("", compact(js_normalize(title)))[:INTRO_TITLE_HEAD]
     return head if len(head) >= MIN_TITLE_LENGTH else ""
+
+
+def heading_mentions(voices: Voices) -> dict[BILL_KEY, list[tuple[int, str]]]:
+    """議事の見出し「(8) 第91号議案 件名」を、議案の番号ごとに集める（見出しの直後の本文を添える）。
+    見出しは話者に付かない行なので、話者は問わない。括弧つきの議事番号が無い本文中の言及は拾わない。"""
+    found: dict[BILL_KEY, list[tuple[int, str]]] = {}
+    for index, _speaker, text in voices:
+        body = js_normalize(text)
+        for match in HEADING_RE.finditer(body):
+            key = ("議員提出" if match.group(2) else "区長提出", int(match.group(3)))
+            found.setdefault(key, []).append((index, body[match.end():match.end() + HEADING_WINDOW]))
+    return found
+
+
+def heading_voice_index(voices: Voices, key: BILL_KEY, title: object,
+                        mentions: Optional[dict[BILL_KEY, list[tuple[int, str]]]] = None) -> Optional[int]:
+    """議案（番号と件名）が議事の見出しに載っている最初の発言番号。無ければ None。見出しの番号の直後（読点なし）に件名の頭があること。"""
+    head = intro_title_head(title)[:HEADING_TITLE_HEAD]
+    if len(head) < HEADING_TITLE_HEAD:
+        return None
+    mentions = mentions if mentions is not None else heading_mentions(voices)
+    for index, after in mentions.get(key, []):
+        if after.startswith(head):  # 見出しは番号のすぐ後に件名が続く。読点をはさむ文（導入の発言など）は見出しではない
+            return index
+    return None
 
 
 def intro_voice_index(voices: Voices, key: BILL_KEY, title: object,
@@ -364,20 +394,24 @@ def intro_relations(bills: list[dict], sessions: list[dict], voices_of,
     for session in sessions:
         if session.get("committee") in INTRO_EXCLUDED_COMMITTEES:
             continue
-        mentions = intro_mentions(voices_of(session))
-        if not mentions:
+        voices = voices_of(session)
+        mentions, headings = intro_mentions(voices), heading_mentions(voices)
+        if not mentions and not headings:
             continue
         for bill in candidates:
             bid = bill_id(bill)
             if session["id"] in known.get(bid, set()):
                 continue
-            index = intro_voice_index([], key_of(bill), bill.get("title"), mentions)
+            # 委員長の導入・採決の発言を優先し、無ければ議事の見出しで結ぶ
+            basis, index = BASIS_MINUTES_INTRO, intro_voice_index([], key_of(bill), bill.get("title"), mentions)
+            if index is None:
+                basis, index = BASIS_MINUTES_HEADING, heading_voice_index([], key_of(bill), bill.get("title"), headings)
             if index is None:
                 continue
             row = {
                 "sessionId": session["id"], "topicId": "", "committee": session.get("committee", ""),
                 "date": session.get("date", ""), "dateIso": session.get("dateIso", ""),
-                "topicTitle": MINUTES_INTRO_TOPIC_TITLE, "basis": BASIS_MINUTES_INTRO, "voiceIndex": index,
+                "topicTitle": MINUTES_INTRO_TOPIC_TITLE, "basis": basis, "voiceIndex": index,
             }
             result.setdefault(bid, {"committees": []})["committees"].append(row)
     for entry in result.values():
@@ -450,7 +484,7 @@ def load_bills(meta: dict) -> list[dict]:
 
 
 def load_chair_voices(session: dict) -> Voices:
-    """委員会の会議録全文（data/minutes/<年>/<会議ID>.js）から、委員長・副委員長の発言を読む。
+    """委員会の会議録全文（data/minutes/<年>/<会議ID>.js）から、委員長・副委員長の発言と、議事の見出しを含む発言を読む。
     全文が無い会議は空。本文は照合に使うだけで、データには書き出さない。"""
     path = DATA / "minutes" / session["id"].split("-")[0] / f"{session['id']}.js"
     if not path.exists():
@@ -459,7 +493,7 @@ def load_chair_voices(session: dict) -> Voices:
     if not minutes:
         raise SystemExit(f"{path.name} から会議録を読み取れませんでした")
     return [(voice["i"], voice["speaker"], voice["text"]) for voice in minutes["voices"]
-            if "委員長" in voice.get("speaker", "")]
+            if "委員長" in voice.get("speaker", "") or HEADING_RE.search(compact(voice.get("text", "")))]
 
 
 def load_petitions_by_topic() -> dict[tuple[str, str], list[dict]]:
@@ -516,6 +550,7 @@ def render(relations: dict[str, dict], generated_at: str) -> str:
         "// 結ぶのは、議題名に議案番号がある場合（番号の無い年は本会議の会議録で復元）と、同じ議題で請願も審査された場合だけ。\n"
         "// 番号の無い平成13・14年の決算だけは、同じ年の決算特別委員会の全会議につなぐ（まとめて審査した会議）。\n"
         "// 議題名に番号が残らない会議は、委員長が番号と件名を告げて議題に供した・採決した発言（会議録全文）から結ぶ。\n"
+        "// 導入の発言も拾えない会議は、議事の見出し「(8) 第91号議案 件名」（会議録全文）から結ぶ。\n"
         f"window.SHINAGAWA_BILL_RELATIONS = {body};\n"
     )
 
