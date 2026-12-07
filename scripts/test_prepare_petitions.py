@@ -85,3 +85,43 @@ class HistoricalPetitionsTest(unittest.TestCase):
             [row for row in items["p-h16-s3"]["history"] if row["meetingId"] == "h16-2t"],
             [{"meetingId": "h16-2t", "result": "継続審査"}],
         )
+
+
+class ShiftedColumnsTest(unittest.TestCase):
+    """公式ページから取り込んだ際に列がずれた請願・陳情の行は、公式の表のとおりに直してある。"""
+
+    def test_列がずれた行が年データに残っていない(self) -> None:
+        shifted = []
+        for meta in petitions.load_site()["years"]:
+            for raw in petitions.load_year(meta).get("petitions") or []:
+                if petitions.parse_number(raw.get("number") or "", meta["id"]) is None \
+                        and petitions.BARE_NUMBER_RE.match(petitions.compact(raw.get("result") or "")):
+                    shifted.append((meta["id"], raw.get("meetingId"), raw.get("title", "")[:20]))
+        self.assertEqual(shifted, [])
+
+    def _items(self) -> dict:
+        metas = {year["id"]: year for year in petitions.load_site()["years"]}
+        records = []
+        for year_id in ("h30", "r01"):
+            parsed, _ = petitions.normalize_records(metas[year_id], petitions.load_year(metas[year_id]))
+            records.extend(parsed)
+        return {item["id"]: item for item in petitions.build_items(records, [], [])}
+
+    def test_令和元年第2回定例会の結果が公式の表と一致する(self) -> None:
+        items = self._items()
+
+        def first(item_id: str) -> str:
+            return next(row for row in items[item_id]["history"] if row["meetingId"] == "r01-2t")["result"]
+
+        self.assertEqual(first("p-r01-c17"), "継続審査")  # 羽田増便の説明会（建設委員会）
+        self.assertEqual(first("p-r01-c22"), "継続審査")
+        self.assertEqual(first("p-r01-s12"), "不採択")    # 沖縄県民投票の意見書（総務委員会）
+
+    def test_平成30年の結果が公式の表と一致する(self) -> None:
+        items = self._items()
+        row = next(row for row in items["p-h30-s6"]["history"] if row["meetingId"] == "h30-1t")
+        self.assertEqual(row["result"], "不採択")  # 核兵器禁止条約の請願（総務委員会）
+
+    def test_台帳に議決結果が未収録の注記が残っていない(self) -> None:
+        text = (petitions.DATA / "petitions.js").read_text(encoding="utf-8")
+        self.assertNotIn("議決結果は未収録", text)
