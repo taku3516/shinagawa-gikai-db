@@ -31,8 +31,15 @@
       <a href="sanpi.html" aria-current="page">賛否を比較</a>
     </nav>
     <p class="civic-note"><a href="open-data.html?dataset=bills">議案・議決結果のデータを保存</a></p>
-    <div data-civic-page="votes"><p class="site-loading" role="status">読み込み中です。</p>
-      <noscript>このページの表示にはJavaScriptが必要です。</noscript></div>
+    <div class="va-tabs" role="tablist" aria-label="賛否の表示">
+      <button type="button" role="tab" id="tab-votes" data-vote-tab="list" aria-selected="true" aria-controls="panel-votes">表決の一覧</button>
+      <button type="button" role="tab" id="tab-analysis" data-vote-tab="analysis" aria-selected="false" tabindex="-1" aria-controls="panel-analysis">分析</button>
+    </div>
+    <div id="panel-votes" role="tabpanel" aria-labelledby="tab-votes">
+      <div data-civic-page="votes"><p class="site-loading" role="status">読み込み中です。</p>
+        <noscript>このページの表示にはJavaScriptが必要です。</noscript></div>
+    </div>
+    <div id="panel-analysis" role="tabpanel" aria-labelledby="tab-analysis" data-vote-analysis hidden></div>
   </main>
   <footer><div class="container" data-site-footer>品川区議会DB — これは品川区が運営しているものではありません。正確な議決結果・日程・資料は必ず品川区議会公式サイトを確認してください。</div></footer>
   <script src="data/site.js"></script>
@@ -43,5 +50,6 @@
   <script src="civic-ui.js"></script>
   <script src="civic-legislation.js"></script>
   <script src="civic-page.js"></script>
+  <script src="civic-vote-analysis.js"></script>
 </body>
 </html>

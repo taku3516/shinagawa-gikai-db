@@ -194,6 +194,8 @@ python3 scripts/build_events_ics.py     # exports/*.ics を書き出す
 
 ## 請願・陳情
 
+`sanpi.html`の「分析」タブは、`data/votes.js`から`civic.voteAnalysis`（`civic-data.js`）で毎回集計し、`civic-vote-analysis.js`が表示します。集計値は保存していないので、会期を追加すれば自動で反映されます。集計の定義（表決参加率・会派方針・全会一致率、除斥・議長・表決不参加・無所属の扱い）はページ上の「集計方法」と`scripts/vote-analysis.test.mjs`が正本です。定義を変えるときは、注記とテストを同時に直します。
+
 `shitsumon-sonogo.html`は`data/promises.js`を読みます。答弁（予定・時期を述べた1文）は`node scripts/promise-candidates.mjs r05 r06 r07`で本会議の会議録全文から候補を拾い（`scripts/out/`に出力）、人が読んで選びます。引用は原文と一字一句同じにし、`followup`には区の公式資料で確かめた根拠だけを入れます（無ければ空＝「未確認」）。追加・更新したら`scripts/promises.test.mjs`が引用の一致・出典・質問位置を確かめます。
 
 `seigan.html`は、年データに入っている定例会ごとの請願・陳情を受理番号で名寄せした`data/petitions.js`を読みます。年データや委員会データを更新したら、外部サイトへ接続せずに台帳を作り直せます。

@@ -150,6 +150,82 @@
   /** @param {string} kan @returns {string} */
   function policyArea(kan) { return POLICY_AREA[kan] || "その他"; }
 
+  const VOTE_SYMBOLS = ["〇", "×", "欠", "－", "除", "長", "不"];
+
+  /**
+   * 賛否の分析。公式の表決表（会期ごとの名簿と記号）から、議員ごと・会期ごとの事実を数える。順位は付けない。
+   * - 数える単位は表決表の1行（議案の採決1回）。修正案と原案のように2回採決した議案は2回と数える。
+   * - 表決参加率 = 〇×の数 ÷（〇 + × + 欠 + －）。除斥（除）・議長（長）・表決不参加（不）は分母に入れない。
+   * - 会派方針 = 同じ会派の〇×の多数。同数・表決者が1人以下・無所属の列は方針なしにする。
+   *   一致率 = 方針どおりの票 ÷（方針どおり + 方針と違う票）。
+   * - 全会一致率 = ×が1票もない議案の割合（欠席者は問わない）。
+   * @param {Record<string, {session: string, symbols: string, stages?: {session: string, symbols: string}[]}>} votes 議案ID → 表決
+   * @param {Record<string, {name: string, roster: {group: string, memberId: string}[]}>} sessions 会期ID → 名簿（収録順）
+   * @returns {{members: object[], sessions: {id: string, name: string, rows: number, unanimous: number, rate: number}[]}}
+   */
+  function voteAnalysis(votes, sessions) {
+    const ids = Object.keys(sessions);
+    const rowsBySession = new Map(ids.map(id => [id, []]));
+    for (const vote of Object.values(votes)) {
+      for (const item of vote.stages || [vote]) rowsBySession.get(item.session)?.push(item.symbols);
+    }
+    const members = new Map();
+    const memberOf = (memberId, session) => {
+      if (!members.has(memberId)) {
+        members.set(memberId, {
+          memberId, sessions: [], counts: Object.fromEntries(VOTE_SYMBOLS.map(symbol => [symbol, 0])),
+          policy: { agree: 0, differ: 0, none: 0 }, lastSession: session, lastGroup: ""
+        });
+      }
+      return members.get(memberId);
+    };
+    const sessionRows = [];
+    for (const id of ids) {
+      const { name, roster } = sessions[id];
+      const rows = rowsBySession.get(id);
+      roster.forEach(({ memberId, group }) => {
+        const item = memberOf(memberId, id);
+        item.sessions.push(id);
+        item.lastSession = id;
+        item.lastGroup = group;
+      });
+      for (const symbols of rows) {
+        // 会派ごとの〇×の数。無所属の列は会派ではないので方針を決めない
+        const tally = new Map();
+        roster.forEach(({ group }, column) => {
+          const symbol = symbols[column];
+          if (group === "無所属" || (symbol !== "〇" && symbol !== "×")) return;
+          const entry = tally.get(group) || { yes: 0, no: 0 };
+          if (symbol === "〇") entry.yes += 1; else entry.no += 1;
+          tally.set(group, entry);
+        });
+        roster.forEach(({ memberId, group }, column) => {
+          const symbol = symbols[column];
+          const item = members.get(memberId);
+          if (symbol in item.counts) item.counts[symbol] += 1;
+          if (symbol !== "〇" && symbol !== "×") return;
+          const entry = tally.get(group);
+          if (!entry || entry.yes + entry.no < 2 || entry.yes === entry.no) { item.policy.none += 1; return; }
+          const majority = entry.yes > entry.no ? "〇" : "×";
+          item.policy[symbol === majority ? "agree" : "differ"] += 1;
+        });
+      }
+      const unanimous = rows.filter(symbols => !symbols.includes("×")).length;
+      sessionRows.push({ id, name, rows: rows.length, unanimous, rate: rows.length ? unanimous / rows.length : 0 });
+    }
+    const result = [...members.values()].map(item => {
+      const voted = item.counts["〇"] + item.counts["×"];
+      const eligible = voted + item.counts["欠"] + item.counts["－"];
+      const decided = item.policy.agree + item.policy.differ;
+      return {
+        ...item, voted, eligible,
+        attendance: eligible ? voted / eligible : null,
+        policyRate: decided ? item.policy.agree / decided : null
+      };
+    });
+    return { members: result, sessions: sessionRows };
+  }
+
   /** @param {Record<string,string|number|null>[]} rows @param {string[]} [keys] @returns {string} */
   function csv(rows, keys = Object.keys(rows[0] || {})) {
     const cell = value => {
@@ -219,5 +295,5 @@
     };
   }
 
-  window.SHINAGAWA_CIVIC = { billId, billUrl, bills, csv, districtTowns, download, loadScript, loadYears, memberVote, normalize, petitionProgress, policyArea, promiseStatus, sessionProgress, today, voteEntries };
+  window.SHINAGAWA_CIVIC = { billId, billUrl, bills, csv, districtTowns, download, loadScript, loadYears, memberVote, normalize, petitionProgress, policyArea, promiseStatus, sessionProgress, today, voteAnalysis, voteEntries };
 })();
