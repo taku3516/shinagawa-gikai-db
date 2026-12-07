@@ -263,6 +263,11 @@ class GeneratedDataTest(unittest.TestCase):
                     self.assertEqual(sessions[row["sessionId"]]["committee"], "決算特別委員会", bill_id)
                     continue
                 session = sessions[row["sessionId"]]
+                if row["basis"] == relations.BASIS_DRAFT_INTRO:
+                    # 議題名には番号が載らない。対応表（DRAFT_INTRO_BILLS）のとおりの会議・議題であること
+                    key = relations.bill_key(bills[bill_id]) or recovered.get(bill_id)
+                    self.assertIn(key, relations.DRAFT_INTRO_BILLS[(row["sessionId"], row["topicId"])], bill_id)
+                    continue
                 if row["basis"] in (relations.BASIS_MINUTES_INTRO, relations.BASIS_MINUTES_HEADING, relations.BASIS_MINUTES_UNEI):
                     continue  # 議題名ではなく発言で結んだ行。test_導入や採決の発言で結んだ関連は発言が実在する などで確かめる
                 topic = next(item for item in session["topics"] if item["id"] == row["topicId"])
@@ -730,6 +735,43 @@ class IntroRelationsTest(unittest.TestCase):
 
     def test_発言の読み込みを渡さなければ従来どおり(self) -> None:
         self.assertEqual(relations.build_year_relations(self.BILLS, [], [self.session()], {}), {})
+
+
+class DraftIntroRelationsTest(unittest.TestCase):
+    """校正原稿の委員会は、一括議題の番号が議題名に載らない。公式の導入発言を読んで作った対応表で、議題に結ぶ。"""
+
+    SESSION = {"id": "r08-20260924-5", "committee": "総務委員会", "date": "2026年9月24日", "dateIso": "2026-09-24",
+               "topics": [{"id": "topic-01", "title": "第９２議案、荏原文化センター外壁改修その他工事請負契約"}]}
+
+    def bill(self, number: int, meeting: str = "r08-3t") -> dict:
+        return {"meetingId": meeting, "number": f"第{number}号 議案", "title": "工事請負契約", "proposer": "区長提出"}
+
+    def test_表にある議案をその議題に結ぶ(self) -> None:
+        found = relations.draft_intro_relations([self.bill(93), self.bill(94)], [self.SESSION])
+        row = found[relations.bill_id(self.bill(93))]["committees"][0]
+        self.assertEqual((row["basis"], row["sessionId"], row["topicId"], row["committee"]),
+                         (relations.BASIS_DRAFT_INTRO, "r08-20260924-5", "topic-01", "総務委員会"))
+        self.assertNotIn("voiceIndex", row)
+        self.assertEqual(len(found), 2)
+
+    def test_表に無い議案は結ばない(self) -> None:
+        self.assertEqual(relations.draft_intro_relations([self.bill(95)], [self.SESSION]), {})
+
+    def test_同じ番号の別の議案があれば結ばない(self) -> None:
+        self.assertEqual(relations.draft_intro_relations([self.bill(93), self.bill(93, "r08-1r")], [self.SESSION]), {})
+
+    def test_議題名の番号で結んだ会議には足さない(self) -> None:
+        bid = relations.bill_id(self.bill(93))
+        self.assertEqual(relations.draft_intro_relations([self.bill(93)], [self.SESSION], known={bid: {"r08-20260924-5"}}), {})
+
+    def test_表の会議と議題と議案が今のデータに在る(self) -> None:
+        sessions = {session["id"]: session for session in relations.load_committee_sessions("r08")}
+        bills = {key for bill in relations.screen_bills()["r08"] if (key := relations.bill_key(bill))}
+        for (session_id, topic_id), keys in relations.DRAFT_INTRO_BILLS.items():
+            self.assertIn(session_id, sessions)
+            self.assertIn(topic_id, {topic["id"] for topic in sessions[session_id]["topics"]})
+            for key in keys:
+                self.assertIn(key, bills)
 
 
 class PlenaryBillTitlesTest(unittest.TestCase):

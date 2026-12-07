@@ -58,6 +58,20 @@ BASIS_MINUTES_HEADING = "会議録の議事の見出しに議案番号と件名�
 # 議事日程の説明（議会運営委員会）や決算の審査（決算特別委員会）は、議案ごとの審査ではない
 INTRO_EXCLUDED_COMMITTEES = ("議会運営委員会", "決算特別委員会")
 
+BASIS_DRAFT_INTRO = "校正原稿の委員長の導入発言に議案番号と件名あり（議題名には先頭の議案しか載っていない）"
+# 令和8年第3回定例会の委員会（校正原稿PDF。全文ファイルが無い）は、一括議題や審査順を変えた議案の番号が、議題名に載らない。
+# 公式の校正原稿で委員長が「次に、⑷第１０１号議案および⑻第１０５号議案…を議題に供します」と告げているのを読んで、
+# 発言がどの議題（会議ID, 議題ID）に入っているかを、議題の発言の内容と照らして決めた。校正原稿が正式会議録に置き換わったら、
+# 議題名・発言の全文から結べるので、この表は要らなくなる（test が、表の会議・議題・議案が今のデータに在ることを確かめる）。
+# ・厚生委員会 2026.09.24ko.pdf：第101・105号（⑷⑻の一括）、第84号（⑼ 補正予算の厚生委員会所管分。陳情の審査順を入れ替える前に審査）
+# ・文教委員会 2026.09.24bu.pdf：第87〜90号（⑵〜⑸の一括。第91号の直後に審査）
+# ・総務委員会 2026.09.24so.pdf：第93・94号（⑵⑶の一括。第92号の直後に審査）
+DRAFT_INTRO_BILLS: dict[tuple[str, str], tuple[BILL_KEY, ...]] = {
+    ("r08-20260924-7", "topic-03"): (("区長提出", 101), ("区長提出", 105), ("区長提出", 84)),
+    ("r08-20260924-9", "topic-02"): tuple(("区長提出", number) for number in (87, 88, 89, 90)),
+    ("r08-20260924-5", "topic-01"): (("区長提出", 93), ("区長提出", 94)),
+}
+
 # 議題名の中の議案番号。「議員提出第４号議案」と「第４号議案」は別の議案なので、前置きで区別する。
 # 「第１９号・第２１号議案」のように、末尾にだけ「議案」が付く併記もある。末尾が「議案」で終わる並びだけを拾う
 # （「令和８年請願第１号・第２号」のような請願・陳情の並びは「議案」で終わらないので拾わない）
@@ -543,6 +557,35 @@ def is_year_end_review(session: dict) -> bool:
     return str(session.get("dateIso", ""))[5:7] == "01"
 
 
+def draft_intro_relations(bills: list[dict], sessions: list[dict], recovered: Optional[dict[str, BILL_KEY]] = None,
+                          known: Optional[dict[str, set[str]]] = None) -> dict[str, dict]:
+    """DRAFT_INTRO_BILLS の表のとおり、議題名に番号が載らない議案を、校正原稿で審査された議題に結ぶ。
+    同じ年に同じ番号の別の議案があれば結ばない。議題名の番号で結んだ会議には足さない（known）。"""
+    recovered = recovered or {}
+    known = known or {}
+    by_key: dict[BILL_KEY, list[dict]] = {}
+    for bill in bills:
+        key = bill_key(bill) or recovered.get(bill_id(bill))
+        if key is not None:
+            by_key.setdefault(key, []).append(bill)
+    result: dict[str, dict] = {}
+    for session in sessions:
+        for topic in session.get("topics") or []:
+            for key in DRAFT_INTRO_BILLS.get((session["id"], topic["id"]), ()):
+                if len(by_key.get(key, [])) != 1:
+                    continue
+                bid = bill_id(by_key[key][0])
+                if session["id"] in known.get(bid, set()):
+                    continue
+                row = {
+                    "sessionId": session["id"], "topicId": topic["id"], "committee": session.get("committee", ""),
+                    "date": session.get("date", ""), "dateIso": session.get("dateIso", ""),
+                    "topicTitle": topic.get("title", ""), "basis": BASIS_DRAFT_INTRO,
+                }
+                result.setdefault(bid, {"committees": []})["committees"].append(row)
+    return result
+
+
 def merge_relations(into: dict[str, dict], found: dict[str, dict]) -> None:
     """議案IDごとの関連を足し合わせる。前年の議案には、前年自身の会議と翌年1月の会議の両方から結ばれる。"""
     for key, entry in found.items():
@@ -565,6 +608,8 @@ def build_year_relations(bills: list[dict], previous_bills: list[dict], sessions
     result = build_relations("", bills, ordinary, petitions_by_topic, recovered)
     merge_relations(result, settlement_relations(bills, ordinary, recovered))
     merge_relations(result, build_relations("", previous_bills, year_end, petitions_by_topic, recovered))
+    merge_relations(result, draft_intro_relations(bills, ordinary, recovered,
+                                                  {bid: {row["sessionId"] for row in entry["committees"]} for bid, entry in result.items()}))
     if voices_of is not None:
         known = {bid: {row["sessionId"] for row in entry["committees"]} for bid, entry in result.items()}
         merge_relations(result, intro_relations(bills, ordinary, voices_of, recovered, known))
