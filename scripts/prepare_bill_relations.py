@@ -51,6 +51,9 @@ SETTLEMENT_TOPIC_TITLE = "決算全体の審査"
 BASIS_RECOVERED_NUMBER = "委員会の議題名に議案番号あり（番号は同じ会議の本会議の会議録で件名と対応）"
 BASIS_MINUTES_INTRO = "委員長の導入・採決の発言に議案番号と件名あり（議題名には番号が残っていない会議）"
 MINUTES_INTRO_TOPIC_TITLE = "議案の審査（会議録の発言から）"
+BASIS_MINUTES_UNEI = "議会運営委員会が議員提出議案の扱い・案文を協議（委員長の発言に件名と決定の言葉あり。付託された審査ではない）"
+UNEI_COMMITTEE = "議会運営委員会"
+UNEI_TOPIC_TITLE = "議員提出議案の協議（会議録の発言から）"
 BASIS_MINUTES_HEADING = "会議録の議事の見出しに議案番号と件名あり（議題名には番号が残っておらず、導入の発言も拾えない会議）"
 # 議事日程の説明（議会運営委員会）や決算の審査（決算特別委員会）は、議案ごとの審査ではない
 INTRO_EXCLUDED_COMMITTEES = ("議会運営委員会", "決算特別委員会")
@@ -419,6 +422,75 @@ def intro_relations(bills: list[dict], sessions: list[dict], voices_of,
     return result
 
 
+# 議会運営委員会が、議員提出議案の扱いや案文を決める発言。件名の前80字・後120字の内に決定の動詞がある
+UNEI_VERB_RE = re.compile(r"議題に供|議題とし|議題と(?:いた|致)し|お諮り|ご異議|決定いたし|決定します|了承")
+UNEI_WINDOW_BEFORE = 80
+UNEI_WINDOW_AFTER = 120
+# 議会運営委員会は似た件名（広域連合議会の報告と議員の選挙、条例と施行規程）を続けて扱うので、件名は長く照合する
+UNEI_TITLE_HEAD = 20
+
+
+def unei_title_head(title: object) -> str:
+    """議会運営委員会の発言との照合に使う件名の先頭部分（intro_title_head より長い）。短すぎる件名は空。"""
+    head = INTRO_TITLE_PREFIX_RE.sub("", compact(js_normalize(title)))[:UNEI_TITLE_HEAD]
+    return head if len(head) >= MIN_TITLE_LENGTH else ""
+
+
+def unei_voice_index(voices: Voices, title: object) -> Optional[int]:
+    """議会運営委員会の委員長が、議案の件名を挙げて決定の言葉を述べた最初の発言番号。無ければ None。
+    議員提出議案は議会運営委員会が案文や扱いを協議し、本会議だけで議決する。人事案件などの区長提出議案は、ここでは結ばない。"""
+    head = unei_title_head(title)
+    if not head:
+        return None
+    for index, speaker, text in voices:
+        if "委員長" not in speaker:
+            continue
+        body = js_normalize(text)
+        for match in re.finditer(re.escape(head), body):
+            if UNEI_VERB_RE.search(body[max(0, match.start() - UNEI_WINDOW_BEFORE):match.end() + UNEI_WINDOW_AFTER]):
+                return index
+    return None
+
+
+def unei_relations(bills: list[dict], sessions: list[dict], voices_of,
+                   recovered: Optional[dict[str, BILL_KEY]] = None,
+                   known: Optional[dict[str, set[str]]] = None) -> dict[str, dict]:
+    """議員提出議案を、議会運営委員会で協議された会議に結ぶ（議題名に番号が残らない会議なので、発言から読む）。
+    同じ年に同じ件名の議員提出議案が別にあれば、どちらの協議か分けられないので結ばない。"""
+    recovered = recovered or {}
+    known = known or {}
+    candidates = []
+    for bill in bills:
+        key = bill_key(bill) or recovered.get(bill_id(bill))
+        if key is not None and key[0] == "議員提出":
+            candidates.append(bill)
+    heads: dict[str, int] = {}
+    for bill in candidates:
+        head = unei_title_head(bill.get("title"))
+        heads[head] = heads.get(head, 0) + 1
+    candidates = [bill for bill in candidates if heads[unei_title_head(bill.get("title"))] == 1]
+    result: dict[str, dict] = {}
+    for session in sessions:
+        if session.get("committee") != UNEI_COMMITTEE or not session.get("hasFullText"):
+            continue
+        voices = voices_of(session)
+        for bill in candidates:
+            bid = bill_id(bill)
+            if session["id"] in known.get(bid, set()):
+                continue
+            index = unei_voice_index(voices, bill.get("title"))
+            if index is None:
+                continue
+            result.setdefault(bid, {"committees": []})["committees"].append({
+                "sessionId": session["id"], "topicId": "", "committee": session.get("committee", ""),
+                "date": session.get("date", ""), "dateIso": session.get("dateIso", ""),
+                "topicTitle": UNEI_TOPIC_TITLE, "basis": BASIS_MINUTES_UNEI, "voiceIndex": index,
+            })
+    for entry in result.values():
+        entry["committees"].sort(key=lambda row: (row["dateIso"], row["sessionId"]))
+    return result
+
+
 def is_year_end_review(session: dict) -> bool:
     """1月の委員会か。議案番号は暦年ごとの連番で、1月は前年の第4回定例会などで付託された議案を審査する。
     当年の議案は、第1回定例会（2月）より前には提出されていない。"""
@@ -451,6 +523,8 @@ def build_year_relations(bills: list[dict], previous_bills: list[dict], sessions
         known = {bid: {row["sessionId"] for row in entry["committees"]} for bid, entry in result.items()}
         merge_relations(result, intro_relations(bills, ordinary, voices_of, recovered, known))
         merge_relations(result, intro_relations(previous_bills, year_end, voices_of, recovered, known))
+        merge_relations(result, unei_relations(bills, ordinary, voices_of, recovered, known))
+        merge_relations(result, unei_relations(previous_bills, year_end, voices_of, recovered, known))
     return result
 
 
@@ -550,6 +624,7 @@ def render(relations: dict[str, dict], generated_at: str) -> str:
         "// 結ぶのは、議題名に議案番号がある場合（番号の無い年は本会議の会議録で復元）と、同じ議題で請願も審査された場合だけ。\n"
         "// 番号の無い平成13・14年の決算だけは、同じ年の決算特別委員会の全会議につなぐ（まとめて審査した会議）。\n"
         "// 議題名に番号が残らない会議は、委員長が番号と件名を告げて議題に供した・採決した発言（会議録全文）から結ぶ。\n"
+        "// 議員提出議案は、議会運営委員会の委員長が件名を挙げて決めた発言（会議録全文）から結ぶ（付託された審査ではなく、扱い・案文の協議）。\n"
         "// 導入の発言も拾えない会議は、議事の見出し「(8) 第91号議案 件名」（会議録全文）から結ぶ。\n"
         f"window.SHINAGAWA_BILL_RELATIONS = {body};\n"
     )
