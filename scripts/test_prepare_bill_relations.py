@@ -89,6 +89,24 @@ class BillNumbersInTopicTest(unittest.TestCase):
         self.assertIsNone(relations.bill_key({"number": ""}))
         self.assertIsNone(relations.bill_key({"number": "第3号"}))
 
+    def test_提出者が議員提出なら番号に接頭辞が無くても議員提出とする(self) -> None:
+        # 令和元年第1回臨時会の議員提出第3号議案は、番号が「第3号 議案」とだけ書かれている
+        self.assertEqual(relations.bill_key({"number": "第3号 議案", "proposer": "議員提出"}), ("議員提出", 3))
+        self.assertEqual(relations.bill_key({"number": "議員提出第3号議案", "proposer": "議員提出"}), ("議員提出", 3))
+        self.assertEqual(relations.bill_key({"number": "第3号 議案", "proposer": "区長提出"}), ("区長提出", 3))
+        # 提出者の欄が無ければ、番号の書き方だけで決める（従来どおり）
+        self.assertEqual(relations.bill_key({"number": "第3号 議案"}), ("区長提出", 3))
+
+    def test_同じ年の区長提出と議員提出の同番号は別の議案として結ぶ(self) -> None:
+        bills = [
+            {"meetingId": "r01-1t", "number": "第3号 議案", "title": "補正予算", "proposer": "区長提出"},
+            {"meetingId": "r01-1r", "number": "第3号 議案", "title": "候補者の推薦について", "proposer": "議員提出"},
+        ]
+        sessions = [{"id": "r01-20190225-5", "committee": "総務委員会", "date": "2019年2月25日", "dateIso": "2019-02-25",
+                     "topics": [{"id": "topic-01", "title": "第３号議案 補正予算"}]}]
+        result = relations.build_relations("r01", bills, sessions, {})
+        self.assertEqual(list(result), ["r01-1t:第3号議案"])
+
 
 class BuildRelationsTest(unittest.TestCase):
     BILLS = [

@@ -93,11 +93,13 @@ def bill_numbers(topic_title: str) -> set[BILL_KEY]:
 
 
 def bill_key(bill: dict) -> Optional[BILL_KEY]:
-    """議案の番号（「第108号 議案」など）を（提出者の区分, 番号）にする。番号が無ければ None。"""
+    """議案の番号（「第108号 議案」など）を（提出者の区分, 番号）にする。番号が無ければ None。
+    区分は、番号に「議員提出」が付いていればそれ、無ければ提出者の欄で決める
+    （令和元年第1回臨時会の議員提出第3号議案は、番号が「第3号 議案」とだけ書かれている）。"""
     match = re.fullmatch(r"(議員提出)?第(\d{1,3})号議案", compact(str(bill.get("number", ""))))
     if not match:
         return None
-    return ("議員提出" if match.group(1) else "区長提出", int(match.group(2)))
+    return ("議員提出" if match.group(1) else proposer_kind(bill), int(match.group(2)))
 
 
 def js_normalize(value: object) -> str:
