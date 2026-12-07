@@ -77,6 +77,12 @@ class BillNumbersInTopicTest(unittest.TestCase):
         self.assertEqual(relations.bill_numbers("議員提出第４号議案 意見書の提出について"), {("議員提出", 4)})
         self.assertEqual(relations.bill_numbers("第４号議案 条例の一部改正"), {("区長提出", 4)})
 
+    def test_号が抜けた議題名も読む(self) -> None:
+        # 令和8年9月の総務委員会の議題名「第９２議案、荏原文化センター外壁改修その他工事請負契約」
+        self.assertEqual(relations.bill_numbers("第９２議案、荏原文化センター外壁改修その他工事請負契約"), {("区長提出", 92)})
+        self.assertEqual(relations.bill_numbers("第９２号議案、荏原文化センター外壁改修その他工事請負契約"), {("区長提出", 92)})
+        self.assertEqual(relations.bill_numbers("第３回定例会の日程"), set())
+
     def test_議案番号の無い議題は空(self) -> None:
         self.assertEqual(relations.bill_numbers("議員提出議案"), set())
         self.assertEqual(relations.bill_numbers("しながわシティランの開催に向けた進捗"), set())
@@ -87,7 +93,9 @@ class BillNumbersInTopicTest(unittest.TestCase):
         self.assertEqual(relations.bill_key({"number": "第108号 議案"}), ("区長提出", 108))
         self.assertEqual(relations.bill_key({"number": "議員提出第4号議案"}), ("議員提出", 4))
         self.assertIsNone(relations.bill_key({"number": ""}))
-        self.assertIsNone(relations.bill_key({"number": "第3号"}))
+        # 令和8年第1回臨時会の議案は、番号が「第56号」とだけ書かれている
+        self.assertEqual(relations.bill_key({"number": "第56号", "proposer": "区長提出"}), ("区長提出", 56))
+        self.assertIsNone(relations.bill_key({"number": "第3回"}))
 
     def test_提出者が議員提出なら番号に接頭辞が無くても議員提出とする(self) -> None:
         # 令和元年第1回臨時会の議員提出第3号議案は、番号が「第3号 議案」とだけ書かれている
@@ -325,7 +333,9 @@ class GeneratedDataTest(unittest.TestCase):
                 self.assertEqual((relations.bill_key(bill) or recovered[bill_id])[0], "議員提出", bill_id)
                 voices = [voice for voice in relations.load_chair_voices(session) if voice[0] == row["voiceIndex"]]
                 self.assertEqual(len(voices), 1, bill_id)
-                self.assertEqual(relations.unei_voice_index(voices, bill.get("title")), row["voiceIndex"], bill_id)
+                number = (relations.bill_key(bill) or recovered[bill_id])[1]
+                # 件名か番号のどちらかで、その発言が確かめられる
+                self.assertEqual(relations.unei_voice_index(voices, bill.get("title"), number), row["voiceIndex"], bill_id)
                 checked += 1
         self.assertGreater(checked, 30)
 
@@ -601,6 +611,24 @@ class UneiRelationsTest(unittest.TestCase):
 
     def test_決定の動詞が無ければ結ばない(self) -> None:
         self.assertEqual(self.run_for(voices_of=self.voices_of("ガザ地区の即時停戦を求める決議について、先日ご意見をいただきました。")), {})
+
+    NUMBER_TEXT = ("こちらの決議案につきましては、議員提出第5号議案として、明日の本会議の中で取り上げ、議決することとなりますが、"
+                   "本件の提出者または賛成者になられる会派はございますでしょうか。")
+
+    def test_件名が無くても議員提出の番号と取り上げ議決の言葉があれば結ぶ(self) -> None:
+        row = self.run_for(voices_of=self.voices_of(self.NUMBER_TEXT))[relations.bill_id(self.BILL)]["committees"][0]
+        self.assertEqual((row["basis"], row["voiceIndex"]), (relations.BASIS_MINUTES_UNEI, 42))
+
+    def test_番号だけの発言でも別の番号や区長提出の番号には結ばない(self) -> None:
+        self.assertEqual(self.run_for(voices_of=self.voices_of(self.NUMBER_TEXT.replace("第5号", "第6号"))), {})
+        self.assertEqual(self.run_for(voices_of=self.voices_of(self.NUMBER_TEXT.replace("議員提出第5号議案", "第5号議案"))), {})
+
+    def test_番号だけの発言でも取り上げや議決の言葉が無ければ結ばない(self) -> None:
+        self.assertEqual(self.run_for(voices_of=self.voices_of("議員提出第5号議案について、資料が配られました。")), {})
+
+    def test_同じ年に同じ番号の議員提出議案が複数あれば番号では結ばない(self) -> None:
+        other = {**self.BILL, "meetingId": "r05-3t", "title": "別の決議に関する件の議員提出議案"}
+        self.assertEqual(self.run_for(bills=[self.BILL, other], voices_of=self.voices_of(self.NUMBER_TEXT)), {})
 
     def test_同じ年に同じ件名の議員提出議案が別にあれば結ばない(self) -> None:
         other = {**self.BILL, "meetingId": "r05-3t", "number": "議員提出 第3号 議案"}
