@@ -100,3 +100,33 @@ html[data-reading="detail"] [data-reading-copy="standard"] { display: none; }
 .civic-talk { border-inline-start: 6px solid var(--c-accent); margin-block: 1.4rem; }
 .civic-talk > h2 { margin-block-start: 0; }
 .civic-talk__badge { display: inline-block; padding: 0 .5em; border: 1px solid var(--c-accent-border); background: var(--c-accent-pale); color: var(--c-ink); border-radius: 999px; font-size: .875em; }
+
+/* 賛否ページの分析タブ（civic-vote-analysis.js）。順位は付けず、事実の数字を並べる */
+.va-tabs { display: flex; gap: 8px; margin: 0 0 16px; }
+.va-tabs button {
+  min-height: 44px; border: 1px solid var(--c-border); border-radius: 3px; background: #fff;
+  padding: 8px 18px; color: var(--c-main-dark); font-size: calc(14px * var(--fs)); font-weight: 700; cursor: pointer;
+}
+.va-tabs button[aria-selected="true"] { border-color: var(--c-main); background: var(--c-main-pale); }
+.va-method { border: 1px solid var(--c-border); border-left: 4px solid var(--c-main); border-radius: 3px; background: var(--c-card); padding: 14px 18px; margin-bottom: 22px; }
+.va-method h2 { margin: 0 0 6px; font-size: calc(17px * var(--fs)); }
+.va-method li, .va-method p { font-size: calc(13px * var(--fs)); line-height: 1.9; color: var(--c-ink-soft); }
+.va-method ul { margin: 6px 0 0; padding-left: 1.2em; }
+.va-trend { list-style: none; margin: 10px 0 24px; padding: 0; display: grid; gap: 6px; }
+.va-trend li { display: grid; grid-template-columns: 11.5em minmax(0, 1fr) 10em; gap: 4px 10px; align-items: center; font-size: calc(12px * var(--fs)); }
+.va-bar { display: block; height: 14px; border: 1px solid var(--c-border); border-radius: 2px; background: #fff; overflow: hidden; }
+.va-bar i { display: block; height: 100%; background: var(--c-main); }
+.va-num { color: var(--c-ink-soft); text-align: right; }
+.va-members { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 10px; margin-bottom: 16px; }
+.va-member { border: 1px solid var(--c-border); border-radius: 3px; background: var(--c-card); padding: 10px 14px; }
+.va-member__name { margin: 0 0 6px; font-size: calc(15px * var(--fs)); font-weight: 700; }
+.va-member dl { display: grid; grid-template-columns: 9em 1fr; gap: 3px 8px; margin: 0; font-size: calc(12px * var(--fs)); }
+.va-member dt { color: var(--c-ink-soft); font-weight: 700; }
+.va-member dd { margin: 0; }
+.va-member small { color: var(--c-ink-soft); margin-left: 4px; }
+@media (max-width: 700px) {
+  .va-trend li { grid-template-columns: minmax(0, 1fr) auto; }
+  .va-trend .va-bar { grid-column: 1 / -1; grid-row: 2; }
+  .va-trend .va-num { grid-row: 1; grid-column: 2; }
+  .va-trend .va-name { grid-row: 1; grid-column: 1; }
+}
