@@ -937,6 +937,48 @@ class ExactTitleRecoveryTest(unittest.TestCase):
         self.assertEqual(relations.recover_bill_keys([self.bill(self.A), self.bill(self.B)], titles), {})
 
 
+class DesignationRecoveryTest(unittest.TestCase):
+    """同じ件名「指定管理者の指定について」が並ぶ議案の番号を、本会議の説明の施設・期間から復元する。"""
+
+    def setUp(self) -> None:
+        relations._DESIGNATIONS["x99"] = {"x99-1t": {
+            71: ("総合区民会館", "平成26年4月1日から平成31年3月31日"),
+            72: ("ぷりすくーる西五反田", "平成26年4月1日から平成31年3月31日"),
+            73: ("東大井ホーム", "平成26年4月1日から平成31年3月31日"),
+        }}
+
+    def tearDown(self) -> None:
+        relations._DESIGNATIONS.pop("x99", None)
+
+    @staticmethod
+    def bill(name: str, summary: str) -> dict:
+        return {"meetingId": "x99-1t", "title": "指定管理者の指定について", "proposer": "区長", "summary": summary,
+                "recordKey": f"record-{name}", "number": None}
+
+    def summary(self, facility: str, period: str = "平成２６年４月１日～平成３１年３月３１日") -> str:
+        return f"公の施設の管理を行わせるため、指定管理者を指定する。 施設の名称 {facility} 指定管理者 団体 指定期間 {period}"
+
+    def test_施設と期間が合う番号を復元する(self) -> None:
+        bills = [self.bill("a", self.summary("品川区立総合区民会館")), self.bill("b", self.summary("品川区立ぷりすくーる西五反田"))]
+        keys = relations.designation_keys(bills)
+        self.assertEqual(sorted(keys.values()), [("区長提出", 71), ("区長提出", 72)])
+
+    def test_中黒で区切る書き方も読む(self) -> None:
+        bills = [self.bill("a", "施設の名称 品川区立総合区民会館 ・指定管理者 団体 ・指定期間 平成２６年４月１日～平成３１年３月３１日")]
+        self.assertEqual(list(relations.designation_keys(bills).values()), [("区長提出", 71)])
+
+    def test_期間が違えば復元しない(self) -> None:
+        bills = [self.bill("a", self.summary("品川区立総合区民会館", "平成２６年４月１日～平成２９年３月３１日"))]
+        self.assertEqual(relations.designation_keys(bills), {})
+
+    def test_同じ番号に合う議案が2つあれば復元しない(self) -> None:
+        bills = [self.bill("a", self.summary("品川区立総合区民会館")), self.bill("b", self.summary("品川区立総合区民会館") + " 備考")]
+        self.assertEqual(relations.designation_keys(bills), {})
+
+    def test_説明に無い施設は復元しない(self) -> None:
+        self.assertEqual(relations.designation_keys([self.bill("a", self.summary("品川区立どこか"))]), {})
+
+
 class RecoveredRelationsTest(unittest.TestCase):
     BILLS = [{"meetingId": "h20-1t", "number": "", "title": "品川区公告式条例の一部を改正する条例", "proposer": "区長提出"}]
     SESSIONS = [{

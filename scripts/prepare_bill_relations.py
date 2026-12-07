@@ -205,6 +205,63 @@ def load_plenary_bill_titles(year_id: str) -> dict[str, dict[str, set[BILL_KEY]]
     return result
 
 
+# 本会議の議案説明（と委員長報告）は、指定管理者の指定を「第96号議案、指定管理者の指定について。本案は、品川区立○○の管理を行わせるため、…
+# 指定する団体の名称は、△△で、指定期間は、平成23年4月1日から平成28年3月31日までの5年間であります」と、番号つきで施設・団体・期間を述べる。
+# 議案の件名はどれも「指定管理者の指定について」で番号も無いので、議案の要旨（施設の名称・指定管理者・指定期間）と突き合わせて番号を決める
+DESIGNATION_RE = re.compile(
+    r"第(\d{1,3})号議案[、,]?指定管理者の指定について[。、]?(?:ご報告申し上げます[。、]?)?本案は[、,]?(.+?)の管理を行わせるため"
+    r".{0,160}?指定期間は[、,]?(.+?)(?:までの|まで|の)\d*年間")
+DESIGNATION_SUMMARY_RE = re.compile(r"施設の名称\s*(.+?)\s*・?\s*指定管理者\s*(.+?)\s*・?\s*指定期間\s*(.+)$", re.S)
+_DESIGNATIONS: dict[str, dict[str, dict[int, tuple[str, str]]]] = {}
+
+
+def load_plenary_designations(year_id: str) -> dict[str, dict[int, tuple[str, str]]]:
+    """1年分の本会議の会議録から、会議ID → 議案番号 → （施設の名称の文, 指定期間）を作る。「品川区立」は除き、NFKC・空白除去ずみ。"""
+    if year_id not in _DESIGNATIONS:
+        found: dict[str, dict[int, tuple[str, str]]] = {}
+        index_path = DATA / f"{year_id}-plenary-minutes.js"
+        days = (pp.read_json_value(index_path.read_text(encoding="utf-8"), "year.plenaryMinutes =") or []) if index_path.exists() else []
+        for day in days:
+            path = DATA / "minutes" / year_id / f"{day['id']}.js"
+            doc = pp.read_json_value(path.read_text(encoding="utf-8"), "registerMinutes(") if path.exists() else None
+            for voice in (doc or {}).get("voices") or []:
+                for match in DESIGNATION_RE.finditer(js_normalize(voice.get("text") or "")):
+                    entry = (match.group(2).replace("品川区立", ""), match.group(3))
+                    found.setdefault(day["meetingId"], {}).setdefault(int(match.group(1)), entry)
+        _DESIGNATIONS[year_id] = found
+    return _DESIGNATIONS[year_id]
+
+
+def designation_keys(bills: list[dict]) -> dict[str, BILL_KEY]:
+    """同じ件名の「指定管理者の指定について」が並ぶ会議で、議案の要旨の施設の名称・指定期間が、本会議の説明と合う番号を復元する。
+    議案の施設がすべて説明の施設の文に含まれ、指定期間が同じ番号がちょうど1つで、その番号に合う議案もちょうど1つのときだけ。"""
+    result: dict[str, BILL_KEY] = {}
+    by_meeting: dict[str, list[dict]] = {}
+    for bill in bills:
+        if bill_key(bill) is None and "指定管理者の指定" in js_normalize(bill.get("title")):
+            by_meeting.setdefault(bill["meetingId"], []).append(bill)
+    for meeting, group in by_meeting.items():
+        entries = load_plenary_designations(meeting.split("-")[0]).get(meeting, {})
+        matches: dict[str, set[int]] = {}
+        for bill in group:
+            summary = DESIGNATION_SUMMARY_RE.search(str(bill.get("summary") or ""))
+            if not summary:
+                continue
+            facilities = [js_normalize(name).replace("品川区立", "") for name in summary.group(1).split()]
+            period = re.sub(r"[~〜～]", "から", js_normalize(summary.group(3).split()[0]))
+            matches[bill_id(bill)] = {number for number, (text, entry_period) in entries.items()
+                                      if facilities and all(name in text for name in facilities) and entry_period == period}
+        claimed: dict[int, int] = {}
+        for numbers in matches.values():
+            for number in numbers:
+                claimed[number] = claimed.get(number, 0) + 1
+        for bill in group:
+            numbers = matches.get(bill_id(bill), set())
+            if len(numbers) == 1 and claimed[next(iter(numbers))] == 1:
+                result[bill_id(bill)] = ("区長提出", next(iter(numbers)))
+    return result
+
+
 def proposer_kind(bill: dict) -> str:
     """議案の提出者を「議員提出」か「区長提出」に分ける。"""
     return "議員提出" if "議員" in str(bill.get("proposer", "")) else "区長提出"
@@ -241,6 +298,9 @@ def recover_bill_keys(bills: list[dict], titles_by_meeting: dict[str, dict[str, 
             key = exact_title_key(bill, bills, titles_by_meeting)
             if key is not None:
                 recovered[bill_id(bill)] = key
+    # 同じ件名が並ぶ指定管理者の指定は、議案の要旨と本会議の説明（施設・期間）で突き合わせる
+    for bid, key in designation_keys(bills).items():
+        recovered.setdefault(bid, key)
     return recovered
 
 
