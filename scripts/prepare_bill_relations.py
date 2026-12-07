@@ -12,7 +12,9 @@
 次は結ばない。
 - 同じ委員会・同じ日に審査されただけの組み合わせ（中身が無関係なことが多い）
 - 件名のキーワードが似ているだけの組み合わせ
-- 議案番号が無い議案（平成15〜25年の議案は番号が収録されていない）
+- 議案番号が無く、番号を確実に決められない議案
+  （平成15〜25年の議案は番号が収録されていない。同じ会議の本会議の会議録に「第○号議案 件名」があり、
+  提出者も一致し、一対一で決まるものだけ、番号を復元して上の根拠に乗せる）
 
 使い方:
     python3 scripts/prepare_bill_relations.py          # data/bill-relations.js を書く
@@ -25,6 +27,7 @@ import argparse
 import json
 import re
 import sys
+import unicodedata
 from datetime import date
 from pathlib import Path
 from typing import Optional
@@ -39,6 +42,7 @@ OUT_PATH = DATA / "bill-relations.js"
 
 BASIS_TOPIC_NUMBER = "委員会の議題名に議案番号あり"
 BASIS_SAME_TOPIC = "同じ議題で審査"
+BASIS_RECOVERED_NUMBER = "委員会の議題名に議案番号あり（番号は同じ会議の本会議の会議録で件名と対応）"
 
 # 議題名の中の議案番号。「議員提出第４号議案」と「第４号議案」は別の議案なので、前置きで区別する。
 # 「第１９号・第２１号議案」のように、末尾にだけ「議案」が付く併記もある。末尾が「議案」で終わる並びだけを拾う
@@ -92,16 +96,123 @@ def bill_key(bill: dict) -> Optional[BILL_KEY]:
     return ("議員提出" if match.group(1) else "区長提出", int(match.group(2)))
 
 
+def js_normalize(value: object) -> str:
+    """画面（civic-data.js の normalize）と同じ。NFKC にして空白を除き、小文字にする。"""
+    return re.sub(r"\s+", "", unicodedata.normalize("NFKC", "" if value is None else str(value))).lower()
+
+
+def js_key_for(text: str) -> str:
+    """画面（civic-data.js の keyFor）と同じ FNV-1a ハッシュ。36進で返す。"""
+    value = 2166136261
+    for char in text:
+        value = ((value ^ ord(char)) * 16777619) & 0xFFFFFFFF
+    digits = "0123456789abcdefghijklmnopqrstuvwxyz"
+    out = ""
+    while True:
+        value, rest = divmod(value, 36)
+        out = digits[rest] + out
+        if value == 0:
+            return out
+
+
 def bill_id(bill: dict) -> str:
     """画面（civic-data.js の billId）と同じ議案ID。既存URLを保つため recordKey を番号より優先する。
-    番号は NFKC にして空白を除く。"""
-    number = re.sub(r"\s+", "", str(bill.get("number", "")).translate(pp.ZEN_DIGITS)).lower()
-    return f"{bill['meetingId']}:{bill.get('recordKey') or number}"
+    番号も無ければ、件名・要旨・リンクのハッシュ（record-…）。tests が全議案で画面のIDと一致を確かめる。"""
+    identity = bill.get("recordKey") or js_normalize(bill.get("number"))
+    if not identity:
+        parts = [bill.get("title"), bill.get("summary"), *[link.get("url") for link in bill.get("links") or []]]
+        identity = "record-" + js_key_for("|".join(js_normalize(part) for part in parts))
+    return f"{bill['meetingId']}:{identity}"
+
+
+# 本会議の会議録で、議案の番号と件名が並ぶ言い方（「第６１号議案、品川区…条例について」）。
+# 件名は、「について」・読点・併記の「および」などの手前まで（補正予算の「（第５号）」の号数は件名に含める）。
+# 「第１００号議案、第１０２号議案および…」のように番号が続くときは、次の番号を件名と取り違えない
+PLENARY_BILL_RE = re.compile(
+    r"(議員提出)?第(\d{1,3})号議案[、,，]?(?!(?:議員提出)?第\d)"
+    r"([^。「」、,]{4,90}?)(?=について|[、,。]|および|並びに|$)")
+# 件名の照合に使う最小の長さ（これより短い件名は、別の議案の件名の一部に当たりやすい）
+MIN_TITLE_LENGTH = 6
+
+
+def plenary_bill_titles(text: str) -> list[tuple[BILL_KEY, str]]:
+    """本会議の発言から、（議案番号, 件名）の組を読む。件名は NFKC・空白除去・末尾の「について」を除いた形。"""
+    found: list[tuple[BILL_KEY, str]] = []
+    for match in PLENARY_BILL_RE.finditer(js_normalize(text)):
+        title = re.sub(r"について$", "", match.group(3))
+        # 議事日程の羅列（「…請負契約日程第16第113号議案…」）は、区切りが無く次の議案まで件名に入る。取り違えの元なので捨てる
+        if re.search(r"日程第|号議案", title):
+            continue
+        found.append((("議員提出" if match.group(1) else "区長提出", int(match.group(2))), title))
+    return found
+
+
+def load_plenary_bill_titles(year_id: str) -> dict[str, dict[str, set[BILL_KEY]]]:
+    """1年分の本会議の会議録から、会議ID → 件名 → 議案番号の集合 を作る。"""
+    index_path = DATA / f"{year_id}-plenary-minutes.js"
+    if not index_path.exists():
+        return {}
+    days = pp.read_json_value(index_path.read_text(encoding="utf-8"), "year.plenaryMinutes =") or []
+    result: dict[str, dict[str, set[BILL_KEY]]] = {}
+    for day in days:
+        path = DATA / "minutes" / year_id / f"{day['id']}.js"
+        if not path.exists():
+            continue
+        doc = pp.read_json_value(path.read_text(encoding="utf-8"), "registerMinutes(")
+        if doc is None:
+            raise SystemExit(f"{path.relative_to(ROOT)} から会議録を読み取れませんでした")
+        titles = result.setdefault(day["meetingId"], {})
+        for voice in doc.get("voices") or []:
+            for key, title in plenary_bill_titles(voice.get("text") or ""):
+                titles.setdefault(title, set()).add(key)
+    return result
+
+
+def proposer_kind(bill: dict) -> str:
+    """議案の提出者を「議員提出」か「区長提出」に分ける。"""
+    return "議員提出" if "議員" in str(bill.get("proposer", "")) else "区長提出"
+
+
+def titles_overlap(first: str, second: str) -> bool:
+    """件名の一方が他方を含むか（短すぎる件名は照合しない）。"""
+    if len(first) < MIN_TITLE_LENGTH or len(second) < MIN_TITLE_LENGTH:
+        return False
+    return first in second or second in first
+
+
+def recover_bill_keys(bills: list[dict], titles_by_meeting: dict[str, dict[str, set[BILL_KEY]]]) -> dict[str, BILL_KEY]:
+    """番号の無い議案の番号を、同じ会議の本会議の会議録から復元する。議案ID → 番号。
+    次のすべてを満たすときだけ復元し、迷うときは結ばない。
+    - 議案の会議IDと、会議録の会議IDが同じ
+    - 提出者（区長提出・議員提出）が番号の区分と同じ
+    - 件名が重なる番号がちょうど1つ
+    - 同じ会議に、件名の重なる別の議案が無い（補正予算のように同名が並ぶ議案を取り違えない）"""
+    recovered: dict[str, BILL_KEY] = {}
+    for bill in bills:
+        if bill_key(bill) is not None:
+            continue
+        title = js_normalize(bill.get("title"))
+        kind = proposer_kind(bill)
+        found = {key for known, keys in titles_by_meeting.get(bill["meetingId"], {}).items()
+                 if titles_overlap(title, known) for key in keys if key[0] == kind}
+        # 同名の議案が並ぶ（補正予算など）と、どれがどの番号か決められない。別の行なら、同じIDでも競合として数える
+        rivals = [other for other in bills if other is not bill and other["meetingId"] == bill["meetingId"]
+                  and titles_overlap(title, js_normalize(other.get("title")))]
+        if len(found) == 1 and not rivals:
+            recovered[bill_id(bill)] = next(iter(found))
+    return recovered
 
 
 def build_relations(year_id: str, bills: list[dict], sessions: list[dict],
-                    petitions_by_topic: dict[tuple[str, str], list[dict]]) -> dict[str, dict]:
-    """1年分の議案と委員会会議を突き合わせる。関連のある議案だけを議案IDで返す。"""
+                    petitions_by_topic: dict[tuple[str, str], list[dict]],
+                    recovered: Optional[dict[str, BILL_KEY]] = None) -> dict[str, dict]:
+    """1年分の議案と委員会会議を突き合わせる。関連のある議案だけを議案IDで返す。
+    recovered は、番号の無い議案の復元した番号（議案ID → 番号）。復元した番号で結んだ関連は、根拠を区別する。"""
+    recovered = recovered or {}
+
+    def key_of(bill: dict) -> Optional[BILL_KEY]:
+        return bill_key(bill) or recovered.get(bill_id(bill))
+
     topics_by_number: dict[BILL_KEY, list[tuple[dict, dict]]] = {}
     for session in sessions:
         for topic in session.get("topics") or []:
@@ -111,15 +222,16 @@ def build_relations(year_id: str, bills: list[dict], sessions: list[dict],
     # 同じ年に同じ番号の別の議案があれば（臨時会と定例会で番号が重なる年がある）、どちらか決められないので結ばない
     ids_by_key: dict[BILL_KEY, set[str]] = {}
     for bill in bills:
-        key = bill_key(bill)
+        key = key_of(bill)
         if key is not None:
             ids_by_key.setdefault(key, set()).add(bill_id(bill))
 
     result: dict[str, dict] = {}
     for bill in bills:
-        key = bill_key(bill)
+        key = key_of(bill)
         if key is None or key not in topics_by_number or len(ids_by_key[key]) > 1:
             continue
+        basis = BASIS_TOPIC_NUMBER if bill_key(bill) else BASIS_RECOVERED_NUMBER
         committees: list[dict] = []
         petitions: list[dict] = []
         seen_petitions: set[str] = set()
@@ -127,7 +239,7 @@ def build_relations(year_id: str, bills: list[dict], sessions: list[dict],
             row = {
                 "sessionId": session["id"], "topicId": topic["id"], "committee": session.get("committee", ""),
                 "date": session.get("date", ""), "dateIso": session.get("dateIso", ""),
-                "topicTitle": topic.get("title", ""), "basis": BASIS_TOPIC_NUMBER,
+                "topicTitle": topic.get("title", ""), "basis": basis,
             }
             # 全文掲載済みの会議は、議題の見出しが画面に出ない。最初の質疑の発言へ飛べるよう発言番号を持つ
             voices = [item["voiceIndex"] for item in topic.get("exchanges") or [] if item.get("voiceIndex")]
@@ -165,13 +277,14 @@ def merge_relations(into: dict[str, dict], found: dict[str, dict]) -> None:
 
 
 def build_year_relations(bills: list[dict], previous_bills: list[dict], sessions: list[dict],
-                         petitions_by_topic: dict[tuple[str, str], list[dict]]) -> dict[str, dict]:
+                         petitions_by_topic: dict[tuple[str, str], list[dict]],
+                         recovered: Optional[dict[str, BILL_KEY]] = None) -> dict[str, dict]:
     """1年分の委員会会議を、結ぶ議案の年を分けて突き合わせる。
     1月の会議は前年の議案に、2月以降の会議は当年の議案に結ぶ（年をまたぐ審査を同番号の別の議案に結ばない）。"""
     year_end = [session for session in sessions if is_year_end_review(session)]
     ordinary = [session for session in sessions if not is_year_end_review(session)]
-    result = build_relations("", bills, ordinary, petitions_by_topic)
-    merge_relations(result, build_relations("", previous_bills, year_end, petitions_by_topic))
+    result = build_relations("", bills, ordinary, petitions_by_topic, recovered)
+    merge_relations(result, build_relations("", previous_bills, year_end, petitions_by_topic, recovered))
     return result
 
 
@@ -207,6 +320,11 @@ def build_all() -> tuple[dict[str, dict], dict[str, dict]]:
     petitions_by_topic = load_petitions_by_topic()
     years = pp.load_site()["years"]  # 新しい年が先頭。次の要素が前年
     all_bills = {meta["id"]: load_bills(meta) for meta in years}
+    # 番号の無い議案の番号を、同じ会議の本会議の会議録から復元する（確実な一対一のときだけ）
+    recovered: dict[str, BILL_KEY] = {}
+    for meta in years:
+        if any(bill_key(bill) is None for bill in all_bills[meta["id"]]):
+            recovered.update(recover_bill_keys(all_bills[meta["id"]], load_plenary_bill_titles(meta["id"])))
     relations: dict[str, dict] = {}
     stats: dict[str, dict] = {}
     for index, meta in enumerate(years):
@@ -214,11 +332,12 @@ def build_all() -> tuple[dict[str, dict], dict[str, dict]]:
         bills = all_bills[year_id]
         previous = all_bills[years[index + 1]["id"]] if index + 1 < len(years) else []
         sessions = load_committee_sessions(year_id)
-        found = build_year_relations(bills, previous, sessions, petitions_by_topic)
+        found = build_year_relations(bills, previous, sessions, petitions_by_topic, recovered)
         merge_relations(relations, found)
         stats[year_id] = {
             "bills": len({bill_id(bill) for bill in bills}),
             "numbered": len({bill_id(bill) for bill in bills if bill_key(bill)}),
+            "recovered": len({bill_id(bill) for bill in bills if bill_id(bill) in recovered}),
             "related": len(found),
             "withPetitions": sum(1 for entry in found.values() if entry.get("petitions")),
             "sessions": len(sessions),
@@ -232,7 +351,7 @@ def render(relations: dict[str, dict], generated_at: str) -> str:
     return (
         "// 品川区議会DB データファイル（議案ID → 関連する委員会の議題・請願）\n"
         "// scripts/prepare_bill_relations.py が議案・委員会議題・請願台帳から生成。手で編集しない。\n"
-        "// 結ぶのは、議題名に議案番号がある場合と、同じ議題で請願も審査された場合だけ。\n"
+        "// 結ぶのは、議題名に議案番号がある場合（番号の無い年は本会議の会議録で復元）と、同じ議題で請願も審査された場合だけ。\n"
         f"window.SHINAGAWA_BILL_RELATIONS = {body};\n"
     )
 
@@ -252,7 +371,7 @@ def main() -> int:
 
     relations, stats = build_all()
     for year_id, row in stats.items():
-        print(f"{year_id}: 議案{row['bills']}件 番号あり{row['numbered']}件 関連{row['related']}件 "
+        print(f"{year_id}: 議案{row['bills']}件 番号あり{row['numbered']}件 復元{row['recovered']}件 関連{row['related']}件 "
               f"請願あり{row['withPetitions']}件 委員会{row['sessions']}回")
     print(f"合計: 関連 {len(relations)}件 / 関連請願あり {sum(1 for e in relations.values() if e.get('petitions'))}件")
 

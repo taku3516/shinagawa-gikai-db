@@ -221,21 +221,189 @@ class GeneratedDataTest(unittest.TestCase):
     def test_すべての関連の議題が実在し議題名に議案番号がある(self) -> None:
         sessions = {}
         bills = {}
+        recovered = {}
         for year_id in {key.split("-")[0] for key in self.data["bills"]}:
             for session in relations.load_committee_sessions(year_id):
                 sessions[session["id"]] = session
             meta = next(item for item in relations.pp.load_site()["years"] if item["id"] == year_id)
-            for bill in relations.load_bills(meta):
+            year_bills = relations.load_bills(meta)
+            recovered.update(relations.recover_bill_keys(year_bills, relations.load_plenary_bill_titles(year_id)))
+            for bill in year_bills:
                 bills[relations.bill_id(bill)] = bill
         for bill_id, entry in self.data["bills"].items():
             for row in entry["committees"]:
                 session = sessions[row["sessionId"]]
                 topic = next(item for item in session["topics"] if item["id"] == row["topicId"])
-                self.assertIn(relations.bill_key(bills[bill_id]), relations.bill_numbers(topic["title"]), bill_id)
+                key = relations.bill_key(bills[bill_id]) or recovered.get(bill_id)
+                self.assertIn(key, relations.bill_numbers(topic["title"]), bill_id)
+                # 番号が収録されている議案は従来の根拠、復元した議案は復元の根拠
+                expected = relations.BASIS_TOPIC_NUMBER if relations.bill_key(bills[bill_id]) else relations.BASIS_RECOVERED_NUMBER
+                self.assertEqual(row["basis"], expected, bill_id)
                 self.assertEqual(row["topicTitle"], topic["title"])
                 if "voiceIndex" in row:
                     self.assertTrue(session.get("hasFullText"), bill_id)
                     self.assertIn(row["voiceIndex"], [item.get("voiceIndex") for item in topic["exchanges"]], bill_id)
+
+    def test_復元した番号の関連は根拠が区別され対象は番号の無い年だけ(self) -> None:
+        recovered_ids = [bill_id for bill_id, entry in self.data["bills"].items()
+                         if any(row["basis"] == relations.BASIS_RECOVERED_NUMBER for row in entry["committees"])]
+        self.assertGreater(len(recovered_ids), 250)
+        # 復元の対象は番号の無い年（平成15〜25年）だけ
+        for bill_id in recovered_ids:
+            self.assertRegex(bill_id, r"^h(1[5-9]|2[0-5])-")
+
+    def test_平成20年の議案が委員会の審査につながる(self) -> None:
+        years = {item["id"]: item for item in relations.pp.load_site()["years"]}
+        linked = [bill for bill in relations.load_bills(years["h20"]) if relations.bill_id(bill) in self.data["bills"]]
+        self.assertGreater(len(linked), 10)
+
+
+class JsBillIdTest(unittest.TestCase):
+    """番号の無い議案のIDは、画面（civic-data.js の billId）と同じ record-<ハッシュ> にする。"""
+
+    def test_番号の無い議案は件名などのハッシュでIDを作る(self) -> None:
+        bill = {"meetingId": "h20-1t", "number": "", "title": "品川区職員定数条例の一部を改正する条例",
+                "summary": None,
+                "links": [{"url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h20_01/h20_01t"}]}
+        self.assertRegex(relations.bill_id(bill), r"^h20-1t:record-[0-9a-z]+$")
+
+    def test_件名の違う議案は別のIDになる(self) -> None:
+        one = {"meetingId": "h20-1t", "number": "", "title": "条例その1"}
+        two = {"meetingId": "h20-1t", "number": "", "title": "条例その2"}
+        self.assertNotEqual(relations.bill_id(one), relations.bill_id(two))
+
+    def test_番号があれば番号をIDにする(self) -> None:
+        self.assertEqual(relations.bill_id({"meetingId": "r08-1t", "number": "第10号 議案"}), "r08-1t:第10号議案")
+
+    def test_全議案のIDが画面のbillIdと一致する(self) -> None:
+        """Node で civic-data.js の billId を動かし、Python 側と全件突き合わせる。"""
+        import json
+        import shutil
+        import subprocess
+        if shutil.which("node") is None:
+            self.skipTest("node が無い")
+        years = relations.pp.load_site()["years"]
+        bills = [bill for meta in years for bill in relations.load_bills(meta)]
+        script = (
+            "const fs=require('fs'),vm=require('vm');const c=vm.createContext({window:{},URLSearchParams,TextEncoder});"
+            "vm.runInContext(fs.readFileSync('civic-data.js','utf8'),c);"
+            "const bills=JSON.parse(fs.readFileSync(0,'utf8'));"
+            "process.stdout.write(JSON.stringify(bills.map(b=>c.window.SHINAGAWA_CIVIC.billId(b))));")
+        run = subprocess.run(["node", "-e", script], input=json.dumps(bills, ensure_ascii=False),
+                             capture_output=True, text=True, cwd=relations.ROOT, check=True)
+        expected = json.loads(run.stdout)
+        self.assertEqual(len(expected), len(bills))
+        mismatched = [(a, b) for a, b in zip(expected, (relations.bill_id(bill) for bill in bills)) if a != b]
+        self.assertEqual(mismatched[:3], [])
+
+
+class PlenaryBillTitlesTest(unittest.TestCase):
+    """本会議の会議録から「第○号議案 件名」の対応を取り出す。"""
+
+    def test_番号と件名の対応を読む(self) -> None:
+        text = "それでは、第６１号議案、品川区特別区税条例の一部を改正する条例について、提案理由を説明します。"
+        self.assertEqual(relations.plenary_bill_titles(text),
+                         [(("区長提出", 61), "品川区特別区税条例の一部を改正する条例")])
+
+    def test_議員提出は区長提出と区別する(self) -> None:
+        text = "議員提出第３号議案、東京都後期高齢者医療広域連合議会議員の選挙における候補者の推薦について"
+        self.assertEqual([key for key, _ in relations.plenary_bill_titles(text)], [("議員提出", 3)])
+
+    def test_補正予算の号数かっこまで件名に含める(self) -> None:
+        text = "第１１９号議案、令和４年度品川区一般会計補正予算（第５号）、"
+        titles = relations.plenary_bill_titles(text)
+        self.assertEqual(titles[0][0], ("区長提出", 119))
+        self.assertTrue(titles[0][1].endswith("補正予算(第5号)"), titles)
+
+    def test_議案番号の無い文は空(self) -> None:
+        self.assertEqual(relations.plenary_bill_titles("これより一般質問を行います。"), [])
+
+    def test_議事日程の羅列は件名に取り違えない(self) -> None:
+        # 令和4年第4回: 区切りの無い「日程第16 第113号議案…」が、第112号の件名に入ってしまう形
+        text = "日程第15第112号議案大井保育園改築工事請負契約日程第16第113号議案第二戸越幹線整備工事請負契約日程第17第114号議案"
+        self.assertEqual([key for key, _ in relations.plenary_bill_titles(text)], [])
+
+    def test_番号が続く併記は次の番号を件名にしない(self) -> None:
+        text = "第１００号議案、第１０２号議案および第１０３号議案、指定管理者の指定について"
+        self.assertNotIn(("区長提出", 100), [key for key, title in relations.plenary_bill_titles(text) if title.startswith("第")])
+
+
+class RecoverBillNumbersTest(unittest.TestCase):
+    """番号の無い議案の番号を、同じ会議の本会議の会議録から復元する。確実な一対一のときだけ。"""
+
+    def bill(self, title: str, proposer: str = "区長提出", meeting: str = "h20-1t") -> dict:
+        return {"meetingId": meeting, "number": "", "title": title, "proposer": proposer}
+
+    def recover(self, bills: list[dict], titles: dict) -> dict[str, tuple[str, int]]:
+        return relations.recover_bill_keys(bills, titles)
+
+    def test_同じ会議の件名が一致すれば番号を復元する(self) -> None:
+        bill = self.bill("品川区職員定数条例の一部を改正する条例")
+        titles = {"h20-1t": {"品川区職員定数条例の一部を改正する条例": {("区長提出", 12)}}}
+        self.assertEqual(self.recover([bill], titles), {relations.bill_id(bill): ("区長提出", 12)})
+
+    def test_別の会議の件名は使わない(self) -> None:
+        bill = self.bill("品川区職員定数条例の一部を改正する条例")
+        titles = {"h20-2t": {"品川区職員定数条例の一部を改正する条例": {("区長提出", 12)}}}
+        self.assertEqual(self.recover([bill], titles), {})
+
+    def test_提出者が違う番号は使わない(self) -> None:
+        bill = self.bill("候補者の推薦について", proposer="区長提出")
+        titles = {"h20-1t": {"候補者の推薦について": {("議員提出", 3)}}}
+        self.assertEqual(self.recover([bill], titles), {})
+
+    def test_候補の番号が複数あれば復元しない(self) -> None:
+        bill = self.bill("品川区一般会計補正予算")
+        titles = {"h20-1t": {"品川区一般会計補正予算": {("区長提出", 1), ("区長提出", 9)}}}
+        self.assertEqual(self.recover([bill], titles), {})
+
+    def test_同じ会議に件名の重なる議案が複数あれば復元しない(self) -> None:
+        first = self.bill("品川区一般会計補正予算")
+        second = self.bill("品川区一般会計補正予算(第2号)")
+        titles = {"h20-1t": {"品川区一般会計補正予算": {("区長提出", 1)}}}
+        self.assertEqual(self.recover([first, second], titles), {})
+
+    def test_件名が同じ議案が並ぶ会議では復元しない(self) -> None:
+        # 令和4年第4回の一般会計補正予算は、同じ件名の議案が2本ある。要旨まで同じ行でも、取り違えない
+        first = self.bill("令和4年度品川区一般会計補正予算")
+        second = self.bill("令和4年度品川区一般会計補正予算")
+        titles = {"h20-1t": {"令和4年度品川区一般会計補正予算": {("区長提出", 101)}}}
+        self.assertEqual(self.recover([first, second], titles), {})
+
+    def test_すでに番号のある議案は対象にしない(self) -> None:
+        bill = {**self.bill("例の条例"), "number": "第5号 議案"}
+        titles = {"h20-1t": {"例の条例": {("区長提出", 99)}}}
+        self.assertEqual(self.recover([bill], titles), {})
+
+    def test_短すぎる件名では照合しない(self) -> None:
+        bill = self.bill("条例")
+        titles = {"h20-1t": {"品川区の条例": {("区長提出", 4)}}}
+        self.assertEqual(self.recover([bill], titles), {})
+
+
+class RecoveredRelationsTest(unittest.TestCase):
+    BILLS = [{"meetingId": "h20-1t", "number": "", "title": "品川区公告式条例の一部を改正する条例", "proposer": "区長提出"}]
+    SESSIONS = [{
+        "id": "h20-20080221-5", "meetingId": "h20-m02", "committee": "総務委員会",
+        "date": "2008年2月21日", "dateIso": "2008-02-21",
+        "topics": [{"id": "topic-01", "title": "第１０号議案 品川区公告式条例の一部を改正する条例"}],
+    }]
+
+    def test_復元した番号で委員会の議題と結び根拠を区別する(self) -> None:
+        recovered = {relations.bill_id(self.BILLS[0]): ("区長提出", 10)}
+        result = relations.build_relations("h20", self.BILLS, self.SESSIONS, {}, recovered)
+        rows = result[relations.bill_id(self.BILLS[0])]["committees"]
+        self.assertEqual(rows[0]["basis"], relations.BASIS_RECOVERED_NUMBER)
+        self.assertEqual(rows[0]["topicId"], "topic-01")
+
+    def test_復元が無ければ従来どおり結ばない(self) -> None:
+        self.assertEqual(relations.build_relations("h20", self.BILLS, self.SESSIONS, {}), {})
+
+    def test_復元した番号が年内で重なれば結ばない(self) -> None:
+        other = {"meetingId": "h20-2t", "number": "", "title": "別の条例", "proposer": "区長提出"}
+        recovered = {relations.bill_id(self.BILLS[0]): ("区長提出", 10), relations.bill_id(other): ("区長提出", 10)}
+        result = relations.build_relations("h20", [*self.BILLS, other], self.SESSIONS, {}, recovered)
+        self.assertEqual(result, {})
 
 
 if __name__ == "__main__":
