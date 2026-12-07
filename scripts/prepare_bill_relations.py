@@ -209,9 +209,9 @@ def load_plenary_bill_titles(year_id: str) -> dict[str, dict[str, set[BILL_KEY]]
 # 指定する団体の名称は、△△で、指定期間は、平成23年4月1日から平成28年3月31日までの5年間であります」と、番号つきで施設・団体・期間を述べる。
 # 議案の件名はどれも「指定管理者の指定について」で番号も無いので、議案の要旨（施設の名称・指定管理者・指定期間）と突き合わせて番号を決める
 DESIGNATION_RE = re.compile(
-    r"第(\d{1,3})号議案[、,]?指定管理者の指定について[。、]?(?:ご報告申し上げます[。、]?)?本案は[、,]?(.+?)の管理を行わせるため"
+    r"第(\d{1,3})号議案(?:[、,]指定管理者の指定について[。、]?(?:ご報告申し上げます[。、]?)?本案は[、,]?|は[、,]|[、,])((?:(?!号議案)[^。]){1,200}?)の管理を行わせるため"
     r".{0,160}?指定期間は[、,]?(.+?)(?:までの|まで|の)\d*年間")
-DESIGNATION_SUMMARY_RE = re.compile(r"施設の名称\s*(.+?)\s*・?\s*指定管理者\s*(.+?)\s*・?\s*指定期間\s*(.+)$", re.S)
+DESIGNATION_SUMMARY_RE = re.compile(r"施設の名称\s*(.+?)\s*・?\s*指定管理者\s*(.+?)\s*・?\s*指定(?:期間|管理者)\s*(.+)$", re.S)
 _DESIGNATIONS: dict[str, dict[str, dict[int, tuple[str, str]]]] = {}
 
 
@@ -232,6 +232,32 @@ def load_plenary_designations(year_id: str) -> dict[str, dict[int, tuple[str, st
     return _DESIGNATIONS[year_id]
 
 
+def designation_facilities_match(facilities: list[str], text: str) -> bool:
+    """議案の要旨の施設名が、本会議の説明の施設の文と合うか。
+    - 施設名がすべて文に含まれる（「A、BおよびC」と「高齢者住宅AおよびB」のように、続く施設名の頭の共通部分が省かれることもある）
+    - 「○○ほか19施設」「区営住宅13施設」「区民住宅のうち…を除く21施設」のように施設数で述べるときは、先頭の施設か分類名が合い、施設数が同じ"""
+    if not facilities:
+        return False
+    trimmed = [facilities[0]]
+    for previous, name in zip(facilities, facilities[1:]):
+        common = 0
+        while common < min(len(previous), len(name)) and previous[common] == name[common]:
+            common += 1
+        trimmed.append(name[common:] if common >= 3 and len(name) - common >= 3 else name)
+    if all(name in text for name in trimmed):
+        return True
+    counted = re.search(r"(\d+)施設", text)
+    others = "ほか" in text
+    if not counted or int(counted.group(1)) != len(facilities) - (1 if others else 0):
+        return False
+    if others:
+        return facilities[0] in text
+    category = text.split("のうち")[0] if "のうち" in text else re.sub(r"\d+施設.*$", "", text)
+    category = re.sub(r"^品川", "", category).strip("「」")
+    excluded = "を除く" in text and any(name in text for name in facilities)
+    return bool(category) and not excluded and all(category in name for name in facilities)
+
+
 def designation_keys(bills: list[dict]) -> dict[str, BILL_KEY]:
     """同じ件名の「指定管理者の指定について」が並ぶ会議で、議案の要旨の施設の名称・指定期間が、本会議の説明と合う番号を復元する。
     議案の施設がすべて説明の施設の文に含まれ、指定期間が同じ番号がちょうど1つで、その番号に合う議案もちょうど1つのときだけ。"""
@@ -250,7 +276,7 @@ def designation_keys(bills: list[dict]) -> dict[str, BILL_KEY]:
             facilities = [js_normalize(name).replace("品川区立", "") for name in summary.group(1).split()]
             period = re.sub(r"[~〜～]", "から", js_normalize(summary.group(3).split()[0]))
             matches[bill_id(bill)] = {number for number, (text, entry_period) in entries.items()
-                                      if facilities and all(name in text for name in facilities) and entry_period == period}
+                                      if entry_period == period and designation_facilities_match(facilities, text)}
         claimed: dict[int, int] = {}
         for numbers in matches.values():
             for number in numbers:
