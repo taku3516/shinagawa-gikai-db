@@ -268,7 +268,8 @@ class GeneratedDataTest(unittest.TestCase):
                     key = relations.bill_key(bills[bill_id]) or recovered.get(bill_id)
                     self.assertIn(key, relations.DRAFT_INTRO_BILLS[(row["sessionId"], row["topicId"])], bill_id)
                     continue
-                if row["basis"] in (relations.BASIS_MINUTES_INTRO, relations.BASIS_MINUTES_HEADING, relations.BASIS_MINUTES_UNEI):
+                if row["basis"] in (relations.BASIS_MINUTES_INTRO, relations.BASIS_MINUTES_HEADING, relations.BASIS_MINUTES_UNEI,
+                                      relations.BASIS_MINUTES_REFERRAL):
                     continue  # 議題名ではなく発言で結んだ行。test_導入や採決の発言で結んだ関連は発言が実在する などで確かめる
                 topic = next(item for item in session["topics"] if item["id"] == row["topicId"])
                 key = relations.bill_key(bills[bill_id]) or recovered.get(bill_id)
@@ -735,6 +736,53 @@ class IntroRelationsTest(unittest.TestCase):
 
     def test_発言の読み込みを渡さなければ従来どおり(self) -> None:
         self.assertEqual(relations.build_year_relations(self.BILLS, [], [self.session()], {}), {})
+
+
+class RemainingBillRulesTest(unittest.TestCase):
+    """審査されているのに結べなかった区長提出議案の、3つの書き方。議題名の「第」が欠けたもの・「議題にいたします」・件名の無い付託の発言。"""
+
+    def test_第が欠けた議題名の議案番号を読む(self) -> None:
+        self.assertEqual(relations.bill_numbers("の８４号議案、品川区立学校施設設置条例の一部を改正する条例"), {("区長提出", 84)})
+
+    def test_第が欠けた読み方は議題名の頭だけ(self) -> None:
+        self.assertEqual(relations.bill_numbers("本日の８４号議案について"), set())
+
+    def test_議題にいたしますも導入の動詞(self) -> None:
+        voices = [(101, "塚本委員長", "次に移ります。第56号議案、品川区立就学前乳幼児教育施設条例を議題にいたします。")]
+        self.assertIn(("区長提出", 56), relations.intro_mentions(voices))
+
+    REFERRAL = "して、本委員会に付託をされております品川駅東口のb-4地区の再開発計画についての第75号議案、これを審査を行いたいと。その後、4件の報告を受け。"
+
+    def test_付託された議案の番号を挙げて審査を始める発言(self) -> None:
+        self.assertEqual(relations.referral_mentions([(1, "沢田委員長", self.REFERRAL)]), {("区長提出", 75): [1]})
+
+    def test_委員長以外や付託の言葉が無い発言は読まない(self) -> None:
+        self.assertEqual(relations.referral_mentions([(1, "田平建築課長", self.REFERRAL)]), {})
+        self.assertEqual(relations.referral_mentions([(1, "沢田委員長", "第75号議案の審査を行います。")]), {})
+
+    def test_件名が無くても付託の発言で結ぶ(self) -> None:
+        bill = {"meetingId": "h13-3t", "number": "第75号 議案", "title": "品川区再開発地区計画の区域内における建築物の制限に関する条例の一部を改正する条例", "proposer": "区長提出"}
+        session = {"id": "h13-20010927-16", "meetingId": "h13-m03", "committee": "街づくり特別委員会", "date": "2001年9月27日",
+                   "dateIso": "2001-09-27", "hasFullText": True, "topics": []}
+        found = relations.intro_relations([bill], [session], lambda _session: [(1, "沢田委員長", self.REFERRAL)])
+        row = found[relations.bill_id(bill)]["committees"][0]
+        self.assertEqual((row["basis"], row["voiceIndex"]), (relations.BASIS_MINUTES_REFERRAL, 1))
+
+    def test_生成した関連の付託の発言が実在する(self) -> None:
+        data = relations.read_generated()
+        years = {item["id"]: item for item in relations.pp.load_site()["years"]}
+        checked = 0
+        for bill_id, entry in data["bills"].items():
+            for row in entry["committees"]:
+                if row["basis"] != relations.BASIS_MINUTES_REFERRAL:
+                    continue
+                session = next(item for item in relations.load_committee_sessions(row["sessionId"].split("-")[0]) if item["id"] == row["sessionId"])
+                voices = [voice for voice in relations.load_chair_voices(session) if voice[0] == row["voiceIndex"]]
+                self.assertEqual(len(voices), 1, bill_id)
+                number = int(bill_id.split("第")[-1].split("号")[0])
+                self.assertIn(("区長提出", number), relations.referral_mentions(voices), bill_id)
+                checked += 1
+        self.assertGreaterEqual(checked, 1)
 
 
 class DraftIntroRelationsTest(unittest.TestCase):
