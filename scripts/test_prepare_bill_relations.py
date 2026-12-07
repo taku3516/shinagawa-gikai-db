@@ -938,6 +938,16 @@ class ExactTitleRecoveryTest(unittest.TestCase):
         got = relations.recover_bill_keys([self.bill(a), self.bill(b)], titles)
         self.assertEqual([got[relations.bill_id(self.bill(t))][1] for t in (a, b)], [30, 34])
 
+    def test_会議録の件名に罫線やにつきましてが付いていても復元する(self) -> None:
+        titles = {"h25-4t": {self.A: {("区長提出", 80)}, self.B + "─" * 20: {("区長提出", 81)}, self.B + "につきまして": {("区長提出", 81)}}}
+        got = relations.recover_bill_keys([self.bill(self.A), self.bill(self.B)], titles)
+        self.assertEqual([got[relations.bill_id(self.bill(t))][1] for t in (self.A, self.B)], [80, 81])
+
+    def test_会議録の件名がおよびの手前で切れていても復元する(self) -> None:
+        bill = self.bill("品川区長および副区長の給与および旅費条例の一部を改正する条例")
+        titles = {"h25-4t": {"品川区長": {("区長提出", 93)}}}
+        self.assertEqual(relations.recover_bill_keys([bill], titles)[relations.bill_id(bill)], ("区長提出", 93))
+
     def test_重なる議案の番号が同じなら復元しない(self) -> None:
         titles = {"h25-4t": {self.A: {("区長提出", 80)}, self.B: {("区長提出", 80)}}}
         self.assertEqual(relations.recover_bill_keys([self.bill(self.A), self.bill(self.B)], titles), {})

@@ -330,6 +330,11 @@ def recover_bill_keys(bills: list[dict], titles_by_meeting: dict[str, dict[str, 
     return recovered
 
 
+def clean_known_title(title: str) -> str:
+    """会議録の件名から、見出しの罫線と「につきまして（は）」「の2議案」を除く。"""
+    return re.sub(r"[─━―ー-]+$|につきましては?$|の\d議案$", "", title)
+
+
 def exact_title_key(bill: dict, bills: list[dict], titles_by_meeting: dict[str, dict[str, set[BILL_KEY]]]) -> Optional[BILL_KEY]:
     """件名の一部が重なる議案が並ぶ会議（「職員の給与に関する条例…」と「幼稚園教育職員の給与に関する条例…」など）で、
     件名が本会議の会議録の件名（「、」の手前で切れた件名を含む）と完全に一致する番号を復元する。
@@ -340,8 +345,9 @@ def exact_title_key(bill: dict, bills: list[dict], titles_by_meeting: dict[str, 
     def exact(other: dict) -> set[BILL_KEY]:
         title = re.sub(r"について$", "", js_normalize(other.get("title")))
         # 会議録の件名が「、」の手前で切れる会議（「職員の勤務時間」）もある。切れた件名とも一致とみなす
-        spellings = {title, title.split("、")[0]}
-        return {key for known_title, keys in known.items() if known_title in spellings
+        # 「および」の手前で切れる件名（「品川区長」）や、見出しの罫線・「につきまして」が付いた件名もある
+        spellings = {title, title.split("、")[0], title.split("および")[0]}
+        return {key for known_title, keys in known.items() if clean_known_title(known_title) in spellings
                 for key in keys if key[0] == proposer_kind(other)}
 
     title = js_normalize(bill.get("title"))
