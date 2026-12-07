@@ -255,6 +255,8 @@ class GeneratedDataTest(unittest.TestCase):
                     self.assertEqual(sessions[row["sessionId"]]["committee"], "決算特別委員会", bill_id)
                     continue
                 session = sessions[row["sessionId"]]
+                if row["basis"] == relations.BASIS_MINUTES_INTRO:
+                    continue  # 議題名ではなく発言で結んだ行。test_導入や採決の発言で結んだ関連は発言が実在する で確かめる
                 topic = next(item for item in session["topics"] if item["id"] == row["topicId"])
                 key = relations.bill_key(bills[bill_id]) or recovered.get(bill_id)
                 self.assertIn(key, relations.bill_numbers(topic["title"]), bill_id)
@@ -265,6 +267,56 @@ class GeneratedDataTest(unittest.TestCase):
                 if "voiceIndex" in row:
                     self.assertTrue(session.get("hasFullText"), bill_id)
                     self.assertIn(row["voiceIndex"], [item.get("voiceIndex") for item in topic["exchanges"]], bill_id)
+
+    def test_導入や採決の発言で結んだ関連は発言が実在する(self) -> None:
+        """発言番号の発言が、委員長の発言で、議案番号と件名を含み、議会運営委員会・決算特別委員会でないこと。"""
+        years = {item["id"]: item for item in relations.pp.load_site()["years"]}
+        bills: dict[str, dict] = {}
+        recovered: dict[str, tuple] = {}
+        sessions: dict[str, dict] = {}
+        for year_id in {key.split("-")[0] for key in self.data["bills"]}:
+            year_bills = relations.load_bills(years[year_id])
+            recovered.update(relations.recover_bill_keys(year_bills, relations.load_plenary_bill_titles(year_id)))
+            bills.update({relations.bill_id(bill): bill for bill in year_bills})
+            sessions.update({session["id"]: session for session in relations.load_committee_sessions(year_id)})
+        checked = 0
+        for bill_id, entry in self.data["bills"].items():
+            for row in entry["committees"]:
+                if row["basis"] != relations.BASIS_MINUTES_INTRO:
+                    continue
+                session = sessions[row["sessionId"]]
+                self.assertTrue(session.get("hasFullText"), bill_id)
+                self.assertNotIn(session["committee"], relations.INTRO_EXCLUDED_COMMITTEES, bill_id)
+                self.assertEqual(row["topicId"], "")
+                bill = bills[bill_id]
+                key = relations.bill_key(bill) or recovered[bill_id]
+                voices = [voice for voice in relations.load_chair_voices(session) if voice[0] == row["voiceIndex"]]
+                self.assertEqual(len(voices), 1, bill_id)
+                self.assertIn(row["voiceIndex"], [index for index, _ in relations.intro_mentions(voices).get(key, [])], bill_id)
+                self.assertIn(relations.intro_title_head(bill.get("title")), relations.compact(voices[0][2]), bill_id)
+                checked += 1
+        self.assertGreater(checked, 1000)
+
+    def test_議題名で結べていた関連は発言からの追加で消えも変わりもしない(self) -> None:
+        before, _ = relations.build_all(use_minutes=False)
+        for bill_id, entry in before.items():
+            rows = self.data["bills"][bill_id]["committees"]
+            for row in entry["committees"]:
+                self.assertIn(row, rows, bill_id)
+            self.assertEqual(entry.get("petitions"), self.data["bills"][bill_id].get("petitions"), bill_id)
+
+    def test_番号のある年と番号を復元した年の両方で発言から結べている(self) -> None:
+        by_year = {}
+        for bill_id, entry in self.data["bills"].items():
+            if any(row["basis"] == relations.BASIS_MINUTES_INTRO for row in entry["committees"]):
+                by_year[bill_id.split("-")[0]] = by_year.get(bill_id.split("-")[0], 0) + 1
+        for year_id in ("h19", "h25", "r04", "r08"):
+            self.assertGreater(by_year.get(year_id, 0), 10, year_id)
+
+    def test_令和8年の公告式条例議案は総務委員会に議題名と発言の両方で結ばれても会議が重ならない(self) -> None:
+        rows = self.data["bills"]["r08-1t:第10号議案"]["committees"]
+        ids = [row["sessionId"] for row in rows]
+        self.assertEqual(len(ids), len(set(ids)))
 
     def test_復元した番号の関連は根拠が区別され対象は番号の無い年だけ(self) -> None:
         recovered_ids = [bill_id for bill_id, entry in self.data["bills"].items()
@@ -379,6 +431,129 @@ class LoadBillsTest(unittest.TestCase):
         r08 = relations.load_bills(years["r08"])
         self.assertTrue(any(b["meetingId"].startswith("r07") and "決算" in b["title"] for b in r07))
         self.assertTrue(any(b["meetingId"] == "r08-3t" for b in r08))
+
+
+class IntroVoiceTest(unittest.TestCase):
+    """委員長の導入・採決の発言から、審査された議案を読む。議題名に番号が残らない会議を拾う。"""
+
+    def voice(self, text: str, speaker: str = "西本委員長", index: int = 10) -> tuple:
+        return (index, speaker, text)
+
+    def test_議題に供しますの発言で議案を見つける(self) -> None:
+        voices = [self.voice("次に、(2)の第１６号議案、品川区立総合区民会館条例の一部を改正する条例を議題とします。")]
+        self.assertEqual(relations.intro_voice_index(voices, ("区長提出", 16), "品川区立総合区民会館条例の一部を改正する条例"), 10)
+
+    def test_採決の発言だけでも見つける(self) -> None:
+        voices = [self.voice("これより第２６号議案、品川区道路占用料等徴収条例の一部を改正する条例について採決いたします。", index=61)]
+        self.assertEqual(relations.intro_voice_index(voices, ("区長提出", 26), "品川区道路占用料等徴収条例の一部を改正する条例"), 61)
+
+    def test_議案第N号の書き方も読む(self) -> None:
+        voices = [self.voice("議案第１８号 品川区手数料条例の一部を改正する条例を議題に供します。")]
+        self.assertEqual(relations.intro_voice_index(voices, ("区長提出", 18), "品川区手数料条例の一部を改正する条例"), 10)
+
+    def test_委員長以外の発言は根拠にしない(self) -> None:
+        voices = [self.voice("第１６号議案、品川区立総合区民会館条例の一部を改正する条例を採決します。", speaker="安藤課長")]
+        self.assertIsNone(relations.intro_voice_index(voices, ("区長提出", 16), "品川区立総合区民会館条例の一部を改正する条例"))
+
+    def test_副委員長の発言も委員長として読む(self) -> None:
+        voices = [self.voice("第１６号議案、品川区立総合区民会館条例の一部を改正する条例を議題に供します。", speaker="井上副委員長")]
+        self.assertEqual(relations.intro_voice_index(voices, ("区長提出", 16), "品川区立総合区民会館条例の一部を改正する条例"), 10)
+
+    def test_件名が違えば結ばない(self) -> None:
+        voices = [self.voice("第１６号議案、品川区立集会所条例の一部を改正する条例を議題に供します。")]
+        self.assertIsNone(relations.intro_voice_index(voices, ("区長提出", 16), "品川区立総合区民会館条例の一部を改正する条例"))
+
+    def test_番号が違えば結ばない(self) -> None:
+        voices = [self.voice("第１１号議案、品川区職員定数条例の一部を改正する条例を議題に供します。")]
+        self.assertIsNone(relations.intro_voice_index(voices, ("区長提出", 1), "品川区職員定数条例の一部を改正する条例"))
+
+    def test_議員提出と区長提出を取り違えない(self) -> None:
+        voices = [self.voice("議員提出第３号議案、品川区保育の実施等に関する条例の一部を改正する条例を議題に供します。")]
+        title = "品川区保育の実施等に関する条例の一部を改正する条例"
+        self.assertIsNone(relations.intro_voice_index(voices, ("区長提出", 3), title))
+        self.assertEqual(relations.intro_voice_index(voices, ("議員提出", 3), title), 10)
+
+    def test_句点をまたいだ動詞は根拠にしない(self) -> None:
+        voices = [self.voice("第９号議案、品川区公告式条例の一部を改正する条例について説明します。次に、日程を議題に供します。")]
+        self.assertIsNone(relations.intro_voice_index(voices, ("区長提出", 9), "品川区公告式条例の一部を改正する条例"))
+
+    def test_件名が短すぎれば照合しない(self) -> None:
+        voices = [self.voice("第９号議案、条例を議題に供します。")]
+        self.assertIsNone(relations.intro_voice_index(voices, ("区長提出", 9), "条例"))
+
+    def test_最初に見つかった発言を返す(self) -> None:
+        text = "第１６号議案、品川区立総合区民会館条例の一部を改正する条例を{}。"
+        voices = [self.voice(text.format("議題に供します"), index=5), self.voice(text.format("採決いたします"), index=40)]
+        self.assertEqual(relations.intro_voice_index(voices, ("区長提出", 16), "品川区立総合区民会館条例の一部を改正する条例"), 5)
+
+
+class IntroRelationsTest(unittest.TestCase):
+    """導入・採決の発言で結んだ関連は、根拠を区別し、議題名で結べた会議とは重ねない。"""
+
+    TITLE = "品川区立総合区民会館条例の一部を改正する条例"
+    BILLS = [{"meetingId": "h25-1t", "number": "第16号 議案", "title": "品川区立総合区民会館条例の一部を改正する条例", "proposer": "区長提出"}]
+    TEXT = "次に、(2)の第１６号議案、品川区立総合区民会館条例の一部を改正する条例を議題とします。"
+
+    def session(self, session_id: str = "h25-20130225-6", committee: str = "区民委員会", date_iso: str = "2013-02-25") -> dict:
+        return {"id": session_id, "meetingId": "h25-m01", "committee": committee, "date": date_iso.replace("-", "/"),
+                "dateIso": date_iso, "hasFullText": True, "topics": [{"id": "topic-01", "title": "の第１５号議案、品川区立区民集会所条例"}]}
+
+    def voices_of(self, text: str = TEXT, speaker: str = "西本委員長"):
+        return lambda session: [(46, speaker, text)]
+
+    def test_導入の発言で結び根拠と発言番号を持つ(self) -> None:
+        result = relations.intro_relations(self.BILLS, [self.session()], self.voices_of())
+        row = result[relations.bill_id(self.BILLS[0])]["committees"][0]
+        self.assertEqual(row["basis"], relations.BASIS_MINUTES_INTRO)
+        self.assertEqual((row["sessionId"], row["topicId"], row["voiceIndex"]), ("h25-20130225-6", "", 46))
+        self.assertEqual(row["committee"], "区民委員会")
+
+    def test_議会運営委員会と決算特別委員会は対象にしない(self) -> None:
+        sessions = [self.session("h25-20130225-10", "議会運営委員会"), self.session("h25-20131002-4", "決算特別委員会", "2013-10-02")]
+        self.assertEqual(relations.intro_relations(self.BILLS, sessions, self.voices_of()), {})
+
+    def test_予算特別委員会は対象にする(self) -> None:
+        result = relations.intro_relations(self.BILLS, [self.session("h25-20130304-3", "予算特別委員会", "2013-03-04")], self.voices_of())
+        self.assertEqual(len(result[relations.bill_id(self.BILLS[0])]["committees"]), 1)
+
+    def test_すでに結んだ会議は足さない(self) -> None:
+        known = {relations.bill_id(self.BILLS[0]): {"h25-20130225-6"}}
+        self.assertEqual(relations.intro_relations(self.BILLS, [self.session()], self.voices_of(), known=known), {})
+
+    def test_発言が委員長でなければ結ばない(self) -> None:
+        self.assertEqual(relations.intro_relations(self.BILLS, [self.session()], self.voices_of(speaker="課長")), {})
+
+    def test_番号が年内で重なれば結ばない(self) -> None:
+        other = {"meetingId": "h25-2t", "number": "第16号 議案", "title": "別の条例の一部を改正する条例", "proposer": "区長提出"}
+        self.assertEqual(relations.intro_relations([*self.BILLS, other], [self.session()], self.voices_of()), {})
+
+    def test_復元した番号の議案も結ぶ(self) -> None:
+        bill = {"meetingId": "h20-1t", "number": "", "title": self.TITLE, "proposer": "区長提出"}
+        recovered = {relations.bill_id(bill): ("区長提出", 16)}
+        result = relations.intro_relations([bill], [self.session()], self.voices_of(), recovered)
+        self.assertEqual(len(result[relations.bill_id(bill)]["committees"]), 1)
+
+    def test_番号が無く復元もされない議案は結ばない(self) -> None:
+        bill = {"meetingId": "h20-1t", "number": "", "title": self.TITLE, "proposer": "区長提出"}
+        self.assertEqual(relations.intro_relations([bill], [self.session()], self.voices_of()), {})
+
+    def test_年の関連に議題名の結びつきと導入発言の結びつきが両方入る(self) -> None:
+        sessions = [self.session("h25-20130225-6"), self.session("h25-20130226-6", "区民委員会", "2013-02-26")]
+        sessions[0]["topics"] = [{"id": "topic-01", "title": "第１６号議案 品川区立総合区民会館条例の一部を改正する条例"}]
+        result = relations.build_year_relations(self.BILLS, [], sessions, {}, voices_of=self.voices_of())
+        rows = result[relations.bill_id(self.BILLS[0])]["committees"]
+        self.assertEqual([(row["sessionId"], row["basis"]) for row in rows],
+                         [("h25-20130225-6", relations.BASIS_TOPIC_NUMBER), ("h25-20130226-6", relations.BASIS_MINUTES_INTRO)])
+
+    def test_1月の会議は前年の議案にだけ導入発言で結ぶ(self) -> None:
+        january = self.session("h26-20140121-6", "区民委員会", "2014-01-21")
+        result = relations.build_year_relations([], self.BILLS, [january], {}, voices_of=self.voices_of())
+        self.assertEqual(len(result[relations.bill_id(self.BILLS[0])]["committees"]), 1)
+        # 当年の議案には1月の会議を結ばない
+        self.assertEqual(relations.build_year_relations(self.BILLS, [], [january], {}, voices_of=self.voices_of()), {})
+
+    def test_発言の読み込みを渡さなければ従来どおり(self) -> None:
+        self.assertEqual(relations.build_year_relations(self.BILLS, [], [self.session()], {}), {})
 
 
 class PlenaryBillTitlesTest(unittest.TestCase):
