@@ -22,6 +22,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import unicodedata
 from collections import OrderedDict
 from datetime import date
 from pathlib import Path
@@ -283,6 +284,103 @@ def collect_committee_references(year_id: str) -> list[dict]:
     return references
 
 
+# 議題名に番号が残らない委員会は、委員長が番号と件名を告げて採決・議題に供した発言（会議録全文）から結ぶ
+BASIS_MINUTES_INTRO = "委員長の導入・採決の発言に番号と件名あり（議題名には番号が残っていない会議）"
+MINUTES_TOPIC_TITLE = "請願・陳情の審査（会議録の発言から）"
+MINUTES_EXCLUDED_COMMITTEES = ("決算特別委員会",)
+MINUTES_REFERENCE_RE = re.compile(r"(?:(平成|令和)(元|\d{1,2})年)?(請願|陳情)第(\d{1,3})(?:-(\d{1,2}))?号")
+MINUTES_VERB_RE = re.compile(r"議題に供|議題とし|議題と(?:いた|致)し|採決|説明を?(?:お願|願|求め)|審査|付託")
+# 件名に含まれうる言葉（説明を求める・審査を求める）を除いた、導入・採決の言葉。件名の終わりが見つからないときに使う
+MINUTES_STRICT_VERB_RE = re.compile(r"議題に供|議題とし|議題と(?:いた|致)し|採決")
+MINUTES_DIVIDER_RE = re.compile(r"─{3,}")  # 発言の末尾に付く、次の議事の見出しの区切り線
+MINUTES_WINDOW = 200
+MINUTES_TITLE_HEAD = 10
+MINUTES_MIN_TITLE_HEAD = 8
+
+
+def nfkc(value: object) -> str:
+    """NFKC にして空白を除く（全角の数字・かっこ・ダッシュを半角にそろえる）。"""
+    return re.sub(r"\s+", "", unicodedata.normalize("NFKC", "" if value is None else str(value)))
+
+
+def load_chair_voices(session: dict) -> list[tuple[int, str, str]]:
+    """委員会の会議録全文（data/minutes/<年>/<会議ID>.js）から、委員長・副委員長の発言を（発言番号, 話者, 本文）で読む。
+    全文が無い会議は空。本文は照合に使うだけで、データには書き出さない。"""
+    path = DATA / "minutes" / session["id"].split("-")[0] / f"{session['id']}.js"
+    if not path.exists():
+        return []
+    minutes = read_json_value(path.read_text(encoding="utf-8"), "registerMinutes(")
+    if not minutes:
+        raise SystemExit(f"{path.name} から会議録を読み取れませんでした")
+    return [(voice["i"], voice["speaker"], voice["text"]) for voice in minutes["voices"]
+            if "委員長" in voice.get("speaker", "")]
+
+
+def minutes_references(item: dict, sessions_of, voices_of) -> list[dict]:
+    """案件を、委員長が番号と件名を告げて採決・議題に供した発言のある委員会に結ぶ（議題名に番号が残らない会議）。
+    sessions_of(年ID) は委員会の会議一覧、voices_of(会議) は（発言番号, 話者, 本文）の一覧。
+    番号の後ろの同じ文に導入・採決の言葉があり、同じ発言に件名の頭があること。受理年が書かれていれば案件と同じであること。
+    参考送付（付託されていない）と、決算特別委員会は結ばない。"""
+    if item.get("status") == "参考送付":
+        return []
+    head = title_key(nfkc(item.get("title")))[:MINUTES_TITLE_HEAD]
+    if len(head) < MINUTES_MIN_TITLE_HEAD:
+        return []
+    branch = item.get("branch")
+    rows: list[dict] = []
+    for year_id in item.get("yearIds") or []:
+        for session in sessions_of(year_id):
+            if not session.get("hasFullText") or session.get("committee") in MINUTES_EXCLUDED_COMMITTEES:
+                continue
+            index = minutes_voice_index(item, head, branch, voices_of(session))
+            if index is None:
+                continue
+            rows.append({
+                "yearId": year_id, "sessionId": session["id"], "committee": session.get("committee", ""),
+                "date": session.get("date", ""), "dateIso": session.get("dateIso", ""), "status": session.get("status", ""),
+                "topicId": "", "topicTitle": MINUTES_TOPIC_TITLE, "exchanges": 0,
+                "voiceIndex": index, "basis": BASIS_MINUTES_INTRO,
+            })
+    rows.sort(key=lambda row: (row["dateIso"], row["sessionId"]))
+    return rows
+
+
+def minutes_voice_index(item: dict, head: str, branch, voices: list[tuple[int, str, str]]):
+    """委員長の発言のうち、案件の番号の後ろに導入・採決の言葉が続き、件名の頭も同じ発言にある最初の発言番号。無ければ None。"""
+    for index, speaker, text in voices:
+        if "委員長" not in speaker:
+            continue
+        body = nfkc(text)
+        divider = MINUTES_DIVIDER_RE.search(body)
+        if divider:
+            body = body[:divider.start()]  # 区切り線より後ろは次の議事の見出しで、この発言が告げた案件ではない
+        if head not in title_key(body):
+            continue
+        for match in MINUTES_REFERENCE_RE.finditer(body):
+            era, year_text, kind, number, match_branch = match.groups()
+            if kind != item["kind"] or int(number) != item["number"] or (match_branch or None) != (branch or None):
+                continue
+            if era and era_label(era, 1 if year_text == "元" else int(year_text)) != item.get("acceptedYear"):
+                continue
+            sentence = body[match.end():match.end() + MINUTES_WINDOW].split("。")[0]
+            if minutes_has_verb(sentence, item.get("title")):
+                return index
+    return None
+
+
+def minutes_has_verb(sentence: str, title: object) -> bool:
+    """番号の後ろの文に、導入・採決の言葉があるか。件名の中の言葉（「説明を求める陳情」など）は数えない。
+    件名の終わりが文の中に見つかれば、その後ろだけを調べる。見つからなければ、件名に出にくい言葉だけで調べる。"""
+    kept = [(i, ch) for i, ch in enumerate(sentence) if title_key(ch)]  # 読点・かっこを除いた文字と、元の位置
+    flat = "".join(ch for _, ch in kept)
+    wanted = title_key(nfkc(title))
+    position = flat.find(wanted) if wanted else -1
+    if position >= 0:
+        tail = sentence[kept[position + len(wanted) - 1][0] + 1:]
+        return bool(MINUTES_VERB_RE.search(tail))
+    return bool(MINUTES_STRICT_VERB_RE.search(sentence))
+
+
 def load_official() -> list[dict]:
     """公式サイトから取得した情報（scripts/fetch_petitions.py の出力）を読む。
 
@@ -459,7 +557,7 @@ def official_block(item: dict) -> dict:
     return block
 
 
-def build_items(records: list[dict], references: list[dict], official: list[dict]) -> list[dict]:
+def build_items(records: list[dict], references: list[dict], official: list[dict], minutes_lookup=None) -> list[dict]:
     """受理番号で名寄せし、審査経過・委員会審査・公式ページの情報を持つ一覧にする。"""
     references_by_key: dict[str, list[dict]] = {}
     for reference in references:
@@ -601,8 +699,11 @@ def build_items(records: list[dict], references: list[dict], official: list[dict
         } for entry in item["history"]]
 
         committees = references_by_key.get(item["key"], [])
+        if not committees and minutes_lookup is not None:
+            committees = minutes_lookup(item)  # 議題名で結べない案件は、委員長の導入・採決の発言から結ぶ
         committees = sorted(committees, key=lambda c: (c.get("dateIso") or "", c.get("committee") or ""))
         item["committees"] = [{
+            **({"voiceIndex": c["voiceIndex"], "basis": c["basis"]} if "basis" in c else {}),
             "yearId": c["yearId"],
             "sessionId": c["sessionId"],
             "committee": c["committee"],
@@ -750,7 +851,15 @@ def main() -> None:
     era_resolved += resolve_era_from_official(records, official)
 
     meetings = build_meetings(records)
-    items = build_items(records, references, official)
+    sessions_cache: dict[str, list[dict]] = {}
+
+    def sessions_of(year_id: str) -> list[dict]:
+        if year_id not in sessions_cache:
+            sessions_cache[year_id] = load_committee_sessions(year_id)
+        return sessions_cache[year_id]
+
+    items = build_items(records, references, official,
+                        minutes_lookup=lambda item: minutes_references(item, sessions_of, load_chair_voices))
 
     result_counts: "OrderedDict[str, int]" = OrderedDict()
     for item in items:

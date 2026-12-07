@@ -579,6 +579,8 @@ def load_petitions_by_topic() -> dict[tuple[str, str], list[dict]]:
     index: dict[tuple[str, str], list[dict]] = {}
     for item in items:
         for committee in item.get("committees") or []:
+            if not committee.get("topicId"):
+                continue  # 会議録の発言から結んだ行は議題を持たない。議案側の導入・見出しの行（議題ID空）に請願が付かないよう除く
             row = {"id": item["id"], "numberLabel": item.get("numberLabel", ""), "title": item.get("title", "")}
             index.setdefault((committee["sessionId"], committee["topicId"]), []).append(row)
     return index

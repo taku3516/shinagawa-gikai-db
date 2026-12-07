@@ -213,7 +213,7 @@
         ? `${esc(item.firstMeetingLabel)}に付託 → ${esc(item.latestMeetingLabel)}まで ${item.meetingCount}回の定例会で審査`
         : `${esc(item.firstMeetingLabel)}で審査`);
       if (item.committeeNames.length) {
-        meta.push(`委員会審査：${esc(item.committeeNames.join("・"))}（会議録の質疑${item.exchangeCount}件）`);
+        meta.push(`委員会審査：${esc(item.committeeNames.join("・"))}${item.exchangeCount ? `（会議録の質疑${item.exchangeCount}件）` : ""}`);
       }
       return `
         <article class="petition" id="card-${esc(item.id)}">
@@ -434,13 +434,25 @@
         return `<p class="petition__meta">この案件を議題名で参照している委員会の会議録は、収録データの中にありません。
           委員会での審査状況は、公式の会議録検索システムでご確認ください。</p>`;
       }
-      return item.committees.map((c) => `
+      return item.committees.map((c) => {
+        // 議題名に番号が残らない会議は、委員長が番号と件名を告げた発言（committee-<会議ID>-v0139）へつなぐ
+        if (c.voiceIndex) {
+          const anchor = `committee-${c.sessionId}-v${String(c.voiceIndex).padStart(4, "0")}`;
+          return `
+        <div class="committee-item">
+          <strong>${esc(c.date)} ${esc(c.committee)}</strong>
+          <p>${esc(c.basis)}</p>
+          <a class="pill pill--seigan" href="kaigiroku.html#${esc(anchor)}">この審査の発言を読む</a>
+        </div>`;
+        }
+        return `
         <div class="committee-item">
           <strong>${esc(c.date)} ${esc(c.committee)}</strong>
           <p>議題：${esc(c.topicTitle)}</p>
           <p>会議録から拾った質疑・答弁：${esc(c.exchanges)}件（${esc(c.status || "会議録")}）</p>
           <a class="pill pill--seigan" href="kaigiroku.html#committee-${esc(c.sessionId)}-${esc(c.topicId)}">この議題の質疑を読む</a>
-        </div>`).join("");
+        </div>`;
+      }).join("");
     }
 
     function renderDetail(item) {

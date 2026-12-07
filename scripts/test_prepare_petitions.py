@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import unittest
 
 from scripts import prepare_petitions as petitions
@@ -125,3 +126,151 @@ class ShiftedColumnsTest(unittest.TestCase):
     def test_台帳に議決結果が未収録の注記が残っていない(self) -> None:
         text = (petitions.DATA / "petitions.js").read_text(encoding="utf-8")
         self.assertNotIn("議決結果は未収録", text)
+
+
+class MinutesIntroTest(unittest.TestCase):
+    """議題名に番号が残らない委員会は、委員長が番号と件名を告げて採決・議題に供した発言から請願・陳情に結ぶ。"""
+
+    TITLE = "区民投票条例案が否決されたため、意見を言う場を作ってほしいということに関する陳情"
+    ITEM = {"kind": "陳情", "number": 10, "branch": None, "acceptedYear": "令和3年", "title": TITLE,
+            "yearIds": ["r03"], "status": "審議終了"}
+    TEXT = "それでは、令和3年陳情第10号、区民投票条例案が否決されたため、意見を言う場を作ってほしいということに関する陳情を採決いたします。"
+
+    def session(self, session_id: str = "r03-20210615-6", committee: str = "建設委員会", date_iso: str = "2021-06-15") -> dict:
+        return {"id": session_id, "committee": committee, "date": date_iso.replace("-", "/"), "dateIso": date_iso,
+                "status": "", "hasFullText": True}
+
+    def run_for(self, item=None, text: str = TEXT, speaker: str = "石田委員長", sessions=None) -> list[dict]:
+        item = item or self.ITEM
+        sessions = sessions or [self.session()]
+        return petitions.minutes_references(item, lambda year_id: sessions, lambda session: [(31, speaker, text)])
+
+    def test_採決の発言で結び根拠と発言番号を持つ(self) -> None:
+        rows = self.run_for()
+        self.assertEqual(len(rows), 1)
+        row = rows[0]
+        self.assertEqual((row["sessionId"], row["committee"], row["topicId"], row["voiceIndex"], row["exchanges"]),
+                         ("r03-20210615-6", "建設委員会", "", 31, 0))
+        self.assertEqual(row["basis"], petitions.BASIS_MINUTES_INTRO)
+        self.assertEqual(row["yearId"], "r03")
+
+    def test_年の書き方が無い発言も結ぶ(self) -> None:
+        self.assertEqual(len(self.run_for(text=self.TEXT.replace("令和3年", ""))), 1)
+
+    def test_全角数字と枝番を読む(self) -> None:
+        item = {**self.ITEM, "number": 12, "branch": "2", "title": "認証保育所に通う児童が安心して転園できるように認可保育園の増設を求める陳情"}
+        text = "次に、令和３年陳情第１２－２号、認証保育所に通う児童が安心して転園できるように認可保育園の増設を求める陳情を議題に供します。"
+        self.assertEqual(len(self.run_for(item, text)), 1)
+
+    def test_受理年が違えば結ばない(self) -> None:
+        self.assertEqual(self.run_for(text=self.TEXT.replace("令和3年", "令和2年")), [])
+
+    def test_件名が違えば結ばない(self) -> None:
+        self.assertEqual(self.run_for(text="令和3年陳情第10号、別の件に関する陳情を採決いたします。"), [])
+
+    def test_番号が違えば結ばない(self) -> None:
+        self.assertEqual(self.run_for(text=self.TEXT.replace("第10号", "第11号")), [])
+
+    def test_委員長以外の発言は根拠にしない(self) -> None:
+        self.assertEqual(self.run_for(speaker="課長"), [])
+
+    def test_導入や採決の言葉が無ければ結ばない(self) -> None:
+        self.assertEqual(self.run_for(text="令和3年陳情第10号、区民投票条例案が否決されたため、意見を言う場を作ってほしいということに関する陳情は、先ほど資料が配られました。"), [])
+
+    def test_請願と陳情を取り違えない(self) -> None:
+        self.assertEqual(self.run_for(text=self.TEXT.replace("陳情第10号", "請願第10号")), [])
+
+    def test_決算特別委員会は対象にしない(self) -> None:
+        self.assertEqual(self.run_for(sessions=[self.session("r03-20211005-4", "決算特別委員会", "2021-10-05")]), [])
+
+    def test_参考送付は結ばない(self) -> None:
+        self.assertEqual(self.run_for({**self.ITEM, "status": "参考送付"}), [])
+
+    def test_全文の無い会議は結ばない(self) -> None:
+        self.assertEqual(self.run_for(sessions=[{**self.session(), "hasFullText": False}]), [])
+
+    def test_複数の会議にまたがれば日付順に全部結ぶ(self) -> None:
+        sessions = [self.session("r03-20210915-6", "建設委員会", "2021-09-15"), self.session()]
+        self.assertEqual([row["sessionId"] for row in self.run_for(sessions=sessions)], ["r03-20210615-6", "r03-20210915-6"])
+
+    def test_発言の末尾に付く次の議事の見出しは根拠にしない(self) -> None:
+        item = {**self.ITEM, "number": 14, "title": "荏原第一地域センターと再開発事業の関連および今後の計画の説明を求める陳情"}
+        text = ("賛成者少数でございます。よって、本件は不採択と決定いたしました。以上で、本件を終了いたします。\n"
+                "────────────────────\n(10)令和６年陳情第１３号 別の陳情\n"
+                "(11)令和６年陳情第１４号 荏原第一地域センターと再開発事業の関連および今後の計画の説明を求める\n陳情")
+        self.assertEqual(self.run_for(item, text), [])
+
+    def test_件名の中の言葉を導入や採決とみなさない(self) -> None:
+        item = {**self.ITEM, "number": 14, "title": "荏原第一地域センターと再開発事業の関連および今後の計画の説明を求める陳情"}
+        text = "それでは、令和６年陳情第１４号、荏原第一地域センターと再開発事業の関連および今後の計画の説明を求める陳情について、お聞きします。"
+        self.assertEqual(self.run_for({**item, "acceptedYear": "令和6年", "yearIds": ["r06"]}, text), [])
+
+    def test_件名の後ろに導入の言葉があれば結ぶ(self) -> None:
+        item = {**self.ITEM, "number": 14, "title": "荏原第一地域センターと再開発事業の関連および今後の計画の説明を求める陳情"}
+        text = "次に、令和３年陳情第１４号、荏原第一地域センターと再開発事業の関連および今後の計画の説明を求める陳情を議題に供します。"
+        self.assertEqual(len(self.run_for(item, text)), 1)
+
+    def test_見出しより前の導入の発言は見出しが続いていても結ぶ(self) -> None:
+        text = self.TEXT + "\n────────────────\n(2) 令和３年陳情第11号 別の陳情"
+        self.assertEqual(len(self.run_for(text=text)), 1)
+
+    def test_台帳に組み込まれ議題名で結べなかった案件だけに足される(self) -> None:
+        record = {"era": "令和", "eraYear": 3, "kind": "陳情", "number": 10, "branch": None, "yearId": "r03",
+                  "meetingId": "r03-2t", "meetingName": "令和3年第2回定例会", "meetingOrder": 2, "title": self.TITLE,
+                  "result": "不採択", "note": ""}
+        rows = petitions.minutes_references({**self.ITEM}, lambda year_id: [self.session()], lambda session: [(31, "石田委員長", self.TEXT)])
+        items = petitions.build_items([record], [], [], minutes_lookup=lambda item: rows)
+        item = items[0]
+        self.assertEqual([c["basis"] for c in item["committees"]], [petitions.BASIS_MINUTES_INTRO])
+        self.assertEqual(item["committeeNames"], ["建設委員会"])
+        self.assertEqual(item["exchangeCount"], 0)
+        # 議題名で結べた案件には足さない
+        reference = {"key": "令和3-陳情-10", "yearId": "r03", "sessionId": "r03-20210615-6", "committee": "建設委員会",
+                     "date": "2021/06/15", "dateIso": "2021-06-15", "status": "", "topicId": "t1", "topicTitle": "令和3年陳情第10号", "exchanges": 4}
+        reference["key"] = petitions.petition_key("令和", 3, "陳情", 10, None)
+        items = petitions.build_items([record], [reference], [], minutes_lookup=lambda item: rows)
+        self.assertEqual([c["topicId"] for c in items[0]["committees"]], ["t1"])
+
+
+class GeneratedMinutesIntroTest(unittest.TestCase):
+    """台帳に書き出した、発言から結んだ行が、会議録の実際の発言と合っている。"""
+
+    @classmethod
+    def setUpClass(cls) -> None:
+        text = (petitions.DATA / "petitions.js").read_text(encoding="utf-8")
+        cls.items = [json.loads(line.strip().rstrip(",")) for line in text.splitlines() if line.startswith('    {"id":"p-')]
+
+    def rows(self):
+        return [(item, row) for item in self.items for row in item["committees"] if row.get("basis")]
+
+    def test_発言から結んだ行が十分にあり必要な項目を持つ(self) -> None:
+        rows = self.rows()
+        self.assertGreater(len(rows), 400)
+        for item, row in rows:
+            self.assertEqual(row["basis"], petitions.BASIS_MINUTES_INTRO, item["id"])
+            self.assertEqual((row["topicId"], row["exchanges"]), ("", 0), item["id"])
+            self.assertTrue(row["voiceIndex"], item["id"])
+            self.assertNotIn(item["status"], ("参考送付",), item["id"])
+
+    def test_発言から結んだ行は実在する会議の委員長の発言で番号と件名が確かめられる(self) -> None:
+        sessions: dict[str, dict] = {}
+        for item, row in self.rows():
+            if row["yearId"] not in {key.split("-")[0] for key in sessions}:
+                sessions.update({s["id"]: s for s in petitions.load_committee_sessions(row["yearId"])})
+            session = sessions[row["sessionId"]]
+            self.assertNotIn(session["committee"], petitions.MINUTES_EXCLUDED_COMMITTEES, item["id"])
+            self.assertEqual(session["committee"], row["committee"], item["id"])
+            voices = [voice for voice in petitions.load_chair_voices(session) if voice[0] == row["voiceIndex"]]
+            self.assertEqual(len(voices), 1, item["id"])
+            head = petitions.title_key(petitions.nfkc(item["title"]))[:petitions.MINUTES_TITLE_HEAD]
+            self.assertEqual(petitions.minutes_voice_index(item, head, item["branch"], voices), row["voiceIndex"], item["id"])
+
+    def test_議題名で結べていた案件の行は変わらない(self) -> None:
+        for item in self.items:
+            topic_rows = [row for row in item["committees"] if not row.get("basis")]
+            if topic_rows:
+                self.assertEqual(len(topic_rows), len(item["committees"]), item["id"])  # 両方が混ざらない
+
+    def test_委員会名の一覧に発言から結んだ委員会も入る(self) -> None:
+        for item, row in self.rows():
+            self.assertIn(row["committee"], item["committeeNames"], item["id"])
