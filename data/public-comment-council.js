@@ -1,6 +1,22 @@
 /* scripts/public-comment-council.mjs が委員会データから生成。手で編集しない。 */
 window.SHINAGAWA_PUBLIC_COMMENT_COUNCIL = {
  "items": {
+  "2026-007": [
+   {
+    "date": "2026-11-04",
+    "committee": "建設委員会",
+    "title": "品川区建築物再生可能エネルギー利用促進計画の策定（素案）",
+    "url": "kaigi.html?year=r08&meeting=r08-m11#committee-r08-20261104-8"
+   }
+  ],
+  "2026-006": [
+   {
+    "date": "2026-11-04",
+    "committee": "厚生委員会",
+    "title": "「第８期品川区障害福祉計画・第４期品川区障害児福祉計画（素案）」に係るパブリックコ メントの実施",
+    "url": "kaigi.html?year=r08&meeting=r08-m11#committee-r08-20261104-7"
+   }
+  ],
   "2026-005": [
    {
     "date": "2026-11-04",

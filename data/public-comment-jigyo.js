@@ -1,6 +1,23 @@
 /* scripts/public-comment-jigyo.mjs が事業ごとの記録から生成。手で編集しない。 */
 window.SHINAGAWA_PUBLIC_COMMENT_JIGYO = {
  "items": {
+  "2026-006": [
+   {
+    "id": "r07-43-8",
+    "name": "障害者施策推進経費",
+    "section": "障害者施策推進課",
+    "field": "概要",
+    "years": [
+     "令和7年度"
+    ],
+    "sheets": [
+     {
+      "id": "r07-43-8",
+      "field": "概要"
+     }
+    ]
+   }
+  ],
   "2024-012": [
    {
     "id": "r07-41-5",

@@ -4,12 +4,12 @@ window.SHINAGAWA_SHINATALK = {
   "label": "しながわオープントーク（しなトーク）",
   "url": "https://shinagawa.makeour.city/ja/processes"
  },
- "fetchedAt": "2026-11-28",
+ "fetchedAt": "2026-12-07",
  "items": [
   {
    "id": "gomi",
    "title": "ごみの減量を考えよう",
-   "subtitle": "意見募集：10月21日〜11月30日　｜　11月中旬の廃棄物減量等推進審議会で中間の集計を報告します",
+   "subtitle": "意見募集：10月21日〜11月30日（終了しました）｜ 集まった声と区の対応は、来年2月までにこのページで公表します",
    "url": "https://shinagawa.makeour.city/ja/processes/gomi",
    "start": "2026-10-21",
    "end": "2027-03-31",
@@ -18,13 +18,13 @@ window.SHINAGAWA_SHINATALK = {
      "title": "知る・答える",
      "start": "2026-10-21",
      "end": "2026-11-30",
-     "active": true
+     "active": false
     },
     {
      "title": "集計・整理",
      "start": "2026-12-01",
      "end": "2026-12-31",
-     "active": false
+     "active": true
     },
     {
      "title": "結果を公表",

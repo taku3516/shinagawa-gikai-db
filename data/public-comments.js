@@ -4,8 +4,72 @@ window.SHINAGAWA_PUBLIC_COMMENTS = {
   "label": "品川区 パブリックコメント（意見公募手続）",
   "url": "https://www.city.shinagawa.tokyo.jp/kusei/kohokocho/1006648/1006650/index.html"
  },
- "fetchedAt": "2026-11-30",
+ "fetchedAt": "2026-12-07",
  "items": [
+  {
+   "id": "2026-007",
+   "fiscalYear": 2026,
+   "title": "品川区建築物再生可能エネルギー利用促進計画（素案）",
+   "status": "open",
+   "url": "https://www.city.shinagawa.tokyo.jp/kusei/kohokocho/1006648/1006650/1006651/1006652/1012489.html",
+   "start": "2026-12-01",
+   "end": "2026-12-28",
+   "applicants": null,
+   "opinions": null,
+   "resultPlanned": "令和9年4月頃",
+   "department": "建築課 審査担当（設備）",
+   "updatedAt": "2026-12-01",
+   "documents": [
+    {
+     "label": "品川区建築物再生可能エネルギー利用促進計画（素案）",
+     "url": "https://www.city.shinagawa.tokyo.jp/_res/projects/default_project/_page_/001/012/489/publiccomment-2026-007-1.pdf",
+     "kind": "PDF"
+    },
+    {
+     "label": "【読み上げ原稿】 品川区建築物再生可能エネルギー利用促進計画（素案）",
+     "url": "https://www.city.shinagawa.tokyo.jp/_res/projects/default_project/_page_/001/012/489/publiccomment-2026-007-2.docx.docx",
+     "kind": "Word"
+    },
+    {
+     "label": "品川区建築物再生可能エネルギー利用促進計画（素案）概要版",
+     "url": "https://www.city.shinagawa.tokyo.jp/_res/projects/default_project/_page_/001/012/489/publiccomment-2026-007-3.pdf",
+     "kind": "PDF"
+    },
+    {
+     "label": "【読み上げ原稿】品川区建築物再生可能エネルギー利用促進計画（素案）概要版",
+     "url": "https://www.city.shinagawa.tokyo.jp/_res/projects/default_project/_page_/001/012/489/publiccomment-2026-007-4.docx",
+     "kind": "Word"
+    }
+   ],
+   "resultSeenAt": null
+  },
+  {
+   "id": "2026-006",
+   "fiscalYear": 2026,
+   "title": "第8期品川区障害福祉計画・第4期品川区障害児福祉計画",
+   "status": "open",
+   "url": "https://www.city.shinagawa.tokyo.jp/kusei/kohokocho/1006648/1006650/1006651/1006652/1012508.html",
+   "start": "2026-12-01",
+   "end": "2026-12-30",
+   "applicants": null,
+   "opinions": null,
+   "resultPlanned": null,
+   "department": "障害者施策推進課 計画推進係",
+   "updatedAt": "2026-12-01",
+   "documents": [
+    {
+     "label": "第8期品川区障害福祉計画・第4期品川区障害児福祉計画（素案）",
+     "url": "https://www.city.shinagawa.tokyo.jp/_res/projects/default_project/_page_/001/012/508/publiccomment-2026-006-1.pdf",
+     "kind": "PDF"
+    },
+    {
+     "label": "第8期品川区障害福祉計画・第4期品川区障害児福祉計画（概要版）",
+     "url": "https://www.city.shinagawa.tokyo.jp/_res/projects/default_project/_page_/001/012/508/publiccomment-2026-006-3.pdf",
+     "kind": "PDF"
+    }
+   ],
+   "resultSeenAt": null
+  },
   {
    "id": "2026-005",
    "fiscalYear": 2026,
