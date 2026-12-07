@@ -435,14 +435,17 @@
           委員会での審査状況は、公式の会議録検索システムでご確認ください。</p>`;
       }
       return item.committees.map((c) => {
-        // 議題名に番号が残らない会議は、委員長が番号と件名を告げた発言（committee-<会議ID>-v0139）へつなぐ
-        if (c.voiceIndex) {
-          const anchor = `committee-${c.sessionId}-v${String(c.voiceIndex).padStart(4, "0")}`;
+        // 議題名に番号が残らない会議は、委員長が番号と件名を告げた発言（committee-<会議ID>-v0139）へつなぐ。
+        // 公式の採決日と同じ日の委員会は、発言が確かめられていないので、会議（committee-<会議ID>）を開く
+        if (c.basis) {
+          const anchor = c.voiceIndex
+            ? `committee-${c.sessionId}-v${String(c.voiceIndex).padStart(4, "0")}`
+            : `committee-${c.sessionId}`;
           return `
         <div class="committee-item">
           <strong>${esc(c.date)} ${esc(c.committee)}</strong>
           <p>${esc(c.basis)}</p>
-          <a class="pill pill--seigan" href="kaigiroku.html#${esc(anchor)}">この審査の発言を読む</a>
+          <a class="pill pill--seigan" href="kaigiroku.html#${esc(anchor)}">${c.voiceIndex ? "この審査の発言を読む" : "この日の委員会の会議録を読む"}</a>
         </div>`;
         }
         return `

@@ -241,7 +241,9 @@ class GeneratedMinutesIntroTest(unittest.TestCase):
         cls.items = [json.loads(line.strip().rstrip(",")) for line in text.splitlines() if line.startswith('    {"id":"p-')]
 
     def rows(self):
-        return [(item, row) for item in self.items for row in item["committees"] if row.get("basis")]
+        """発言から結んだ行（根拠は導入・採決の発言）。公式の採決日で結んだ行は別に調べる。"""
+        return [(item, row) for item in self.items for row in item["committees"]
+                if row.get("basis") == petitions.BASIS_MINUTES_INTRO]
 
     def test_発言から結んだ行が十分にあり必要な項目を持つ(self) -> None:
         rows = self.rows()
@@ -265,12 +267,95 @@ class GeneratedMinutesIntroTest(unittest.TestCase):
             head = petitions.title_key(petitions.nfkc(item["title"]))[:petitions.MINUTES_TITLE_HEAD]
             self.assertEqual(petitions.minutes_voice_index(item, head, item["branch"], voices), row["voiceIndex"], item["id"])
 
+    def test_公式の採決日で結んだ行は同日同名の会議で案件は公式ページのみ(self) -> None:
+        sessions: dict[str, dict] = {}
+        known = {}
+        for item in self.items:
+            for row in item["committees"]:
+                if row.get("basis") != petitions.BASIS_OFFICIAL_DATE:
+                    continue
+                if row["yearId"] not in known:
+                    known[row["yearId"]] = {s["id"]: s for s in petitions.load_committee_sessions(row["yearId"])}
+                session = known[row["yearId"]][row["sessionId"]]
+                self.assertEqual(item["history"], [], item["id"])
+                self.assertNotIn("voiceIndex", row, item["id"])
+                self.assertEqual(session["committee"], row["committee"], item["id"])
+                self.assertEqual(session["dateIso"], petitions.official_date_iso(item["official"]["committeeVoteDate"]), item["id"])
+                self.assertIn(row["committee"], item["committeeNames"], item["id"])
+                sessions[item["id"]] = session
+        self.assertGreater(len(sessions), 8)
+
     def test_議題名で結べていた案件の行は変わらない(self) -> None:
         for item in self.items:
             topic_rows = [row for row in item["committees"] if not row.get("basis")]
             if topic_rows:
-                self.assertEqual(len(topic_rows), len(item["committees"]), item["id"])  # 両方が混ざらない
+                self.assertEqual(len(topic_rows), len(item["committees"]), item["id"])  # 議題名の行と発言・日付の行が混ざらない
 
     def test_委員会名の一覧に発言から結んだ委員会も入る(self) -> None:
         for item, row in self.rows():
             self.assertIn(row["committee"], item["committeeNames"], item["id"])
+
+
+class OfficialDateTest(unittest.TestCase):
+    """公式ページだけで審査経過のない案件は、公式の委員会採決日と同じ日の同名の委員会に結ぶ。"""
+
+    ITEM = {"kind": "陳情", "number": 34, "branch": None, "acceptedYear": "令和8年", "title": "認可保育園の増設を求める陳情",
+            "history": [], "status": "審議終了",
+            "official": {"committee": "厚生", "committeeVoteDate": "令和8年9月24日", "plenaryVoteDate": "令和8年10月23日"}}
+
+    def session(self, session_id: str = "r08-20260924-6", committee: str = "厚生委員会", full: bool = True) -> dict:
+        return {"id": session_id, "committee": committee, "date": "2026年9月24日", "dateIso": "2026-09-24",
+                "status": "正式会議録", "hasFullText": full}
+
+    def run_for(self, item=None, referred: str = "厚生委員会", sessions=None, voices=()) -> list[dict]:
+        sessions = [self.session()] if sessions is None else sessions
+        return petitions.official_date_references(
+            item or self.ITEM, referred, lambda iso, year_id=None: [s for s in sessions if s["dateIso"] == iso],
+            lambda session: list(voices), lambda session: "r08")
+
+    def test_採決日の和暦を日付にする(self) -> None:
+        self.assertEqual(petitions.official_date_iso("令和8年9月24日"), "2026-09-24")
+        self.assertEqual(petitions.official_date_iso("令和元年10月1日"), "2019-10-01")
+        self.assertEqual(petitions.official_date_iso("平成30年8月24日"), "2018-08-24")
+        self.assertIsNone(petitions.official_date_iso(""))
+        self.assertIsNone(petitions.official_date_iso(None))
+
+    def test_同日同名の委員会に結び根拠は日付(self) -> None:
+        rows = self.run_for()
+        self.assertEqual(len(rows), 1)
+        row = rows[0]
+        self.assertEqual((row["sessionId"], row["committee"], row["topicId"], row["exchanges"], row["yearId"]),
+                         ("r08-20260924-6", "厚生委員会", "", 0, "r08"))
+        self.assertEqual(row["basis"], petitions.BASIS_OFFICIAL_DATE)
+        self.assertNotIn("voiceIndex", row)
+
+    def test_会議録の発言で番号と件名が確かめられれば発言の根拠にする(self) -> None:
+        voices = [(12, "石田委員長", "それでは、令和8年陳情第34号、認可保育園の増設を求める陳情を採決いたします。")]
+        row = self.run_for(voices=voices)[0]
+        self.assertEqual((row["basis"], row["voiceIndex"]), (petitions.BASIS_MINUTES_INTRO, 12))
+
+    def test_委員会名が違えば結ばない(self) -> None:
+        self.assertEqual(self.run_for(referred="建設委員会"), [])
+
+    def test_同じ日に同名の会議が複数あれば結ばない(self) -> None:
+        self.assertEqual(self.run_for(sessions=[self.session(), self.session("r08-20260924-7")]), [])
+
+    def test_採決日が無ければ結ばない(self) -> None:
+        item = {**self.ITEM, "official": {"committee": "厚生", "committeeVoteDate": ""}}
+        self.assertEqual(self.run_for(item), [])
+
+    def test_参考送付は結ばない(self) -> None:
+        self.assertEqual(self.run_for({**self.ITEM, "status": "参考送付"}), [])
+
+    def test_定例会ごとの審査経過がある案件には使わない(self) -> None:
+        self.assertEqual(self.run_for({**self.ITEM, "history": [{"meetingId": "r08-3t"}]}), [])
+
+    def test_台帳に組み込まれる(self) -> None:
+        official = [{"era": "令和", "eraYear": 8, "kind": "陳情", "number": 34, "branch": None, "title": self.ITEM["title"],
+                     "committee": "厚生", "committeeVoteDate": "令和8年9月24日", "plenaryVoteDate": "令和8年10月23日",
+                     "plenaryResult": "不採択", "committeeResult": "不採択"}]
+        rows = petitions.official_date_references(self.ITEM, "厚生委員会", lambda iso, year_id=None: [self.session()],
+                                                  lambda session: [], lambda session: "r08")
+        items = petitions.build_items([], [], official, official_lookup=lambda item, referred: rows)
+        self.assertEqual([c["basis"] for c in items[0]["committees"]], [petitions.BASIS_OFFICIAL_DATE])
+        self.assertEqual((items[0]["exchangeCount"], items[0]["committeeNames"]), (0, ["厚生委員会"]))
