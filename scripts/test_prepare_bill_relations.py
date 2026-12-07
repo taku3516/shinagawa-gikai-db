@@ -293,7 +293,7 @@ class GeneratedDataTest(unittest.TestCase):
                 voices = [voice for voice in relations.load_chair_voices(session) if voice[0] == row["voiceIndex"]]
                 self.assertEqual(len(voices), 1, bill_id)
                 self.assertIn(row["voiceIndex"], [index for index, _ in relations.intro_mentions(voices).get(key, [])], bill_id)
-                self.assertIn(relations.intro_title_head(bill.get("title")), relations.compact(voices[0][2]), bill_id)
+                self.assertIn(relations.intro_title_head(bill.get("title")), relations.js_normalize(voices[0][2]), bill_id)
                 checked += 1
         self.assertGreater(checked, 1000)
 
@@ -442,6 +442,10 @@ class IntroVoiceTest(unittest.TestCase):
     def test_議題に供しますの発言で議案を見つける(self) -> None:
         voices = [self.voice("次に、(2)の第１６号議案、品川区立総合区民会館条例の一部を改正する条例を議題とします。")]
         self.assertEqual(relations.intro_voice_index(voices, ("区長提出", 16), "品川区立総合区民会館条例の一部を改正する条例"), 10)
+
+    def test_件名が全角かっこで始まっても見つける(self) -> None:
+        voices = [self.voice("次に、(8)第９１号議案、（仮称）勝島人道橋上部工整備工事請負契約および(9)第９２号議案、（仮称）勝島人道橋下部工整備工事請負契約を一括して議題に供します。")]
+        self.assertEqual(relations.intro_voice_index(voices, ("区長提出", 91), "第91号 議案 （仮称）勝島人道橋上部工整備工事請負契約"), 10)
 
     def test_採決の発言だけでも見つける(self) -> None:
         voices = [self.voice("これより第２６号議案、品川区道路占用料等徴収条例の一部を改正する条例について採決いたします。", index=61)]
