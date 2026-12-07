@@ -96,6 +96,32 @@
     return { state: "active", duration, day: offset + 1, remaining: duration - offset - 1, percent: Math.round((offset + 1) / duration * 100) };
   }
 
+  /** 区の対応の進み具合の区分。数字が大きいほど進んでいる */
+  const PROGRESS_RANK = { 検討中: 1, 実施中: 2, 実施済み: 3 };
+  const PROGRESS_KEY = { 検討中: "considering", 実施中: "ongoing", 実施済み: "done" };
+
+  /**
+   * 採択・趣旨採択された請願・陳情の「その後」の区分を、根拠の記録（petitionFollowup）から決める。
+   * 区分は根拠のある記録に付けた progress からだけ決め、根拠がなければ「未確認」にする（実施されたようには見せない）。
+   * 議会の意見書は区の実施状況ではないので、区の対応の根拠が無いときだけ「議会の対応」として別に示す。
+   * @param {{latestResult?: string}} item 請願・陳情の1件
+   * @param {{stage: string, progress?: string}[]} [entries] その案件の petitionFollowup
+   * @returns {{key: string, label: string, entries: object[]}|null} 採択されていない案件は null
+   */
+  function petitionProgress(item, entries) {
+    if (!["採択", "趣旨採択"].includes(item.latestResult)) return null;
+    const list = entries || [];
+    const ranked = list.filter(entry => PROGRESS_RANK[entry.progress]);
+    if (ranked.length) {
+      const top = Math.max(...ranked.map(entry => PROGRESS_RANK[entry.progress]));
+      const label = Object.keys(PROGRESS_RANK).find(name => PROGRESS_RANK[name] === top);
+      return { key: PROGRESS_KEY[label], label, entries: ranked };
+    }
+    const opinions = list.filter(entry => entry.stage === "議会からの意見書");
+    if (opinions.length) return { key: "council", label: "議会の対応（意見書）", entries: opinions };
+    return { key: "unknown", label: "未確認", entries: [] };
+  }
+
   /** @param {Record<string,string|number|null>[]} rows @param {string[]} [keys] @returns {string} */
   function csv(rows, keys = Object.keys(rows[0] || {})) {
     const cell = value => {
@@ -165,5 +191,5 @@
     };
   }
 
-  window.SHINAGAWA_CIVIC = { billId, billUrl, bills, csv, districtTowns, download, loadScript, loadYears, memberVote, normalize, sessionProgress, today, voteEntries };
+  window.SHINAGAWA_CIVIC = { billId, billUrl, bills, csv, districtTowns, download, loadScript, loadYears, memberVote, normalize, petitionProgress, sessionProgress, today, voteEntries };
 })();

@@ -5538,13 +5538,13 @@ window.SHINAGAWA_CIVIC_SOURCES = {
     locator: "7頁 採択した請願・陳情に対する区の対応について"
   };
   civic.petitionFollowup["p-r03-s12"] = [
-    { stage: "行政による対応", date: "2022-04-26", text: "区は、隣地に集合住宅を計画した事業者に現状変更届の提出を求めたと公表した。", source: newsletter },
-    { stage: "継続的な課題", date: "2022-04-26", text: "教育委員会は、神社と事業者の見解が異なり、調整を続ける方針だと公表した。", source: newsletter }
+    { stage: "行政による対応", progress: "検討中", date: "2022-04-26", text: "区は、隣地に集合住宅を計画した事業者に現状変更届の提出を求めたと公表した。", source: newsletter },
+    { stage: "継続的な課題", progress: "検討中", date: "2022-04-26", text: "教育委員会は、神社と事業者の見解が異なり、調整を続ける方針だと公表した。", source: newsletter }
   ];
   civic.petitionFollowup["p-r03-c56"] = [
-    { stage: "行政による対応", date: "2022-04-26", text: "区は、大崎駅東口の閉鎖中の喫煙所を密閉型に改めて再開する計画と、事業所への助言・啓発を公表した。", source: newsletter },
+    { stage: "行政による対応", progress: "実施中", date: "2022-04-26", text: "区は、大崎駅東口の閉鎖中の喫煙所を密閉型に改めて再開する計画と、事業所への助言・啓発を公表した。", source: newsletter },
     {
-      stage: "事業実施", date: "2022-04-20",
+      stage: "事業実施", progress: "実施済み", date: "2022-04-20",
       text: "区は大崎駅東口に区内初のコンテナ型喫煙所を開設した。",
       source: {
         label: "品川区の報道発表 大崎駅東口のコンテナ型喫煙所開設",
@@ -5585,8 +5585,51 @@ window.SHINAGAWA_CIVIC_SOURCES = {
     }
   }];
   for (const id of ["p-r05-s11", "p-r05-s14"]) civic.petitionFollowup[id] = taxOpinion2023;
+  // 令和2〜4年に採択された意見書の請願。意見書の本文・日付は公式の意見書ページ、請願の審査記録は請願の公式ページ
+  const opinionFollowup = (date, text, label, url, relationLabel, relationUrl) => [{
+    stage: "議会からの意見書", date, text,
+    source: { label, url, locator: "本文・議決日" },
+    relation: { label: relationLabel, url: relationUrl }
+  }];
+  const taxOpinionText = year => `品川区議会は東京都に対し、令和${year}年度以降も固定資産税・都市計画税の軽減措置を継続するよう求める意見書を議決した。`;
+  const petitionPage = "https://gikai.city.shinagawa.tokyo.jp/petition/";
+  const taxOpinion2022 = opinionFollowup("2022-11-25", taxOpinionText(5), "令和4年11月25日 固定資産税・都市計画税の軽減措置の継続を求める意見書",
+    "https://gikai.city.shinagawa.tokyo.jp/pass/15338.html", "令和4年 請願・陳情の公式ページ（請願第9号・第10号の議決）", petitionPage + "14126.html");
+  for (const id of ["p-r04-s9", "p-r04-s10"]) civic.petitionFollowup[id] = taxOpinion2022;
+  const taxOpinion2021 = opinionFollowup("2021-10-20", taxOpinionText(4), "令和3年10月20日 固定資産税・都市計画税の軽減措置の継続を求める意見書",
+    "https://gikai.city.shinagawa.tokyo.jp/pass/13650.html", "令和3年 請願・陳情の公式ページ（請願第6号・第7号の議決）", petitionPage + "12723.html");
+  for (const id of ["p-r03-s6", "p-r03-s7"]) civic.petitionFollowup[id] = taxOpinion2021;
+  const taxOpinion2020 = opinionFollowup("2020-10-22", taxOpinionText(3), "令和2年10月22日 固定資産税・都市計画税の軽減措置の継続を求める意見書",
+    "https://gikai.city.shinagawa.tokyo.jp/pass/12223.html", "令和2年 請願・陳情の公式ページ（請願第9号・第10号の議決）", petitionPage + "11279.html");
+  for (const id of ["p-r02-s9", "p-r02-s10"]) civic.petitionFollowup[id] = taxOpinion2020;
+  civic.petitionFollowup["p-r02-s4"] = opinionFollowup("2020-07-08",
+    "品川区議会は東京都に対し、東急大井町線戸越公園駅付近の連続立体交差事業の早期事業化と、駅周辺の基盤整備・まちづくり関連事業の推進に必要な支援を求める意見書を議決した。",
+    "令和2年7月8日 東急大井町線戸越公園駅付近における鉄道立体化の早期事業化に向けた意見書",
+    "https://gikai.city.shinagawa.tokyo.jp/pass/12226.html", "令和2年 請願・陳情の公式ページ（請願第4号の議決）", petitionPage + "11279.html");
+  // 私立幼稚園の請願は毎年同じ件名で出されるので、議会だよりの発行年と、回答が述べる予算の年度から、どの年の請願への回答かを対応づけた
+  const kindergartenSource = (issue, label) => ({
+    label: `品川区議会だより第${issue}号`,
+    url: `https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/tayori/${issue}/${issue}.pdf#page=4`,
+    locator: `目次7頁（PDFの4ページ目） ${label}`
+  });
+  const matchNote = "（同じ件名の請願が毎年出されるため、記事の発行年と予算の年度から、この請願への回答として対応づけている）";
+  civic.petitionFollowup["p-r03-s11"] = [{
+    stage: "行政による対応", progress: "実施中", date: "2022-08-25",
+    text: "区は、私立幼稚園への補助金制度の維持に努めてきたとし、令和4年度から新たに私立幼稚園の職員の健康診断費用の補助を実施すると報告した。入園料補助金などの増額の要請には、今後も様々な支援を検討すると答えた。" + matchNote,
+    source: kindergartenSource(294, "採択した請願・陳情に対する区の対応について")
+  }];
+  civic.petitionFollowup["p-r04-s11"] = [{
+    stage: "予算化", progress: "実施中", date: "2023-08-30",
+    text: "区は、令和4年度から私立幼稚園の職員の健康診断受診費用の補助を実施しているとし、令和5年度から、私立幼稚園協会のホームページのリニューアルと広報に係る経費への補助をすべく予算を計上したと報告した。" + matchNote,
+    source: kindergartenSource(301, "採択した請願に対する区の対応について")
+  }];
+  civic.petitionFollowup["p-r05-s15"] = [{
+    stage: "予算化", progress: "実施中", date: "2024-08-28",
+    text: "区は令和6年度予算で、きょうだい児の多子算定の年齢制限の撤廃、第2子以降の預かり保育利用料の補助対象を満3歳児までに拡充すること、新制度に移行した幼稚園への特定負担額の補助の創設、私立幼稚園の地域の子育て支援を含む交流活動と未就園児の定期預かり事業に必要な経費の計上を行ったと報告した。" + matchNote,
+    source: kindergartenSource(307, "採択した請願に対する区の対応について")
+  }];
   civic.petitionFollowup["p-r06-s15"] = [{
-    stage: "予算化", date: "2025-08-27",
+    stage: "予算化", progress: "実施中", date: "2025-08-27",
     text: "区は令和7年度予算で、私立幼稚園の保護者補助の所得制限撤廃・増額・対象拡大と、私立幼稚園協会への補助拡充などを進めると公表した。",
     source: {
       label: "品川区議会だより第313号",
@@ -5600,23 +5643,23 @@ window.SHINAGAWA_CIVIC_SOURCES = {
     locator: "21頁 採択し、区長に報告を求めた請願・陳情について"
   };
   civic.petitionFollowup["p-h29-c5"] = [{
-    stage: "行政による対応", date: "2018-04-26",
+    stage: "行政による対応", progress: "実施中", date: "2018-04-26",
     text: "区は、障害福祉の制度改定を窓口で説明できるよう職員を指導し、主な変更点の文書化と課内共有を進める方針を報告した。",
     source: newsletter2018
   }];
   civic.petitionFollowup["p-h29-s11"] = [{
-    stage: "行政による対応", date: "2018-04-26",
+    stage: "行政による対応", progress: "実施済み", date: "2018-04-26",
     text: "区は、第5期障害福祉計画の策定に向け、請願を受けて障害者団体などへの聞き取りを追加したと報告した。",
     source: newsletter2018
   }];
   const deckResponse = [{
-    stage: "行政による対応", date: "2018-04-26",
+    stage: "行政による対応", progress: "検討中", date: "2018-04-26",
     text: "区は、目黒川デッキの早期接続に向け関係者との協議を続けるよう、市街地再開発組合に指導したと報告した。",
     source: newsletter2018
   }];
   for (const id of ["p-h29-c13", "p-h29-c14"]) civic.petitionFollowup[id] = deckResponse;
   civic.petitionFollowup["p-h29-s18"] = [{
-    stage: "行政による対応", date: "2018-01-15",
+    stage: "行政による対応", progress: "検討中", date: "2018-01-15",
     text: "区の障害者福祉課は視覚障害者福祉協会と意見交換を行い、関連部署を交えた検討の場を設ける方針を決めた。",
     source: newsletter2018
   }];

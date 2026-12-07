@@ -302,14 +302,38 @@
     root.innerHTML = window.SHINAGAWA_COUNCIL.renderSession(picked.session, date);
   }
 
+  const PROGRESS_KEY = { 検討中: "considering", 実施中: "ongoing", 実施済み: "done" };
+
+  /**
+   * 採択された請願の「その後」の区分と、その説明。根拠が無いときは、実施されていないという意味ではないことを書く
+   * @param {{kind: string, sortYear?: number}} item @param {{key: string, label: string, entries: object[]}} progress @returns {string}
+   */
+  function progressSummary(item, progress) {
+    const notes = {
+      unknown: item.sortYear >= 2020
+        ? "公式の資料（議会だより・議会の議事録・区の公表）で、区の対応を確かめられていません。実施されていないという意味ではありません。"
+        : "令和元年以前の請願は、区の対応をまだ調べていません。実施されていないという意味ではありません。",
+      council: "議会が東京都などに意見書を提出した記録です。区が実施したかどうかの区分ではありません。",
+      considering: "区が検討・協議・調整を続けると述べている段階です。下の出典で確かめられます。",
+      ongoing: "区が予算化や計画決定、一部の実施を公表し、完了の記載がない段階です。下の出典で確かめられます。",
+      done: "区が実施したと公表している段階です。下の出典で確かめられます。"
+    };
+    return `<p><span class="tag tag--after" data-after="${esc(progress.key)}">その後：${esc(progress.label)}</span></p>
+      <p class="after-note">${esc(notes[progress.key])}</p>`;
+  }
+
   /** @param {object} item @returns {string} */
   function petition(item) {
     const followup = data.petitionFollowup[item.id] || [];
     const stages = ["議会からの意見書", "行政による対応", "予算化", "事業実施", "実施結果", "継続的な課題"];
+    const progress = item.kind === "請願" ? civic.petitionProgress(item, followup) : null;
+    const stageLabel = entry => entry.progress
+      ? `<span class="tag tag--after" data-after="${esc(PROGRESS_KEY[entry.progress])}">${esc(entry.progress)}</span> ` : "";
     return `<section class="civic civic-card"><h3>${annotate("請願・陳情のその後")}</h3>
+      ${progress ? progressSummary(item, progress) : ""}
       <p>議会の議決結果は上の審査経過、要望の実施状況は下の行政資料で確認できます。</p>
       ${terms(stages.map(stage => [stage, followup.filter(entry => entry.stage === stage)
-        .map(entry => `${esc(entry.date)} ${annotate(entry.text)} ${link(entry.source.label, entry.source.url)}${entry.relation ? " ／ " + link(entry.relation.label, entry.relation.url) : ""}`).join("<br>")]))}
+        .map(entry => `${stageLabel(entry)}${esc(entry.date)} ${annotate(entry.text)} ${link(entry.source.label, entry.source.url)}${entry.relation ? " ／ " + link(entry.relation.label, entry.relation.url) : ""}`).join("<br>")]))}
       ${review(data.reviews[item.id])}</section>`;
   }
   window.SHINAGAWA_LEGISLATION = { legislation, session, petition, voteNames };
