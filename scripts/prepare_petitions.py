@@ -368,6 +368,48 @@ def minutes_voice_index(item: dict, head: str, branch, voices: list[tuple[int, s
     return None
 
 
+# 公式ページだけで審査経過のない案件は、公式の委員会採決日と同じ日の同名の委員会に結ぶ
+BASIS_OFFICIAL_DATE = "公式サイトの委員会採決日と同じ日の同名の委員会（会議録の全文では番号と件名を確かめられていない）"
+OFFICIAL_DATE_RE = re.compile(r"^(平成|令和)(元|\d{1,2})年(\d{1,2})月(\d{1,2})日")
+
+
+def official_date_iso(value: object) -> str | None:
+    """公式ページの和暦の日付（例:「令和8年9月24日」）を 2026-09-24 の形にする。読めなければ None。"""
+    match = OFFICIAL_DATE_RE.match(nfkc(value))
+    if not match:
+        return None
+    era, year_text, month, day = match.groups()
+    year = ERA_BASE[era] + (1 if year_text == "元" else int(year_text))
+    return f"{year}-{int(month):02d}-{int(day):02d}"
+
+
+def official_date_references(item: dict, referred: str, sessions_on, voices_of, year_of) -> list[dict]:
+    """公式ページだけの案件（定例会ごとの審査経過なし）を、公式の委員会採決日と同じ日の同名の委員会に結ぶ。
+    sessions_on(日付) はその日の委員会の会議一覧、voices_of(会議) は委員長の発言、year_of(会議) は年ID。
+    同じ日に同名の会議が1つに決まるときだけ結ぶ。会議録の全文に番号と件名が確かめられれば、その発言を根拠にする。
+    参考送付（付託されていない）は結ばない。"""
+    if item.get("history") or item.get("status") == "参考送付" or not referred:
+        return []
+    iso = official_date_iso((item.get("official") or {}).get("committeeVoteDate"))
+    if not iso:
+        return []
+    found = [session for session in sessions_on(iso) if session.get("committee") == referred]
+    if len(found) != 1:
+        return []
+    session = found[0]
+    row = {
+        "yearId": year_of(session), "sessionId": session["id"], "committee": session.get("committee", ""),
+        "date": session.get("date", ""), "dateIso": session.get("dateIso", ""), "status": session.get("status", ""),
+        "topicId": "", "topicTitle": MINUTES_TOPIC_TITLE, "exchanges": 0, "basis": BASIS_OFFICIAL_DATE,
+    }
+    head = title_key(nfkc(item.get("title")))[:MINUTES_TITLE_HEAD]
+    if session.get("hasFullText") and len(head) >= MINUTES_MIN_TITLE_HEAD:
+        index = minutes_voice_index(item, head, item.get("branch"), voices_of(session))
+        if index is not None:
+            row.update({"voiceIndex": index, "basis": BASIS_MINUTES_INTRO})
+    return [row]
+
+
 def minutes_has_verb(sentence: str, title: object) -> bool:
     """番号の後ろの文に、導入・採決の言葉があるか。件名の中の言葉（「説明を求める陳情」など）は数えない。
     件名の終わりが文の中に見つかれば、その後ろだけを調べる。見つからなければ、件名に出にくい言葉だけで調べる。"""
@@ -557,7 +599,25 @@ def official_block(item: dict) -> dict:
     return block
 
 
-def build_items(records: list[dict], references: list[dict], official: list[dict], minutes_lookup=None) -> list[dict]:
+def committee_row(c: dict) -> dict:
+    """台帳に書く委員会審査の行。会議録の発言から結んだ行は、根拠と発言番号（あれば）を持つ。"""
+    return {
+        **({"voiceIndex": c["voiceIndex"]} if "voiceIndex" in c else {}),
+        **({"basis": c["basis"]} if "basis" in c else {}),
+        "yearId": c["yearId"],
+        "sessionId": c["sessionId"],
+        "committee": c["committee"],
+        "date": c["date"],
+        "dateIso": c["dateIso"],
+        "status": c["status"],
+        "topicId": c["topicId"],
+        "topicTitle": c["topicTitle"],
+        "exchanges": c["exchanges"],
+    }
+
+
+def build_items(records: list[dict], references: list[dict], official: list[dict], minutes_lookup=None,
+                official_lookup=None) -> list[dict]:
     """受理番号で名寄せし、審査経過・委員会審査・公式ページの情報を持つ一覧にする。"""
     references_by_key: dict[str, list[dict]] = {}
     for reference in references:
@@ -659,6 +719,8 @@ def build_items(records: list[dict], references: list[dict], official: list[dict
             item["yearIds"] = []
             referred = committee_name(official_data.get("committee", ""), known_committees)
             item["committeeNames"] = [referred] if referred else []
+            if official_lookup is not None:
+                item["committees"] = [committee_row(c) for c in official_lookup(item, referred)]
             item["exchangeCount"] = 0
             item.pop("key", None)
             continue
@@ -702,18 +764,7 @@ def build_items(records: list[dict], references: list[dict], official: list[dict
         if not committees and minutes_lookup is not None:
             committees = minutes_lookup(item)  # 議題名で結べない案件は、委員長の導入・採決の発言から結ぶ
         committees = sorted(committees, key=lambda c: (c.get("dateIso") or "", c.get("committee") or ""))
-        item["committees"] = [{
-            **({"voiceIndex": c["voiceIndex"], "basis": c["basis"]} if "basis" in c else {}),
-            "yearId": c["yearId"],
-            "sessionId": c["sessionId"],
-            "committee": c["committee"],
-            "date": c["date"],
-            "dateIso": c["dateIso"],
-            "status": c["status"],
-            "topicId": c["topicId"],
-            "topicTitle": c["topicTitle"],
-            "exchanges": c["exchanges"],
-        } for c in committees]
+        item["committees"] = [committee_row(c) for c in committees]
         # 委員会名は、会議録で質疑が見つかった委員会と、公式ページの付託先を合わせる
         names = {c["committee"] for c in committees if c.get("committee")}
         referred = committee_name(item.get("official", {}).get("committee", ""), known_committees)
@@ -858,8 +909,19 @@ def main() -> None:
             sessions_cache[year_id] = load_committee_sessions(year_id)
         return sessions_cache[year_id]
 
-    items = build_items(records, references, official,
-                        minutes_lookup=lambda item: minutes_references(item, sessions_of, load_chair_voices))
+    sessions_by_date: dict[str, list[dict]] = {}
+    year_by_session: dict[str, str] = {}
+    for meta in site["years"]:
+        for session in sessions_of(meta["id"]):
+            sessions_by_date.setdefault(session.get("dateIso", ""), []).append(session)
+            year_by_session[session["id"]] = meta["id"]
+
+    items = build_items(
+        records, references, official,
+        minutes_lookup=lambda item: minutes_references(item, sessions_of, load_chair_voices),
+        official_lookup=lambda item, referred: official_date_references(
+            item, referred, lambda iso: sessions_by_date.get(iso, []), load_chair_voices,
+            lambda session: year_by_session[session["id"]]))
 
     result_counts: "OrderedDict[str, int]" = OrderedDict()
     for item in items:
