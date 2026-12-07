@@ -201,7 +201,8 @@
       return Array.from(new Set(values));
     }
 
-    function render() {
+    /** @param {string} [focusId] 再描画のあとにフォーカスを戻す操作部品の id（絞り込みを続けて操作できるようにする） */
+    function render(focusId) {
       const root = document.getElementById("page-root");
       const all = DATA.items.map(view);
       const counts = STATUS_ORDER.map((label) => [label, all.filter((v) => v.status.label === label).length]);
@@ -242,15 +243,23 @@
             <li>収録は令和5〜7年の一般質問・代表質問の答弁のうち、予定や時期が具体的に述べられたものを人が選んだ初回調査です。範囲は今後広げます。</li>
           </ul>
         </div>`;
-      const bind = (id, key) => document.getElementById(id).addEventListener("change", (e) => { filters[key] = e.target.value; render(); });
+      const bind = (id, key) => document.getElementById(id).addEventListener("change", (e) => { filters[key] = e.target.value; render(id); });
       bind("f-member", "member");
       bind("f-meeting", "meeting");
       bind("f-area", "area");
       bind("f-status", "status");
       document.getElementById("f-reset").addEventListener("click", () => {
         Object.keys(filters).forEach((key) => { filters[key] = ""; });
-        render();
+        render("f-reset");
       });
+      // innerHTML の置き換えで操作中の部品が消えるので、同じ部品へフォーカスを戻す。
+      // ピル表示（site-chips.js）に変わった select は、同じ値のピルへ戻す
+      if (focusId) {
+        const target = document.getElementById(focusId);
+        const chip = target && target.classList.contains("chips-source")
+          ? target.nextElementSibling.querySelector('button[aria-pressed="true"]') : null;
+        (chip || target).focus();
+      }
     }
 
     function init() {
