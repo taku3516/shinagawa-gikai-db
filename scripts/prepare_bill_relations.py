@@ -334,7 +334,8 @@ def intro_voice_index(voices: Voices, key: BILL_KEY, title: object,
         return None
     mentions = mentions if mentions is not None else intro_mentions(voices)
     for index, body in mentions.get(key, []):
-        if head in body:
+        # 件名の頭は NFKC なので、発言も同じ正規化にそろえる（全角かっこ「（仮称）」などを一致させる）
+        if head in js_normalize(body):
             return index
     return None
 
