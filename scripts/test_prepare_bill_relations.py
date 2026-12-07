@@ -788,6 +788,37 @@ class RecoverBillNumbersTest(unittest.TestCase):
         self.assertEqual(self.recover([bill], titles), {})
 
 
+class ExactTitleRecoveryTest(unittest.TestCase):
+    """件名の一部が重なる議案が並ぶ会議でも、件名が会議録の件名と完全に一致して一対一なら番号を復元する。"""
+
+    def bill(self, title: str) -> dict:
+        return {"meetingId": "h25-4t", "number": "", "title": title, "proposer": "区長提出"}
+
+    A = "職員の給与に関する条例の一部を改正する条例"
+    B = "幼稚園教育職員の給与に関する条例の一部を改正する条例"
+    C = "学校教育職員の給与に関する条例の一部を改正する条例"
+
+    def titles(self) -> dict:
+        return {"h25-4t": {self.A: {("区長提出", 80)}, self.B: {("区長提出", 81)}, self.C: {("区長提出", 82)}}}
+
+    def test_件名が部分的に重なる議案も完全一致の番号で復元する(self) -> None:
+        bills = [self.bill(self.A), self.bill(self.B), self.bill(self.C)]
+        got = relations.recover_bill_keys(bills, self.titles())
+        self.assertEqual([got[relations.bill_id(b)][1] for b in bills], [80, 81, 82])
+
+    def test_重なる議案の1つでも完全一致が無ければ復元しない(self) -> None:
+        bills = [self.bill(self.A), self.bill(self.B), self.bill(self.C + "（第2号）")]
+        self.assertEqual(relations.recover_bill_keys(bills, self.titles()).get(relations.bill_id(bills[0])), None)
+
+    def test_同じ件名が並べば復元しない(self) -> None:
+        bills = [self.bill(self.A), self.bill(self.A), self.bill(self.B)]
+        self.assertEqual(relations.recover_bill_keys(bills, self.titles()), {})
+
+    def test_重なる議案の番号が同じなら復元しない(self) -> None:
+        titles = {"h25-4t": {self.A: {("区長提出", 80)}, self.B: {("区長提出", 80)}}}
+        self.assertEqual(relations.recover_bill_keys([self.bill(self.A), self.bill(self.B)], titles), {})
+
+
 class RecoveredRelationsTest(unittest.TestCase):
     BILLS = [{"meetingId": "h20-1t", "number": "", "title": "品川区公告式条例の一部を改正する条例", "proposer": "区長提出"}]
     SESSIONS = [{
