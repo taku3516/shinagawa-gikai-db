@@ -973,6 +973,21 @@ class DesignationRecoveryTest(unittest.TestCase):
         bills = [self.bill("a", "施設の名称 品川区立総合区民会館 ・指定管理者 団体 ・指定期間 平成２６年４月１日～平成３１年３月３１日")]
         self.assertEqual(list(relations.designation_keys(bills).values()), [("区長提出", 71)])
 
+    def test_続く施設名の頭が省かれた説明も読む(self) -> None:
+        relations._DESIGNATIONS["x99"]["x99-1t"][74] = ("高齢者住宅八潮わかくさ荘および大井倉田わかくさ荘", "平成26年4月1日から平成31年3月31日")
+        bills = [self.bill("a", self.summary("品川区立高齢者住宅八潮わかくさ荘 品川区立高齢者住宅大井倉田わかくさ荘"))]
+        self.assertEqual(list(relations.designation_keys(bills).values()), [("区長提出", 74)])
+
+    def test_ほか何施設と数で述べる説明は先頭の施設と施設数が合えば結ぶ(self) -> None:
+        relations._DESIGNATIONS["x99"]["x99-1t"][76] = ("区営自転車等駐車場のうち、東口駐車場ほか2施設", "平成26年4月1日から平成31年3月31日")
+        bills = [self.bill("a", self.summary("東口駐車場 西口駐車場 南口駐車場")), self.bill("b", self.summary("東口駐車場 西口駐車場"))]
+        self.assertEqual(list(relations.designation_keys(bills).values()), [("区長提出", 76)])
+
+    def test_説明の施設の文は別の議案の番号をまたがない(self) -> None:
+        text = "第68号議案、条例について。本案は、利用者数が増えたため。次に、第73号議案、指定管理者の指定について、ご報告申し上げます。本案は、東大井ホームの管理を行わせるため、指定管理者を指定する。指定期間は、平成26年4月1日から平成31年3月31日までの5年間であります"
+        found = {int(m.group(1)): m.group(2) for m in relations.DESIGNATION_RE.finditer(relations.js_normalize(text))}
+        self.assertEqual(found, {73: "東大井ホーム"})
+
     def test_期間が違えば復元しない(self) -> None:
         bills = [self.bill("a", self.summary("品川区立総合区民会館", "平成２６年４月１日～平成２９年３月３１日"))]
         self.assertEqual(relations.designation_keys(bills), {})
