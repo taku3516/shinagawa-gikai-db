@@ -3149,9 +3149,11 @@ test("議員ごとの賛否は会期の並び順から引き、会期をまた�
 
 test("請願の事後対応は既存台帳の案件だけを参照する", () => {
   const ids = new Set(context.window.SHINAGAWA_PETITIONS.items.map(item => item.id));
-  const { petitionFollowup, sessions } = context.window.SHINAGAWA_CIVIC_SOURCES;
+  const { petitionFollowup } = context.window.SHINAGAWA_CIVIC_SOURCES;
   for (const id of Object.keys(petitionFollowup)) assert.ok(ids.has(id), id);
-  for (const item of sessions) assert.ok(item.start <= item.end);
+  // 会期の日程は data/council-sessions.js に移した（scripts/council-schedule.test.mjs が内容を検査する）
+  load("data/council-sessions.js");
+  for (const item of context.window.SHINAGAWA_COUNCIL_SESSIONS.sessions) assert.ok(item.start <= item.end);
 });
 
 test("請願の事後対応は意見書・予算化・事業実施の日付と出典を区別する", () => {

@@ -53,5 +53,4 @@ jobs:
           scripts/commit_data_update.sh "品川区のイベントを自動更新" \
             data/events.js \
             exports/shinagawa-events.ics \
-            exports/shinagawa-events-confirmed.ics \
-            exports/shinagawa-gikai.ics
+            exports/shinagawa-events-confirmed.ics

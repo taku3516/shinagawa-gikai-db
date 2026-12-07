@@ -1,0 +1,103 @@
+// 区議会の会期と日程（data/council-sessions.js）から、会期の進み具合と購読用の .ics を作る処理を確かめる。
+import assert from "node:assert/strict";
+import { readFileSync, mkdtempSync, mkdirSync, readdirSync } from "node:fs";
+import { spawnSync } from "node:child_process";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { createContext, runInContext } from "node:vm";
+import test from "node:test";
+
+const context = createContext({ window: {}, URLSearchParams, TextEncoder });
+const load = path => runInContext(readFileSync(new URL(`../${path}`, import.meta.url), "utf8"), context, { filename: path });
+for (const path of ["data/site.js", "civic-data.js", "events-ics.js", "data/council-sessions.js", "council-schedule.js", "data/events.js", "data/r08.js"]) load(path);
+// vm の中で作った値は別の realm なので、比べる前に JSON で通常の値へ直す
+const plain = value => JSON.parse(JSON.stringify(value));
+const { SHINAGAWA_COUNCIL_SESSIONS: { sessions }, SHINAGAWA_COUNCIL: council, SHINAGAWA_EVENTS_ICS: ics, SHINAGAWA_EVENTS: events } = context.window;
+const r08 = context.window.SHINAGAWA_DB.years.r08;
+const BASE = "https://taku3516.github.io/shinagawa-gikai-db/";
+
+test("会期前・会期中・閉会後で、表示する会期と段階が切り替わる", () => {
+  const pick = date => { const result = council.pickSession(plain(sessions), date); return result && [result.session.id, result.phase]; };
+  assert.deepEqual(pick("2026-02-01"), ["r08-1t", "upcoming"], "最初の会期の前は、その会期の開会待ち");
+  assert.deepEqual(pick("2026-02-18"), ["r08-1t", "active"], "開会日から会期中");
+  assert.deepEqual(pick("2026-03-27"), ["r08-1t", "active"], "閉会日まで会期中");
+  assert.deepEqual(pick("2026-04-10"), ["r08-1r", "upcoming"], "会期の合間は、次の会期の開会待ち");
+  assert.deepEqual(pick("2026-12-07"), ["r08-4t", "active"]);
+  assert.deepEqual(pick("2026-12-17"), ["r08-4t", "active"]);
+  assert.deepEqual(pick("2026-12-18"), ["r08-4t", "ended"], "最後の会期のあとは、直近の閉会した会期");
+  assert.equal(council.pickSession([], "2026-12-07"), null);
+});
+
+test("日程は、済んだもの・今日・これからに分け、日付で決まる（手入力の進捗はない）", () => {
+  const session = plain(sessions.find(item => item.id === "r08-4t"));
+  const split = date => { const result = council.splitEvents(session, date); return [result.past.length, result.today.length, result.upcoming.length]; };
+  assert.deepEqual(split("2026-12-01"), [0, 0, 9]);
+  assert.deepEqual(split("2026-12-07"), [3, 1, 5], "12/7は常任委員会がある日");
+  assert.deepEqual(split("2026-12-18"), [9, 0, 0]);
+  for (const key of ["progress", "percent", "done"]) assert.ok(!(key in session), `${key} を手で持たない`);
+});
+
+test("会期の開始・終了は、その会期の最初と最後の本会議の日と一致する", () => {
+  for (const session of sessions) {
+    const plenary = session.events.filter(row => row[2] === "本会議").map(row => row[0]).sort();
+    assert.equal(session.start, plenary[0], session.id);
+    assert.equal(session.end, plenary.at(-1), session.id);
+    assert.ok(session.events.every(row => /^\d{4}-\d{2}-\d{2}$/.test(row[0]) && ["本会議", "委員会"].includes(row[2]) && /^(\d{2}:\d{2})?$/.test(row[3])), session.id);
+    assert.ok(session.source.url.startsWith("https://gikai.city.shinagawa.tokyo.jp/schedule/"), session.id);
+  }
+});
+
+test("年データの会議の日付と、会期データが食い違わない（二重管理を防ぐ）", () => {
+  const dateOf = text => { const m = /^(\d+)月(\d+)日$/.exec(text); return m && `2026-${m[1].padStart(2, "0")}-${m[2].padStart(2, "0")}`; };
+  for (const session of sessions) {
+    const meeting = r08.meetings.find(item => item.id === session.id);
+    assert.ok(meeting, `${session.id} が年データにある`);
+    assert.equal(meeting.name, session.name);
+    for (const event of meeting.events || []) {
+      const day = dateOf(event.date);
+      if (day) assert.ok(session.events.some(row => row[0] === day), `${session.id} ${event.date} ${event.title}`);
+    }
+  }
+  // 委員会は区議会の委員会ページから集めた events.js と日付が合う（収集の範囲に入る日だけ）
+  const committeeDays = new Set(events.events.filter(item => item.sourceId === "gikai-committee").flatMap(item => item.dates));
+  const first = [...committeeDays].sort()[0];
+  for (const session of sessions) {
+    for (const [day, label, kind] of session.events) {
+      // 予算・決算特別委員会は収集していないので、会期の日程から .ics に入れる（council-schedule.js）
+      if (kind === "委員会" && !/^(予算|決算)特別委員会$/.test(label) && day >= first && day <= "2026-12-08") assert.ok(committeeDays.has(day), `${session.id} ${day} ${label}`);
+    }
+  }
+});
+
+test("本会議の日程が、時刻つきの .ics の予定になる", () => {
+  const plenary = plain(council.plenaryEvents(plain(sessions), BASE));
+  const sessionRows = sessions.flatMap(session => session.events.filter(row => row[2] === "本会議" || /^(予算|決算)特別委員会$/.test(row[1])));
+  assert.equal(plenary.length, sessionRows.length, "本会議と予算・決算特別委員会");
+  assert.ok(plenary.some(event => event.title === "令和8年第3回定例会 決算特別委員会" && event.dates[0] === "2026-10-02" && event.startTime === "09:30"));
+  const dec3 = plenary.find(event => event.dates[0] === "2026-12-03");
+  assert.equal(dec3.title, "令和8年第4回定例会 本会議（一般質問）");
+  assert.equal(dec3.startTime, "13:00");
+  assert.equal(dec3.url, "https://gikai.city.shinagawa.tokyo.jp/schedule/20843.html");
+  assert.equal(new Set(plenary.map(event => event.id)).size, plenary.length, "予定ごとに別のIDにする");
+  const text = ics.buildCalendar(plenary, "品川区議会の日程", "説明", BASE, new Date(Date.UTC(2026, 11, 7)));
+  assert.match(text, /DTSTART;TZID=Asia\/Tokyo:20261203T130000/);
+  assert.match(text, /DTSTART;TZID=Asia\/Tokyo:20260218T130000/);
+  assert.equal(text.split("BEGIN:VEVENT").length - 1, plenary.length);
+});
+
+test("公開ビルドが作る区議会の .ics は、本会議と委員会を両方含み、日付が元データと合う", () => {
+  const out = mkdtempSync(join(tmpdir(), "council-ics-"));
+  for (const dir of ["data", "exports"]) mkdirSync(join(out, dir));
+  const run = spawnSync("node", [new URL("build_civic_feeds.mjs", import.meta.url).pathname, out], { encoding: "utf8" });
+  assert.equal(run.status, 0, run.stderr);
+  assert.ok(readdirSync(join(out, "exports")).includes("shinagawa-gikai.ics"));
+  const text = readFileSync(join(out, "exports", "shinagawa-gikai.ics"), "utf8");
+  const committees = events.events.filter(item => item.sourceId === "gikai-committee");
+  const ownRows = sessions.flatMap(session => session.events.filter(row => row[2] === "本会議" || /^(予算|決算)特別委員会$/.test(row[1]))).length;
+  assert.equal(text.split("BEGIN:VEVENT").length - 1, ownRows + committees.length, "本会議・予算決算特別委員会＋その他の委員会");
+  assert.match(text, /SUMMARY:令和8年第4回定例会 本会議（委員長報告・表決）/);
+  assert.match(text, /X-WR-CALNAME:品川区議会の日程（本会議・委員会）/);
+  // 同じ予定が2回入らない（IDが重ならない）
+  const uids = [...text.matchAll(/^UID:(.+)$/gm)].map(match => match[1]);
+  assert.equal(new Set(uids).size, uids.length);
+});

@@ -101,6 +101,14 @@
       <p>案件別の審議日、表決の内訳、事業別の決算額などには未収録の項目があります。</p>`;
   }
 
+  /** 区議会の日程（本会議・委員会）の購読案内。.ics は公開時のビルドで作る（scripts/build_civic_feeds.mjs）ので、公開サイトでだけ出す。
+   * @returns {string} */
+  function councilCalendarSection() {
+    if (location.hostname !== "taku3516.github.io") return "";
+    return `<section aria-labelledby="council-calendar-title"><h2 id="council-calendar-title">区議会の日程をカレンダーで購読</h2>
+      <p>${link("区議会の日程（本会議・委員会）の .ics", "exports/shinagawa-gikai.ics")}　<span class="civic-note">Googleカレンダーなどの「URLで追加」に、このリンクのURLを貼ると、本会議と委員会の日程が入ります。日程が変わると自動で更新されます。日程は変わることがあるので、公式サイトでも確認してください。</span></p></section>`;
+  }
+
   /** @param {HTMLElement} root @returns {Promise<void>} */
   async function follow(root) {
     const key = "shinagawa-civic-follow-v1";
@@ -141,7 +149,9 @@
     root.innerHTML = `<p>フォローと既読はこのブラウザ内に保存します。新着は収録されたニュース、区の意見募集、しなトーク、直近年の議案とフォローした議案から探します。</p>
       <form class="civic-controls">${select("kind", "フォロー対象", kinds, params.get("kind") || "キーワード")}
       ${input("value", "対象・キーワード", initialTitle)}<button>フォローする</button></form>
-      <p role="status">${esc(warning)}</p><div data-follows></div>
+      <p role="status">${esc(warning)}</p>
+      ${councilCalendarSection()}
+      <div data-follows></div>
       <details><summary>フォロー設定をリセット</summary><button type="button" data-reset>フォローと既読の設定を消去</button></details>
       ${location.hostname === "taku3516.github.io" ? '<p><a href="exports/shinagawa-updates.xml">サイト全体の更新RSSを購読</a></p>' : ""}
       <h2>フォロー対象の新着</h2><div class="civic-controls"><label><input type="checkbox" data-unread> 未読のみ</label></div>

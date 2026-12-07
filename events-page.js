@@ -20,7 +20,7 @@
   // その日だけのイベントが「ほか◯件」に押し出されて見えなくなる。
   const LONG_RUN_DAYS = 8;
 
-  // 購読用の .ics は exports/ に置いてある（scripts/build_events_ics.py が生成）。
+  // 購読用の .ics は exports/ に置いてある（イベントの2本は scripts/build_events_ics.py が生成）。
   const FEEDS = [
     {
       file: "exports/shinagawa-events.ics",
@@ -35,7 +35,8 @@
     {
       file: "exports/shinagawa-gikai.ics",
       name: "品川区議会の日程",
-      note: "委員会の予定・結果だけを集めたものです。"
+      // こちらも公開時に scripts/build_civic_feeds.mjs が作る（会期の日程 data/council-sessions.js と data/events.js から）
+      note: "本会議と委員会の日程です。会期の日程が変わると自動で更新されます。"
     },
     {
       // こちらは公開時に scripts/build_civic_feeds.mjs が作る（data/public-comments.js と data/shinatalk.js から）

@@ -290,22 +290,16 @@
     await render();
   }
 
-  /** @param {HTMLElement} root @returns {void} */
+  /** トップの会期表示。会期の日程（data/council-sessions.js）から、会期前・会期中・閉会後を日付で切り替える。
+   * @param {HTMLElement} root @returns {void} */
   function session(root) {
     const date = civic.today();
-    const candidates = data.sessions.filter(item => item.end >= date).sort((a, b) => a.start.localeCompare(b.start));
-    const current = candidates.find(item => item.start <= date) || candidates[0];
-    if (!current) {
-      root.innerHTML = `<h2>区議会の会期</h2><p>次回の会期は未収録です。</p><p>${link("公式日程", councilCalendar)}</p>`;
+    const picked = window.SHINAGAWA_COUNCIL?.pickSession(window.SHINAGAWA_COUNCIL_SESSIONS?.sessions || [], date);
+    if (!picked) {
+      root.innerHTML = `<h2>区議会の会期</h2><p>会期の日程は未収録です。</p><p>${link("公式日程", councilCalendar)}</p>`;
       return;
     }
-    const info = civic.sessionProgress(current, date);
-    root.innerHTML = `<h2>${esc(current.name)}</h2><p>${esc(current.start)} 〜 ${esc(current.end)}（公式予定）</p>
-      <p><time datetime="${date}">${date}</time>（日本時間）</p>
-      <p>${info.state === "upcoming" ? `開会まであと${info.daysUntil}日` : `会期${info.day}日目（全${info.duration}日）、あと${info.remaining}日`}</p>
-      ${info.state === "active" ? `<progress value="${info.day}" max="${info.duration}" aria-label="予定会期の暦日の経過率"></progress><p>予定会期の暦日の経過率 ${info.percent}%</p>` : ""}
-      <details><summary>会期前後と会期中の日程</summary>${list(current.events.map(([day, label]) => `<time datetime="${esc(day)}">${esc(day)}</time> ${esc(label)}（公式予定）`))}</details>
-      <p>${link("公式日程", current.source.url)} ／ ${link("議案トラッカー", "gian.html")}</p>`;
+    root.innerHTML = window.SHINAGAWA_COUNCIL.renderSession(picked.session, date);
   }
 
   /** @param {object} item @returns {string} */
