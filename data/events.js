@@ -1,6 +1,6 @@
 // 自動生成ファイル。scripts/collect_events.py で更新する。
 window.SHINAGAWA_EVENTS = {
-  "generatedAt": "2026-12-06T23:38:17.452711Z",
+  "generatedAt": "2026-12-07T17:29:57.150997Z",
   "events": [
     {
       "id": "8c8e2e66944f32bfab29",
@@ -3262,7 +3262,7 @@ window.SHINAGAWA_EVENTS = {
     {
       "id": "0fdf4a53173e91f6b621",
       "title": "大井町イルミネーション 2026",
-      "summary": "2026年10月31日(土)~2027年1月11日(月・祝) 17:00~23:00 開催場所 大井町駅前中央通り 交通アクセス JR・りんかい線・東急大井町線 大井町駅 徒歩1分 マップ イベントカレンダー一覧に戻る 周辺スポット スポット 酒膳 さめしま 2024年4月10日 大井町 出汁と鮮魚にこだわった和食を",
+      "summary": "2026年10月31日(土)~2027年1月11日(月・祝) 17:00~23:00 開催場所 大井町駅前中央通り 交通アクセス JR・りんかい線・東急大井町線 大井町駅 徒歩1分 マップ イベントカレンダー一覧に戻る 周辺スポット スポット 品川区民ギャラリー 2018年3月18日 大型スーパー最上階にあるアートギ",
       "url": "https://shinagawa-kanko.or.jp/event/ooiillumi2026/",
       "sourceId": "kanko",
       "source": "しながわ観光協会",
@@ -4015,7 +4015,7 @@ window.SHINAGAWA_EVENTS = {
     {
       "id": "7fa1c23a6e1845a37603",
       "title": "第8回 品川国際映画祭 2026",
-      "summary": "2026年11月9日(月)~14日(土) 開催場所 品川インターシティ 東京都港区港南2-15-2 交通アクセス JR 品川駅 港南口 徒歩5分 料金 入場無料 URL マップ イベントカレンダー一覧に戻る 周辺スポット スポット 東京海洋大学 マリ",
+      "summary": "2026年11月9日(月)~14日(土) 開催場所 品川インターシティ 東京都港区港南2-15-2 交通アクセス JR 品川駅 港南口 徒歩5分 料金 入場無料 URL マップ イベントカレンダー一覧に戻る 周辺スポット スポット nanairo b",
       "url": "https://shinagawa-kanko.or.jp/event/international-cinema-fes2026/",
       "sourceId": "kanko",
       "source": "しながわ観光協会",
@@ -4163,7 +4163,7 @@ window.SHINAGAWA_EVENTS = {
     {
       "id": "02cb779466e040ca1e46",
       "title": "【終了】立会川龍馬通り繁栄会「龍馬祭」",
-      "summary": "2026年11月14日(土) 11:00~16:00 開催場所 立会川駅周辺 交通アクセス 京急線 立会川駅 徒歩1分 URL マップ イベントカレンダー一覧に戻る 周辺スポット スポット しながわ区民公園 2018年3月15日 水族館も",
+      "summary": "2026年11月14日(土) 11:00~16:00 開催場所 立会川駅周辺 交通アクセス 京急線 立会川駅 徒歩1分 URL マップ イベントカレンダー一覧に戻る 周辺スポット スポット プレミアム日本酒バー INANAKI(イナナキ)",
       "url": "https://shinagawa-kanko.or.jp/event/ryoumasai2026/",
       "sourceId": "kanko",
       "source": "しながわ観光協会",
@@ -4867,31 +4867,9 @@ window.SHINAGAWA_EVENTS = {
       "endDate": "2026-11-21"
     },
     {
-      "id": "8fa57bd2e976db58464e",
-      "title": "空き家対策セミナーの開催（品川区後援）",
-      "summary": "シニア住宅の基礎知識 自分に合ったシニア住宅とは 住替え・ご自宅売却の進め方",
-      "url": "https://www.city.shinagawa.tokyo.jp/kurashi/sumai/1009378/1011737.html",
-      "sourceId": "city-calendar",
-      "source": "品川区 イベントカレンダー",
-      "category": "くらし",
-      "dates": [
-        "2026-11-21"
-      ],
-      "startTime": "14:00",
-      "endTime": "15:00",
-      "timeText": "午後2時00分から午後3時00分まで",
-      "place": "東急株式会社 住まいと暮らしのコンシェルジュ目黒店〒141-0021 東京都品川区上大崎3-1-1 JR東急目黒ビルB2F",
-      "application": "",
-      "deadline": "",
-      "periods": [],
-      "confidence": "official",
-      "startDate": "2026-11-21",
-      "endDate": "2026-11-21"
-    },
-    {
       "id": "3bdf0afa6cf4dad8469c",
       "title": "【終了】小山八幡神社 「新嘗祭」・「ご飯に合うおかずフェス」",
-      "summary": "2026年11月22日(日) 開催場所 小山八幡神社 東京都品川区荏原7-5-14 交通アクセス 東急目黒線 西小山駅 徒歩7分 URL 備考 ※状況により内容が変更される場合があります。 マップ イベントカレンダー一覧に戻る 周辺スポット スポット GLOBE C",
+      "summary": "2026年11月22日(日) 開催場所 小山八幡神社 東京都品川区荏原7-5-14 交通アクセス 東急目黒線 西小山駅 徒歩7分 URL 備考 ※状況により内容が変更される場合があります。 マップ イベントカレンダー一覧に戻る 周辺スポット スポット つくば鶏 銀や",
       "url": "https://shinagawa-kanko.or.jp/event/koyama-niname2026/",
       "sourceId": "kanko",
       "source": "しながわ観光協会",
@@ -5003,6 +4981,28 @@ window.SHINAGAWA_EVENTS = {
       "newsId": "9381a53b35be4b40de0b",
       "startDate": "2026-11-24",
       "endDate": "2026-11-24"
+    },
+    {
+      "id": "2e66e5de204c30e685a3",
+      "title": "11月おしゃべりテラスNēne",
+      "summary": "おしゃべりテラスNēneとは月1回程度、品川区内で開催している対面イベントです。若者の皆さんと一緒に企画した内容で、おしゃべりしたり、ゆっくりすごしたり、新たな出会いや交流を楽しんだりすることができます。無料で参加でき、途中入場、途中退出しても問題ありません。 テーマだれでもできるアート＆クラフトづくり 今回のテラスでは...芸術の秋。手を動かしながらゆるりとおしゃべりしながらクラフトします。コラージュやダイヤモンドビーズなど作りたいものを選べます。スタッフや参加者とおしゃ…",
+      "url": "https://www.city.shinagawa.tokyo.jp/kodomo/seishonen/1009456/1012598/1012606.html",
+      "sourceId": "city-calendar",
+      "source": "品川区 イベントカレンダー",
+      "category": "くらし",
+      "dates": [
+        "2026-11-25"
+      ],
+      "startTime": "18:00",
+      "endTime": "20:30",
+      "timeText": "午後6時00分から午後8時30分まで",
+      "place": "品川区立環境学習交流施設 エコルとごし2階 地域交流室住所：東京都品川区豊町2-1-30（戸越公園内）",
+      "application": "",
+      "deadline": "2026-11-25",
+      "periods": [],
+      "confidence": "official",
+      "startDate": "2026-11-25",
+      "endDate": "2026-11-25"
     },
     {
       "id": "4ce3943d512faf70ba9e",
@@ -5165,10 +5165,10 @@ window.SHINAGAWA_EVENTS = {
       "endDate": "2026-11-28"
     },
     {
-      "id": "49214523415862492a71",
+      "id": "dadb2d2fbb4caaa0feb9",
       "title": "若者向け新イベント「出張版しなわかカフェ」",
       "summary": "「しなわかカフェ」は児童センターを中心に実施しているイベントですが、令和8年度からは、高校生や大学生世代の若者を対象として、「出張版しなわかカフェ」を新たに開催します。（年3回予定）心やからだ、性のことについて気軽に話し考え、自分自身をケアする方法を探したり、相談先につながるきっかけとなるよう、セルフケア体験会やワークショップを実施します。第2回の開催テーマは「カードゲームでゆるっと話す、恋とセルフケア」です。お一人でも、お友達と一緒でも、ぜひお気軽にご参加ください。",
-      "url": "https://www.city.shinagawa.tokyo.jp/kodomo/seishonen/1009456/1011590.html",
+      "url": "https://www.city.shinagawa.tokyo.jp/kodomo/seishonen/1009456/1012598/1011590.html",
       "sourceId": "city-calendar",
       "source": "品川区 イベントカレンダー",
       "category": "健康・福祉",
@@ -5211,7 +5211,7 @@ window.SHINAGAWA_EVENTS = {
     {
       "id": "01f012ce60bdd775f861",
       "title": "【終了】第10回 大井蔵王権現神社「ごんげん市」",
-      "summary": "2026年11月29日(日) 12:00~18:00 開催場所 大井蔵王権現神社前 東京都品川区大井1-14-8 交通アクセス JR・東急大井町線・りんかい線 大井町駅西口 徒歩5分 マップ イベントカレンダー一覧に戻る 周辺スポット スポット ニコンミュージアム 2025年1月8日 「伝統と革新」の歴史をエピソード",
+      "summary": "2026年11月29日(日) 12:00~18:00 開催場所 大井蔵王権現神社前 東京都品川区大井1-14-8 交通アクセス JR・東急大井町線・りんかい線 大井町駅西口 徒歩5分 マップ イベントカレンダー一覧に戻る 周辺スポット スポット COFFEE & SWEETS AWAYA(アワヤ洋菓子店) 2022年",
       "url": "https://shinagawa-kanko.or.jp/event/gongenichi10/",
       "sourceId": "kanko",
       "source": "しながわ観光協会",
@@ -5408,7 +5408,6 @@ window.SHINAGAWA_EVENTS = {
       "deadline": "2026-11-24",
       "periods": [],
       "confidence": "official",
-      "alsoSeenIn": [],
       "startDate": "2026-12-02",
       "endDate": "2026-12-16"
     },
@@ -5823,28 +5822,6 @@ window.SHINAGAWA_EVENTS = {
       "application": "",
       "deadline": "",
       "confidence": "published",
-      "startDate": "2026-12-07",
-      "endDate": "2026-12-07"
-    },
-    {
-      "id": "e6b1bd5392abe34dcf1d",
-      "title": "品川区主催 空き家バンク相談会",
-      "summary": "",
-      "url": "https://www.city.shinagawa.tokyo.jp/kurashi/sumai/1009378/1011996.html",
-      "sourceId": "city-calendar",
-      "source": "品川区 イベントカレンダー",
-      "category": "くらし",
-      "dates": [
-        "2026-12-07"
-      ],
-      "startTime": "13:00",
-      "endTime": "16:00",
-      "timeText": "午後1時00分から午後4時00分まで 相談時間（枠） （1）午後1時～ （2）午後2時～ （3）午後3時～",
-      "place": "品川区役所 本庁舎3階 総合案内横",
-      "application": "一部必要",
-      "deadline": "",
-      "periods": [],
-      "confidence": "official",
       "startDate": "2026-12-07",
       "endDate": "2026-12-07"
     },
@@ -6520,6 +6497,28 @@ window.SHINAGAWA_EVENTS = {
       "endDate": "2026-12-17"
     },
     {
+      "id": "ee194f7c5b2cbc2a59c1",
+      "title": "12月おしゃべりテラスNēne",
+      "summary": "おしゃべりテラスNēneとは月1回程度、品川区内で開催している対面イベントです。若者の皆さんと一緒に企画した内容で、おしゃべりしたり、ゆっくりすごしたり、新たな出会いや交流を楽しんだりすることができます。無料で参加でき、途中入場、途中退出しても問題ありません。 テーマカンタンごほうびケーキをつくって、お茶しよう 今回のテラスでは...年末のごほうびにケーキ作りをしながらお茶をします。ケーキパンを土台にクリームやお菓子で好きなように飾れます。スタッフや参加者とおしゃべりしても…",
+      "url": "https://www.city.shinagawa.tokyo.jp/kodomo/seishonen/1009456/1012598/1012600.html",
+      "sourceId": "city-calendar",
+      "source": "品川区 イベントカレンダー",
+      "category": "くらし",
+      "dates": [
+        "2026-12-18"
+      ],
+      "startTime": "18:00",
+      "endTime": "20:30",
+      "timeText": "午後6時00分から午後8時30分まで",
+      "place": "品川区立総合区民会館（きゅりあん）4階 第1グループ活動室住所：東京都品川区東大井5-18-1",
+      "application": "",
+      "deadline": "2026-12-18",
+      "periods": [],
+      "confidence": "official",
+      "startDate": "2026-12-18",
+      "endDate": "2026-12-18"
+    },
+    {
       "id": "20525a897aaa76f8f12b",
       "title": "消費生活教室「おいしい冷凍食品の活用術～時短×食品ロス削減～」",
       "summary": "身近な冷凍食品の基礎知識・安全性や、冷凍食品の時短できる＆食品ロス削減につながる活用方法やおすすめメニューについて学びます。",
@@ -6654,6 +6653,28 @@ window.SHINAGAWA_EVENTS = {
       "endDate": "2026-12-20"
     },
     {
+      "id": "9ea167ff0225cbb7f941",
+      "title": "特別展記念イベント～学芸員による「品川歴史絵巻」の解説を行います！～",
+      "summary": "品川の歴史を身近に感じることができるアニメーション映像「品川歴史絵巻」の解説を当館の学芸員が解説いたします。",
+      "url": "https://www.city.shinagawa.tokyo.jp/historyhp/event/moyoshi/1012613.html",
+      "sourceId": "city-calendar",
+      "source": "品川区 イベントカレンダー",
+      "category": "文化・観光・スポーツ",
+      "dates": [
+        "2026-12-20"
+      ],
+      "startTime": "14:00",
+      "endTime": "",
+      "timeText": "第1回目：正午～第2回目：14時～※各回約15分間",
+      "place": "品川歴史館 2階講堂",
+      "application": "不要",
+      "deadline": "",
+      "periods": [],
+      "confidence": "official",
+      "startDate": "2026-12-20",
+      "endDate": "2026-12-20"
+    },
+    {
       "id": "27121771e5c94e895cc5",
       "title": "第7回 和文化フェスタ in スクエア荏原",
       "summary": "2026年12月20日(日)10:30~16:00 開催場所 スクエア荏原 イベントホール、第1スタジオ、info & cafe SQUARE 品川区荏原4-5-28 交通アクセス 東急目黒線 武蔵小山駅・東急池上線 戸越銀座駅・荏原中延駅 徒歩10分 料金 入場無料(体験一部有料) URL",
@@ -6705,10 +6726,10 @@ window.SHINAGAWA_EVENTS = {
       "endDate": "2026-12-21"
     },
     {
-      "id": "23de0e8098f36032620d",
+      "id": "c502a56bdf511cff2e32",
       "title": "対面相談会「しなわかカフェ」",
       "summary": "月1回程度、区内の児童センターを中心として対面相談会を開催しています。遊びや企画に参加したり、ぼうっとくつろいだり、相談員と楽しくおしゃべりしたりと過ごし方を自由に選べる放課後カフェです。相談員と個別相談ができるブースも設けています。※保護者の方を含め、大人の方の参加・見学はできません。",
-      "url": "https://www.city.shinagawa.tokyo.jp/kodomo/seishonen/1009456/1011589.html",
+      "url": "https://www.city.shinagawa.tokyo.jp/kodomo/seishonen/1009456/1012598/1011589.html",
       "sourceId": "city-calendar",
       "source": "品川区 イベントカレンダー",
       "category": "子ども・教育",
@@ -7044,6 +7065,29 @@ window.SHINAGAWA_EVENTS = {
       "confidence": "official",
       "startDate": "2027-01-15",
       "endDate": "2027-01-15"
+    },
+    {
+      "id": "240ea005994d527722c7",
+      "title": "多文化交流ワークショップ「日本の伝統芸能・能を知ろう」（令和9年1月4日（月曜日）申込〆）",
+      "summary": "品川区には現在110か国以上、約18,000人の外国人が暮らしています。区民のおよそ23人に1人が外国人です。テーマに沿ったワークショップで、日本人と外国人みんなで交流しましょう。今回のテーマは、「能」です。日本に長く住んでいても、なかなか触れる機会のない日本の伝統芸能の「能」をいっしょに鑑賞し、体験し、お話ししましょう。 ※当日の進行は、やさしい日本語で行います。 （通訳はいません。）",
+      "url": "https://www.city.shinagawa.tokyo.jp/kurashi/tabunka/1011708/1012441.html",
+      "sourceId": "city-calendar",
+      "source": "品川区 イベントカレンダー",
+      "category": "くらし",
+      "dates": [
+        "2027-01-17",
+        "2027-02-13"
+      ],
+      "startTime": "09:00",
+      "endTime": "",
+      "timeText": "午前9時00分から正午まで 1月17日（日曜日）と2月13日（土曜日）は同じ内容で実施します。",
+      "place": "喜多能楽堂 (品川区上大崎4-6-9)",
+      "application": "必要",
+      "deadline": "2027-01-04",
+      "periods": [],
+      "confidence": "official",
+      "startDate": "2027-01-17",
+      "endDate": "2027-02-13"
     },
     {
       "id": "a0ac30d732c02e21b05c",
@@ -7574,7 +7618,7 @@ window.SHINAGAWA_EVENTS = {
       "sourceId": "city-calendar",
       "source": "品川区 イベントカレンダー",
       "status": "ok",
-      "accepted": 96
+      "accepted": 98
     },
     {
       "sourceId": "gikai-committee",
@@ -7594,7 +7638,7 @@ window.SHINAGAWA_EVENTS = {
       "sourceId": "news",
       "source": "区のニュース",
       "status": "ok",
-      "accepted": 101
+      "accepted": 100
     }
   ]
 };
