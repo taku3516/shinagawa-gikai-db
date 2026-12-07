@@ -27,6 +27,8 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import shutil
+import subprocess
 import sys
 import unicodedata
 from datetime import date
@@ -319,16 +321,32 @@ def build_year_relations(bills: list[dict], previous_bills: list[dict], sessions
     return result
 
 
+_SCREEN_BILLS: Optional[dict] = None
+
+
+def screen_bills() -> dict[str, list[dict]]:
+    """画面と同じ手順（年データ → 補助JS）で適用した議案を、年IDごとに返す。
+
+    補助JSは `year.bills.push(...)` や `.concat(...)` で議案を足す（令和8年の第3回定例会、
+    平成30年〜令和7年の決算など）。文字列として読むと取りこぼすので、Node で実際に適用する。
+    """
+    global _SCREEN_BILLS
+    if _SCREEN_BILLS is None:
+        if shutil.which("node") is None:
+            raise SystemExit("議案の読み込みに node が必要です（画面と同じ順に補助JSを適用するため）")
+        run = subprocess.run(["node", str(ROOT / "scripts" / "dump_year_bills.cjs")], cwd=ROOT,
+                             capture_output=True, text=True, encoding="utf-8")
+        if run.returncode != 0:
+            raise SystemExit(f"議案の読み込みに失敗しました:\n{run.stderr}")
+        _SCREEN_BILLS = json.loads(run.stdout)
+    return _SCREEN_BILLS
+
+
 def load_bills(meta: dict) -> list[dict]:
-    """年データ本体の議案を読み、`-complete.js` があればそちらの全件に差し替える（画面と同じ順）。"""
-    year = pp.load_year(meta)
-    bills = year.get("bills") or []
-    supplement = meta.get("supplement")
-    if supplement:
-        text = (DATA / Path(supplement).name).read_text(encoding="utf-8")
-        full = read_json_value(text, "year.bills =")
-        if full is not None:
-            bills = full
+    """画面に出る議案を、画面と同じ順で返す。"""
+    bills = screen_bills().get(meta["id"])
+    if bills is None:
+        raise SystemExit(f"{meta['id']} の議案を読み取れませんでした")
     return bills
 
 

@@ -343,6 +343,44 @@ class JsBillIdTest(unittest.TestCase):
         self.assertEqual(mismatched[:3], [])
 
 
+class LoadBillsTest(unittest.TestCase):
+    """生成スクリプトが読む議案は、画面（補助JSの適用後）が出す議案と同じにする。"""
+
+    @staticmethod
+    def _screen_bill_counts() -> dict:
+        """Node で年データと補助JSを画面と同じ順に適用し、年ごとの議案数を数える。"""
+        import json
+        import shutil
+        import subprocess
+        if shutil.which("node") is None:
+            raise unittest.SkipTest("node が無い")
+        script = (
+            "const fs=require('fs'),vm=require('vm');"
+            "const c=vm.createContext({console,URLSearchParams,TextEncoder});c.window=c;"
+            "vm.runInContext(fs.readFileSync('data/site.js','utf8'),c);"
+            "const out={};for(const m of c.window.SHINAGAWA_DB.site.years){"
+            "vm.runInContext(fs.readFileSync('data/'+m.file.split('/').pop(),'utf8'),c);"
+            "if(m.supplement)vm.runInContext(fs.readFileSync('data/'+m.supplement.split('/').pop(),'utf8'),c);"
+            "out[m.id]=c.window.SHINAGAWA_DB.years[m.id].bills.length;}"
+            "process.stdout.write(JSON.stringify(out));")
+        run = subprocess.run(["node", "-e", script], capture_output=True, text=True,
+                             cwd=relations.ROOT, check=True)
+        return json.loads(run.stdout)
+
+    def test_年ごとの議案数が画面と一致する(self) -> None:
+        screen = self._screen_bill_counts()
+        mine = {meta["id"]: len(relations.load_bills(meta)) for meta in relations.pp.load_site()["years"]}
+        self.assertEqual({k: (mine[k], v) for k, v in screen.items() if mine.get(k) != v}, {})
+
+    def test_補助JSでpushやconcatされた議案も読む(self) -> None:
+        """令和7年は決算を push、令和8年は第3回定例会を concat で足している。"""
+        years = {meta["id"]: meta for meta in relations.pp.load_site()["years"]}
+        r07 = relations.load_bills(years["r07"])
+        r08 = relations.load_bills(years["r08"])
+        self.assertTrue(any(b["meetingId"].startswith("r07") and "決算" in b["title"] for b in r07))
+        self.assertTrue(any(b["meetingId"] == "r08-3t" for b in r08))
+
+
 class PlenaryBillTitlesTest(unittest.TestCase):
     """本会議の会議録から「第○号議案 件名」の対応を取り出す。"""
 
