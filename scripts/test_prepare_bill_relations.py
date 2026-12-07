@@ -232,6 +232,10 @@ class GeneratedDataTest(unittest.TestCase):
                 bills[relations.bill_id(bill)] = bill
         for bill_id, entry in self.data["bills"].items():
             for row in entry["committees"]:
+                if row["basis"] == relations.BASIS_SETTLEMENT:
+                    # 決算は議題ではなく、決算特別委員会の会議ごとつなぐ。会議が実在し、決算特別委員会であること
+                    self.assertEqual(sessions[row["sessionId"]]["committee"], "決算特別委員会", bill_id)
+                    continue
                 session = sessions[row["sessionId"]]
                 topic = next(item for item in session["topics"] if item["id"] == row["topicId"])
                 key = relations.bill_key(bills[bill_id]) or recovered.get(bill_id)
@@ -256,6 +260,30 @@ class GeneratedDataTest(unittest.TestCase):
         years = {item["id"]: item for item in relations.pp.load_site()["years"]}
         linked = [bill for bill in relations.load_bills(years["h20"]) if relations.bill_id(bill) in self.data["bills"]]
         self.assertGreater(len(linked), 10)
+
+    def test_平成13年と14年の決算は決算特別委員会の全日程につながる(self) -> None:
+        years = {item["id"]: item for item in relations.pp.load_site()["years"]}
+        for year_id in ("h13", "h14"):
+            settlements = [bill for bill in relations.load_bills(years[year_id]) if relations.bill_key(bill) is None
+                           and relations.js_normalize(bill["title"]).endswith("歳入歳出決算")]
+            self.assertEqual(len(settlements), 5, year_id)
+            for bill in settlements:
+                rows = self.data["bills"][relations.bill_id(bill)]["committees"]
+                self.assertEqual(len(rows), 8, year_id)
+                self.assertTrue(all(row["basis"] == relations.BASIS_SETTLEMENT for row in rows))
+                self.assertTrue(all(row["committee"] == "決算特別委員会" for row in rows))
+
+    def test_決算特別委員会につなぐのは番号の無い決算だけ(self) -> None:
+        # 決算の認定は、番号の有無にかかわらず年を通して議案番号が付かない（平成13〜29年に各4〜5件）
+        years = {item["id"]: item for item in relations.pp.load_site()["years"]}
+        by_id = {relations.bill_id(bill): bill for meta in years.values() for bill in relations.load_bills(meta)}
+        settlement_ids = [bill_id for bill_id, entry in self.data["bills"].items()
+                          if any(row["basis"] == relations.BASIS_SETTLEMENT for row in entry["committees"])]
+        self.assertGreater(len(settlement_ids), 10)
+        for bill_id in settlement_ids:
+            bill = by_id[bill_id]
+            self.assertIsNone(relations.bill_key(bill), bill_id)
+            self.assertTrue(relations.js_normalize(bill["title"]).endswith("歳入歳出決算"), bill_id)
 
 
 class JsBillIdTest(unittest.TestCase):
@@ -404,6 +432,50 @@ class RecoveredRelationsTest(unittest.TestCase):
         recovered = {relations.bill_id(self.BILLS[0]): ("区長提出", 10), relations.bill_id(other): ("区長提出", 10)}
         result = relations.build_relations("h20", [*self.BILLS, other], self.SESSIONS, {}, recovered)
         self.assertEqual(result, {})
+
+
+class SettlementRelationsTest(unittest.TestCase):
+    """番号の無い決算（平成13・14年）は、同じ年の決算特別委員会の全日程につなぐ。決算をまとめて審査した会議なので、根拠を区別する。"""
+
+    BILLS = [
+        {"meetingId": "h13-3t", "number": "", "title": "平成12年度品川区一般会計歳入歳出決算", "proposer": "区長提出"},
+        {"meetingId": "h13-3t", "number": "", "title": "平成12年度品川区国民健康保険事業会計歳入歳出決算", "proposer": "区長提出"},
+        {"meetingId": "h13-3t", "number": "", "title": "品川区職員定数条例の一部を改正する条例", "proposer": "区長提出"},
+    ]
+
+    def session(self, session_id: str, committee: str, date_iso: str) -> dict:
+        return {"id": session_id, "meetingId": "h13-m01", "committee": committee,
+                "date": date_iso.replace("-", "/"), "dateIso": date_iso,
+                "topics": [{"id": "topic-01", "title": "委員会での質疑"}]}
+
+    def test_決算だけが決算特別委員会の全日程につながる(self) -> None:
+        sessions = [self.session("h13-20011002-4", "決算特別委員会", "2001-10-02"),
+                    self.session("h13-20011003-4", "決算特別委員会", "2001-10-03"),
+                    self.session("h13-20011004-5", "総務委員会", "2001-10-04")]
+        result = relations.settlement_relations(self.BILLS, sessions, {})
+        self.assertEqual(sorted(result), sorted(relations.bill_id(bill) for bill in self.BILLS[:2]))
+        rows = result[relations.bill_id(self.BILLS[0])]["committees"]
+        self.assertEqual([row["sessionId"] for row in rows], ["h13-20011002-4", "h13-20011003-4"])
+        self.assertTrue(all(row["basis"] == relations.BASIS_SETTLEMENT for row in rows))
+        self.assertNotIn("voiceIndex", rows[0])
+
+    def test_番号のある議案と復元した議案は対象にしない(self) -> None:
+        numbered = {"meetingId": "h13-3t", "number": "第5号 議案", "title": "平成12年度品川区一般会計歳入歳出決算"}
+        recovered_bill = self.BILLS[1]
+        sessions = [self.session("h13-20011002-4", "決算特別委員会", "2001-10-02")]
+        result = relations.settlement_relations([numbered, recovered_bill], sessions,
+                                                {relations.bill_id(recovered_bill): ("区長提出", 7)})
+        self.assertEqual(result, {})
+
+    def test_決算特別委員会が無い年は結ばない(self) -> None:
+        sessions = [self.session("h13-20011004-5", "総務委員会", "2001-10-04")]
+        self.assertEqual(relations.settlement_relations(self.BILLS, sessions, {}), {})
+
+    def test_決算特別委員会の会議は議題が無くても会議ごと結ぶ(self) -> None:
+        session = {**self.session("h13-20011002-4", "決算特別委員会", "2001-10-02"), "topics": []}
+        result = relations.settlement_relations(self.BILLS[:1], [session], {})
+        row = result[relations.bill_id(self.BILLS[0])]["committees"][0]
+        self.assertEqual(row["topicId"], "")
 
 
 if __name__ == "__main__":

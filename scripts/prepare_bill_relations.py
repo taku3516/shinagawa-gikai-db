@@ -12,7 +12,8 @@
 次は結ばない。
 - 同じ委員会・同じ日に審査されただけの組み合わせ（中身が無関係なことが多い）
 - 件名のキーワードが似ているだけの組み合わせ
-- 議案番号が無く、番号を確実に決められない議案
+- 議案番号が無く、番号を確実に決められない議案（ただし平成13・14年の決算は、議案番号が元から無い認定で、
+  決算をまとめて審査した同じ年の決算特別委員会の全会議に、根拠を区別してつなぐ）
   （平成15〜25年の議案は番号が収録されていない。同じ会議の本会議の会議録に「第○号議案 件名」があり、
   提出者も一致し、一対一で決まるものだけ、番号を復元して上の根拠に乗せる）
 
@@ -42,6 +43,9 @@ OUT_PATH = DATA / "bill-relations.js"
 
 BASIS_TOPIC_NUMBER = "委員会の議題名に議案番号あり"
 BASIS_SAME_TOPIC = "同じ議題で審査"
+BASIS_SETTLEMENT = "同じ年の決算特別委員会（決算をまとめて審査。この決算だけの審査ではない）"
+SETTLEMENT_COMMITTEE = "決算特別委員会"
+SETTLEMENT_TOPIC_TITLE = "決算全体の審査"
 BASIS_RECOVERED_NUMBER = "委員会の議題名に議案番号あり（番号は同じ会議の本会議の会議録で件名と対応）"
 
 # 議題名の中の議案番号。「議員提出第４号議案」と「第４号議案」は別の議案なので、前置きで区別する。
@@ -259,6 +263,30 @@ def build_relations(year_id: str, bills: list[dict], sessions: list[dict],
     return result
 
 
+def settlement_relations(bills: list[dict], sessions: list[dict],
+                         recovered: Optional[dict[str, BILL_KEY]] = None) -> dict[str, dict]:
+    """番号の無い決算（平成13・14年。決算の認定で、議案番号が元から無い）を、同じ年の決算特別委員会の全会議につなぐ。
+    決算特別委員会は5つの決算をまとめて審査するので、決算ごとの審査ではない。根拠の文言でそう区別する。
+    議題の見出しは会議ごとに崩れていて決算を決められないので、議題ではなく会議ごとにつなぐ（発言番号は付けない）。
+    番号のある議案と、番号を復元した議案は対象にしない（議題名の番号で結ぶ）。"""
+    recovered = recovered or {}
+    meetings = [session for session in sessions if session.get("committee") == SETTLEMENT_COMMITTEE]
+    if not meetings:
+        return {}
+    rows = [{
+        "sessionId": session["id"], "topicId": "", "committee": session.get("committee", ""),
+        "date": session.get("date", ""), "dateIso": session.get("dateIso", ""),
+        "topicTitle": SETTLEMENT_TOPIC_TITLE, "basis": BASIS_SETTLEMENT,
+    } for session in sorted(meetings, key=lambda item: (item.get("dateIso", ""), item["id"]))]
+    result: dict[str, dict] = {}
+    for bill in bills:
+        if bill_key(bill) is not None or bill_id(bill) in recovered:
+            continue
+        if js_normalize(bill.get("title")).endswith("歳入歳出決算"):
+            result[bill_id(bill)] = {"committees": [dict(row) for row in rows]}
+    return result
+
+
 def is_year_end_review(session: dict) -> bool:
     """1月の委員会か。議案番号は暦年ごとの連番で、1月は前年の第4回定例会などで付託された議案を審査する。
     当年の議案は、第1回定例会（2月）より前には提出されていない。"""
@@ -284,6 +312,7 @@ def build_year_relations(bills: list[dict], previous_bills: list[dict], sessions
     year_end = [session for session in sessions if is_year_end_review(session)]
     ordinary = [session for session in sessions if not is_year_end_review(session)]
     result = build_relations("", bills, ordinary, petitions_by_topic, recovered)
+    merge_relations(result, settlement_relations(bills, ordinary, recovered))
     merge_relations(result, build_relations("", previous_bills, year_end, petitions_by_topic, recovered))
     return result
 
@@ -352,6 +381,7 @@ def render(relations: dict[str, dict], generated_at: str) -> str:
         "// 品川区議会DB データファイル（議案ID → 関連する委員会の議題・請願）\n"
         "// scripts/prepare_bill_relations.py が議案・委員会議題・請願台帳から生成。手で編集しない。\n"
         "// 結ぶのは、議題名に議案番号がある場合（番号の無い年は本会議の会議録で復元）と、同じ議題で請願も審査された場合だけ。\n"
+        "// 番号の無い平成13・14年の決算だけは、同じ年の決算特別委員会の全会議につなぐ（まとめて審査した会議）。\n"
         f"window.SHINAGAWA_BILL_RELATIONS = {body};\n"
     )
 
