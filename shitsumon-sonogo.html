@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0017c1" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <title>一般質問のその後 | 品川区議会DB</title>
+  <script src="site-a11y.js"></script>
+  <script src="site-chips.js" defer></script>
+  <link rel="stylesheet" href="site-theme.css" />
+  <link rel="stylesheet" href="site-base.css" />
+  <link rel="stylesheet" href="site-nav.css" />
+  <link rel="stylesheet" href="site-controls.css" />
+  <link rel="stylesheet" href="site-mobile.css" />
+  <link rel="stylesheet" href="site-a11y.css" />
+  <link rel="stylesheet" href="civic.css" />
+  <style>
+    /* 配色はサイト共通の site-theme.css で一元管理している。ここで :root を再定義しない */
+    .notice strong { color: var(--c-main-dark); }
+    h2.section-title { margin: 0 0 14px; }
+    .stat-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 22px; }
+    .stat { flex: 1 1 130px; border: 1px solid var(--c-border); border-radius: 3px; background: var(--c-card); padding: 13px 16px; }
+    .stat strong { display: block; color: var(--c-main-dark); font-size: calc(26px * var(--fs)); line-height: 1.2; }
+    .stat span { color: var(--c-ink-soft); font-size: calc(12px * var(--fs)); font-weight: 700; }
+    /* 絞り込み */
+    .filters { border: 1px solid var(--c-border); border-radius: 3px; background: var(--c-card); padding: 16px 18px; margin-bottom: 20px; }
+    .filter-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px 14px; }
+    .filter label { display: block; margin-bottom: 5px; color: var(--c-ink-soft); font-size: calc(12px * var(--fs)); font-weight: 700; }
+    /* 16px未満だとiOSがフォーカス時に画面を自動ズームするため16pxにする */
+    .filter select {
+      width: 100%; min-height: 44px; border: 1px solid var(--c-border); border-radius: 3px; background: #fff;
+      padding: 9px 11px; color: var(--c-ink); font-size: calc(16px * var(--fs)); font-weight: 700;
+    }
+    .filter-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 14px; }
+    .filter-actions button {
+      min-height: 44px; border: 1px solid var(--c-border); border-radius: 3px; background: #fff;
+      padding: 8px 16px; color: var(--c-main-dark); font-size: calc(13px * var(--fs)); font-weight: 700; cursor: pointer;
+    }
+    .filter-actions button:hover { background: var(--c-main-pale); }
+    .hit-count { color: var(--c-ink-soft); font-size: calc(13px * var(--fs)); font-weight: 700; }
+    /* 一覧 */
+    .list { display: grid; gap: 12px; }
+    .promise {
+      border: 1px solid var(--c-border); border-left: 4px solid var(--c-main);
+      border-radius: 3px; background: var(--c-card); padding: 14px 16px; scroll-margin-top: 16px;
+    }
+    .promise__head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+    .promise h3 { margin: 8px 0 4px; font-size: calc(17px * var(--fs)); line-height: 1.5; }
+    .promise__meta { margin: 0; color: var(--c-ink-soft); font-size: calc(12px * var(--fs)); line-height: 1.9; }
+    .tag {
+      display: inline-flex; align-items: center; border: 1px solid var(--c-none-border); border-radius: 3px;
+      background: var(--c-none-bg); padding: 2px 8px; color: var(--c-none); font-size: calc(11px * var(--fs)); font-weight: 700;
+    }
+    .tag--area { border-color: var(--c-main-border); background: var(--c-main-pale); color: var(--c-main-dark); }
+    /* 「その後」の区分。実施済み=緑、実施中=青、検討中=橙。根拠が無い「未確認」は破線にして、実施されたようには見せない */
+    .tag--after[data-after="done"] { border-color: var(--c-pass-border); background: var(--c-pass-bg); color: var(--c-pass); }
+    .tag--after[data-after="ongoing"] { border-color: var(--c-main-border); background: var(--c-main-pale); color: var(--c-main-dark); }
+    .tag--after[data-after="considering"] { border-color: var(--c-hold-border); background: var(--c-hold-bg); color: var(--c-hold); }
+    .tag--after[data-after="unknown"] { border-style: dashed; background: transparent; }
+    .tag--overdue { border-color: var(--c-hold-border); background: var(--c-hold-bg); color: var(--c-hold); }
+    /* 答弁の引用。要約せず原文のまま */
+    .quote {
+      margin: 10px 0 6px; border-left: 3px solid var(--c-border); padding: 4px 0 4px 12px;
+      color: var(--c-ink); font-size: calc(14px * var(--fs)); line-height: 1.9;
+    }
+    .quote cite { display: block; margin-top: 4px; color: var(--c-ink-soft); font-size: calc(12px * var(--fs)); font-style: normal; }
+    .due { margin: 6px 0 0; color: var(--c-ink-soft); font-size: calc(13px * var(--fs)); line-height: 1.8; }
+    .after-note { margin: 8px 0 0; color: var(--c-ink-soft); font-size: calc(13px * var(--fs)); line-height: 1.8; }
+    .evidence { display: grid; gap: 8px; margin: 10px 0 0; padding: 0; list-style: none; }
+    .evidence li { border: 1px solid var(--c-rule); border-radius: 3px; background: #fff; padding: 10px 12px; }
+    .evidence strong { display: block; font-size: calc(13px * var(--fs)); }
+    .evidence p { margin: 4px 0 6px; color: var(--c-ink-soft); font-size: calc(13px * var(--fs)); line-height: 1.8; }
+    .pill {
+      display: inline-flex; align-items: center; min-height: 44px; margin: 8px 6px 0 0;
+      border: 1px solid var(--c-border); border-radius: 3px; background: var(--c-card);
+      padding: 6px 12px; color: var(--c-main-dark); font-size: calc(13px * var(--fs)); font-weight: 700;
+    }
+    .empty { border: 1px dashed var(--c-border); border-radius: 3px; background: var(--c-card); padding: 24px; color: var(--c-ink-soft); }
+    .method { border: 1px solid var(--c-border); border-radius: 3px; background: var(--c-card); padding: 16px 18px; margin-top: 26px; }
+    .method h3 { margin: 0 0 6px; font-size: calc(15px * var(--fs)); }
+    .method p, .method li { color: var(--c-ink-soft); font-size: calc(13px * var(--fs)); line-height: 1.9; }
+    .method ul { margin: 6px 0 0; padding-left: 1.2em; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="hero">
+      <div class="container">
+        <p class="breadcrumb"><a href="index.html">← 品川区議会DB トップへ</a></p>
+        <h1>一般質問のその後</h1>
+        <p class="lead">一般質問・代表質問で区が「実施する予定」「導入を予定している」と答えたことが、その後どうなったかを追う試みです。
+          答弁は会議録の原文のまま載せ、実施の状況は区の公式資料で確かめられたものだけを根拠つきで示します。
+          確かめられていないものは「未確認」とし、実施されたようには見せません。</p>
+        <div class="notice">
+          <strong>「未確認」は、実施されていないという意味ではありません。</strong>
+          このページが公式資料で確かめられていない、という意味です。令和5〜7年の答弁から、予定や時期が具体的に述べられた項目を選んで収録しており、すべての答弁を網羅したものではありません。
+        </div>
+        <nav data-site-nav></nav>
+      </div>
+    </div>
+
+    <section>
+      <div class="container">
+        <div id="page-root"></div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="container" data-site-footer>品川区議会DB — これは品川区が運営しているものではありません。正確な議決結果・日程・資料は必ず品川区議会公式サイトを確認してください。</div></footer>
+
+  <script src="data/site.js"></script>
+  <script src="site-nav.js"></script>
+  <script src="data/promises.js"></script>
+  <script src="civic-data.js"></script>
+  <script>
+    "use strict";
+
+    function esc(s) {
+      return String(s ?? "").replace(/[&<>"']/g, (c) => (
+        { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+
+    const DATA = window.SHINAGAWA_PROMISES;
+    const CIVIC = window.SHINAGAWA_CIVIC;
+    const STATUS_ORDER = ["実施済み", "実施中", "検討中", "未確認"];
+    const filters = { member: "", meeting: "", area: "", status: "" };
+
+    /** 一覧に出す1件分の値（状態・政策分野）をまとめる */
+    function view(item) {
+      return { item, status: CIVIC.promiseStatus(item), area: CIVIC.policyArea(item.kan) };
+    }
+
+    function optionsHtml(values, selected, allLabel) {
+      return [`<option value="">${esc(allLabel)}</option>`]
+        .concat(values.map((v) => `<option value="${esc(v)}"${v === selected ? " selected" : ""}>${esc(v)}</option>`)).join("");
+    }
+
+    function dateLabel(iso) {
+      const [y, m, d] = iso.split("-").map(Number);
+      return `令和${y - 2018}年${m}月${d}日`;
+    }
+
+    function anchor(voice) {
+      return `v${String(voice).padStart(4, "0")}`;
+    }
+
+    function evidenceHtml(entries) {
+      return `<ul class="evidence">${entries.map((entry) => `
+        <li>
+          <strong>${esc(entry.stage)}：${esc(entry.progress)}</strong>
+          <p>${esc(entry.text)}</p>
+          <a href="${esc(entry.source.url)}" target="_blank" rel="noopener">${esc(entry.source.label)}（${esc(entry.source.locator)}）</a>
+        </li>`).join("")}</ul>`;
+    }
+
+    function afterNoteHtml(v) {
+      if (v.status.entries.length) return evidenceHtml(v.status.entries);
+      const overdue = v.status.overdue
+        ? `答弁で述べた時期（${esc(v.item.due.label)}）を過ぎていますが、`
+        : "";
+      return `<p class="after-note">${overdue}このページでは、区の公式資料で実施の状況を確かめられていません。実施されていないという意味ではありません。</p>`;
+    }
+
+    function cardHtml(v) {
+      const item = v.item;
+      const answerLink = `kaigiroku.html#plenary-${item.sessionId}-${anchor(item.voice)}`;
+      const askLink = `kaigiroku.html#plenary-${item.sessionId}-${anchor(item.askedAt)}`;
+      const links = (item.links || []).map((link) =>
+        `<a class="pill" href="${esc(link.url)}" target="_blank" rel="noopener">${esc(link.label)}</a>`).join("");
+      return `
+        <article class="promise" id="${esc(item.id)}">
+          <div class="promise__head">
+            <span class="tag tag--area">${esc(v.area)}</span>
+            <span class="tag tag--after" data-after="${esc(v.status.key)}">その後：${esc(v.status.label)}</span>
+            ${v.status.overdue ? '<span class="tag tag--overdue">答弁の時期を過ぎています</span>' : ""}
+          </div>
+          <h3>${esc(item.title)}</h3>
+          <p class="promise__meta">${esc(dateLabel(item.dateIso))}（${esc(item.meetingName)}）・${esc(item.member)}議員の${esc(item.kind)}への答弁</p>
+          <blockquote class="quote">${esc(item.quote)}
+            <cite>${esc(item.speaker)}（会議録の原文のまま）</cite></blockquote>
+          <p class="due">答弁で述べた時期：${esc(item.due ? item.due.label : "述べられていません")}</p>
+          ${afterNoteHtml(v)}
+          <div>
+            <a class="pill" href="${esc(answerLink)}">会議録の原文を読む（この答弁）</a>
+            <a class="pill" href="${esc(askLink)}">質問から読む</a>
+            ${links}
+            <a class="pill" href="${esc(item.sourceUrl)}" target="_blank" rel="noopener">公式の会議録検索システム</a>
+          </div>
+        </article>`;
+    }
+
+    function matches(v) {
+      return (!filters.member || v.item.member === filters.member)
+        && (!filters.meeting || v.item.meetingName === filters.meeting)
+        && (!filters.area || v.area === filters.area)
+        && (!filters.status || v.status.label === filters.status);
+    }
+
+    function uniq(values) {
+      return Array.from(new Set(values));
+    }
+
+    function render() {
+      const root = document.getElementById("page-root");
+      const all = DATA.items.map(view);
+      const counts = STATUS_ORDER.map((label) => [label, all.filter((v) => v.status.label === label).length]);
+      const members = uniq(all.map((v) => v.item.member));
+      const meetings = uniq(all.map((v) => v.item.meetingName));
+      const areas = uniq(all.map((v) => v.area));
+      const shown = all.filter(matches);
+      root.innerHTML = `
+        <h2 class="section-title">収録状況</h2>
+        <div class="stat-row">
+          <div class="stat"><strong>${all.length}</strong><span>収録している答弁</span></div>
+          ${counts.filter(([, n]) => n).map(([label, n]) => `<div class="stat"><strong>${n}</strong><span>${esc(label)}</span></div>`).join("")}
+        </div>
+
+        <h2 class="section-title">答弁をさがす</h2>
+        <div class="filters">
+          <div class="filter-grid">
+            <div class="filter"><label for="f-member">議員</label><select id="f-member">${optionsHtml(members, filters.member, "すべて")}</select></div>
+            <div class="filter"><label for="f-meeting">定例会</label><select id="f-meeting">${optionsHtml(meetings, filters.meeting, "すべて")}</select></div>
+            <div class="filter"><label for="f-area">政策分野</label><select id="f-area">${optionsHtml(areas, filters.area, "すべて")}</select></div>
+            <div class="filter"><label for="f-status">その後の状況</label><select id="f-status">${optionsHtml(STATUS_ORDER, filters.status, "すべて")}</select></div>
+          </div>
+          <div class="filter-actions">
+            <span class="hit-count" role="status">${shown.length}件を表示（全${all.length}件）</span>
+            <button type="button" id="f-reset">絞り込みを解除</button>
+          </div>
+        </div>
+
+        <div class="list">${shown.length ? shown.map(cardHtml).join("") : '<div class="empty">条件に合う答弁はありません。絞り込みを解除してください。</div>'}</div>
+
+        <div class="method">
+          <h3>このページの見方</h3>
+          <ul>
+            <li>答弁は、本会議の会議録の全文から、予定や時期を述べた1文をそのまま引いています。要約や言い換えはしていません。</li>
+            <li>「その後」の区分は、区の公式資料（事務事業評価シートなど）で確かめられた記録だけから決めます。記録がなければ「未確認」です。</li>
+            <li>「予算化」は、実施に向けて予算が付いた段階の根拠として「実施中」に含めています。</li>
+            <li>政策分野は、その事業が属する予算の款を、利用者向けの言葉に置き換えたものです。</li>
+            <li>収録は令和5〜7年の一般質問・代表質問の答弁のうち、予定や時期が具体的に述べられたものを人が選んだ初回調査です。範囲は今後広げます。</li>
+          </ul>
+        </div>`;
+      const bind = (id, key) => document.getElementById(id).addEventListener("change", (e) => { filters[key] = e.target.value; render(); });
+      bind("f-member", "member");
+      bind("f-meeting", "meeting");
+      bind("f-area", "area");
+      bind("f-status", "status");
+      document.getElementById("f-reset").addEventListener("click", () => {
+        Object.keys(filters).forEach((key) => { filters[key] = ""; });
+        render();
+      });
+    }
+
+    function init() {
+      const root = document.getElementById("page-root");
+      if (!DATA || !Array.isArray(DATA.items) || !CIVIC) {
+        root.innerHTML = `<div class="load-error"><strong>データを読み込めませんでした。</strong><br />
+          <code>shitsumon-sonogo.html</code> と同じ場所に <code>data/promises.js</code> があるか確認してください。</div>`;
+        return;
+      }
+      render();
+    }
+
+    init();
+  </script>
+</body>
+</html>

@@ -3188,6 +3188,7 @@ test("事業評価シートの予算現額・決算額から公式の執行率�
 test("機能は所属する共通メニューから直接開ける", () => {
   const expected = {
     "sanpi.html": "議会の動き",
+    "shitsumon-sonogo.html": "議会の動き",
     "giin-katsudo.html": "議員・選挙",
     "jigyo.html": "予算・事業",
     "yosan-kessan.html#fiscal-comparison": "予算・事業",

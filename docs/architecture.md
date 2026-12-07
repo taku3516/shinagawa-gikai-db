@@ -11,6 +11,7 @@
 | `kaigiroku.html` | 年ごとの会議・議案・請願陳情・質問・委員会質疑 |
 | `ikensho.html` | 意見書・決議等の検索・一覧 |
 | `seigan.html` | 請願・陳情（案件ごとの審査経過・委員会審査・個別ページ） |
+| `shitsumon-sonogo.html` | 一般質問のその後（答弁の原文と、公式資料で確かめた実施状況。`data/promises.js`） |
 | `kensaku.html` | 横断検索 |
 | `giin.html` | 議員・政治家名簿 |
 | `senkyo.html` | 選挙アーカイブ |
