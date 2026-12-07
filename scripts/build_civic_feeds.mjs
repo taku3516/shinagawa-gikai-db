@@ -46,7 +46,8 @@ function build(output) {
   // 区議会の日程（本会議＋委員会）を購読用の .ics にする。本会議は data/council-sessions.js（会期の日程）、
   // 委員会は data/events.js（区議会の委員会ページから収集）から作り、どちらも1か所だけで持つ
   const committees = events.events.filter(item => item.sourceId === "gikai-committee");
-  const schedule = [...council.plenaryEvents(councilSessions.sessions, base), ...committees]
+  const collectedDays = new Set(committees.flatMap(item => item.dates));
+  const schedule = [...council.plenaryEvents(councilSessions.sessions, base, collectedDays), ...committees]
     .sort((a, b) => a.dates[0].localeCompare(b.dates[0]) || (a.startTime || "").localeCompare(b.startTime || "") || a.id.localeCompare(b.id));
   writeFileSync(resolve(output, "exports/shinagawa-gikai.ics"), ics.buildCalendar(schedule,
     "品川区議会の日程（本会議・委員会）", "品川区議会の本会議と委員会の日程です。会期の日程と、委員会の予定・結果を品川区議会の公式サイトから集めています。日程は変わることがあるので、公式サイトでも確認してください。", base));

@@ -89,19 +89,25 @@
   /**
    * 購読用の .ics（events-ics.js の buildCalendar）に渡せる予定にする。
    * 本会議と、予算・決算特別委員会は、会期の日程が持っている。そのほかの委員会は、区議会の委員会ページから
-   * 集めた data/events.js が持っているので、ここでは作らない（同じ予定が2回入らないようにする）。
-   * @param {object[]} sessions @param {string} siteBase @returns {object[]}
+   * 集めた data/events.js が持っているので、その日に収集済みの委員会があれば、ここでは作らない（同じ予定が2回入らないようにする）。
+   * 収集済みの委員会が1件もない日（まだ掲載されていない先の日程）だけ、会期の日程の行（「常任委員会」などの総称）で補う。
+   * 会期側の名前は総称で、収集側は個別の委員会名なので、名前では照合せず日付で見分ける。
+   * @param {object[]} sessions @param {string} siteBase
+   * @param {{has: function(string): boolean}} [collectedDays] 収集済みの委員会がある日（YYYY-MM-DD）。渡さなければ委員会は補わない
+   * @returns {object[]}
    */
-  function plenaryEvents(sessions, siteBase) {
+  function plenaryEvents(sessions, siteBase, collectedDays) {
     const rows = [];
     for (const session of sessions) {
       for (const [day, label, kind, time] of session.events) {
         const plenary = kind === "本会議";
-        if (!plenary && !BUDGET_COMMITTEE.test(label)) continue;
+        const budget = BUDGET_COMMITTEE.test(label);
+        const supplement = !plenary && !budget && collectedDays && typeof collectedDays.has === "function" && !collectedDays.has(day);
+        if (!plenary && !budget && !supplement) continue;
         const heading = plenary ? (label === "本会議" ? "本会議" : `本会議（${label}）`) : label;
         rows.push({
-          id: `council-${plenary ? "plenary" : "budget"}-${session.id}-${day.replace(/-/g, "")}`,
-          title: `${session.name} ${heading}`, summary: plenary && label !== "本会議" ? label : `${session.name}の${plenary ? "本会議" : label}`,
+          id: `council-${plenary ? "plenary" : budget ? "budget" : "committee"}-${session.id}-${day.replace(/-/g, "")}`,
+          title: `${session.name} ${heading}`, summary: plenary && label !== "本会議" ? label : `${session.name}の${plenary ? "本会議" : label}${supplement ? "（会期の日程による。個別の委員会は掲載され次第、委員会ページで確認できます）" : ""}`,
           url: session.source.url, source: "品川区議会 区議会の日程", sourceId: "council-schedule",
           category: "区議会", dates: [day], startTime: time || "", endTime: "", timeText: time ? `${time}開会` : "",
           place: plenary ? "議場" : "", application: "", deadline: "", periods: [], confidence: "published"
