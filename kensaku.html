@@ -367,6 +367,7 @@
   <script src="kensaku-kosaihi.js"></script>
   <script src="kensaku-gyosei.js"></script>
   <script src="data/civic-sources.js"></script>
+  <script src="data/council-sessions.js"></script>
 
   <script>
     "use strict";
@@ -823,7 +824,7 @@
     for (const [title, url, body] of window.SHINAGAWA_CIVIC_CONTENT.pages) {
       addItem({ category: "services", type: "機能", title, body, links: [{ type: "internal", label: title, url }] });
     }
-    for (const session of window.SHINAGAWA_CIVIC_SOURCES.sessions) {
+    for (const session of (window.SHINAGAWA_COUNCIL_SESSIONS?.sessions || [])) {
       addItem({ category: "services", type: "会期日程", title: session.name, date: session.start,
         primary: ["会期", "プログレス", "定例会の日程"],
         body: session.start + " 〜 " + session.end + "（公式予定）",

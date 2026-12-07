@@ -149,7 +149,7 @@ python3 scripts/collect_news.py
 - `scripts/collect_events.py` — 4つの収集元からの収集・重複統合
 - `scripts/events_core.py` — 日付と時刻の読み取り、同一判定
 - `scripts/events_ics.py` / `scripts/build_events_ics.py` — 購読用 `.ics` の書き出し
-- `exports/shinagawa-events*.ics` / `exports/shinagawa-gikai.ics` — Googleカレンダーの「URLで追加」に貼る購読用ファイル
+- `exports/shinagawa-events*.ics` — Googleカレンダーの「URLで追加」に貼る購読用ファイル。区議会の日程（本会議・委員会）の `exports/shinagawa-gikai.ics` は、会期の日程 `data/council-sessions.js`（本会議・予算決算特別委員会）と `data/events.js`（そのほかの委員会）から公開時に `scripts/build_civic_feeds.mjs` が作る
 
 ```bash
 python3 scripts/collect_events.py       # 収集して data/events.js を更新

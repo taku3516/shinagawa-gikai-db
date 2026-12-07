@@ -25,7 +25,7 @@ SITE_BASE = "https://taku3516.github.io/shinagawa-gikai-db/"
 # 書き出す束。購読する人は目的がはっきりしているので、全部入りだけだと使いにくい。
 #   すべて  … 区内のイベント全般
 #   確かな分 … 推定した開催日を外したもの。予定表を汚したくない人向け
-#   区議会  … 本会議・委員会。このDBの中心
+#   （区議会の日程は、本会議の日程も含めて scripts/build_civic_feeds.mjs が公開時に作る）
 CALENDARS = [
     {
         "file": "shinagawa-events.ics",
@@ -38,12 +38,6 @@ CALENDARS = [
         "name": "品川区のイベント（開催日が確かなもの）",
         "description": "開催日が収集元に明記されているものだけを集めた版です。記事本文から推定した日は含みません。",
         "filter": lambda event: event.get("confidence") != "estimated",
-    },
-    {
-        "file": "shinagawa-gikai.ics",
-        "name": "品川区議会の日程",
-        "description": "品川区議会の委員会の予定・結果です。",
-        "filter": lambda event: event.get("sourceId") == "gikai-committee",
     },
 ]
 
