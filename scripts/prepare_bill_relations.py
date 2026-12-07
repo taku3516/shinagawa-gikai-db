@@ -216,7 +216,36 @@ def recover_bill_keys(bills: list[dict], titles_by_meeting: dict[str, dict[str, 
                   and titles_overlap(title, js_normalize(other.get("title")))]
         if len(found) == 1 and not rivals:
             recovered[bill_id(bill)] = next(iter(found))
+        else:
+            key = exact_title_key(bill, bills, titles_by_meeting)
+            if key is not None:
+                recovered[bill_id(bill)] = key
     return recovered
+
+
+def exact_title_key(bill: dict, bills: list[dict], titles_by_meeting: dict[str, dict[str, set[BILL_KEY]]]) -> Optional[BILL_KEY]:
+    """件名の一部が重なる議案が並ぶ会議（「職員の給与に関する条例…」と「幼稚園教育職員の給与に関する条例…」など）で、
+    件名が本会議の会議録の件名と完全に一致する番号を復元する。
+    重なる議案のすべてが、完全に一致する件名と番号を1つずつ持ち、番号が互いに違うときだけ。
+    同じ件名の議案が並ぶ（指定管理者の指定など）ときや、一致しない議案が混じるときは復元しない。"""
+    known = titles_by_meeting.get(bill["meetingId"], {})
+
+    def exact(other: dict) -> set[BILL_KEY]:
+        title = re.sub(r"について$", "", js_normalize(other.get("title")))
+        return {key for known_title, keys in known.items() if known_title == title
+                for key in keys if key[0] == proposer_kind(other)}
+
+    title = js_normalize(bill.get("title"))
+    group = [other for other in bills if other["meetingId"] == bill["meetingId"]
+             and proposer_kind(other) == proposer_kind(bill)
+             and (other is bill or titles_overlap(title, js_normalize(other.get("title"))))]
+    keys = [exact(other) for other in group]
+    if any(len(found) != 1 for found in keys):
+        return None
+    numbers = [next(iter(found)) for found in keys]
+    if len(set(numbers)) != len(numbers):
+        return None
+    return next(iter(exact(bill)))
 
 
 def build_relations(year_id: str, bills: list[dict], sessions: list[dict],
