@@ -89,6 +89,7 @@ TRANSITION_RE = re.compile(r"次に|続きまして|引き続き|それでは|�
 MENTION_ONLY_RE = re.compile(
     r"(?:議員提出)?第\d{1,3}号議案(?:から(?:の)?審査|なのですが|[^。第]{0,40}?でありますが)")
 BILL_KEY = tuple[str, int]
+BILL_LOST_PREFIX_RE = re.compile(r"^の(\d{1,3})号議案")
 
 
 def compact(value: str) -> str:
@@ -114,6 +115,10 @@ def bill_numbers(topic_title: str) -> set[BILL_KEY]:
         default = "議員提出" if tokens[0].group(1) else "区長提出"
         for token in tokens:
             found.add(("議員提出" if token.group(1) else default, int(token.group(2))))
+    # 議題名の頭が切れて「の８４号議案、…」と「第」が欠けているもの（平成19年の文教委員会）。頭にあるときだけ読む
+    lost = BILL_LOST_PREFIX_RE.match(text)
+    if lost:
+        found.add(("区長提出", int(lost.group(1))))
     return found
 
 
@@ -346,7 +351,7 @@ def settlement_relations(bills: list[dict], sessions: list[dict],
 
 # 委員長の導入（「…を議題に供します」）と採決（「…を採決いたします」）の発言。議案番号の後ろ200字・同じ文の内に動詞がある
 INTRO_NUMBER_RE = re.compile(r"(議員提出)?(?:議案第(\d{1,3})号|第(\d{1,3})号議案)")
-INTRO_VERB_RE = re.compile(r"議題に供|議題とし|議題と(?:いた|致)し|採決|説明を?(?:お願|願|求め)|可決決定")
+INTRO_VERB_RE = re.compile(r"議題に供|議題とし|議題と(?:いた|致)し|議題に(?:いた|致)し|採決|説明を?(?:お願|願|求め)|可決決定")
 # 議事の見出し。「(8) 第91号議案 件名」のように、括弧つきの議事番号から始まる行
 HEADING_RE = re.compile(r"\((\d+)\)(?:の)?(議員提出)?第(\d{1,3})号議案")
 HEADING_TITLE_HEAD = 6
@@ -444,7 +449,8 @@ def intro_relations(bills: list[dict], sessions: list[dict], voices_of,
             continue
         voices = voices_of(session)
         mentions, headings = intro_mentions(voices), heading_mentions(voices)
-        if not mentions and not headings:
+        referrals = referral_mentions(voices)
+        if not mentions and not headings and not referrals:
             continue
         for bill in candidates:
             bid = bill_id(bill)
@@ -454,6 +460,8 @@ def intro_relations(bills: list[dict], sessions: list[dict], voices_of,
             basis, index = BASIS_MINUTES_INTRO, intro_voice_index([], key_of(bill), bill.get("title"), mentions)
             if index is None:
                 basis, index = BASIS_MINUTES_HEADING, heading_voice_index([], key_of(bill), bill.get("title"), headings)
+            if index is None and referrals.get(key_of(bill)):
+                basis, index = BASIS_MINUTES_REFERRAL, referrals[key_of(bill)][0]
             if index is None:
                 continue
             row = {
@@ -465,6 +473,26 @@ def intro_relations(bills: list[dict], sessions: list[dict], voices_of,
     for entry in result.values():
         entry["committees"].sort(key=lambda row: (row["dateIso"], row["sessionId"]))
     return result
+
+
+# 件名を読み上げず、「本委員会に付託されております…第75号議案、これを審査を行いたい」と番号で審査を始める委員長の発言
+BASIS_MINUTES_REFERRAL = "委員長が、付託された議案の番号を挙げて審査を始める発言あり（件名は読み上げていない）"
+REFERRAL_REVIEW_RE = re.compile(r"審査を?(?:行|いた|致|し)")
+
+
+def referral_mentions(voices: Voices) -> dict[BILL_KEY, list[int]]:
+    """委員長の発言のうち、同じ文に「付託」と「審査を行う」があり、議案番号を挙げているものを、議案の番号ごとに集める。"""
+    found: dict[BILL_KEY, list[int]] = {}
+    for index, speaker, text in voices:
+        if "委員長" not in speaker:
+            continue
+        for sentence in compact(text).split("。"):
+            if "付託" not in sentence or not REFERRAL_REVIEW_RE.search(sentence):
+                continue
+            for match in INTRO_NUMBER_RE.finditer(sentence):
+                key = ("議員提出" if match.group(1) else "区長提出", int(match.group(2) or match.group(3)))
+                found.setdefault(key, []).append(index)
+    return found
 
 
 # 議会運営委員会が、議員提出議案の扱いや案文を決める発言。件名の前80字・後120字の内に決定の動詞がある
