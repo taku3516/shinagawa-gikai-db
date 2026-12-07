@@ -165,8 +165,13 @@ class MinutesIntroTest(unittest.TestCase):
     def test_受理年が違えば結ばない(self) -> None:
         self.assertEqual(self.run_for(text=self.TEXT.replace("令和3年", "令和2年")), [])
 
-    def test_件名が違えば結ばない(self) -> None:
-        self.assertEqual(self.run_for(text="令和3年陳情第10号、別の件に関する陳情を採決いたします。"), [])
+    def test_件名の読み上げが違っても受理年つきの番号が一致すれば番号の根拠で結ぶ(self) -> None:
+        # 件名の表記ゆれ（「スマイル」と「すまいる」など）。受理年・種別・番号は案件ごとに一意
+        rows = self.run_for(text="令和3年陳情第10号、別の言い回しの件名に関する陳情を採決いたします。")
+        self.assertEqual([row["basis"] for row in rows], [petitions.BASIS_MINUTES_NUMBER])
+
+    def test_件名が違い年の無い番号なら結ばない(self) -> None:
+        self.assertEqual(self.run_for(text="陳情第10号、別の件に関する陳情を採決いたします。"), [])
 
     def test_番号が違えば結ばない(self) -> None:
         self.assertEqual(self.run_for(text=self.TEXT.replace("第10号", "第11号")), [])
@@ -214,6 +219,40 @@ class MinutesIntroTest(unittest.TestCase):
         text = self.TEXT + "\n────────────────\n(2) 令和３年陳情第11号 別の陳情"
         self.assertEqual(len(self.run_for(text=text)), 1)
 
+    def test_朗読や諮る言葉の導入も読む(self) -> None:
+        for sentence in ("の審査は初めてですので書記に朗読させます", "についてお諮りいたします", "についてご異議ありませんか",
+                         "の取扱いについてご意見を伺います", "を議題にいたします"):
+            text = f"令和3年陳情第10号、{self.TITLE}{sentence}。"
+            self.assertEqual(len(self.run_for(text=text)), 1, sentence)
+
+    def test_年つきの番号だけの発言は件名が無くても別の根拠で結ぶ(self) -> None:
+        rows = self.run_for(text="それでは、令和3年陳情第10号を採決いたします。本件を採択することにご異議ありませんか。")
+        self.assertEqual(len(rows), 1)
+        self.assertEqual((rows[0]["basis"], rows[0]["voiceIndex"], rows[0]["topicId"]), (petitions.BASIS_MINUTES_NUMBER, 31, ""))
+
+    def test_件名もあれば件名の根拠を優先する(self) -> None:
+        self.assertEqual(self.run_for()[0]["basis"], petitions.BASIS_MINUTES_INTRO)
+
+    def test_年の無い番号だけでは結ばない(self) -> None:
+        self.assertEqual(self.run_for(text="それでは、陳情第10号を採決いたします。"), [])
+
+    def test_年が違う番号だけでは結ばない(self) -> None:
+        self.assertEqual(self.run_for(text="それでは、令和2年陳情第10号を採決いたします。"), [])
+
+    def test_番号だけでも委員長以外の発言は根拠にしない(self) -> None:
+        self.assertEqual(self.run_for(text="令和3年陳情第10号を採決いたします。", speaker="課長"), [])
+
+    def test_番号だけで導入の言葉が無ければ結ばない(self) -> None:
+        self.assertEqual(self.run_for(text="令和3年陳情第10号は、先ほど資料が配られました。"), [])
+
+    def test_番号だけのとき件名の中の言葉を導入とみなさない(self) -> None:
+        item = {**self.ITEM, "title": "区民への説明を求める陳情"}
+        self.assertEqual(self.run_for(item, "令和3年陳情第10号、区民への説明を求める陳情について、お聞きします。".replace("区民への説明を求める陳情について、", "区民への説明を求める陳情を")), [])
+
+    def test_番号だけで次の議事の見出しは根拠にしない(self) -> None:
+        text = "以上で本件を終了いたします。\n────────────\n(2)令和３年陳情第１０号 別の件の陳情"
+        self.assertEqual(self.run_for(text=text), [])
+
     def test_台帳に組み込まれ議題名で結べなかった案件だけに足される(self) -> None:
         record = {"era": "令和", "eraYear": 3, "kind": "陳情", "number": 10, "branch": None, "yearId": "r03",
                   "meetingId": "r03-2t", "meetingName": "令和3年第2回定例会", "meetingOrder": 2, "title": self.TITLE,
@@ -244,6 +283,24 @@ class GeneratedMinutesIntroTest(unittest.TestCase):
         """発言から結んだ行（根拠は導入・採決の発言）。公式の採決日で結んだ行は別に調べる。"""
         return [(item, row) for item in self.items for row in item["committees"]
                 if row.get("basis") == petitions.BASIS_MINUTES_INTRO]
+
+    def test_年つきの番号で結んだ行は発言に受理年と番号がある(self) -> None:
+        sessions: dict[str, dict] = {}
+        checked = 0
+        for item in self.items:
+            for row in item["committees"]:
+                if row.get("basis") != petitions.BASIS_MINUTES_NUMBER:
+                    continue
+                if row["yearId"] not in {key.split("-")[0] for key in sessions}:
+                    sessions.update({s["id"]: s for s in petitions.load_committee_sessions(row["yearId"])})
+                session = sessions[row["sessionId"]]
+                self.assertNotIn(session["committee"], petitions.MINUTES_EXCLUDED_COMMITTEES, item["id"])
+                self.assertNotEqual(item["status"], "参考送付", item["id"])
+                voices = [voice for voice in petitions.load_chair_voices(session) if voice[0] == row["voiceIndex"]]
+                self.assertEqual(len(voices), 1, item["id"])
+                self.assertEqual(petitions.minutes_number_voice_index(item, item.get("branch"), voices), row["voiceIndex"], item["id"])
+                checked += 1
+        self.assertGreater(checked, 25)
 
     def test_発言から結んだ行が十分にあり必要な項目を持つ(self) -> None:
         rows = self.rows()
