@@ -932,6 +932,12 @@ class ExactTitleRecoveryTest(unittest.TestCase):
         bills = [self.bill(self.A), self.bill(self.A), self.bill(self.B)]
         self.assertEqual(relations.recover_bill_keys(bills, self.titles()), {})
 
+    def test_会議録の件名が読点の手前で切れていても復元する(self) -> None:
+        a, b = "職員の勤務時間、休日、休暇等に関する条例の一部を改正する条例", "幼稚園教育職員の勤務時間、休日、休暇等に関する条例の一部を改正する条例"
+        titles = {"h25-4t": {"職員の勤務時間": {("区長提出", 30)}, "幼稚園教育職員の勤務時間": {("区長提出", 34)}}}
+        got = relations.recover_bill_keys([self.bill(a), self.bill(b)], titles)
+        self.assertEqual([got[relations.bill_id(self.bill(t))][1] for t in (a, b)], [30, 34])
+
     def test_重なる議案の番号が同じなら復元しない(self) -> None:
         titles = {"h25-4t": {self.A: {("区長提出", 80)}, self.B: {("区長提出", 80)}}}
         self.assertEqual(relations.recover_bill_keys([self.bill(self.A), self.bill(self.B)], titles), {})
