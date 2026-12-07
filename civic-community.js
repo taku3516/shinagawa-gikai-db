@@ -20,10 +20,23 @@
     return names;
   }
 
+  /** 政治資金の欄。名簿の資料、無ければ生成した資料。どちらも無ければ、載せない理由を添える。
+   * @param {object} member @param {{reports: Object<string, Array>, unfilled: Object<string, string>}} generated @returns {string} */
+  function fundSection(member, generated) {
+    const links = member.fundReports?.length ? member.fundReports : generated.reports[member.id] || [];
+    if (links.length) return sources(links);
+    const reason = generated.unfilled[member.id];
+    return reason ? `<p>${esc(reason)}</p><p>${link("政治資金収支報告書の案内", "seijishikin.html")}</p>` : sources([]);
+  }
+
   /** @param {HTMLElement} root @returns {Promise<void>} */
   async function members(root) {
     // votes は会派別・議員別の表決（公式PDFから生成した data/votes.js）
     await Promise.all(["members", "former-members", "people", "speaker-members", "votes"].map(name => civic.loadScript("data/" + name + ".js")));
+    // 現職の選挙・得票の履歴と、名簿に無い政治資金の資料（どちらも生成データ）。読めなくても議員ページは出す
+    await Promise.all(["member-election-history", "member-fund-reports"].map(name => civic.loadScript("data/" + name + ".js").catch(console.warn)));
+    const generatedHistory = db.memberElectionHistory || {};
+    const generatedFunds = window.SHINAGAWA_MEMBER_FUND_REPORTS || { reports: {}, unfilled: {} };
     const roster = [...db.membersData.members, ...db.formerMembersData.members];
     const names = nameIndex(db.peopleData.people);
     const years = db.site.years.filter(year => year.available);
@@ -95,7 +108,7 @@
             ["特別委員会", esc(member.specialCommittee)], ["当選回数", esc(member.elections)]])}
           <p>${link("政治家名簿の詳細", rosterUrl)} ／ ${link("この議員をフォロー", "follow.html?" + new URLSearchParams({ kind: "議員", value: member.name }))}
           ${member.party ? " ／ " + link("会派をフォロー", "follow.html?" + new URLSearchParams({ kind: "会派", value: member.party.replace(/[（(].*$/, "") })) : ""}</p>
-          <h3>選挙・得票</h3>${list((member.electionHistory || []).map(esc))}
+          <h3>選挙・得票</h3>${list((member.electionHistory || generatedHistory[member.id] || []).map(esc))}
           <p>${link("選挙アーカイブの得票履歴", "senkyo.html?" + new URLSearchParams({ person: member.id, q: member.name }))}</p>
           <h3>登壇時の資料にある会派表記</h3>${list(parties.map(esc))}
           <h3>代表・一般質問の履歴（収録 ${activities.length}件）</h3>
@@ -103,7 +116,7 @@
           <h3>委員会質疑・暦年別</h3>
           ${list(committees(member).sort().reverse().map(([id, count]) => link(`${years.find(item => item.id === id)?.label || id}（${count}件）`, "kaigiroku.html?" + new URLSearchParams({ member: member.id, year: id }))))}
           <h3>政務活動費</h3>${sources(member.activityExpenses)}
-          <h3>政治資金</h3>${sources(member.fundReports)}
+          <h3>政治資金</h3>${fundSection(member, generatedFunds)}
           <h3>表決の履歴</h3>${list(voteRows)}
           ${voteRows.length ? sources(voteSourceList) : ""}
           <h3>請願・関連ニュース</h3><p>確認済みの関連データは未収録です。</p><p>${link("氏名で横断検索", lookup)}</p>
