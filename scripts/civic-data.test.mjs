@@ -2172,6 +2172,47 @@ test("令和8年第4回定例会の公開済み議案と質問通告を収録す
   assert.ok(db.years.r08.questions.some(question => question.meetingId === "r08-2t" && question.qaSummaries.length));
 });
 
+test("令和8年第4回定例会の議案解説は、公式の提出議案一覧の内容等だけを根拠にする", () => {
+  const { billDetails } = context.window.SHINAGAWA_CIVIC_SOURCES;
+  const session = civic.bills().filter(bill => bill.meetingId === "r08-4t");
+  assert.equal(session.length, 14);
+  // 内容等に無い数字を作らないための検査。要約の数字と、内容等の数字から計算した値だけを許す
+  const digits = text => (String(text).normalize("NFKC").replace(/(\d),(?=\d)/g, "$1").match(/\d+/g) || []);
+  const derived = {
+    "r08-4t:第107号議案": ["1", "5688"],
+    "r08-4t:第109号議案": ["7", "400"],
+    "r08-4t:第111号議案": ["6756", "2000"],
+    "r08-4t:第112号議案": ["5263", "5000"],
+    "r08-4t:第116号議案": ["13", "5"],
+    "r08-4t:第117号議案": ["6", "5"],
+    "r08-4t:第118号議案": ["5"],
+    "r08-4t:第119号議案": ["23", "5"]
+  };
+  for (const bill of session) {
+    const detail = billDetails[bill.id];
+    assert.ok(detail, bill.id);
+    for (const key of ["easy", "points", "detail"]) assert.ok(detail[key]?.length > 10, `${bill.id} ${key}`);
+    // 出典：公式の提出議案一覧への根拠リンクが、解説本文のある議案すべてに付く
+    assert.ok(detail.related.some(item => item.url.endsWith("/r08_04t/r08_04t1") && item.locator.includes(bill.number.replace(" 議案", ""))), bill.id);
+    const allowed = new Set([...digits(bill.title), ...digits(bill.summary), ...digits(bill.number), ...(derived[bill.id] || [])]);
+    for (const key of ["easy", "points", "detail", "faq"]) {
+      for (const token of digits(detail[key] || "")) assert.ok(allowed.has(token), `${bill.id} ${key} に根拠のない数字 ${token}`);
+    }
+    // FAQは原文にある事実への問いだけ。問いと答えの組で書く
+    assert.match(detail.faq, /Q\..+A\./s, bill.id);
+    // 賛成・反対の意見は、会議録が無いため作らない。理由つきの未収録にする
+    assert.match(detail.statements, /未収録.*会議録/s, bill.id);
+    assert.equal(detail.issues, undefined, bill.id);
+  }
+  // 計算で出した金額が、原文の変更前後の金額と合う（億・万円の言い換えの検算）
+  assert.equal(904805000 - 837243000, 67562000);
+  assert.equal(1003167000 - 950532000, 52635000);
+  assert.equal(156883000, 156883 * 1000);
+  assert.match(billDetails["r08-4t:第111号議案"].points, /6,756万/);
+  assert.match(billDetails["r08-4t:第112号議案"].points, /5,263万/);
+  assert.match(billDetails["r08-4t:第107号議案"].points, /1億5,688万/);
+});
+
 test("平成31年第1回定例会の35議案を2019年に収録し審議経過を付ける", () => {
   const { billDetails } = context.window.SHINAGAWA_CIVIC_SOURCES;
   const rows = id => billDetails[id].timeline;
