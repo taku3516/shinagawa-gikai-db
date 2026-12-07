@@ -2399,9 +2399,9 @@
   year.petitions = [
   {
     "meetingId": "h30-1t",
-    "number": "",
+    "number": "平成30年 請願第6号",
     "title": "核兵器禁止条約への参加・批准を政府・国会に求める意見書の採択を求める請願",
-    "result": "請願第6号",
+    "result": "不採択",
     "links": [
       {
         "type": "official",
@@ -2412,9 +2412,9 @@
   },
   {
     "meetingId": "h30-1t",
-    "number": "",
+    "number": "平成28年 陳情第5号",
     "title": "受動喫煙防止条例の早期制定に関する陳情",
-    "result": "陳情第5号",
+    "result": "継続審査",
     "links": [
       {
         "type": "official",
@@ -2425,9 +2425,9 @@
   },
   {
     "meetingId": "h30-1t",
-    "number": "",
+    "number": "平成28年 陳情第6号",
     "title": "品川区における、バランスのとれた受動喫煙防止対策を求める陳情",
-    "result": "陳情第6号",
+    "result": "継続審査",
     "links": [
       {
         "type": "official",
@@ -2451,9 +2451,9 @@
   },
   {
     "meetingId": "h30-1t",
-    "number": "",
+    "number": "平成28年 陳情第8号",
     "title": "品川区における受動喫煙防止に関する陳情",
-    "result": "陳情第8号",
+    "result": "継続審査",
     "links": [
       {
         "type": "official",
@@ -2464,9 +2464,9 @@
   },
   {
     "meetingId": "h30-1t",
-    "number": "",
+    "number": "平成30年 請願第2号",
     "title": "国民健康保険料の負担軽減を求める請願",
-    "result": "請願第2号",
+    "result": "不採択",
     "links": [
       {
         "type": "official",
@@ -2477,9 +2477,9 @@
   },
   {
     "meetingId": "h30-1t",
-    "number": "",
+    "number": "平成30年 請願第8号",
     "title": "国保料引下げと過酷な取立て中止を求める請願",
-    "result": "請願第8号",
+    "result": "不採択",
     "links": [
       {
         "type": "official",
@@ -2529,9 +2529,9 @@
   },
   {
     "meetingId": "h30-1t",
-    "number": "",
+    "number": "平成30年 請願第9号",
     "title": "コミュニティーバスの運行に関する請願",
-    "result": "請願第9号",
+    "result": "不採択",
     "links": [
       {
         "type": "official",
@@ -2542,9 +2542,9 @@
   },
   {
     "meetingId": "h30-1t",
-    "number": "",
+    "number": "平成30年 請願第10号",
     "title": "京急北品川駅の高架化に関する請願",
-    "result": "請願第10号",
+    "result": "不採択",
     "links": [
       {
         "type": "official",
@@ -2555,9 +2555,9 @@
   },
   {
     "meetingId": "h30-1t",
-    "number": "",
+    "number": "平成30年 請願第11号",
     "title": "区画街路と京急北品川駅の広場建設に関する請願",
-    "result": "請願第11号",
+    "result": "不採択",
     "links": [
       {
         "type": "official",
@@ -2568,9 +2568,9 @@
   },
   {
     "meetingId": "h30-1t",
-    "number": "",
+    "number": "平成30年 請願第7号",
     "title": "認可保育園入園のための制度改善を求める請願",
-    "result": "請願第7号",
+    "result": "不採択",
     "links": [
       {
         "type": "official",
@@ -2581,9 +2581,9 @@
   },
   {
     "meetingId": "h30-1t",
-    "number": "",
+    "number": "平成30年 請願第1号",
     "title": "２０２０年実施計画に基づく「品川上空飛行ルート」の中止を国交省に求める請願",
-    "result": "請願第1号",
+    "result": "不採択",
     "links": [
       {
         "type": "official",
@@ -2594,9 +2594,9 @@
   },
   {
     "meetingId": "h30-1t",
-    "number": "",
+    "number": "平成30年 請願第5号",
     "title": "羽田空港増便による低空飛行について、国交省に対する区の対応に関する請願",
-    "result": "請願第5号",
+    "result": "不採択",
     "links": [
       {
         "type": "official",
@@ -2607,9 +2607,9 @@
   },
   {
     "meetingId": "h30-1t",
-    "number": "",
+    "number": "平成30年 陳情第5号",
     "title": "羽田離着陸新ルート計画中止を求める陳情",
-    "result": "陳情第5号",
+    "result": "不採択",
     "links": [
       {
         "type": "official",
@@ -2633,9 +2633,9 @@
   },
   {
     "meetingId": "h30-1t",
-    "number": "",
+    "number": "平成30年 請願第3号",
     "title": "第３２回オリンピック競技大会（２０２０／東京）の開会式に競技施設等の工事従事者の入場行進等のセレモニーを求める意見書提出に対する請願",
-    "result": "請願第3号",
+    "result": "趣旨採択",
     "links": [
       {
         "type": "official",
@@ -2646,9 +2646,9 @@
   },
   {
     "meetingId": "h30-1t",
-    "number": "",
+    "number": "平成30年 請願第4号",
     "title": "第３２回オリンピック競技大会（２０２０／東京）における競技施設等工事において、労働災害防止および「持続可能性に配慮した調達コード（長時間労働の禁止等）」順守の徹底を求める意見書提出に対する請願",
-    "result": "請願第4号",
+    "result": "継続審査",
     "links": [
       {
         "type": "official",
@@ -2731,9 +2731,9 @@
   },
   {
     "meetingId": "h30-2t",
-    "number": "",
+    "number": "平成30年 陳情第8号",
     "title": "同性パートナーシップの公的承認についての陳情",
-    "result": "陳情第8号",
+    "result": "趣旨採択",
     "links": [
       {
         "type": "official",
@@ -2744,9 +2744,9 @@
   },
   {
     "meetingId": "h30-2t",
-    "number": "",
+    "number": "平成28年 陳情第5号",
     "title": "受動喫煙防止条例の早期制定に関する陳情",
-    "result": "陳情第5号",
+    "result": "継続審査",
     "links": [
       {
         "type": "official",
@@ -2757,9 +2757,9 @@
   },
   {
     "meetingId": "h30-2t",
-    "number": "",
+    "number": "平成28年 陳情第6号",
     "title": "品川区における、バランスのとれた受動喫煙防止対策を求める陳情",
-    "result": "陳情第6号",
+    "result": "継続審査",
     "links": [
       {
         "type": "official",
@@ -2783,9 +2783,9 @@
   },
   {
     "meetingId": "h30-2t",
-    "number": "",
+    "number": "平成28年 陳情第8号",
     "title": "品川区における受動喫煙防止に関する陳情",
-    "result": "陳情第8号",
+    "result": "継続審査",
     "links": [
       {
         "type": "official",
@@ -2796,9 +2796,9 @@
   },
   {
     "meetingId": "h30-2t",
-    "number": "",
+    "number": "平成30年 陳情第10号",
     "title": "障害者に寄り添った相談支援の実施を求める陳情",
-    "result": "陳情第10号",
+    "result": "継続審査",
     "links": [
       {
         "type": "official",
@@ -2809,9 +2809,9 @@
   },
   {
     "meetingId": "h30-2t",
-    "number": "",
+    "number": "平成30年 陳情第11号",
     "title": "情報公開請求における正しい文書の開示を求める陳情",
-    "result": "陳情第11号",
+    "result": "継続審査",
     "links": [
       {
         "type": "official",
@@ -2822,9 +2822,9 @@
   },
   {
     "meetingId": "h30-2t",
-    "number": "",
+    "number": "平成30年 請願第13号",
     "title": "都心・品川上空新飛行ルートの撤回を国交省に求める請願",
-    "result": "請願第13号",
+    "result": "不採択",
     "links": [
       {
         "type": "official",
@@ -2835,9 +2835,9 @@
   },
   {
     "meetingId": "h30-2t",
-    "number": "",
+    "number": "平成30年 陳情第9号",
     "title": "大森駅前住宅前駐輪場移設の具体的な検討についての陳情",
-    "result": "陳情第9号",
+    "result": "不採択",
     "links": [
       {
         "type": "official",
@@ -2848,9 +2848,9 @@
   },
   {
     "meetingId": "h30-2t",
-    "number": "",
+    "number": "平成30年 陳情第12号",
     "title": "区長が、羽田空港増便による新飛行ルートについて、国に対し見直しを求める交渉をすることに関する陳情",
-    "result": "陳情第12号",
+    "result": "継続審査",
     "links": [
       {
         "type": "official",
@@ -2861,9 +2861,9 @@
   },
   {
     "meetingId": "h30-2t",
-    "number": "",
+    "number": "平成30年 陳情第13号",
     "title": "羽田空港新ルート見直しと説明会開催に関する陳情",
-    "result": "陳情第13号",
+    "result": "継続審査",
     "links": [
       {
         "type": "official",
@@ -2874,9 +2874,9 @@
   },
   {
     "meetingId": "h30-2t",
-    "number": "",
+    "number": "平成30年 請願第12号",
     "title": "大崎図書館の解体は止め、新たな図書館として再生させることを求める請願",
-    "result": "請願第12号",
+    "result": "不採択",
     "links": [
       {
         "type": "official",
@@ -2887,9 +2887,9 @@
   },
   {
     "meetingId": "h30-2t",
-    "number": "",
+    "number": "平成30年 請願第4号",
     "title": "第３２回オリンピック競技大会（２０２０／東京）における競技施設等工事において、労働災害防止および「持続可能性に配慮した調達コード（長時間労働の禁止等）」順守の徹底を求める意見書提出に対する請願",
-    "result": "請願第4号",
+    "result": "継続審査",
     "links": [
       {
         "type": "official",
@@ -2900,9 +2900,9 @@
   },
   {
     "meetingId": "h30-3t",
-    "number": "",
+    "number": "平成30年 請願第15号",
     "title": "固定資産税及び都市計画税の軽減措置の継続について意見書の提出に関する請願",
-    "result": "請願第15号",
+    "result": "採択",
     "links": [
       {
         "type": "official",
@@ -2913,9 +2913,9 @@
   },
   {
     "meetingId": "h30-3t",
-    "number": "",
+    "number": "平成30年 請願第16号",
     "title": "固定資産税及び都市計画税の軽減措置の継続について意見書の提出に関する請願",
-    "result": "請願第16号",
+    "result": "採択",
     "links": [
       {
         "type": "official",
@@ -2926,9 +2926,9 @@
   },
   {
     "meetingId": "h30-3t",
-    "number": "",
+    "number": "平成30年 陳情第15号",
     "title": "正しい公文書の情報管理と開示を求める陳情",
-    "result": "陳情第15号",
+    "result": "不採択",
     "links": [
       {
         "type": "official",
@@ -2939,9 +2939,9 @@
   },
   {
     "meetingId": "h30-3t",
-    "number": "",
+    "number": "平成28年 陳情第5号",
     "title": "受動喫煙防止条例の早期制定に関する陳情",
-    "result": "陳情第5号",
+    "result": "継続審査",
     "links": [
       {
         "type": "official",
@@ -2952,9 +2952,9 @@
   },
   {
     "meetingId": "h30-3t",
-    "number": "",
+    "number": "平成28年 陳情第6号",
     "title": "品川区における、バランスのとれた受動喫煙防止対策を求める陳情",
-    "result": "陳情第6号",
+    "result": "継続審査",
     "links": [
       {
         "type": "official",
@@ -2978,9 +2978,9 @@
   },
   {
     "meetingId": "h30-3t",
-    "number": "",
+    "number": "平成28年 陳情第8号",
     "title": "品川区における受動喫煙防止に関する陳情",
-    "result": "陳情第8号",
+    "result": "継続審査",
     "links": [
       {
         "type": "official",
@@ -2991,9 +2991,9 @@
   },
   {
     "meetingId": "h30-3t",
-    "number": "",
+    "number": "平成30年 陳情第10号",
     "title": "障害者に寄り添った相談支援の実施を求める陳情",
-    "result": "陳情第10号",
+    "result": "不採択",
     "links": [
       {
         "type": "official",
@@ -3004,9 +3004,9 @@
   },
   {
     "meetingId": "h30-3t",
-    "number": "",
+    "number": "平成30年 陳情第11号",
     "title": "情報公開請求における正しい文書の開示を求める陳情",
-    "result": "陳情第11号",
+    "result": "不採択",
     "links": [
       {
         "type": "official",
@@ -3017,9 +3017,9 @@
   },
   {
     "meetingId": "h30-3t",
-    "number": "",
+    "number": "平成30年 陳情第16号",
     "title": "品川総合福祉センターの障害者施設で虐待等を二度と起こさないような人員体制の整備を求める陳情",
-    "result": "陳情第16号",
+    "result": "不採択",
     "links": [
       {
         "type": "official",
@@ -3030,9 +3030,9 @@
   },
   {
     "meetingId": "h30-3t",
-    "number": "",
+    "number": "平成30年 請願第17号",
     "title": "区が羽田空港増便による新低空飛行ルート撤回を国に強く要請することに関する請願",
-    "result": "請願第17号",
+    "result": "継続審査",
     "links": [
       {
         "type": "official",
@@ -3043,9 +3043,9 @@
   },
   {
     "meetingId": "h30-3t",
-    "number": "",
+    "number": "平成30年 陳情第12号",
     "title": "区長が、羽田空港増便による新飛行ルートについて、国に対し見直しを求める交渉をすることに関する陳情",
-    "result": "陳情第12号",
+    "result": "継続審査",
     "links": [
       {
         "type": "official",
@@ -3056,9 +3056,9 @@
   },
   {
     "meetingId": "h30-3t",
-    "number": "",
+    "number": "平成30年 陳情第13号",
     "title": "羽田空港新ルート見直しと説明会開催に関する陳情",
-    "result": "陳情第13号",
+    "result": "継続審査",
     "links": [
       {
         "type": "official",
@@ -3069,9 +3069,9 @@
   },
   {
     "meetingId": "h30-3t",
-    "number": "",
+    "number": "平成30年 陳情第20号",
     "title": "コミュニティバスの運行を求める陳情",
-    "result": "陳情第20号",
+    "result": "継続審査",
     "links": [
       {
         "type": "official",
@@ -3082,9 +3082,9 @@
   },
   {
     "meetingId": "h30-3t",
-    "number": "",
+    "number": "平成30年 陳情第18号",
     "title": "認可外を含む私立保育所職員に対する品川区独自の処遇改善を求める陳情",
-    "result": "陳情第18号",
+    "result": "不採択",
     "links": [
       {
         "type": "official",
@@ -3095,9 +3095,9 @@
   },
   {
     "meetingId": "h30-3t",
-    "number": "",
+    "number": "平成30年 陳情第19号",
     "title": "「（仮称）空のはねこども園はたのだい」（旗の台２丁目）の事業者指導等を求める陳情",
-    "result": "陳情第19号",
+    "result": "不採択",
     "links": [
       {
         "type": "official",
@@ -3108,9 +3108,9 @@
   },
   {
     "meetingId": "h30-3t",
-    "number": "",
+    "number": "平成30年 請願第4号",
     "title": "第３２回オリンピック競技大会（２０２０／東京）における競技施設等工事において、労働災害防止および「持続可能性に配慮した調達コード（長時間労働の禁止等）」順守の徹底を求める意見書提出に対する請願",
-    "result": "請願第4号",
+    "result": "継続審査",
     "links": [
       {
         "type": "official",
@@ -3121,9 +3121,9 @@
   },
   {
     "meetingId": "h30-4t",
-    "number": "",
+    "number": "平成30年 請願第20号",
     "title": "国に対し「消費税増税中止を求める意見書」の提出を求める請願",
-    "result": "請願第20号",
+    "result": "不採択",
     "links": [
       {
         "type": "official",
@@ -3134,9 +3134,9 @@
   },
   {
     "meetingId": "h30-4t",
-    "number": "",
+    "number": "平成30年 陳情第23号",
     "title": "指定管理制度運用ガイドラインの作成と研修実施を求める陳情",
-    "result": "陳情第23号",
+    "result": "不採択",
     "links": [
       {
         "type": "official",
@@ -3147,9 +3147,9 @@
   },
   {
     "meetingId": "h30-4t",
-    "number": "",
+    "number": "平成30年 陳情第24号",
     "title": "障害児者総合支援施設の工事の説明会実施と適切な工程管理を求める陳情",
-    "result": "陳情第24号",
+    "result": "不採択",
     "links": [
       {
         "type": "official",
@@ -3160,9 +3160,9 @@
   },
   {
     "meetingId": "h30-4t",
-    "number": "",
+    "number": "平成28年 陳情第5号",
     "title": "受動喫煙防止条例の早期制定に関する陳情",
-    "result": "陳情第5号",
+    "result": "継続審査",
     "links": [
       {
         "type": "official",
@@ -3173,9 +3173,9 @@
   },
   {
     "meetingId": "h30-4t",
-    "number": "",
+    "number": "平成28年 陳情第6号",
     "title": "品川区における、バランスのとれた受動喫煙防止対策を求める陳情",
-    "result": "陳情第6号",
+    "result": "継続審査",
     "links": [
       {
         "type": "official",
@@ -3199,9 +3199,9 @@
   },
   {
     "meetingId": "h30-4t",
-    "number": "",
+    "number": "平成28年 陳情第8号",
     "title": "品川区における受動喫煙防止に関する陳情",
-    "result": "陳情第8号",
+    "result": "継続審査",
     "links": [
       {
         "type": "official",
@@ -3212,9 +3212,9 @@
   },
   {
     "meetingId": "h30-4t",
-    "number": "",
+    "number": "平成30年 陳情第21号",
     "title": "放課後等デイサービスに関する補助事業等の実施を求める陳情",
-    "result": "陳情第21号",
+    "result": "不採択",
     "links": [
       {
         "type": "official",
@@ -3225,9 +3225,9 @@
   },
   {
     "meetingId": "h30-4t",
-    "number": "",
+    "number": "平成30年 請願第17号",
     "title": "区が羽田空港増便による新低空飛行ルート撤回を国に強く要請することに関する請願",
-    "result": "請願第17号",
+    "result": "継続審査",
     "links": [
       {
         "type": "official",
@@ -3238,9 +3238,9 @@
   },
   {
     "meetingId": "h30-4t",
-    "number": "",
+    "number": "平成30年 請願第18号",
     "title": "区が羽田空港増便による新低空飛行ルート計画のアンケート調査をすること、区独自の教室型説明会を開催することに関する請願",
-    "result": "請願第18号",
+    "result": "継続審査",
     "links": [
       {
         "type": "official",
@@ -3251,9 +3251,9 @@
   },
   {
     "meetingId": "h30-4t",
-    "number": "",
+    "number": "平成30年 請願第19号",
     "title": "特定整備路線 放射２号線 現状を見直し改善を求める請願",
-    "result": "請願第19号",
+    "result": "不採択",
     "links": [
       {
         "type": "official",
@@ -3264,9 +3264,9 @@
   },
   {
     "meetingId": "h30-4t",
-    "number": "",
+    "number": "平成30年 請願第21号",
     "title": "都営地下鉄中延駅（東中延２丁目口）のエレベーターなどの設置に向け、品川区が東京都と連携して取り組むことを求める請願",
-    "result": "請願第21号",
+    "result": "継続審査",
     "links": [
       {
         "type": "official",
@@ -3277,9 +3277,9 @@
   },
   {
     "meetingId": "h30-4t",
-    "number": "",
+    "number": "平成30年 請願第22号",
     "title": "コミュニティバスの運行を求める請願",
-    "result": "請願第22号",
+    "result": "継続審査",
     "links": [
       {
         "type": "official",
@@ -3290,9 +3290,9 @@
   },
   {
     "meetingId": "h30-4t",
-    "number": "",
+    "number": "平成30年 陳情第12号",
     "title": "区長が、羽田空港増便による新飛行ルートについて、国に対し見直しを求める交渉をすることに関する陳情",
-    "result": "陳情第12号",
+    "result": "継続審査",
     "links": [
       {
         "type": "official",
@@ -3303,9 +3303,9 @@
   },
   {
     "meetingId": "h30-4t",
-    "number": "",
+    "number": "平成30年 陳情第13号",
     "title": "羽田空港新ルート見直しと説明会開催に関する陳情",
-    "result": "陳情第13号",
+    "result": "継続審査",
     "links": [
       {
         "type": "official",
@@ -3316,9 +3316,9 @@
   },
   {
     "meetingId": "h30-4t",
-    "number": "",
+    "number": "平成30年 陳情第20号",
     "title": "コミュニティバスの運行を求める陳情",
-    "result": "陳情第20号",
+    "result": "継続審査",
     "links": [
       {
         "type": "official",
@@ -3329,9 +3329,9 @@
   },
   {
     "meetingId": "h30-4t",
-    "number": "",
+    "number": "平成30年 請願第23号",
     "title": "学校給食の牛乳にプラスチックストローを使用しないことを求める請願",
-    "result": "請願第23号",
+    "result": "採択",
     "links": [
       {
         "type": "official",
@@ -3342,9 +3342,9 @@
   },
   {
     "meetingId": "h30-4t",
-    "number": "",
+    "number": "平成30年 陳情第22号",
     "title": "すまいるスクールの利用者ニーズ把握のためのアンケート調査の実施を求める陳情",
-    "result": "陳情第22号",
+    "result": "不採択",
     "links": [
       {
         "type": "official",
@@ -3355,9 +3355,9 @@
   },
   {
     "meetingId": "h30-4t",
-    "number": "",
+    "number": "平成30年 請願第4号",
     "title": "第３２回オリンピック競技大会（２０２０／東京）における競技施設等工事において、労働災害防止および「持続可能性に配慮した調達コード（長時間労働の禁止等）」順守の徹底を求める意見書提出に対する請願",
-    "result": "請願第4号",
+    "result": "継続審査",
     "links": [
       {
         "type": "official",
