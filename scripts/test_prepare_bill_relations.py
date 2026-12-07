@@ -856,6 +856,12 @@ class SettlementRelationsTest(unittest.TestCase):
         row = result[relations.bill_id(self.BILLS[0])]["committees"][0]
         self.assertEqual(row["topicId"], "")
 
+class PetitionIndexTest(unittest.TestCase):
+    def test_議題を持たない請願の行は議案側の議題の索引に入れない(self) -> None:
+        index = relations.load_petitions_by_topic()
+        self.assertTrue(all(topic_id for _, topic_id in index), "議題IDが空の索引がある")
+
+
 
 if __name__ == "__main__":
     unittest.main()
