@@ -61,8 +61,9 @@ INTRO_EXCLUDED_COMMITTEES = ("議会運営委員会", "決算特別委員会")
 # 議題名の中の議案番号。「議員提出第４号議案」と「第４号議案」は別の議案なので、前置きで区別する。
 # 「第１９号・第２１号議案」のように、末尾にだけ「議案」が付く併記もある。末尾が「議案」で終わる並びだけを拾う
 # （「令和８年請願第１号・第２号」のような請願・陳情の並びは「議案」で終わらないので拾わない）
-BILL_RUN_RE = re.compile(r"((?:議員提出)?第\d{1,3}号(?:[・、](?:議員提出)?第\d{1,3}号)*)議案")
-BILL_TOKEN_RE = re.compile(r"(議員提出)?第(\d{1,3})号")
+# 議題名に「第９２議案」のように「号」が抜けているものがある（令和8年9月の総務委員会）ので、号は省けるものとして読む
+BILL_RUN_RE = re.compile(r"((?:議員提出)?第\d{1,3}号?(?:[・、](?:議員提出)?第\d{1,3}号?)*)議案")
+BILL_TOKEN_RE = re.compile(r"(議員提出)?第(\d{1,3})号?")
 # 委員長の「審査順を変更します」という発言が、そのまま議題名になっている会議がある。
 # そこに出てくる番号は、審査する議案ではなく、順番の説明で触れただけのもの。
 # ・「順番を入れ替え」までの部分に出てくる番号は、審査順の説明なので捨てる
@@ -106,7 +107,8 @@ def bill_key(bill: dict) -> Optional[BILL_KEY]:
     """議案の番号（「第108号 議案」など）を（提出者の区分, 番号）にする。番号が無ければ None。
     区分は、番号に「議員提出」が付いていればそれ、無ければ提出者の欄で決める
     （令和元年第1回臨時会の議員提出第3号議案は、番号が「第3号 議案」とだけ書かれている）。"""
-    match = re.fullmatch(r"(議員提出)?第(\d{1,3})号議案", compact(str(bill.get("number", ""))))
+    # 令和8年第1回臨時会は、番号が「第56号」とだけ書かれている（件名の頭に「第56号」が付く）
+    match = re.fullmatch(r"(議員提出)?第(\d{1,3})号(?:議案)?", compact(str(bill.get("number", ""))))
     if not match:
         return None
     return ("議員提出" if match.group(1) else proposer_kind(bill), int(match.group(2)))
@@ -453,6 +455,8 @@ def intro_relations(bills: list[dict], sessions: list[dict], voices_of,
 
 # 議会運営委員会が、議員提出議案の扱いや案文を決める発言。件名の前80字・後120字の内に決定の動詞がある
 UNEI_VERB_RE = re.compile(r"議題に供|議題とし|議題と(?:いた|致)し|お諮り|ご異議|決定いたし|決定します|了承")
+# 件名を読み上げず「議員提出第2号議案として、明日の本会議で取り上げ、議決する」と番号だけで扱いを告げる発言
+UNEI_NUMBER_VERB_RE = re.compile(r"取り上げ|議決|取扱い|取り扱い|議題に供|お諮り|ご異議|決定いたし|了承")
 UNEI_WINDOW_BEFORE = 80
 UNEI_WINDOW_AFTER = 120
 # 議会運営委員会は似た件名（広域連合議会の報告と議員の選挙、条例と施行規程）を続けて扱うので、件名は長く照合する
@@ -465,19 +469,22 @@ def unei_title_head(title: object) -> str:
     return head if len(head) >= MIN_TITLE_LENGTH else ""
 
 
-def unei_voice_index(voices: Voices, title: object) -> Optional[int]:
+def unei_voice_index(voices: Voices, title: object, number: Optional[int] = None) -> Optional[int]:
     """議会運営委員会の委員長が、議案の件名を挙げて決定の言葉を述べた最初の発言番号。無ければ None。
+    件名を挙げず「議員提出第2号議案として…取り上げ、議決する」と番号で告げる発言も、number があれば読む。
     議員提出議案は議会運営委員会が案文や扱いを協議し、本会議だけで議決する。人事案件などの区長提出議案は、ここでは結ばない。"""
     head = unei_title_head(title)
-    if not head:
-        return None
     for index, speaker, text in voices:
         if "委員長" not in speaker:
             continue
         body = js_normalize(text)
-        for match in re.finditer(re.escape(head), body):
+        for match in re.finditer(re.escape(head), body) if head else ():
             if UNEI_VERB_RE.search(body[max(0, match.start() - UNEI_WINDOW_BEFORE):match.end() + UNEI_WINDOW_AFTER]):
                 return index
+        if number is not None:
+            for match in re.finditer(rf"議員提出第{number}号議案", body):
+                if UNEI_NUMBER_VERB_RE.search(body[match.end():match.end() + UNEI_WINDOW_AFTER].split("。")[0]):
+                    return index
     return None
 
 
@@ -497,7 +504,14 @@ def unei_relations(bills: list[dict], sessions: list[dict], voices_of,
     for bill in candidates:
         head = unei_title_head(bill.get("title"))
         heads[head] = heads.get(head, 0) + 1
-    candidates = [bill for bill in candidates if heads[unei_title_head(bill.get("title"))] == 1]
+    numbers: dict[int, int] = {}
+    for bill in candidates:
+        number = (bill_key(bill) or recovered.get(bill_id(bill)))[1]
+        numbers[number] = numbers.get(number, 0) + 1
+    # 同じ件名が年内に複数あれば件名では分けられない（番号の読みだけを使う）。同じ番号が複数あれば番号では分けられない
+    unique_heads = {bill_id(bill) for bill in candidates if heads[unei_title_head(bill.get("title"))] == 1}
+    candidates = [bill for bill in candidates if bill_id(bill) in unique_heads
+                  or numbers[(bill_key(bill) or recovered.get(bill_id(bill)))[1]] == 1]
     result: dict[str, dict] = {}
     for session in sessions:
         if session.get("committee") != UNEI_COMMITTEE or not session.get("hasFullText"):
@@ -507,7 +521,10 @@ def unei_relations(bills: list[dict], sessions: list[dict], voices_of,
             bid = bill_id(bill)
             if session["id"] in known.get(bid, set()):
                 continue
-            index = unei_voice_index(voices, bill.get("title"))
+            number = (bill_key(bill) or recovered.get(bill_id(bill)))[1]
+            # 件名での照合は、同じ件名の議案が年内に1つのときだけ。番号での照合は、同じ番号が1つのときだけ
+            index = unei_voice_index(voices, bill.get("title") if bid in unique_heads else "",
+                                     number if numbers[number] == 1 else None)
             if index is None:
                 continue
             result.setdefault(bid, {"committees": []})["committees"].append({
