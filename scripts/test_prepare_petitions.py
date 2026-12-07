@@ -271,6 +271,75 @@ class MinutesIntroTest(unittest.TestCase):
         self.assertEqual([c["topicId"] for c in items[0]["committees"]], ["t1"])
 
 
+class MinutesRestRulesTest(unittest.TestCase):
+    """次の文の導入・言い回しの揺れ・同一内容の一括議題・公式ページだけの案件の年の候補。"""
+
+    TITLE = "原小学校跡地にリハビリ設備もある特別養護老人ホーム建設に関する請願"
+    ITEM = {"kind": "請願", "number": 3, "branch": None, "acceptedYear": "平成19年", "title": TITLE,
+            "yearIds": ["h19"], "status": "審議終了"}
+
+    def run_for(self, texts, item=None, speaker="委員長") -> list[dict]:
+        session = {"id": "h19-20070227-7", "committee": "厚生委員会", "date": "2007/02/27", "dateIso": "2007-02-27",
+                   "status": "", "hasFullText": True}
+        voices = [(index + 1, speaker, text) for index, text in enumerate(texts)]
+        return petitions.minutes_references(item or self.ITEM, lambda year_id: [session], lambda s: voices)
+
+    def test_件名で文が終わり次の文の本件の導入を読む(self) -> None:
+        text = f"最初に(1)平成19年請願第3号{self.TITLE}でございます。本件は初めて取り上げますので、書記に朗読をさせます。"
+        rows = self.run_for([text])
+        self.assertEqual([r["basis"] for r in rows], [petitions.BASIS_MINUTES_INTRO])
+
+    def test_次の文が本件で始まらなければ導入とみなさない(self) -> None:
+        text = f"最初に(1)平成19年請願第3号{self.TITLE}でございます。次の案件は初めて取り上げますので、書記に朗読をさせます。"
+        self.assertEqual(self.run_for([text]), [])
+
+    def test_番号だけのときは次の文の導入を読まない(self) -> None:
+        # 複数の案件を並べた発言（「…でございます。これらの請願は…」）を取り違えないため、件名のある発言だけで読む
+        text = "続いて平成19年請願第3号でございます。本件は初めて取り上げますので、書記に朗読をさせます。"
+        self.assertEqual(self.run_for([text]), [])
+
+    def test_言い間違いの議題と供しますを導入とみなす(self) -> None:
+        for sentence in ("を議題と供します", "を議案に供します"):
+            rows = self.run_for([f"平成19年請願第3号、{self.TITLE}{sentence}。"])
+            self.assertEqual(len(rows), 1, sentence)
+
+    def test_意見書の経過説明にある決定は導入とみなさない(self) -> None:
+        text = f"本案は、総務委員会において、平成19年請願第3号、{self.TITLE}を全会一致で採択すべきものと決定し、提出するものです。"
+        self.assertEqual(self.run_for([text]), [])
+
+    def test_年度の書き方と請請願の書き間違いを読む(self) -> None:
+        self.assertEqual(len(self.run_for(["平成19年度請願第3号を採決いたします。"])), 1)
+        self.assertEqual(len(self.run_for(["平成19年請請願第3号を採決いたします。"])), 1)
+
+    GROUP_HEAD = "────────\n2請願・陳情審査(1)平成19年請願第3号{t}(2)平成19年請願第4号{t}"
+    GROUP_BODY = "(1)から(2)までの請願につきましては、いずれも{t}で、内容も同一でありますので、一括して議題に供し、説明を受けます。"
+
+    def test_同一内容を一括で議題に供す発言は直前の見出しの一覧から結ぶ(self) -> None:
+        texts = ["議案審査を終了します。" + self.GROUP_HEAD.format(t=self.TITLE), self.GROUP_BODY.format(t=self.TITLE)]
+        rows = self.run_for(texts)
+        self.assertEqual([(r["basis"], r["voiceIndex"]) for r in rows], [(petitions.BASIS_MINUTES_GROUP, 2)])
+
+    def test_一括でも同一の内容と言わなければ結ばない(self) -> None:
+        texts = ["議案審査を終了します。" + self.GROUP_HEAD.format(t=self.TITLE),
+                 "(1)、(3)を関連するものとして一括して議題に供します。"]
+        self.assertEqual(self.run_for(texts), [])
+
+    def test_一覧に無い番号や別の年の番号は結ばない(self) -> None:
+        head = self.GROUP_HEAD.format(t=self.TITLE).replace("平成19年請願第3号", "平成18年請願第3号")
+        texts = ["議案審査を終了します。" + head, self.GROUP_BODY.format(t=self.TITLE)]
+        self.assertEqual(self.run_for(texts), [])
+
+    def test_公式ページだけの案件は付託日からの年の候補で会議録に結ぶ(self) -> None:
+        item = {**self.ITEM, "yearIds": []}
+        session = {"id": "h19-20070227-7", "committee": "厚生委員会", "date": "2007/02/27", "dateIso": "2007-02-27",
+                   "status": "", "hasFullText": True}
+        voices = [(1, "委員長", f"平成19年請願第3号、{self.TITLE}を議題に供します。")]
+        args = (item, lambda year_id: [session], lambda s: voices)
+        self.assertEqual(petitions.minutes_references(*args), [])
+        rows = petitions.minutes_references(*args, years_of=lambda it: ["h19"])
+        self.assertEqual([(r["yearId"], r["voiceIndex"]) for r in rows], [("h19", 1)])
+
+
 class GeneratedMinutesIntroTest(unittest.TestCase):
     """台帳に書き出した、発言から結んだ行が、会議録の実際の発言と合っている。"""
 
