@@ -290,6 +290,9 @@ MINUTES_TOPIC_TITLE = "請願・陳情の審査（会議録の発言から）"
 MINUTES_EXCLUDED_COMMITTEES = ("決算特別委員会",)
 MINUTES_REFERENCE_RE = re.compile(r"(?:(平成|令和)(元|\d{1,2})年)?(請願|陳情)第(\d{1,3})(?:-(\d{1,2}))?号")
 MINUTES_VERB_RE = re.compile(r"議題に供|議題とし|議題と(?:いた|致)し|採決|説明を?(?:お願|願|求め)|審査|付託")
+# 件名に含まれうる言葉（説明を求める・審査を求める）を除いた、導入・採決の言葉。件名の終わりが見つからないときに使う
+MINUTES_STRICT_VERB_RE = re.compile(r"議題に供|議題とし|議題と(?:いた|致)し|採決")
+MINUTES_DIVIDER_RE = re.compile(r"─{3,}")  # 発言の末尾に付く、次の議事の見出しの区切り線
 MINUTES_WINDOW = 200
 MINUTES_TITLE_HEAD = 10
 MINUTES_MIN_TITLE_HEAD = 8
@@ -348,6 +351,9 @@ def minutes_voice_index(item: dict, head: str, branch, voices: list[tuple[int, s
         if "委員長" not in speaker:
             continue
         body = nfkc(text)
+        divider = MINUTES_DIVIDER_RE.search(body)
+        if divider:
+            body = body[:divider.start()]  # 区切り線より後ろは次の議事の見出しで、この発言が告げた案件ではない
         if head not in title_key(body):
             continue
         for match in MINUTES_REFERENCE_RE.finditer(body):
@@ -357,9 +363,22 @@ def minutes_voice_index(item: dict, head: str, branch, voices: list[tuple[int, s
             if era and era_label(era, 1 if year_text == "元" else int(year_text)) != item.get("acceptedYear"):
                 continue
             sentence = body[match.end():match.end() + MINUTES_WINDOW].split("。")[0]
-            if MINUTES_VERB_RE.search(sentence):
+            if minutes_has_verb(sentence, item.get("title")):
                 return index
     return None
+
+
+def minutes_has_verb(sentence: str, title: object) -> bool:
+    """番号の後ろの文に、導入・採決の言葉があるか。件名の中の言葉（「説明を求める陳情」など）は数えない。
+    件名の終わりが文の中に見つかれば、その後ろだけを調べる。見つからなければ、件名に出にくい言葉だけで調べる。"""
+    kept = [(i, ch) for i, ch in enumerate(sentence) if title_key(ch)]  # 読点・かっこを除いた文字と、元の位置
+    flat = "".join(ch for _, ch in kept)
+    wanted = title_key(nfkc(title))
+    position = flat.find(wanted) if wanted else -1
+    if position >= 0:
+        tail = sentence[kept[position + len(wanted) - 1][0] + 1:]
+        return bool(MINUTES_VERB_RE.search(tail))
+    return bool(MINUTES_STRICT_VERB_RE.search(sentence))
 
 
 def load_official() -> list[dict]:

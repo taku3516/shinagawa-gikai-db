@@ -193,6 +193,27 @@ class MinutesIntroTest(unittest.TestCase):
         sessions = [self.session("r03-20210915-6", "建設委員会", "2021-09-15"), self.session()]
         self.assertEqual([row["sessionId"] for row in self.run_for(sessions=sessions)], ["r03-20210615-6", "r03-20210915-6"])
 
+    def test_発言の末尾に付く次の議事の見出しは根拠にしない(self) -> None:
+        item = {**self.ITEM, "number": 14, "title": "荏原第一地域センターと再開発事業の関連および今後の計画の説明を求める陳情"}
+        text = ("賛成者少数でございます。よって、本件は不採択と決定いたしました。以上で、本件を終了いたします。\n"
+                "────────────────────\n(10)令和６年陳情第１３号 別の陳情\n"
+                "(11)令和６年陳情第１４号 荏原第一地域センターと再開発事業の関連および今後の計画の説明を求める\n陳情")
+        self.assertEqual(self.run_for(item, text), [])
+
+    def test_件名の中の言葉を導入や採決とみなさない(self) -> None:
+        item = {**self.ITEM, "number": 14, "title": "荏原第一地域センターと再開発事業の関連および今後の計画の説明を求める陳情"}
+        text = "それでは、令和６年陳情第１４号、荏原第一地域センターと再開発事業の関連および今後の計画の説明を求める陳情について、お聞きします。"
+        self.assertEqual(self.run_for({**item, "acceptedYear": "令和6年", "yearIds": ["r06"]}, text), [])
+
+    def test_件名の後ろに導入の言葉があれば結ぶ(self) -> None:
+        item = {**self.ITEM, "number": 14, "title": "荏原第一地域センターと再開発事業の関連および今後の計画の説明を求める陳情"}
+        text = "次に、令和３年陳情第１４号、荏原第一地域センターと再開発事業の関連および今後の計画の説明を求める陳情を議題に供します。"
+        self.assertEqual(len(self.run_for(item, text)), 1)
+
+    def test_見出しより前の導入の発言は見出しが続いていても結ぶ(self) -> None:
+        text = self.TEXT + "\n────────────────\n(2) 令和３年陳情第11号 別の陳情"
+        self.assertEqual(len(self.run_for(text=text)), 1)
+
     def test_台帳に組み込まれ議題名で結べなかった案件だけに足される(self) -> None:
         record = {"era": "令和", "eraYear": 3, "kind": "陳情", "number": 10, "branch": None, "yearId": "r03",
                   "meetingId": "r03-2t", "meetingName": "令和3年第2回定例会", "meetingOrder": 2, "title": self.TITLE,
