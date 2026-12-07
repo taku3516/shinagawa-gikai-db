@@ -68,6 +68,13 @@
     .tag[data-result="不採択"] { border-color: var(--c-fail-border); background: var(--c-fail-bg); color: var(--c-fail); }
     .tag[data-result="継続審査"] { border-color: var(--c-hold-border); background: var(--c-hold-bg); color: var(--c-hold); }
     .tag--kind { border-color: var(--c-seigan-border); background: var(--c-seigan-bg); color: var(--c-seigan); }
+    /* 採択された請願の「その後」。実施済み=緑、実施中=青、検討中=橙。根拠が無い「未確認」は破線で示し、実施されたようには見せない */
+    .tag--after[data-after="done"] { border-color: var(--c-pass-border); background: var(--c-pass-bg); color: var(--c-pass); }
+    .tag--after[data-after="ongoing"] { border-color: var(--c-main-border); background: var(--c-main-pale); color: var(--c-main-dark); }
+    .tag--after[data-after="considering"] { border-color: var(--c-hold-border); background: var(--c-hold-bg); color: var(--c-hold); }
+    .tag--after[data-after="council"] { border-color: var(--c-seigan-border); background: var(--c-seigan-bg); color: var(--c-seigan); }
+    .tag--after[data-after="unknown"] { border-style: dashed; background: transparent; }
+    .after-note { margin: 6px 0 10px; color: var(--c-ink-soft); font-size: calc(13px * var(--fs)); line-height: 1.8; }
     .empty { border: 1px dashed var(--c-border); border-radius: 3px; background: var(--c-card); padding: 24px; color: var(--c-ink-soft); }
     .more-row { margin-top: 16px; text-align: center; }
     .more-row button {
@@ -181,6 +188,17 @@
       return item.latestResult || item.status || "結果未収録";
     }
 
+    // 採択された請願の「その後」。陳情は対象外。根拠は詳細ページに出典リンクとして並べる
+    function afterOf(item) {
+      if (item.kind !== "請願") return null;
+      return window.SHINAGAWA_CIVIC.petitionProgress(item, window.SHINAGAWA_CIVIC_SOURCES.petitionFollowup[item.id]);
+    }
+
+    function afterTagHtml(item) {
+      const after = afterOf(item);
+      return after ? `<span class="tag tag--after" data-after="${esc(after.key)}">その後：${esc(after.label)}</span>` : "";
+    }
+
     function linkPill(link, extraClass) {
       const isExternal = /^https?:/i.test(link.url || "");
       const target = isExternal ? ' target="_blank" rel="noopener"' : "";
@@ -203,6 +221,7 @@
             <span class="petition__number">${esc(item.numberLabel)}</span>
             <span class="tag tag--kind">${esc(item.kind)}</span>
             <span class="tag" data-result="${esc(itemResultLabel(item))}">${esc(itemResultLabel(item))}</span>
+            ${afterTagHtml(item)}
           </div>
           <h3><a href="#${esc(item.id)}">${esc(item.title)}</a></h3>
           <p class="petition__meta">${meta.join("<br />")}</p>
@@ -223,7 +242,8 @@
         kind: params.get("kind") || "",
         year: params.get("year") || "",
         result: params.get("result") || "",
-        committee: params.get("committee") || ""
+        committee: params.get("committee") || "",
+        after: params.get("after") || ""
       };
     }
 
@@ -232,6 +252,7 @@
       if (filters.year && item.acceptedYear !== filters.year) return false;
       if (filters.result && itemResultLabel(item) !== filters.result) return false;
       if (filters.committee && !item.committeeNames.includes(filters.committee)) return false;
+      if (filters.after && afterOf(item)?.label !== filters.after) return false;
       if (filters.q) {
         const key = searchKey(filters.q);
         if (!key) return true;
@@ -312,6 +333,10 @@
               <select id="f-result">${optionsHtml(results, filters.result, "すべて")}</select>
             </div>
             <div class="filter">
+              <label for="f-after">採択された請願のその後</label>
+              <select id="f-after">${optionsHtml(["実施済み", "実施中", "検討中", "議会の対応（意見書）", "未確認"], filters.after, "すべて")}</select>
+            </div>
+            <div class="filter">
               <label for="f-committee">審査した委員会</label>
               <select id="f-committee">${optionsHtml(committees, filters.committee, "すべて")}</select>
             </div>
@@ -362,7 +387,7 @@
           if (next) { next.focus(); next.setSelectionRange(caret, caret); }
         }, 220);
       });
-      [["f-kind", "kind"], ["f-year", "year"], ["f-result", "result"], ["f-committee", "committee"]]
+      [["f-kind", "kind"], ["f-year", "year"], ["f-result", "result"], ["f-after", "after"], ["f-committee", "committee"]]
         .forEach(([id, key]) => {
           const el = document.getElementById(id);
           if (el) el.addEventListener("change", () => updateQuery({ [key]: el.value }));

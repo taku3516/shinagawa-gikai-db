@@ -3371,3 +3371,89 @@ test("区の意見募集・結果は、URLの #・?kind= からパブコメと�
   assert.equal(voiceSource("?kind=talk", "#pc-2026-005"), "pc");
   assert.equal(voiceSource("", "#shinatalk-x"), "pc", "似た名前の # は拾わない");
 });
+
+test("採択された請願のその後は、根拠のある区分だけを出し、根拠がなければ未確認にする", () => {
+  const entry = (stage, progress) => ({ stage, progress, date: "2026-01-01", text: "x", source: { label: "l", url: "https://example.invalid/", locator: "p" } });
+  const adopted = { id: "x", latestResult: "採択" };
+  const plain = value => JSON.parse(JSON.stringify(value));
+  // 採択されていない案件には区分を付けない
+  assert.equal(civic.petitionProgress({ id: "x", latestResult: "不採択" }, [entry("事業実施", "実施済み")]), null);
+  assert.equal(civic.petitionProgress({ id: "x", latestResult: "継続審査" }, []), null);
+  // 根拠がなければ未確認（実施されたようには見せない）
+  assert.equal(civic.petitionProgress(adopted, []).key, "unknown");
+  assert.equal(civic.petitionProgress(adopted, undefined).label, "未確認");
+  // 最も進んだ区分を採る
+  assert.equal(civic.petitionProgress(adopted, [entry("行政による対応", "検討中"), entry("予算化", "実施中")]).key, "ongoing");
+  assert.equal(civic.petitionProgress(adopted, [entry("予算化", "実施中"), entry("事業実施", "実施済み")]).key, "done");
+  assert.equal(civic.petitionProgress(adopted, [entry("継続的な課題", "検討中")]).label, "検討中");
+  // 趣旨採択も対象
+  assert.equal(civic.petitionProgress({ id: "x", latestResult: "趣旨採択" }, []).key, "unknown");
+  // 意見書だけなら、区の実施状況ではなく議会の対応として別に示す。区の実施の根拠があればそちらを優先する
+  assert.equal(civic.petitionProgress(adopted, [entry("議会からの意見書")]).key, "council");
+  assert.equal(civic.petitionProgress(adopted, [entry("議会からの意見書"), entry("予算化", "実施中")]).key, "ongoing");
+  // 区分の根拠として使った記録を返す（意見書の記録は区分の根拠に含めない）
+  assert.deepEqual(plain(civic.petitionProgress(adopted, [entry("議会からの意見書"), entry("予算化", "実施中")]).entries.map(item => item.stage)), ["予算化"]);
+  // 区分が決まらない記録（progress の無い区の対応）は根拠に使わない
+  assert.equal(civic.petitionProgress(adopted, [entry("行政による対応", undefined)]).key, "unknown");
+});
+
+test("令和2年以降に採択された請願のその後は、根拠を確かめた区分とリンクで固定する", () => {
+  const ctx = createContext({ window: {} });
+  for (const file of ["data/petitions.js", "data/civic-sources.js"]) runInContext(readFileSync(new URL(`../${file}`, import.meta.url), "utf8"), ctx);
+  const { items } = ctx.window.SHINAGAWA_PETITIONS;
+  const { petitionFollowup } = ctx.window.SHINAGAWA_CIVIC_SOURCES;
+  const expected = {
+    council: ["p-r08-s6", "p-r08-s8", "p-r07-s12", "p-r07-s17", "p-r06-s10", "p-r06-s11", "p-r05-s11", "p-r05-s14",
+      "p-r04-s9", "p-r04-s10", "p-r03-s6", "p-r03-s7", "p-r02-s4", "p-r02-s9", "p-r02-s10"],
+    // 私立幼稚園の請願は、議会だよりの「採択した請願に対する区の対応」に、予算や補助の実施が書かれている
+    ongoing: ["p-r06-s15", "p-r05-s15", "p-r04-s11", "p-r03-s11"],
+    considering: ["p-r03-s12"],
+    // 公式の資料で区の対応を確かめられていないもの
+    unknown: ["p-r08-s7", "p-r04-s1", "p-r03-s1", "p-r03-s2", "p-r02-s12", "p-r02-s14"]
+  };
+  const target = items.filter(item => item.kind === "請願" && item.sortYear >= 2020 && ["採択", "趣旨採択"].includes(item.latestResult));
+  assert.equal(target.length, 26);
+  const actual = {};
+  // 区分を求める関数は civic-data.js にある（別の領域のオブジェクトなので、写してから渡す）
+  for (const item of target) {
+    const result = civic.petitionProgress(JSON.parse(JSON.stringify(item)), JSON.parse(JSON.stringify(petitionFollowup[item.id] || [])));
+    (actual[result.key] ||= []).push(item.id);
+  }
+  for (const key of Object.keys(expected)) assert.deepEqual((actual[key] || []).sort(), expected[key].slice().sort(), key);
+  assert.equal(Object.keys(actual).length, Object.keys(expected).length, "想定外の区分がある");
+  // 区分の根拠の出典は、公式の文書へのリンクと、どこを見たかを持つ
+  for (const id of [...expected.ongoing, ...expected.considering]) {
+    const result = civic.petitionProgress(JSON.parse(JSON.stringify(items.find(item => item.id === id))), JSON.parse(JSON.stringify(petitionFollowup[id])));
+    assert.ok(result.entries.length > 0, id);
+    for (const e of result.entries) {
+      assert.match(e.source.url, /^https:\/\//, id);
+      assert.ok(e.source.locator, id);
+    }
+  }
+});
+
+test("請願・陳情のその後の記録は、区分の語彙と出典を満たす", () => {
+  const ctx = createContext({ window: {} });
+  runInContext(readFileSync(new URL("../data/civic-sources.js", import.meta.url), "utf8"), ctx);
+  const { petitionFollowup } = ctx.window.SHINAGAWA_CIVIC_SOURCES;
+  for (const [id, entries] of Object.entries(petitionFollowup)) {
+    for (const e of entries) {
+      assert.match(e.source.url, /^https:\/\//, id);
+      assert.ok(e.source.locator && e.date && e.text, id);
+      if (e.stage === "議会からの意見書") {
+        // 議会の対応は、区の実施状況の区分に含めない
+        assert.equal(e.progress, undefined, `${id} 意見書に区分を付けない`);
+      } else {
+        assert.ok(["検討中", "実施中", "実施済み"].includes(e.progress), `${id} ${e.stage}`);
+      }
+    }
+  }
+  // 令和2年以降の意見書の記録は、公式の意見書ページを指す
+  for (const [id, url] of [["p-r04-s9", "pass/15338.html"], ["p-r03-s6", "pass/13650.html"], ["p-r02-s9", "pass/12223.html"], ["p-r02-s4", "pass/12226.html"]]) {
+    assert.ok(petitionFollowup[id][0].source.url.endsWith(url), id);
+  }
+  // 私立幼稚園の請願への回答は、議会だよりの該当号を指す
+  for (const [id, issue] of [["p-r03-s11", "294"], ["p-r04-s11", "301"], ["p-r05-s15", "307"], ["p-r06-s15", "313"]]) {
+    assert.ok(petitionFollowup[id].some(e => e.source.url.includes(`/tayori/${issue}/`)), id);
+  }
+});
