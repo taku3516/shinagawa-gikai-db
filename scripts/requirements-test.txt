@@ -1,0 +1,3 @@
+# 全テストの実行に必要なもの（.github/workflows/check-tests.yml）
+-r requirements-history.txt
+Pillow>=10,<13

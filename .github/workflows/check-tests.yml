@@ -1,0 +1,55 @@
+# PRで全テストと公開ファイルの組み立てを確かめる。
+#
+# 公開時（pages.yml）で初めて失敗すると、マージ済みの変更が公開されないまま止まる。
+# それをPRの段階で止めるためのもの。
+#
+# テストのファイル名はここに列挙しない。scripts/test_*.py と scripts/*.test.mjs は
+# 置くだけで対象になる。pages.yml にテストでない検査を足したときは、
+# publish-build にも同じ行を足すこと。
+name: テストと公開の検査
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: リポジトリを取得
+        uses: actions/checkout@v6
+      - name: Pythonを用意
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: テストに必要なものを入れる
+        run: pip install -r scripts/requirements-test.txt
+      - name: Pythonのテストをすべて実行
+        run: python scripts/run_tests.py
+      - name: JavaScriptのテストをすべて実行
+        # Pythonが失敗しても結果を一度で見られるようにする
+        if: ${{ !cancelled() }}
+        run: node --test scripts/*.test.mjs
+
+  publish-build:
+    # 公開時と同じ素の環境で組み立てる（追加のライブラリは入れない）
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: リポジトリを取得
+        uses: actions/checkout@v6
+      - name: 公開設定を検査
+        run: python3 scripts/check_firebase_sync.py
+      - name: 歴史データを検査
+        run: python3 scripts/check_rekishi_data.py
+      - name: 公開ファイルを生成
+        # 本物のキーは使わない。形式の検査を通るだけの値をその場で作る
+        # （YAMLに直接書くと、キー混入の検査に引っかかる）
+        run: |
+          FIREBASE_API_KEY="AIza$(printf 'x%.0s' {1..35})" python3 scripts/build_pages.py
+      - name: 新着RSSと収録件数を生成
+        run: node scripts/build_civic_feeds.mjs _site
