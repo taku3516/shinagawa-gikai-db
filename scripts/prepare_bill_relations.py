@@ -25,6 +25,7 @@
 from __future__ import annotations
 
 import argparse
+import bisect
 import json
 import re
 import shutil
@@ -830,8 +831,102 @@ def build_all(use_minutes: bool = True) -> tuple[dict[str, dict], dict[str, dict
     return relations, stats
 
 
-def render(relations: dict[str, dict], generated_at: str) -> str:
-    body = json.dumps({"generatedAt": generated_at, "bills": dict(sorted(relations.items()))},
+# 委員会に付託せず本会議で直ちに採決した議案（人事の同意・推薦、議員提出の決議など）。
+# 「本件につきましては（会議規則の規定により、委員会付託を省略し、）直ちに採決いたします」の形に限る。
+# 「日程第2および第3の2件につきましては」のように対象を絞った発言は、同じ見出しの他の議案が付託されるので採らない
+AGENDA_RE = re.compile(r"議題に供します|議題といたします|議題とします")
+AGENDA_HEADING_END_RE = re.compile(r"本件|説明|〔|初め|まず")
+AGENDA_BILL_RE = re.compile(r"(議員提出)?第(\d{1,3})号議案")
+IMMEDIATE_RE = re.compile(
+    r"本(?:件|案)(?:につきまして|について)?は[、,]?(?:[^。]{0,40}?規定により[、,]?)?"
+    r"(?:委員会(?:の)?付託を省略し[、,]?)?直ちに採決(?:いたします|することに)")
+IMMEDIATE_DECIDED_RE = re.compile(r"直ちに採決することに決定")
+COMMITTEE_REFERRED_RE = re.compile(r"に付託(?:いた|し)|付託表")
+# 見出しの議案を1件ずつ説明・採決する議事は、「本件」がどれを指すか決められないので採らない
+ONE_BY_ONE_RE = re.compile(r"日程第\d+(?:について)[、,]?(?:提案理由の)?説明")
+
+
+def immediate_decisions(voices: list[dict]) -> dict[BILL_KEY, int]:
+    """本会議1日ぶんの発言から、直ちに採決した議案の番号と、その旨を諮った発言番号を読む。"""
+    texts = [js_normalize(voice.get("text") or "") for voice in voices]
+    full = "".join(texts)
+    starts: list[int] = []
+    position = 0
+    for text in texts:
+        starts.append(position)
+        position += len(text)
+    agendas = [match.start() for match in AGENDA_RE.finditer(full)]
+    found: dict[BILL_KEY, int] = {}
+    for begin, end in zip(agendas, agendas[1:] + [len(full)]):
+        segment = full[begin:end]
+        asked = IMMEDIATE_RE.search(segment)
+        if (not asked or not IMMEDIATE_DECIDED_RE.search(segment, asked.start())
+                or COMMITTEE_REFERRED_RE.search(segment)):
+            continue
+        heading_end = AGENDA_HEADING_END_RE.search(segment)
+        heading = segment[:heading_end.start()] if heading_end else segment
+        keys = [("議員提出" if match.group(1) else "区長提出", int(match.group(2)))
+                for match in AGENDA_BILL_RE.finditer(heading)]
+        if len(keys) > 1 and ONE_BY_ONE_RE.search(segment):
+            continue
+        voice = voices[bisect.bisect_right(starts, begin + asked.start()) - 1]
+        for key in keys:
+            found[key] = voice["i"]
+    return found
+
+
+def immediate_relations(bills: list[dict], days: list[dict], committees: dict[str, dict],
+                        recovered: Optional[dict[str, BILL_KEY]] = None) -> dict[str, dict]:
+    """直ちに採決した議案を、議案ID → 本会議の日と発言番号 にする。
+    付託された委員会審査がある議案は除く（議会運営委員会の協議は付託ではないので残す）。"""
+    by_meeting: dict[str, dict[BILL_KEY, dict]] = {}
+    for day in days:
+        for key, voice_index in immediate_decisions(day["voices"]).items():
+            by_meeting.setdefault(day["meetingId"], {})[key] = {
+                "dayId": day["id"], "date": day["date"], "voiceIndex": voice_index}
+    result: dict[str, dict] = {}
+    for bill in bills:
+        identifier = bill_id(bill)
+        reviewed = committees.get(identifier, {}).get("committees", [])
+        if any(row["committee"] != UNEI_COMMITTEE for row in reviewed):
+            continue
+        key = bill_key(bill) or (recovered or {}).get(identifier)
+        entry = by_meeting.get(bill.get("meetingId"), {}).get(key)
+        if entry:
+            result[identifier] = entry
+    return result
+
+
+def load_plenary_days(year_id: str) -> list[dict]:
+    """1年分の本会議の会議録を、目次の情報に発言を足した形で読む。"""
+    index_path = DATA / f"{year_id}-plenary-minutes.js"
+    if not index_path.exists():
+        return []
+    days = []
+    for day in pp.read_json_value(index_path.read_text(encoding="utf-8"), "year.plenaryMinutes =") or []:
+        path = DATA / "minutes" / year_id / f"{day['id']}.js"
+        if not path.exists():
+            continue
+        doc = pp.read_json_value(path.read_text(encoding="utf-8"), "registerMinutes(")
+        if doc is None:
+            raise SystemExit(f"{path.relative_to(ROOT)} から会議録を読み取れませんでした")
+        days.append({**day, "voices": doc.get("voices") or []})
+    return days
+
+
+def build_immediate(relations: dict[str, dict]) -> dict[str, dict]:
+    """全年の「直ちに採決した議案」を作る。"""
+    result: dict[str, dict] = {}
+    for meta in pp.load_site()["years"]:
+        bills = load_bills(meta)
+        recovered = recover_bill_keys(bills, load_plenary_bill_titles(meta["id"]))
+        result.update(immediate_relations(bills, load_plenary_days(meta["id"]), relations, recovered))
+    return result
+
+
+def render(relations: dict[str, dict], generated_at: str, immediate: Optional[dict[str, dict]] = None) -> str:
+    body = json.dumps({"generatedAt": generated_at, "bills": dict(sorted(relations.items())),
+                       "immediate": dict(sorted((immediate or {}).items()))},
                       ensure_ascii=False, separators=(",", ":"))
     return (
         "// 品川区議会DB データファイル（議案ID → 関連する委員会の議題・請願）\n"
@@ -841,6 +936,7 @@ def render(relations: dict[str, dict], generated_at: str) -> str:
         "// 議題名に番号が残らない会議は、委員長が番号と件名を告げて議題に供した・採決した発言（会議録全文）から結ぶ。\n"
         "// 議員提出議案は、議会運営委員会の委員長が件名を挙げて決めた発言（会議録全文）から結ぶ（付託された審査ではなく、扱い・案文の協議）。\n"
         "// 導入の発言も拾えない会議は、議事の見出し「(8) 第91号議案 件名」（会議録全文）から結ぶ。\n"
+        "// immediate は、委員会に付託せず本会議で直ちに採決した議案（本会議の会議録の発言があるものだけ）。\n"
         f"window.SHINAGAWA_BILL_RELATIONS = {body};\n"
     )
 
@@ -864,13 +960,17 @@ def main() -> int:
               f"請願あり{row['withPetitions']}件 委員会{row['sessions']}回")
     print(f"合計: 関連 {len(relations)}件 / 関連請願あり {sum(1 for e in relations.values() if e.get('petitions'))}件")
 
+    immediate = build_immediate(relations)
+    print(f"委員会に付託せず直ちに採決: {len(immediate)}件")
+
     # 日付は内容が変わらない限り据え置く（再生成のたびに差分が出ないように）
     generated_at = date.today().isoformat()
     if OUT_PATH.exists():
         current = read_generated()
-        if current.get("bills") == dict(sorted(relations.items())):
+        if (current.get("bills") == dict(sorted(relations.items()))
+                and current.get("immediate") == dict(sorted(immediate.items()))):
             generated_at = current.get("generatedAt", generated_at)
-    content = render(relations, generated_at)
+    content = render(relations, generated_at, immediate)
     if args.check:
         if not OUT_PATH.exists() or OUT_PATH.read_text(encoding="utf-8") != content:
             print("data/bill-relations.js が元データと食い違っています。再生成してください", file=sys.stderr)

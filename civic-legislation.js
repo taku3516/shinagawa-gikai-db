@@ -104,6 +104,18 @@
     }));
   }
 
+  /** 委員会に付託せず直ちに採決した議案の、本会議の会議録の発言へのリンク。
+   * @param {object} bill @returns {Array<{label: string, url: string, locator: string}>} */
+  function immediateDecision(bill) {
+    const row = window.SHINAGAWA_BILL_RELATIONS?.immediate?.[bill.id];
+    if (!row) return [];
+    return [{
+      label: `本会議 ${row.date}の採決（会議録）`,
+      url: `kaigiroku.html#plenary-${row.dayId}-v${String(row.voiceIndex).padStart(4, "0")}`,
+      locator: "委員会に付託せず直ちに採決すると諮った発言"
+    }];
+  }
+
   /** この議案と同じ議題で審査された請願・陳情。根拠のあるものだけを出し、無ければ欄ごと出さない。
    * @param {object} bill @returns {string} */
   function relatedPetitions(bill) {
@@ -123,10 +135,11 @@
         .map(item => showLabel ? `${item.date} ${item.label}` : item.date)
         .join("／");
     };
+    const [immediate] = immediateDecision(bill);
     const steps = [
       ["提出", bill.proposer], ["上程", confirmedStage("上程") || bill.introducedOn],
-      ["委員会付託", confirmedStage("委員会付託", true) || configured.referral || bill.referral],
-      ["審査", confirmedStage("審査", true) || configured.committeeResult || bill.committeeResult],
+      ["委員会付託", confirmedStage("委員会付託", true) || configured.referral || bill.referral || (immediate && "本会議で直ちに採決")],
+      ["審査", confirmedStage("審査", true) || configured.committeeResult || bill.committeeResult || (immediate && "上程後の委員会審査なし")],
       ["表決", confirmedStage("表決") || bill.voteDate], ["結果", bill.result]
     ];
     const proof = bill.links || [];
@@ -163,7 +176,7 @@
       </section>
       <h3>案件別の時系列</h3>
       ${list(timeline.map(item => `${esc(item.date)} ${esc(item.planned ? "予定" : "実績")} ${link(item.label, item.url)}`), "案件別の日付は未収録")}
-      <h3>関連資料</h3>${sources([...(configured.related || []), ...relatedCommittees(bill)])}
+      <h3>関連資料</h3>${sources([...(configured.related || []), ...immediateDecision(bill), ...relatedCommittees(bill)])}
       ${relatedPetitions(bill)}
       <details><summary>同じ会議の議案（${sameSession.length}件）</summary>${list(sameSession.map(item => link(item.title, civic.billUrl(item))))}</details>
       <h3>公式資料・出典</h3>${sources([...proof, ...data.reviewedSources?.[bill.id] || []])}
