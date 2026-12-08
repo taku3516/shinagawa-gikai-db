@@ -407,7 +407,21 @@
 
     /* ---------- 個別表示 ---------- */
 
+    // 付託委員会の表示名。公式ページは略称なので、台帳に正式名があればそれを使う
+    function referredCommittee(official) {
+      return official.committeeName || `${official.committee}委員会`;
+    }
+
+    function examinedCommittees(item) {
+      if (item.committeeNames.length) return item.committeeNames.join("・");
+      return item.status === "参考送付" ? "なし（参考送付）" : "収録データからは特定できていません";
+    }
+
     function historyHtml(item) {
+      if (!item.history.length && item.status === "参考送付") {
+        return `<p class="petition__meta">この案件は参考送付のため、定例会での審査と議決はありません。
+          公式の請願・陳情ページから収録しています。</p>`;
+      }
       if (!item.history.length) {
         return `<p class="petition__meta">この案件は公式の請願・陳情ページから収録しています。
           この案件の定例会ごとの審査経過は未収録です。
@@ -430,6 +444,12 @@
     }
 
     function committeesHtml(item) {
+      if (!item.committees.length && item.status === "参考送付") {
+        // 参考送付は委員会に付託せず写しを配る扱い。会議録を探しても審査は無い
+        const note = (item.official || {}).note;
+        return `<p class="petition__meta">この案件は委員会に付託せず、参考送付（写しを配る扱い）としたものです。
+          委員会での審査はありません。${note ? `（公式ページの備考：${esc(note)}）` : ""}</p>`;
+      }
       if (!item.committees.length) {
         return `<p class="petition__meta">この案件を議題名で参照している委員会の会議録は、収録データの中にありません。
           委員会での審査状況は、公式の会議録検索システムでご確認ください。</p>`;
@@ -489,7 +509,7 @@
             <dt>種別</dt><dd>${esc(item.kind)}</dd>
             <dt>受理年</dt><dd>${esc(item.acceptedYear || "公式ページの掲載から確定できていません")}</dd>
             ${official.receivedDate ? `<dt>受理年月日</dt><dd>${esc(official.receivedDate)}</dd>` : ""}
-            ${official.committee ? `<dt>付託委員会</dt><dd>${esc(official.committee)}委員会</dd>` : ""}
+            ${official.committee ? `<dt>付託委員会</dt><dd>${esc(referredCommittee(official))}</dd>` : ""}
             ${official.referredDate ? `<dt>付託年月日</dt><dd>${esc(official.referredDate)}</dd>` : ""}
             ${official.committeeResult
               ? `<dt>委員会審査</dt><dd>${esc(official.committeeResult)}${official.committeeVoteDate ? `（${esc(official.committeeVoteDate)}採決）` : ""}</dd>`
@@ -502,7 +522,7 @@
               ? `<dt>${archiveNeeded ? "資料を確認した定例会" : "付託された定例会"}</dt><dd>${esc(meetingNames.join(" → "))}</dd>
                  <dt>最新の議決結果</dt><dd>${esc(itemResultLabel(item))}（${esc(item.latestResultSourceLabel || item.latestMeetingLabel)}）</dd>`
               : ""}
-            <dt>審査した委員会</dt><dd>${esc(item.committeeNames.join("・") || "収録データからは特定できていません")}</dd>
+            <dt>審査した委員会</dt><dd>${esc(examinedCommittees(item))}</dd>
           </dl>
           ${item.notes.length ? `<div class="note-box">${item.notes.map(esc).join("<br />")}</div>` : ""}
 

@@ -666,15 +666,22 @@ def build_committee_names(references: list[dict]) -> dict[str, str]:
     return mapping
 
 
-def committee_name(value: str, known: dict[str, str] | None = None) -> str:
-    """公式ページの表記（例:「文教」）を委員会名（例:「文教委員会」）にそろえる。"""
+def committee_name(value: str, known: dict[str, str] | None = None,
+                   others: dict[str, str] | None = None) -> str:
+    """公式ページの表記（例:「文教」）を委員会名（例:「文教委員会」）にそろえる。
+
+    known（議題名に受理番号がある委員会）で1つに決まらないときだけ、others（収録した全委員会）を見る。
+    先に全委員会を見ると「行革」のように候補が増えて、決まっていた名前が決まらなくなる。
+    """
     value = (value or "").strip()
     if not value:
         return ""
-    if known:
-        if value in known:
-            return known[value]
-        matches = [name for name in known if is_subsequence(value, name)]
+    for table in (known, others):
+        if not table:
+            continue
+        if value in table:
+            return table[value]
+        matches = [name for name in table if is_subsequence(value, name)]
         if len(matches) == 1:
             return matches[0]
     return value if value.endswith("委員会") else f"{value}委員会"
@@ -706,7 +713,7 @@ def committee_row(c: dict) -> dict:
 
 
 def build_items(records: list[dict], references: list[dict], official: list[dict], minutes_lookup=None,
-                official_lookup=None) -> list[dict]:
+                official_lookup=None, all_committees: dict[str, str] | None = None) -> list[dict]:
     """受理番号で名寄せし、審査経過・委員会審査・公式ページの情報を持つ一覧にする。"""
     references_by_key: dict[str, list[dict]] = {}
     for reference in references:
@@ -793,6 +800,11 @@ def build_items(records: list[dict], references: list[dict], official: list[dict
         official_item = official_index.get(item.get("key", ""))
         if official_item:
             item["official"] = official_block(official_item)
+            abbreviation = item["official"].get("committee", "")
+            full_name = committee_name(abbreviation, known_committees, all_committees)
+            if full_name != committee_name(abbreviation, known_committees):
+                # 略称に「委員会」を付けても正しい名前にならないときだけ、画面用の正式名を持つ
+                item["official"]["committeeName"] = full_name
             if not item["title"]:
                 item["title"] = official_item.get("title", "")
         if not item["history"]:
@@ -806,7 +818,7 @@ def build_items(records: list[dict], references: list[dict], official: list[dict
             item["status"] = result_status(item["latestResult"], official_data.get("reference", False))
             item["meetingCount"] = 0
             item["yearIds"] = []
-            referred = committee_name(official_data.get("committee", ""), known_committees)
+            referred = committee_name(official_data.get("committee", ""), known_committees, all_committees)
             item["committeeNames"] = [referred] if referred else []
             if official_lookup is not None:
                 item["committees"] = [committee_row(c) for c in official_lookup(item, referred)]
@@ -862,7 +874,7 @@ def build_items(records: list[dict], references: list[dict], official: list[dict
         item["committees"] = [committee_row(c) for c in committees]
         # 委員会名は、会議録で質疑が見つかった委員会と、公式ページの付託先を合わせる
         names = {c["committee"] for c in committees if c.get("committee")}
-        referred = committee_name(item.get("official", {}).get("committee", ""), known_committees)
+        referred = committee_name(item.get("official", {}).get("committee", ""), known_committees, all_committees)
         if referred:
             names.add(referred)
         item["committeeNames"] = sorted(names)
@@ -1026,7 +1038,9 @@ def main() -> None:
         minutes_lookup=lambda item: minutes_references(item, sessions_of, load_chair_voices, years_after_referral),
         official_lookup=lambda item, referred: official_date_references(
             item, referred, lambda iso: sessions_by_date.get(iso, []), load_chair_voices,
-            lambda session: year_by_session[session["id"]]))
+            lambda session: year_by_session[session["id"]]),
+        all_committees={session["committee"]: session["committee"]
+                        for sessions in sessions_by_date.values() for session in sessions if session.get("committee")})
 
     result_counts: "OrderedDict[str, int]" = OrderedDict()
     for item in items:
