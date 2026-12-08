@@ -28,6 +28,20 @@
   }
 
   /**
+   * 会議の指定がないときに見せる会議。今日までに始まった会期のうち、いちばん新しいもの
+   * （会期中ならその会期になる）。その年の会議に当てはまる会期が無ければ null。
+   * @param {Array<{id: string}>} meetings @param {Array<{id: string, start: string}>} sessions @param {string} date
+   * @returns {string|null}
+   */
+  function defaultMeetingId(meetings, sessions, date) {
+    const ids = new Set(meetings.map(item => item.id));
+    const started = sessions
+      .filter(item => ids.has(item.id) && item.start <= date)
+      .sort((a, b) => a.start.localeCompare(b.start));
+    return started.at(-1)?.id ?? null;
+  }
+
+  /**
    * 会期の日程を、済んだ・今日・これからに分ける（日付だけで決まる）。
    * @param {{events: Array<string[]>}} session @param {string} date
    * @returns {{past: string[][], today: string[][], upcoming: string[][]}}
@@ -117,5 +131,5 @@
     return rows;
   }
 
-  window.SHINAGAWA_COUNCIL = { pickSession, splitEvents, renderSession, plenaryEvents };
+  window.SHINAGAWA_COUNCIL = { pickSession, defaultMeetingId, splitEvents, renderSession, plenaryEvents };
 })();

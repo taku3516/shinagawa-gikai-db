@@ -261,6 +261,8 @@ def meeting_id_for(iso_date: str, committee: str) -> str:
         return "r08-m0708"
     if month == 11:
         return "r08-m11"
+    if month == 12:
+        return "r08-4t"
     return "r08-3t"
 
 
@@ -1093,10 +1095,29 @@ def meeting_shells_for(sessions: list[dict]) -> list[dict]:
     return shells
 
 
+APPEND_MERGE_JS = """  year.meetings = (year.meetings || []).concat(committeeMeetings.filter((meeting) => !knownMeetingIds.has(meeting.id)));
+"""
+CHRONOLOGICAL_MERGE_JS = """  // 令和8年の会議は開催月の順に並んでいるので、末尾に足さず、開催月の位置に差し込む
+  const startMonth = (meeting) => Number.parseInt(meeting.monthLabel, 10);
+  const meetings = (year.meetings || []).slice();
+  committeeMeetings.filter((meeting) => !knownMeetingIds.has(meeting.id)).forEach((meeting) => {
+    const next = meetings.findIndex((other) => startMonth(other) > startMonth(meeting));
+    meetings.splice(next < 0 ? meetings.length : next, 0, meeting);
+  });
+  year.meetings = meetings;
+"""
+
+
 def js_payload(pending: list[dict], part_files: list[str], meeting_shells: list[dict]) -> str:
     pending_json = json.dumps(pending, ensure_ascii=False, separators=(",", ":"))
     parts_json = json.dumps(part_files, ensure_ascii=False, separators=(",", ":"))
     meetings_json = json.dumps(meeting_shells, ensure_ascii=False, separators=(",", ":"))
+    # 令和8年だけは年データの会議が開催月の順なので、月の位置へ差し込む。
+    # 令和7年以前は「定例会・臨時会のあとに委員会」の並びのまま、末尾に足す。
+    if YEAR == 2026:
+        merge_js = CHRONOLOGICAL_MERGE_JS
+    else:
+        merge_js = APPEND_MERGE_JS
     return f'''/* {YEAR_LABEL}の全委員会 質問・答弁要約データ。scripts/prepare_committees.py で生成。 */
 (() => {{
   "use strict";
@@ -1108,8 +1129,7 @@ def js_payload(pending: list[dict], part_files: list[str], meeting_shells: list[
   year.committeeDataParts = {parts_json};
   const committeeMeetings = {meetings_json};
   const knownMeetingIds = new Set((year.meetings || []).map((meeting) => meeting.id));
-  year.meetings = (year.meetings || []).concat(committeeMeetings.filter((meeting) => !knownMeetingIds.has(meeting.id)));
-}})();
+{merge_js}}})();
 '''
 
 
