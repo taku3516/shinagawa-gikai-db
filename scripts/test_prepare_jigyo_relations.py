@@ -2,7 +2,11 @@
 
 from __future__ import annotations
 
+import json
+import tempfile
 import unittest
+from pathlib import Path
+from unittest import mock
 from dataclasses import dataclass
 
 from scripts import prepare_jigyo_relations as rel
@@ -221,6 +225,18 @@ class MergeTest(unittest.TestCase):
         rel.merge_hits(into, {"名前": [a]})
         rel.merge_hits(into, {"名前": [b, a]})
         self.assertEqual(into["名前"], [b, a])
+
+
+class StraddlingDayTest(unittest.TestCase):
+    def test_other_year_day_is_not_counted_twice(self) -> None:
+        days = [{"id": "r05-20230112-honkaigi"}, {"id": "r04-20221220-honkaigi"}]
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "r04-plenary-minutes.js").write_text(
+                "year.plenaryMinutes = " + json.dumps(days) + ";\n", encoding="utf-8")
+            with mock.patch.object(rel, "DATA", root):
+                got = rel.load_plenary_days("r04")
+        self.assertEqual([day["id"] for day in got], ["r04-20221220-honkaigi"])
 
 
 if __name__ == "__main__":

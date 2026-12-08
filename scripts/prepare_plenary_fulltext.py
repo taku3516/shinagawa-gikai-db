@@ -118,12 +118,35 @@ def session_id_for(year: str, iso_date: str) -> str:
     return f"{year}-{iso_date.replace('-', '')}-honkaigi"
 
 
+TITLE_ERA = re.compile(r"(令和|平成)\s*([0-9０-９]+|元)年")
+ERA_BASE = {"令和": 2018, "平成": 1988}
+
+
+def title_year_id(year: str, title: str) -> str:
+    """会議録の表題の年を年IDにする。表題に年が無ければ year。
+
+    定例会が年をまたぐと、開催した暦年と会議の年が違う（2023年1月の令和4年第4回定例会）。
+    平成31年と令和元年は同じ2019年なので、西暦に直してから年IDにする。
+    """
+    match = TITLE_ERA.search(title)
+    if not match:
+        return year
+    number = match.group(2).translate(ZENKAKU_DIGITS)
+    return year_id(str(ERA_BASE[match.group(1)] + (1 if number == "元" else int(number))))
+
+
+def next_year_id(year: str) -> str:
+    """次の年の年ID（h30 → r01）。"""
+    base = ERA_BASE["令和" if year.startswith("r") else "平成"]
+    return year_id(str(base + int(year[1:]) + 1))
+
+
 def meeting_id_for(year: str, title: str) -> str:
     """会議録の表題から、年データの会議ID（r06-1t）を導く。"""
     match = MEETING_TITLE.search(title)
     if not match:
         return ""
-    return f"{year}-{to_number(match.group(1))}{MEETING_SUFFIX[match.group(2)]}"
+    return f"{title_year_id(year, title)}-{to_number(match.group(1))}{MEETING_SUFFIX[match.group(2)]}"
 
 
 def day_label_of(title: str) -> str:
@@ -277,6 +300,22 @@ def overlay_source(year: str, sessions: list[dict], starts: dict[str, dict]) -> 
     )
 
 
+def carried_over_days(year: str) -> list[dict]:
+    """次の年の目次にある、この年の会議の日（年をまたいで開かれた日）を返す。
+
+    全文ファイルと日のIDは開催した暦年のまま動かさず、目次の見出しだけを両方の年に載せる。
+    """
+    path = DATA / f"{next_year_id(year)}-plenary-minutes.js"
+    if not path.exists():
+        return []
+    text = path.read_text(encoding="utf-8")
+    marker = "year.plenaryMinutes = "
+    if marker not in text:
+        raise SystemExit(f"{path.name} から目次を読み取れませんでした")
+    days, _ = json.JSONDecoder().raw_decode(text[text.index(marker) + len(marker):].lstrip())
+    return [day for day in days if str(day.get("meetingId", "")).startswith(f"{year}-")]
+
+
 def write_overlay(year: str, sessions: list[dict], starts: dict[str, dict]) -> bool:
     """目次を書く。中身が変わらないときは書かない。"""
     path = DATA / f"{year}-plenary-minutes.js"
@@ -409,7 +448,9 @@ def main() -> int:
         if removed:
             print(f"一覧から消えた全文を削除: {len(removed)}件 {'、'.join(removed)}")
 
-    changed = write_overlay(year, sessions, starts)
+    # 次の年に開かれたこの年の会議の日は、次の年を先に作ってあれば目次に載る
+    listed = sorted(sessions + carried_over_days(year), key=lambda item: item["dateIso"])
+    changed = write_overlay(year, listed, starts)
     if enable_in_site(year):
         print(f"data/site.js の {year} に plenaryMinutes を立てました")
     characters = sum(item["characters"] for item in sessions)

@@ -156,6 +156,32 @@ def test_overlay_round_trip() -> None:
             pp.DATA = original
 
 
+def test_year_straddling_meeting() -> None:
+    """年をまたいで開かれた日は、表題の年の会議に分け、その年の目次にも載せる。"""
+    title = "令和４年_第４回定例会（第４日目）　本文"
+    got = pp.meeting_id_for("r05", title)
+    ok("会議IDの年は開催日ではなく表題から決める", got == "r04-4t", got)
+    got = pp.meeting_id_for("r01", "平成31年_第１回定例会（第１日目）　本文")
+    ok("平成31年の表題は令和元年の年データに入る", got == "r01-1t", got)
+    got = pp.meeting_id_for("r01", "令和元年_第２回定例会（第１日目）　本文")
+    ok("令和元年の表題を読める", got == "r01-2t", got)
+    ok("次の年のIDを引ける（改元をまたぐ）",
+       (pp.next_year_id("r04"), pp.next_year_id("h30"), pp.next_year_id("r01")) == ("r05", "r01", "r02"))
+
+    carried = {"id": "r05-20230112-honkaigi", "meetingId": "r04-4t", "dateIso": "2023-01-12"}
+    own = {"id": "r05-20230221-honkaigi", "meetingId": "r05-1t", "dateIso": "2023-02-21"}
+    with tempfile.TemporaryDirectory() as tmp:
+        original = pp.DATA
+        try:
+            pp.DATA = Path(tmp)
+            ok("次の年の目次が無ければ何も足さない", pp.carried_over_days("r04") == [])
+            pp.write_overlay("r05", [carried, own], {})
+            got = pp.carried_over_days("r04")
+            ok("次の年の目次から、この年の会議の日だけを引く", got == [carried], str(got))
+        finally:
+            pp.DATA = original
+
+
 SITE_FIXTURE = """// 品川区議会DB データファイル（自動生成の書式）
 window.SHINAGAWA_DB = window.SHINAGAWA_DB || { site: null, years: {} };
 window.SHINAGAWA_DB.site = {
