@@ -1010,6 +1010,63 @@ class DesignationRecoveryTest(unittest.TestCase):
         self.assertEqual(relations.designation_keys([self.bill("a", self.summary("品川区立どこか"))]), {})
 
 
+class ImmediateDecisionTest(unittest.TestCase):
+    """委員会に付託せず直ちに採決した議案を本会議の会議録から読む。"""
+
+    ASK = "お諮りいたします。本件につきましては直ちに採決いたしますが、ご異議ありませんか。"
+    DONE = "ご異議なしと認めます。よって、直ちに採決することに決定いたしました。"
+
+    def voices(self, *texts: str) -> list[dict]:
+        return [{"i": index, "text": text} for index, text in enumerate(texts, 1)]
+
+    def agenda(self, *numbers: int) -> str:
+        items = "".join(f"日程第{n}\n第{n + 60}号議案\n人権擁護委員の推薦につき意見を求めることについて\n" for n in numbers)
+        return f"次に、一括議題に供します。\n────\n{items}────\n本件について説明願います。"
+
+    def test_reads_every_bill_in_the_agenda_with_the_deciding_voice(self) -> None:
+        voices = self.voices(self.agenda(3, 4), "説明を終わります。", self.ASK, self.DONE)
+        self.assertEqual(relations.immediate_decisions(voices), {("区長提出", 63): 3, ("区長提出", 64): 3})
+
+    def test_reads_the_form_with_the_rule_and_omitted_referral(self) -> None:
+        ask = "本件につきましては、品川区議会会議規則第37条第3項の規定により、委員会付託を省略し、直ちに採決いたしますが、ご異議ありませんか。"
+        voices = self.voices(self.agenda(3), ask, self.DONE)
+        self.assertEqual(relations.immediate_decisions(voices), {("区長提出", 63): 2})
+
+    def test_ignores_a_decision_limited_to_some_agenda_items(self) -> None:
+        ask = "日程第3および日程第4の2件につきましては、委員会付託を省略し、直ちに採決することに賛成の方はご起立願います。"
+        voices = self.voices(self.agenda(3, 4, 5), ask, self.DONE)
+        self.assertEqual(relations.immediate_decisions(voices), {})
+
+    def test_ignores_bill_numbers_mentioned_only_in_the_explanation(self) -> None:
+        explanation = "ただいま議題に供されました本決議は、第77号議案の請負契約に対するものです。"
+        voices = self.voices(self.agenda(3), explanation, self.ASK, self.DONE)
+        self.assertEqual(relations.immediate_decisions(voices), {("区長提出", 63): 3})
+
+    def test_ignores_an_agenda_that_was_referred_to_a_committee(self) -> None:
+        voices = self.voices(self.agenda(3), "本件は総務委員会に付託いたします。",
+                             self.agenda(4), self.ASK, self.DONE)
+        self.assertEqual(relations.immediate_decisions(voices), {("区長提出", 64): 4})
+
+    def test_requires_the_decision_to_be_confirmed(self) -> None:
+        voices = self.voices(self.agenda(3), self.ASK, "異議がありますので起立により採決いたします。")
+        self.assertEqual(relations.immediate_decisions(voices), {})
+
+    def test_ignores_items_explained_one_by_one(self) -> None:
+        voices = self.voices(self.agenda(3, 4), "初めに、日程第3について説明願います。", self.ASK, self.DONE)
+        self.assertEqual(relations.immediate_decisions(voices), {})
+
+    def test_skips_bills_that_already_have_a_committee_review(self) -> None:
+        bill = {"meetingId": "r07-1t", "number": "第63号議案", "proposer": "区長提出", "title": "甲"}
+        other = {"meetingId": "r07-1t", "number": "第64号議案", "proposer": "区長提出", "title": "乙"}
+        days = [{"id": "r07-day", "meetingId": "r07-1t", "dateIso": "2025-03-26", "date": "2025年3月26日",
+                 "voices": self.voices(self.agenda(3, 4), self.ASK, self.DONE)}]
+        committees = {relations.bill_id(bill): {"committees": [{"committee": "総務委員会"}]},
+                      relations.bill_id(other): {"committees": [{"committee": "議会運営委員会"}]}}
+        found = relations.immediate_relations([bill, other], days, committees)
+        self.assertEqual(found, {relations.bill_id(other): {
+            "dayId": "r07-day", "date": "2025年3月26日", "voiceIndex": 2}})
+
+
 class RecoveredRelationsTest(unittest.TestCase):
     BILLS = [{"meetingId": "h20-1t", "number": "", "title": "品川区公告式条例の一部を改正する条例", "proposer": "区長提出"}]
     SESSIONS = [{
