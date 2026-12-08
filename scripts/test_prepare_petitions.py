@@ -319,10 +319,15 @@ class MinutesRestRulesTest(unittest.TestCase):
         rows = self.run_for(texts)
         self.assertEqual([(r["basis"], r["voiceIndex"]) for r in rows], [(petitions.BASIS_MINUTES_GROUP, 2)])
 
-    def test_一括でも同一の内容と言わなければ結ばない(self) -> None:
-        texts = ["議案審査を終了します。" + self.GROUP_HEAD.format(t=self.TITLE),
-                 "(1)、(3)を関連するものとして一括して議題に供します。"]
-        self.assertEqual(self.run_for(texts), [])
+    def test_一括でも同一の内容と言わなければ一括の規則では結ばない(self) -> None:
+        head_voice = "議案審査を終了します。" + self.GROUP_HEAD.format(t=self.TITLE)
+        texts = [head_voice, "(1)、(3)を関連するものとして一括して議題に供します。"]
+        voices = [(index + 1, "委員長", text) for index, text in enumerate(texts)]
+        head = petitions.title_key(self.TITLE)[:petitions.MINUTES_TITLE_HEAD]
+        self.assertIsNone(petitions.minutes_group_voice_index(self.ITEM, head, None, voices))
+        # 見出しの項番(1)が名指しされていれば、見出しの規則で結ぶ。項番に含まれなければ結ばない
+        self.assertEqual([r["basis"] for r in self.run_for(texts)], [petitions.BASIS_MINUTES_HEADING])
+        self.assertEqual(self.run_for([head_voice, "(2)、(3)を関連するものとして一括して議題に供します。"]), [])
 
     def test_一覧に無い番号や別の年の番号は結ばない(self) -> None:
         head = self.GROUP_HEAD.format(t=self.TITLE).replace("平成19年請願第3号", "平成18年請願第3号")
@@ -459,6 +464,84 @@ class CommitteeNameFallbackTest(unittest.TestCase):
     def test_略称に委員会を付ければ正しい名前には画面用の名前を足さない(self) -> None:
         item, = petitions.build_items([], [], self.official("建設"), all_committees=self.ALL)
         self.assertNotIn("committeeName", item["official"])
+
+
+class MinutesHeadingTest(unittest.TestCase):
+    """議事の見出しに番号と件名があり、直後の委員長の発言がその案件を名指しして審査に入る会議。"""
+
+    LINE = "────────────────────"
+    ITEM = {"kind": "陳情", "number": 24, "branch": None, "acceptedYear": "平成13年", "title": "2002年度教育予算編成に関する陳情",
+            "yearIds": ["h13"], "history": [{"meetingId": "h13-4t"}], "status": "審議終了"}
+    HEADING = "報告事項を終了します。" + LINE + "３．請願・陳情審査 (1) 平成１３年度陳情第２４号 二〇〇二年度教育予算編成に関する陳情"
+    INTRO = "請願・陳情審査に移ります。(1)の二〇〇二年度教育予算編成に関する陳情を議題に供します。"
+
+    def run_for(self, heading: str = None, intro: str = None, item: dict = None, committee: str = "文教委員会") -> list[dict]:
+        voices = [(55, "藤田委員長", heading or self.HEADING), (56, "藤田委員長", intro or self.INTRO)]
+        session = {"id": "h13-20011106-9", "committee": committee, "date": "2001年11月6日", "dateIso": "2001-11-06",
+                   "status": "正式会議録", "hasFullText": True}
+        return petitions.minutes_references(item or self.ITEM, lambda year_id: [session], lambda s: voices)
+
+    def test_直後の発言が件名を告げて議題に供せば結ぶ(self) -> None:
+        self.assertEqual([(r["basis"], r["voiceIndex"]) for r in self.run_for()], [(petitions.BASIS_MINUTES_HEADING, 56)])
+
+    def test_見出しの項番で一括議題にした案件も結ぶ(self) -> None:
+        item = {**self.ITEM, "kind": "請願", "number": 1, "acceptedYear": "平成31年", "title": "羽田空港の増便とルート変更計画に関する請願"}
+        heading = (self.LINE + "２ 請願・陳情審査 (1) 平成３０年請願第１７号 区が低空飛行ルート撤回を要請する請願 "
+                   "(5) 平成３１年請願第 １号 羽田空港の増便とル ート変更計画に関する請願")
+        intro = "(1)、(2)、(5)及び(14)の４件を一括議題に供します。"
+        self.assertEqual([r["voiceIndex"] for r in self.run_for(heading, intro, item)], [56])
+        self.assertEqual(self.run_for(heading, "(1)、(2)の２件を一括議題に供します。", item), [])
+
+    def test_枝番をのと読み上げる発言も件名で結ぶ(self) -> None:
+        item = {**self.ITEM, "kind": "請願", "number": 14, "branch": "2", "acceptedYear": "平成17年",
+                "title": "一人一人の子どもたちが大切にされる品川区を求める請願"}
+        heading = self.LINE + "２ 請願・陳情審査 平成１７年請願第１４－２号 一人一人の子どもたちが大切にされる品川区を求める請願"
+        intro = "平成１７年請願第１４の２号、一人一人の子どもたちが大切にされる品川区を求める請願を議題に供します。"
+        self.assertEqual([r["voiceIndex"] for r in self.run_for(heading, intro, item)], [56])
+
+    def test_項番だけの名指しは一括議題でなければ結ばない(self) -> None:
+        self.assertEqual(self.run_for(intro="(1)の説明を求めます。"), [])
+
+    def test_直後の発言が別の案件なら結ばない(self) -> None:
+        self.assertEqual(self.run_for(intro="(2)の学校給食の充実に関する陳情を議題に供します。"), [])
+
+    def test_直後の発言に審査の言葉が無ければ結ばない(self) -> None:
+        self.assertEqual(self.run_for(intro="二〇〇二年度教育予算編成に関する陳情は次回にします。"), [])
+
+    def test_受理年が違う見出しは結ばない(self) -> None:
+        self.assertEqual(self.run_for(heading=self.HEADING.replace("１３年度", "１２年度")), [])
+
+    def test_見出しの番号に別の件名が付いていれば結ばない(self) -> None:
+        self.assertEqual(self.run_for(heading=self.HEADING.replace("二〇〇二年度教育予算編成", "学校給食の充実")), [])
+
+    def test_決算特別委員会は結ばない(self) -> None:
+        self.assertEqual(self.run_for(committee="決算特別委員会"), [])
+
+    def test_他の規則で結べる案件には使わない(self) -> None:
+        sessions = [{"id": f"h13-{day}-9", "committee": "文教委員会", "date": day, "dateIso": day, "status": "正式会議録",
+                     "hasFullText": True} for day in ("2001-11-06", "2001-12-04")]
+        voices = {sessions[0]["id"]: [(55, "藤田委員長", self.HEADING), (56, "藤田委員長", self.INTRO)],
+                  sessions[1]["id"]: [(3, "藤田委員長", "平成１３年陳情第２４号、2002年度教育予算編成に関する陳情を議題に供します。")]}
+        rows = petitions.minutes_references(self.ITEM, lambda year_id: sessions, lambda s: voices[s["id"]])
+        self.assertEqual([r["basis"] for r in rows], [petitions.BASIS_MINUTES_INTRO])
+
+
+class GeneratedMinutesHeadingTest(unittest.TestCase):
+    """台帳に書き出した、見出しから結んだ行が、会議録の実際の発言と合っている。"""
+
+    def test_見出しから結んだ行は会議録で確かめられる(self) -> None:
+        text = (petitions.DATA / "petitions.js").read_text(encoding="utf-8")
+        items = [json.loads(line.strip().rstrip(",")) for line in text.splitlines() if line.startswith('    {"id":"p-')]
+        linked = []
+        for item in items:
+            for row in item["committees"]:
+                if row.get("basis") != petitions.BASIS_MINUTES_HEADING:
+                    continue
+                session = {s["id"]: s for s in petitions.load_committee_sessions(row["yearId"])}[row["sessionId"]]
+                self.assertEqual(petitions.minutes_heading_voice_index(item, item.get("branch"), petitions.load_chair_voices(session)),
+                                 row["voiceIndex"], item["id"])
+                linked.append(item["id"])
+        self.assertEqual(sorted(linked), ["p-h13-c24", "p-h14-s2", "p-h16-s13", "p-h17-s14-2", "p-h31-c4", "p-h31-s1", "p-h31-s4"])
 
 
 class OfficialDateTest(unittest.TestCase):

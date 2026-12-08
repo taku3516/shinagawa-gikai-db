@@ -288,7 +288,10 @@ def collect_committee_references(year_id: str) -> list[dict]:
 BASIS_MINUTES_INTRO = "委員長の導入・採決の発言に番号と件名あり（議題名には番号が残っていない会議）"
 BASIS_MINUTES_NUMBER = "委員長の発言に受理年・種別・番号あり（複数の案件をまとめて進める発言で、件名は読み上げられていない）"
 BASIS_MINUTES_GROUP = "委員長が、同一の内容の請願・陳情をまとめて一括で議題に供した発言（番号と件名は直前の議事の見出しに並ぶ）"
+BASIS_MINUTES_HEADING = "議事の見出しに番号と件名があり、直後の委員長の発言がその案件を名指しして審査に入る"
 MINUTES_TOPIC_TITLE = "請願・陳情の審査（会議録の発言から）"
+MINUTES_KANJI_DIGITS = str.maketrans("〇一二三四五六七八九", "0123456789")  # 台帳の「2002年度」と会議録の「二〇〇二年度」
+MINUTES_LIST_NUMBER_RE = re.compile(r"\((\d{1,2})\)$")  # 見出しの一覧の項番（番号の直前の「(5)」）
 MINUTES_EXCLUDED_COMMITTEES = ("決算特別委員会",)
 MINUTES_REFERENCE_RE = re.compile(r"(?:(平成|令和)(元|\d{1,2})年度?)?(請願|陳情)第(\d{1,3})(?:-(\d{1,2}))?号")
 MINUTES_VERB_RE = re.compile(
@@ -355,14 +358,62 @@ def minutes_references(item: dict, sessions_of, voices_of, years_of=None) -> lis
                 basis, index = BASIS_MINUTES_GROUP, minutes_group_voice_index(item, head, branch, voices)
             if index is None:
                 continue
-            rows.append({
-                "yearId": year_id, "sessionId": session["id"], "committee": session.get("committee", ""),
-                "date": session.get("date", ""), "dateIso": session.get("dateIso", ""), "status": session.get("status", ""),
-                "topicId": "", "topicTitle": MINUTES_TOPIC_TITLE, "exchanges": 0,
-                "voiceIndex": index, "basis": basis,
-            })
+            rows.append(minutes_row(year_id, session, index, basis))
+    if not rows:
+        # どの会議も発言だけでは結べない案件にかぎり、議事の見出しと直後の発言の組から結ぶ
+        for year_id in year_ids:
+            for session in sessions_of(year_id):
+                if not session.get("hasFullText") or session.get("committee") in MINUTES_EXCLUDED_COMMITTEES:
+                    continue
+                index = minutes_heading_voice_index(item, branch, voices_of(session))
+                if index is not None:
+                    rows.append(minutes_row(year_id, session, index, BASIS_MINUTES_HEADING))
     rows.sort(key=lambda row: (row["dateIso"], row["sessionId"]))
     return rows
+
+
+def minutes_row(year_id: str, session: dict, index: int, basis: str) -> dict:
+    """会議録の発言から結んだ委員会審査の行。"""
+    return {
+        "yearId": year_id, "sessionId": session["id"], "committee": session.get("committee", ""),
+        "date": session.get("date", ""), "dateIso": session.get("dateIso", ""), "status": session.get("status", ""),
+        "topicId": "", "topicTitle": MINUTES_TOPIC_TITLE, "exchanges": 0,
+        "voiceIndex": index, "basis": basis,
+    }
+
+
+def minutes_heading_voice_index(item: dict, branch, voices: list[tuple[int, str, str]]):
+    """委員長の発言の区切り線より後ろ（次の議事の見出し）に受理年つきの番号と件名があり、
+    直後の委員長の発言が、件名でその案件を名指しするか、見出しの項番を挙げて一括議題にして審査に入るとき、
+    直後の発言番号を返す。無ければ None。"""
+    def plain(value: object) -> str:
+        return nfkc(value).translate(MINUTES_KANJI_DIGITS)
+
+    head = title_key(plain(item.get("title")))[:MINUTES_TITLE_HEAD]
+    if len(head) < MINUTES_MIN_TITLE_HEAD:
+        return None
+    chair = [voice for voice in voices if "委員長" in voice[1]]
+    for (_, _, text), (next_index, _, next_text) in zip(chair, chair[1:]):
+        body = nfkc(text)  # 番号を読むので、漢数字は件名の照合のときだけそろえる
+        divider = MINUTES_DIVIDER_RE.search(body)
+        if not divider:
+            continue
+        heading = body[divider.end():]
+        for match in MINUTES_REFERENCE_RE.finditer(heading):
+            era, year_text, kind, number, match_branch = match.groups()
+            if (not era or kind != item["kind"] or int(number) != item["number"]
+                    or (match_branch or None) != (branch or None)
+                    or era_label(era, 1 if year_text == "元" else int(year_text)) != item.get("acceptedYear")):
+                continue
+            if not title_key(plain(heading[match.end():])).startswith(head):
+                continue
+            intro = MINUTES_DIVIDER_RE.split(nfkc(next_text))[0]
+            listed = MINUTES_LIST_NUMBER_RE.search(heading[:match.start()])
+            named = head in title_key(plain(intro)) or bool(
+                listed and listed.group(0) in intro and MINUTES_GROUP_RE.search(intro))
+            if named and MINUTES_VERB_RE.search(intro):
+                return next_index
+    return None
 
 
 def minutes_voice_index(item: dict, head: str, branch, voices: list[tuple[int, str, str]]):
