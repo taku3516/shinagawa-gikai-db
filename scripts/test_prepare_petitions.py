@@ -544,6 +544,22 @@ class GeneratedMinutesHeadingTest(unittest.TestCase):
         self.assertEqual(sorted(linked), ["p-h13-c24", "p-h14-s2", "p-h16-s13", "p-h17-s14-2", "p-h31-c4", "p-h31-s1", "p-h31-s4"])
 
 
+class ReferenceNoteTest(unittest.TestCase):
+    """参考送付は審査自体が無いので、注記で「審査経過は未収録」と言わない。"""
+
+    def notes(self, **extra: object) -> list[str]:
+        official = [{"era": "令和", "eraYear": 8, "kind": "陳情", "number": 5, "branch": None, "title": "米の価格に関する陳情", **extra}]
+        item, = petitions.build_items([], [], official)
+        return item["notes"]
+
+    def test_参考送付の注記は収録元だけを述べる(self) -> None:
+        self.assertEqual(self.notes(reference=True, note="総務委員会へ参考送付"), ["この案件は公式ページの一覧から収録しています。"])
+
+    def test_付託された案件の注記は審査経過が未収録と述べる(self) -> None:
+        self.assertEqual(self.notes(committee="総務"),
+                         ["この案件は公式ページの一覧から収録しています。定例会ごとの審査経過は未収録です。"])
+
+
 class OfficialDateTest(unittest.TestCase):
     """公式ページだけで審査経過のない案件は、公式の委員会採決日と同じ日の同名の委員会に結ぶ。"""
 

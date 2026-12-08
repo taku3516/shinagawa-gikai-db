@@ -53,3 +53,32 @@ test("審査した委員会の欄は、参考送付では「なし」と示す",
   assert.equal(context.examinedCommittees({ ...officialOnly, committeeNames: [] }), "収録データからは特定できていません");
   assert.equal(context.examinedCommittees({ ...officialOnly, committeeNames: ["建設委員会", "文教委員会"] }), "建設委員会・文教委員会");
 });
+
+/** 詳細画面の「請願・陳情のその後」欄を、画面と同じ読み込み順で組み立てる */
+function followupSection(item, followup) {
+  const page = vm.createContext({ window: {}, location: { search: "" }, document: {}, URLSearchParams });
+  for (const path of ["civic-data.js", "civic-content.js", "data/civic-sources.js", "civic-ui.js", "civic-legislation.js"]) {
+    vm.runInContext(readFileSync(new URL(`../${path}`, import.meta.url), "utf8"), page, { filename: path });
+  }
+  if (followup) page.window.SHINAGAWA_CIVIC_SOURCES.petitionFollowup[item.id] = followup;
+  return page.window.SHINAGAWA_LEGISLATION.petition(item);
+}
+
+test("参考送付の「その後」欄は、議決が無いことを示し、未収録の表を出さない", () => {
+  const text = followupSection({ id: "p-test", kind: "陳情", status: "参考送付", latestResult: "" });
+  assert.match(text, /参考送付のため、議会の議決はありません/);
+  assert.doesNotMatch(text, /議決結果は上の審査経過|行政による対応|未収録/);
+});
+
+test("付託された案件の「その後」欄は、これまでどおりの表を出す", () => {
+  const text = followupSection({ id: "p-test", kind: "陳情", status: "審議終了", latestResult: "不採択" });
+  assert.match(text, /議決結果は上の審査経過/);
+  assert.match(text, /行政による対応/);
+});
+
+test("参考送付でも対応の記録があれば表を出し、議決の案内はしない", () => {
+  const text = followupSection({ id: "p-test", kind: "陳情", status: "参考送付", latestResult: "" },
+    [{ stage: "行政による対応", date: "2026-01-01", text: "区が回答した", source: { label: "出典", url: "https://example.invalid/" } }]);
+  assert.match(text, /区が回答した/);
+  assert.doesNotMatch(text, /議決結果は上の審査経過/);
+});
