@@ -843,7 +843,9 @@ def build_items(records: list[dict], references: list[dict], official: list[dict
             "title": item.get("title", ""),
             "history": [],
             "committees": [],
-            "notes": ["この案件は公式ページの一覧から収録しています。定例会ごとの審査経過は未収録です。"],
+            # 参考送付は審査自体が無いので「未収録」とは書かない
+            "notes": ["この案件は公式ページの一覧から収録しています。"
+                      + ("" if item.get("reference") else "定例会ごとの審査経過は未収録です。")],
         }
 
     for item in grouped.values():

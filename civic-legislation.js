@@ -338,13 +338,19 @@
   /** @param {object} item @returns {string} */
   function petition(item) {
     const followup = data.petitionFollowup[item.id] || [];
+    const reference = item.status === "参考送付"; // 付託も議決も無いので、未収録の表を並べると取り違える
+    if (reference && !followup.length) {
+      return `<section class="civic civic-card"><h3>${annotate("請願・陳情のその後")}</h3>
+        <p>この案件は参考送付のため、議会の議決はありません。要望へのその後の対応は収録していません。</p>
+        ${review(data.reviews[item.id])}</section>`;
+    }
     const stages = ["議会からの意見書", "行政による対応", "予算化", "事業実施", "実施結果", "継続的な課題"];
     const progress = item.kind === "請願" ? civic.petitionProgress(item, followup) : null;
     const stageLabel = entry => entry.progress
       ? `<span class="tag tag--after" data-after="${esc(PROGRESS_KEY[entry.progress])}">${esc(entry.progress)}</span> ` : "";
     return `<section class="civic civic-card"><h3>${annotate("請願・陳情のその後")}</h3>
       ${progress ? progressSummary(item, progress) : ""}
-      <p>議会の議決結果は上の審査経過、要望の実施状況は下の行政資料で確認できます。</p>
+      <p>${reference ? "要望の実施状況は下の行政資料で確認できます。" : "議会の議決結果は上の審査経過、要望の実施状況は下の行政資料で確認できます。"}</p>
       ${terms(stages.map(stage => [stage, followup.filter(entry => entry.stage === stage)
         .map(entry => `${stageLabel(entry)}${esc(entry.date)} ${annotate(entry.text)} ${link(entry.source.label, entry.source.url)}${entry.relation ? " ／ " + link(entry.relation.label, entry.relation.url) : ""}`).join("<br>")]))}
       ${review(data.reviews[item.id])}</section>`;
