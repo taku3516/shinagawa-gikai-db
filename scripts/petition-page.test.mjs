@@ -13,8 +13,10 @@ function source(name) {
   return match[0];
 }
 
-const context = vm.createContext({});
-vm.runInContext(["esc", "historyHtml", "committeesHtml", "referredCommittee", "examinedCommittees"].map(source).join("\n"), context);
+// 一覧カードが呼ぶ、この検査に関係しない関数は空の代わりを置く
+const context = vm.createContext({ itemResultLabel: () => "", afterTagHtml: () => "" });
+vm.runInContext(["esc", "historyHtml", "committeesHtml", "referredCommittee", "reviewUnconfirmed", "examinedCommittees",
+  "meetingLine", "petitionCardHtml"].map(source).join("\n"), context);
 
 const reference = {
   status: "参考送付",
@@ -51,7 +53,8 @@ test("付託委員会は、台帳に正式名があればそれを表示する",
 test("審査した委員会の欄は、参考送付では「なし」と示す", () => {
   assert.equal(context.examinedCommittees({ ...reference, committeeNames: [] }), "なし（参考送付）");
   assert.equal(context.examinedCommittees({ ...officialOnly, committeeNames: [] }), "収録データからは特定できていません");
-  assert.equal(context.examinedCommittees({ ...officialOnly, committeeNames: ["建設委員会", "文教委員会"] }), "建設委員会・文教委員会");
+  assert.equal(context.examinedCommittees({ ...officialOnly, committees: [{}], committeeNames: ["建設委員会", "文教委員会"] }),
+    "建設委員会・文教委員会");
 });
 
 /** 詳細画面の「請願・陳情のその後」欄を、画面と同じ読み込み順で組み立てる */
@@ -81,4 +84,46 @@ test("参考送付でも対応の記録があれば表を出し、議決の案�
     [{ stage: "行政による対応", date: "2026-01-01", text: "区が回答した", source: { label: "出典", url: "https://example.invalid/" } }]);
   assert.match(text, /区が回答した/);
   assert.doesNotMatch(text, /議決結果は上の審査経過/);
+});
+
+// 付託されたが、会議録にも公式の委員会審査結果にも審査が無い案件
+const unconfirmed = {
+  id: "p-h31-c5", status: "審議未了", history: [{}], committees: [], committeeNames: ["厚生委員会"],
+  meetingCount: 1, firstMeetingLabel: "平成31年第1回定例会", exchangeCount: 0,
+};
+
+test("審査を確認できない案件は、付託先を「審査した委員会」として出さない", () => {
+  assert.equal(context.examinedCommittees(unconfirmed), "確認できていません（付託先：厚生委員会）");
+  const card = context.petitionCardHtml(unconfirmed);
+  assert.match(card, /平成31年第1回定例会に付託/);
+  assert.match(card, /付託先：厚生委員会（委員会の審査は確認できていません）/);
+  assert.doesNotMatch(card, /定例会で審査|委員会審査：/);
+});
+
+test("公式の委員会審査結果がある案件と、会議録に結べた案件は、これまでどおり表示する", () => {
+  const official = { ...unconfirmed, official: { committeeResult: "継続審査" } };
+  const linked = { ...unconfirmed, committees: [{}] };
+  for (const item of [official, linked]) {
+    assert.equal(context.examinedCommittees(item), "厚生委員会");
+    assert.match(context.petitionCardHtml(item), /定例会で審査<br \/>委員会審査：厚生委員会/);
+  }
+});
+
+test("参考送付の一覧カードは、審査したと書かない", () => {
+  const card = context.petitionCardHtml({ ...reference, id: "p-r08-c5", committeeNames: [], meetingCount: 0,
+    firstMeetingLabel: "公式ページのみ", exchangeCount: 0 });
+  assert.match(card, /参考送付（委員会の審査と議決はありません）/);
+  assert.doesNotMatch(card, /公式ページのみ|で審査/);
+});
+
+test("定例会の記録が無い付託案件は、付託日を審査日のように書かない", () => {
+  const item = { id: "p-r08-s9", status: "審議終了", committees: [{}], committeeNames: ["建設委員会"], meetingCount: 0,
+    firstMeetingLabel: "令和8年10月23日", exchangeCount: 0, official: { referredDate: "令和8年10月23日" } };
+  const card = context.petitionCardHtml(item);
+  assert.match(card, /令和8年10月23日に付託<br \/>委員会審査：建設委員会/);
+  assert.doesNotMatch(card, /日で審査/);
+  // 付託日も分からなければ、日付の代わりの言葉に「付託」を付けない
+  const unknown = context.petitionCardHtml({ ...item, firstMeetingLabel: "公式ページのみ", official: {} });
+  assert.match(unknown, /公式ページの掲載のみ/);
+  assert.doesNotMatch(unknown, /公式ページのみに付託|公式ページのみで審査/);
 });
