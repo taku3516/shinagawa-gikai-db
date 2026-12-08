@@ -118,3 +118,22 @@ test('公共デザイン・ブルーと詳しさ・ふりがなを初回描画�
   assert.equal(restored.document.documentElement.dataset.reading, 'standard');
   assert.equal(restored.document.documentElement.dataset.furigana, 'off');
 });
+
+/** リポジトリ直下のファイルを読む @param {string} name @returns {string} */
+const readRoot = name => readFileSync(new URL(`../${name}`, import.meta.url), 'utf8');
+
+test('文字を大きくしても、イベントの月送りの列は画面からはみ出さず折り返す', () => {
+  const rule = readRoot('events.html').match(/\.month-bar \{[^}]*\}/)?.[0] ?? '';
+  assert.match(rule, /flex-wrap: wrap/);
+});
+
+test('文字を大きくした狭い画面では、交際費の表の区分名を折り返す', () => {
+  const css = readRoot('kosaihi.css');
+  const narrow = css.slice(css.indexOf('@media (max-width: 720px) {\n  .doc-link'));
+  for (const size of ['large', 'xlarge']) {
+    assert.ok(narrow.includes(`html[data-font-size="${size}"] .kosaihi-table tbody th`), size);
+  }
+  assert.match(narrow, /tbody th \{ min-width: 3\.5em; white-space: normal; \}/);
+  // 標準の文字サイズでは、区分名を1行のまま保つ
+  assert.match(css, /\.kosaihi-table tbody th \{ font-weight: 400; white-space: nowrap; \}/);
+});
