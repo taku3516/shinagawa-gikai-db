@@ -14,7 +14,7 @@ window.SHINAGAWA_CIVIC_SOURCES = {
       "fy-r01": { count: 396996, date: "2019-04-01", url: "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/2020.06.08.ko03.pdf" },
       "fy-h30": { count: 390397, date: "2018-04-01", url: "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/2020.06.08.ko03.pdf" },
       "fy-h29": { count: 385122, date: "2017-04-01", url: "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/2020.06.08.ko03.pdf" },
-      "fy-h28": { count: 380293, date: "2016-04-01", url: "https://www.city.shinagawa.tokyo.jp/ct/pdf/hpg000021818_31.pdf#page=12" }
+      "fy-h28": { count: 380293, date: "2016-04-01", url: "https://web.archive.org/web/20240901093335/https://www.city.shinagawa.tokyo.jp/ct/pdf/hpg000021818_31.pdf#page=12" }
     },
     years: {
       "fy-r08": {
