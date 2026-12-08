@@ -64,5 +64,22 @@ main > section { padding: 32px 0 52px; }
   html[data-font-size="large"] .kosaihi-table tbody th,
   html[data-font-size="xlarge"] .kosaihi-table tbody th { min-width: 3.5em; white-space: normal; }
 }
+/* とても狭い画面（320pxなど）では4列が入らないので、内訳表の「内容」を下の段に回す。
+   行ごとに別のグリッドになるため、件数と金額の列幅は固定して縦の位置をそろえる */
+@media (max-width: 374px) {
+  .breakdown-table, .breakdown-table thead, .breakdown-table tbody { display: block; }
+  .breakdown-table tr {
+    display: grid; grid-template-columns: minmax(0, 1fr) 3.5em 6.5em; column-gap: 8px;
+    border-top: 1px solid var(--c-rule); padding: 6px 0;
+  }
+  .breakdown-table th, .breakdown-table td { border-top: 0; padding: 0; }
+  .breakdown-table tbody th { white-space: normal; }
+  .breakdown-table td:last-child { grid-column: 1 / -1; min-width: 0; padding-top: 4px; }
+  .breakdown-table thead th:nth-child(2), .breakdown-table thead th:nth-child(3) { text-align: right; }
+  /* 「内容」の見出しと、内容が無い行の「—」は画面からは隠し、読み上げには残す */
+  .breakdown-table thead th:last-child, .breakdown-table td.no-notes {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+  }
+}
 /* 公式の表の食い違いや、保存版から載せた年度の注記 */
 .period-note { margin: 4px 0 8px; color: var(--c-ink-soft); font-size: 0.92em; }

@@ -41,13 +41,14 @@
   function renderBreakdown(period) {
     const rows = Array.isArray(period.breakdown) ? period.breakdown : [];
     if (!rows.length) return "";
-    return `<table class="kosaihi-table" aria-label="${esc(period.label)}の区分別内訳">
-      <thead><tr><th scope="col">区分</th><th scope="col">件数</th><th scope="col">金額</th><th scope="col">内容</th></tr></thead>
-      <tbody>${rows.map(row => `<tr>
-        <th scope="row">${esc(row.category)}</th>
-        <td class="num">${esc(row.count)}件</td>
-        <td class="num">${esc(yen(row.amount))}</td>
-        <td>${(row.notes || []).length ? `<ul class="notes">${row.notes.map(note => `<li>${esc(note)}</li>`).join("")}</ul>` : "—"}</td>
+    // とても狭い画面ではCSSで行の並べ方を変えるので、表の役割を明示しておく
+    return `<table class="kosaihi-table breakdown-table" role="table" aria-label="${esc(period.label)}の区分別内訳">
+      <thead role="rowgroup"><tr role="row">${["区分", "件数", "金額", "内容"].map(name => `<th scope="col" role="columnheader">${name}</th>`).join("")}</tr></thead>
+      <tbody role="rowgroup">${rows.map(row => `<tr role="row">
+        <th scope="row" role="rowheader">${esc(row.category)}</th>
+        <td class="num" role="cell">${esc(row.count)}件</td>
+        <td class="num" role="cell">${esc(yen(row.amount))}</td>
+        <td role="cell"${(row.notes || []).length ? `><ul class="notes">${row.notes.map(note => `<li>${esc(note)}</li>`).join("")}</ul>` : ` class="no-notes">—`}</td>
       </tr>`).join("")}</tbody>
     </table>`;
   }

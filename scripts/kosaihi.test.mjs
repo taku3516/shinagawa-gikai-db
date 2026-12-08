@@ -279,3 +279,22 @@ test("2つのページは同じ表示スクリプトを使い、どちらのデ�
     assert.match(html, /<nav data-site-nav><\/nav>/);
   }
 });
+
+test("区分別の内訳表は、とても狭い画面で内容を下の段に回しても表として読める", () => {
+  const { SHINAGAWA_KOSAIHI: data, SHINAGAWA_KOSAIHI_VIEW: view } = loadKosaihi();
+  const html = view.renderYears(data.gicho);
+  assert.match(html, /<table class="kosaihi-table breakdown-table" role="table"/);
+  // CSSで表示形式を変えると表の意味が落ちるブラウザがあるので、役割を明示する
+  for (const role of ["row", "columnheader", "rowheader", "cell"]) {
+    assert.ok(html.includes(`role="${role}"`), role);
+  }
+  const css = read("kosaihi.css");
+  const narrow = css.slice(css.indexOf("@media (max-width: 374px)"));
+  assert.ok(css.includes("@media (max-width: 374px)"), "狭い画面の指定がある");
+  assert.match(narrow, /\.breakdown-table tr \{[^}]*display: grid/);
+  assert.match(narrow, /\.breakdown-table td:last-child \{[^}]*grid-column: 1 \/ -1/);
+  assert.ok(html.includes('<td role="cell" class="no-notes">—</td>'), "内容の無い行を区別する");
+  assert.match(narrow, /td\.no-notes \{[^}]*clip-path/);
+  // 明細の表と支出基準の別表は変えない
+  assert.doesNotMatch(view.renderStandards(data.gicho), /breakdown-table/);
+});
