@@ -114,3 +114,29 @@ test("収集済みの委員会がある日は、会期の日程から委員会�
   const none = plain(council.plenaryEvents(plain(sessions), BASE));
   assert.ok(!none.some(event => /committee/.test(event.id)), "収集済みの日付を渡さなければ委員会は補わない");
 });
+
+test("会議の指定がないときは、開催中の会期、無ければ直近に始まった会期を選ぶ", () => {
+  const meetings = [{ id: "r08-m01" }, ...plain(sessions).map(item => ({ id: item.id }))];
+  const pick = date => council.defaultMeetingId(meetings, plain(sessions), date);
+  assert.equal(pick("2026-02-17"), null, "最初の会期の前は決めない（先頭の会議のまま）");
+  assert.equal(pick("2026-02-18"), "r08-1t");
+  assert.equal(pick("2026-04-10"), "r08-1t", "会期の合間は、直前に始まった会期");
+  assert.equal(pick("2026-12-08"), "r08-4t");
+  assert.equal(pick("2027-01-05"), "r08-4t", "閉会後も、直近の会期");
+  assert.equal(council.defaultMeetingId([{ id: "r07-1t" }], plain(sessions), "2026-12-08"), null, "その年の会議に無い会期は選ばない");
+  assert.equal(council.defaultMeetingId(meetings, [], "2026-12-08"), null);
+});
+
+test("会議のまとめは、会議の指定がないとき、開催中の会期を選ぶ", () => {
+  const html = readFileSync(new URL("../kaigi.html", import.meta.url), "utf8");
+  assert.match(html, /SHINAGAWA_COUNCIL\.defaultMeetingId\(/);
+});
+
+test("令和8年の会議は、委員会を足したあとも開催月の順に並ぶ", () => {
+  load("data/r08-complete.js");
+  load("data/r08-committees.js");
+  const months = plain(r08.meetings).map(item => Number.parseInt(item.monthLabel, 10));
+  assert.deepEqual(months, [...months].sort((a, b) => a - b));
+  const ids = plain(r08.meetings).map(item => item.id);
+  assert.equal(ids.indexOf("r08-m11") + 1, ids.indexOf("r08-4t"), "11月の委員会は第4回定例会の前");
+});
