@@ -143,3 +143,14 @@ test("審査の経過には、定例会の公式資料と、その案件の会�
 test("詳細の「公式資料」欄にも、その案件の会議録を並べる", () => {
   assert.match(source("renderDetail"), /\.\.\.\(meeting\.links \|\| \[\]\), \.\.\.\(entry\.links \|\| \[\]\)/);
 });
+
+test("「公式資料」欄は、会議録に会議録の名前を付けて公式資料と区別する", () => {
+  vm.runInContext(source("officialLinkLabel"), context);
+  const meeting = { name: "平成30年第1回臨時会" };
+  assert.equal(context.officialLinkLabel(meeting, { type: "official" }), "平成30年第1回臨時会の公式資料");
+  assert.equal(context.officialLinkLabel(meeting, { type: "minutes", label: "5月29日の本会議会議録を読む" }),
+    "平成30年第1回臨時会：5月29日の本会議会議録を読む");
+  // 名前の無い会議録は、これまでの名前にする
+  assert.equal(context.officialLinkLabel(meeting, { type: "minutes" }), "平成30年第1回臨時会の公式資料");
+  assert.match(source("renderDetail"), /label: officialLinkLabel\(meeting, link\)/);
+});
