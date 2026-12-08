@@ -413,6 +413,21 @@ class GeneratedDataTest(unittest.TestCase):
             self.assertTrue(relations.js_normalize(bill["title"]).endswith("歳入歳出決算"), bill_id)
 
 
+class BillRecordShapeTest(unittest.TestCase):
+    def test_every_record_on_screen_is_a_bill(self) -> None:
+        """議案の配列は一覧・件数・検索が共通で使う。案内文などを混ぜると議案として数えられる。
+
+        番号が分からない議案は空欄で持つので、値ではなく number の項目があるかを見る。
+        """
+        not_bills = [
+            f"{year_id} {bill.get('meetingId')} {bill.get('title')}"
+            for year_id, bills in relations.screen_bills().items()
+            for bill in bills
+            if "number" not in bill
+        ]
+        self.assertEqual(not_bills, [])
+
+
 class JsBillIdTest(unittest.TestCase):
     """番号の無い議案のIDは、画面（civic-data.js の billId）と同じ record-<ハッシュ> にする。"""
 

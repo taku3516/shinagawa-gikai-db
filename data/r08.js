@@ -1494,26 +1494,6 @@ window.SHINAGAWA_DB.years["r08"] = {
       ]
     },
     {
-      "meetingId": "r08-yosan",
-      "title": "令和8年度の主要事業を見る入口",
-      "summary": "予算特別委員会は、区の年度予算を分野別に追うための中心的な会議です。個別事業を後から深掘りするため、録画と会議録のリンクを残しています。",
-      "tags": [
-        "予算"
-      ],
-      "links": [
-        {
-          "type": "video",
-          "label": "予算特別委員会の録画を見る",
-          "url": "https://gikaichukei.city.shinagawa.tokyo.jp/?tpl=gikai_days_list&gikai_id=165"
-        },
-        {
-          "type": "minutes",
-          "label": "予算特別委員会の会議録一覧",
-          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?QueryType=new&Template=list&Cabinet=3&TermStart=2026-01-01&TermEnd=2026-12-31"
-        }
-      ]
-    },
-    {
       "meetingId": "r08-1r",
       "number": "第57号",
       "proposer": "区長提出",
