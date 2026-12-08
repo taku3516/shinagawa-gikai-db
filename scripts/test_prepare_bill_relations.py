@@ -9,6 +9,7 @@
 from __future__ import annotations
 
 import json
+import re
 import tempfile
 import unittest
 from pathlib import Path
@@ -272,15 +273,19 @@ class GeneratedDataTest(unittest.TestCase):
                     key = relations.bill_key(bills[bill_id]) or recovered.get(bill_id)
                     self.assertIn(key, relations.DRAFT_INTRO_BILLS[(row["sessionId"], row["topicId"])], bill_id)
                     continue
-                if row["basis"] in (relations.BASIS_MINUTES_INTRO, relations.BASIS_MINUTES_HEADING, relations.BASIS_MINUTES_UNEI,
+                basis = row["basis"].removesuffix(relations.TABLE_BASIS_SUFFIX)
+                # 対応表で番号を決めた議案だけに、根拠の書き添えが付く
+                self.assertEqual(basis != row["basis"], bill_id in relations.MINUTES_NUMBER_BILLS, bill_id)
+                if basis in (relations.BASIS_MINUTES_INTRO, relations.BASIS_MINUTES_HEADING, relations.BASIS_MINUTES_UNEI,
                                       relations.BASIS_MINUTES_REFERRAL):
                     continue  # 議題名ではなく発言で結んだ行。test_導入や採決の発言で結んだ関連は発言が実在する などで確かめる
                 topic = next(item for item in session["topics"] if item["id"] == row["topicId"])
                 key = relations.bill_key(bills[bill_id]) or recovered.get(bill_id)
                 self.assertIn(key, relations.bill_numbers(topic["title"]), bill_id)
                 # 番号が収録されている議案は従来の根拠、復元した議案は復元の根拠
-                expected = relations.BASIS_TOPIC_NUMBER if relations.bill_key(bills[bill_id]) else relations.BASIS_RECOVERED_NUMBER
-                self.assertEqual(row["basis"], expected, bill_id)
+                by_number = relations.bill_key(bills[bill_id]) or bill_id in relations.MINUTES_NUMBER_BILLS
+                expected = relations.BASIS_TOPIC_NUMBER if by_number else relations.BASIS_RECOVERED_NUMBER
+                self.assertEqual(basis, expected, bill_id)
                 self.assertEqual(row["topicTitle"], topic["title"])
                 if "voiceIndex" in row:
                     self.assertTrue(session.get("hasFullText"), bill_id)
@@ -1220,6 +1225,55 @@ class StraddlingDayTest(unittest.TestCase):
                 titles = relations.load_plenary_bill_titles("r04")
         self.assertEqual([day["id"] for day in days], ["r05-20230112-honkaigi"])
         self.assertIn("r04-4t", titles)
+
+
+class MinutesNumberTableTest(unittest.TestCase):
+    """規則では番号を決められない議案の対応表（MINUTES_NUMBER_BILLS）。会議録の本文と突き合わせる。"""
+
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.bills = {relations.bill_id(bill): (year, bill)
+                     for year, rows in relations.screen_bills().items() for bill in rows}
+
+    def test_表の議案が今のデータに在り番号の収録が無い(self) -> None:
+        self.assertEqual(len(relations.MINUTES_NUMBER_BILLS), 24)
+        for bill_id, row in relations.MINUTES_NUMBER_BILLS.items():
+            self.assertIn(bill_id, self.bills)
+            bill = self.bills[bill_id][1]
+            self.assertIsNone(relations.bill_key(bill), bill_id)
+            self.assertEqual(row.key[0], relations.proposer_kind(bill), bill_id)
+
+    def test_番号の直後の本会議の発言に根拠の語がある(self) -> None:
+        days: dict[str, list[str]] = {}
+        for year in {year for year, _ in self.bills.values()}:
+            for day in relations.load_plenary_days(year):
+                text = "".join(relations.js_normalize(voice.get("text") or "") for voice in day["voices"])
+                days.setdefault(day["meetingId"], []).append(text)
+        for bill_id, row in relations.MINUTES_NUMBER_BILLS.items():
+            prefix = "議員提出" if row.key[0] == "議員提出" else "(?<!提出)"
+            pattern = re.compile(f"{prefix}第{row.key[1]}号議案")
+            found = any(row.evidence in text[match.end():match.end() + 200]
+                        for text in days[self.bills[bill_id][1]["meetingId"]]
+                        for match in pattern.finditer(text))
+            self.assertTrue(found, f"{bill_id}: 第{row.key[1]}号の近くに「{row.evidence}」が無い")
+
+    def test_同じ年に同じ番号の別の議案が無い(self) -> None:
+        recovered: dict[str, tuple[str, int]] = {}
+        for rows in relations.screen_bills().values():
+            year = rows[0]["meetingId"].split("-")[0] if rows else ""
+            recovered.update(relations.recover_bill_keys(rows, relations.load_plenary_bill_titles(year)))
+        for bill_id, row in relations.MINUTES_NUMBER_BILLS.items():
+            year = self.bills[bill_id][0]
+            same = [other for other, (other_year, bill) in self.bills.items()
+                    if other_year == year and (relations.bill_key(bill) or recovered.get(other)) == row.key]
+            self.assertEqual(same, [bill_id])
+
+    def test_表の議案がすべて委員会審査に結ばれる(self) -> None:
+        built, _ = relations.build_all()
+        for bill_id in relations.MINUTES_NUMBER_BILLS:
+            self.assertIn(bill_id, built)
+            for row in built[bill_id]["committees"]:
+                self.assertIn(relations.TABLE_BASIS_SUFFIX, row["basis"], bill_id)
 
 
 if __name__ == "__main__":

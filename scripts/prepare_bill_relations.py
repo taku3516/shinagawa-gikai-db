@@ -34,7 +34,7 @@ import sys
 import unicodedata
 from datetime import date
 from pathlib import Path
-from typing import Optional
+from typing import NamedTuple, Optional
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from scripts import prepare_petitions as pp  # noqa: E402
@@ -72,6 +72,57 @@ DRAFT_INTRO_BILLS: dict[tuple[str, str], tuple[BILL_KEY, ...]] = {
     ("r08-20260924-9", "topic-02"): tuple(("区長提出", number) for number in (87, 88, 89, 90)),
     ("r08-20260924-5", "topic-01"): (("区長提出", 93), ("区長提出", 94)),
 }
+
+TABLE_BASIS_SUFFIX = "（番号は本会議の会議録の件名・説明と照らした対応表による）"
+
+
+class TableRow(NamedTuple):
+    key: tuple[str, int]
+    evidence: str  # 本会議で番号の直後に述べられる、その議案だけの語（test が会議録と突き合わせる）
+    committee_title: str = ""  # 委員長が読み上げた件名が、収録の件名と違うときの読み
+
+
+def _mayor(number: int, evidence: str, committee_title: str = "") -> TableRow:
+    return TableRow(("区長提出", number), evidence, committee_title)
+
+
+_CARE_INSURANCE = "品川区介護保険制度に関する条例の一部を改正する条例"
+# 規則では番号を決められない議案の対応表。議案ID → 番号と根拠。1件ずつ本会議の会議録の説明を読んで決めた。
+# 同じ件名の議案が並ぶ会議（指定管理者・専決処分・補正予算・条例改正）と、収録の件名が会議録と違う議案、
+# 委員長が年度を「第20年度」と読み違えて記録された議案。規則を増やすより、取り違えが起きにくい。
+MINUTES_NUMBER_BILLS: dict[str, TableRow] = {
+    "h24-4t:record-n6b8y9": _mayor(83, "都知事選挙"),
+    "h24-4t:record-5xt70m": _mayor(85, "区民住宅の明渡し"),
+    "h23-4t:record-76lcr2": _mayor(68, "区営住宅全13施設"),
+    "h23-4t:record-1gd9me7": _mayor(69, "区民住宅のうちファミー"),
+    "h22-1t:record-7zopqu": _mayor(40, "区民住宅の明け渡し"),
+    "h22-1t:record-1findib": _mayor(41, "土地収用事件"),
+    "h21-1t:record-72hvkr": _mayor(3, "7億1,774万1,000円"),
+    "h21-1t:record-raqlmg": _mayor(48, "定額給付金"),
+    "h21-1t:record-xgnbiv": _mayor(5, "老人保健医療特別会計補正予算", "第20年度品川区老人保健医療特別会計補正予算"),
+    "h20-1t:record-10bg5di": _mayor(3, "老人保健医療特別会計補正予算", "第19年度品川区老人保健医療特別会計補正予算"),
+    "h18-1t:record-5trd0t": _mayor(21, "基礎賦課額の保険料率"),
+    "h18-1t:record-nr3fdr": _mayor(43, "公的年金控除"),
+    "h18-3t:record-kp16l9": _mayor(70, "廃止および認定"),
+    "h18-3t:record-x443zn": _mayor(71, "道路線の廃止について"),
+    "h17-4t:record-gqx9mc": _mayor(101, "品川区営住宅の管理"),
+    "h16-1t:record-4d492t": _mayor(31, "心身障害者福祉会館"),
+    "h16-1t:record-1u9j0dn": _mayor(32, "ぷりすくーる西五反田"),
+    "h23-2t:record-1axhs46": _mayor(44, "清水台小学校", "清水台小学校(2)棟)改築その他工事請負契約"),
+    "h18-2t:record-1kpcb7n": _mayor(55, "品川区立幼稚園条例", "品川区立幼稚園条例の一部を改正する条例"),
+    "h15-1t:record-12zesyv": _mayor(14, "歩行喫煙", "品川区歩行喫煙および吸い殻・空き缶等の投げ捨ての防止に関する条例"),
+    "h15-1t:record-ccwaqq": _mayor(16, "品川区手数料条例", "品川区手数料条例の一部を改正する条例"),
+    "h15-1t:record-upv0bp": _mayor(17, "本人確認", "品川区証明書の交付、届出等に係る本人確認に関する条例"),
+    "h15-1t:record-ztl17y": _mayor(20, "保険料率", _CARE_INSURANCE),
+    "h15-1t:record-nws65h": TableRow(("議員提出", 2), "品川区介護保険制度", _CARE_INSURANCE),
+}
+
+
+def match_title(bill: dict) -> object:
+    """委員長の発言と照合する件名。対応表に委員長の読みがあれば、それを使う。"""
+    row = MINUTES_NUMBER_BILLS.get(bill_id(bill))
+    return row.committee_title if row and row.committee_title else bill.get("title")
+
 
 # 議題名の中の議案番号。「議員提出第４号議案」と「第４号議案」は別の議案なので、前置きで区別する。
 # 「第１９号・第２１号議案」のように、末尾にだけ「議案」が付く併記もある。末尾が「議案」で終わる並びだけを拾う
@@ -333,6 +384,11 @@ def recover_bill_keys(bills: list[dict], titles_by_meeting: dict[str, dict[str, 
     # 同じ件名が並ぶ指定管理者の指定は、議案の要旨と本会議の説明（施設・期間）で突き合わせる
     for bid, key in designation_keys(bills).items():
         recovered.setdefault(bid, key)
+    # 規則で決められない（または読みが違う）議案は、対応表の番号を使う
+    for bill in bills:
+        row = MINUTES_NUMBER_BILLS.get(bill_id(bill))
+        if row and bill_key(bill) is None:
+            recovered[bill_id(bill)] = row.key
     return recovered
 
 
@@ -557,9 +613,9 @@ def intro_relations(bills: list[dict], sessions: list[dict], voices_of,
             if session["id"] in known.get(bid, set()):
                 continue
             # 委員長の導入・採決の発言を優先し、無ければ議事の見出しで結ぶ
-            basis, index = BASIS_MINUTES_INTRO, intro_voice_index([], key_of(bill), bill.get("title"), mentions)
+            basis, index = BASIS_MINUTES_INTRO, intro_voice_index([], key_of(bill), match_title(bill), mentions)
             if index is None:
-                basis, index = BASIS_MINUTES_HEADING, heading_voice_index([], key_of(bill), bill.get("title"), headings)
+                basis, index = BASIS_MINUTES_HEADING, heading_voice_index([], key_of(bill), match_title(bill), headings)
             if index is None and referrals.get(key_of(bill)):
                 basis, index = BASIS_MINUTES_REFERRAL, referrals[key_of(bill)][0]
             if index is None:
@@ -833,7 +889,16 @@ def build_all(use_minutes: bool = True) -> tuple[dict[str, dict], dict[str, dict
             "withPetitions": sum(1 for entry in found.values() if entry.get("petitions")),
             "sessions": len(sessions),
         }
+    mark_table_basis(relations)
     return relations, stats
+
+
+def mark_table_basis(relations: dict[str, dict]) -> None:
+    """対応表で番号を決めた議案の根拠に、そのことを書き添える。"""
+    for bid in MINUTES_NUMBER_BILLS:
+        for row in relations.get(bid, {}).get("committees", []):
+            basis = BASIS_TOPIC_NUMBER if row["basis"] == BASIS_RECOVERED_NUMBER else row["basis"]
+            row["basis"] = basis + TABLE_BASIS_SUFFIX
 
 
 # 委員会に付託せず本会議で直ちに採決した議案（人事の同意・推薦、議員提出の決議など）。
