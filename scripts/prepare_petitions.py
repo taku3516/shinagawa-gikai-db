@@ -663,22 +663,23 @@ def resolve_missing_era(records: list[dict], references: list[dict]) -> int:
 def build_meetings(records: list[dict]) -> "OrderedDict[str, dict]":
     """定例会の表示名と公式リンクの一覧を作る。
 
-    定例会の公式資料を会期に集約する。同じ会期に異なる日付の会議録を
-    出典とする案件がある場合は、両方の会議録を残す。
+    会期で共通の公式資料だけを集約する。会議録は案件ごとに違うので、
+    ここには入れず build_items で審査経過に持たせる。
     """
     meetings: "OrderedDict[str, dict]" = OrderedDict()
     for record in sorted(records, key=lambda r: (r["yearId"], r["meetingOrder"])):
+        common = [link for link in record["links"] if link.get("type") != "minutes"]
         meeting = meetings.get(record["meetingId"])
         if meeting is None:
             meetings[record["meetingId"]] = {
                 "yearId": record["yearId"],
                 "yearLabel": record["yearLabel"],
                 "name": record["meetingName"],
-                "links": record["links"],
+                "links": common,
             }
         else:
             links = {link["url"]: link for link in meeting["links"]}
-            for link in record["links"]:
+            for link in common:
                 links.setdefault(link["url"], link)
             meeting["links"] = list(links.values())
     return meetings
@@ -814,6 +815,8 @@ def build_items(records: list[dict], references: list[dict], official: list[dict
             "meetingOrder": record["meetingOrder"],
             "title": record["title"],
             "result": record["result"],
+            # 会議録はその案件の議事を指すので、定例会ではなく審査経過の側に持つ
+            "links": [link for link in record.get("links") or [] if link.get("type") == "minutes"],
         })
 
     # id の重複（受理年が確定しない行）に連番を振る
@@ -913,11 +916,12 @@ def build_items(records: list[dict], references: list[dict], official: list[dict
         )
         item["meetingCount"] = len(item["history"])
         item["yearIds"] = sorted({entry["yearId"] for entry in item["history"]})
-        # 定例会の名前とリンクは meetings 表から引く。件名が定例会ごとに違う場合だけ残す。
+        # 定例会の名前と公式資料は meetings 表から引く。件名が定例会ごとに違う場合だけ残す。
         item["history"] = [{
             "meetingId": entry["meetingId"],
             "result": entry["result"],
             **({"title": entry["title"]} if entry["title"] and entry["title"] != item["title"] else {}),
+            **({"links": entry["links"]} if entry["links"] else {}),
         } for entry in item["history"]]
 
         committees = references_by_key.get(item["key"], [])
