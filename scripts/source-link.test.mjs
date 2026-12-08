@@ -141,3 +141,21 @@ test("収集スクリプトが公式サイトの旧URLを叩いていない", ()
     (name) => name.endsWith(".py") && !name.startsWith("test_") && !exempt.has(name),
   );
 });
+
+// 公式サイトから消えた出典と、その差し替え先。
+// 委員会の校正原稿PDFは、正式会議録が公開されると消える。
+const REPLACED_SOURCES = [
+  ["pdf/2025.10.22gu.pdf", "index.php/100000?Template=document&Id=7191#one"],
+  ["pdf/2025.02.26so.pdf", "index.php/100000?Template=document&Id=6971#one"],
+  ["contentshozon2026/202604a.pdf", "_res/projects/default_project/_page_/001/005/454/202604a.pdf"],
+];
+
+test("消えた出典は、正式な掲載先に差し替えてある", () => {
+  for (const path of ["data/civic-sources.js", "docs/data-sources.md"]) {
+    const text = readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
+    for (const [gone, current] of REPLACED_SOURCES) {
+      assert.ok(!text.includes(gone), `${path} に消えたURL ${gone} が残っています`);
+      assert.ok(text.includes(current), `${path} に差し替え先 ${current} がありません`);
+    }
+  }
+});

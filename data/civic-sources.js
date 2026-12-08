@@ -4,7 +4,7 @@ window.SHINAGAWA_CIVIC_SOURCES = {
   voteSessions: {},
   budgets: {
     population: {
-      "fy-r08": { count: 417833, date: "2026-04-01", url: "https://www.city.shinagawa.tokyo.jp/contentshozon2026/202604a.pdf" },
+      "fy-r08": { count: 417833, date: "2026-04-01", url: "https://www.city.shinagawa.tokyo.jp/_res/projects/default_project/_page_/001/005/454/202604a.pdf" },
       "fy-r07": { count: 414581, date: "2025-04-01", url: "https://www.city.shinagawa.tokyo.jp/kusei/kohokocho/1005753/1005894/1006269/1006320/1006326.html" },
       "fy-r06": { count: 410260, date: "2024-04-01", url: "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/2025.06.09kou02.pdf" },
       "fy-r05": { count: 406362, date: "2023-04-01", url: "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/2025.06.09kou02.pdf#page=16" },
@@ -5492,7 +5492,7 @@ window.SHINAGAWA_CIVIC_SOURCES = {
     },
     relation: {
       label: "令和7年10月22日 議会運営委員会会議録（請願第12号・第17号との対応）",
-      url: "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/2025.10.22gu.pdf"
+      url: "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=7191#one"
     }
   }];
   for (const id of ["p-r07-s12", "p-r07-s17"]) civic.petitionFollowup[id] = taxPetitionOutcome;
@@ -5572,7 +5572,7 @@ window.SHINAGAWA_CIVIC_SOURCES = {
     },
     relation: {
       label: "令和7年2月26日 総務委員会会議録（請願第10号・第11号との対応）",
-      url: "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/2025.02.26so.pdf"
+      url: "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=6971#one"
     }
   }];
   for (const id of ["p-r06-s10", "p-r06-s11"]) civic.petitionFollowup[id] = taxOpinion2024;
