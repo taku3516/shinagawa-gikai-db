@@ -254,7 +254,7 @@ window.SHINAGAWA_DB.years["h15"] = {
       },
       "billsSection": {
         "title": "提出議案（全件）",
-        "lead": "公式ページ掲載の13件を省略せず掲載しています。"
+        "lead": "公式ページ掲載の条例・契約・予算などの14件と平成14年度決算5件を掲載しています（公式ページで1行の補正予算は2件に分けています）。"
       },
       "petitionsSection": {
         "title": "請願・陳情（全件）",
@@ -1160,10 +1160,10 @@ window.SHINAGAWA_DB.years["h15"] = {
     },
     {
       "meetingId": "h15-3t",
-      "number": "",
+      "number": "第38号議案",
       "proposer": "区長提出",
       "title": "平成15年度品川区一般会計補正予算",
-      "summary": "１． 歳入歳出予算補正額 （補正後の歳入歳出予算額 440,760千円追加 128,975,438千円） ２． 歳入歳出予算補正額 （衆議院議員選挙費関係） （補正後の歳入歳出予算額 109,402千円追加 129,084,840千円",
+      "summary": "歳入歳出予算補正額 440,760千円追加（補正後の歳入歳出予算額 128,975,438千円）。公式ページでは第51号議案と合わせて1行に掲載されています。",
       "tags": [
         "予算議案"
       ],
@@ -1173,6 +1173,35 @@ window.SHINAGAWA_DB.years["h15"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h15_03/h15_03t"
+        },
+        {
+          "type": "minutes",
+          "label": "9月26日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=68#one"
+        }
+      ],
+      "recordKey": "record-kfmnyc"
+    },
+    {
+      "meetingId": "h15-3t",
+      "number": "第51号議案",
+      "proposer": "区長提出",
+      "title": "平成15年度品川区一般会計補正予算",
+      "summary": "衆議院議員選挙の執行経費として、歳入歳出予算補正額 109,402千円追加（補正後の歳入歳出予算額 129,084,840千円）。公式ページでは第38号議案と合わせて1行に掲載されています。",
+      "tags": [
+        "予算議案"
+      ],
+      "result": "原案可決",
+      "links": [
+        {
+          "type": "official",
+          "label": "公式の議案一覧を見る",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h15_03/h15_03t"
+        },
+        {
+          "type": "minutes",
+          "label": "10月14日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=70#one"
         }
       ]
     },

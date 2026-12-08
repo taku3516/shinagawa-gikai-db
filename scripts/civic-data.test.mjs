@@ -748,10 +748,10 @@ test("平成14年の既掲載88案件と平成13年度決算5会計の審議経�
   }
 });
 
-test("平成15年の既掲載60案件と平成14年度決算5会計の審議経過を表示する", () => {
+test("平成15年の既掲載61案件と平成14年度決算5会計の審議経過を表示する", () => {
   const { billDetails } = context.window.SHINAGAWA_CIVIC_SOURCES;
   const bills = civic.bills().filter(bill => bill.yearId === "h15");
-  assert.equal(bills.length, 65);
+  assert.equal(bills.length, 66);
   for (const bill of bills) {
     const timeline = billDetails[bill.id]?.timeline;
     assert.ok(timeline?.length, bill.id);
@@ -760,6 +760,9 @@ test("平成15年の既掲載60案件と平成14年度決算5会計の審議経�
     assert.ok(timeline.every((step, i) => !i || timeline[i - 1].date <= step.date), bill.id);
   }
   const rows = id => billDetails[id].timeline;
+  // 第3回の補正予算2件は審議経過を分け、第38号の経過に第51号を混ぜない
+  assert.ok(rows("h15-3t:record-kfmnyc").every(step => !/第51号/.test(step.label)));
+  assert.deepEqual(Array.from(rows("h15-3t:第51号議案"), step => step.stage), ["上程", "表決"]);
   // 第1回定例会: 組織条例は総務委員会、3月3日に審査し、3月28日に議決
   assert.match(rows("h15-1t:record-tl68h8")[0].label, /第10号/);
   assert.match(rows("h15-1t:record-tl68h8")[1].label, /総務委員会/);
@@ -798,11 +801,11 @@ test("平成15年の既掲載60案件と平成14年度決算5会計の審議経�
   assert.equal(rows(education.id).length, 2);
   assert.match(rows(education.id).at(-1).label, /異議なしにより原案に同意/);
   assert.equal(rows(education.id).at(-1).date, "2003-09-26");
-  // 補正予算は10月14日に議決され、同日に選挙費の第51号を追加上程して議決
+  // 第38号の補正予算は10月14日に議決
   const supplement = rows("h15-3t:record-kfmnyc");
   assert.ok(supplement.some(step => step.date === "2003-09-30" && /総合審査/.test(step.label)));
   assert.equal(supplement.at(-1).date, "2003-10-14");
-  assert.match(supplement.at(-1).label, /第51号/);
+  assert.match(supplement.at(-1).label, /第38号/);
   // 第4回: 給与条例の3件は12月5日に追加上程し、休憩中の委員会で審査して同日議決
   for (const key of ["5ybwq8", "fwpvlp", "1qtybi9"]) {
     assert.ok(rows(`h15-4t:record-${key}`).every(step => step.date === "2003-12-05"), key);
@@ -3457,4 +3460,50 @@ test("請願・陳情のその後の記録は、区分の語彙と出典を満�
   for (const [id, issue] of [["p-r03-s11", "294"], ["p-r04-s11", "301"], ["p-r05-s15", "307"], ["p-r06-s15", "313"]]) {
     assert.ok(petitionFollowup[id].some(e => e.source.url.includes(`/tayori/${issue}/`)), id);
   }
+});
+
+// 公式ページが2件の補正予算を1行にまとめている会期は、会議録の議案番号ごとに分けて持つ。
+// add_heisei_bills.py を再実行すると1行に戻るため、ここで固定する。
+function supplementaryBills(yearId) {
+  const sandbox = createContext({ window: {}, URLSearchParams });
+  for (const file of ["data/site.js", `data/${yearId}.js`, "civic-data.js", "data/bill-relations.js"]) {
+    runInContext(readFileSync(new URL("../" + file, import.meta.url), "utf8"), sandbox);
+  }
+  return {
+    bills: sandbox.window.SHINAGAWA_CIVIC.bills(),
+    relations: sandbox.window.SHINAGAWA_BILL_RELATIONS,
+  };
+}
+
+test("平成15年第3回の一般会計補正予算は第38号と第51号の2件に分ける", () => {
+  const { bills, relations } = supplementaryBills("h15");
+  const rows = bills.filter(bill => bill.meetingId === "h15-3t" && bill.title === "平成15年度品川区一般会計補正予算");
+  assert.deepEqual(Array.from(rows, bill => bill.number), ["第38号議案", "第51号議案"]);
+  // 見出しの件数（14件＋決算5件）は実際の掲載数と一致させる
+  assert.equal(bills.filter(bill => bill.meetingId === "h15-3t").length, 19);
+  assert.match(rows[0].meeting.billsSection.lead, /14件と平成14年度決算5件/);
+  const [first, second] = rows;
+  // 分ける前の詳細URLとフォローは第38号が引き継ぐ
+  assert.equal(first.id, "h15-3t:record-kfmnyc");
+  assert.equal(second.id, "h15-3t:第51号議案");
+  assert.match(first.summary, /440,760千円追加.*128,975,438千円/);
+  assert.doesNotMatch(first.summary, /109,402/);
+  assert.match(second.summary, /衆議院議員選挙.*109,402千円追加.*129,084,840千円/);
+  assert.doesNotMatch(second.summary, /440,760/);
+  for (const bill of rows) assert.match(bill.summary, /公式ページでは.*1行/);
+  assert.deepEqual(
+    Array.from(new Set(Array.from(relations.bills[first.id].committees, row => row.committee))).sort(),
+    ["区民委員会", "厚生委員会", "建設委員会", "文教委員会", "総務委員会"].sort());
+  assert.equal(relations.immediate[second.id].dayId, "h15-20031014-honkaigi");
+  assert.equal(relations.bills[second.id], undefined);
+});
+
+test("平成26年第3回の第56号の概要に第78号の選挙費を混ぜない", () => {
+  const { bills } = supplementaryBills("h26");
+  const first = bills.find(bill => bill.id === "h26-3t:record-y3j94h");
+  assert.match(first.summary, /５９５，３３３千円追加.*債務負担行為/);
+  assert.doesNotMatch(first.summary, /１４６，２８７|１４７，４４１，０７２/);
+  assert.match(first.summary, /公式ページでは.*1行.*第78号議案/);
+  const second = bills.find(bill => bill.id === "h26-3t:第78号議案");
+  assert.match(second.summary, /1億4,628万7,000円/);
 });
