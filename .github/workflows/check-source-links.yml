@@ -1,0 +1,19 @@
+name: 出典リンクの検査
+
+# 公開ワークフロー（pages.yml）にある出典リンクの検査を、PRの段階でも走らせる。
+# 公開時にしか走らないと、公式サイトの旧URLが混ざってもマージするまで分からず、
+# 公開が止まる（2026-12-04〜12-08に実際に止まった）。
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check-source-links:
+    runs-on: ubuntu-latest
+    steps:
+      - name: リポジトリを取得
+        uses: actions/checkout@v6
+      - name: 出典リンクを検査
+        run: node --test scripts/source-link.test.mjs
