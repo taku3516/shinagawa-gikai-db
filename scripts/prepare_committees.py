@@ -255,7 +255,8 @@ def meeting_id_for(iso_date: str, committee: str) -> str:
         return "r08-1r"
     if month == 6 and day <= 12:
         return "r08-m06"
-    if month <= 7 and day <= 9:
+    # 月と日を組で比べる。別々に比べると、6月下旬が「9日より後」として外れる
+    if (month, day) <= (7, 9):
         return "r08-2t"
     if month <= 8:
         return "r08-m0708"

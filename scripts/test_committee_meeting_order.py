@@ -79,6 +79,32 @@ class MeetingAssignmentTest(unittest.TestCase):
         pc.configure_year(2025)
         self.assertEqual(pc.meeting_id_for("2025-12-05", "総務委員会"), "r07-cm12")
 
+    def test_r08_second_session_includes_late_june(self) -> None:
+        pc.configure_year(2026)
+        for day in ("2026-06-24", "2026-06-29", "2026-06-30", "2026-07-09"):
+            self.assertEqual(pc.meeting_id_for(day, "総務委員会"), "r08-2t", day)
+        # 前後の区切りは変えない
+        self.assertEqual(pc.meeting_id_for("2026-06-12", "総務委員会"), "r08-m06")
+        self.assertEqual(pc.meeting_id_for("2026-07-27", "総務委員会"), "r08-m0708")
+
+    def test_committed_r08_sessions_match_generator(self) -> None:
+        """掲載中の委員会の振り分け先が、生成の判定とずれないようにする。"""
+        pc.configure_year(2026)
+        script = (
+            "const fs=require('fs');const year={meetings:[]};"
+            "global.window={SHINAGAWA_DB:{years:{r08:year}}};"
+            "const run=(n)=>eval(fs.readFileSync('data/'+n,'utf8'));"
+            "run('r08-committees.js');year.committeeDataParts.forEach(run);"
+            "console.log(JSON.stringify(year.committeeSessions.map("
+            "(s)=>[s.dateIso,s.committee,s.meetingId])))"
+        )
+        root = Path(__file__).resolve().parents[1]
+        result = subprocess.run(["node", "-e", script], capture_output=True, text=True, check=True, cwd=root)
+        rows = json.loads(result.stdout)
+        self.assertTrue(rows)
+        wrong = [row for row in rows if pc.meeting_id_for(row[0], row[1]) != row[2]]
+        self.assertEqual(wrong, [])
+
 
 if __name__ == "__main__":
     unittest.main()
