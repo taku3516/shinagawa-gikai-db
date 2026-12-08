@@ -500,6 +500,16 @@
       }).join("");
     }
 
+    /**
+     * 「公式資料」欄のリンク名。会議録は会議録の名前を残し、公式資料と区別する。
+     * @param {{name: string}} meeting @param {{type?: string, label?: string}} link @returns {string}
+     */
+    function officialLinkLabel(meeting, link) {
+      return link.type === "minutes" && link.label
+        ? `${meeting.name}：${link.label}`
+        : `${meeting.name}の公式資料`;
+    }
+
     function renderDetail(item) {
       // 同じ資料が定例会ごとに並ぶため、どの定例会の資料かが分かるラベルにする
       const officialLinks = [];
@@ -509,7 +519,7 @@
         [...(meeting.links || []), ...(entry.links || [])].forEach((link) => {
           if (!link.url || seen.has(link.url)) return;
           seen.add(link.url);
-          officialLinks.push({ type: link.type, url: link.url, label: `${meeting.name}の公式資料` });
+          officialLinks.push({ type: link.type, url: link.url, label: officialLinkLabel(meeting, link) });
         });
       });
       const meetingNames = item.history.map((entry) => meetingOf(entry.meetingId).name);
