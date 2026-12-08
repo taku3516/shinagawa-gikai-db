@@ -422,6 +422,45 @@ class GeneratedMinutesIntroTest(unittest.TestCase):
             self.assertIn(row["committee"], item["committeeNames"], item["id"])
 
 
+class CommitteeNameFallbackTest(unittest.TestCase):
+    """公式ページの略称が議題名の番号から作る表で決まらないときは、収録した全委員会の名前から探す。"""
+
+    KNOWN = {"行財政改革特別委員会": "行財政改革特別委員会"}
+    ALL = {name: name for name in ("行財政改革特別委員会", "ＳＤＧｓ推進・行財政改革特別委員会",
+                                   "まちづくり・公共交通推進特別委員会", "建設委員会")}
+
+    def official(self, committee: str) -> list[dict]:
+        return [{"era": "令和", "eraYear": 8, "kind": "請願", "number": 9, "branch": None, "title": "路線バスに関する請願",
+                 "committee": committee, "committeeVoteDate": "令和8年11月6日", "committeeResult": "不採択"}]
+
+    def test_表に無い略称は全委員会の名前から1つに決める(self) -> None:
+        self.assertEqual(petitions.committee_name("まちづくり・公共交通", self.KNOWN, self.ALL),
+                         "まちづくり・公共交通推進特別委員会")
+
+    def test_表で決まる略称は全委員会の名前で曖昧にしない(self) -> None:
+        self.assertEqual(petitions.committee_name("行革", self.KNOWN, self.ALL), "行財政改革特別委員会")
+
+    def test_全委員会でも決まらなければ略称のまま(self) -> None:
+        self.assertEqual(petitions.committee_name("行革", {}, self.ALL), "行革委員会")
+
+    def test_台帳の付託先と画面用の名前が正式名になる(self) -> None:
+        seen: list[str] = []
+
+        def lookup(item: dict, referred: str) -> list[dict]:
+            seen.append(referred)
+            return []
+
+        item, = petitions.build_items([], [], self.official("まちづくり・公共交通"), official_lookup=lookup,
+                                      all_committees=self.ALL)
+        self.assertEqual(seen, ["まちづくり・公共交通推進特別委員会"])
+        self.assertEqual(item["committeeNames"], ["まちづくり・公共交通推進特別委員会"])
+        self.assertEqual(item["official"]["committeeName"], "まちづくり・公共交通推進特別委員会")
+
+    def test_略称に委員会を付ければ正しい名前には画面用の名前を足さない(self) -> None:
+        item, = petitions.build_items([], [], self.official("建設"), all_committees=self.ALL)
+        self.assertNotIn("committeeName", item["official"])
+
+
 class OfficialDateTest(unittest.TestCase):
     """公式ページだけで審査経過のない案件は、公式の委員会採決日と同じ日の同名の委員会に結ぶ。"""
 
