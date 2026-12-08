@@ -832,68 +832,157 @@ def build_all(use_minutes: bool = True) -> tuple[dict[str, dict], dict[str, dict
 
 
 # 委員会に付託せず本会議で直ちに採決した議案（人事の同意・推薦、議員提出の決議など）。
-# 「本件につきましては（会議規則の規定により、委員会付託を省略し、）直ちに採決いたします」の形に限る。
-# 「日程第2および第3の2件につきましては」のように対象を絞った発言は、同じ見出しの他の議案が付託されるので採らない
+# 「本件につきましては（会議規則の規定により、委員会付託を省略し、）直ちに採決いたします」の形と、
+# 「追加日程第3および追加日程第4の2件につきましては、直ちに採決」のように見出しの日程番号で対象を指定する形を読む
 AGENDA_RE = re.compile(r"議題に供します|議題といたします|議題とします")
 AGENDA_HEADING_END_RE = re.compile(r"本件|説明|〔|初め|まず")
-AGENDA_BILL_RE = re.compile(r"(議員提出)?第(\d{1,3})号議案")
-IMMEDIATE_RE = re.compile(
-    r"本(?:件|案)(?:につきまして|について)?は[、,]?(?:[^。]{0,40}?規定により[、,]?)?"
-    r"(?:委員会(?:の)?付託を省略し[、,]?)?直ちに採決(?:いたします|することに)")
-IMMEDIATE_DECIDED_RE = re.compile(r"直ちに採決することに決定")
+# 見出しの1項目の始まり（「日程第3」「追加日程第1」「追加日程(3)第1」）
+AGENDA_ITEM_RE = re.compile(r"(?:追加)?日程(?:\(\d+\))?第(\d{1,3})")
+AGENDA_BILL_RE = re.compile(r"^(議員提出)?第(\d{1,3})号議案")
+# 「次に、日程第18議員派遣の件を議題に供します」のように、件名が「議題に供します」の前にある形
+AGENDA_BEFORE_RE = re.compile(r"(?:追加)?日程(?:\(\d+\))?第(\d{1,3})([^。]{2,60}?)を$")
+IMMEDIATE_TAIL = (r"(?:[^。]{0,40}?規定により[、,]?)?(?:いずれも[、,]?)?"
+                  r"(?:(?:委員会(?:の)?付託|議案説明)を省略(?:して|し)[、,]?)?直ちに採決を?(?:いたします|することに)")
+IMMEDIATE_RE = re.compile(r"本(?:件|案)(?:につきまして|について)?は[、,]?" + IMMEDIATE_TAIL)
+NAMED_ITEMS = r"(?:追加)?日程第\d{1,3}(?:(?:および|並びに|、|,|から)[、,]?(?:追加)?(?:日程)?第\d{1,3}(?:まで)?)*"
+IMMEDIATE_NAMED_RE = re.compile("(" + NAMED_ITEMS + r")(?:の\d+件)?につきましては[、,]?" + IMMEDIATE_TAIL)
+IMMEDIATE_DECIDED_RE = re.compile(r"直ちに採決することに決定|ご異議なしと認め[、,]?さよう決定")
 COMMITTEE_REFERRED_RE = re.compile(r"に付託(?:いた|し)|付託表")
 # 見出しの議案を1件ずつ説明・採決する議事は、「本件」がどれを指すか決められないので採らない
 ONE_BY_ONE_RE = re.compile(r"日程第\d+(?:について)[、,]?(?:提案理由の)?説明")
+KANJI_NUMBER_RE = re.compile(r"第([一二三四五六七八九十百]+)")
+KANJI_DIGITS = {char: index for index, char in enumerate("一二三四五六七八九", 1)}
 
 
-def immediate_decisions(voices: list[dict]) -> dict[BILL_KEY, int]:
-    """本会議1日ぶんの発言から、直ちに採決した議案の番号と、その旨を諮った発言番号を読む。"""
-    texts = [js_normalize(voice.get("text") or "") for voice in voices]
+def kanji_to_int(text: str) -> int:
+    """「五十九」のような漢数字を数にする（百の位まで）。"""
+    total = current = 0
+    for char in text:
+        if char in KANJI_DIGITS:
+            current = KANJI_DIGITS[char]
+        else:
+            total += (current or 1) * (100 if char == "百" else 10)
+            current = 0
+    return total + current
+
+
+def named_item_numbers(named: str) -> set[int]:
+    """「日程第3から日程第5まで」「日程第2および日程第3」の日程番号を、範囲を広げて返す。"""
+    numbers: set[int] = set()
+    previous = None
+    for match in re.finditer(r"(から[、,]?(?:追加)?(?:日程)?)?第(\d{1,3})", named):
+        number = int(match.group(2))
+        if match.group(1) and previous is not None:
+            numbers.update(range(previous, number + 1))
+        numbers.add(number)
+        previous = number
+    return numbers
+
+
+def heading_items(heading: str) -> list[dict]:
+    """議事の見出しを、日程番号・議案番号（無ければ None）・件名の一覧にする。"""
+    parts = list(AGENDA_ITEM_RE.finditer(heading))
+    items = []
+    for match, following in zip(parts, parts[1:] + [None]):
+        text = heading[match.end():following.start() if following else len(heading)]
+        text = re.sub(r"[─━]+", "", text).strip("、。,")
+        bill = AGENDA_BILL_RE.match(text)
+        key = ("議員提出" if bill.group(1) else "区長提出", int(bill.group(2))) if bill else None
+        items.append({"item": int(match.group(1)), "key": key, "title": text[bill.end():] if bill else text})
+    return items
+
+
+def agenda_items(voices: list[dict]) -> list[dict]:
+    """本会議1日ぶんの発言から、議事の見出しの項目を読む。
+    直ちに採決した項目には、その旨を諮った発言番号 voiceIndex を付ける（付託などは None）。"""
+    texts = [KANJI_NUMBER_RE.sub(lambda m: f"第{kanji_to_int(m.group(1))}", js_normalize(voice.get("text") or ""))
+             for voice in voices]
     full = "".join(texts)
     starts: list[int] = []
     position = 0
     for text in texts:
         starts.append(position)
         position += len(text)
-    agendas = [match.start() for match in AGENDA_RE.finditer(full)]
-    found: dict[BILL_KEY, int] = {}
-    for begin, end in zip(agendas, agendas[1:] + [len(full)]):
-        segment = full[begin:end]
-        asked = IMMEDIATE_RE.search(segment)
-        if (not asked or not IMMEDIATE_DECIDED_RE.search(segment, asked.start())
-                or COMMITTEE_REFERRED_RE.search(segment)):
-            continue
+    agendas = list(AGENDA_RE.finditer(full))
+    found: list[dict] = []
+    for agenda, following in zip(agendas, agendas[1:] + [None]):
+        begin = agenda.start()
+        segment = full[begin:following.start() if following else len(full)]
         heading_end = AGENDA_HEADING_END_RE.search(segment)
-        heading = segment[:heading_end.start()] if heading_end else segment
-        keys = [("議員提出" if match.group(1) else "区長提出", int(match.group(2)))
-                for match in AGENDA_BILL_RE.finditer(heading)]
-        if len(keys) > 1 and ONE_BY_ONE_RE.search(segment):
-            continue
-        voice = voices[bisect.bisect_right(starts, begin + asked.start()) - 1]
-        for key in keys:
-            found[key] = voice["i"]
+        items = heading_items(segment[:heading_end.start()] if heading_end else segment)
+        if not items:
+            before = AGENDA_BEFORE_RE.search(full[max(0, begin - 120):begin].removesuffix("一括"))
+            if before:
+                items = heading_items(f"日程第{before.group(1)}{before.group(2)}")
+        decided: dict[int, int] = {}  # 見出しの何番目の項目か → 諮った位置
+
+        def confirmed(asked: re.Match) -> bool:
+            return bool(IMMEDIATE_DECIDED_RE.search(segment, asked.start()))
+
+        for asked in IMMEDIATE_NAMED_RE.finditer(segment):
+            if confirmed(asked):
+                numbers = named_item_numbers(asked.group(1))
+                for index, item in enumerate(items):
+                    if item["item"] in numbers:
+                        decided[index] = asked.start()
+        asked = IMMEDIATE_RE.search(segment)
+        if (asked and confirmed(asked) and not COMMITTEE_REFERRED_RE.search(segment)
+                and not (len(items) > 1 and ONE_BY_ONE_RE.search(segment))):
+            for index in range(len(items)):
+                decided.setdefault(index, asked.start())
+        for index, item in enumerate(items):
+            voice = None
+            if index in decided:
+                voice = voices[bisect.bisect_right(starts, begin + decided[index]) - 1]["i"]
+            found.append({**item, "voiceIndex": voice})
     return found
+
+
+def immediate_decisions(voices: list[dict]) -> dict[BILL_KEY, int]:
+    """直ちに採決した議案の番号と、その旨を諮った発言番号を読む。"""
+    return {item["key"]: item["voiceIndex"] for item in agenda_items(voices)
+            if item["key"] and item["voiceIndex"]}
+
+
+def agenda_title(title: object) -> str:
+    """件名の照合用の形。番号の表記・末尾のかっこ書き・「について」を除く。"""
+    text = re.sub(r"^(?:.*?号\s*議案)+", "", js_normalize(title or ""))
+    return re.sub(r"について$", "", re.sub(r"\([^()]*\)$", "", text))
+
+
+def titles_match(bill_title: str, item_title: str) -> bool:
+    """件名が同じか。要旨が「…につき意見を求めること」の手前で終わる収録だけは、前方一致を認める。"""
+    return bool(bill_title) and (item_title == bill_title or item_title.startswith(bill_title + "につき"))
 
 
 def immediate_relations(bills: list[dict], days: list[dict], committees: dict[str, dict],
                         recovered: Optional[dict[str, BILL_KEY]] = None) -> dict[str, dict]:
     """直ちに採決した議案を、議案ID → 本会議の日と発言番号 にする。
-    付託された委員会審査がある議案は除く（議会運営委員会の協議は付託ではないので残す）。"""
-    by_meeting: dict[str, dict[BILL_KEY, dict]] = {}
+    付託された委員会審査がある議案は除く（議会運営委員会の協議は付託ではないので残す）。
+    番号の分からない議案は件名で結ぶ。同じ会議の同じ件名の項目が、すべて直ちに採決された場合に限る。"""
+    by_meeting: dict[str, list[tuple[dict, dict]]] = {}
     for day in days:
-        for key, voice_index in immediate_decisions(day["voices"]).items():
-            by_meeting.setdefault(day["meetingId"], {})[key] = {
-                "dayId": day["id"], "date": day["date"], "voiceIndex": voice_index}
+        for item in agenda_items(day["voices"]):
+            entry = {"dayId": day["id"], "date": day["date"], "voiceIndex": item["voiceIndex"]}
+            by_meeting.setdefault(day["meetingId"], []).append((item, entry))
     result: dict[str, dict] = {}
     for bill in bills:
         identifier = bill_id(bill)
         reviewed = committees.get(identifier, {}).get("committees", [])
         if any(row["committee"] != UNEI_COMMITTEE for row in reviewed):
             continue
+        items = by_meeting.get(bill.get("meetingId"), [])
         key = bill_key(bill) or (recovered or {}).get(identifier)
-        entry = by_meeting.get(bill.get("meetingId"), {}).get(key)
-        if entry:
-            result[identifier] = entry
+        if key:
+            matched = [entry for item, entry in items if item["key"] == key and entry["voiceIndex"]]
+        else:
+            title = agenda_title(bill.get("title"))
+            same = [(item, entry) for item, entry in items
+                    if titles_match(title, agenda_title(item["title"]))
+                    and (item["key"] is None or item["key"][0] == proposer_kind(bill))]
+            matched = [entry for _, entry in same] if all(entry["voiceIndex"] for _, entry in same) else []
+        if matched:
+            result[identifier] = matched[-1] if key else matched[0]
     return result
 
 

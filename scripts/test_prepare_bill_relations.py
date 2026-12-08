@@ -1032,10 +1032,10 @@ class ImmediateDecisionTest(unittest.TestCase):
         voices = self.voices(self.agenda(3), ask, self.DONE)
         self.assertEqual(relations.immediate_decisions(voices), {("区長提出", 63): 2})
 
-    def test_ignores_a_decision_limited_to_some_agenda_items(self) -> None:
+    def test_reads_only_the_agenda_items_named_in_the_decision(self) -> None:
         ask = "日程第3および日程第4の2件につきましては、委員会付託を省略し、直ちに採決することに賛成の方はご起立願います。"
-        voices = self.voices(self.agenda(3, 4, 5), ask, self.DONE)
-        self.assertEqual(relations.immediate_decisions(voices), {})
+        voices = self.voices(self.agenda(3, 4, 5), ask, "日程第5につきましては総務委員会に付託いたします。", self.DONE)
+        self.assertEqual(relations.immediate_decisions(voices), {("区長提出", 63): 2, ("区長提出", 64): 2})
 
     def test_ignores_bill_numbers_mentioned_only_in_the_explanation(self) -> None:
         explanation = "ただいま議題に供されました本決議は、第77号議案の請負契約に対するものです。"
@@ -1054,6 +1054,59 @@ class ImmediateDecisionTest(unittest.TestCase):
     def test_ignores_items_explained_one_by_one(self) -> None:
         voices = self.voices(self.agenda(3, 4), "初めに、日程第3について説明願います。", self.ASK, self.DONE)
         self.assertEqual(relations.immediate_decisions(voices), {})
+
+    def test_reads_a_range_of_agenda_items(self) -> None:
+        ask = "追加日程第3から追加日程第5までの3件につきましては、直ちに採決いたしますが、ご異議ありませんか。"
+        voices = self.voices(self.agenda(3, 4, 5), ask, self.DONE)
+        self.assertEqual(sorted(relations.immediate_decisions(voices)),
+                         [("区長提出", 63), ("区長提出", 64), ("区長提出", 65)])
+
+    def test_reads_kanji_numbers(self) -> None:
+        agenda = "追加日程第五を議題に供します。追加日程第五第五十九号議案監査委員の選任同意について本件について説明願います。"
+        voices = self.voices(agenda, self.ASK, self.DONE)
+        self.assertEqual(relations.immediate_decisions(voices), {("区長提出", 59): 2})
+
+    def test_reads_omitted_explanation_and_the_other_way_of_deciding(self) -> None:
+        for ask in ("本件につきましては、いずれも議案説明を省略し、直ちに採決いたしますが、ご異議ございませんか。",
+                    "本件につきましては議案説明を省略して、直ちに採決いたしますが、ご異議ありませんか。",
+                    "本件につきましては直ちに採決をいたしますが、ご異議ありませんか。"):
+            voices = self.voices(self.agenda(3), ask, "ご異議なしと認め、さよう決定いたします。")
+            self.assertEqual(relations.immediate_decisions(voices), {("区長提出", 63): 2}, ask)
+
+    def test_reads_omitted_referral_written_with_te(self) -> None:
+        ask = "本件につきましては、会議規則第37条第2項の規定により、委員会付託を省略して直ちに採決いたしますが、ご異議ありませんか。"
+        voices = self.voices(self.agenda(3), ask, self.DONE)
+        self.assertEqual(relations.immediate_decisions(voices), {("区長提出", 63): 2})
+
+    def relate(self, bills: list[dict], *voices: str) -> dict:
+        days = [{"id": "d", "meetingId": "h19-1t", "date": "2007年3月27日", "voices": self.voices(*voices)}]
+        return relations.immediate_relations(bills, days, {})
+
+    def unnumbered(self, name: str, title: str, proposer: str = "区長提出") -> dict:
+        return {"meetingId": "h19-1t", "number": "", "recordKey": f"record-{name}", "proposer": proposer, "title": title}
+
+    def test_matches_unnumbered_bills_by_title(self) -> None:
+        bill = self.unnumbered("a", "人権擁護委員の推薦")
+        found = self.relate([bill], self.agenda(3, 4), self.ASK, self.DONE)
+        self.assertEqual(found[relations.bill_id(bill)]["voiceIndex"], 2)
+
+    def test_matches_an_agenda_item_without_a_bill_number(self) -> None:
+        bill = self.unnumbered("a", "議員派遣の件（オークランド市公式訪問団派遣）", "議員提出")
+        after = "次に、日程第18議員派遣の件を議題に供します。"
+        before = "次に、一括議題に供します。日程第24議員派遣の件本件につきましては、お手元に配付の文書のとおりであります。"
+        for agenda in (after + "本件につきましては、お手元に配付の文書のとおりであります。", before):
+            found = self.relate([bill], agenda, self.ASK, self.DONE)
+            self.assertIn(relations.bill_id(bill), found, agenda)
+
+    def test_does_not_match_by_title_when_a_same_titled_item_was_referred(self) -> None:
+        bill = self.unnumbered("a", "人権擁護委員の推薦につき意見を求めることについて")
+        found = self.relate([bill], self.agenda(3), self.ASK, self.DONE,
+                            self.agenda(4), "本件は総務委員会に付託いたします。")
+        self.assertEqual(found, {})
+
+    def test_does_not_match_a_shorter_title_that_is_only_a_prefix(self) -> None:
+        bill = self.unnumbered("a", "人権擁護委員")
+        self.assertEqual(self.relate([bill], self.agenda(3), self.ASK, self.DONE), {})
 
     def test_skips_bills_that_already_have_a_committee_review(self) -> None:
         bill = {"meetingId": "r07-1t", "number": "第63号議案", "proposer": "区長提出", "title": "甲"}
