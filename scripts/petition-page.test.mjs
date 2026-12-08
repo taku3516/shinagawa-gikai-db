@@ -154,3 +154,8 @@ test("「公式資料」欄は、会議録に会議録の名前を付けて公�
   assert.equal(context.officialLinkLabel(meeting, { type: "minutes" }), "平成30年第1回臨時会の公式資料");
   assert.match(source("renderDetail"), /label: officialLinkLabel\(meeting, link\)/);
 });
+
+test("委員会の絞り込みは、付託先だけの案件も含むことが分かる名前にする", () => {
+  // 審査を確認できない付託案件も選べるので、「審査した委員会」とは呼ばない
+  assert.match(html, /<label for="f-committee">付託・審査した委員会<\/label>/);
+});
