@@ -221,10 +221,12 @@ def load_minutes(year_id: str, minutes_id: str) -> Optional[dict]:
 
 
 def load_plenary_days(year_id: str) -> list[dict]:
+    """その年に開かれた本会議の日。年をまたいだ会議の日は目次が両方の年に載るので、開催した年でだけ数える。"""
     path = DATA / f"{year_id}-plenary-minutes.js"
     if not path.exists():
         return []
-    return read_json_value(path.read_text(encoding="utf-8"), "year.plenaryMinutes =") or []
+    days = read_json_value(path.read_text(encoding="utf-8"), "year.plenaryMinutes =") or []
+    return [day for day in days if day["id"].startswith(f"{year_id}-")]
 
 
 def build_resolvers() -> tuple[Resolver, Resolver]:

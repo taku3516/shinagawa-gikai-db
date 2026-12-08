@@ -197,6 +197,18 @@
     "characters": 4820,
     "voices": 17,
     "hasFullText": true
+  },
+  {
+    "id": "r05-20230112-honkaigi",
+    "meetingId": "r04-4t",
+    "dateIso": "2023-01-12",
+    "date": "2023年1月12日",
+    "dayLabel": "第4日目",
+    "title": "2023年1月12日 令和４年_第４回定例会（第４日目）",
+    "sourceUrl": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=650#one",
+    "characters": 34203,
+    "voices": 101,
+    "hasFullText": true
   }
 ];
 

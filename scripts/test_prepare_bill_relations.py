@@ -8,7 +8,11 @@
 
 from __future__ import annotations
 
+import json
+import tempfile
 import unittest
+from pathlib import Path
+from unittest import mock
 
 from scripts import prepare_bill_relations as relations
 
@@ -1193,6 +1197,29 @@ class PetitionIndexTest(unittest.TestCase):
         index = relations.load_petitions_by_topic()
         self.assertTrue(all(topic_id for _, topic_id in index), "議題IDが空の索引がある")
 
+
+
+def write_straddling_year(root: Path) -> None:
+    """令和4年の目次に、令和5年に置いた全文（年をまたいだ日）が載っている状態を作る。"""
+    day = {"id": "r05-20230112-honkaigi", "meetingId": "r04-4t", "date": "2023年1月12日"}
+    (root / "r04-plenary-minutes.js").write_text(
+        "year.plenaryMinutes = " + json.dumps([day], ensure_ascii=False) + ";\n", encoding="utf-8")
+    (root / "minutes" / "r05").mkdir(parents=True)
+    voices = [{"i": 1, "speaker": "区長", "text": "第121号議案、副区長の選任同意について"}]
+    (root / "minutes" / "r05" / "r05-20230112-honkaigi.js").write_text(
+        "registerMinutes(" + json.dumps({"voices": voices}, ensure_ascii=False) + ");\n", encoding="utf-8")
+
+
+class StraddlingDayTest(unittest.TestCase):
+    def test_年をまたいだ日の全文は日のIDの年から読む(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            write_straddling_year(root)
+            with mock.patch.object(relations, "DATA", root), mock.patch.object(relations, "ROOT", root):
+                days = relations.load_plenary_days("r04")
+                titles = relations.load_plenary_bill_titles("r04")
+        self.assertEqual([day["id"] for day in days], ["r05-20230112-honkaigi"])
+        self.assertIn("r04-4t", titles)
 
 
 if __name__ == "__main__":

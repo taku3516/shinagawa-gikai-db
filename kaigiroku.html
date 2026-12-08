@@ -1164,6 +1164,12 @@
       return [...groups.entries()].map(([key, days]) => {
         const characters = days.reduce((total, day) => total + (day.characters || 0), 0);
         const name = plenaryMeetingName(days[0]) || key;
+        // 定例会が年をまたぐと、前の年の会議の日がこの年に開かれる。議案・質問はその会議の年にある。
+        const ownerYear = /^[hr]\d{2}-/.test(key) ? key.slice(0, 3) : year.id;
+        const lead = ownerYear === year.id
+          ? "公式の正式会議録を、開催日ごとに全文そのまま掲載しています。議案・質問の一覧は公式サイトに掲載がないため、この会議は全文のみの掲載です。"
+          : `年をまたいで開かれた${name}のうち、この年に開かれた日の公式の正式会議録を、全文そのまま掲載しています。
+             <a href="kaigiroku.html?year=${esc(ownerYear)}#meeting-${esc(key)}">${esc(name)}の議案・質問を見る</a>`;
         return `<details class="meeting-accordion" id="meeting-${esc(key)}">
           <summary>
             <span>
@@ -1180,8 +1186,7 @@
           </summary>
           <div class="meeting-accordion__content"><section><div class="container">
             <h2>${esc(name)}</h2>
-            <p class="section-lead">公式の正式会議録を、開催日ごとに全文そのまま掲載しています。
-              議案・質問の一覧は公式サイトに掲載がないため、この会議は全文のみの掲載です。</p>
+            <p class="section-lead">${lead}</p>
             ${plenaryFullTextHtml(days)}
           </div></section></div>
         </details>`;
@@ -1777,7 +1782,10 @@
       async function showHashTarget() {
         const hashId = decodedHashId();
         const hashYear = site.years.find((y) => hashBelongsToYear(hashId, y.id) && y.available);
-        if (hashYear && sel.value !== hashYear.id) await showYear(hashYear.id);
+        // 年をまたいだ会議の日は両方の年の画面にある。今の画面にあれば、年を切り替えない。
+        const shownHere = ((activeYear || {}).plenaryMinutes || [])
+          .some((day) => hashId.startsWith(`plenary-${day.id}-`));
+        if (hashYear && !shownHere && sel.value !== hashYear.id) await showYear(hashYear.id);
         await openAccordionForHash(true);
       }
 

@@ -185,6 +185,11 @@ def plenary_bill_titles(text: str) -> list[tuple[BILL_KEY, str]]:
     return found
 
 
+def plenary_minutes_path(day_id: str) -> Path:
+    """本会議の全文の置き場所。年をまたいだ日もあるので、目次の年ではなく日のIDの年から決める。"""
+    return DATA / "minutes" / day_id.split("-")[0] / f"{day_id}.js"
+
+
 def load_plenary_bill_titles(year_id: str) -> dict[str, dict[str, set[BILL_KEY]]]:
     """1年分の本会議の会議録から、会議ID → 件名 → 議案番号の集合 を作る。"""
     index_path = DATA / f"{year_id}-plenary-minutes.js"
@@ -193,7 +198,7 @@ def load_plenary_bill_titles(year_id: str) -> dict[str, dict[str, set[BILL_KEY]]
     days = pp.read_json_value(index_path.read_text(encoding="utf-8"), "year.plenaryMinutes =") or []
     result: dict[str, dict[str, set[BILL_KEY]]] = {}
     for day in days:
-        path = DATA / "minutes" / year_id / f"{day['id']}.js"
+        path = plenary_minutes_path(day["id"])
         if not path.exists():
             continue
         doc = pp.read_json_value(path.read_text(encoding="utf-8"), "registerMinutes(")
@@ -223,7 +228,7 @@ def load_plenary_designations(year_id: str) -> dict[str, dict[int, tuple[str, st
         index_path = DATA / f"{year_id}-plenary-minutes.js"
         days = (pp.read_json_value(index_path.read_text(encoding="utf-8"), "year.plenaryMinutes =") or []) if index_path.exists() else []
         for day in days:
-            path = DATA / "minutes" / year_id / f"{day['id']}.js"
+            path = plenary_minutes_path(day["id"])
             doc = pp.read_json_value(path.read_text(encoding="utf-8"), "registerMinutes(") if path.exists() else None
             for voice in (doc or {}).get("voices") or []:
                 for match in DESIGNATION_RE.finditer(js_normalize(voice.get("text") or "")):
@@ -993,7 +998,7 @@ def load_plenary_days(year_id: str) -> list[dict]:
         return []
     days = []
     for day in pp.read_json_value(index_path.read_text(encoding="utf-8"), "year.plenaryMinutes =") or []:
-        path = DATA / "minutes" / year_id / f"{day['id']}.js"
+        path = plenary_minutes_path(day["id"])
         if not path.exists():
             continue
         doc = pp.read_json_value(path.read_text(encoding="utf-8"), "registerMinutes(")

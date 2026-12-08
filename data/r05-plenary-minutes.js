@@ -8,7 +8,7 @@
   year.plenaryMinutes = [
   {
     "id": "r05-20230112-honkaigi",
-    "meetingId": "r05-4t",
+    "meetingId": "r04-4t",
     "dateIso": "2023-01-12",
     "date": "2023年1月12日",
     "dayLabel": "第4日目",
