@@ -949,7 +949,7 @@ window.SHINAGAWA_CIVIC_SOURCES = {
     };
   }
 
-  // 第3回の一般会計補正予算は、第38号の議決と同じ日に、選挙費の第51号を追加で議決している。
+  // 第3回の一般会計補正予算は2件。第38号の議決と同じ日に、選挙費の第51号を追加上程して議決している。
   civic.billDetails["h15-3t:record-kfmnyc"] = {
     timeline: [
       { stage: "上程", date: "2003-09-26", label: "本会議で第38号議案を上程", url: minutesUrl(68) },
@@ -958,8 +958,13 @@ window.SHINAGAWA_CIVIC_SOURCES = {
         stage: "審査", date: "2003-09-29", label: `${name}委員会で所管分を審査・採決`, url: minutesUrl(id)
       })),
       { stage: "審査", date: "2003-09-30", label: "総務委員会で総合審査・採決", url: minutesUrl(1628) },
-      { stage: "表決", date: "2003-10-14", label: "本会議で第38号議案を異議なしにより原案可決", url: minutesUrl(70) },
-      { stage: "表決", date: "2003-10-14", label: "衆議院解散に伴う選挙費の第51号議案を追加上程し、直ちに異議なしにより原案可決", url: minutesUrl(70) }
+      { stage: "表決", date: "2003-10-14", label: "本会議で第38号議案を異議なしにより原案可決", url: minutesUrl(70) }
+    ]
+  };
+  civic.billDetails["h15-3t:第51号議案"] = {
+    timeline: [
+      { stage: "上程", date: "2003-10-14", label: "衆議院解散に伴う選挙費の第51号議案を本会議に追加上程", url: minutesUrl(70) },
+      { stage: "表決", date: "2003-10-14", label: "本会議で委員会に付託せず直ちに採決し、異議なしにより原案可決", url: minutesUrl(70) }
     ]
   };
 
