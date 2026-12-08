@@ -51,8 +51,9 @@
     .estimate-toggle input { width: 18px; height: 18px; margin: 0; accent-color: var(--main); }
 
     /* 月カレンダー */
-    .month-bar { display: flex; gap: 10px; align-items: center; justify-content: center; margin-bottom: 14px; }
-    .month-bar h3 { margin: 0; min-width: 9em; text-align: center; font-size: calc(18px * var(--fs)); font-variant-numeric: tabular-nums; }
+    /* 文字を大きくすると狭い画面で1行に収まらないので、折り返せるようにする */
+    .month-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: center; margin-bottom: 14px; }
+    .month-bar h3 { margin: 0; min-width: 8em; text-align: center; font-size: calc(18px * var(--fs)); font-variant-numeric: tabular-nums; }
     .month-button {
       min-width: 44px; min-height: 44px; border: 1px solid var(--main); border-radius: 3px;
       background: var(--card); color: var(--main-dark); font-size: calc(15px * var(--fs)); font-weight: 700; cursor: pointer;
