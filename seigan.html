@@ -207,12 +207,31 @@
 
     /* ---------- 一覧 ---------- */
 
+    // 付託先は分かるが、会議録にも公式の委員会審査結果にも審査が無い案件。「審査した」とは言えない
+    function reviewUnconfirmed(item) {
+      return !item.committees.length && item.committeeNames.length > 0 && !(item.official || {}).committeeResult;
+    }
+
+    // カードの1行目。定例会の記録が無い案件の日付は付託日なので、「で審査」とは書かない
+    function meetingLine(item, unconfirmed) {
+      if (item.status === "参考送付") return "参考送付（委員会の審査と議決はありません）";
+      if (!item.meetingCount) {
+        const referred = (item.official || {}).referredDate;
+        return referred ? `${esc(referred)}に付託` : "公式ページの掲載のみ";
+      }
+      if (item.meetingCount > 1) {
+        return `${esc(item.firstMeetingLabel)}に付託 → ${esc(item.latestMeetingLabel)}まで ${item.meetingCount}回の定例会で審査`;
+      }
+      return `${esc(item.firstMeetingLabel)}${unconfirmed ? "に付託" : "で審査"}`;
+    }
+
     function petitionCardHtml(item) {
       const meta = [];
-      meta.push(item.meetingCount > 1
-        ? `${esc(item.firstMeetingLabel)}に付託 → ${esc(item.latestMeetingLabel)}まで ${item.meetingCount}回の定例会で審査`
-        : `${esc(item.firstMeetingLabel)}で審査`);
-      if (item.committeeNames.length) {
+      const unconfirmed = reviewUnconfirmed(item);
+      meta.push(meetingLine(item, unconfirmed));
+      if (unconfirmed) {
+        meta.push(`付託先：${esc(item.committeeNames.join("・"))}（委員会の審査は確認できていません）`);
+      } else if (item.committeeNames.length) {
         meta.push(`委員会審査：${esc(item.committeeNames.join("・"))}${item.exchangeCount ? `（会議録の質疑${item.exchangeCount}件）` : ""}`);
       }
       return `
@@ -413,6 +432,7 @@
     }
 
     function examinedCommittees(item) {
+      if (reviewUnconfirmed(item)) return `確認できていません（付託先：${item.committeeNames.join("・")}）`;
       if (item.committeeNames.length) return item.committeeNames.join("・");
       return item.status === "参考送付" ? "なし（参考送付）" : "収録データからは特定できていません";
     }
