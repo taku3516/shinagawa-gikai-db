@@ -127,3 +127,19 @@ test("定例会の記録が無い付託案件は、付託日を審査日のよ�
   assert.match(unknown, /公式ページの掲載のみ/);
   assert.doesNotMatch(unknown, /公式ページのみに付託|公式ページのみで審査/);
 });
+
+test("審査の経過には、定例会の公式資料と、その案件の会議録だけを出す", () => {
+  const meetings = { "h13-4t": { name: "平成13年第4回定例会", links: [{ label: "公式資料を見る", url: "https://example.test/a" }] } };
+  context.meetingOf = id => meetings[id];
+  context.linkPill = link => `[${link.label}]`;
+  context.resultLabel = result => result;
+  const text = context.historyHtml({
+    status: "審議終了", title: "件名",
+    history: [{ meetingId: "h13-4t", result: "不採択", links: [{ label: "文教委員会の会議録", url: "https://example.test/m" }] }],
+  });
+  assert.match(text, /\[公式資料を見る\]\[文教委員会の会議録\]/);
+});
+
+test("詳細の「公式資料」欄にも、その案件の会議録を並べる", () => {
+  assert.match(source("renderDetail"), /\.\.\.\(meeting\.links \|\| \[\]\), \.\.\.\(entry\.links \|\| \[\]\)/);
+});

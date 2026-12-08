@@ -494,7 +494,7 @@ test("平成13年第2回定例会は正式会議録で確認できた議案と�
 });
 
 test("平成13年の税軽減に関する請願2件は委員会の判断と意見書を記録し本会議結果は採択とする", () => {
-  const { meetings, items } = context.window.SHINAGAWA_PETITIONS;
+  const { items } = context.window.SHINAGAWA_PETITIONS;
   const sourceContext = createContext({ window: {} });
   runInContext(readFileSync(new URL("../data/civic-sources.js", import.meta.url), "utf8"), sourceContext);
   const { petitionFollowup } = sourceContext.window.SHINAGAWA_CIVIC_SOURCES;
@@ -504,7 +504,8 @@ test("平成13年の税軽減に関する請願2件は委員会の判断と意�
     assert.equal(item.history[0].meetingId, "h13-4t");
     assert.equal(item.latestResult, "採択");
     assert.match(item.notes.join(""), /11月6日.*区民委員会.*採択すべき/);
-    assert.match(meetings["h13-4t"].links[0].url, /Id=18#one$/);
+    // 会議録は定例会ではなく、案件の審査経過が持つ
+    assert.match(item.history[0].links[0].url, /Id=18#one$/);
     assert.equal(petitionFollowup[id][0].date, "2001-12-07");
   }
 });
@@ -1260,7 +1261,7 @@ test("平成31年第1回定例会の質問55項目から質問者ごとの正式
 });
 
 test("平成14年の請願7件は委員会の判断と意見書を掲載し本会議結果を採択とする", () => {
-  const { meetings, items } = context.window.SHINAGAWA_PETITIONS;
+  const { items } = context.window.SHINAGAWA_PETITIONS;
   const sourceContext = createContext({ window: {} });
   runInContext(readFileSync(new URL("../data/civic-sources.js", import.meta.url), "utf8"), sourceContext);
   const { petitionFollowup } = sourceContext.window.SHINAGAWA_CIVIC_SOURCES;
@@ -1283,7 +1284,7 @@ test("平成14年の請願7件は委員会の判断と意見書を掲載し本�
       assert.equal(event.date, date);
       assert.match(event.source.url, new RegExp(`Id=${source}#one$`));
       assert.match(event.source.locator, new RegExp(`議員提出第${opinion}号議案`));
-      assert.ok(meetings[meeting].links.some(link => link.url === event.source.url));
+      assert.ok(item.history[0].links.some(link => link.url === event.source.url), id);
     }
   }
 });
@@ -1384,7 +1385,8 @@ test("平成14年の取り下げ承認を元の受理番号と当日の会議録
   for (const [id, meeting, source] of known) {
     const item = petitions.items.find(entry => entry.id === id);
     assert.equal(item?.history.find(entry => entry.meetingId === meeting)?.result, "取り下げ承認", id);
-    assert.ok(petitions.meetings[meeting].links.some(link => link.url.endsWith(`Id=${source}#one`)), id);
+    const entry = item.history.find(row => row.meetingId === meeting);
+    assert.ok(entry.links.some(link => link.url.endsWith(`Id=${source}#one`)), id);
   }
 });
 

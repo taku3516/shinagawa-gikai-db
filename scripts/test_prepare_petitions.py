@@ -623,3 +623,34 @@ class OfficialDateTest(unittest.TestCase):
         items = petitions.build_items([], [], official, official_lookup=lambda item, referred: rows)
         self.assertEqual([c["basis"] for c in items[0]["committees"]], [petitions.BASIS_OFFICIAL_DATE])
         self.assertEqual((items[0]["exchangeCount"], items[0]["committeeNames"]), (0, ["厚生委員会"]))
+
+
+class OwnMinutesLinksTest(unittest.TestCase):
+    """会議録のリンクは案件ごと、定例会で共通なのは公式資料だけ。"""
+
+    def test_minutes_links_stay_with_their_own_petition(self) -> None:
+        meta = next(year for year in petitions.load_site()["years"] if year["id"] == "h13")
+        records, _ = petitions.normalize_records(meta, petitions.load_year(meta))
+        records = [record for record in records if record["meetingId"] == "h13-4t"]
+
+        meetings = petitions.build_meetings(records)
+        self.assertEqual([link for link in meetings["h13-4t"]["links"] if link["type"] == "minutes"], [])
+
+        items = {item["id"]: item for item in petitions.build_items(records, [], [])}
+        links = items["p-h13-c24"]["history"][0]["links"]
+        self.assertEqual([link["label"] for link in links], ["2001年11月6日の文教委員会の会議録"])
+
+    def test_common_official_link_remains_on_the_meeting(self) -> None:
+        official = {"type": "official", "label": "公式資料を見る", "url": "https://example.test/a"}
+        minutes = {"type": "minutes", "label": "会議録", "url": "https://example.test/m"}
+        record = {"yearId": "r08", "yearLabel": "令和8年", "meetingId": "r08-1t", "meetingName": "第1回",
+                  "meetingOrder": 0, "links": [official, minutes]}
+        self.assertEqual(petitions.build_meetings([record])["r08-1t"]["links"], [official])
+
+    def test_generated_data_keeps_minutes_links_per_petition(self) -> None:
+        text = petitions.OUT_PATH.read_text(encoding="utf-8")
+        meetings = json.loads(text.split("  meetings: ", 1)[1].split(",\n  items: [", 1)[0])
+        self.assertFalse([link for m in meetings.values() for link in m["links"] if link["type"] == "minutes"])
+        item = next(line for line in text.splitlines() if '"id":"p-h13-c24"' in line)
+        history = json.loads(item.strip().rstrip(","))["history"]
+        self.assertEqual([link["label"] for link in history[0]["links"]], ["2001年11月6日の文教委員会の会議録"])
