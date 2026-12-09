@@ -13,6 +13,7 @@ build_heisei_year.py は年ファイルを丸ごと作り直すため、精査�
 from __future__ import annotations
 
 import argparse
+import copy
 import json
 import sys
 import time
@@ -21,6 +22,7 @@ import urllib.request
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from keep_rinjikai import keep_rinjikai
 from prepare_history import parse_proposals_and_petitions
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -56,6 +58,7 @@ def collect(heisei_year: int, dry_run: bool) -> bool:
         return False
 
     data, head = load_year(year_id)
+    current = copy.deepcopy(data)
     known_meetings = {meeting["id"] for meeting in data.get("meetings", [])}
 
     bills: list[dict] = []
@@ -102,6 +105,9 @@ def collect(heisei_year: int, dry_run: bool) -> bool:
             }
         else:
             meeting.pop("petitionsSection", None)
+
+    # 臨時会は定例会の資料ページに無いので、元の記録を戻す
+    data = keep_rinjikai(current, data)
 
     print(f"{year_id}: 合計 議案{len(bills)}件 請願陳情{len(petitions)}件")
     if dry_run:

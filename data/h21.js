@@ -3,12 +3,45 @@ window.SHINAGAWA_DB = window.SHINAGAWA_DB || { site: null, years: {} };
 window.SHINAGAWA_DB.years["h21"] = {
   "id": "h21",
   "label": "平成21年",
-  "updatedAt": "2026-07-30",
+  "updatedAt": "2026-12-09",
   "yearSummary": {
     "title": "平成21年（2009年）の本会議",
-    "text": "第1回から第4回までの定例会について、公式掲載の代表質問・一般質問を全項目掲載し、正式会議録から質問と答弁の要点をまとめています。正確な内容は公式会議録も確認してください。"
+    "text": "第1回から第4回までの定例会について、公式掲載の代表質問・一般質問を全項目掲載し、正式会議録から質問と答弁の要点をまとめています。臨時会2回は、正式会議録から議案を掲載しています。正確な内容は公式会議録も確認してください。"
   },
   "meetings": [
+    {
+      "id": "h21-1r",
+      "monthLabel": "1月",
+      "name": "平成21年第1回臨時会",
+      "type": "臨時会",
+      "summary": "緊急経済対策の補正予算と融資条例の改正、あわせて議案2件を可決しました。",
+      "detailTitle": "平成21年第1回臨時会の詳細",
+      "detailLead": "1月19日の正式会議録から、議案2件の上程と採決を確認できます。",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "公式の本会議会議録を読む",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=726#one"
+        }
+      ],
+      "events": [
+        {
+          "date": "1月19日",
+          "title": "本会議",
+          "description": "会期を1日とし、緊急経済対策の議案2件を委員会に付託して、同じ日に可決しました。",
+          "links": [
+            {
+              "type": "minutes",
+              "label": "公式の本会議会議録を読む",
+              "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=726#one"
+            }
+          ]
+        }
+      ],
+      "billsSection": {
+        "lead": "正式会議録から議案2件を収録しています。"
+      }
+    },
     {
       "id": "h21-1t",
       "monthLabel": "2月〜3月",
@@ -108,6 +141,39 @@ window.SHINAGAWA_DB.years["h21"] = {
       "petitionsSection": {
         "title": "請願・陳情（全件）",
         "lead": "公式ページ掲載の16件を省略せず掲載しています。"
+      }
+    },
+    {
+      "id": "h21-2r",
+      "monthLabel": "5月",
+      "name": "平成21年第2回臨時会",
+      "type": "臨時会",
+      "summary": "期末手当の一部凍結など議案9件を可決・同意し、議長と委員の改選を行いました。",
+      "detailTitle": "平成21年第2回臨時会の詳細",
+      "detailLead": "5月28日の正式会議録から、議案9件の上程と採決を確認できます。",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "公式の本会議会議録を読む",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=728#one"
+        }
+      ],
+      "events": [
+        {
+          "date": "5月28日",
+          "title": "本会議",
+          "description": "会期を1日とし、議案9件を可決・同意しました。議長の辞職を許可して本多健信議員を新議長に選び、常任委員・議会運営委員・特別委員を選任しました。",
+          "links": [
+            {
+              "type": "minutes",
+              "label": "公式の本会議会議録を読む",
+              "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=728#one"
+            }
+          ]
+        }
+      ],
+      "billsSection": {
+        "lead": "正式会議録から議案9件を収録しています。"
       }
     },
     {
@@ -313,6 +379,48 @@ window.SHINAGAWA_DB.years["h21"] = {
     }
   ],
   "bills": [
+    {
+      "meetingId": "h21-1r",
+      "number": "第2号議案",
+      "proposer": "区長提出",
+      "title": "品川区中小企業事業資金融資あつ旋条例の一部を改正する条例",
+      "summary": "緊急総合経済対策として「経営支援資金」（限度額2,500万円、期間は最長7年）を設け、事業設備資金と事業運転資金の融資限度額を引き上げる。",
+      "tags": [
+        "条例（一部改正）"
+      ],
+      "result": "原案可決",
+      "introducedOn": "2009-01-19",
+      "referral": "区民委員会",
+      "voteDate": "2009-01-19",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "1月19日の本会議会議録（日程第2）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=726#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h21-1r",
+      "number": "第1号議案",
+      "proposer": "区長提出",
+      "title": "平成20年度品川区一般会計補正予算",
+      "summary": "緊急経済対策の経費として7億5,305万3,000円を追加し、総額を1,390億6,606万6,000円とする。",
+      "tags": [
+        "補正予算"
+      ],
+      "result": "原案可決",
+      "introducedOn": "2009-01-19",
+      "referral": "歳出は所管の常任委員会、総合審査は総務委員会",
+      "voteDate": "2009-01-19",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "1月19日の本会議会議録（日程第3）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=726#one"
+        }
+      ]
+    },
     {
       "meetingId": "h21-1t",
       "number": "",
@@ -1210,6 +1318,195 @@ window.SHINAGAWA_DB.years["h21"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h21_01/h21_01t"
+        }
+      ]
+    },
+    {
+      "meetingId": "h21-2r",
+      "number": "第51号議案",
+      "proposer": "区長提出",
+      "title": "品川区長および副区長の給与および旅費条例の一部を改正する条例",
+      "summary": "一般職の期末手当・勤勉手当の一部凍結にかんがみ、区長と副区長の期末手当を0.15月分凍結する。",
+      "tags": [
+        "条例（一部改正）"
+      ],
+      "result": "原案可決",
+      "introducedOn": "2009-05-28",
+      "referral": "総務委員会",
+      "voteDate": "2009-05-28",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "5月28日の本会議会議録（追加日程第1）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=728#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h21-2r",
+      "number": "第52号議案",
+      "proposer": "区長提出",
+      "title": "品川区教育委員会教育長の給与および旅費ならびに勤務時間その他の勤務条件に関する条例の一部を改正する条例",
+      "summary": "一般職の期末手当・勤勉手当の一部凍結にかんがみ、教育委員会教育長の期末手当を0.15月分凍結する。",
+      "tags": [
+        "条例（一部改正）"
+      ],
+      "result": "原案可決",
+      "introducedOn": "2009-05-28",
+      "referral": "総務委員会",
+      "voteDate": "2009-05-28",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "5月28日の本会議会議録（追加日程第2）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=728#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h21-2r",
+      "number": "第53号議案",
+      "proposer": "区長提出",
+      "title": "職員の給与に関する条例の一部を改正する条例",
+      "summary": "特別区人事委員会の勧告を踏まえ、職員の2009年6月の期末手当・勤勉手当の支給月数を0.2月分（再任用職員は0.1月分）凍結する。",
+      "tags": [
+        "条例（一部改正）"
+      ],
+      "result": "原案可決",
+      "introducedOn": "2009-05-28",
+      "referral": "総務委員会",
+      "voteDate": "2009-05-28",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "5月28日の本会議会議録（追加日程第3）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=728#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h21-2r",
+      "number": "第54号議案",
+      "proposer": "区長提出",
+      "title": "幼稚園教育職員の給与に関する条例の一部を改正する条例",
+      "summary": "特別区人事委員会の勧告を踏まえ、幼稚園教育職員の2009年6月の期末手当・勤勉手当の支給月数を0.2月分（再任用職員は0.1月分）凍結する。",
+      "tags": [
+        "条例（一部改正）"
+      ],
+      "result": "原案可決",
+      "introducedOn": "2009-05-28",
+      "referral": "文教委員会",
+      "voteDate": "2009-05-28",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "5月28日の本会議会議録（追加日程第4）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=728#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h21-2r",
+      "number": "第55号議案",
+      "proposer": "区長提出",
+      "title": "学校教育職員の給与に関する条例の一部を改正する条例",
+      "summary": "特別区人事委員会の勧告を踏まえ、学校教育職員の2009年6月の期末手当・勤勉手当の支給月数を0.2月分（再任用職員は0.1月分）凍結する。",
+      "tags": [
+        "条例（一部改正）"
+      ],
+      "result": "原案可決",
+      "introducedOn": "2009-05-28",
+      "referral": "文教委員会",
+      "voteDate": "2009-05-28",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "5月28日の本会議会議録（追加日程第5）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=728#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h21-2r",
+      "number": "議員提出第3号議案",
+      "proposer": "議員提出",
+      "title": "品川区議会議員の議員報酬、費用弁償及び期末手当に関する条例の一部を改正する条例",
+      "summary": "区議会議員の議員報酬・費用弁償・期末手当に関する条例を改正する。議案説明を省略して採決したため、会議録に改正内容の説明はない。",
+      "tags": [
+        "条例（一部改正）"
+      ],
+      "result": "原案可決",
+      "introducedOn": "2009-05-28",
+      "referral": "本会議で直ちに採決",
+      "voteDate": "2009-05-28",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "5月28日の本会議会議録（追加日程第6）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=728#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h21-2r",
+      "number": "議員提出第4号議案",
+      "proposer": "議員提出",
+      "title": "北朝鮮の核実験の中止と核兵器廃絶を求める決議",
+      "summary": "北朝鮮が2009年5月25日に地下核実験の実施を発表したことに抗議し、核実験の中止と核兵器の廃絶を求める。",
+      "tags": [
+        "決議"
+      ],
+      "result": "原案可決",
+      "introducedOn": "2009-05-28",
+      "referral": "本会議で直ちに採決",
+      "voteDate": "2009-05-28",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "5月28日の本会議会議録（追加日程第7）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=728#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h21-2r",
+      "number": "第56号議案",
+      "proposer": "区長提出",
+      "title": "監査委員の選任同意について",
+      "summary": "監査委員の辞職に伴い、松澤利行議員を後任に選任することについて議会の同意を求める。",
+      "tags": [
+        "人事"
+      ],
+      "result": "同意",
+      "introducedOn": "2009-05-28",
+      "referral": "本会議で直ちに採決",
+      "voteDate": "2009-05-28",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "5月28日の本会議会議録（追加日程第10）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=728#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h21-2r",
+      "number": "第57号議案",
+      "proposer": "区長提出",
+      "title": "監査委員の選任同意について",
+      "summary": "監査委員の辞職に伴い、本間隆議員を後任に選任することについて議会の同意を求める。",
+      "tags": [
+        "人事"
+      ],
+      "result": "同意",
+      "introducedOn": "2009-05-28",
+      "referral": "本会議で直ちに採決",
+      "voteDate": "2009-05-28",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "5月28日の本会議会議録（追加日程第11）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=728#one"
         }
       ]
     },

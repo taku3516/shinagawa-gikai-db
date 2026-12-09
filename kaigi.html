@@ -259,9 +259,9 @@
         const year=await loadYear(meta);
         yearSelect.value=meta.id;
         meetingSelect.innerHTML=(year.meetings||[]).map((m)=>`<option value="${esc(m.id)}">${esc(m.monthLabel)}　${esc(m.name)}</option>`).join("");
-        // 会議の指定がないときは、開催中（無ければ直近に始まった）定例会・臨時会を見せる。過去の年は先頭の会議
+        // 会議の指定がないときは、開催中（無ければ直近に始まった）定例会・臨時会を見せる。過去の年は先頭の会議（年初の臨時会が先頭なら第1回定例会）
         const currentId=window.SHINAGAWA_COUNCIL.defaultMeetingId(year.meetings||[],window.SHINAGAWA_COUNCIL_SESSIONS?.sessions||[],window.SHINAGAWA_CIVIC.today());
-        const meeting=(year.meetings||[]).find((m)=>m.id===requestedMeetingId)||(year.meetings||[]).find((m)=>m.id===currentId)||(year.meetings||[])[0];
+        const meeting=(year.meetings||[]).find((m)=>m.id===requestedMeetingId)||(year.meetings||[]).find((m)=>m.id===currentId)||(year.meetings||[]).find((m)=>m.id===window.SHINAGAWA_COUNCIL.fallbackMeetingId(year.meetings||[]));
         if (!meeting) throw new Error("会議データがありません");
         meetingSelect.value=meeting.id;
         setUrl(meta.id,meeting.id,replace,replace ? location.hash : "");

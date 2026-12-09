@@ -11,6 +11,7 @@ from datetime import date
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from keep_rinjikai import keep_rinjikai
 from prepare_history import parse_proposals_and_petitions
 import qa_summary as qa
 
@@ -496,6 +497,14 @@ def main():
         if pc:
             m["petitionsSection"] = {"title": "請願・陳情（全件）",
                                      "lead": f"公式ページ掲載の{pc}件を省略せず掲載しています。"}
+    # 臨時会は定例会の資料ページに無いので、今あるファイルの記録を戻す
+    existing = ROOT / f"data/{yid}.js"
+    if existing.exists():
+        try:
+            body = existing.read_text(encoding="utf-8").split(f'years["{yid}"] = ', 1)[1]
+            data = keep_rinjikai(json.loads(body.rstrip().rstrip(";")), data)
+        except (IndexError, ValueError) as error:
+            raise SystemExit(f"{yid}: 今のデータを読めないため書き換えません（{error}）")
     (ROOT / f"data/{yid}.js").write_text(
         f"// 品川区議会DB データファイル（平成{hy}年）\n"
         "window.SHINAGAWA_DB = window.SHINAGAWA_DB || { site: null, years: {} };\n"
