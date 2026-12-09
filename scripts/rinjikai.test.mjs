@@ -74,6 +74,25 @@ const EXPECTED = {
       ["第1号議案", "歳出は所管の常任委員会、総合審査は総務委員会", "原案可決"],
     ],
   },
+  "h22-1r": { date: "2010-03-31", bills: run([50], "厚生委員会", "原案可決") },
+  "h22-2r": { date: "2010-05-28", bills: run([51], IMMEDIATE, "同意") },
+  "h22-3r": {
+    date: "2010-11-30",
+    bills: [["第89号議案", "総務委員会", "原案可決"], ...run([90, 91], "文教委員会", "原案可決")],
+  },
+  "h23-1r": {
+    date: "2011-05-25",
+    bills: [
+      ...run([29, 30], IMMEDIATE, "同意"),
+      ["議員提出第2号議案", IMMEDIATE, "原案可決"],
+      ["第31号議案", IMMEDIATE, "同意"],
+    ],
+  },
+  "h24-1r": { date: "2012-05-25", bills: run([47], IMMEDIATE, "同意") },
+  "h25-1r": {
+    date: "2013-05-28",
+    bills: [...run([43, 44], IMMEDIATE, "同意"), ["議員提出第6号議案", IMMEDIATE, "原案可決"]],
+  },
   "h21-2r": {
     date: "2009-05-28",
     bills: [
@@ -165,6 +184,10 @@ test("臨時会を足した年の会議は開催順に並ぶ", () => {
     h19: "1t 1r 2t 3t 4t 2r",
     h20: "1t 1r 2t 3t 4t",
     h21: "1r 1t 2r 2t 3t 4t",
+    h22: "1t 1r 2r 2t 3t 3r 4t",
+    h23: "1t 1r 2t 3t 4t",
+    h24: "1t 1r 2t 3t 4t",
+    h25: "1t 1r 2t 3t 4t",
   };
   for (const [yearId, ids] of Object.entries(order)) {
     assert.deepEqual(Array.from(loadYear(yearId).meetings, item => item.id), ids.split(" ").map(id => `${yearId}-${id}`));
@@ -187,6 +210,15 @@ const twoDays = reviews => [["上程", 702], ["委員会付託", 702], ...review
 /** @param {number[]} reviews @returns {Array<[string, number]>} 平成20年5月の2日間の臨時会 */
 const h20May = reviews => [["上程", 722], ["委員会付託", 722], ...reviews.map(id => ["審査", id]), ["表決", 724]];
 const TIMELINES = {
+  ...same([50], "h22-1r", referred(730, [3262]), /起立多数.*原案可決/),
+  ...same([51], "h22-2r", immediate(732), /異議なし.*同意/),
+  ...same([89], "h22-3r", referred(734, [1870]), /異議なし.*原案可決/),
+  ...same([90, 91], "h22-3r", referred(734, [4716]), /異議なし.*原案可決/),
+  ...same([29, 30, 31], "h23-1r", immediate(736), /異議なし.*同意/),
+  "h23-1r:議員提出第2号議案": [immediate(736), /起立多数.*原案可決/],
+  ...same([47], "h24-1r", immediate(738), /異議なし.*同意/),
+  ...same([43, 44], "h25-1r", immediate(740), /異議なし.*同意/),
+  "h25-1r:議員提出第6号議案": [immediate(740), /起立多数.*原案可決/],
   "h18-1r:第1号議案": [[["上程", 710], ["委員会付託", 712], ["審査", 1708], ["表決", 712]], /起立少数.*否決/],
   ...same([46, 47], "h18-2r", immediate(714), /異議なし.*同意/),
   ...same([45], "h18-2r", immediate(714), /起立多数.*承認/),

@@ -3,10 +3,10 @@ window.SHINAGAWA_DB = window.SHINAGAWA_DB || { site: null, years: {} };
 window.SHINAGAWA_DB.years["h23"] = {
   "id": "h23",
   "label": "平成23年",
-  "updatedAt": "2026-07-30",
+  "updatedAt": "2026-12-09",
   "yearSummary": {
     "title": "平成23年（2011年）の本会議",
-    "text": "第1回から第4回までの定例会について、公式掲載の代表質問・一般質問を全項目掲載し、正式会議録から質問と答弁の要点をまとめています。正確な内容は公式会議録も確認してください。"
+    "text": "第1回から第4回までの定例会について、公式掲載の代表質問・一般質問を全項目掲載し、正式会議録から質問と答弁の要点をまとめています。臨時会1回は、正式会議録から議案を掲載しています。正確な内容は公式会議録も確認してください。"
   },
   "meetings": [
     {
@@ -103,6 +103,39 @@ window.SHINAGAWA_DB.years["h23"] = {
       "petitionsSection": {
         "title": "請願・陳情（全件）",
         "lead": "公式ページ掲載の17件を省略せず掲載しています。"
+      }
+    },
+    {
+      "id": "h23-1r",
+      "monthLabel": "5月",
+      "name": "平成23年第1回臨時会",
+      "type": "臨時会",
+      "summary": "区議会議員選挙後の最初の議会です。正副議長を選び、人事の議案4件を可決・同意しました。",
+      "detailTitle": "平成23年第1回臨時会の詳細",
+      "detailLead": "5月25日の正式会議録から、議案4件の上程と採決を確認できます。",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "公式の本会議会議録を読む",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=736#one"
+        }
+      ],
+      "events": [
+        {
+          "date": "5月25日",
+          "title": "本会議",
+          "description": "会期を1日とし、議長に鈴木真澄議員、副議長に若林広毅議員を選びました。監査委員の選任3件と広域連合議会議員の候補者の推薦を議決し、常任委員・議会運営委員を選任して特別委員会を設置しました。",
+          "links": [
+            {
+              "type": "minutes",
+              "label": "公式の本会議会議録を読む",
+              "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=736#one"
+            }
+          ]
+        }
+      ],
+      "billsSection": {
+        "lead": "正式会議録から議案4件を収録しています。"
       }
     },
     {
@@ -827,6 +860,90 @@ window.SHINAGAWA_DB.years["h23"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h23_01/h23_01t"
+        }
+      ]
+    },
+    {
+      "meetingId": "h23-1r",
+      "number": "第29号議案",
+      "proposer": "区長提出",
+      "title": "監査委員の選任同意について",
+      "summary": "区議会議員選出の監査委員に、大沢真一議員を選任することについて議会の同意を求める。",
+      "tags": [
+        "人事"
+      ],
+      "result": "同意",
+      "introducedOn": "2011-05-25",
+      "referral": "本会議で直ちに採決",
+      "voteDate": "2011-05-25",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "5月25日の本会議会議録（追加日程第1）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=736#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h23-1r",
+      "number": "第30号議案",
+      "proposer": "区長提出",
+      "title": "監査委員の選任同意について",
+      "summary": "区議会議員選出の監査委員に、阿部祐美子議員を選任することについて議会の同意を求める。",
+      "tags": [
+        "人事"
+      ],
+      "result": "同意",
+      "introducedOn": "2011-05-25",
+      "referral": "本会議で直ちに採決",
+      "voteDate": "2011-05-25",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "5月25日の本会議会議録（追加日程第2）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=736#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h23-1r",
+      "number": "議員提出第2号議案",
+      "proposer": "議員提出",
+      "title": "東京都後期高齢者医療広域連合議会議員の選挙における候補者の推薦について",
+      "summary": "東京都後期高齢者医療広域連合議会議員の選挙の候補者として、松澤利行議員を推薦する。",
+      "tags": [
+        "人事"
+      ],
+      "result": "原案可決",
+      "introducedOn": "2011-05-25",
+      "referral": "本会議で直ちに採決",
+      "voteDate": "2011-05-25",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "5月25日の本会議会議録（追加日程第3）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=736#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h23-1r",
+      "number": "第31号議案",
+      "proposer": "区長提出",
+      "title": "監査委員の選任同意について",
+      "summary": "任期満了となる三浦茂委員を、識見を有する者として再び監査委員に選任することについて議会の同意を求める。",
+      "tags": [
+        "人事"
+      ],
+      "result": "同意",
+      "introducedOn": "2011-05-25",
+      "referral": "本会議で直ちに採決",
+      "voteDate": "2011-05-25",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "5月25日の本会議会議録（追加日程第9）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=736#one"
         }
       ]
     },

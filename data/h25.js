@@ -3,10 +3,10 @@ window.SHINAGAWA_DB = window.SHINAGAWA_DB || { site: null, years: {} };
 window.SHINAGAWA_DB.years["h25"] = {
   "id": "h25",
   "label": "平成25年",
-  "updatedAt": "2026-07-30",
+  "updatedAt": "2026-12-09",
   "yearSummary": {
     "title": "平成25年（2013年）の本会議",
-    "text": "第1回から第4回までの定例会について、公式掲載の代表質問・一般質問を全項目掲載し、正式会議録から質問と答弁の要点をまとめています。正確な内容は公式会議録も確認してください。"
+    "text": "第1回から第4回までの定例会について、公式掲載の代表質問・一般質問を全項目掲載し、正式会議録から質問と答弁の要点をまとめています。臨時会1回は、正式会議録から議案を掲載しています。正確な内容は公式会議録も確認してください。"
   },
   "meetings": [
     {
@@ -108,6 +108,39 @@ window.SHINAGAWA_DB.years["h25"] = {
       "petitionsSection": {
         "title": "請願・陳情（全件）",
         "lead": "公式ページ掲載の15件を省略せず掲載しています。"
+      }
+    },
+    {
+      "id": "h25-1r",
+      "monthLabel": "5月",
+      "name": "平成25年第1回臨時会",
+      "type": "臨時会",
+      "summary": "正副議長を改選し、人事の議案3件を可決・同意しました。",
+      "detailTitle": "平成25年第1回臨時会の詳細",
+      "detailLead": "5月28日の正式会議録から、議案3件の上程と採決を確認できます。",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "公式の本会議会議録を読む",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=740#one"
+        }
+      ],
+      "events": [
+        {
+          "date": "5月28日",
+          "title": "本会議",
+          "description": "会期を1日とし、正副議長の辞職を許可して、議長に石田秀男議員、副議長にたけうち忍議員を選びました。監査委員の選任2件と広域連合議会議員の候補者の推薦を議決し、常任委員・議会運営委員を選任して特別委員会を設置しました。",
+          "links": [
+            {
+              "type": "minutes",
+              "label": "公式の本会議会議録を読む",
+              "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=740#one"
+            }
+          ]
+        }
+      ],
+      "billsSection": {
+        "lead": "正式会議録から議案3件を収録しています。"
       }
     },
     {
@@ -1043,6 +1076,69 @@ window.SHINAGAWA_DB.years["h25"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h25_01/h25_01t"
+        }
+      ]
+    },
+    {
+      "meetingId": "h25-1r",
+      "number": "第43号議案",
+      "proposer": "区長提出",
+      "title": "監査委員の選任同意について",
+      "summary": "区議会議員選出の監査委員に、大沢真一議員を選任することについて議会の同意を求める。",
+      "tags": [
+        "人事"
+      ],
+      "result": "同意",
+      "introducedOn": "2013-05-28",
+      "referral": "本会議で直ちに採決",
+      "voteDate": "2013-05-28",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "5月28日の本会議会議録（追加日程第5）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=740#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h25-1r",
+      "number": "第44号議案",
+      "proposer": "区長提出",
+      "title": "監査委員の選任同意について",
+      "summary": "区議会議員選出の監査委員に、石田しんご議員を選任することについて議会の同意を求める。",
+      "tags": [
+        "人事"
+      ],
+      "result": "同意",
+      "introducedOn": "2013-05-28",
+      "referral": "本会議で直ちに採決",
+      "voteDate": "2013-05-28",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "5月28日の本会議会議録（追加日程第6）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=740#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h25-1r",
+      "number": "議員提出第6号議案",
+      "proposer": "議員提出",
+      "title": "東京都後期高齢者医療広域連合議会議員の選挙における候補者の推薦について",
+      "summary": "東京都後期高齢者医療広域連合議会議員の選挙の候補者として、伊藤昌宏議員を推薦する。",
+      "tags": [
+        "人事"
+      ],
+      "result": "原案可決",
+      "introducedOn": "2013-05-28",
+      "referral": "本会議で直ちに採決",
+      "voteDate": "2013-05-28",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "5月28日の本会議会議録（追加日程第7）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=740#one"
         }
       ]
     },
