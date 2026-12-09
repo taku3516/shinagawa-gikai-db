@@ -101,6 +101,51 @@
     }
     .detail-table td { color: var(--c-ink-soft); }
 
+    /* ===== 一覧表（既定の表示）===== */
+    .layout-switch { width: min(100%, 200px); margin-top: 8px; }
+
+    /* 表のときは、行表示の区切り線（上下の罫線）を表の罫線に任せる */
+    .member-grid.is-table { border-bottom: 0; }
+    .member-table { width: 100%; border-collapse: collapse; font-size: calc(14px * var(--fs)); line-height: 1.5; }
+    .member-table th, .member-table td {
+      padding: 7px 10px; border-top: 1px solid var(--c-rule);
+      text-align: left; vertical-align: top; overflow-wrap: anywhere;
+    }
+    .member-table thead th {
+      position: sticky; top: 0; z-index: 1;
+      border-top: 0; border-bottom: 2px solid var(--c-ink-soft);
+      background: var(--c-surface-sub); color: var(--c-ink);
+      font-size: calc(13px * var(--fs)); font-weight: 700; white-space: nowrap;
+    }
+    .member-table tbody th { font-weight: 400; white-space: nowrap; }
+    .member-table .t-name { display: block; font-weight: 700; }
+    .member-table .kana { display: block; }
+    .member-table .t-num { white-space: nowrap; }
+    .member-table .empty-cell { color: var(--c-ink-mute); }
+    .member-table tbody tr:hover > th,
+    .member-table tbody tr.member-tr:hover > td { background: var(--c-main-pale); }
+    .member-tr.is-focused > th, .member-tr.is-focused > td { background: var(--c-main-pale); }
+    .member-tr.is-focused { outline: 2px solid var(--c-main); outline-offset: -2px; }
+
+    /* 見出しのボタンは見出しの文字と同じ見た目にし、押せることは下線と▲▼で伝える */
+    .sort-btn {
+      display: inline-flex; align-items: center; gap: 4px; min-height: 28px;
+      padding: 0; border: 0; background: transparent; cursor: pointer;
+      color: var(--c-main-dark); font: inherit; font-weight: 700; text-decoration: underline;
+    }
+    .sort-mark { font-size: 0.8em; text-decoration: none; }
+
+    .t-actions { white-space: nowrap; }
+    .t-actions a { margin-right: 10px; font-weight: 700; }
+    .detail-btn {
+      min-height: 28px; padding: 0 4px; border: 0; background: transparent; cursor: pointer;
+      color: var(--c-main-dark); font: inherit; font-weight: 700; text-decoration: underline;
+    }
+    .detail-btn[aria-expanded="true"] { background: var(--c-main-pale); }
+    .detail-tr > td { background: var(--c-surface-sub); }
+    .detail-body { padding: 4px 4px 10px; }
+    .detail-body .detail-table { margin-top: 10px; }
+
     .empty-state {
       grid-column: 1 / -1; padding: 28px; border: 1px dashed var(--c-border);
       border-radius: 3px; background: var(--c-card); line-height: 1.9;
@@ -109,6 +154,34 @@
     .empty-state p { margin: 0; color: var(--c-ink-soft); }
 
     @media (max-width: 640px) {
+      /* 狭い画面では、特別委員会の列を隠して横スクロールを避ける（詳細を開けば見られる） */
+      .member-table .col-minor { display: none; }
+      /* 列が並ばない幅では、表を「1人ずつ積む」配置に組み替える。
+         会派名が1文字ずつ折り返したり、活動の列が画面外に出たりするのを避ける。
+         表の意味（見出し・行見出し）はHTMLのまま変えない */
+      .member-table, .member-table tbody { display: block; }
+      .member-table thead { display: block; }
+      .member-table thead tr { display: flex; flex-wrap: wrap; align-items: center; gap: 0 16px; padding: 0 6px; border-bottom: 2px solid var(--c-ink-soft); background: var(--c-surface-sub); }
+      /* 並べ替えられない見出しは、積む配置では要らない */
+      .member-table thead th { display: none; }
+      .member-table thead th[aria-sort] { display: block; position: static; padding: 0; border: 0; }
+      .member-tr {
+        display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline;
+        gap: 0 12px; padding: 8px 6px; border-top: 1px solid var(--c-rule);
+      }
+      .member-table .member-tr > th, .member-table .member-tr > td { padding: 0; border: 0; }
+      .member-table .member-tr > th { grid-column: 1; grid-row: 1; }
+      .member-table .member-tr > td { grid-column: 1; }
+      .member-table .member-tr > .t-num { grid-column: 2; grid-row: 1; text-align: right; }
+      /* 活動・詳細は、会派と委員会の2行の右側に置く（1行ぶんの高さを増やさない） */
+      .member-table .member-tr > .t-actions { grid-column: 2; grid-row: 2 / span 2; align-self: center; text-align: right; }
+      .member-tr > .t-standing::before { content: "常任："; color: var(--c-ink-mute); }
+      .member-table .detail-tr { display: block; }
+      .member-table .detail-tr[hidden] { display: none; }
+      .member-table .detail-tr > td { display: block; padding: 4px 6px; }
+      /* 押しやすい高さ */
+      .sort-btn, .detail-btn { min-height: 44px; }
+      .t-actions a { display: inline-block; padding: 10px 0; }
       .member-row { grid-template-columns: minmax(0, 1fr); }
       /* iOSで入力・選択時に画面が自動で拡大しないよう16pxにする */
       #search-box, #party-select { width: 100%; font-size: calc(16px * var(--fs)); }
@@ -157,7 +230,12 @@
           <input id="search-box" type="search" placeholder="名前・ふりがな・会派・役職など" />
           <label for="party-select">会派・政党</label>
           <select id="party-select"><option value="">すべて</option></select>
-          <span id="hit-count"></span>
+          <span id="hit-count" role="status"></span>
+        </div>
+        <!-- ページ内の排他的な切り替えなので .seg（枠で囲む）を使う -->
+        <div class="seg layout-switch" role="group" aria-label="一覧の表示方式" style="--seg-columns: 2">
+          <button type="button" data-layout="table" aria-pressed="true">表</button>
+          <button type="button" data-layout="list" aria-pressed="false">行</button>
         </div>
         <h2 class="visually-hidden">議員の一覧</h2>
         <div id="member-root" class="member-grid"></div>
@@ -175,6 +253,7 @@
   <script src="data/former-members.js"></script>
   <script src="data/speaker-members.js"></script>
   <script src="data/politicians.js"></script>
+  <script src="giin-table.js"></script>
 
   <script>
     "use strict";
@@ -316,14 +395,52 @@
       return `<tr><th>${esc(label)}</th><td>${isMultiline ? multiline(value) : esc(value)}</td></tr>`;
     }
 
-    function memberCardHtml(m) {
+    // 「この議員の活動を見る」の行き先があるか（区議の名簿だけ。活動ページが人物IDで引く）
+    function hasActivityPage(m) {
+      const db = window.SHINAGAWA_DB;
+      return Boolean(db.membersData?.members.includes(m) || db.formerMembersData?.members.includes(m));
+    }
+
+    // 詳細の中身（行表示の「詳しい情報・資料を見る」と、表の「詳細」で同じものを出す）
+    // withCommittees: 表の詳細では true。表は列を減らしている（狭い画面では特別委員会の列を隠し、
+    // 現職区議以外の名簿には委員会の列が無い）ので、詳細で必ず見られるようにする。
+    // 行表示はカード本体に委員会を出しているので、重ねて出さない。
+    function memberDetailHtml(m, withCommittees = false) {
       // 外部リンク（公式プロフィール・議員HP・メール）
       let links = m.profileUrl
         ? `<a class="pill" href="${esc(m.profileUrl)}" target="_blank" rel="noopener">公式プロフィール</a>`
         : "";
       if (m.websiteUrl) links += `<a class="pill" href="${esc(m.websiteUrl)}" target="_blank" rel="noopener">議員ホームページ</a>`;
       if (m.email) links += `<a class="pill" href="mailto:${esc(m.email)}">メール</a>`;
+      return `
+          ${links ? `<div>${links}</div>` : ""}
+          ${extraSlotHtml("SNS", m.sns)}
+          ${speechSlotHtml(m)}
+          ${questionSlotHtml(m)}
+          ${electionSlotHtml(m)}
+          ${electionFinanceSlotHtml(m)}
+          ${politicalFundSlotHtml(m)}
+          ${activityExpenseSlotHtml(m)}
+            <table class="detail-table">
+              ${withCommittees ? detailRow("常任委員会", m.standingCommittee, true) + detailRow("特別委員会", m.specialCommittee, true) : ""}
+              ${detailRow("役職", m.office)}
+              ${detailRow("選挙区", m.electoralDistrict)}
+              ${detailRow("任期", m.term)}
+              ${detailRow("生年月日", m.birth)}
+              ${detailRow("住所または事務所の所在地", m.address)}
+              ${detailRow("出身地", m.birthplace)}
+              ${detailRow("電話番号", m.tel)}
+              ${detailRow("ファクス番号", m.fax)}
+              ${detailRow("附属機関委員等", m.affiliated, true)}
+              ${detailRow("職業", m.occupation, true)}
+              ${detailRow("主な履歴", m.career, true)}
+              ${detailRow("在職・発言確認期間", m.serviceHistory, true)}
+              ${detailRow("品川区議会DBの発言年度", m.questionYears, true)}
+              ${detailRow("趣味", m.hobby, true)}
+            </table>`;
+    }
 
+    function memberCardHtml(m) {
       const committees = [];
       if (m.standingCommittee) committees.push(`<strong>常任:</strong> ${esc(m.standingCommittee)}`);
       if (m.specialCommittee) committees.push(`<strong>特別:</strong> ${multiline(m.specialCommittee)}`);
@@ -341,36 +458,55 @@
           </div>
           ${committees.length ? `<p class="committee">${committees.join("<br />")}</p>` : ""}
           </div>
-          ${(window.SHINAGAWA_DB.membersData?.members.includes(m) || window.SHINAGAWA_DB.formerMembersData?.members.includes(m))
+          ${hasActivityPage(m)
             ? `<p><a href="giin-katsudo.html?id=${encodeURIComponent(m.id)}">この議員の活動を見る</a></p>` : ""}
           <details>
             <summary>詳しい情報・資料を見る</summary>
-          ${links ? `<div>${links}</div>` : ""}
-          ${extraSlotHtml("SNS", m.sns)}
-          ${speechSlotHtml(m)}
-          ${questionSlotHtml(m)}
-          ${electionSlotHtml(m)}
-          ${electionFinanceSlotHtml(m)}
-          ${politicalFundSlotHtml(m)}
-          ${activityExpenseSlotHtml(m)}
-            <table class="detail-table">
-              ${detailRow("役職", m.office)}
-              ${detailRow("選挙区", m.electoralDistrict)}
-              ${detailRow("任期", m.term)}
-              ${detailRow("生年月日", m.birth)}
-              ${detailRow("住所または事務所の所在地", m.address)}
-              ${detailRow("出身地", m.birthplace)}
-              ${detailRow("電話番号", m.tel)}
-              ${detailRow("ファクス番号", m.fax)}
-              ${detailRow("附属機関委員等", m.affiliated, true)}
-              ${detailRow("職業", m.occupation, true)}
-              ${detailRow("主な履歴", m.career, true)}
-              ${detailRow("在職・発言確認期間", m.serviceHistory, true)}
-              ${detailRow("品川区議会DBの発言年度", m.questionYears, true)}
-              ${detailRow("趣味", m.hobby, true)}
-            </table>
+          ${memberDetailHtml(m)}
           </details>
         </article>`;
+    }
+
+    /* ---------- 表の描画 ---------- */
+
+    const TABLE = window.SHINAGAWA_MEMBER_TABLE;
+
+    // 表の見出し行。並べ替えられる列はボタンにし、今の向きを aria-sort で伝える
+    function tableHeadHtml(columns, sort) {
+      const cells = columns.map((col) => {
+        const cls = col.minor ? ` class="col-minor"` : "";
+        if (!col.sortKey) return `<th scope="col"${cls}>${esc(col.label)}</th>`;
+        const active = sort.key === col.sortKey;
+        const ariaSort = active ? (sort.dir === "desc" ? "descending" : "ascending") : "none";
+        const mark = active ? (sort.dir === "desc" ? "▼" : "▲") : "";
+        return `<th scope="col" aria-sort="${ariaSort}"${cls}><button type="button" class="sort-btn" data-sort="${esc(col.sortKey)}">${esc(col.label)}<span class="sort-mark" aria-hidden="true">${mark}</span></button></th>`;
+      });
+      return `<thead><tr>${cells.join("")}</tr></thead>`;
+    }
+
+    // 表の1人ぶん。氏名の列だけ行見出し（th scope="row"）にして、読み上げで人を特定できるようにする
+    function tableRowHtml(m, columns) {
+      const v = TABLE.rowValues(m);
+      const cell = {
+        name: `<th scope="row"><span class="t-name">${esc(v.name)}</span>${v.kana ? `<span class="kana">${esc(v.kana)}</span>` : ""}</th>`,
+        party: `<td>${v.party ? esc(v.party) : `<span class="empty-cell">—</span>`}</td>`,
+        elections: `<td class="t-num">${v.elections ? esc(v.elections) : `<span class="empty-cell">—</span>`}</td>`,
+        standing: `<td class="t-standing">${v.standing ? esc(v.standing) : `<span class="empty-cell">—</span>`}</td>`,
+        special: `<td class="col-minor">${v.special ? multiline(v.special) : `<span class="empty-cell">—</span>`}</td>`,
+        period: `<td>${v.period ? esc(v.period) : `<span class="empty-cell">—</span>`}</td>`,
+        activity: `<td class="t-actions">${hasActivityPage(m) ? `<a href="giin-katsudo.html?id=${encodeURIComponent(m.id)}">活動</a>` : ""}<button type="button" class="detail-btn" data-detail="${esc(m.id)}" aria-expanded="false" aria-controls="detail-${esc(m.id)}">詳細</button></td>`
+      };
+      return `<tr class="member-tr" id="member-${esc(m.id)}">${columns.map((c) => cell[c.id]).join("")}</tr>`
+        + `<tr class="detail-tr" id="detail-${esc(m.id)}" hidden><td colspan="${columns.length}"><div class="detail-body"></div></td></tr>`;
+    }
+
+    function memberTableHtml(list, rosterId, sort, label) {
+      const columns = TABLE.columnsFor(rosterId);
+      return `<table class="member-table">
+        <caption class="visually-hidden">${esc(label)}。氏名・会派・当選の見出しを押すと並べ替えられます。</caption>
+        ${tableHeadHtml(columns, sort)}
+        <tbody>${list.map((m) => tableRowHtml(m, columns)).join("")}</tbody>
+      </table>`;
     }
 
     /* ---------- 絞り込み ---------- */
@@ -490,21 +626,60 @@
       sel.innerHTML = `<option value="">すべての会派・政党</option>` +
         parties.map((p) => `<option value="${esc(p)}">${esc(p)}</option>`).join("");
 
-      function render() {
-        const list = applyFilter(members);
-        document.getElementById("member-root").innerHTML = list.length
-          ? list.map(memberCardHtml).join("")
-          : `<div class="empty-state" role="status">
+      // 表示方式（表／行）は端末に覚える。保存できない環境（プライベートモードなど）でも動くようにする
+      let layout = TABLE.resolveLayout(readStoredLayout());
+      let sort = { key: "", dir: "" };
+      const byId = new Map(members.map((m) => [m.id, m]));
+      const root = document.getElementById("member-root");
+
+      function render(focusSortKey) {
+        const filtered = applyFilter(members);
+        const isTable = layout === "table";
+        const list = isTable ? TABLE.sortMembers(filtered, sort.key, sort.dir) : filtered;
+        root.classList.toggle("is-table", isTable);
+        root.innerHTML = !list.length
+          ? `<div class="empty-state" role="status">
               <h2>${members.length ? "該当する人物はいません" : `${esc(config.label)}名簿は準備中です`}</h2>
               <p>${members.length
                 ? "検索条件を変更して、もう一度お試しください。"
                 : "人物名、在職・選出期間、会派・政党、選挙履歴などを、参考資料の確認後に追加します。"}</p>
-            </div>`;
+            </div>`
+          : isTable
+            ? memberTableHtml(list, rosterId, sort, config.title)
+            : list.map(memberCardHtml).join("");
         document.getElementById("hit-count").textContent = `${list.length}名 / 全${members.length}名`;
+        for (const button of document.querySelectorAll("[data-layout]")) {
+          button.setAttribute("aria-pressed", String(button.dataset.layout === layout));
+        }
+        // 並べ替えで表を作り直すと押したボタンが消えるので、同じ見出しにフォーカスを戻す
+        if (typeof focusSortKey === "string") {
+          const again = root.querySelector(`[data-sort="${focusSortKey}"]`);
+          if (again) again.focus();
+        }
       }
 
-      document.getElementById("search-box").addEventListener("input", render);
-      sel.addEventListener("change", render);
+      document.getElementById("search-box").addEventListener("input", () => render());
+      sel.addEventListener("change", () => render());
+
+      for (const button of document.querySelectorAll("[data-layout]")) {
+        button.addEventListener("click", () => {
+          layout = TABLE.resolveLayout(button.dataset.layout);
+          storeLayout(layout);
+          render();
+        });
+      }
+
+      // 表の見出し（並べ替え）と「詳細」の開閉。表は描画のたびに作り直すので、親で受ける
+      root.addEventListener("click", (event) => {
+        const sortButton = event.target.closest("[data-sort]");
+        if (sortButton) {
+          sort = TABLE.nextSort(sort, sortButton.dataset.sort);
+          render(sortButton.dataset.sort);
+          return;
+        }
+        const detailButton = event.target.closest("[data-detail]");
+        if (detailButton) toggleDetail(detailButton, byId);
+      });
 
       document.getElementById("as-of-note").textContent = `${data.note}（データ取得日: ${data.updatedAt}）`;
 
@@ -512,13 +687,45 @@
       focusHashTarget();
     }
 
-    // #member-<id> で指定された人物カードまでスクロールして目立たせる。
-    // カードはJSで描画するためブラウザ標準の自動スクロールが間に合わないので、描画後に自分で解決する。
+    // 表示方式の保存。localStorage が使えない環境でも名簿は表示できるよう、失敗は握りつぶさず既定に戻す
+    const LAYOUT_KEY = "giin-layout";
+    function readStoredLayout() {
+      try {
+        return window.localStorage.getItem(LAYOUT_KEY);
+      } catch (error) {
+        console.warn("表示方式を読めませんでした。既定の表で表示します。", error);
+        return null;
+      }
+    }
+    function storeLayout(value) {
+      try {
+        window.localStorage.setItem(LAYOUT_KEY, value);
+      } catch (error) {
+        console.warn("表示方式を保存できませんでした。この画面を閉じると既定の表に戻ります。", error);
+      }
+    }
+
+    // 表の「詳細」を開閉する。中身は初めて開くときに作る（全員ぶんを最初から作らない）
+    function toggleDetail(button, byId) {
+      const row = document.getElementById(`detail-${button.dataset.detail}`);
+      const member = byId.get(button.dataset.detail);
+      if (!row || !member) return;
+      const willOpen = row.hidden;
+      if (willOpen) {
+        const body = row.querySelector(".detail-body");
+        if (!body.hasChildNodes()) body.innerHTML = memberDetailHtml(member, true);
+      }
+      row.hidden = !willOpen;
+      button.setAttribute("aria-expanded", String(willOpen));
+    }
+
+    // #member-<id> で指定された人物（カードまたは表の行）までスクロールして目立たせる。
+    // 人物はJSで描画するためブラウザ標準の自動スクロールが間に合わないので、描画後に自分で解決する。
     function focusHashTarget() {
       const targetId = decodeURIComponent(String(window.location.hash || "").replace(/^#/, ""));
       if (!targetId) return;
       const target = document.getElementById(targetId);
-      if (!target || !target.classList.contains("member-card")) return;
+      if (!target || !(target.classList.contains("member-card") || target.classList.contains("member-tr"))) return;
       target.classList.add("is-focused");
       // ブラウザ標準のハッシュジャンプ（上端揃え）が後から走るため、1フレーム待って中央に寄せ直す
       requestAnimationFrame(() => target.scrollIntoView({ block: "center" }));
