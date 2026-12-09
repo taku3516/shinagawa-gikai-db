@@ -54,15 +54,15 @@
     }).filter(Boolean);
   }
 
-  // 入力欄がこれ以上ある絞り込みは、スマートフォンでは畳む（本文が最初の画面に入るように）
+  // 入力欄がこれ以上ある絞り込みは、閉じた状態で始める（結果が最初の画面に入るように）
   const COLLAPSE_FIELDS = 4;
-  const narrow = typeof window.matchMedia === "function" ? window.matchMedia("(max-width: 640px)") : null;
   /** @type {WeakMap<HTMLFormElement, () => void>} 畳んだフォームと、その要約を作り直す関数 */
   const summaryUpdaters = new WeakMap();
 
   /**
-   * 絞り込みフォームを <details> で包む。スマートフォンでは閉じた状態で始め、
-   * 見出しに選択中の条件を要約する。パソコンでは開いたまま、見出しも出さない（CSS）。
+   * 絞り込みフォームを <details> で包む。画面の広さにかかわらず閉じた状態で始め、
+   * 見出しに選択中の条件を要約する。年・会議・種別・分野が選択肢の形（ピル）で並ぶと、
+   * パソコン幅でも最初の画面が絞り込みで埋まり、結果が見えないため。
    * フォーム要素は作り直さずに移すだけなので、各ページの change・submit の処理はそのまま動く。
    *
    * 描画のたびに呼ばれる（civic-page.js の MutationObserver）。議案一覧のように、年データを
@@ -79,7 +79,7 @@
       if (form.querySelectorAll("select, input").length < COLLAPSE_FIELDS) continue;
       const panel = document.createElement("details");
       panel.className = "filter-panel";
-      panel.open = !narrow?.matches;
+      panel.open = false;
       const summary = document.createElement("summary");
       const update = () => {
         const text = `絞り込み（${filterSummary(readFilters(form))}）`;
@@ -92,8 +92,6 @@
       update();
       form.addEventListener("change", update);
       form.addEventListener("input", update);
-      // 画面幅が変わったら（端末の回転など）、パソコン幅では必ず開く
-      narrow?.addEventListener?.("change", event => { if (!event.matches) panel.open = true; });
     }
   }
 
