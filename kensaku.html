@@ -368,6 +368,7 @@
   <script src="kensaku-kosaihi.js"></script>
   <script src="kensaku-gyosei.js"></script>
   <script src="data/civic-sources.js"></script>
+  <script src="kensaku-bills.js"></script>
   <script src="data/council-sessions.js"></script>
 
   <script>
@@ -538,16 +539,18 @@
       }
 
       for (const bill of yearData.bills || []) {
+        // 付託先の委員会名で議案を引けるように、見出し行と検索の対象に加える
+        const committees = window.SHINAGAWA_BILL_SEARCH.committees(window.SHINAGAWA_CIVIC_SOURCES.billDetails[window.SHINAGAWA_CIVIC.billId(bill)]);
         addItem({
           id: `bill-${window.SHINAGAWA_CIVIC.billId(bill)}`,
           category: "council",
           type: "議案",
           year,
           title: bill.title,
-          meta: [yearData.label, meetingNames[bill.meetingId], bill.proposer].filter(Boolean).join("／"),
+          meta: [yearData.label, meetingNames[bill.meetingId], bill.proposer, committees.length ? "付託先 " + committees.join("・") : ""].filter(Boolean).join("／"),
           body: bill.summary || "",
           result: bill.result || "",
-          primary: [bill.number, bill.proposer, meetingNames[bill.meetingId]],
+          primary: [bill.number, bill.proposer, meetingNames[bill.meetingId], ...committees],
           tags: bill.tags || [],
           links: [{ type: "internal", label: "議案の詳細・経過", url: window.SHINAGAWA_CIVIC.billUrl(bill) },
             { type: "internal", label: "会議録の議案一覧", url: `kaigiroku.html#bills-${bill.meetingId}` }].concat(bill.links || [])
