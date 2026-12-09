@@ -127,6 +127,18 @@ test("会議の指定がないときは、開催中の会期、無ければ直�
   assert.equal(council.defaultMeetingId(meetings, [], "2026-12-08"), null);
 });
 
+test("会期で決まらない年は先頭の会議。年初の臨時会が先頭なら、第1回定例会を出す", () => {
+  const pick = meetings => council.fallbackMeetingId(meetings);
+  const regular = { id: "h21-1t", type: "定例会" };
+  assert.equal(pick([{ id: "h21-1r", type: "臨時会" }, regular]), "h21-1t");
+  assert.equal(pick([regular, { id: "h21-2r", type: "臨時会" }]), "h21-1t");
+  assert.equal(pick([{ id: "h13-1r", type: "臨時会" }, { id: "h13-2t", type: "定例会" }]), "h13-1r", "第1回定例会が無い年は先頭");
+  assert.equal(pick([{ id: "r08-m01" }, { id: "r08-1t", type: "定例会" }]), "r08-m01", "臨時会でない先頭はそのまま");
+  assert.equal(pick([]), null);
+  const html = readFileSync(new URL("../kaigi.html", import.meta.url), "utf8");
+  assert.match(html, /SHINAGAWA_COUNCIL\.fallbackMeetingId\(/);
+});
+
 test("会議のまとめは、会議の指定がないとき、開催中の会期を選ぶ", () => {
   const html = readFileSync(new URL("../kaigi.html", import.meta.url), "utf8");
   assert.match(html, /SHINAGAWA_COUNCIL\.defaultMeetingId\(/);

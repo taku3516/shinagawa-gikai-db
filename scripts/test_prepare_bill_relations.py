@@ -224,6 +224,20 @@ class YearBoundaryTest(unittest.TestCase):
                      "topics": [{"id": "topic-01", "title": "第５号議案、条例の一部改正"}]}]
         self.assertEqual(relations.build_year_relations(current, [], sessions, {}), {})
 
+    def test_1月の臨時会の期間の委員会は当年の議案に結ぶ(self) -> None:
+        """2009年1月19日の臨時会は当年の第1号議案を審査した。前年の第1号議案に結ぶと取り違える。"""
+        previous = [{"meetingId": "h20-1t", "number": "第1号議案", "title": "前年"}]
+        current = [{"meetingId": "h21-1r", "number": "第1号議案", "title": "当年",
+                    "introducedOn": "2009-01-19", "voteDate": "2009-01-19"}]
+        topics = [{"id": "topic-01", "title": "第１号議案、一般会計補正予算"}]
+        extraordinary = {"id": "h21-20090119-7", "dateIso": "2009-01-19", "committee": "厚生委員会",
+                         "date": "2009年1月19日", "topics": topics}
+        other_day = {"id": "h21-20090114-1", "dateIso": "2009-01-14", "committee": "厚生委員会",
+                     "date": "2009年1月14日", "topics": topics}
+        result = relations.build_year_relations(current, previous, [extraordinary, other_day], {})
+        self.assertEqual({key: [row["sessionId"] for row in entry["committees"]] for key, entry in result.items()},
+                         {"h21-1r:第1号議案": ["h21-20090119-7"], "h20-1t:第1号議案": ["h21-20090114-1"]})
+
 
 class GeneratedDataTest(unittest.TestCase):
     """生成済みの data/bill-relations.js が、元データと食い違っていない。"""

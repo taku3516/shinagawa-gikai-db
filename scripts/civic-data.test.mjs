@@ -983,10 +983,11 @@ test("平成20年の87案件は休憩中審査、議員派遣、会計別の決�
   assert.equal(bills.filter(bill => bill.result === "認定").length, 4);
 });
 
-test("平成21年の96案件は同名補正予算と会期途中の採決を区別する", () => {
+test("平成21年の107案件は同名補正予算と会期途中の採決を区別する", () => {
   const { billDetails } = context.window.SHINAGAWA_CIVIC_SOURCES;
   const bills = civic.bills().filter(bill => bill.yearId === "h21");
-  assert.equal(bills.length, 96);
+  // 定例会96件と臨時会11件
+  assert.equal(bills.length, 107);
   for (const bill of bills) {
     const timeline = billDetails[bill.id]?.timeline;
     assert.ok(timeline?.length, bill.id);

@@ -741,6 +741,14 @@ def is_year_end_review(session: dict) -> bool:
     return str(session.get("dateIso", ""))[5:7] == "01"
 
 
+def in_january_session(session: dict, bills: list[dict]) -> bool:
+    """当年の1月の臨時会の期間（議案の提出日から採決日まで）に開かれた委員会か。"""
+    date = str(session.get("dateIso", ""))
+    return any(str(bill.get("introducedOn", ""))[5:7] == "01"
+               and bill["introducedOn"] <= date <= str(bill.get("voteDate", ""))
+               for bill in bills)
+
+
 def draft_intro_relations(bills: list[dict], sessions: list[dict], recovered: Optional[dict[str, BILL_KEY]] = None,
                           known: Optional[dict[str, set[str]]] = None) -> dict[str, dict]:
     """DRAFT_INTRO_BILLS の表のとおり、議題名に番号が載らない議案を、校正原稿で審査された議題に結ぶ。
@@ -786,9 +794,11 @@ def build_year_relations(bills: list[dict], previous_bills: list[dict], sessions
                          recovered: Optional[dict[str, BILL_KEY]] = None, voices_of=None) -> dict[str, dict]:
     """1年分の委員会会議を、結ぶ議案の年を分けて突き合わせる。
     1月の会議は前年の議案に、2月以降の会議は当年の議案に結ぶ（年をまたぐ審査を同番号の別の議案に結ばない）。
+    ただし当年の1月に臨時会があれば、その期間の会議は当年の議案に結ぶ。
     voices_of（会議 → 委員長を含む発言の一覧）を渡すと、議題名に番号が残らない会議を、導入・採決の発言からも結ぶ。"""
-    year_end = [session for session in sessions if is_year_end_review(session)]
-    ordinary = [session for session in sessions if not is_year_end_review(session)]
+    year_end = [session for session in sessions
+                if is_year_end_review(session) and not in_january_session(session, bills)]
+    ordinary = [session for session in sessions if session not in year_end]
     result = build_relations("", bills, ordinary, petitions_by_topic, recovered)
     merge_relations(result, settlement_relations(bills, ordinary, recovered))
     merge_relations(result, build_relations("", previous_bills, year_end, petitions_by_topic, recovered))

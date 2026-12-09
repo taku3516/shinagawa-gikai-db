@@ -797,6 +797,31 @@ window.SHINAGAWA_CIVIC_SOURCES = {
     }
   }
 
+  // 平成21年の臨時会2件。[会期, 日付, 本会議の文書番号, 議案番号, 付託先（無ければ即決）, 委員会審査, 採決方法, 結果]
+  const rinjikaiBills = [
+    ["h21-1r", "2009-01-19", 726, "第2号議案", "区民委員会", [["区民委員会で審査・採決", 2538]], "異議なし", "原案可決"],
+    ["h21-1r", "2009-01-19", 726, "第1号議案", "所管の常任委員会・総務委員会", [
+      ["区民委員会で所管分を審査・採決", 2538], ["厚生委員会で所管分を審査・採決", 3224], ["建設委員会で所管分を審査・採決", 3932],
+      ["文教委員会で所管分を審査・採決", 4656], ["総務委員会で総合審査・採決", 1808]
+    ], "起立多数", "原案可決"],
+    ...[51, 52, 53].map(number => ["h21-2r", "2009-05-28", 728, `第${number}号議案`, "総務委員会", [["総務委員会で審査・採決", 1820]], "異議なし", "原案可決"]),
+    ...[54, 55].map(number => ["h21-2r", "2009-05-28", 728, `第${number}号議案`, "文教委員会", [["文教委員会で審査・採決", 4668]], "異議なし", "原案可決"]),
+    ...[3, 4].map(number => ["h21-2r", "2009-05-28", 728, `議員提出第${number}号議案`, "", [], "異議なし", "原案可決"]),
+    ...[56, 57].map(number => ["h21-2r", "2009-05-28", 728, `第${number}号議案`, "", [], "異議なし", "同意"])
+  ];
+
+  for (const [meeting, date, plenaryId, number, referral, reviews, method, result] of rinjikaiBills) {
+    const url = minutesUrl(plenaryId);
+    civic.billDetails[`${meeting}:${number}`] = {
+      timeline: [
+        { stage: "上程", date, label: `本会議で${number}を上程`, url },
+        ...(referral ? [{ stage: "委員会付託", date, label: `${referral}へ付託`, url }] : []),
+        ...reviews.map(([label, id]) => ({ stage: "審査", date, label: `本会議休憩中に${label}`, url: minutesUrl(id) })),
+        { stage: "表決", date, label: `本会議で${method}により${result}`, url }
+      ]
+    };
+  }
+
   const h13SettlementReviews = [
     ["2001-10-02", 1180, "歳入全般・議会費など"],
     ["2001-10-03", 1182, "総務費"],

@@ -42,6 +42,19 @@
   }
 
   /**
+   * 会期から決まらないときに見せる会議。ふつうは先頭の会議。
+   * 年初の臨時会が先頭の年は、第1回定例会があればそちらを出す。会議が無ければ null。
+   * @param {Array<{id: string, type?: string}>} meetings
+   * @returns {string|null}
+   */
+  function fallbackMeetingId(meetings) {
+    const [first] = meetings;
+    if (!first) return null;
+    const regular = first.type === "臨時会" ? meetings.find(item => item.id.endsWith("-1t")) : null;
+    return (regular || first).id;
+  }
+
+  /**
    * 会期の日程を、済んだ・今日・これからに分ける（日付だけで決まる）。
    * @param {{events: Array<string[]>}} session @param {string} date
    * @returns {{past: string[][], today: string[][], upcoming: string[][]}}
@@ -131,5 +144,5 @@
     return rows;
   }
 
-  window.SHINAGAWA_COUNCIL = { pickSession, defaultMeetingId, splitEvents, renderSession, plenaryEvents };
+  window.SHINAGAWA_COUNCIL = { pickSession, defaultMeetingId, fallbackMeetingId, splitEvents, renderSession, plenaryEvents };
 })();
