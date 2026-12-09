@@ -14,24 +14,21 @@
 .civic button:not(:disabled), .civic summary { cursor: pointer; }
 
 /* 絞り込みの折りたたみ（civic-ui.js の collapseFilters）。
-   パソコン幅では見出しを出さず、今までどおり常に開いた表示にする */
-.civic .filter-panel { margin-block: 12px; }
-.civic .filter-panel > summary { display: none; }
-@media (max-width: 640px) {
-  .civic .filter-panel { border-block: 1px solid var(--c-rule); }
-  .civic .filter-panel > summary {
-    display: block;
-    min-height: 44px;
-    padding: 12px 0;
-    color: var(--c-main-dark);
-    font-weight: 700;
-    line-height: 1.5;
-  }
-  .civic .filter-panel > summary::after { content: "▾"; margin-left: 8px; }
-  .civic .filter-panel[open] > summary::after { content: "▴"; }
-  .civic .filter-panel[open] > summary { border-bottom: 1px solid var(--c-rule); }
-  .civic .filter-panel .civic-controls { margin-block: 8px 16px; }
+   画面の広さにかかわらず閉じた状態で始め、見出しに選択中の条件を要約する。
+   選択肢がピルで並ぶと、パソコン幅でも最初の画面が絞り込みで埋まって結果が見えなくなる */
+.civic .filter-panel { margin-block: 12px; border-block: 1px solid var(--c-rule); }
+.civic .filter-panel > summary {
+  display: block;
+  min-height: 44px;
+  padding: 12px 0;
+  color: var(--c-main-dark);
+  font-weight: 700;
+  line-height: 1.5;
 }
+.civic .filter-panel > summary::after { content: "▾"; margin-left: 8px; }
+.civic .filter-panel[open] > summary::after { content: "▴"; }
+.civic .filter-panel[open] > summary { border-bottom: 1px solid var(--c-rule); }
+.civic .filter-panel .civic-controls { margin-block: 8px 16px; }
 .civic textarea { display: block; width: 100%; }
 .civic details { margin-block: .75rem; }
 .civic progress { display: block; width: 100%; max-width: 38rem; accent-color: var(--c-accent); }

@@ -78,7 +78,7 @@ test('絞り込みの要約は、選んだ条件だけを並べる', () => {
 });
 
 /** @returns {{ui: object, root: object, select: object}} 折りたたみを確かめる最小のDOM（暦年と会議の2つの選択欄＋入力2つ） */
-function filterFixture() {
+function filterFixture(narrow = true) {
   const textNode = text => ({ nodeType: 3, textContent: text });
   const makeSelect = (value, options) => {
     const select = { tagName: 'SELECT', value, options };
@@ -91,6 +91,7 @@ function filterFixture() {
   const label = (text, control) => ({ childNodes: [textNode(text), control], querySelector: () => control });
   const labels = [label('暦年 ', year), label('会議 ', meeting), label('種別 ', input('tag')), label('件名 ', input('q'))];
   let panel = null;
+  const mediaListeners = [];
   const form = {
     querySelectorAll: selector => selector === 'label' ? labels : labels.map(l => l.querySelector()),
     closest: () => panel,
@@ -101,12 +102,12 @@ function filterFixture() {
   const window = {
     SHINAGAWA_CIVIC_CONTENT: { readings: [['議案', 'ぎあん']] },
     SHINAGAWA_CIVIC: { normalize: value => String(value) },
-    matchMedia: () => ({ matches: true, addEventListener() {} })
+    matchMedia: () => ({ matches: narrow, addEventListener: (type, listener) => mediaListeners.push(listener) })
   };
   runInNewContext(readFileSync(new URL('../civic-ui.js', import.meta.url), 'utf8'),
     { window, console, document: { createElement: element } });
   const root = { querySelectorAll: () => [form] };
-  return { ui: window.SHINAGAWA_CIVIC_UI, root, select: meeting, summary: () => panel.children[0].textContent };
+  return { ui: window.SHINAGAWA_CIVIC_UI, root, select: meeting, summary: () => panel.children[0].textContent, panel: () => panel, changeWidth: matches => mediaListeners.forEach(listener => listener({ matches })) };
 }
 
 test('選択肢があとから設定されても、次の描画で要約が追いつく', () => {
@@ -122,6 +123,27 @@ test('選択肢があとから設定されても、次の描画で要約が追�
   select.value = '';
   ui.collapseFilters(root);
   assert.equal(summary(), '絞り込み（暦年: 令和8年）');
+});
+
+test('絞り込みは画面の広さにかかわらず、閉じた状態で始める（結果が最初の画面に入るように）', () => {
+  // 年・会議・種別・政策分野が選択肢の形（ピル）で並ぶと、パソコン幅でも最初の画面が絞り込みで埋まる
+  for (const narrow of [true, false]) {
+    const { ui, root, panel } = filterFixture(narrow);
+    ui.collapseFilters(root);
+    assert.equal(panel().open, false, narrow ? 'スマートフォン幅' : 'パソコン幅');
+  }
+});
+
+test('画面幅が変わっても、利用者が開いた・閉じた状態を勝手に変えない', () => {
+  const { ui, root, panel, changeWidth } = filterFixture(true);
+  ui.collapseFilters(root);
+  // 端末の回転などでパソコン幅になっても、閉じたままにする（結果を押し下げない）
+  changeWidth(false);
+  assert.equal(panel().open, false);
+  // 利用者が開いたものは、幅が変わっても閉じない
+  panel().open = true;
+  changeWidth(true);
+  assert.equal(panel().open, true);
 });
 
 test('全ページのインラインスクリプトが構文として正しい', async () => {
