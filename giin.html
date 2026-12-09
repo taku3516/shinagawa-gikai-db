@@ -402,7 +402,10 @@
     }
 
     // 詳細の中身（行表示の「詳しい情報・資料を見る」と、表の「詳細」で同じものを出す）
-    function memberDetailHtml(m) {
+    // withCommittees: 表の詳細では true。表は列を減らしている（狭い画面では特別委員会の列を隠し、
+    // 現職区議以外の名簿には委員会の列が無い）ので、詳細で必ず見られるようにする。
+    // 行表示はカード本体に委員会を出しているので、重ねて出さない。
+    function memberDetailHtml(m, withCommittees = false) {
       // 外部リンク（公式プロフィール・議員HP・メール）
       let links = m.profileUrl
         ? `<a class="pill" href="${esc(m.profileUrl)}" target="_blank" rel="noopener">公式プロフィール</a>`
@@ -419,6 +422,7 @@
           ${politicalFundSlotHtml(m)}
           ${activityExpenseSlotHtml(m)}
             <table class="detail-table">
+              ${withCommittees ? detailRow("常任委員会", m.standingCommittee, true) + detailRow("特別委員会", m.specialCommittee, true) : ""}
               ${detailRow("役職", m.office)}
               ${detailRow("選挙区", m.electoralDistrict)}
               ${detailRow("任期", m.term)}
@@ -709,7 +713,7 @@
       const willOpen = row.hidden;
       if (willOpen) {
         const body = row.querySelector(".detail-body");
-        if (!body.hasChildNodes()) body.innerHTML = memberDetailHtml(member);
+        if (!body.hasChildNodes()) body.innerHTML = memberDetailHtml(member, true);
       }
       row.hidden = !willOpen;
       button.setAttribute("aria-expanded", String(willOpen));
