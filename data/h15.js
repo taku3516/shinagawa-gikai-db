@@ -3,10 +3,10 @@ window.SHINAGAWA_DB = window.SHINAGAWA_DB || { site: null, years: {} };
 window.SHINAGAWA_DB.years["h15"] = {
   "id": "h15",
   "label": "平成15年",
-  "updatedAt": "2026-07-30",
+  "updatedAt": "2026-12-09",
   "yearSummary": {
     "title": "平成15年（2003年）の本会議",
-    "text": "第1回から第4回までの定例会について、公式掲載の代表質問・一般質問を全項目掲載し、正式会議録から質問と答弁の要点をまとめています。正確な内容は公式会議録も確認してください。"
+    "text": "第1回から第4回までの定例会について、公式掲載の代表質問・一般質問を全項目掲載し、正式会議録から質問と答弁の要点をまとめています。臨時会1回は、正式会議録から議案を掲載しています。正確な内容は公式会議録も確認してください。"
   },
   "meetings": [
     {
@@ -125,6 +125,39 @@ window.SHINAGAWA_DB.years["h15"] = {
       "petitionsSection": {
         "title": "請願・陳情（全件）",
         "lead": "公式ページ掲載の16件を省略せず掲載しています。"
+      }
+    },
+    {
+      "id": "h15-1r",
+      "monthLabel": "5月",
+      "name": "平成15年第1回臨時会",
+      "type": "臨時会",
+      "summary": "区議会議員選挙後の最初の議会です。議長・副議長を選び、人事の議案4件に同意しました。",
+      "detailTitle": "平成15年第1回臨時会の詳細",
+      "detailLead": "5月23日の正式会議録から、議案4件の上程と採決を確認できます。",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "公式の本会議会議録を読む",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=700#one"
+        }
+      ],
+      "events": [
+        {
+          "date": "5月23日",
+          "title": "本会議",
+          "description": "会期を1日とし、議長に築舘武雄議員、副議長に藤田二郎議員を選びました。常任委員・議会運営委員を選任し、特別委員会を設置して、監査委員と収入役の選任4件に同意しました。",
+          "links": [
+            {
+              "type": "minutes",
+              "label": "公式の本会議会議録を読む",
+              "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=700#one"
+            }
+          ]
+        }
+      ],
+      "billsSection": {
+        "lead": "正式会議録から議案4件を収録しています。"
       }
     },
     {
@@ -795,6 +828,90 @@ window.SHINAGAWA_DB.years["h15"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h15_01/h15_01t"
+        }
+      ]
+    },
+    {
+      "meetingId": "h15-1r",
+      "number": "第25号議案",
+      "proposer": "区長提出",
+      "title": "監査委員の選任同意について",
+      "summary": "区議会議員選出の監査委員に、本多健信議員を選任することについて議会の同意を求める。",
+      "tags": [
+        "人事"
+      ],
+      "result": "同意",
+      "introducedOn": "2003-05-23",
+      "referral": "本会議で直ちに採決",
+      "voteDate": "2003-05-23",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "5月23日の本会議会議録（追加日程第1）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=700#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h15-1r",
+      "number": "第26号議案",
+      "proposer": "区長提出",
+      "title": "監査委員の選任同意について",
+      "summary": "区議会議員選出の監査委員に、本間隆議員を選任することについて議会の同意を求める。",
+      "tags": [
+        "人事"
+      ],
+      "result": "同意",
+      "introducedOn": "2003-05-23",
+      "referral": "本会議で直ちに採決",
+      "voteDate": "2003-05-23",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "5月23日の本会議会議録（追加日程第2）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=700#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h15-1r",
+      "number": "第27号議案",
+      "proposer": "区長提出",
+      "title": "収入役の選任同意について",
+      "summary": "任期満了となる相川明氏を、再び収入役に選任することについて議会の同意を求める。",
+      "tags": [
+        "人事"
+      ],
+      "result": "同意",
+      "introducedOn": "2003-05-23",
+      "referral": "本会議で直ちに採決",
+      "voteDate": "2003-05-23",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "5月23日の本会議会議録（追加日程第9）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=700#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h15-1r",
+      "number": "第28号議案",
+      "proposer": "区長提出",
+      "title": "監査委員の選任同意について",
+      "summary": "任期満了となる市原勝祐氏を、識見を有する者として再び監査委員に選任することについて議会の同意を求める。",
+      "tags": [
+        "人事"
+      ],
+      "result": "同意",
+      "introducedOn": "2003-05-23",
+      "referral": "本会議で直ちに採決",
+      "voteDate": "2003-05-23",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "5月23日の本会議会議録（追加日程第10）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=700#one"
         }
       ]
     },

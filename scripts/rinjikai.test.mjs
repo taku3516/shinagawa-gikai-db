@@ -13,7 +13,21 @@ import vm from "node:vm";
 
 // [番号, 付託先, 結果]。会議録の議事日程と議長の宣告から書き写したもの
 const IMMEDIATE = "本会議で直ちに採決";
+/** @param {number[]} numbers @param {string} referral @param {string} result @returns {string[][]} */
+const run = (numbers, referral, result) => numbers.map(number => [`第${number}号議案`, referral, result]);
 const EXPECTED = {
+  "h15-1r": { date: "2003-05-23", bills: run([25, 26, 27, 28], IMMEDIATE, "同意") },
+  // 会期が2日間の臨時会。1日目に付託し、2日目に採決した
+  "h16-1r": {
+    date: "2004-04-08",
+    voted: "2004-04-09",
+    bills: [
+      ...run([43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53], "総務委員会", "原案可決"),
+      ["第54号議案", "区民委員会", "承認"],
+    ],
+  },
+  "h16-2r": { date: "2004-05-27", bills: run([55, 56], IMMEDIATE, "同意") },
+  "h17-1r": { date: "2005-05-27", bills: run([31, 32], IMMEDIATE, "同意") },
   "h21-1r": {
     date: "2009-01-19",
     bills: [
@@ -64,14 +78,17 @@ for (const [meetingId, expected] of Object.entries(EXPECTED)) {
   const yearId = meetingId.split("-")[0];
   const year = loadYear(yearId);
   const meeting = year.meetings.find(item => item.id === meetingId);
-  const day = year.plenaryMinutes.find(item => item.meetingId === meetingId);
+  const days = Array.from(year.plenaryMinutes).filter(item => item.meetingId === meetingId);
+  const sources = new Set(days.map(item => item.sourceUrl));
+  const voted = expected.voted || expected.date;
   const bills = year.bills.filter(bill => bill.meetingId === meetingId);
 
   test(`${meetingId}: 臨時会として会議一覧にあり、会議録全文へ結ばれている`, () => {
     assert.equal(meeting?.type, "臨時会");
-    assert.equal(day.dateIso, expected.date);
-    assert.ok(meeting.links.some(link => link.url === day.sourceUrl));
-    assert.ok(meeting.events.every(event => event.links.every(link => link.url === day.sourceUrl)));
+    assert.deepEqual(days.map(item => item.dateIso).sort(), [...new Set([expected.date, voted])]);
+    assert.deepEqual(new Set(Array.from(meeting.links, link => link.url)), sources);
+    assert.equal(meeting.events.length, days.length);
+    assert.ok(meeting.events.every(event => event.links.every(link => sources.has(link.url))));
     assert.match(year.yearSummary.text, /臨時会/);
   });
 
@@ -83,15 +100,15 @@ for (const [meetingId, expected] of Object.entries(EXPECTED)) {
     );
     for (const bill of bills) {
       assert.equal(bill.introducedOn, expected.date, bill.number);
-      assert.equal(bill.voteDate, expected.date, bill.number);
+      assert.equal(bill.voteDate, voted, bill.number);
       assert.equal(bill.proposer, bill.number.startsWith("議員提出") ? "議員提出" : "区長提出", bill.number);
       assert.ok(bill.summary && bill.tags.length, bill.number);
-      assert.ok(bill.links.every(link => link.url === day.sourceUrl), bill.number);
+      assert.ok(bill.links.length && bill.links.every(link => sources.has(link.url)), bill.number);
     }
   });
 
   test(`${meetingId}: 議案の番号と件名が、その日の会議録に載っている`, () => {
-    const text = fullText(yearId, day.id);
+    const text = days.map(day => fullText(yearId, day.id)).join("");
     assert.ok(bills.length > 0);
     for (const bill of bills) {
       assert.ok(text.includes(squash(`${bill.number}${bill.title}`)), `${bill.number} ${bill.title}`);
@@ -99,11 +116,16 @@ for (const [meetingId, expected] of Object.entries(EXPECTED)) {
   });
 }
 
-test("平成21年の会議は開催順に並ぶ", () => {
-  assert.deepEqual(
-    Array.from(loadYear("h21").meetings, item => item.id),
-    ["h21-1r", "h21-1t", "h21-2r", "h21-2t", "h21-3t", "h21-4t"],
-  );
+test("臨時会を足した年の会議は開催順に並ぶ", () => {
+  const order = {
+    h15: "1t 1r 2t 3t 4t",
+    h16: "1t 1r 2r 2t 3t 4t",
+    h17: "1t 1r 2t 3t 4t",
+    h21: "1r 1t 2r 2t 3t 4t",
+  };
+  for (const [yearId, ids] of Object.entries(order)) {
+    assert.deepEqual(Array.from(loadYear(yearId).meetings, item => item.id), ids.split(" ").map(id => `${yearId}-${id}`));
+  }
 });
 
 // 議案ごとの審議の経過。[段階, 会議録の文書番号]。委員会の番号は当日の委員会会議録のもの
@@ -114,7 +136,20 @@ const referred = (plenary, committees) => [
 ];
 /** @param {number} plenary @returns {Array<[string, number]>} */
 const immediate = plenary => [["上程", plenary], ["表決", plenary]];
+/** @param {number[]} numbers @param {string} meetingId @param {Array<[string, number]>} steps @param {RegExp} outcome */
+const same = (numbers, meetingId, steps, outcome) =>
+  Object.fromEntries(numbers.map(number => [`${meetingId}:第${number}号議案`, [steps, outcome]]));
+/** @param {number[]} reviews @returns {Array<[string, number]>} 平成16年4月の2日間の臨時会 */
+const twoDays = reviews => [["上程", 702], ["委員会付託", 702], ...reviews.map(id => ["審査", id]), ["表決", 704]];
 const TIMELINES = {
+  ...same([25, 26], "h15-1r", immediate(700), /異議なし.*同意/),
+  ...same([27, 28], "h15-1r", immediate(700), /起立多数.*同意/),
+  ...same([43], "h16-1r", twoDays([1646]), /異議なし.*原案可決/),
+  ...same([44, 45, 46, 47], "h16-1r", twoDays([1644, 1646]), /起立多数.*原案可決/),
+  ...same([48, 49, 50, 51, 52, 53], "h16-1r", twoDays([1644, 1646]), /異議なし.*原案可決/),
+  ...same([54], "h16-1r", twoDays([2386]), /起立多数.*承認/),
+  ...same([55, 56], "h16-2r", immediate(706), /起立多数.*同意/),
+  ...same([31, 32], "h17-1r", immediate(708), /異議なし.*同意/),
   "h21-1r:第2号議案": [referred(726, [2538]), /異議なし.*原案可決/],
   "h21-1r:第1号議案": [referred(726, [2538, 3224, 3932, 4656, 1808]), /起立多数.*原案可決/],
   "h21-2r:第51号議案": [referred(728, [1820]), /異議なし.*原案可決/],

@@ -3,10 +3,10 @@ window.SHINAGAWA_DB = window.SHINAGAWA_DB || { site: null, years: {} };
 window.SHINAGAWA_DB.years["h17"] = {
   "id": "h17",
   "label": "平成17年",
-  "updatedAt": "2026-07-30",
+  "updatedAt": "2026-12-09",
   "yearSummary": {
     "title": "平成17年（2005年）の本会議",
-    "text": "第1回から第4回までの定例会について、公式掲載の代表質問・一般質問を全項目掲載し、正式会議録から質問と答弁の要点をまとめています。正確な内容は公式会議録も確認してください。"
+    "text": "第1回から第4回までの定例会について、公式掲載の代表質問・一般質問を全項目掲載し、正式会議録から質問と答弁の要点をまとめています。臨時会1回は、正式会議録から議案を掲載しています。正確な内容は公式会議録も確認してください。"
   },
   "meetings": [
     {
@@ -103,6 +103,39 @@ window.SHINAGAWA_DB.years["h17"] = {
       "petitionsSection": {
         "title": "請願・陳情（全件）",
         "lead": "公式ページ掲載の8件を省略せず掲載しています。"
+      }
+    },
+    {
+      "id": "h17-1r",
+      "monthLabel": "5月",
+      "name": "平成17年第1回臨時会",
+      "type": "臨時会",
+      "summary": "正副議長を改選し、監査委員の選任2件に同意しました。",
+      "detailTitle": "平成17年第1回臨時会の詳細",
+      "detailLead": "5月27日の正式会議録から、議案2件の上程と採決を確認できます。",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "公式の本会議会議録を読む",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=708#one"
+        }
+      ],
+      "events": [
+        {
+          "date": "5月27日",
+          "title": "本会議",
+          "description": "会期を1日とし、正副議長の辞職を許可して、議長に原雅美議員、副議長に堺直隆議員を選びました。監査委員の選任2件に同意し、常任委員・議会運営委員・特別委員を選任しました。",
+          "links": [
+            {
+              "type": "minutes",
+              "label": "公式の本会議会議録を読む",
+              "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=708#one"
+            }
+          ]
+        }
+      ],
+      "billsSection": {
+        "lead": "正式会議録から議案2件を収録しています。"
       }
     },
     {
@@ -845,6 +878,48 @@ window.SHINAGAWA_DB.years["h17"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h17_01/h17_01t"
+        }
+      ]
+    },
+    {
+      "meetingId": "h17-1r",
+      "number": "第31号議案",
+      "proposer": "区長提出",
+      "title": "監査委員の選任同意について",
+      "summary": "区議会議員選出の監査委員に、林和也議員を選任することについて議会の同意を求める。",
+      "tags": [
+        "人事"
+      ],
+      "result": "同意",
+      "introducedOn": "2005-05-27",
+      "referral": "本会議で直ちに採決",
+      "voteDate": "2005-05-27",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "5月27日の本会議会議録（追加日程第5）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=708#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h17-1r",
+      "number": "第32号議案",
+      "proposer": "区長提出",
+      "title": "監査委員の選任同意について",
+      "summary": "区議会議員選出の監査委員に、高星正利議員を選任することについて議会の同意を求める。",
+      "tags": [
+        "人事"
+      ],
+      "result": "同意",
+      "introducedOn": "2005-05-27",
+      "referral": "本会議で直ちに採決",
+      "voteDate": "2005-05-27",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "5月27日の本会議会議録（追加日程第6）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=708#one"
         }
       ]
     },

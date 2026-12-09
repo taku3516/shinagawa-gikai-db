@@ -3,10 +3,10 @@ window.SHINAGAWA_DB = window.SHINAGAWA_DB || { site: null, years: {} };
 window.SHINAGAWA_DB.years["h16"] = {
   "id": "h16",
   "label": "平成16年",
-  "updatedAt": "2026-07-30",
+  "updatedAt": "2026-12-09",
   "yearSummary": {
     "title": "平成16年（2004年）の本会議",
-    "text": "第1回から第4回までの定例会について、公式掲載の代表質問・一般質問を全項目掲載し、正式会議録から質問と答弁の要点をまとめています。正確な内容は公式会議録も確認してください。"
+    "text": "第1回から第4回までの定例会について、公式掲載の代表質問・一般質問を全項目掲載し、正式会議録から質問と答弁の要点をまとめています。臨時会2回は、正式会議録から議案を掲載しています。正確な内容は公式会議録も確認してください。"
   },
   "meetings": [
     {
@@ -125,6 +125,89 @@ window.SHINAGAWA_DB.years["h16"] = {
       "petitionsSection": {
         "title": "請願・陳情（全件）",
         "lead": "公式ページ掲載の19件を省略せず掲載しています。"
+      }
+    },
+    {
+      "id": "h16-1r",
+      "monthLabel": "4月",
+      "name": "平成16年第1回臨時会",
+      "type": "臨時会",
+      "summary": "学校の改築などの工事請負契約11件を可決し、特別区税条例の専決処分を承認しました。",
+      "detailTitle": "平成16年第1回臨時会の詳細",
+      "detailLead": "4月8日と9日の正式会議録から、議案12件の付託と採決を確認できます。",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "4月8日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=702#one"
+        },
+        {
+          "type": "minutes",
+          "label": "4月9日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=704#one"
+        }
+      ],
+      "events": [
+        {
+          "date": "4月8日",
+          "title": "本会議",
+          "description": "会期を2日間とし、議案12件の説明を受けて、11件を総務委員会に、1件を区民委員会に付託しました。",
+          "links": [
+            {
+              "type": "minutes",
+              "label": "4月8日の本会議会議録",
+              "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=702#one"
+            }
+          ]
+        },
+        {
+          "date": "4月9日",
+          "title": "本会議",
+          "description": "委員長の報告を受けて12件を可決・承認しました。工事請負契約11件には、総務委員会が附帯決議を付しました。",
+          "links": [
+            {
+              "type": "minutes",
+              "label": "4月9日の本会議会議録",
+              "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=704#one"
+            }
+          ]
+        }
+      ],
+      "billsSection": {
+        "lead": "正式会議録から議案12件を収録しています。"
+      }
+    },
+    {
+      "id": "h16-2r",
+      "monthLabel": "5月",
+      "name": "平成16年第2回臨時会",
+      "type": "臨時会",
+      "summary": "議長を改選し、監査委員の選任2件に同意しました。",
+      "detailTitle": "平成16年第2回臨時会の詳細",
+      "detailLead": "5月27日の正式会議録から、議案2件の上程と採決を確認できます。",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "公式の本会議会議録を読む",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=706#one"
+        }
+      ],
+      "events": [
+        {
+          "date": "5月27日",
+          "title": "本会議",
+          "description": "会期を1日とし、議長の辞職を許可して松澤利行議員を新議長に選びました。監査委員の選任2件に同意し、常任委員・議会運営委員・特別委員を選任しました。",
+          "links": [
+            {
+              "type": "minutes",
+              "label": "公式の本会議会議録を読む",
+              "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=706#one"
+            }
+          ]
+        }
+      ],
+      "billsSection": {
+        "lead": "正式会議録から議案2件を収録しています。"
       }
     },
     {
@@ -975,6 +1058,360 @@ window.SHINAGAWA_DB.years["h16"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h16_01/h16_01t"
+        }
+      ]
+    },
+    {
+      "meetingId": "h16-1r",
+      "number": "第43号議案",
+      "proposer": "区長提出",
+      "title": "目黒川右岸排水施設整備工事その6請負契約",
+      "summary": "五反田地区低地部の浸水被害を軽くするため、雨水を目黒川へ放流する排水口を整備する。随意契約で9億1,927万5,000円。",
+      "tags": [
+        "契約"
+      ],
+      "result": "原案可決",
+      "introducedOn": "2004-04-08",
+      "referral": "総務委員会",
+      "voteDate": "2004-04-09",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "4月8日の本会議会議録（議案説明）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=702#one"
+        },
+        {
+          "type": "minutes",
+          "label": "4月9日の本会議会議録（委員長報告と採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=704#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h16-1r",
+      "number": "第44号議案",
+      "proposer": "区長提出",
+      "title": "（仮称）大崎地区小中一貫校総合体育館新築建築工事請負契約",
+      "summary": "小中一貫校の総合体育館の主体工事を行う。制限つき一般競争入札で53億3,925万円。",
+      "tags": [
+        "契約"
+      ],
+      "result": "原案可決",
+      "introducedOn": "2004-04-08",
+      "referral": "総務委員会",
+      "voteDate": "2004-04-09",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "4月8日の本会議会議録（議案説明）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=702#one"
+        },
+        {
+          "type": "minutes",
+          "label": "4月9日の本会議会議録（委員長報告と採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=704#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h16-1r",
+      "number": "第45号議案",
+      "proposer": "区長提出",
+      "title": "（仮称）大崎地区小中一貫校総合体育館新築給排水衛生設備工事請負契約",
+      "summary": "同じ施設の給排水衛生設備工事を行う。制限つき一般競争入札で4億5,045万円。",
+      "tags": [
+        "契約"
+      ],
+      "result": "原案可決",
+      "introducedOn": "2004-04-08",
+      "referral": "総務委員会",
+      "voteDate": "2004-04-09",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "4月8日の本会議会議録（議案説明）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=702#one"
+        },
+        {
+          "type": "minutes",
+          "label": "4月9日の本会議会議録（委員長報告と採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=704#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h16-1r",
+      "number": "第46号議案",
+      "proposer": "区長提出",
+      "title": "（仮称）大崎地区小中一貫校総合体育館新築空気調和設備工事請負契約",
+      "summary": "同じ施設の空気調和設備工事を行う。制限つき一般競争入札で7億2,240万円。",
+      "tags": [
+        "契約"
+      ],
+      "result": "原案可決",
+      "introducedOn": "2004-04-08",
+      "referral": "総務委員会",
+      "voteDate": "2004-04-09",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "4月8日の本会議会議録（議案説明）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=702#one"
+        },
+        {
+          "type": "minutes",
+          "label": "4月9日の本会議会議録（委員長報告と採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=704#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h16-1r",
+      "number": "第47号議案",
+      "proposer": "区長提出",
+      "title": "（仮称）大崎地区小中一貫校総合体育館新築電気設備工事請負契約",
+      "summary": "同じ施設の電気設備工事を行う。制限つき一般競争入札で6億9,825万円。",
+      "tags": [
+        "契約"
+      ],
+      "result": "原案可決",
+      "introducedOn": "2004-04-08",
+      "referral": "総務委員会",
+      "voteDate": "2004-04-09",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "4月8日の本会議会議録（議案説明）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=702#one"
+        },
+        {
+          "type": "minutes",
+          "label": "4月9日の本会議会議録（委員長報告と採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=704#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h16-1r",
+      "number": "第48号議案",
+      "proposer": "区長提出",
+      "title": "台場小学校改築工事請負契約",
+      "summary": "台場小学校の改築の主体工事を行う。制限つき一般競争入札で13億1,250万円。",
+      "tags": [
+        "契約"
+      ],
+      "result": "原案可決",
+      "introducedOn": "2004-04-08",
+      "referral": "総務委員会",
+      "voteDate": "2004-04-09",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "4月8日の本会議会議録（議案説明）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=702#one"
+        },
+        {
+          "type": "minutes",
+          "label": "4月9日の本会議会議録（委員長報告と採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=704#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h16-1r",
+      "number": "第49号議案",
+      "proposer": "区長提出",
+      "title": "台場小学校改築空気調和設備工事請負契約",
+      "summary": "台場小学校の改築に伴う空気調和設備工事を行う。制限つき一般競争入札で2億5,357万5,000円。",
+      "tags": [
+        "契約"
+      ],
+      "result": "原案可決",
+      "introducedOn": "2004-04-08",
+      "referral": "総務委員会",
+      "voteDate": "2004-04-09",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "4月8日の本会議会議録（議案説明）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=702#one"
+        },
+        {
+          "type": "minutes",
+          "label": "4月9日の本会議会議録（委員長報告と採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=704#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h16-1r",
+      "number": "第50号議案",
+      "proposer": "区長提出",
+      "title": "台場小学校改築電気設備工事請負契約",
+      "summary": "台場小学校の改築に伴う電気設備工事を行う。制限つき一般競争入札で1億5,750万円。",
+      "tags": [
+        "契約"
+      ],
+      "result": "原案可決",
+      "introducedOn": "2004-04-08",
+      "referral": "総務委員会",
+      "voteDate": "2004-04-09",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "4月8日の本会議会議録（議案説明）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=702#one"
+        },
+        {
+          "type": "minutes",
+          "label": "4月9日の本会議会議録（委員長報告と採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=704#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h16-1r",
+      "number": "第51号議案",
+      "proposer": "区長提出",
+      "title": "荏原第五中学校改築工事請負契約",
+      "summary": "荏原第五中学校の改築の主体工事を行う。制限つき一般競争入札で16億6,950万円。",
+      "tags": [
+        "契約"
+      ],
+      "result": "原案可決",
+      "introducedOn": "2004-04-08",
+      "referral": "総務委員会",
+      "voteDate": "2004-04-09",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "4月8日の本会議会議録（議案説明）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=702#one"
+        },
+        {
+          "type": "minutes",
+          "label": "4月9日の本会議会議録（委員長報告と採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=704#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h16-1r",
+      "number": "第52号議案",
+      "proposer": "区長提出",
+      "title": "荏原第五中学校改築空気調和設備工事請負契約",
+      "summary": "荏原第五中学校の改築に伴う空気調和設備工事を行う。制限つき一般競争入札で2億4,885万円。",
+      "tags": [
+        "契約"
+      ],
+      "result": "原案可決",
+      "introducedOn": "2004-04-08",
+      "referral": "総務委員会",
+      "voteDate": "2004-04-09",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "4月8日の本会議会議録（議案説明）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=702#one"
+        },
+        {
+          "type": "minutes",
+          "label": "4月9日の本会議会議録（委員長報告と採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=704#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h16-1r",
+      "number": "第53号議案",
+      "proposer": "区長提出",
+      "title": "荏原第五中学校改築電気設備工事請負契約",
+      "summary": "荏原第五中学校の改築に伴う電気設備工事を行う。制限つき一般競争入札で1億7,099万2,500円。",
+      "tags": [
+        "契約"
+      ],
+      "result": "原案可決",
+      "introducedOn": "2004-04-08",
+      "referral": "総務委員会",
+      "voteDate": "2004-04-09",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "4月8日の本会議会議録（議案説明）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=702#one"
+        },
+        {
+          "type": "minutes",
+          "label": "4月9日の本会議会議録（委員長報告と採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=704#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h16-1r",
+      "number": "第54号議案",
+      "proposer": "区長提出",
+      "title": "専決処分の承認を求めることについて",
+      "summary": "地方税法の改正を受けて4月1日に専決処分した特別区税条例の改正（区民税均等割の非課税限度額の加算額を24万円から22万円に変更）の承認を求める。",
+      "tags": [
+        "専決処分"
+      ],
+      "result": "承認",
+      "introducedOn": "2004-04-08",
+      "referral": "区民委員会",
+      "voteDate": "2004-04-09",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "4月8日の本会議会議録（議案説明）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=702#one"
+        },
+        {
+          "type": "minutes",
+          "label": "4月9日の本会議会議録（委員長報告と採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=704#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h16-2r",
+      "number": "第55号議案",
+      "proposer": "区長提出",
+      "title": "監査委員の選任同意について",
+      "summary": "区議会議員選出の監査委員に、林宏議員を選任することについて議会の同意を求める。",
+      "tags": [
+        "人事"
+      ],
+      "result": "同意",
+      "introducedOn": "2004-05-27",
+      "referral": "本会議で直ちに採決",
+      "voteDate": "2004-05-27",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "5月27日の本会議会議録（追加日程第3）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=706#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h16-2r",
+      "number": "第56号議案",
+      "proposer": "区長提出",
+      "title": "監査委員の選任同意について",
+      "summary": "区議会議員選出の監査委員に、土井洋一議員を選任することについて議会の同意を求める。",
+      "tags": [
+        "人事"
+      ],
+      "result": "同意",
+      "introducedOn": "2004-05-27",
+      "referral": "本会議で直ちに採決",
+      "voteDate": "2004-05-27",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "5月27日の本会議会議録（追加日程第4）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=706#one"
         }
       ]
     },
