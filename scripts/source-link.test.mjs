@@ -159,3 +159,56 @@ test("消えた出典は、正式な掲載先に差し替えてある", () => {
     }
   }
 });
+
+// 令和8年5〜6月の校正原稿PDF（日付と会議の略号）と、差し替えた正式会議録の番号。
+const R08_REPLACED_DRAFTS = [
+  ["2026.05.11bu", 7397],
+  ["2026.05.11ke", 7399],
+  ["2026.05.11ko", 7401],
+  ["2026.05.11ku", 7403],
+  ["2026.05.11so", 7405],
+  ["2026.05.12kw", 7407],
+  ["2026.05.12sd", 7409],
+  ["2026.05.13ma", 7411],
+  ["2026.05.14gu", 7413],
+  ["2026.05.21gu", 7415],
+  ["2026.05.26gu", 7417],
+  ["2026.05.27gu", 7419],
+  ["2026.05.27ko", 7421],
+  ["2026.05.27ku", 7423],
+  ["2026.05.27r1", 7395],
+  ["2026.05.27so", 7425],
+  ["2026.06.08bu", 7427],
+  ["2026.06.08ke", 7429],
+  ["2026.06.08ko", 7431],
+  ["2026.06.08ku", 7433],
+  ["2026.06.08so", 7435],
+  ["2026.06.09kw", 7437],
+  ["2026.06.09sd", 7439],
+  ["2026.06.10ma", 7441],
+  ["2026.06.12gu", 7443],
+  ["2026.06.25t1", 7445],
+  ["2026.06.26t2", 7447],
+];
+
+test("令和8年5〜6月の消えた校正原稿は、正式会議録に差し替えてある", () => {
+  const text = readFileSync(new URL("../data/r08.js", import.meta.url), "utf8");
+  for (const [draft, id] of R08_REPLACED_DRAFTS) {
+    assert.ok(!text.includes(`pdf/${draft}.pdf`), `消えた校正原稿 ${draft} が残っています`);
+    assert.ok(text.includes(`Template=document&Id=${id}#one`), `${draft} の差し替え先 Id=${id} がありません`);
+  }
+});
+
+test("会議録検索システムへのリンクを、校正原稿やPDFと呼ばない", () => {
+  const text = readFileSync(new URL("../data/r08.js", import.meta.url), "utf8");
+  const wrong = [...text.matchAll(/"label": "([^"]*(?:校正原稿|PDF)[^"]*)",\s*"url": "([^"]*)"/g)]
+    .filter(([, , url]) => url.startsWith("#") || url.includes("kaigiroku.city"));
+  assert.deepEqual(wrong.map(([, label]) => label), []);
+});
+
+test("正式版に差し替えた会議録の一覧は、押す前に PDF ではないと分かる", () => {
+  const html = readFileSync(new URL("../kaigiroku.html", import.meta.url), "utf8");
+  assert.ok(html.includes('esc(g.linkLabel || "PDFで読む")'), "一覧の項目名をデータで指定できません");
+  const data = readFileSync(new URL("../data/r08.js", import.meta.url), "utf8");
+  assert.equal(data.split('"linkLabel": "会議録を読む"').length - 1, 2);
+});

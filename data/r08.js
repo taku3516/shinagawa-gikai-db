@@ -460,7 +460,7 @@ window.SHINAGAWA_DB.years["r08"] = {
             },
             {
               "type": "minutes",
-              "label": "5/11分の会議録（校正原稿PDF）へ",
+              "label": "5/11分の会議録へ",
               "url": "#minutes"
             }
           ]
@@ -487,7 +487,7 @@ window.SHINAGAWA_DB.years["r08"] = {
             },
             {
               "type": "minutes",
-              "label": "5/12分の会議録（校正原稿PDF）へ",
+              "label": "5/12分の会議録へ",
               "url": "#minutes"
             }
           ]
@@ -509,7 +509,7 @@ window.SHINAGAWA_DB.years["r08"] = {
             },
             {
               "type": "minutes",
-              "label": "5/13分の会議録（校正原稿PDF）へ",
+              "label": "5/13分の会議録へ",
               "url": "#minutes"
             }
           ]
@@ -525,14 +525,14 @@ window.SHINAGAWA_DB.years["r08"] = {
               "url": "https://gikai.city.shinagawa.tokyo.jp/schedule/20053.html"
             },
             {
-              "type": "minutesDraft",
-              "label": "5/14の会議録（校正原稿PDF）",
-              "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/2026.05.14gu.pdf"
+              "type": "minutes",
+              "label": "5/14の会議録",
+              "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=7413#one"
             },
             {
-              "type": "minutesDraft",
-              "label": "5/21の会議録（校正原稿PDF）",
-              "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/2026.05.21gu.pdf"
+              "type": "minutes",
+              "label": "5/21の会議録",
+              "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=7415#one"
             }
           ]
         }
@@ -561,9 +561,9 @@ window.SHINAGAWA_DB.years["r08"] = {
           "url": "https://gikaichukei.city.shinagawa.tokyo.jp/?tpl=gikai_days_list&gikai_id=166"
         },
         {
-          "type": "minutesDraft",
-          "label": "会議録を読む（校正原稿PDF）",
-          "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/2026.05.27r1.pdf"
+          "type": "minutes",
+          "label": "会議録を読む",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=7395#one"
         },
         {
           "type": "official",
@@ -585,9 +585,9 @@ window.SHINAGAWA_DB.years["r08"] = {
               "url": "https://gikai.city.shinagawa.tokyo.jp/schedule/20075.html"
             },
             {
-              "type": "minutesDraft",
-              "label": "会議録を読む（校正原稿PDF）",
-              "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/2026.05.26gu.pdf"
+              "type": "minutes",
+              "label": "会議録を読む",
+              "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=7417#one"
             }
           ]
         },
@@ -612,9 +612,9 @@ window.SHINAGAWA_DB.years["r08"] = {
               "url": "https://gikaichukei.city.shinagawa.tokyo.jp/?tpl=gikai_days_list&gikai_id=166"
             },
             {
-              "type": "minutesDraft",
-              "label": "会議録を読む（校正原稿PDF）",
-              "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/2026.05.27r1.pdf"
+              "type": "minutes",
+              "label": "会議録を読む",
+              "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=7395#one"
             }
           ]
         }
@@ -658,29 +658,29 @@ window.SHINAGAWA_DB.years["r08"] = {
               "url": "https://gikai.city.shinagawa.tokyo.jp/schedule/20418.html"
             },
             {
-              "type": "minutesDraft",
-              "label": "総務の会議録（PDF）",
-              "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/2026.06.08so.pdf"
+              "type": "minutes",
+              "label": "総務の会議録",
+              "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=7435#one"
             },
             {
-              "type": "minutesDraft",
-              "label": "区民の会議録（PDF）",
-              "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/2026.06.08ku.pdf"
+              "type": "minutes",
+              "label": "区民の会議録",
+              "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=7433#one"
             },
             {
-              "type": "minutesDraft",
-              "label": "厚生の会議録（PDF）",
-              "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/2026.06.08ko.pdf"
+              "type": "minutes",
+              "label": "厚生の会議録",
+              "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=7431#one"
             },
             {
-              "type": "minutesDraft",
-              "label": "建設の会議録（PDF）",
-              "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/2026.06.08ke.pdf"
+              "type": "minutes",
+              "label": "建設の会議録",
+              "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=7429#one"
             },
             {
-              "type": "minutesDraft",
-              "label": "文教の会議録（PDF）",
-              "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/2026.06.08bu.pdf"
+              "type": "minutes",
+              "label": "文教の会議録",
+              "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=7427#one"
             }
           ]
         },
@@ -695,14 +695,14 @@ window.SHINAGAWA_DB.years["r08"] = {
               "url": "https://gikai.city.shinagawa.tokyo.jp/schedule/20418.html"
             },
             {
-              "type": "minutesDraft",
-              "label": "SDGs推進・行財政改革の会議録（PDF）",
-              "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/2026.06.09sd.pdf"
+              "type": "minutes",
+              "label": "SDGs推進・行財政改革の会議録",
+              "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=7439#one"
             },
             {
-              "type": "minutesDraft",
-              "label": "子ども若者支援・共生社会推進の会議録（PDF）",
-              "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/2026.06.09kw.pdf"
+              "type": "minutes",
+              "label": "子ども若者支援・共生社会推進の会議録",
+              "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=7437#one"
             }
           ]
         },
@@ -717,9 +717,9 @@ window.SHINAGAWA_DB.years["r08"] = {
               "url": "https://gikai.city.shinagawa.tokyo.jp/schedule/20418.html"
             },
             {
-              "type": "minutesDraft",
-              "label": "会議録を読む（校正原稿PDF）",
-              "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/2026.06.10ma.pdf"
+              "type": "minutes",
+              "label": "会議録を読む",
+              "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=7441#one"
             }
           ]
         },
@@ -734,9 +734,9 @@ window.SHINAGAWA_DB.years["r08"] = {
               "url": "https://gikai.city.shinagawa.tokyo.jp/schedule/20418.html"
             },
             {
-              "type": "minutesDraft",
-              "label": "会議録を読む（校正原稿PDF）",
-              "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/2026.06.12gu.pdf"
+              "type": "minutes",
+              "label": "会議録を読む",
+              "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=7443#one"
             }
           ]
         }
@@ -789,9 +789,9 @@ window.SHINAGAWA_DB.years["r08"] = {
               "url": "https://gikaichukei.city.shinagawa.tokyo.jp/?tpl=gikai_result&gikai_day_id=328&category_id=10&inquiry_id=1384"
             },
             {
-              "type": "minutesDraft",
-              "label": "6月25日の会議録を読む（校正原稿PDF）",
-              "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/2026.06.25t1.pdf"
+              "type": "minutes",
+              "label": "6月25日の会議録を読む",
+              "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=7445#one"
             }
           ]
         },
@@ -811,9 +811,9 @@ window.SHINAGAWA_DB.years["r08"] = {
               "url": "https://gikaichukei.city.shinagawa.tokyo.jp/?tpl=gikai_result&gikai_day_id=329&category_id=3&inquiry_id=1391"
             },
             {
-              "type": "minutesDraft",
-              "label": "6月26日の会議録を読む（校正原稿PDF）",
-              "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/2026.06.26t2.pdf"
+              "type": "minutes",
+              "label": "6月26日の会議録を読む",
+              "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=7447#one"
             }
           ]
         },
@@ -2257,9 +2257,9 @@ window.SHINAGAWA_DB.years["r08"] = {
           "url": "https://gikaichukei.city.shinagawa.tokyo.jp/?tpl=play_vod&inquiry_id=1385"
         },
         {
-          "type": "minutesDraft",
-          "label": "会議録を読む（6月25日・校正原稿PDF）",
-          "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/2026.06.25t1.pdf"
+          "type": "minutes",
+          "label": "会議録を読む（6月25日）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=7445#one"
         }
       ],
       "memberId": "yoshihiro_matsunaga"
@@ -2318,9 +2318,9 @@ window.SHINAGAWA_DB.years["r08"] = {
           "url": "https://gikaichukei.city.shinagawa.tokyo.jp/?tpl=play_vod&inquiry_id=1386"
         },
         {
-          "type": "minutesDraft",
-          "label": "会議録を読む（6月25日・校正原稿PDF）",
-          "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/2026.06.25t1.pdf"
+          "type": "minutes",
+          "label": "会議録を読む（6月25日）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=7445#one"
         }
       ],
       "memberId": "emiko_sawada"
@@ -2369,9 +2369,9 @@ window.SHINAGAWA_DB.years["r08"] = {
           "url": "https://gikaichukei.city.shinagawa.tokyo.jp/?tpl=play_vod&inquiry_id=1387"
         },
         {
-          "type": "minutesDraft",
-          "label": "会議録を読む（6月25日・校正原稿PDF）",
-          "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/2026.06.25t1.pdf"
+          "type": "minutes",
+          "label": "会議録を読む（6月25日）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=7445#one"
         }
       ],
       "memberId": "toshifumi_nodate"
@@ -2434,9 +2434,9 @@ window.SHINAGAWA_DB.years["r08"] = {
           "url": "https://gikaichukei.city.shinagawa.tokyo.jp/?tpl=play_vod&inquiry_id=1388"
         },
         {
-          "type": "minutesDraft",
-          "label": "会議録を読む（6月25日・校正原稿PDF）",
-          "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/2026.06.25t1.pdf"
+          "type": "minutes",
+          "label": "会議録を読む（6月25日）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=7445#one"
         }
       ],
       "memberId": "saeko_niizuma"
@@ -2479,9 +2479,9 @@ window.SHINAGAWA_DB.years["r08"] = {
           "url": "https://gikaichukei.city.shinagawa.tokyo.jp/?tpl=play_vod&inquiry_id=1389"
         },
         {
-          "type": "minutesDraft",
-          "label": "会議録を読む（6月25日・校正原稿PDF）",
-          "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/2026.06.25t1.pdf"
+          "type": "minutes",
+          "label": "会議録を読む（6月25日）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=7445#one"
         }
       ],
       "memberId": "yumiko_yoshida"
@@ -2542,9 +2542,9 @@ window.SHINAGAWA_DB.years["r08"] = {
           "url": "https://gikaichukei.city.shinagawa.tokyo.jp/?tpl=play_vod&inquiry_id=1392"
         },
         {
-          "type": "minutesDraft",
-          "label": "会議録を読む（6月26日・校正原稿PDF）",
-          "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/2026.06.26t2.pdf"
+          "type": "minutes",
+          "label": "会議録を読む（6月26日）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=7447#one"
         }
       ],
       "memberId": "arata_koshiba"
@@ -2599,9 +2599,9 @@ window.SHINAGAWA_DB.years["r08"] = {
           "url": "https://gikaichukei.city.shinagawa.tokyo.jp/?tpl=play_vod&inquiry_id=1393"
         },
         {
-          "type": "minutesDraft",
-          "label": "会議録を読む（6月26日・校正原稿PDF）",
-          "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/2026.06.26t2.pdf"
+          "type": "minutes",
+          "label": "会議録を読む（6月26日）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=7447#one"
         }
       ],
       "memberId": "takako_nishimoto"
@@ -2656,9 +2656,9 @@ window.SHINAGAWA_DB.years["r08"] = {
           "url": "https://gikaichukei.city.shinagawa.tokyo.jp/?tpl=play_vod&inquiry_id=1394"
         },
         {
-          "type": "minutesDraft",
-          "label": "会議録を読む（6月26日・校正原稿PDF）",
-          "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/2026.06.26t2.pdf"
+          "type": "minutes",
+          "label": "会議録を読む（6月26日）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=7447#one"
         }
       ],
       "memberId": "takako_konno"
@@ -2667,7 +2667,7 @@ window.SHINAGAWA_DB.years["r08"] = {
   "minutes": {
     "afterMeetingId": "r08-2t",
     "lead": "会議録は、本会議や委員会で「誰が何を発言したか」をすべて文字に起こした記録です。区議会公式サイトの質問項目や録画映像だけでは追いきれない発言の中身を、ここから読むことができます。",
-    "notice": "下のPDFは品川区議会が公開している「校正原稿」（正式版が出るまでの仮の会議録）です。正式な会議録が公開されるとPDFは削除されるため、開けない場合や過去の会議録（平成13年5月以降）を読みたい場合は、会議録検索システムを利用してください。",
+    "notice": "下の5〜6月の会議録は、正式版です。リンク先は会議録検索システムです。これより新しい会議や、過去の会議録（平成13年5月以降）も、会議録検索システムで探せます。",
     "searchLinks": [
       {
         "type": "minutes",
@@ -2751,151 +2751,153 @@ window.SHINAGAWA_DB.years["r08"] = {
     ],
     "draftGroups": [
       {
-        "title": "直近の会議録（校正原稿PDF・本会議）",
+        "title": "5〜6月の会議録（正式版・本会議）",
+        "linkLabel": "会議録を読む",
         "items": [
           {
             "date": "2026.06.26",
             "meeting": "令和８年第２回定例会（第２日）",
-            "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/2026.06.26t2.pdf"
+            "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=7447#one"
           },
           {
             "date": "2026.06.25",
             "meeting": "令和８年第２回定例会（第１日）",
-            "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/2026.06.25t1.pdf"
+            "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=7445#one"
           },
           {
             "date": "2026.05.27",
             "meeting": "令和８年第１回臨時会（第１日）",
-            "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/2026.05.27r1.pdf"
+            "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=7395#one"
           }
         ]
       },
       {
-        "title": "直近の会議録（校正原稿PDF・委員会）",
+        "title": "5〜6月の会議録（正式版・委員会）",
+        "linkLabel": "会議録を読む",
         "items": [
           {
             "date": "2026.06.12",
             "meeting": "議会運営委員会",
-            "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/2026.06.12gu.pdf"
+            "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=7443#one"
           },
           {
             "date": "2026.06.10",
             "meeting": "まちづくり・公共交通推進特別委員会",
-            "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/2026.06.10ma.pdf"
+            "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=7441#one"
           },
           {
             "date": "2026.06.09",
             "meeting": "ＳＤＧｓ推進・行財政改革特別委員会",
-            "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/2026.06.09sd.pdf"
+            "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=7439#one"
           },
           {
             "date": "2026.06.09",
             "meeting": "子ども若者支援・共生社会推進特別委員会",
-            "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/2026.06.09kw.pdf"
+            "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=7437#one"
           },
           {
             "date": "2026.06.08",
             "meeting": "総務委員会",
-            "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/2026.06.08so.pdf"
+            "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=7435#one"
           },
           {
             "date": "2026.06.08",
             "meeting": "区民委員会",
-            "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/2026.06.08ku.pdf"
+            "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=7433#one"
           },
           {
             "date": "2026.06.08",
             "meeting": "厚生委員会",
-            "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/2026.06.08ko.pdf"
+            "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=7431#one"
           },
           {
             "date": "2026.06.08",
             "meeting": "建設委員会",
-            "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/2026.06.08ke.pdf"
+            "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=7429#one"
           },
           {
             "date": "2026.06.08",
             "meeting": "文教委員会",
-            "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/2026.06.08bu.pdf"
+            "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=7427#one"
           },
           {
             "date": "2026.05.27",
             "meeting": "総務委員会",
-            "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/2026.05.27so.pdf"
+            "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=7425#one"
           },
           {
             "date": "2026.05.27",
             "meeting": "区民委員会",
-            "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/2026.05.27ku.pdf"
+            "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=7423#one"
           },
           {
             "date": "2026.05.27",
             "meeting": "厚生委員会",
-            "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/2026.05.27ko.pdf"
+            "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=7421#one"
           },
           {
             "date": "2026.05.27",
             "meeting": "議会運営委員会",
-            "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/2026.05.27gu.pdf"
+            "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=7419#one"
           },
           {
             "date": "2026.05.26",
             "meeting": "議会運営委員会",
-            "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/2026.05.26gu.pdf"
+            "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=7417#one"
           },
           {
             "date": "2026.05.21",
             "meeting": "議会運営委員会",
-            "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/2026.05.21gu.pdf"
+            "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=7415#one"
           },
           {
             "date": "2026.05.14",
             "meeting": "議会運営委員会",
-            "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/2026.05.14gu.pdf"
+            "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=7413#one"
           },
           {
             "date": "2026.05.13",
             "meeting": "まちづくり・公共交通推進特別委員会",
-            "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/2026.05.13ma.pdf"
+            "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=7411#one"
           },
           {
             "date": "2026.05.12",
             "meeting": "ＳＤＧｓ推進・行財政改革特別委員会",
-            "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/2026.05.12sd.pdf"
+            "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=7409#one"
           },
           {
             "date": "2026.05.12",
             "meeting": "子ども若者支援・共生社会推進特別委員会",
-            "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/2026.05.12kw.pdf"
+            "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=7407#one"
           },
           {
             "date": "2026.05.11",
             "meeting": "総務委員会",
-            "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/2026.05.11so.pdf"
+            "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=7405#one"
           },
           {
             "date": "2026.05.11",
             "meeting": "区民委員会",
-            "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/2026.05.11ku.pdf"
+            "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=7403#one"
           },
           {
             "date": "2026.05.11",
             "meeting": "厚生委員会",
-            "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/2026.05.11ko.pdf"
+            "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=7401#one"
           },
           {
             "date": "2026.05.11",
             "meeting": "建設委員会",
-            "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/2026.05.11ke.pdf"
+            "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=7399#one"
           },
           {
             "date": "2026.05.11",
             "meeting": "文教委員会",
-            "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/2026.05.11bu.pdf"
+            "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=7397#one"
           }
         ]
       }
     ],
-    "asOfNote": "2026年7月8日時点で品川区議会公式サイトに掲載されている校正原稿の一覧です。"
+    "asOfNote": "5〜6月の会議録は、当初掲載していた校正原稿PDFが公式サイトから削除されたため、2026年12月9日に正式版へ差し替えました。"
   }
 };

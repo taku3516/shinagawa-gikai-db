@@ -1208,7 +1208,7 @@
           <div class="row">
             <span class="key">${esc(item.date)}</span>
             <span>${esc(item.meeting)}</span>
-            <a class="pill pill--minutes" href="${esc(item.url)}" target="_blank" rel="noopener">PDFで読む</a>
+            <a class="pill pill--minutes" href="${esc(item.url)}" target="_blank" rel="noopener">${esc(g.linkLabel || "PDFで読む")}</a>
           </div>`).join("")}</div>`).join("");
 
       return `<details class="meeting-accordion minutes-accordion" id="minutes">
@@ -1218,7 +1218,7 @@
               <span class="chip">資料</span>
               <span class="meeting-accordion__title">会議録（議事録）を読む</span>
             </span>
-            <span class="meeting-accordion__summary">正式な会議録と、直近の校正原稿PDFをまとめて確認できます。</span>
+            <span class="meeting-accordion__summary">会議録の検索入口と、正式版などの会議録をまとめて確認できます。</span>
           </span>
           <span class="meeting-accordion__icon" aria-hidden="true"></span>
         </summary>
