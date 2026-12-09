@@ -1016,7 +1016,8 @@ test("平成21年の107案件は同名補正予算と会期途中の採決を区
 test("平成22年の112案件は同名の専決処分と施設、採決日を区別する", () => {
   const { billDetails } = context.window.SHINAGAWA_CIVIC_SOURCES;
   const bills = civic.bills().filter(bill => bill.yearId === "h22");
-  assert.equal(bills.length, 112);
+  // 定例会112件と臨時会5件
+  assert.equal(bills.length, 117);
   for (const bill of bills) {
     const timeline = billDetails[bill.id]?.timeline;
     assert.ok(timeline?.length, bill.id);
@@ -1041,7 +1042,8 @@ test("平成22年の112案件は同名の専決処分と施設、採決日を区
 test("平成23年の76案件は同名施設、起立全員、老人保健医療の単独認定を区別する", () => {
   const { billDetails } = context.window.SHINAGAWA_CIVIC_SOURCES;
   const bills = civic.bills().filter(bill => bill.yearId === "h23");
-  assert.equal(bills.length, 76);
+  // 定例会76件と臨時会4件
+  assert.equal(bills.length, 80);
   for (const bill of bills) {
     const timeline = billDetails[bill.id]?.timeline;
     assert.ok(timeline?.length, bill.id);
@@ -1065,7 +1067,8 @@ test("平成23年の76案件は同名施設、起立全員、老人保健医療�
 test("平成24年の95案件は撤回承認、再提出、決算認定を区別する", () => {
   const { billDetails } = context.window.SHINAGAWA_CIVIC_SOURCES;
   const bills = civic.bills().filter(bill => bill.yearId === "h24");
-  assert.equal(bills.length, 95);
+  // 定例会95件と臨時会1件
+  assert.equal(bills.length, 96);
   for (const bill of bills) {
     const timeline = billDetails[bill.id]?.timeline;
     assert.ok(timeline?.length, bill.id);

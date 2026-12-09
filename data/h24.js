@@ -3,10 +3,10 @@ window.SHINAGAWA_DB = window.SHINAGAWA_DB || { site: null, years: {} };
 window.SHINAGAWA_DB.years["h24"] = {
   "id": "h24",
   "label": "平成24年",
-  "updatedAt": "2026-07-30",
+  "updatedAt": "2026-12-09",
   "yearSummary": {
     "title": "平成24年（2012年）の本会議",
-    "text": "第1回から第4回までの定例会について、公式掲載の代表質問・一般質問を全項目掲載し、正式会議録から質問と答弁の要点をまとめています。正確な内容は公式会議録も確認してください。"
+    "text": "第1回から第4回までの定例会について、公式掲載の代表質問・一般質問を全項目掲載し、正式会議録から質問と答弁の要点をまとめています。臨時会1回は、正式会議録から議案を掲載しています。正確な内容は公式会議録も確認してください。"
   },
   "meetings": [
     {
@@ -108,6 +108,39 @@ window.SHINAGAWA_DB.years["h24"] = {
       "petitionsSection": {
         "title": "請願・陳情（全件）",
         "lead": "公式ページ掲載の12件を省略せず掲載しています。"
+      }
+    },
+    {
+      "id": "h24-1r",
+      "monthLabel": "5月",
+      "name": "平成24年第1回臨時会",
+      "type": "臨時会",
+      "summary": "監査委員の選任に同意し、委員を改選しました。",
+      "detailTitle": "平成24年第1回臨時会の詳細",
+      "detailLead": "5月25日の正式会議録から、議案1件の上程と採決を確認できます。",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "公式の本会議会議録を読む",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=738#one"
+        }
+      ],
+      "events": [
+        {
+          "date": "5月25日",
+          "title": "本会議",
+          "description": "会期を1日とし、監査委員の選任1件に同意しました。常任委員・議会運営委員を選任し、特別委員会を設置しました。",
+          "links": [
+            {
+              "type": "minutes",
+              "label": "公式の本会議会議録を読む",
+              "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=738#one"
+            }
+          ]
+        }
+      ],
+      "billsSection": {
+        "lead": "正式会議録から議案1件を収録しています。"
       }
     },
     {
@@ -1138,6 +1171,27 @@ window.SHINAGAWA_DB.years["h24"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h24_01/h24_01t"
+        }
+      ]
+    },
+    {
+      "meetingId": "h24-1r",
+      "number": "第47号議案",
+      "proposer": "区長提出",
+      "title": "監査委員の選任同意について",
+      "summary": "区議会議員選出の監査委員に、伊藤昌宏議員を選任することについて議会の同意を求める。",
+      "tags": [
+        "人事"
+      ],
+      "result": "同意",
+      "introducedOn": "2012-05-25",
+      "referral": "本会議で直ちに採決",
+      "voteDate": "2012-05-25",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "5月25日の本会議会議録（追加日程第1）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=738#one"
         }
       ]
     },

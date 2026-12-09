@@ -3,10 +3,10 @@ window.SHINAGAWA_DB = window.SHINAGAWA_DB || { site: null, years: {} };
 window.SHINAGAWA_DB.years["h22"] = {
   "id": "h22",
   "label": "平成22年",
-  "updatedAt": "2026-07-30",
+  "updatedAt": "2026-12-09",
   "yearSummary": {
     "title": "平成22年（2010年）の本会議",
-    "text": "第1回から第4回までの定例会について、公式掲載の代表質問・一般質問を全項目掲載し、正式会議録から質問と答弁の要点をまとめています。正確な内容は公式会議録も確認してください。"
+    "text": "第1回から第4回までの定例会について、公式掲載の代表質問・一般質問を全項目掲載し、正式会議録から質問と答弁の要点をまとめています。臨時会3回は、正式会議録から議案を掲載しています。正確な内容は公式会議録も確認してください。"
   },
   "meetings": [
     {
@@ -108,6 +108,72 @@ window.SHINAGAWA_DB.years["h22"] = {
       "petitionsSection": {
         "title": "請願・陳情（全件）",
         "lead": "公式ページ掲載の11件を省略せず掲載しています。"
+      }
+    },
+    {
+      "id": "h22-1r",
+      "monthLabel": "3月",
+      "name": "平成22年第1回臨時会",
+      "type": "臨時会",
+      "summary": "国民健康保険の保険料率の改定などを行う条例改正を可決しました。",
+      "detailTitle": "平成22年第1回臨時会の詳細",
+      "detailLead": "3月31日の正式会議録から、議案1件の上程と採決を確認できます。",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "公式の本会議会議録を読む",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=730#one"
+        }
+      ],
+      "events": [
+        {
+          "date": "3月31日",
+          "title": "本会議",
+          "description": "会期を1日とし、国民健康保険条例の改正を厚生委員会に付託して、同じ日に可決しました。",
+          "links": [
+            {
+              "type": "minutes",
+              "label": "公式の本会議会議録を読む",
+              "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=730#one"
+            }
+          ]
+        }
+      ],
+      "billsSection": {
+        "lead": "正式会議録から議案1件を収録しています。"
+      }
+    },
+    {
+      "id": "h22-2r",
+      "monthLabel": "5月",
+      "name": "平成22年第2回臨時会",
+      "type": "臨時会",
+      "summary": "監査委員の選任に同意し、委員を改選しました。",
+      "detailTitle": "平成22年第2回臨時会の詳細",
+      "detailLead": "5月28日の正式会議録から、議案1件の上程と採決を確認できます。",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "公式の本会議会議録を読む",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=732#one"
+        }
+      ],
+      "events": [
+        {
+          "date": "5月28日",
+          "title": "本会議",
+          "description": "会期を1日とし、監査委員の選任1件に同意しました。常任委員・議会運営委員を選任し、特別委員会を設置しました。",
+          "links": [
+            {
+              "type": "minutes",
+              "label": "公式の本会議会議録を読む",
+              "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=732#one"
+            }
+          ]
+        }
+      ],
+      "billsSection": {
+        "lead": "正式会議録から議案1件を収録しています。"
       }
     },
     {
@@ -242,6 +308,39 @@ window.SHINAGAWA_DB.years["h22"] = {
       "petitionsSection": {
         "title": "請願・陳情（全件）",
         "lead": "公式ページ掲載の12件を省略せず掲載しています。"
+      }
+    },
+    {
+      "id": "h22-3r",
+      "monthLabel": "11月",
+      "name": "平成22年第3回臨時会",
+      "type": "臨時会",
+      "summary": "特別区人事委員会の勧告を踏まえた給与の引き下げなど、議案3件を可決しました。",
+      "detailTitle": "平成22年第3回臨時会の詳細",
+      "detailLead": "11月30日の正式会議録から、議案3件の上程と採決を確認できます。",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "公式の本会議会議録を読む",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=734#one"
+        }
+      ],
+      "events": [
+        {
+          "date": "11月30日",
+          "title": "本会議",
+          "description": "会期を1日とし、給与の条例改正3件を総務委員会と文教委員会に付託して、同じ日に可決しました。",
+          "links": [
+            {
+              "type": "minutes",
+              "label": "公式の本会議会議録を読む",
+              "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=734#one"
+            }
+          ]
+        }
+      ],
+      "billsSection": {
+        "lead": "正式会議録から議案3件を収録しています。"
       }
     },
     {
@@ -1106,6 +1205,48 @@ window.SHINAGAWA_DB.years["h22"] = {
       ]
     },
     {
+      "meetingId": "h22-1r",
+      "number": "第50号議案",
+      "proposer": "区長提出",
+      "title": "品川区国民健康保険条例の一部を改正する条例",
+      "summary": "倒産や雇い止めなどで失業した人の保険料を軽減し、基礎分・後期高齢者支援金分・介護納付金分の保険料率を改定する。",
+      "tags": [
+        "条例（一部改正）"
+      ],
+      "result": "原案可決",
+      "introducedOn": "2010-03-31",
+      "referral": "厚生委員会",
+      "voteDate": "2010-03-31",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "3月31日の本会議会議録（日程第2）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=730#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h22-2r",
+      "number": "第51号議案",
+      "proposer": "区長提出",
+      "title": "監査委員の選任同意について",
+      "summary": "区議会議員選出の監査委員に、林宏議員を選任することについて議会の同意を求める。",
+      "tags": [
+        "人事"
+      ],
+      "result": "同意",
+      "introducedOn": "2010-05-28",
+      "referral": "本会議で直ちに採決",
+      "voteDate": "2010-05-28",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "5月28日の本会議会議録（追加日程第1）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=732#one"
+        }
+      ]
+    },
+    {
       "meetingId": "h22-2t",
       "number": "",
       "proposer": "区長提出",
@@ -1786,6 +1927,69 @@ window.SHINAGAWA_DB.years["h22"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h22_03/h22_03t"
+        }
+      ]
+    },
+    {
+      "meetingId": "h22-3r",
+      "number": "第89号議案",
+      "proposer": "区長提出",
+      "title": "職員の給与に関する条例の一部を改正する条例",
+      "summary": "特別区人事委員会の勧告を踏まえ、職員の給料表を引き下げ、地域手当を17％から18％にし、期末・勤勉手当を年4.15月から3.95月にする。",
+      "tags": [
+        "条例（一部改正）"
+      ],
+      "result": "原案可決",
+      "introducedOn": "2010-11-30",
+      "referral": "総務委員会",
+      "voteDate": "2010-11-30",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "11月30日の本会議会議録（日程第2）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=734#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h22-3r",
+      "number": "第90号議案",
+      "proposer": "区長提出",
+      "title": "幼稚園教育職員の給与に関する条例の一部を改正する条例",
+      "summary": "特別区人事委員会の勧告を踏まえ、幼稚園教育職員の給料表を引き下げ、地域手当を17％から18％にし、期末・勤勉手当を年4.15月から3.95月にする。",
+      "tags": [
+        "条例（一部改正）"
+      ],
+      "result": "原案可決",
+      "introducedOn": "2010-11-30",
+      "referral": "文教委員会",
+      "voteDate": "2010-11-30",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "11月30日の本会議会議録（日程第3）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=734#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h22-3r",
+      "number": "第91号議案",
+      "proposer": "区長提出",
+      "title": "学校教育職員の給与に関する条例の一部を改正する条例",
+      "summary": "特別区人事委員会の勧告を踏まえ、学校教育職員の給料表を引き下げ、地域手当を17％から18％にし、期末・勤勉手当を年4.15月から3.95月にする。",
+      "tags": [
+        "条例（一部改正）"
+      ],
+      "result": "原案可決",
+      "introducedOn": "2010-11-30",
+      "referral": "文教委員会",
+      "voteDate": "2010-11-30",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "11月30日の本会議会議録（日程第4）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=734#one"
         }
       ]
     },
