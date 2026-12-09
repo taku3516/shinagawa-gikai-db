@@ -752,7 +752,8 @@ test("平成14年の既掲載88案件と平成13年度決算5会計の審議経�
 test("平成15年の既掲載61案件と平成14年度決算5会計の審議経過を表示する", () => {
   const { billDetails } = context.window.SHINAGAWA_CIVIC_SOURCES;
   const bills = civic.bills().filter(bill => bill.yearId === "h15");
-  assert.equal(bills.length, 66);
+  // 定例会66件と臨時会4件
+  assert.equal(bills.length, 70);
   for (const bill of bills) {
     const timeline = billDetails[bill.id]?.timeline;
     assert.ok(timeline?.length, bill.id);
@@ -831,7 +832,8 @@ test("平成15年の既掲載61案件と平成14年度決算5会計の審議経�
 test("平成16年の既掲載56案件と平成15年度決算5会計の審議経過を表示する", () => {
   const { billDetails } = context.window.SHINAGAWA_CIVIC_SOURCES;
   const bills = civic.bills().filter(bill => bill.yearId === "h16");
-  assert.equal(bills.length, 61);
+  // 定例会61件と臨時会14件
+  assert.equal(bills.length, 75);
   for (const bill of bills) {
     const timeline = billDetails[bill.id]?.timeline;
     assert.ok(timeline?.length, bill.id);
@@ -880,7 +882,8 @@ test("平成16年の既掲載56案件と平成15年度決算5会計の審議経�
 test("平成17年の既掲載105案件と平成16年度決算5会計の審議経過を表示する", () => {
   const { billDetails } = context.window.SHINAGAWA_CIVIC_SOURCES;
   const bills = civic.bills().filter(bill => bill.yearId === "h17");
-  assert.equal(bills.length, 110);
+  // 定例会110件と臨時会2件
+  assert.equal(bills.length, 112);
   for (const bill of bills) {
     const timeline = billDetails[bill.id]?.timeline;
     assert.ok(timeline?.length, bill.id);
