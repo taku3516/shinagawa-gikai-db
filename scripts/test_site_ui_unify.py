@@ -110,6 +110,26 @@ class SharedPartsTests(unittest.TestCase):
         # 人物の項目の中の「出典」などは、人物名（H3）の下のラベルにする
         self.assertNotRegex((ROOT / 'rekishi-jinbutsu.html').read_text(encoding='utf-8'), r'class="block"><h3>')
 
+    def test_rekishi_lists_are_flat_rows_not_cards(self) -> None:
+        # 年表・人物・地名・地域は、1件ずつ「枠＋左の青線＋背景＋角丸」で囲むと
+        # 何百件も並んで重く、AIが作った画面に見える。上に細い罫線だけの行にそろえる。
+        # 見た目の定義は4ページで重複させず、rekishi.css にだけ置く
+        pages = ['rekishi-nenpyo.html', 'rekishi-jinbutsu.html', 'rekishi-chimei.html', 'rekishi-chiiki.html']
+        css = (ROOT / 'rekishi.css').read_text(encoding='utf-8')
+        accent_bar = r'border-(left|top|inline-start|block-start):\s*[3-9]px'
+        self.assertNotRegex(css, accent_bar)
+        self.assertIn('border-radius: 0', css)
+        for name in pages:
+            html = (ROOT / name).read_text(encoding='utf-8')
+            with self.subTest(page=name):
+                # 共通CSSの後・ページ内の <style> の前に読み込む（ページ側の指定が勝つ順）
+                self.assertLess(html.index('href="site-a11y.css"'), html.index('href="rekishi.css"'))
+                self.assertLess(html.index('href="rekishi.css"'), html.index('<style>'))
+                self.assertNotRegex(page_styles(html), accent_bar)
+                # 絞り込み欄・開閉の枠も、ページごとに持たない
+                self.assertNotRegex(page_styles(html), r'\.filters\s*\{')
+                self.assertNotRegex(page_styles(html), r'details\.(era|kind)\s*\{')
+
     def test_search_results_fit_the_screen(self) -> None:
         # 列幅を指定しない grid は、結果の中の長い語1つで全行が画面より広がる（375pxで横スクロールが出ていた）
         styles = page_styles((ROOT / 'kensaku.html').read_text(encoding='utf-8'))

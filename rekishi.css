@@ -1,0 +1,65 @@
+/* 「品川の歴史」の一覧4ページ（年表・人物・地名・地域）に共通の見た目。
+
+   1件ずつ「枠＋左の青線＋背景＋角丸」で囲むと、何百件も並んで重くなり、
+   どの項目が主役か分からなくなる（年表は452件）。上に細い罫線を引くだけの行にして、
+   区切りは線、強弱は見出しの太さで伝える。議員名簿・議案一覧と同じ約束。
+
+   site-a11y.css の後、ページ内の <style> の前に読み込む。
+   マークアップ（class名・id）は変えない。#ev-1 などへのリンクとジャンプが、そのまま効く。 */
+
+/* --------------------------------------------------------------------------
+   絞り込み欄：枠と背景をやめ、上下の罫線だけで区切る
+   -------------------------------------------------------------------------- */
+
+.filters { margin-bottom: 18px; padding: 14px 0; border: 0; border-block: 1px solid var(--c-rule); border-radius: 0; background: transparent; }
+.filters .control-field { flex: 1 1 180px; }
+.filters .control-field--wide { flex: 2 1 260px; }
+.filter-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 12px; }
+.reset { min-height: 44px; padding: 8px 14px; border: 1px solid var(--c-main); border-radius: 3px; background: #fff; color: var(--c-main-dark); font: inherit; font-weight: 700; cursor: pointer; }
+.count { color: var(--c-ink-soft); font-size: calc(13px * var(--fs)); font-weight: 700; }
+
+/* --------------------------------------------------------------------------
+   一覧の器：間隔をあけず、行どうしを罫線でつなぐ
+   -------------------------------------------------------------------------- */
+
+.eras, .kinds, .people, .areas { display: block; border-bottom: 1px solid var(--c-rule); }
+
+/* 1件ぶんの行。上に細い罫線だけ。左線・枠・背景・角丸は付けない */
+article.event, article.name, article.person, article.area {
+  padding: 16px 0;
+  border: 0;
+  border-top: 1px solid var(--c-rule);
+  border-radius: 0;
+  background: transparent;
+  scroll-margin-top: 16px;
+}
+
+/* ジャンプしてきた行（#ev-1 など）は、背景の面で示す */
+article.event:target, article.name:target, article.person:target, article.area:target { background: var(--c-main-pale); }
+
+/* --------------------------------------------------------------------------
+   時代・種別の開閉：枠をやめ、見出しの行にする。開閉は枠の＋/−ではなく ▸/▾
+   -------------------------------------------------------------------------- */
+
+details.era, details.kind { border: 0; border-top: 1px solid var(--c-border); border-radius: 0; background: transparent; }
+details.era > summary, details.kind > summary {
+  display: grid; grid-template-columns: 1fr auto auto; gap: 12px; align-items: center;
+  min-height: 52px; padding: 12px 4px; list-style: none; cursor: pointer;
+}
+details.era > summary::-webkit-details-marker, details.kind > summary::-webkit-details-marker { display: none; }
+details.era > summary:hover, details.kind > summary:hover { background: var(--c-main-pale); }
+.toggle { display: grid; place-items: center; width: 28px; height: 28px; color: var(--c-main-dark); font-size: calc(16px * var(--fs)); font-weight: 700; }
+.toggle::before { content: "▸"; }
+details[open] > summary .toggle::before { content: "▾"; }
+.era-body, .kind-body { padding: 0 0 8px; }
+
+/* --------------------------------------------------------------------------
+   由来：分かっているときも、背景と左線では飾らない。
+   「由来」の見出しと文で伝わる。分からないものは、空欄のまま置くと
+   「書き忘れ」に見えるので、分からないと書く（文は薄い色にする）
+   -------------------------------------------------------------------------- */
+
+.origin { margin: 11px 0 0; padding: 0; border: 0; background: transparent; font-size: calc(14px * var(--fs)); line-height: 1.9; }
+.origin .label-heading { margin: 0 0 4px; color: var(--c-ink); font-size: calc(12px * var(--fs)); font-weight: 700; }
+.origin--unknown { color: var(--c-ink-soft); }
+.origin--unknown .label-heading { color: var(--c-ink-mute); }
