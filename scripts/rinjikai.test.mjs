@@ -28,6 +28,45 @@ const EXPECTED = {
   },
   "h16-2r": { date: "2004-05-27", bills: run([55, 56], IMMEDIATE, "同意") },
   "h17-1r": { date: "2005-05-27", bills: run([31, 32], IMMEDIATE, "同意") },
+  // 区民の直接請求による条例。1日目に上程し、3日目に付託して否決した
+  "h18-1r": {
+    date: "2006-01-17",
+    voted: "2006-01-19",
+    bills: [["第1号議案", "総務委員会", "否決"]],
+    proposers: { "第1号議案": "直接請求（区長が付議）" },
+  },
+  "h18-2r": {
+    date: "2006-05-30",
+    bills: [
+      ...run([46, 47], IMMEDIATE, "同意"),
+      ["第45号議案", IMMEDIATE, "承認"],
+      ["議員提出第2号議案", IMMEDIATE, "原案可決"],
+    ],
+  },
+  "h18-3r": { date: "2006-09-05", bills: run([62], IMMEDIATE, "承認") },
+  "h19-1r": {
+    date: "2007-05-25",
+    bills: [
+      ...run([46, 47], IMMEDIATE, "同意"),
+      ["議員提出第5号議案", IMMEDIATE, "原案可決"],
+      ["第48号議案", IMMEDIATE, "同意"],
+    ],
+  },
+  "h19-2r": {
+    date: "2007-12-26",
+    bills: [...run([90, 91], "総務委員会", "原案可決"), ["第92号議案", "文教委員会", "原案可決"]],
+  },
+  // 第43号議案は2日目に上程し、委員会に付託せず同意した
+  "h20-1r": {
+    date: "2008-05-27",
+    voted: "2008-05-28",
+    bills: [
+      ...run([30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41], "総務委員会", "原案可決"),
+      ["第42号議案", "区民委員会", "承認"],
+      ["第43号議案", IMMEDIATE, "同意"],
+    ],
+    introduced: { "第43号議案": "2008-05-28" },
+  },
   "h21-1r": {
     date: "2009-01-19",
     bills: [
@@ -99,9 +138,10 @@ for (const [meetingId, expected] of Object.entries(EXPECTED)) {
       expected.bills,
     );
     for (const bill of bills) {
-      assert.equal(bill.introducedOn, expected.date, bill.number);
+      assert.equal(bill.introducedOn, expected.introduced?.[bill.number] || expected.date, bill.number);
       assert.equal(bill.voteDate, voted, bill.number);
-      assert.equal(bill.proposer, bill.number.startsWith("議員提出") ? "議員提出" : "区長提出", bill.number);
+      const proposer = expected.proposers?.[bill.number] || (bill.number.startsWith("議員提出") ? "議員提出" : "区長提出");
+      assert.equal(bill.proposer, proposer, bill.number);
       assert.ok(bill.summary && bill.tags.length, bill.number);
       assert.ok(bill.links.length && bill.links.every(link => sources.has(link.url)), bill.number);
     }
@@ -121,6 +161,9 @@ test("臨時会を足した年の会議は開催順に並ぶ", () => {
     h15: "1t 1r 2t 3t 4t",
     h16: "1t 1r 2r 2t 3t 4t",
     h17: "1t 1r 2t 3t 4t",
+    h18: "1r 1t 2r 2t 3r 3t 4t",
+    h19: "1t 1r 2t 3t 4t 2r",
+    h20: "1t 1r 2t 3t 4t",
     h21: "1r 1t 2r 2t 3t 4t",
   };
   for (const [yearId, ids] of Object.entries(order)) {
@@ -141,7 +184,21 @@ const same = (numbers, meetingId, steps, outcome) =>
   Object.fromEntries(numbers.map(number => [`${meetingId}:第${number}号議案`, [steps, outcome]]));
 /** @param {number[]} reviews @returns {Array<[string, number]>} 平成16年4月の2日間の臨時会 */
 const twoDays = reviews => [["上程", 702], ["委員会付託", 702], ...reviews.map(id => ["審査", id]), ["表決", 704]];
+/** @param {number[]} reviews @returns {Array<[string, number]>} 平成20年5月の2日間の臨時会 */
+const h20May = reviews => [["上程", 722], ["委員会付託", 722], ...reviews.map(id => ["審査", id]), ["表決", 724]];
 const TIMELINES = {
+  "h18-1r:第1号議案": [[["上程", 710], ["委員会付託", 712], ["審査", 1708], ["表決", 712]], /起立少数.*否決/],
+  ...same([46, 47], "h18-2r", immediate(714), /異議なし.*同意/),
+  ...same([45], "h18-2r", immediate(714), /起立多数.*承認/),
+  "h18-2r:議員提出第2号議案": [immediate(714), /起立多数.*原案可決/],
+  ...same([62], "h18-3r", immediate(716), /異議なし.*承認/),
+  ...same([46, 47, 48], "h19-1r", immediate(718), /異議なし.*同意/),
+  "h19-1r:議員提出第5号議案": [immediate(718), /起立多数.*原案可決/],
+  ...same([90, 91], "h19-2r", referred(720, [1772]), /異議なし.*原案可決/),
+  ...same([92], "h19-2r", referred(720, [4622]), /異議なし.*原案可決/),
+  ...same([30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41], "h20-1r", h20May([1784]), /異議なし.*原案可決/),
+  ...same([42], "h20-1r", h20May([2516]), /異議なし.*承認/),
+  ...same([43], "h20-1r", immediate(724), /異議なし.*同意/),
   ...same([25, 26], "h15-1r", immediate(700), /異議なし.*同意/),
   ...same([27, 28], "h15-1r", immediate(700), /起立多数.*同意/),
   ...same([43], "h16-1r", twoDays([1646]), /異議なし.*原案可決/),

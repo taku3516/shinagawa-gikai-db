@@ -3,10 +3,10 @@ window.SHINAGAWA_DB = window.SHINAGAWA_DB || { site: null, years: {} };
 window.SHINAGAWA_DB.years["h19"] = {
   "id": "h19",
   "label": "平成19年",
-  "updatedAt": "2026-07-30",
+  "updatedAt": "2026-12-09",
   "yearSummary": {
     "title": "平成19年（2007年）の本会議",
-    "text": "第1回から第4回までの定例会について、公式掲載の代表質問・一般質問を全項目掲載し、正式会議録から質問と答弁の要点をまとめています。正確な内容は公式会議録も確認してください。"
+    "text": "第1回から第4回までの定例会について、公式掲載の代表質問・一般質問を全項目掲載し、正式会議録から質問と答弁の要点をまとめています。臨時会2回は、正式会議録から議案を掲載しています。正確な内容は公式会議録も確認してください。"
   },
   "meetings": [
     {
@@ -108,6 +108,39 @@ window.SHINAGAWA_DB.years["h19"] = {
       "petitionsSection": {
         "title": "請願・陳情（全件）",
         "lead": "公式ページ掲載の13件を省略せず掲載しています。"
+      }
+    },
+    {
+      "id": "h19-1r",
+      "monthLabel": "5月",
+      "name": "平成19年第1回臨時会",
+      "type": "臨時会",
+      "summary": "区議会議員選挙後の最初の議会です。正副議長を選び、人事の議案4件を可決・同意しました。",
+      "detailTitle": "平成19年第1回臨時会の詳細",
+      "detailLead": "5月25日の正式会議録から、議案4件の上程と採決を確認できます。",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "公式の本会議会議録を読む",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=718#one"
+        }
+      ],
+      "events": [
+        {
+          "date": "5月25日",
+          "title": "本会議",
+          "description": "会期を1日とし、議長に伊藤昌宏議員、副議長に三上博志議員を選びました。監査委員の選任3件と広域連合議会議員の候補者の推薦を議決し、常任委員・議会運営委員を選任して特別委員会を設置しました。",
+          "links": [
+            {
+              "type": "minutes",
+              "label": "公式の本会議会議録を読む",
+              "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=718#one"
+            }
+          ]
+        }
+      ],
+      "billsSection": {
+        "lead": "正式会議録から議案4件を収録しています。"
       }
     },
     {
@@ -309,6 +342,39 @@ window.SHINAGAWA_DB.years["h19"] = {
       "petitionsSection": {
         "title": "請願・陳情（全件）",
         "lead": "公式ページ掲載の10件を省略せず掲載しています。"
+      }
+    },
+    {
+      "id": "h19-2r",
+      "monthLabel": "12月",
+      "name": "平成19年第2回臨時会",
+      "type": "臨時会",
+      "summary": "特別区人事委員会の勧告を踏まえた給与の改定など、議案3件を可決しました。",
+      "detailTitle": "平成19年第2回臨時会の詳細",
+      "detailLead": "12月26日の正式会議録から、議案3件の上程と採決を確認できます。",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "公式の本会議会議録を読む",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=720#one"
+        }
+      ],
+      "events": [
+        {
+          "date": "12月26日",
+          "title": "本会議",
+          "description": "会期を1日とし、給与と退職手当の条例改正3件を総務委員会と文教委員会に付託して、同じ日に可決しました。",
+          "links": [
+            {
+              "type": "minutes",
+              "label": "公式の本会議会議録を読む",
+              "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=720#one"
+            }
+          ]
+        }
+      ],
+      "billsSection": {
+        "lead": "正式会議録から議案3件を収録しています。"
       }
     }
   ],
@@ -1066,6 +1132,90 @@ window.SHINAGAWA_DB.years["h19"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h19_01/h19_01t"
+        }
+      ]
+    },
+    {
+      "meetingId": "h19-1r",
+      "number": "第46号議案",
+      "proposer": "区長提出",
+      "title": "監査委員の選任同意について",
+      "summary": "区議会議員選出の監査委員に、須藤安通議員を選任することについて議会の同意を求める。",
+      "tags": [
+        "人事"
+      ],
+      "result": "同意",
+      "introducedOn": "2007-05-25",
+      "referral": "本会議で直ちに採決",
+      "voteDate": "2007-05-25",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "5月25日の本会議会議録（追加日程第1）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=718#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h19-1r",
+      "number": "第47号議案",
+      "proposer": "区長提出",
+      "title": "監査委員の選任同意について",
+      "summary": "区議会議員選出の監査委員に、土井洋一議員を選任することについて議会の同意を求める。",
+      "tags": [
+        "人事"
+      ],
+      "result": "同意",
+      "introducedOn": "2007-05-25",
+      "referral": "本会議で直ちに採決",
+      "voteDate": "2007-05-25",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "5月25日の本会議会議録（追加日程第2）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=718#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h19-1r",
+      "number": "議員提出第5号議案",
+      "proposer": "議員提出",
+      "title": "東京都後期高齢者医療広域連合議会議員の選挙における候補者の推薦について",
+      "summary": "東京都後期高齢者医療広域連合議会議員の選挙の候補者として、須藤安通議員を推薦する。",
+      "tags": [
+        "人事"
+      ],
+      "result": "原案可決",
+      "introducedOn": "2007-05-25",
+      "referral": "本会議で直ちに採決",
+      "voteDate": "2007-05-25",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "5月25日の本会議会議録（追加日程第3）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=718#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h19-1r",
+      "number": "第48号議案",
+      "proposer": "区長提出",
+      "title": "監査委員の選任同意について",
+      "summary": "任期満了となる市原勝祐委員の後任に、識見を有する者として三浦茂氏を監査委員に選任することについて議会の同意を求める。",
+      "tags": [
+        "人事"
+      ],
+      "result": "同意",
+      "introducedOn": "2007-05-25",
+      "referral": "本会議で直ちに採決",
+      "voteDate": "2007-05-25",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "5月25日の本会議会議録（追加日程第9）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=718#one"
         }
       ]
     },
@@ -1936,6 +2086,69 @@ window.SHINAGAWA_DB.years["h19"] = {
         }
       ],
       "recordKey": "fy2006-long-term-care"
+    },
+    {
+      "meetingId": "h19-2r",
+      "number": "第90号議案",
+      "proposer": "区長提出",
+      "title": "職員の給与に関する条例の一部を改正する条例",
+      "summary": "特別区人事委員会の勧告を踏まえ、地域手当の支給割合を13％から14.5％に引き上げて給料月額を調整し、期末・勤勉手当を年4.45月から4.5月にする。",
+      "tags": [
+        "条例（一部改正）"
+      ],
+      "result": "原案可決",
+      "introducedOn": "2007-12-26",
+      "referral": "総務委員会",
+      "voteDate": "2007-12-26",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "12月26日の本会議会議録（日程第2）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=720#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h19-2r",
+      "number": "第91号議案",
+      "proposer": "区長提出",
+      "title": "職員の退職手当に関する条例の一部を改正する条例",
+      "summary": "国家公務員との均衡を図るため、職員の退職手当の支給率を引き下げる。",
+      "tags": [
+        "条例（一部改正）"
+      ],
+      "result": "原案可決",
+      "introducedOn": "2007-12-26",
+      "referral": "総務委員会",
+      "voteDate": "2007-12-26",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "12月26日の本会議会議録（日程第3）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=720#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h19-2r",
+      "number": "第92号議案",
+      "proposer": "区長提出",
+      "title": "幼稚園教育職員の給与に関する条例の一部を改正する条例",
+      "summary": "特別区人事委員会の勧告を踏まえ、幼稚園教育職員の給与を改定する。地域手当の引き上げと給料月額の調整、期末・勤勉手当の年4.5月への改定などを行う。",
+      "tags": [
+        "条例（一部改正）"
+      ],
+      "result": "原案可決",
+      "introducedOn": "2007-12-26",
+      "referral": "文教委員会",
+      "voteDate": "2007-12-26",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "12月26日の本会議会議録（日程第4）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=720#one"
+        }
+      ]
     }
   ],
   "petitions": [
