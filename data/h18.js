@@ -3,12 +3,62 @@ window.SHINAGAWA_DB = window.SHINAGAWA_DB || { site: null, years: {} };
 window.SHINAGAWA_DB.years["h18"] = {
   "id": "h18",
   "label": "平成18年",
-  "updatedAt": "2026-07-30",
+  "updatedAt": "2026-12-09",
   "yearSummary": {
     "title": "平成18年（2006年）の本会議",
-    "text": "第1回から第4回までの定例会について、公式掲載の代表質問・一般質問を全項目掲載し、正式会議録から質問と答弁の要点をまとめています。正確な内容は公式会議録も確認してください。"
+    "text": "第1回から第4回までの定例会について、公式掲載の代表質問・一般質問を全項目掲載し、正式会議録から質問と答弁の要点をまとめています。臨時会3回は、正式会議録から議案を掲載しています。正確な内容は公式会議録も確認してください。"
   },
   "meetings": [
+    {
+      "id": "h18-1r",
+      "monthLabel": "1月",
+      "name": "平成18年第1回臨時会",
+      "type": "臨時会",
+      "summary": "区民の直接請求による「品川無防備平和条例」を審議し、否決しました。",
+      "detailTitle": "平成18年第1回臨時会の詳細",
+      "detailLead": "1月17日と19日の正式会議録から、議案1件の説明、意見陳述、採決を確認できます。",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "1月17日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=710#one"
+        },
+        {
+          "type": "minutes",
+          "label": "1月19日の本会議会議録",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=712#one"
+        }
+      ],
+      "events": [
+        {
+          "date": "1月17日",
+          "title": "本会議",
+          "description": "会期を3日間とし、区長の反対意見を付けた条例案の説明と質疑を行いました。条例制定請求代表者に意見を述べる機会を与えることを決めました。",
+          "links": [
+            {
+              "type": "minutes",
+              "label": "1月17日の本会議会議録",
+              "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=710#one"
+            }
+          ]
+        },
+        {
+          "date": "1月19日",
+          "title": "本会議",
+          "description": "請求代表者2人が意見を述べたあと総務委員会に付託し、委員長の報告と討論を経て否決しました。",
+          "links": [
+            {
+              "type": "minutes",
+              "label": "1月19日の本会議会議録",
+              "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=712#one"
+            }
+          ]
+        }
+      ],
+      "billsSection": {
+        "lead": "正式会議録から議案1件を収録しています。"
+      }
+    },
     {
       "id": "h18-1t",
       "monthLabel": "2月〜3月",
@@ -111,6 +161,39 @@ window.SHINAGAWA_DB.years["h18"] = {
       }
     },
     {
+      "id": "h18-2r",
+      "monthLabel": "5月",
+      "name": "平成18年第2回臨時会",
+      "type": "臨時会",
+      "summary": "議長を改選し、専決処分の承認など議案4件を可決・同意・承認しました。",
+      "detailTitle": "平成18年第2回臨時会の詳細",
+      "detailLead": "5月30日の正式会議録から、議案4件の上程と採決を確認できます。",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "公式の本会議会議録を読む",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=714#one"
+        }
+      ],
+      "events": [
+        {
+          "date": "5月30日",
+          "title": "本会議",
+          "description": "会期を1日とし、議長の辞職を許可して塚本利光議員を新議長に選びました。監査委員の選任2件、専決処分の承認、オリンピック招致の決議を議決し、常任委員・議会運営委員・特別委員を選任しました。",
+          "links": [
+            {
+              "type": "minutes",
+              "label": "公式の本会議会議録を読む",
+              "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=714#one"
+            }
+          ]
+        }
+      ],
+      "billsSection": {
+        "lead": "正式会議録から議案4件を収録しています。"
+      }
+    },
+    {
       "id": "h18-2t",
       "monthLabel": "6月〜7月",
       "name": "平成18年第2回定例会",
@@ -175,6 +258,39 @@ window.SHINAGAWA_DB.years["h18"] = {
       "petitionsSection": {
         "title": "請願・陳情（全件）",
         "lead": "公式ページ掲載の8件を省略せず掲載しています。"
+      }
+    },
+    {
+      "id": "h18-3r",
+      "monthLabel": "9月",
+      "name": "平成18年第3回臨時会",
+      "type": "臨時会",
+      "summary": "高橋久二区長の追悼式のあと、区長選挙などの経費を補正した専決処分を承認しました。",
+      "detailTitle": "平成18年第3回臨時会の詳細",
+      "detailLead": "9月5日の正式会議録から、議案1件の上程と採決を確認できます。",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "公式の本会議会議録を読む",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=716#one"
+        }
+      ],
+      "events": [
+        {
+          "date": "9月5日",
+          "title": "本会議",
+          "description": "8月21日に死去した高橋久二区長の追悼式を行いました。会期を1日とし、専決処分1件を承認して、区長職務代理者の助役の退職の期日を承認しました。",
+          "links": [
+            {
+              "type": "minutes",
+              "label": "公式の本会議会議録を読む",
+              "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=716#one"
+            }
+          ]
+        }
+      ],
+      "billsSection": {
+        "lead": "正式会議録から議案1件を収録しています。"
       }
     },
     {
@@ -313,6 +429,32 @@ window.SHINAGAWA_DB.years["h18"] = {
     }
   ],
   "bills": [
+    {
+      "meetingId": "h18-1r",
+      "number": "第1号議案",
+      "proposer": "直接請求（区長が付議）",
+      "title": "品川無防備平和条例",
+      "summary": "区民の直接請求による条例案。ジュネーヴ条約第一追加議定書に基づく無防備地域宣言や平和行政の推進などを定める。区長は、地方自治体の権限を超えるとして反対の意見を付けた。",
+      "tags": [
+        "条例（新規）"
+      ],
+      "result": "否決",
+      "introducedOn": "2006-01-17",
+      "referral": "総務委員会",
+      "voteDate": "2006-01-19",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "1月17日の本会議会議録（議案説明と質疑）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=710#one"
+        },
+        {
+          "type": "minutes",
+          "label": "1月19日の本会議会議録（意見陳述と採決）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=712#one"
+        }
+      ]
+    },
     {
       "meetingId": "h18-1t",
       "number": "",
@@ -1088,6 +1230,90 @@ window.SHINAGAWA_DB.years["h18"] = {
       ]
     },
     {
+      "meetingId": "h18-2r",
+      "number": "第46号議案",
+      "proposer": "区長提出",
+      "title": "監査委員の選任同意について",
+      "summary": "区議会議員選出の監査委員に、鈴木真澄議員を選任することについて議会の同意を求める。",
+      "tags": [
+        "人事"
+      ],
+      "result": "同意",
+      "introducedOn": "2006-05-30",
+      "referral": "本会議で直ちに採決",
+      "voteDate": "2006-05-30",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "5月30日の本会議会議録（追加日程第3）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=714#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h18-2r",
+      "number": "第47号議案",
+      "proposer": "区長提出",
+      "title": "監査委員の選任同意について",
+      "summary": "欠員となっていた区議会議員選出の監査委員に、本間隆議員を選任することについて議会の同意を求める。",
+      "tags": [
+        "人事"
+      ],
+      "result": "同意",
+      "introducedOn": "2006-05-30",
+      "referral": "本会議で直ちに採決",
+      "voteDate": "2006-05-30",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "5月30日の本会議会議録（追加日程第4）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=714#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h18-2r",
+      "number": "第45号議案",
+      "proposer": "区長提出",
+      "title": "専決処分の承認を求めることについて",
+      "summary": "地方税法等の改正を受けて3月31日に専決処分した特別区税条例の改正（区民税均等割の非課税限度額の加算額を22万円から21万円に変更）の承認を求める。",
+      "tags": [
+        "専決処分"
+      ],
+      "result": "承認",
+      "introducedOn": "2006-05-30",
+      "referral": "本会議で直ちに採決",
+      "voteDate": "2006-05-30",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "5月30日の本会議会議録（日程第2）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=714#one"
+        }
+      ]
+    },
+    {
+      "meetingId": "h18-2r",
+      "number": "議員提出第2号議案",
+      "proposer": "議員提出",
+      "title": "第31回オリンピック競技大会の東京招致に関する決議",
+      "summary": "東京でのオリンピック開催の意義に賛同し、第31回オリンピック競技大会の東京招致を求める。",
+      "tags": [
+        "決議"
+      ],
+      "result": "原案可決",
+      "introducedOn": "2006-05-30",
+      "referral": "本会議で直ちに採決",
+      "voteDate": "2006-05-30",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "5月30日の本会議会議録（追加日程（2）第1）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=714#one"
+        }
+      ]
+    },
+    {
       "meetingId": "h18-2t",
       "number": "",
       "proposer": "区長提出",
@@ -1354,6 +1580,27 @@ window.SHINAGAWA_DB.years["h18"] = {
           "type": "official",
           "label": "公式の議案一覧を見る",
           "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/h18_02/h18_02t"
+        }
+      ]
+    },
+    {
+      "meetingId": "h18-3r",
+      "number": "第62号議案",
+      "proposer": "区長提出",
+      "title": "専決処分の承認を求めることについて",
+      "summary": "区長の死去に伴う区長選挙・区議会議員選挙の経費1億4,867万4,000円を追加し、8月28日に専決処分した平成18年度一般会計補正予算の承認を求める。",
+      "tags": [
+        "専決処分"
+      ],
+      "result": "承認",
+      "introducedOn": "2006-09-05",
+      "referral": "本会議で直ちに採決",
+      "voteDate": "2006-09-05",
+      "links": [
+        {
+          "type": "minutes",
+          "label": "9月5日の本会議会議録（日程第2）",
+          "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=716#one"
         }
       ]
     },

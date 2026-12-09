@@ -798,12 +798,27 @@ window.SHINAGAWA_CIVIC_SOURCES = {
   }
 
   // 平成21年の臨時会2件。[会期, 日付, 本会議の文書番号, 議案番号, 付託先（無ければ即決）, 委員会審査, 採決方法, 結果]
-  // 平成16年4月の臨時会は会期が2日間。審査は[ラベル, 会議録Id, 日付, 前置き]、表決は[日付, 会議録Id]で当日と違う分を指定する
+  // 会期が複数日の臨時会は、当日と違う分を指定する。審査は[ラベル, 会議録Id, 日付, 前置き]、表決と付託は[日付, 会議録Id]
+  const h20May = (number, referral, reviews, method, result) =>
+    ["h20-1r", "2008-05-27", 722, `第${number}号議案`, referral, reviews, method, result, ["2008-05-28", 724]];
   const h16April = (number, referral, reviews, method, result) =>
     ["h16-1r", "2004-04-08", 702, `第${number}号議案`, referral, reviews, method, result, ["2004-04-09", 704]];
   const h16Committee = [["総務委員会で審査・採決", 1644, "2004-04-08", "本会議散会後に"], ["総務委員会で附帯決議を付すことを決定", 1646, "2004-04-09", ""]];
 
   const rinjikaiBills = [
+    // 直接請求の条例は1月17日に上程し、19日に請求代表者の意見を聞いてから付託した
+    ["h18-1r", "2006-01-17", 710, "第1号議案", "総務委員会", [["総務委員会で審査・採決", 1708, "2006-01-19"]], "起立少数", "否決", ["2006-01-19", 712], ["2006-01-19", 712]],
+    ...[46, 47].map(number => ["h18-2r", "2006-05-30", 714, `第${number}号議案`, "", [], "異議なし", "同意"]),
+    ["h18-2r", "2006-05-30", 714, "第45号議案", "", [], "起立多数", "承認"],
+    ["h18-2r", "2006-05-30", 714, "議員提出第2号議案", "", [], "起立多数", "原案可決"],
+    ["h18-3r", "2006-09-05", 716, "第62号議案", "", [], "異議なし", "承認"],
+    ...[46, 47, 48].map(number => ["h19-1r", "2007-05-25", 718, `第${number}号議案`, "", [], "異議なし", "同意"]),
+    ["h19-1r", "2007-05-25", 718, "議員提出第5号議案", "", [], "起立多数", "原案可決"],
+    ...[90, 91].map(number => ["h19-2r", "2007-12-26", 720, `第${number}号議案`, "総務委員会", [["総務委員会で審査・採決", 1772]], "異議なし", "原案可決"]),
+    ["h19-2r", "2007-12-26", 720, "第92号議案", "文教委員会", [["文教委員会で審査・採決", 4622]], "異議なし", "原案可決"],
+    ...[30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41].map(number => h20May(number, "総務委員会", [["総務委員会で審査・採決", 1784, "2008-05-27", "本会議散会後に"]], "異議なし", "原案可決")),
+    h20May(42, "区民委員会", [["区民委員会で審査・採決", 2516, "2008-05-27", "本会議散会後に"]], "異議なし", "承認"),
+    ["h20-1r", "2008-05-28", 724, "第43号議案", "", [], "異議なし", "同意"],
     ...[25, 26].map(number => ["h15-1r", "2003-05-23", 700, `第${number}号議案`, "", [], "異議なし", "同意"]),
     ...[27, 28].map(number => ["h15-1r", "2003-05-23", 700, `第${number}号議案`, "", [], "起立多数", "同意"]),
     h16April(43, "総務委員会", [["総務委員会で審査・採決し、附帯決議を付すことを決定", 1646, "2004-04-09", ""]], "異議なし", "原案可決"),
@@ -823,13 +838,13 @@ window.SHINAGAWA_CIVIC_SOURCES = {
     ...[56, 57].map(number => ["h21-2r", "2009-05-28", 728, `第${number}号議案`, "", [], "異議なし", "同意"])
   ];
 
-  for (const [meeting, date, plenaryId, number, referral, reviews, method, result, vote = [date, plenaryId]] of rinjikaiBills) {
+  for (const [meeting, date, plenaryId, number, referral, reviews, method, result, vote = [date, plenaryId], refer = [date, plenaryId]] of rinjikaiBills) {
     const url = minutesUrl(plenaryId);
     const [voteDate, voteId] = vote;
     civic.billDetails[`${meeting}:${number}`] = {
       timeline: [
         { stage: "上程", date, label: `本会議で${number}を上程`, url },
-        ...(referral ? [{ stage: "委員会付託", date, label: `${referral}へ付託`, url }] : []),
+        ...(referral ? [{ stage: "委員会付託", date: refer[0], label: `${referral}へ付託`, url: minutesUrl(refer[1]) }] : []),
         ...reviews.map(([label, id, on = date, when = "本会議休憩中に"]) => ({ stage: "審査", date: on, label: `${when}${label}`, url: minutesUrl(id) })),
         { stage: "表決", date: voteDate, label: `本会議で${method}により${result}`, url: minutesUrl(voteId) }
       ]

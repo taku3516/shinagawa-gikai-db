@@ -912,7 +912,8 @@ test("平成17年の既掲載105案件と平成16年度決算5会計の審議経
 test("平成18年の既掲載78案件と平成17年度決算5会計の審議経過を表示する", () => {
   const { billDetails } = context.window.SHINAGAWA_CIVIC_SOURCES;
   const bills = civic.bills().filter(bill => bill.yearId === "h18");
-  assert.equal(bills.length, 83);
+  // 定例会83件と臨時会6件
+  assert.equal(bills.length, 89);
   for (const bill of bills) {
     const timeline = billDetails[bill.id]?.timeline;
     assert.ok(timeline?.length, bill.id);
@@ -925,7 +926,7 @@ test("平成18年の既掲載78案件と平成17年度決算5会計の審議経�
   assert.deepEqual(dates("h18-1t:record-z1y8km"), ["2006-03-09", "2006-03-09", "2006-03-16", "2006-03-28"]);
   assert.match(rows("h18-1t:record-nr3fdr")[2].label, /休憩中/);
   assert.match(rows("h18-2t:record-1x72r5p").at(-1).label, /起立多数/);
-  assert.equal(bills.filter(bill => bill.result === "同意").length, 2);
+  assert.equal(bills.filter(bill => bill.result === "同意").length, 4);
   const settlements = bills.filter(bill => bill.result === "認定");
   assert.equal(settlements.length, 5);
   for (const bill of settlements) {
@@ -942,7 +943,8 @@ test("平成18年の既掲載78案件と平成17年度決算5会計の審議経�
 test("平成19年の90案件は先行採決、継続審査、推薦、決算認定を区別する", () => {
   const { billDetails } = context.window.SHINAGAWA_CIVIC_SOURCES;
   const bills = civic.bills().filter(bill => bill.yearId === "h19");
-  assert.equal(bills.length, 90);
+  // 定例会90件と臨時会7件
+  assert.equal(bills.length, 97);
   for (const bill of bills) {
     const timeline = billDetails[bill.id]?.timeline;
     assert.ok(timeline?.length, bill.id);
@@ -957,7 +959,7 @@ test("平成19年の90案件は先行採決、継続審査、推薦、決算認�
   assert.match(rows("h19-1t:record-11g5afp").find(step => step.date === "2007-03-19").label, /修正案/);
   assert.match(rows("h19-2t:record-1ywvkna").at(-1).label, /区長推薦のとおり賛成/);
   assert.match(rows("h19-3t:record-cb4v13").at(-1).label, /起立多数.*同意/);
-  assert.equal(bills.filter(bill => bill.result === "同意").length, 5);
+  assert.equal(bills.filter(bill => bill.result === "同意").length, 8);
   assert.deepEqual(docs("h19-3t:record-9ob1ik"), ["190", "190", "2496", "192"]);
   assert.match(rows("h19-4t:record-1j0di6f").at(-1).label, /起立少数.*否決/);
   assert.equal(bills.filter(bill => bill.result === "認定").length, 4);
@@ -967,7 +969,8 @@ test("平成19年の90案件は先行採決、継続審査、推薦、決算認�
 test("平成20年の87案件は休憩中審査、議員派遣、会計別の決算認定を区別する", () => {
   const { billDetails } = context.window.SHINAGAWA_CIVIC_SOURCES;
   const bills = civic.bills().filter(bill => bill.yearId === "h20");
-  assert.equal(bills.length, 87);
+  // 定例会87件と臨時会14件
+  assert.equal(bills.length, 101);
   for (const bill of bills) {
     const timeline = billDetails[bill.id]?.timeline;
     assert.ok(timeline?.length, bill.id);
