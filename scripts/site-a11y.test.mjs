@@ -142,3 +142,16 @@ test('ふりがなの設定欄は、付くのが一部の画面と用語だけ�
   const group = readRoot('site-a11y.js').match(/<legend>ふりがな<\/legend>[\s\S]*?<\/fieldset>/)?.[0] ?? '';
   assert.match(group, /<p class="a11y-note">議案と請願・陳情の詳しい画面などで、一部の用語に付きます。<\/p>/);
 });
+
+test('リンクは太字にせず、周りの太さに従う。押せることは下線で伝える', () => {
+  // 全リンクを太字にすると、表のセルや出典の一覧まで青・太字・下線の3重になり、
+  // どれが主役か分からなくなる（議案ページは文字の約6割が太字だった）。
+  // 見出しの中のリンクは見出しの太さ、ナビ・ピル・タブは部品側で太さを持つ。
+  const base = readRoot('site-base.css');
+  const rule = base.match(/\na \{[^}]*\}/)?.[0] ?? '';
+  assert.match(rule, /font-weight: inherit;/);
+  assert.doesNotMatch(rule, /text-decoration: none/, '下線を消さない（色だけに頼らない）');
+  assert.match(rule, /text-underline-offset/);
+  // 枠のある部品は、太字のまま保つ（選挙ページの a.pill など、部品側に太さの指定が無いもの）
+  assert.match(base, /a\.pill \{ font-weight: 700; \}/);
+});
