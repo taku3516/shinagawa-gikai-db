@@ -137,3 +137,8 @@ test('文字を大きくした狭い画面では、交際費の表の区分名�
   // 標準の文字サイズでは、区分名を1行のまま保つ
   assert.match(css, /\.kosaihi-table tbody th \{ font-weight: 400; white-space: nowrap; \}/);
 });
+
+test('ふりがなの設定欄は、付くのが一部の画面と用語だけであることを説明する', () => {
+  const group = readRoot('site-a11y.js').match(/<legend>ふりがな<\/legend>[\s\S]*?<\/fieldset>/)?.[0] ?? '';
+  assert.match(group, /<p class="a11y-note">議案と請願・陳情の詳しい画面などで、一部の用語に付きます。<\/p>/);
+});

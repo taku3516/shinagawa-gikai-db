@@ -118,6 +118,7 @@
             <label><input type="radio" name="a11y-ruby" value="off" data-a11y-setting="furigana">表示しない</label>
             <label><input type="radio" name="a11y-ruby" value="on" data-a11y-setting="furigana">表示する</label>
           </div>
+          <p class="a11y-note">議案と請願・陳情の詳しい画面などで、一部の用語に付きます。</p>
         </fieldset>
         <button class="a11y-reset" type="button">設定を初期状態に戻す</button>
         <p class="a11y-note a11y-storage-note" role="status"></p>
