@@ -219,16 +219,17 @@ h3 {
 /* --------------------------------------------------------------------------
    カード
 
-   入口の案内と件数など、短い情報だけに使う。長い一覧は区切り線の行リストにする
-   （.civic-results / .row-list）。角丸・枠・余白はここで1つに決める。
+   入口の案内と件数など、短い情報に使う。枠・背景・角丸はつけず、上に細い罫線を
+   引いた行にする（長い一覧は区切り線の行リスト .civic-results / .row-list）。
    -------------------------------------------------------------------------- */
 
 .card,
 .civic-card {
-  padding: var(--space-2);
-  border: 1px solid var(--c-border);
-  border-radius: var(--radius);
-  background: var(--c-card);
+  padding: var(--space-1) 0;
+  border: 0;
+  border-top: 1px solid var(--c-border);
+  border-radius: 0;
+  background: transparent;
 }
 
 .row-list {
