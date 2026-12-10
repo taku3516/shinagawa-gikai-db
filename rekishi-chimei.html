@@ -15,30 +15,16 @@
   <link rel="stylesheet" href="site-controls.css" />
   <link rel="stylesheet" href="site-mobile.css" />
   <link rel="stylesheet" href="site-a11y.css" />
+  <link rel="stylesheet" href="rekishi.css" />
   <style>
     /* 配色はサイト共通の site-theme.css（デジタル庁デザインシステム準拠）で
        一元管理している。ここで :root を再定義すると上書きしてしまうので置かない */
     main section { padding:28px 0 44px; }
 
-    .filters { border:1px solid var(--c-border); border-radius:3px; background:var(--c-card); padding:16px; margin-bottom:18px; }
-    .filters .control-field { flex:1 1 180px; }
-    .filters .control-field--wide { flex:2 1 260px; }
-    .filter-foot { display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-top:12px; }
-    .reset { min-height:44px; border:1px solid var(--c-main); border-radius:3px; background:#fff; padding:8px 14px; color:var(--c-main-dark); font:inherit; font-weight:700; cursor:pointer; }
-    .count { color:var(--c-ink-soft); font-size:calc(13px * var(--fs)); font-weight:700; }
 
     .kinds { display:grid; gap:14px; }
-    details.kind { border:1px solid var(--c-border); border-radius:3px; background:var(--c-card); overflow:clip; }
-    details.kind > summary { display:grid; grid-template-columns:1fr auto auto; gap:12px; align-items:center; min-height:62px; padding:14px 16px; list-style:none; cursor:pointer; }
-    details.kind > summary::-webkit-details-marker { display:none; }
-    details.kind > summary:hover, details.kind[open] > summary { background:var(--c-main-pale); }
     .kind-title { margin:0; }
-    .toggle { display:grid; place-items:center; width:34px; height:34px; border-radius:3px; background:var(--c-main); color:#fff; font-size:calc(20px * var(--fs)); font-weight:700; }
-    .toggle::before { content:"+"; }
-    details[open] > summary .toggle::before { content:"−"; }
-    .kind-body { border-top:1px solid var(--c-border); padding:14px; display:grid; gap:12px; }
 
-    .name { border:1px solid var(--c-rule); border-left:4px solid var(--c-main); border-radius:3px; background:#fff; padding:15px 16px; scroll-margin-top:16px; }
     .name-head { display:flex; flex-wrap:wrap; gap:8px; align-items:baseline; }
     .name h3 { margin:0; font-size:calc(18px * var(--fs)); line-height:1.5; }
     .kana { color:var(--c-ink-soft); font-size:calc(13px * var(--fs)); }
@@ -47,12 +33,6 @@
     .certainty { display:inline-flex; border:1px solid var(--c-border-strong); border-radius:999px; background:var(--c-surface-sub); padding:3px 9px; color:var(--c-ink); font-size:calc(11px * var(--fs)); font-weight:700; }
     .name .summary { margin:10px 0 0; font-size:calc(14px * var(--fs)); line-height:1.9; }
 
-    /* 由来は、分かっているときだけ枠で目立たせる。分からないものを
-       空欄のまま置くと「書き忘れ」に見えるので、分からないと書く。 */
-    .origin { margin:11px 0 0; border-left:3px solid var(--c-accent); background:var(--c-accent-pale); padding:11px 13px; font-size:calc(14px * var(--fs)); line-height:1.9; }
-    .origin .label-heading { margin:0 0 4px; color:var(--c-accent); font-size:calc(12px * var(--fs)); font-weight:700; }
-    .origin--unknown { border-left-color:var(--c-border-strong); background:var(--c-surface-sub); color:var(--c-ink-soft); }
-    .origin--unknown .label-heading { color:var(--c-ink-mute); }
     .name .description { margin:10px 0 0; color:var(--c-ink-soft); font-size:calc(14px * var(--fs)); line-height:1.9; }
 
     .block { margin-top:12px; border-top:1px dashed var(--c-border); padding-top:11px; }
@@ -64,7 +44,6 @@
     .empty { border:1px dashed var(--c-border); border-radius:3px; background:var(--c-card); padding:24px; color:var(--c-ink-soft); }
 
     @media (max-width:640px) {
-      .filter-foot { align-items:flex-start; flex-direction:column; }
     }
   </style>
 </head>
