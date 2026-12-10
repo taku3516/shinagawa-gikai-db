@@ -65,16 +65,13 @@
       width: min(100%, 320px); border: 1px solid var(--c-input-border, var(--c-border)); border-radius: 3px;
       background: var(--c-card); padding: 10px 12px; color: var(--c-ink); font-size: calc(16px * var(--fs)); font-weight: 700;
     }
-    .year-summary {
-      border: 1px solid var(--c-border); border-left: 4px solid var(--c-main); border-radius: 3px;
-      background: var(--c-card); padding: 18px; margin-bottom: 18px;
-    }
+    .year-summary { margin-bottom: 18px; padding: 16px 0; border-block: 1px solid var(--c-rule); }
     .year-summary h3 { margin: 0 0 8px; font-size: calc(18px * var(--fs)); }
     .year-summary p { margin: 0; color: var(--c-ink-soft); font-size: calc(14px * var(--fs)); line-height: 1.8; }
 
     /* ===== 会議カード ===== */
-    .meeting-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
-    .meeting-card { border: 1px solid var(--c-border); border-radius: 3px; background: var(--c-card); padding: 18px; }
+    .meeting-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 0 24px; }
+    .meeting-card { padding: 16px 0; border-top: 1px solid var(--c-rule); }
     .meeting-card h3 { margin: 0 0 8px; font-size: calc(17px * var(--fs)); line-height: 1.45; }
     .meeting-card p { margin: 0; color: var(--c-ink-soft); font-size: calc(14px * var(--fs)); line-height: 1.75; }
 
@@ -97,21 +94,15 @@
     .accordion-button:hover { background: var(--c-main-pale); }
     /* フォーカスリングは site-theme.css で全ページ共通に定義している */
     .accordion-button:disabled { opacity: 0.45; cursor: default; }
-    .accordion-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 24px 0 40px; }
-    .meeting-accordion {
-      overflow: clip; border: 1px solid var(--c-border); border-radius: 3px;
-      background: var(--c-card); scroll-margin-top: 76px;
-    }
-    .meeting-accordion[open] { box-shadow: 0 3px 10px rgba(26, 26, 26, 0.08); }
+    .accordion-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; padding: 24px 0 40px; }
+    /* 枠・背景・影はなし。会議ごとの区切りは上の罫線だけにする */
+    .meeting-accordion { border-top: 1px solid var(--c-border); scroll-margin-top: 76px; }
     .meeting-accordion > summary {
       display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; align-items: center;
-      min-height: 88px; padding: 18px 20px; cursor: pointer; list-style: none;
+      min-height: 72px; padding: 16px 4px; cursor: pointer; list-style: none;
     }
     .meeting-accordion > summary::-webkit-details-marker { display: none; }
     .meeting-accordion > summary:hover { background: var(--c-main-pale); }
-    .meeting-accordion[open] > summary {
-      border-bottom: 1px solid var(--c-border); background: var(--c-main-pale);
-    }
     .meeting-accordion__heading { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
     .meeting-accordion__heading .chip { margin: 0; }
     .meeting-accordion__title { font-size: calc(21px * var(--fs)); font-weight: 700; line-height: 1.35; }
@@ -125,55 +116,51 @@
       color: var(--c-ink-soft); font-size: calc(12px * var(--fs)); font-weight: 700;
     }
     .meeting-accordion__icon {
-      display: inline-grid; place-items: center; width: 36px; height: 36px;
-      border-radius: 3px; background: var(--c-main); color: #fff;
-      font-size: calc(22px * var(--fs)); font-weight: 700; line-height: 1;
+      display: inline-grid; place-items: center; width: 28px; height: 28px;
+      color: var(--c-main-dark); font-size: calc(16px * var(--fs)); font-weight: 700; line-height: 1;
     }
-    .meeting-accordion__icon::before { content: "+"; }
-    .meeting-accordion[open] .meeting-accordion__icon::before { content: "−"; }
+    .meeting-accordion__icon::before { content: "▸"; }
+    .meeting-accordion[open] .meeting-accordion__icon::before { content: "▾"; }
     .meeting-accordion__content section { padding: 32px 0 40px; }
 
     /* ===== タイムライン ===== */
-    .timeline { display: grid; gap: 12px; }
+    .timeline { display: grid; gap: 0; }
     .timeline-item {
       display: grid; grid-template-columns: 120px 1fr; gap: 16px;
-      border-left: 4px solid var(--c-main); border-radius: 3px;
-      background: var(--c-card); padding: 16px;
+      border-top: 1px solid var(--c-rule); padding: 14px 0;
     }
     .timeline-item time { color: var(--c-main); font-weight: 700; }
     .timeline-item p { margin: 6px 0 0; color: var(--c-ink-soft); font-size: calc(14px * var(--fs)); line-height: 1.75; }
 
     /* ===== カードグリッド（議案・質問） ===== */
-    .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0 24px; }
     .card-grid.pushed { margin-top: 20px; }
-    .card { border: 1px solid var(--c-border); border-radius: 3px; background: var(--c-card); padding: 20px; }
+    /* 共通CSSの .card（枠・背景・角丸）を打ち消して、罫線の行にする */
+    .card { padding: 16px 0; border: 0; border-top: 1px solid var(--c-rule); border-radius: 0; background: transparent; }
     .card h3 { margin: 0 0 10px; font-size: calc(18px * var(--fs)); line-height: 1.5; }
     .card p { margin: 0; color: var(--c-ink-soft); font-size: calc(14px * var(--fs)); line-height: 1.8; }
     .card ul { margin: 0; padding-left: 20px; color: var(--c-ink-soft); font-size: calc(14px * var(--fs)); line-height: 1.8; }
-    .card.q { padding: 0; overflow: clip; }
-    .card.q > summary { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 14px 16px; cursor: pointer; list-style: none; }
+    .card.q { padding: 0; }
+    .card.q > summary { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 12px 4px; cursor: pointer; list-style: none; }
     .card.q > summary::-webkit-details-marker { display: none; }
-    .card.q > summary:hover, .card.q[open] > summary { background: var(--c-main-pale); }
+    .card.q > summary:hover { background: var(--c-main-pale); }
     .card.q > summary h3 { flex: 1; margin: 0; font-size: calc(16px * var(--fs)); }
     .q__count { color: var(--c-ink-soft); font-size: calc(12px * var(--fs)); font-weight: 700; white-space: nowrap; }
     .q__icon { color: var(--c-main); font-size: calc(20px * var(--fs)); font-weight: 700; }
     .q__icon::before { content: "+"; }
     .card.q[open] .q__icon::before { content: "−"; }
-    .q__content { border-top: 1px solid var(--c-border); padding: 18px 20px 20px; }
+    .q__content { padding: 4px 0 16px 16px; }
     .question-card-grid--summaries { grid-template-columns: 1fr; }
     .q__topics-label {
       margin: 0 0 4px !important; color: var(--c-ink) !important;
       font-size: calc(13px * var(--fs)) !important; font-weight: 700;
     }
     .qa-summaries {
-      display: grid; gap: 12px; margin-top: 20px; padding-top: 18px;
+      display: grid; gap: 0; margin-top: 20px; padding-top: 18px;
       border-top: 1px solid var(--c-border);
     }
     .qa-summaries > h4 { margin: 0; font-size: calc(15px * var(--fs)); }
-    .qa-summary {
-      border-left: 4px solid var(--c-main); border-radius: 3px;
-      background: var(--c-surface-sub); padding: 14px 16px;
-    }
+    .qa-summary { padding: 12px 0; border-top: 1px solid var(--c-rule); }
     .qa-summary h5 { margin: 0 0 10px; font-size: calc(15px * var(--fs)); line-height: 1.55; }
     .qa-summary dl { display: grid; grid-template-columns: 5em 1fr; gap: 8px 12px; margin: 0; }
     .qa-summary dt { color: var(--c-main-dark); font-size: calc(13px * var(--fs)); font-weight: 700; }
@@ -182,18 +169,15 @@
     .video-connection { margin-top: 10px; padding-top: 9px; border-top: 1px dashed var(--c-border); }
 
     /* ===== 委員会の質疑・答弁 ===== */
-    .committee-session {
-      border: 1px solid var(--c-border); border-radius: 3px; background: var(--c-card); overflow: clip;
-    }
+    .committee-session { border-top: 1px solid var(--c-rule); }
     .committee-session > summary, .committee-topic > summary, .committee-fulltext > summary {
-      display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 14px 16px;
+      display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 12px 4px;
       cursor: pointer; list-style: none;
     }
     .committee-session > summary::-webkit-details-marker, .committee-topic > summary::-webkit-details-marker,
     .committee-fulltext > summary::-webkit-details-marker { display: none; }
-    .committee-session > summary:hover, .committee-session[open] > summary,
-    .committee-topic > summary:hover, .committee-topic[open] > summary,
-    .committee-fulltext > summary:hover, .committee-fulltext[open] > summary { background: var(--c-main-pale); }
+    .committee-session > summary:hover, .committee-topic > summary:hover,
+    .committee-fulltext > summary:hover { background: var(--c-main-pale); }
     .committee-session__summary-main, .committee-topic__summary-main { flex: 1; min-width: 0; }
     .committee-session__head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
     .committee-session__head .tag { margin: 0; }
@@ -204,18 +188,18 @@
     .committee-toggle-icon { color: var(--c-main); font-size: calc(22px * var(--fs)); font-weight: 700; }
     .committee-toggle-icon::before { content: "+"; }
     details[open] > summary .committee-toggle-icon::before { content: "−"; }
-    .committee-session__content { border-top: 1px solid var(--c-border); padding: 18px; }
-    .committee-topics { display: grid; gap: 12px; }
+    .committee-session__content { padding: 4px 0 16px 16px; }
+    .committee-topics { display: grid; gap: 0; }
     /* 会議録の全文には、議題の区切りに使う罫線（─の連続）など折り返せない文字列が
        入っている。グリッドの子は既定が min-width:auto なので、そのままでは列が
        その最小幅まで広がり、狭い画面で横にはみ出す。 */
     .committee-topics > *, .committee-voices > * { min-width: 0; }
-    .committee-topic { border: 1px solid var(--c-rule); border-radius: 3px; background: #fff; overflow: clip; }
+    .committee-topic { border-top: 1px solid var(--c-rule); }
     .committee-topic h4 { margin: 0; color: var(--c-main-dark); font-size: calc(16px * var(--fs)); }
     .committee-topic__agenda { margin: 0 0 12px; color: var(--c-ink-soft); font-size: calc(12px * var(--fs)); font-weight: 700; }
-    .committee-topic__content { border-top: 1px solid var(--c-rule); padding: 14px; }
+    .committee-topic__content { padding: 4px 0 12px 16px; }
     /* ===== 議員で絞った質疑（giin.html から ?member= で来る） ===== */
-    .member-panel { border: 1px solid var(--c-border); border-left: 4px solid var(--c-main); border-radius: 3px; background: var(--c-card); padding: 18px 20px; margin-bottom: 20px; }
+    .member-panel { margin-bottom: 20px; padding: 16px 0; border-block: 1px solid var(--c-border); }
     .member-panel h2 { margin: 0 0 4px; }
     .member-panel__lead { margin: 0 0 14px; color: var(--c-ink-soft); font-size: calc(13px * var(--fs)); line-height: 1.8; }
     .member-panel__bar { position: sticky; top: 60px; z-index: 5; display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
@@ -231,7 +215,7 @@
     .member-session { border-top: 1px solid var(--c-border); padding-top: 12px; margin-top: 12px; }
     .member-session h3 { margin: 0 0 8px; font-size: calc(15px * var(--fs)); }
     .member-session h3 .chip { margin-left: 8px; border-radius: 3px; background: var(--c-surface-sub); padding: 2px 8px; color: var(--c-ink-soft); font-size: calc(12px * var(--fs)); }
-    .member-item { display: flex; gap: 10px; border-left: 3px solid var(--c-main-pale); padding: 8px 0 8px 10px; margin-bottom: 8px; }
+    .member-item { display: flex; gap: 10px; border-top: 1px solid var(--c-rule); padding: 8px 0; margin-bottom: 0; }
     .member-item input { margin-top: 3px; width: 18px; height: 18px; flex: none; }
     .member-item dl { display: grid; grid-template-columns: 5em 1fr; gap: 4px 10px; margin: 0; font-size: calc(13px * var(--fs)); }
     .member-item dt { color: var(--c-main-dark); font-weight: 700; }
@@ -240,8 +224,8 @@
       .member-panel__bar { position: static; }
       .member-item dl { grid-template-columns: 1fr; }
     }
-    .committee-exchanges { display: grid; gap: 12px; }
-    .committee-exchange { border-left: 4px solid var(--c-main); border-radius: 3px; background: var(--c-surface-sub); padding: 14px 16px; }
+    .committee-exchanges { display: grid; gap: 0; }
+    .committee-exchange { border-top: 1px solid var(--c-rule); padding: 12px 0; }
     .committee-exchange__head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; }
     .committee-exchange__head h5 { margin: 0; font-size: calc(15px * var(--fs)); }
     .committee-exchange__speaker { color: var(--c-ink-soft); font-size: calc(12px * var(--fs)); font-weight: 700; }
@@ -254,14 +238,10 @@
     .committee-session__links { margin-top: 18px; }
 
     /* ===== 会議録全文（開いたときだけ data/minutes/ から読み込む） ===== */
-    .committee-fulltext { border: 1px solid var(--c-rule); border-radius: 3px; background: #fff; overflow: clip; }
+    .committee-fulltext { border-top: 1px solid var(--c-rule); }
     .committee-fulltext h4 { margin: 0; color: var(--c-main-dark); font-size: calc(16px * var(--fs)); }
-    .committee-fulltext__content { border-top: 1px solid var(--c-rule); padding: 14px; }
-    .committee-fulltext__source {
-      margin: 0 0 14px; padding: 10px 12px;
-      border: 1px solid var(--c-border); border-left: 4px solid var(--c-main); border-radius: 3px;
-      background: var(--c-card); color: var(--c-ink-soft); font-size: calc(12px * var(--fs)); line-height: 1.7;
-    }
+    .committee-fulltext__content { padding: 4px 0 12px 16px; }
+    .committee-fulltext__source { margin: 0 0 14px; color: var(--c-ink-soft); font-size: calc(12px * var(--fs)); line-height: 1.7; }
     .committee-fulltext__state { margin: 0; color: var(--c-ink-soft); font-size: calc(13px * var(--fs)); }
     .committee-voices { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
     .committee-voice { border-left: 3px solid var(--c-rule); padding: 0 0 0 12px; }
@@ -279,11 +259,10 @@
     .committee-pending p { margin: 0; color: var(--c-ink-soft); font-size: calc(13px * var(--fs)); }
 
     /* ===== 一覧行（請願・会議録） ===== */
-    .rows { display: grid; gap: 10px; }
+    .rows { display: grid; gap: 0; }
     .rows .row {
       display: grid; grid-template-columns: minmax(150px, 210px) 1fr auto; gap: 12px; align-items: start;
-      border: 1px solid var(--c-border); border-radius: 3px; background: var(--c-card);
-      padding: 14px; font-size: calc(14px * var(--fs));
+      border-top: 1px solid var(--c-rule); padding: 12px 0; font-size: calc(14px * var(--fs));
     }
     .row .key { color: var(--c-main-dark); font-weight: 700; }
     .row .result {
@@ -305,10 +284,10 @@
     .committee-session[id], .committee-topic[id], .committee-exchange[id] { scroll-margin-top: 76px; }
 
     /* ===== 件数の多い資料種別をまとめる内側の折りたたみ ===== */
-    .record-section { margin-top: 30px; border: 1px solid var(--c-border); border-top: 3px solid var(--c-main); border-radius: 3px; background: var(--c-surface-sub); }
-    .record-section > summary { display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 13px 16px; cursor: pointer; list-style: none; }
+    .record-section { margin-top: 30px; border-top: 1px solid var(--c-border); }
+    .record-section > summary { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 12px 4px; cursor: pointer; list-style: none; }
     .record-section > summary::-webkit-details-marker { display: none; }
-    .record-section > summary:hover, .record-section[open] > summary { background: var(--c-main-pale); }
+    .record-section > summary:hover { background: var(--c-main-pale); }
     .record-section__title { flex: 1; min-width: 0; }
     .record-section__title strong { display: block; color: var(--c-main-dark); font-size: calc(18px * var(--fs)); }
     .record-section__title span { display: block; margin-top: 3px; color: var(--c-ink-soft); font-size: calc(13px * var(--fs)); line-height: 1.55; }
@@ -316,7 +295,7 @@
     .record-section__icon { color: var(--c-main); font-size: calc(22px * var(--fs)); font-weight: 700; }
     .record-section__icon::before { content: "+"; }
     .record-section[open] .record-section__icon::before { content: "−"; }
-    .record-section__content { border-top: 1px solid var(--c-border); padding: 18px; }
+    .record-section__content { padding: 4px 0 16px 16px; }
 
     /* ===== スマホ向け調整 ===== */
     @media (max-width: 640px) {
@@ -325,23 +304,19 @@
       .row .result { justify-self: start; }
 
       
-      .card { padding: 16px; }
       .card.q { padding: 0; }
-      .meeting-card { padding: 16px; }
-      .qa-summary { padding: 13px 14px; }
       .qa-summary dl { grid-template-columns: 1fr; gap: 4px; }
       .qa-summary dd + dt { margin-top: 6px; }
       .committee-session > summary, .committee-topic > summary,
-      .committee-fulltext > summary { min-height: 72px; padding: 13px; }
+      .committee-fulltext > summary { min-height: 64px; padding: 12px 2px; }
       /* 会議録の全文は「会議 → 資料種別 → 会議 → 全文」と入れ子の底にあるため、
          狭い画面では枠と余白で幅の4割が消えて1行15文字ほどになる。外側から順に
-         余白を詰めて行長を確保する（縦の余白・背景色・左罫は残す）。 */
+         余白を詰めて行長を確保する。枠をやめたので字下げも0にする。 */
       .meeting-accordion__content .container { width: calc(100% - 16px); }
-      .committee-session__content { padding: 12px 0; }
-      .committee-fulltext__content { padding: 14px 6px; }
+      .committee-session__content, .committee-topic__content,
+      .committee-fulltext__content, .record-section__content, .q__content { padding-left: 0; }
       .committee-session h3 { font-size: calc(16px * var(--fs)); }
       .committee-session__count, .committee-topic__count { white-space: normal; text-align: right; }
-      .committee-exchange { padding: 13px 14px; }
       .committee-exchange dl { grid-template-columns: 1fr; gap: 4px; }
       .committee-exchange dd + dt { margin-top: 6px; }
 
@@ -350,14 +325,12 @@
       .accordion-controls__status { margin-right: auto; }
       .accordion-button { min-height: 44px; padding: 8px 9px; font-size: calc(12px * var(--fs)); }
       .accordion-list { padding-top: 16px; }
-      .meeting-accordion > summary { grid-template-columns: minmax(0, 1fr) auto; min-height: 96px; padding: 16px; }
+      .meeting-accordion > summary { grid-template-columns: minmax(0, 1fr) auto; min-height: 88px; padding: 16px 2px; }
       .meeting-accordion__title { font-size: calc(18px * var(--fs)); }
       .meeting-accordion__summary { font-size: calc(13px * var(--fs)); }
       .record-section { margin-top: 22px; }
-      .record-section > summary { min-height: 64px; padding: 12px; }
+      .record-section > summary { min-height: 60px; padding: 12px 2px; }
       .record-section__title strong { font-size: calc(16px * var(--fs)); }
-      .record-section__content { padding: 12px 6px; }
-      .q__content { padding: 16px; }
 
       /* 指でタップしやすいようリンクピルを大きくする */
       .pill { padding: 9px 14px; font-size: calc(14px * var(--fs)); }

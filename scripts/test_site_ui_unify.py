@@ -174,6 +174,32 @@ class SharedPartsTests(unittest.TestCase):
         # 行政の年度の小見出しは、左の青線で飾らない
         self.assertNotRegex(page_styles((ROOT / 'gyosei.html').read_text(encoding='utf-8')), r'\.fy-card h3 \{[^}]*border-left')
 
+    def test_kaigiroku_is_flat_ruled_rows_not_nested_frames(self) -> None:
+        # 会議録は「会議 → 資料種別 → 質疑・会議 → 全文」と開閉が入れ子になっていて、
+        # それぞれが枠・背景・角丸で囲まれていた。入れ子の深さだけ枠が重なり、
+        # 狭い画面では幅の4割が枠と余白で消えていた。上に細い罫線を引いた行にして、
+        # 階層は罫線と字下げで示す。発言(.committee-voice)の左の細い罫線は、
+        # 引用の約束として残す
+        styles = page_styles((ROOT / 'kaigiroku.html').read_text(encoding='utf-8'))
+        classes = ['year-summary', 'meeting-card', 'meeting-accordion', 'timeline-item', 'card',
+                   'qa-summary', 'committee-session', 'committee-topic', 'committee-fulltext',
+                   'committee-exchange', 'member-panel', 'member-item', 'record-section',
+                   'committee-fulltext__source']
+        for cls in classes:
+            with self.subTest(item=cls):
+                bodies = re.findall(r'(?:^|\n)\s*\.' + cls + r'\s*\{([^}]*)\}', styles)
+                self.assertTrue(bodies, cls)
+                for body in bodies:
+                    self.assertNotRegex(body, r'border(-left)?:\s*\S+\s+solid')
+                    self.assertNotRegex(body, r'border-top:\s*([2-9]|\d\d)\d*px')
+                    self.assertNotRegex(body, r'background:\s*(var\(--c-(card|surface-sub)\)|#fff)')
+                    self.assertNotRegex(body, r'border-radius:\s*[1-9]')
+                    self.assertNotRegex(body, r'background:\s*var')
+        self.assertNotRegex(styles, r'\.meeting-accordion\[open\]\s*\{[^}]*box-shadow')
+        # 開閉の印は、青い四角の＋/−ではなく ▸/▾
+        self.assertRegex(styles, r'\.meeting-accordion__icon::before \{ content: "▸"')
+        self.assertRegex(styles, r'\.meeting-accordion\[open\] \.meeting-accordion__icon::before \{ content: "▾"')
+
     def test_search_results_fit_the_screen(self) -> None:
         # 列幅を指定しない grid は、結果の中の長い語1つで全行が画面より広がる（375pxで横スクロールが出ていた）
         styles = page_styles((ROOT / 'kensaku.html').read_text(encoding='utf-8'))
