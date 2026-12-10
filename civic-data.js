@@ -237,6 +237,39 @@
     return "\uFEFF" + lines.join("\r\n") + "\r\n";
   }
 
+  /** 絞り込み結果をCSVにするときの列。表計算ソフトで読めるよう、日本語の見出しにする */
+  const billCsvKeys = ["年", "会議", "議案番号", "件名", "議決結果", "種別", "政策分野", "詳細ページ"];
+
+  /**
+   * 議案の一覧を、CSVに書き出す行にする。収録されていない項目は、空にせず「未収録」と書く
+   * （空欄だと、確認できなかったのか、該当が無いのか分からないため）。
+   * @param {object[]} rows 議案（bills() の要素）
+   * @param {Record<string, {policy?: string}>} details 議案IDごとの詳細（政策分野の取得に使う）
+   * @param {string} baseUrl 詳細ページのURLを絶対URLにするための基準
+   * @returns {Record<string, string>[]}
+   */
+  function billCsvRows(rows, details, baseUrl) {
+    return rows.map(item => ({
+      "年": item.year || "未収録",
+      "会議": item.meeting?.name || "未収録",
+      "議案番号": item.number || "未収録",
+      "件名": item.title || "未収録",
+      "議決結果": item.result || "未収録",
+      "種別": item.tags?.length ? item.tags.join("・") : "未収録",
+      "政策分野": details?.[item.id]?.policy || "分野未収録",
+      "詳細ページ": new URL(billUrl(item), baseUrl).href
+    }));
+  }
+
+  /**
+   * 絞り込みの条件を、URLの検索文字列にする。空の項目は含めない。
+   * @param {Iterable<[string, string]>} entries @returns {string} 条件が無ければ空文字、あれば「?」から始まる文字列
+   */
+  function filterQuery(entries) {
+    const query = new URLSearchParams([...entries].filter(([, value]) => String(value ?? "").trim()));
+    return query.size ? "?" + query : "";
+  }
+
   /** @param {string} name @param {string} content @param {string} type @returns {void} */
   function download(name, content, type) {
     const url = URL.createObjectURL(new Blob([content], { type }));
@@ -295,5 +328,5 @@
     };
   }
 
-  window.SHINAGAWA_CIVIC = { billId, billUrl, bills, csv, districtTowns, download, loadScript, loadYears, memberVote, normalize, petitionProgress, policyArea, promiseStatus, sessionProgress, today, voteAnalysis, voteEntries };
+  window.SHINAGAWA_CIVIC = { billCsvKeys, billCsvRows, billId, billUrl, bills, csv, districtTowns, download, filterQuery, loadScript, loadYears, memberVote, normalize, petitionProgress, policyArea, promiseStatus, sessionProgress, today, voteAnalysis, voteEntries };
 })();

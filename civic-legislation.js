@@ -231,7 +231,7 @@
       ${select("policy", "政策分野", [""])}
       ${select("result", matrix ? "賛否" : "議決結果", matrix ? [["", "すべて"], ["split", "賛否が割れた"], ["unanimous", "全会一致（表決参加者）"]] : [""], params.get("result") || "")}
       ${input("q", "件名・議案番号", params.get("q") || "")}
-      <button>絞り込む</button></form><p role="status"></p><h2 class="visually-hidden">${matrix ? "賛否の一覧" : "議案の一覧"}</h2><div class="civic-results" data-results></div>
+      <button>絞り込む</button><button type="button" data-csv>この絞り込みをCSVで保存</button></form><p role="status"></p><h2 class="visually-hidden">${matrix ? "賛否の一覧" : "議案の一覧"}</h2><div class="civic-results" data-results></div>
       <button type="button" data-more hidden>さらに表示</button>`;
     const form = root.querySelector("form");
     const switchView = document.querySelector("[data-legislative-switch]");
@@ -241,6 +241,9 @@
     let limit = 30;
     let currentRequest = 0;
     let initialFilters = params;
+    let filteredRows = [];
+    // 条件を変えたときだけURLへ書き戻す。開いただけで、何も指定していないURLに条件を足さない
+    let changed = false;
     const render = async () => {
       const request = ++currentRequest;
       const selection = form.elements.year.value;
@@ -271,6 +274,8 @@
           && (!filter.get("policy") || (data.billDetails[item.id]?.policy || "分野未収録") === filter.get("policy"))
           && (!filter.get("result") || (matrix ? (data.votes[item.id]?.type || (item.splitPartyVote && "split")) : item.result) === filter.get("result"))
           && matches([item.number, item.title, item.summary], filter.get("q")));
+        filteredRows = filtered;
+        if (changed) history.replaceState(null, "", location.pathname + civic.filterQuery(filter) + location.hash);
         const text = matrix && filter.get("result") === "unanimous" ? "全会一致を確認できた案件は未収録です。" : "条件に一致する収録データがありません。";
         result.innerHTML = filtered.slice(0, limit).map(item => {
           const vote = data.votes[item.id];
@@ -297,8 +302,15 @@
         }
       }
     };
-    form.addEventListener("submit", event => { event.preventDefault(); limit = 30; render(); });
-    form.addEventListener("change", () => { limit = 30; render(); });
+    form.addEventListener("submit", event => { event.preventDefault(); changed = true; limit = 30; render(); });
+    form.addEventListener("change", () => { changed = true; limit = 30; render(); });
+    // いま画面に出ている絞り込みの全件（「さらに表示」で隠れている分も含む）をCSVで保存する
+    form.querySelector("[data-csv]").addEventListener("click", () => {
+      const selection = form.elements.year.value;
+      const rows = civic.billCsvRows(filteredRows, data.billDetails, location.href);
+      civic.download(`shinagawa-gian-${selection}.csv`, civic.csv(rows, civic.billCsvKeys), "text/csv;charset=utf-8");
+      status.textContent = `${rows.length.toLocaleString("ja-JP")}件のCSV保存を開始しました。`;
+    });
     more.addEventListener("click", () => { limit += 30; render(); });
     await render();
   }

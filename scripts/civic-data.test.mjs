@@ -3,7 +3,7 @@ import { readFileSync, existsSync } from "node:fs";
 import { createContext, runInContext } from "node:vm";
 import test from "node:test";
 
-const context = createContext({ window: {}, URLSearchParams });
+const context = createContext({ window: {}, URLSearchParams, URL });
 function load(path) {
   runInContext(readFileSync(new URL(`../${path}`, import.meta.url), "utf8"), context, { filename: path });
 }
@@ -3518,4 +3518,51 @@ test("平成26年第3回の第56号の概要に第78号の選挙費を混ぜな�
   assert.match(first.summary, /公式ページでは.*1行.*第78号議案/);
   const second = bills.find(bill => bill.id === "h26-3t:第78号議案");
   assert.match(second.summary, /1億4,628万7,000円/);
+});
+
+test("絞り込み結果のCSVの行は、年・会議・番号・件名・議決結果・種別・政策分野・詳細ページを持つ", () => {
+  const bill = {
+    meetingId: "r08-1t", number: "第1号議案", title: "=SUM(A1)を含む件名", result: "可決", tags: ["条例", "予算"],
+    yearId: "r08", year: "令和8年", meeting: { name: "第1回定例会" }
+  };
+  const id = civic.billId(bill);
+  const rows = civic.billCsvRows([{ ...bill, id }], { [id]: { policy: "福祉" } }, "https://example.test/dir/");
+  assert.equal(rows.length, 1);
+  assert.deepEqual(Object.keys(rows[0]), [...civic.billCsvKeys]);
+  assert.deepEqual([...civic.billCsvKeys], ["年", "会議", "議案番号", "件名", "議決結果", "種別", "政策分野", "詳細ページ"]);
+  assert.equal(rows[0]["年"], "令和8年");
+  assert.equal(rows[0]["会議"], "第1回定例会");
+  assert.equal(rows[0]["議案番号"], "第1号議案");
+  assert.equal(rows[0]["議決結果"], "可決");
+  assert.equal(rows[0]["種別"], "条例・予算");
+  assert.equal(rows[0]["政策分野"], "福祉");
+  assert.equal(rows[0]["詳細ページ"], new URL(civic.billUrl(bill), "https://example.test/dir/").href);
+  // 表計算ソフトで数式として実行されない（既存の csv() の保護がそのまま効く）
+  const text = civic.csv(rows, civic.billCsvKeys);
+  assert.ok(text.startsWith("﻿\"年\",\"会議\""));
+  assert.match(text, /"'=SUM\(A1\)を含む件名"/);
+});
+
+test("CSVの行は、収録されていない項目を空ではなく「未収録」と書く", () => {
+  const bill = { meetingId: "r08-1t", number: "", title: "件名", yearId: "r08", year: "令和8年" };
+  const [row] = civic.billCsvRows([{ ...bill, id: "r08-1t:x" }], {}, "https://example.test/");
+  assert.equal(row["会議"], "未収録");
+  assert.equal(row["議決結果"], "未収録");
+  assert.equal(row["種別"], "未収録");
+  assert.equal(row["政策分野"], "分野未収録");
+});
+
+test("絞り込み条件は、空の項目を除いてURLの検索文字列にする", () => {
+  assert.equal(civic.filterQuery([["year", "r08"], ["meeting", ""], ["tag", "条例"], ["q", "  "]]), "?year=r08&tag=%E6%9D%A1%E4%BE%8B");
+  assert.equal(civic.filterQuery([["year", ""], ["q", ""]]), "");
+  assert.equal(civic.filterQuery(new URLSearchParams("year=all&q=%E4%BF%9D%E8%82%B2")), "?year=all&q=%E4%BF%9D%E8%82%B2");
+});
+
+test("議案一覧は、絞り込みの条件をURLへ書き戻し、いまの絞り込みをCSVで保存できる", () => {
+  const code = readFileSync(new URL("../civic-legislation.js", import.meta.url), "utf8");
+  assert.match(code, /history\.replaceState\(/);
+  assert.match(code, /civic\.filterQuery\(/);
+  assert.match(code, /data-csv/);
+  assert.match(code, /civic\.billCsvRows\(/);
+  assert.match(code, /civic\.download\(/);
 });
