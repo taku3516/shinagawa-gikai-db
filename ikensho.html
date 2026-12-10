@@ -62,7 +62,7 @@
           <div class="field"><label for="category">種類</label><select id="category"><option value="">すべて</option></select></div>
           <div class="field"><label for="year">年</label><select id="year"><option value="">すべて</option></select></div>
         </div>
-        <div class="filter-foot"><button class="reset" type="reset">条件をリセット</button><span class="count" id="hit-count" aria-live="polite"></span></div>
+        <div class="filter-foot"><button class="reset" type="reset">条件をリセット</button><button class="reset" type="button" data-csv>この絞り込みをCSVで保存</button><span class="count" id="hit-count" aria-live="polite"></span></div>
       </form>
       <div class="groups" id="list"></div>
     </div></section>
@@ -70,6 +70,7 @@
   <footer><div class="container" data-site-footer>品川区議会DB — これは品川区が運営しているものではありません。正確な議決結果・日程・資料は必ず品川区議会公式サイトを確認してください。</div></footer>
   <script src="data/site.js"></script>
   <script src="data/resolutions.js"></script>
+  <script src="civic-data.js"></script>
   <script>
     "use strict";
     const DATA=window.SHINAGAWA_RESOLUTIONS||{items:[]};
@@ -81,10 +82,51 @@
     const years=[...new Set(items.map((x)=>x.year).filter(Boolean))].sort((a,b)=>b-a);
     category.innerHTML += categories.map((x)=>`<option value="${esc(x)}">${esc(x)}</option>`).join("");
     year.innerHTML += years.map((x)=>`<option value="${x}">${x}年</option>`).join("");
+    // URL の条件で始める（?q= ?category= ?year=）。選択肢に無い値は無視する
+    const params=new URLSearchParams(location.search);
+    q.value=params.get("q")||"";
+    if(categories.includes(params.get("category")))category.value=params.get("category");
+    if(years.map(String).includes(params.get("year")))year.value=params.get("year");
     document.getElementById("stats").innerHTML=`<div class="stat"><strong>${items.length}</strong><span>掲載件数</span></div>${categories.map((c)=>`<div class="stat"><strong>${items.filter((x)=>x.category===c).length}</strong><span>${esc(c)}</span></div>`).join("")}`;
+    /** CSVの列。年だけでなく、会議と種類まで1行で追えるようにする */
+    function resolutionCsvKeys() {
+      return ["年", "日付", "会議", "種類", "件名", "公式ページ"];
+    }
+
+    /**
+     * 意見書・決議等を、CSVに書き出す行にする。収録されていない項目は、空にせず「未収録」と書く
+     * （空欄だと、確認できなかったのか、該当が無いのか分からないため）。渡された順のまま出す。
+     * @param {object[]} list @returns {Record<string, string>[]}
+     */
+    function resolutionCsvRows(list) {
+      return list.map((item) => ({
+        "年": item.year ? `${item.year}年` : "未収録",
+        "日付": item.dateLabel || "未収録",
+        "会議": item.meetingLabel || "未収録",
+        "種類": item.category || "未収録",
+        "件名": item.title || "未収録",
+        "公式ページ": item.url || "未収録"
+      }));
+    }
+
+    // いま画面に出している並び。CSVはこの順のまま、絞り込んだ全件を保存する
+    let shownList=[];
+    // 条件を変えたときだけURLへ書き戻す。開いただけでは、何も指定していないURLに条件を足さない
+    let changed=false;
+
+    // file:// などで書き戻せないブラウザでは、URLに残らないだけにして、絞り込みは止めない
+    function writeFilterToUrl() {
+      const query=SHINAGAWA_CIVIC.filterQuery([["q",q.value.trim()],["category",category.value],["year",year.value]]);
+      try {
+        history.replaceState(null,"",location.pathname+query+location.hash);
+      } catch (error) { /* URLに残せないだけ */ }
+    }
+
     function render() {
       const key=normalize(q.value);
       const filtered=items.filter((x)=>(!category.value||x.category===category.value)&&(!year.value||String(x.year)===year.value)&&(!key||normalize([x.title,x.meetingLabel,x.category,x.dateLabel].join(" ")).includes(key)));
+      shownList=filtered;
+      if(changed)writeFilterToUrl();
       document.getElementById("hit-count").textContent=`${filtered.length}件を表示`;
       const groups=new Map();
       filtered.forEach((item)=>{const label=item.year?`${item.year}年`:"年不明";if(!groups.has(label))groups.set(label,[]);groups.get(label).push(item);});
@@ -93,9 +135,15 @@
     }
     function openHash(){if(!location.hash)return;const target=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(!target)return;const parent=target.closest("details");if(parent)parent.open=true;requestAnimationFrame(()=>target.scrollIntoView({block:"start"}));}
     let timer;
-    q.addEventListener("input",()=>{clearTimeout(timer);timer=setTimeout(render,150);});
-    category.addEventListener("change",render); year.addEventListener("change",render);
-    document.getElementById("filters").addEventListener("reset",()=>setTimeout(render,0));
+    q.addEventListener("input",()=>{changed=true;clearTimeout(timer);timer=setTimeout(render,150);});
+    category.addEventListener("change",()=>{changed=true;render();}); year.addEventListener("change",()=>{changed=true;render();});
+    document.getElementById("filters").addEventListener("reset",()=>{changed=true;setTimeout(render,0);});
+    document.querySelector("[data-csv]").addEventListener("click",()=>{
+      const civic=window.SHINAGAWA_CIVIC;
+      const rows=resolutionCsvRows(shownList);
+      civic.download("shinagawa-ikensho.csv",civic.csv(rows,resolutionCsvKeys()),"text/csv;charset=utf-8");
+      document.getElementById("hit-count").textContent=`${rows.length}件のCSV保存を開始しました。`;
+    });
     window.addEventListener("hashchange",openHash);
     render();
   </script>
