@@ -20,12 +20,7 @@
        一元管理している。ここで :root を再定義すると上書きしてしまうので置かない */
     /* フォーカスリングは site-theme.css で全ページ共通に定義している */
     main > section { padding: 32px 0 52px; }
-    .difference-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 22px; }
-    .difference-card {
-      border: 1px solid var(--c-border); border-top: 4px solid var(--c-main); border-radius: 3px;
-      background: var(--c-card); padding: 17px;
-    }
-    .difference-card:nth-child(2) { border-top-color: var(--c-accent); }
+    .difference-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; margin-bottom: 22px; border-bottom: 1px solid var(--c-rule); }
     .difference-card h2 { margin: 0 0 7px; }
     .difference-card p { margin: 0; color: var(--c-ink-soft); font-size: calc(13px * var(--fs)); line-height: 1.8; }
     .difference-card a { display: inline-flex; min-height: 40px; align-items: center; margin-top: 10px; }
@@ -48,19 +43,17 @@
     }
     .controls { display: grid; grid-template-columns: minmax(240px, 1.4fr) repeat(3, minmax(160px, 1fr)); gap: 10px; }
     .status-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-bottom: 12px; color: var(--c-ink-soft); font-size: calc(13px * var(--fs)); }
-    .report-list { display: grid; gap: 12px; }
-    .report-card {
-      border: 1px solid var(--c-border); border-left: 4px solid var(--c-main); border-radius: 3px;
-      background: var(--c-card); padding: 16px; scroll-margin-top: 20px;
-    }
+    .report-list { display: grid; gap: 0; border-bottom: 1px solid var(--c-rule); }
+    /* 枠・背景・余白は site-base.css の「一覧の1件」 */
+    .report-card { scroll-margin-top: 20px; }
     .report-card:target { outline: 4px solid var(--c-focus); outline-offset: 2px; }
     .report-card h3 { margin: 0 0 6px; }
     .report-meta { margin: 0 0 12px; color: var(--c-ink-soft); font-size: calc(13px * var(--fs)); line-height: 1.7; }
     .badge { display: inline-flex; margin-right: 5px; border-radius: 3px; background: var(--c-main-pale); padding: 3px 9px; color: var(--c-main-dark); font-size: calc(11px * var(--fs)); font-weight: 700; }
     .report-actions { display: flex; flex-wrap: wrap; gap: 7px; }
     .source-link-plain { border-style: dashed; background: transparent; color: var(--c-ink-soft); font-weight: 400; }
-    .figures { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 12px 0; }
-    .figure { border: 1px solid var(--c-border); border-radius: 3px; background: var(--c-surface-sub); padding: 10px 12px; }
+    .figures { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; margin: 12px 0; padding: 4px 0; border-block: 1px solid var(--c-border); }
+    .figure { margin: 0; padding: 8px 0; }
     .figure dt { color: var(--c-ink-soft); font-size: calc(12px * var(--fs)); font-weight: 700; }
     .figure dd { margin: 2px 0 0; font-size: calc(20px * var(--fs)); font-weight: 700; font-variant-numeric: tabular-nums; }
     .figure .breakdown { display: block; margin-top: 4px; color: var(--c-ink-soft); font-size: calc(12px * var(--fs)); font-weight: 400; line-height: 1.7; }
