@@ -243,6 +243,41 @@ h3 {
   border-top: 1px solid var(--c-rule);
 }
 
+/* --------------------------------------------------------------------------
+   数字の帯（件数・金額・期間などの要約）
+
+   以前は、上に青い太線の付いた箱を1つずつ並べていた（9ページ・約250個）。
+   大きな数字が箱ごとに並ぶと重く、ページごとに色と大きさもばらばらだった。
+   上下の罫線で挟んだ1つの帯にして、数字は本文と同じ墨色にする。
+   強調は数字の大きさだけで足りる。青は「押せる」ことに取っておく。
+   マークアップは2通り: <strong>数字</strong><span>名前</span> と <dt>名前</dt><dd>数字</dd>
+   -------------------------------------------------------------------------- */
+
+.stats, .stat-row, .overview-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0 var(--space-3);
+  margin: 0 0 22px;
+  padding: 4px 0;
+  border-block: 1px solid var(--c-border);
+}
+
+.stat, .overview-card { margin: 0; padding: 12px 0; border: 0; border-radius: 0; background: transparent; }
+
+.stat strong, .overview-card strong {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--c-ink);
+  font-size: calc(24px * var(--fs));
+  line-height: 1.25;
+}
+
+.stat span, .overview-card span { color: var(--c-ink-soft); font-size: calc(13px * var(--fs)); line-height: 1.65; }
+
+/* 名前が先の書き方（選挙ページ）。名前を小さく、数字を太く */
+.stat dt { color: var(--c-ink-soft); font-size: calc(13px * var(--fs)); }
+.stat dd { margin: 2px 0 0; font-size: calc(20px * var(--fs)); font-weight: 700; line-height: 1.3; }
+
 /* 長い一覧の続き（civic-ui.js の list() が20件を超えたら畳む） */
 .site-more { margin-top: var(--space-1); }
 .site-more > summary {
@@ -347,6 +382,10 @@ footer {
   section { padding: 28px 0; }
 
   h2 { font-size: calc(20px * var(--fs)); }
+
+  /* 数字の帯は2列に折り返すので、1段の高さを詰める */
+  .stat, .overview-card { padding: 8px 0; }
+  .stat strong, .overview-card strong { font-size: calc(20px * var(--fs)); }
 }
 
 @media (prefers-reduced-motion: reduce) {
