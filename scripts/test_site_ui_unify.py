@@ -200,6 +200,33 @@ class SharedPartsTests(unittest.TestCase):
         self.assertRegex(styles, r'\.meeting-accordion__icon::before \{ content: "▸"')
         self.assertRegex(styles, r'\.meeting-accordion\[open\] \.meeting-accordion__icon::before \{ content: "▾"')
 
+    def test_ikensho_seijishikin_seigan_senkyo_are_flat_ruled_rows(self) -> None:
+        # 意見書・政治資金・請願・選挙は、一覧の1件ごとに枠と青い左線（または上線）、
+        # 開閉は青い四角の＋/−だった。ほかのページと同じ、上に細い罫線を引いた行にする
+        pages = {
+            'ikensho.html': ['year', 'item'],
+            'seijishikin.html': ['source-guide', 'category-section', 'organization-card'],
+            'seigan.html': ['about', 'about-box', 'petition', 'detail', 'committee-item'],
+            'senkyo.html': ['reference-panel', 'election-card', 'table-wrap'],
+        }
+        for page, classes in pages.items():
+            styles = page_styles((ROOT / page).read_text(encoding='utf-8'))
+            for cls in classes:
+                with self.subTest(page=page, item=cls):
+                    bodies = re.findall(r'(?:^|\n)\s*(?:details|article|aside)?\.' + cls + r'\s*\{([^}]*)\}', styles)
+                    self.assertTrue(bodies, cls)
+                    for body in bodies:
+                        self.assertNotRegex(body, r'border(-left)?:\s*\S+\s+solid')
+                        self.assertNotRegex(body, r'border-top:\s*([2-9]|\d\d)\d*px')
+                        self.assertNotRegex(body, r'border-radius:\s*[1-9]')
+                        self.assertNotRegex(body, r'background:\s*(var\(--c-(card|surface-sub|fund-pale)\)|#fff)')
+        ik = page_styles((ROOT / 'ikensho.html').read_text(encoding='utf-8'))
+        self.assertRegex(ik, r'\.toggle::before \{ content:"▸"')
+        sg = page_styles((ROOT / 'seijishikin.html').read_text(encoding='utf-8'))
+        self.assertNotIn('content: "＋"', sg)
+        sei = page_styles((ROOT / 'seigan.html').read_text(encoding='utf-8'))
+        self.assertNotRegex(sei, r'\.detail h3 \{[^}]*border-left')
+
     def test_search_results_fit_the_screen(self) -> None:
         # 列幅を指定しない grid は、結果の中の長い語1つで全行が画面より広がる（375pxで横スクロールが出ていた）
         styles = page_styles((ROOT / 'kensaku.html').read_text(encoding='utf-8'))
