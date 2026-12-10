@@ -159,3 +159,50 @@ test("委員会の絞り込みは、付託先だけの案件も含むことが�
   // 審査を確認できない付託案件も選べるので、「審査した委員会」とは呼ばない
   assert.match(html, /<label for="f-committee">付託・審査した委員会<\/label>/);
 });
+
+// ---- 絞り込み結果のCSV保存 ----
+const csvContext = vm.createContext({
+  // 画面と同じ。「その後」は、採択された請願だけに付く
+  afterOf: (item) => (item.kind === "請願" && item.latestResult === "採択" ? { label: item.afterLabel || "未確認" } : null),
+  location: { origin: "https://example.test", pathname: "/dir/seigan.html" },
+});
+vm.runInContext(["itemResultLabel", "petitionCsvKeys", "petitionCsvRows"].map(source).join("\n"), csvContext);
+const plainJson = (value) => JSON.parse(JSON.stringify(value));
+
+test("CSVの列は、受理番号・種別・件名・受理年・議決結果・付託委員会・その後・審査・詳細ページ", () => {
+  assert.deepEqual(plainJson(csvContext.petitionCsvKeys()),
+    ["受理番号", "種別", "件名", "受理年", "議決結果", "付託委員会", "その後", "審査した定例会", "詳細ページ"]);
+});
+
+test("CSVの行は、収録されていない項目を空ではなく「未収録」と書く", () => {
+  const item = {
+    id: "p-1", numberLabel: "令和8年請願第1号", kind: "請願", title: "件名", acceptedYear: "令和8年",
+    latestResult: "採択", committeeNames: ["文教委員会", "総務委員会"], afterLabel: "実施中",
+    meetingCount: 2, firstMeetingLabel: "第1回定例会", latestMeetingLabel: "第2回定例会",
+  };
+  const [row] = plainJson(csvContext.petitionCsvRows([item]));
+  assert.equal(row["受理番号"], "令和8年請願第1号");
+  assert.equal(row["付託委員会"], "文教委員会・総務委員会");
+  assert.equal(row["その後"], "実施中");
+  assert.equal(row["審査した定例会"], "第1回定例会 → 第2回定例会（2回）");
+  assert.equal(row["詳細ページ"], "https://example.test/dir/seigan.html#p-1");
+
+  const [bare] = plainJson(csvContext.petitionCsvRows([{ id: "p-2", numberLabel: "", kind: "陳情", title: "", committeeNames: [] }]));
+  assert.equal(bare["受理番号"], "未収録");
+  assert.equal(bare["件名"], "未収録");
+  assert.equal(bare["受理年"], "未収録");
+  assert.equal(bare["議決結果"], "結果未収録");
+  assert.equal(bare["付託委員会"], "未収録");
+  // 「その後」は採択された請願だけの区分。陳情や不採択は、確認できなかったのではなく対象外なので、未収録とは書かない
+  assert.equal(bare["その後"], "対象外（採択された請願のみ）");
+  const [rejected] = plainJson(csvContext.petitionCsvRows([{ id: "p-3", kind: "請願", latestResult: "不採択", committeeNames: [] }]));
+  assert.equal(rejected["その後"], "対象外（採択された請願のみ）");
+});
+
+test("請願一覧は、いまの絞り込みをCSVで保存でき、URLへの書き戻しは失敗しても止まらない", () => {
+  assert.match(html, /id="f-csv"/);
+  assert.match(html, /petitionCsvRows\(/);
+  assert.match(html, /const civic = window\.SHINAGAWA_CIVIC;[\s\S]{0,200}civic\.download\(/);
+  assert.match(html, /try \{\s*history\.replaceState\(null, "", `\$\{location\.pathname\}\$\{query/);
+  assert.match(html, /try \{\s*history\.replaceState\(null, "", location\.pathname\);\s*\} catch/);
+});

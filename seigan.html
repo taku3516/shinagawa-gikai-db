@@ -280,6 +280,38 @@
       return true;
     }
 
+    /** CSVの列。一覧の件名や番号だけでなく、「どの委員会で、その後どうなったか」まで1行で追えるようにする */
+    function petitionCsvKeys() {
+      return ["受理番号", "種別", "件名", "受理年", "議決結果", "付託委員会", "その後", "審査した定例会", "詳細ページ"];
+    }
+
+    /**
+     * 請願・陳情を、CSVに書き出す行にする。収録されていない項目は、空にせず「未収録」と書く
+     * （空欄だと、確認できなかったのか、該当が無いのか分からないため）。
+     * 「その後」は、採択された請願だけにある区分（画面でも、それ以外には出さない）。それ以外は、
+     * 確認できなかったのではなく対象外なので、「未収録」ではなく「対象外（採択された請願のみ）」と書く。
+     * @param {object[]} items @returns {Record<string, string>[]}
+     */
+    function petitionCsvRows(items) {
+      return items.map((item) => {
+        const after = afterOf(item);
+        const meetings = item.meetingCount > 1
+          ? `${item.firstMeetingLabel} → ${item.latestMeetingLabel}（${item.meetingCount}回）`
+          : (item.firstMeetingLabel || "");
+        return {
+          "受理番号": item.numberLabel || "未収録",
+          "種別": item.kind || "未収録",
+          "件名": item.title || "未収録",
+          "受理年": item.acceptedYear || "未収録",
+          "議決結果": itemResultLabel(item),
+          "付託委員会": item.committeeNames.length ? item.committeeNames.join("・") : "未収録",
+          "その後": after ? after.label : "対象外（採択された請願のみ）",
+          "審査した定例会": meetings || "未収録",
+          "詳細ページ": `${location.origin}${location.pathname}#${item.id}`
+        };
+      });
+    }
+
     let shownCount = PAGE_SIZE;
 
     function renderList() {
@@ -357,6 +389,7 @@
           </div>
           <div class="filter-actions">
             <button type="button" id="f-reset">絞り込みを解除</button>
+            <button type="button" id="f-csv">この絞り込みをCSVで保存</button>
             <span class="hit-count">${esc(hits.length.toLocaleString())}件 / 全${esc(DATA.items.length.toLocaleString())}件</span>
           </div>
         </div>
@@ -383,7 +416,10 @@
         if (value) params.set(key, value); else params.delete(key);
       });
       const query = params.toString();
-      history.replaceState(null, "", `${location.pathname}${query ? `?${query}` : ""}`);
+      // file:// などで書き戻せないブラウザでも、URLに残らないだけにして、絞り込みは止めない
+      try {
+        history.replaceState(null, "", `${location.pathname}${query ? `?${query}` : ""}`);
+      } catch (error) { /* URLに残せないだけ */ }
       shownCount = PAGE_SIZE;
       renderList();
     }
@@ -408,9 +444,20 @@
         });
       const reset = document.getElementById("f-reset");
       if (reset) reset.addEventListener("click", () => {
-        history.replaceState(null, "", location.pathname);
+        try {
+          history.replaceState(null, "", location.pathname);
+        } catch (error) { /* URLに残せないだけ */ }
         shownCount = PAGE_SIZE;
         renderList();
+      });
+      // いまの絞り込みの全件（「残りを表示」で隠れている分も含む）をCSVで保存する
+      const csv = document.getElementById("f-csv");
+      if (csv) csv.addEventListener("click", () => {
+        const civic = window.SHINAGAWA_CIVIC;
+        const rows = petitionCsvRows(DATA.items.filter((item) => matches(item, currentFilters())));
+        civic.download("shinagawa-seigan.csv", civic.csv(rows, petitionCsvKeys()), "text/csv;charset=utf-8");
+        const note = document.querySelector(".hit-count");
+        if (note) note.textContent = `${rows.length.toLocaleString("ja-JP")}件のCSV保存を開始しました。`;
       });
       const more = document.getElementById("more");
       if (more) more.addEventListener("click", () => {
