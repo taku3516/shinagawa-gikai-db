@@ -4,6 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#0017c1" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link rel="manifest" href="manifest.webmanifest" />
   <title>品川区議会DB</title>
@@ -17,6 +18,49 @@
   <link rel="stylesheet" href="site-a11y.css" />
   <link rel="stylesheet" href="civic.css" />
   <style>
+    .home-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px 32px;
+    }
+    .home-title {
+      margin: 0;
+      font-size: calc(clamp(26px, 4vw, 36px) * var(--fs));
+      letter-spacing: .03em;
+    }
+    .home-title span { margin-left: .12em; color: var(--c-main); }
+    .home-byline { margin: 4px 0 0; font-size: calc(14px * var(--fs)); color: var(--c-ink-soft); }
+    .home-search {
+      display: flex;
+      flex: 1 1 26rem;
+      max-width: 38rem;
+      min-width: 0;
+      gap: 8px;
+    }
+    .home-search input {
+      flex: 1;
+      min-width: 0;
+      padding: 8px 12px;
+      border: 1px solid var(--c-border-strong);
+      border-radius: 4px;
+      background: var(--c-card);
+      color: var(--c-ink);
+    }
+    .home-search button {
+      min-height: 44px;
+      padding: 8px 20px;
+      border: 1px solid var(--c-main);
+      border-radius: 999px;
+      background: var(--c-main);
+      color: white;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .home-search button:hover { text-decoration: underline; }
+    /* トップでは検索欄から直接検索できる。 */
+    #hero-root .site-nav__utility li:has([data-nav-url="kensaku.html"]) { display: none; }
     .home-section { padding-block: 24px; }
     .home-section + .home-section { padding-top: 0; }
     .home-section h2, .sources h2 { margin: 0 0 12px; }
@@ -40,9 +84,22 @@
 </head>
 <body>
   <main>
-    <!-- サイト名・説明・共通メニュー（JSで描画） -->
     <div class="hero">
-      <div class="container" id="hero-root"></div>
+      <div class="container" id="hero-root">
+        <div class="home-header">
+          <div>
+            <h1 class="home-title">品川区議会<span>DB</span></h1>
+            <p class="home-byline">区議会の公開資料をまとめた非公式サイト</p>
+          </div>
+          <form class="home-search" role="search" action="kensaku.html" method="get">
+            <label class="visually-hidden" for="home-query">サイト内検索</label>
+            <input id="home-query" type="search" name="q" placeholder="議員名・政策・地域名" />
+            <button type="submit">検索</button>
+          </form>
+        </div>
+        <nav data-site-nav aria-label="サイトメニュー"></nav>
+        <div id="home-error"></div>
+      </div>
     </div>
 
     <section class="container home-section" aria-labelledby="recent-meetings-title">
@@ -84,18 +141,6 @@
       ));
     }
 
-    // 年データを取得する。data/*.js が window.SHINAGAWA_DB に登録する方式なので、
-    // ローカルでダブルクリックして開いても（file://）動作する
-    // ヒーロー（サイト名・説明・免責・入口リンク）
-    // ※会期・議案数などの統計は年間で共通ではないため、各定例会のセクションに表示する
-    function renderHero(site) {
-      document.getElementById("hero-root").innerHTML = `
-        <h1>${esc(site.siteName)}</h1>
-        <p class="lead">${esc(site.lead)}</p>
-        <p class="disclaimer">${esc(site.disclaimer)}</p>
-        <nav data-site-nav aria-label="サイトメニュー"></nav>`;
-    }
-
     // 参照元
     function renderSources(site) {
       const items = (site.sources || []).map((s) =>
@@ -109,7 +154,7 @@
 
     // 読み込み失敗時の案内
     function showLoadError(err) {
-      document.getElementById("hero-root").innerHTML = `
+      document.getElementById("home-error").innerHTML = `
         <div class="load-error container">
           <strong>データを読み込めませんでした。</strong><br />
           ${esc(err.message)}<br /><br />
@@ -137,7 +182,6 @@
         return;
       }
       const site = db.site;
-      renderHero(site);
       renderSources(site);
       window.addEventListener("hashchange", redirectLegacyHash);
     }

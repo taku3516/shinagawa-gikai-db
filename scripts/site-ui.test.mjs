@@ -146,6 +146,15 @@ test('画面幅が変わっても、利用者が開いた・閉じた状態を�
   assert.equal(panel().open, true);
 });
 
+test('トップの検索欄は横断検索が読み取る q に検索語を渡す', () => {
+  const home = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  const form = home.match(/<form\b[^>]*action="kensaku\.html"[^>]*>[\s\S]*?<\/form>/)?.[0];
+  assert.ok(form, 'トップに横断検索フォームが必要');
+  assert.match(form, /method="get"/i);
+  assert.match(form, /<input\b[^>]*type="search"[^>]*name="q"/);
+  assert.match(form, /<button\b[^>]*type="submit"/);
+});
+
 test('全ページのインラインスクリプトが構文として正しい', async () => {
   // 一括の書き換えで引用符が入れ子になると、そのページの描画がまるごと止まる（年表で実際に起きた）
   const { readdirSync } = await import('node:fs');

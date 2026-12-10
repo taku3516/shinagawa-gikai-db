@@ -1,7 +1,7 @@
 /* 共通ヘッダーとトップページの機能目次 */
 .site-nav {
-  margin-top: 20px;
-  border-block: 1px solid var(--c-rule);
+  margin-top: 12px;
+  border-top: 1px solid var(--c-rule);
 }
 
 .site-nav__bar {
