@@ -387,19 +387,16 @@ html[data-color-theme="public-blue"]:not([data-contrast="high"]) :is(
   accent-color: var(--c-main);
 }
 
-html[data-color-theme="public-blue"]:not([data-contrast="high"]) :is(
-  .tag, .chips > :is(button, a):not([aria-pressed="true"], [aria-current="true"])
-) {
+html[data-color-theme="public-blue"]:not([data-contrast="high"]) .tag {
   background: var(--c-surface-sub);
 }
 
-html[data-color-theme="public-blue"]:not([data-contrast="high"]) .chips >
-  :is(button, a):not([aria-pressed="true"], [aria-current="true"]) {
-  border-color: var(--c-border-strong);
+html[data-color-theme="public-blue"]:not([data-contrast="high"]) {
+  --choice-background: var(--c-surface-sub);
+  --choice-border: var(--c-border-strong);
 }
 
 html[data-color-theme="public-blue"]:not([data-contrast="high"]) :is(
-  .chips > :is(button, a):not([aria-pressed="true"], [aria-current="true"]),
   .a11y-options label:not(:has(input:checked)), .a11y-panel__close, .a11y-reset,
   .leaflet-bar a:not(.leaflet-disabled), .leaflet-control-layers-toggle, .leaflet-popup-close-button
 ):hover {

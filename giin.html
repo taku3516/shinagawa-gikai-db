@@ -20,9 +20,6 @@
     /* 配色はサイト共通の site-theme.css（デジタル庁デザインシステム準拠）で
        一元管理している。ここで :root を再定義すると上書きしてしまうので置かない */
 
-    /* 名簿8区分の切り替えは site-controls.css の .seg（枠で囲んだセグメント）。
-       枠があるのは「このページの中の切り替え」だから。別ページへ行くリンクは
-       共通ナビ側に置き、枠を付けない */
     .roster-switch { margin-top: 18px; }
 
     /* ===== 絞り込み ===== */
@@ -232,7 +229,7 @@
           <select id="party-select"><option value="">すべて</option></select>
           <span id="hit-count" role="status"></span>
         </div>
-        <!-- ページ内の排他的な切り替えなので .seg（枠で囲む）を使う -->
+        <!-- 名簿の区分を切り替える -->
         <div class="seg layout-switch" role="group" aria-label="一覧の表示方式" style="--seg-columns: 2">
           <button type="button" data-layout="table" aria-pressed="true">表</button>
           <button type="button" data-layout="list" aria-pressed="false">行</button>
