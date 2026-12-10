@@ -275,7 +275,10 @@
           && (!filter.get("result") || (matrix ? (data.votes[item.id]?.type || (item.splitPartyVote && "split")) : item.result) === filter.get("result"))
           && matches([item.number, item.title, item.summary], filter.get("q")));
         filteredRows = filtered;
-        if (changed) history.replaceState(null, "", location.pathname + civic.filterQuery(filter) + location.hash);
+        // file:// などで書き戻せないブラウザでも、URL保存が効かないだけにして、絞り込みは止めない
+        if (changed) {
+          try { history.replaceState(null, "", location.pathname + civic.filterQuery(filter) + location.hash); } catch (error) { /* URLに残せないだけ */ }
+        }
         const text = matrix && filter.get("result") === "unanimous" ? "全会一致を確認できた案件は未収録です。" : "条件に一致する収録データがありません。";
         result.innerHTML = filtered.slice(0, limit).map(item => {
           const vote = data.votes[item.id];

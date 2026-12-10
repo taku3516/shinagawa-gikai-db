@@ -3561,6 +3561,8 @@ test("絞り込み条件は、空の項目を除いてURLの検索文字列に�
 test("議案一覧は、絞り込みの条件をURLへ書き戻し、いまの絞り込みをCSVで保存できる", () => {
   const code = readFileSync(new URL("../civic-legislation.js", import.meta.url), "utf8");
   assert.match(code, /history\.replaceState\(/);
+  // file:// などで replaceState が例外を出しても、URL保存が効かなくなるだけで、絞り込みは動き続ける
+  assert.match(code, /try \{\s*history\.replaceState\([^\n]*\);?\s*\} catch/);
   assert.match(code, /civic\.filterQuery\(/);
   assert.match(code, /data-csv/);
   assert.match(code, /civic\.billCsvRows\(/);
