@@ -37,10 +37,9 @@
     .filter-actions button:hover { background: var(--c-main-pale); }
     .hit-count { color: var(--c-ink-soft); font-size: calc(13px * var(--fs)); font-weight: 700; }
     /* 一覧 */
-    .list { display: grid; gap: 12px; }
+    .list { display: grid; gap: 0; border-bottom: 1px solid var(--c-border); }
     .promise {
-      border: 1px solid var(--c-border); border-left: 4px solid var(--c-main);
-      border-radius: 3px; background: var(--c-card); padding: 14px 16px; scroll-margin-top: 16px;
+      border-top: 1px solid var(--c-rule); padding: 14px 0; scroll-margin-top: 16px;
     }
     .promise__head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
     .promise h3 { margin: 8px 0 4px; font-size: calc(17px * var(--fs)); line-height: 1.5; }
@@ -64,8 +63,8 @@
     .quote cite { display: block; margin-top: 4px; color: var(--c-ink-soft); font-size: calc(12px * var(--fs)); font-style: normal; }
     .due { margin: 6px 0 0; color: var(--c-ink-soft); font-size: calc(13px * var(--fs)); line-height: 1.8; }
     .after-note { margin: 8px 0 0; color: var(--c-ink-soft); font-size: calc(13px * var(--fs)); line-height: 1.8; }
-    .evidence { display: grid; gap: 8px; margin: 10px 0 0; padding: 0; list-style: none; }
-    .evidence li { border: 1px solid var(--c-rule); border-radius: 3px; background: #fff; padding: 10px 12px; }
+    .evidence { display: grid; gap: 0; margin: 10px 0 0; padding: 0; list-style: none; }
+    .evidence li { border-top: 1px solid var(--c-rule); padding: 8px 0; }
     .evidence strong { display: block; font-size: calc(13px * var(--fs)); }
     .evidence p { margin: 4px 0 6px; color: var(--c-ink-soft); font-size: calc(13px * var(--fs)); line-height: 1.8; }
     .pill {
@@ -74,7 +73,7 @@
       padding: 6px 12px; color: var(--c-main-dark); font-size: calc(13px * var(--fs)); font-weight: 700;
     }
     .empty { border: 1px dashed var(--c-border); border-radius: 3px; background: var(--c-card); padding: 24px; color: var(--c-ink-soft); }
-    .method { border: 1px solid var(--c-border); border-radius: 3px; background: var(--c-card); padding: 16px 18px; margin-top: 26px; }
+    .method { border-block: 1px solid var(--c-border); padding: 16px 0; margin-top: 26px; }
     .method h3 { margin: 0 0 6px; font-size: calc(15px * var(--fs)); }
     .method p, .method li { color: var(--c-ink-soft); font-size: calc(13px * var(--fs)); line-height: 1.9; }
     .method ul { margin: 6px 0 0; padding-left: 1.2em; }

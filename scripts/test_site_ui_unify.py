@@ -227,6 +227,39 @@ class SharedPartsTests(unittest.TestCase):
         sei = page_styles((ROOT / 'seigan.html').read_text(encoding='utf-8'))
         self.assertNotRegex(sei, r'\.detail h3 \{[^}]*border-left')
 
+    def test_remaining_pages_are_flat_ruled_rows(self) -> None:
+        # 質問・その後、会議、歴史トップ、行政と、共通の .card/.civic-card（データ状況・
+        # 私の地域）に残っていた枠・青い左線・背景を、罫線の行にそろえる。
+        # 答弁の引用(.quote)の左の細い罫線は、引用の約束として残す
+        pages = {
+            'shitsumon-sonogo.html': ['promise', 'method'],
+            'kaigi.html': ['session-progress', 'meeting-head', 'block', 'timeline-item',
+                           'card', 'questioner', 'qa'],
+            'rekishi.html': ['card', 'entry'],
+            'gyosei.html': ['criterion'],
+        }
+        def check(text, cls, page):
+            bodies = re.findall(r'(?:^|\n)\s*(?:details|article|aside)?\.' + cls + r'\s*(?:,[^{]*)?\{([^}]*)\}', text)
+            self.assertTrue(bodies, (page, cls))
+            for body in bodies:
+                self.assertNotRegex(body, r'border(-left)?:\s*\S+\s+solid', (page, cls))
+                self.assertNotRegex(body, r'border-top:\s*([2-9]|\d\d)\d*px', (page, cls))
+                self.assertNotRegex(body, r'border-radius:\s*[1-9]', (page, cls))
+                self.assertNotRegex(body, r'background:\s*(var\(--c-(card|surface-sub)\)|#fff)', (page, cls))
+        for page, classes in pages.items():
+            styles = page_styles((ROOT / page).read_text(encoding='utf-8'))
+            for cls in classes:
+                with self.subTest(page=page, item=cls):
+                    check(styles, cls, page)
+        base = (ROOT / 'site-base.css').read_text(encoding='utf-8')
+        m = re.search(r'\n\.card,\s*\n\.civic-card \{([^}]*)\}', base)
+        self.assertTrue(m)
+        self.assertNotRegex(m.group(1), r'border:\s*\S+\s+solid')
+        self.assertNotRegex(m.group(1), r'border-radius:\s*[1-9a-z]')
+        self.assertNotRegex(m.group(1), r'background:\s*var\(--c-card\)')
+        kg = page_styles((ROOT / 'kaigi.html').read_text(encoding='utf-8'))
+        self.assertRegex(kg, r'\.toggle::before \{ content:"▸"')
+
     def test_search_results_fit_the_screen(self) -> None:
         # 列幅を指定しない grid は、結果の中の長い語1つで全行が画面より広がる（375pxで横スクロールが出ていた）
         styles = page_styles((ROOT / 'kensaku.html').read_text(encoding='utf-8'))
