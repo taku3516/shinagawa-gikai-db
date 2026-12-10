@@ -126,6 +126,19 @@
 
   <footer><div class="container" data-site-footer>品川区議会DB — これは品川区が運営しているものではありません。正確な議決結果・日程・資料は必ず品川区議会公式サイトを確認してください。</div></footer>
 
+  <script>
+    // ローカルファイルへのフォーム送信でも検索語を確実に引き継ぐ。
+    if (location.protocol === "file:") {
+      const form = document.querySelector(".home-search");
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const target = new URL(form.action);
+        target.searchParams.set("q", form.elements.q.value);
+        location.assign(target.href);
+      });
+    }
+  </script>
+
   <!-- データ読み込み（script形式なので file:// のダブルクリックでも動く） -->
   <script src="data/site.js"></script>
 

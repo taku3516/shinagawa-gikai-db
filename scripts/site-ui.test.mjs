@@ -155,6 +155,28 @@ test('トップの検索欄は横断検索が読み取る q に検索語を渡�
   assert.match(form, /<button\b[^>]*type="submit"/);
 });
 
+test('ローカルで開いても記号や空白を含む検索語をそのまま渡す', () => {
+  const home = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  const query = '給食 & アレルギー+#';
+  let submit;
+  const form = {
+    action: 'file:///資料/kensaku.html',
+    elements: { q: { value: query } },
+    addEventListener(type, handler) { if (type === 'submit') submit = handler; }
+  };
+  const location = { protocol: 'file:', assign(url) { this.href = url; } };
+  const script = [...home.matchAll(/<script>([\s\S]*?)<\/script>/g)]
+    .find(([, code]) => code.includes('.home-search'));
+  assert.ok(script, 'ローカル検索の送信処理が必要');
+  runInNewContext(script[1], { URL, location, document: { querySelector: () => form } });
+  let prevented = false;
+  submit({ preventDefault() { prevented = true; } });
+  assert.ok(prevented);
+  const target = new URL(location.href);
+  assert.equal(decodeURI(target.pathname), '/資料/kensaku.html');
+  assert.equal(target.searchParams.get('q'), query);
+});
+
 test('全ページのインラインスクリプトが構文として正しい', async () => {
   // 一括の書き換えで引用符が入れ子になると、そのページの描画がまるごと止まる（年表で実際に起きた）
   const { readdirSync } = await import('node:fs');
