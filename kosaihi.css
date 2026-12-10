@@ -30,7 +30,7 @@ main > section { padding: 32px 0 52px; }
 .standards-articles .article p { margin: 0; }
 .standards-articles .article-heading { font-weight: 700; }
 .standards-articles .article-items { margin: 4px 0 0; padding-left: 1.6em; list-style: decimal; }
-.year-card { margin-bottom: 24px; scroll-margin-top: 16px; }
+.year-card { margin-bottom: 24px; border-bottom: 1px solid var(--c-rule); scroll-margin-top: 16px; }
 .year-heading { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: baseline; margin: 0 0 10px; }
 .year-heading h2 { margin: 0; }
 .year-heading small { color: var(--c-ink-soft); font-size: calc(12px * var(--fs)); }
@@ -38,10 +38,8 @@ main > section { padding: 32px 0 52px; }
   display: inline-flex; border-radius: 999px; background: var(--c-main-pale); padding: 3px 10px;
   color: var(--c-main-dark); font-size: calc(12px * var(--fs)); font-weight: 700;
 }
-.period {
-  margin-bottom: 12px; border: 1px solid var(--c-border); border-radius: 3px; background: var(--c-card);
-  padding: 14px 16px; scroll-margin-top: 16px;
-}
+/* 枠・背景・余白は site-base.css の「一覧の1件」 */
+.period { scroll-margin-top: 16px; }
 .period-head { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; }
 .period-head h3 { margin: 0; font-size: calc(16px * var(--fs)); }
 .period-total { margin: 0; font-variant-numeric: tabular-nums; }
@@ -57,7 +55,6 @@ main > section { padding: 32px 0 52px; }
 }
 @media (max-width: 720px) {
   .doc-link { flex: 1 1 145px; min-height: 44px; }
-  .period { padding: 12px; }
   .kosaihi-table td:last-child { min-width: 9em; }
   /* 文字を大きくした場合は、区分名を折り返して表を画面内に収める。
      最小幅を持たせるのは、1〜2文字ずつの折り返しを避けるため */

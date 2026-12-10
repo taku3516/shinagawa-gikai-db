@@ -278,6 +278,26 @@ h3 {
 .stat dt { color: var(--c-ink-soft); font-size: calc(13px * var(--fs)); }
 .stat dd { margin: 2px 0 0; font-size: calc(20px * var(--fs)); font-weight: 700; line-height: 1.3; }
 
+/* --------------------------------------------------------------------------
+   一覧の1件（ニュース・交際費の期間・収支報告・行政の年度など）
+
+   1件ずつ枠・背景・角丸（左や上に青い太線）で囲むと、並ぶほど重くなる。
+   上に細い罫線を引いた行にして、区切りは線、強弱は見出しの太さで伝える。
+   議員名簿・議案・歴史の一覧（rekishi.css）と同じ約束。
+   ジャンプ先（:target）は背景の面で示す。
+   -------------------------------------------------------------------------- */
+
+.news-card, .period, .report-card, .difference-card, .fy-card {
+  padding-block: 16px;
+  padding-inline: 0;
+  border: 0;
+  border-top: 1px solid var(--c-rule);
+  border-radius: 0;
+  background: transparent;
+}
+
+.news-card:target, .period:target, .report-card:target, .fy-card:target { background: var(--c-main-pale); }
+
 /* 長い一覧の続き（civic-ui.js の list() が20件を超えたら畳む） */
 .site-more { margin-top: var(--space-1); }
 .site-more > summary {

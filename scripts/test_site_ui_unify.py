@@ -147,6 +147,33 @@ class SharedPartsTests(unittest.TestCase):
                 self.assertNotRegex(styles, r'(^|\n)\s*\.(stat|overview-card)( [a-z]+)?\s*\{')
                 self.assertNotRegex(styles, r'\.(stats|stat-row|overview-grid)\s*\{[^}]*(border|background)')
 
+    def test_list_items_are_flat_ruled_rows_not_framed_panels(self) -> None:
+        # ニュース・交際費の期間・政治資金収支報告・行政の年度は、1件ずつ枠・背景・
+        # 角丸（左や上に青い太線）で囲むと、並ぶほど重くなる。上に細い罫線を引いた
+        # 行にして、見た目の定義は site-base.css の1か所に置く。
+        # 注意書き（.notice）は、サイト共通の「薄い青地に青の左線」を1種類だけ残す
+        base = (ROOT / 'site-base.css').read_text(encoding='utf-8')
+        rule = re.search(r'\.news-card, \.period, [^{]*\{([^}]*)\}', base)
+        self.assertIsNotNone(rule)
+        self.assertIn('border-top: 1px solid var(--c-rule)', rule.group(1))
+        self.assertIn('border-radius: 0', rule.group(1))
+        self.assertIn('background: transparent', rule.group(1))
+        items = {'kosaihi.css': ['period'], 'news.html': ['news-card'],
+                 'senkyo-shushi.html': ['report-card', 'difference-card'],
+                 'gyosei.html': ['fy-card', 'about', 'amount', 'col-box']}
+        for name, classes in items.items():
+            text = (ROOT / name).read_text(encoding='utf-8')
+            styles = text if name.endswith('.css') else page_styles(text)
+            for cls in classes:
+                with self.subTest(source=name, item=cls):
+                    for found in re.finditer(r'(^|\n)\s*\.' + cls + r'\s*\{([^}]*)\}', styles):
+                        body = found.group(2)
+                        self.assertNotRegex(body, r'border(-left|-top)?:\s*[1-9]\w*\s+solid')
+                        self.assertNotRegex(body, r'background:\s*var\(--c-(card|surface-sub)\)|background:\s*#fff')
+                        self.assertNotIn('border-radius', body)
+        # 行政の年度の小見出しは、左の青線で飾らない
+        self.assertNotRegex(page_styles((ROOT / 'gyosei.html').read_text(encoding='utf-8')), r'\.fy-card h3 \{[^}]*border-left')
+
     def test_search_results_fit_the_screen(self) -> None:
         # 列幅を指定しない grid は、結果の中の長い語1つで全行が画面より広がる（375pxで横スクロールが出ていた）
         styles = page_styles((ROOT / 'kensaku.html').read_text(encoding='utf-8'))
