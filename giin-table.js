@@ -112,7 +112,29 @@
     return stored === "list" ? "list" : "table";
   }
 
+  /** CSVの列。表の見出しに合わせる。ふりがなは、並べ替えの根拠なので別の列で持つ。
+   * 活動（リンク）は、CSVでは意味を持たないので含めない。 @param {string} rosterId @returns {string[]} */
+  function csvKeys(rosterId) {
+    return ["氏名", "ふりがな", "会派・政党", "当選"].concat(
+      rosterId === "current-ward" ? ["常任委員会", "特別委員会"] : ["在職期間・区分"]
+    );
+  }
+
+  /** 名簿の人物を、CSVに書き出す行にする。収録されていない項目は、空にせず「未収録」と書く
+   * （空欄だと、確認できなかったのか、該当が無いのか分からないため）。渡された順のまま出す。
+   * @param {object[]} members @param {string} rosterId @returns {Record<string, string>[]} */
+  function csvRows(members, rosterId) {
+    const keys = csvKeys(rosterId);
+    return members.map((member) => {
+      const v = rowValues(member);
+      const values = [v.name, v.kana, v.party, v.elections].concat(
+        rosterId === "current-ward" ? [v.standing, v.special] : [v.period]
+      );
+      return Object.fromEntries(keys.map((key, index) => [key, values[index] || "未収録"]));
+    });
+  }
+
   window.SHINAGAWA_MEMBER_TABLE = {
-    parseElections, sortMembers, nextSort, columnsFor, rowValues, resolveLayout
+    parseElections, sortMembers, nextSort, columnsFor, rowValues, resolveLayout, csvKeys, csvRows
   };
 })();

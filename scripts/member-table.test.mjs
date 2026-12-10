@@ -156,3 +156,37 @@ test("表示の既定は表。保存済みが「行」のときだけ行にす�
   assert.equal(table.resolveLayout("list"), "list");
   assert.equal(table.resolveLayout("でたらめ"), "table", "不明な値は既定に戻す");
 });
+
+test("CSVの列は、表の見出しに合わせ、名簿ごとに委員会か在職期間を持つ", () => {
+  assert.deepEqual([...vmTable.csvKeys("current-ward")], ["氏名", "ふりがな", "会派・政党", "当選", "常任委員会", "特別委員会"]);
+  assert.deepEqual([...vmTable.csvKeys("former-ward")], ["氏名", "ふりがな", "会派・政党", "当選", "在職期間・区分"]);
+  assert.deepEqual([...vmTable.csvKeys("current-mayor")], [...vmTable.csvKeys("former-ward")]);
+});
+
+test("CSVの行は、収録されていない項目を空ではなく「未収録」と書く", () => {
+  const member = { id: "a", name: "品川 太郎", kana: "しながわ たろう", party: "無所属", elections: "3回", standingCommittee: "総務委員会", specialCommittee: "" };
+  const [row] = plain(vmTable.csvRows([member], "current-ward"));
+  assert.deepEqual(row, { "氏名": "品川 太郎", "ふりがな": "しながわ たろう", "会派・政党": "無所属", "当選": "3回", "常任委員会": "総務委員会", "特別委員会": "未収録" });
+  const [former] = plain(vmTable.csvRows([{ id: "b", name: "元職 花子", serviceHistory: "平成15年〜平成27年" }], "former-ward"));
+  assert.equal(former["ふりがな"], "未収録");
+  assert.equal(former["会派・政党"], "未収録");
+  assert.equal(former["在職期間・区分"], "平成15年〜平成27年");
+});
+
+test("CSVの行は、渡された順（並べ替え後の表示順）のまま出す", () => {
+  const rows = plain(vmTable.csvRows([{ name: "二番" }, { name: "一番" }], "current-ward"));
+  assert.deepEqual(rows.map(row => row["氏名"]), ["二番", "一番"]);
+});
+
+test("議員名簿は、絞り込みの条件をURLへ書き戻し、いまの表示をCSVで保存できる", () => {
+  const page = readFileSync(new URL("../giin.html", import.meta.url), "utf8");
+  assert.match(page, /<script src="civic-data\.js"><\/script>/);
+  assert.match(page, /data-csv/);
+  assert.match(page, /SHINAGAWA_MEMBER_TABLE\.csvRows\(|TABLE\.csvRows\(/);
+  assert.match(page, /SHINAGAWA_CIVIC\.download\(|civic\.download\(/);
+  // 初期表示で ?q=・?party= を読む
+  assert.match(page, /params\.get\("party"\)/);
+  // 書き戻しは、失敗しても絞り込みを止めない。名簿の種類（view）は保つ
+  assert.match(page, /try \{\s*history\.replaceState\(/);
+  assert.match(page, /set\("view"/);
+});
