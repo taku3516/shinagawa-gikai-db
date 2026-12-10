@@ -33,10 +33,6 @@
        橙は本当に注意が必要なときだけに取っておく */
     .notice strong { color: var(--c-main-dark); }
     main { padding: 30px 0 56px; }
-    .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 22px; }
-    .stat { border: 1px solid var(--c-border); border-top: 3px solid var(--c-main); background: var(--c-card); padding: 14px 16px; }
-    .stat strong { display: block; color: var(--c-main); font-size: calc(26px * var(--fs)); line-height: 1.2; }
-    .stat span { color: var(--c-ink-soft); font-size: calc(12px * var(--fs)); font-weight: 700; }
     .map-layout { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(320px, 0.75fr); gap: 18px; align-items: start; }
     .panel { border: 1px solid var(--c-border); border-radius: 3px; background: var(--c-card); }
     .map-panel { overflow: hidden; }
@@ -130,7 +126,6 @@
     }
     @media (max-width: 560px) {
       .container { width: min(100% - 20px, 1180px); }
-      .stats { grid-template-columns: 1fr; }
       #chokai-map, .map-fallback { min-height: 360px; }
       .association summary { padding: 13px 12px; }
       .info-grid { grid-template-columns: 1fr; }

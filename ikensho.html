@@ -19,10 +19,6 @@
     /* 配色はサイト共通の site-theme.css（デジタル庁デザインシステム準拠）で
        一元管理している。ここで :root を再定義すると上書きしてしまうので置かない */
     main section { padding:32px 0 44px; }
-    .stats { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:18px; }
-    .stat { flex:1 1 150px; border:1px solid var(--c-border); border-top:3px solid var(--c-accent); border-radius: 3px; background:var(--c-card); padding:14px; }
-    .stat strong { display:block; color:var(--c-accent); font-size: calc(25px * var(--fs)); }
-    .stat span { color:var(--c-ink-soft); font-size: calc(12px * var(--fs)); font-weight: 700; }
     .filters { border:1px solid var(--c-border); border-radius: 3px; background:var(--c-card); padding:16px; margin-bottom:20px; }
     .filter-grid { display:grid; grid-template-columns:2fr 1fr 1fr; gap:12px; }
     input,select { width:100%; min-height:44px; border:1px solid var(--c-border); border-radius: 3px; background:#fff; padding:8px 10px; color:var(--c-ink); font:inherit; font-size: calc(16px * var(--fs)); }

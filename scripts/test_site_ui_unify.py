@@ -130,6 +130,23 @@ class SharedPartsTests(unittest.TestCase):
                 self.assertNotRegex(page_styles(html), r'\.filters\s*\{')
                 self.assertNotRegex(page_styles(html), r'details\.(era|kind)\s*\{')
 
+    def test_number_tiles_are_one_shared_ruled_row(self) -> None:
+        # 数字タイル（上に青い太線の付いた箱）は、ページごとに作ると色も大きさも
+        # ばらばらになり、大きな数字が並ぶだけで重く見える。上下の罫線で挟んだ
+        # 1つの帯にして、見た目の定義は site-base.css にだけ置く
+        base = (ROOT / 'site-base.css').read_text(encoding='utf-8')
+        self.assertRegex(base, r'\.stats, \.stat-row, \.overview-grid \{[^}]*border-block: 1px solid var\(--c-border\)')
+        self.assertRegex(base, r'\.stat, \.overview-card \{[^}]*border: 0; border-radius: 0; background: transparent')
+        self.assertNotRegex(base, r'\.(stat|overview-card)[^{]*\{[^}]*border-top: *[3-9]px')
+        pages = ['chokai-map', 'ikensho', 'kaigiroku', 'seigan', 'senkyo', 'rekishi',
+                 'shitsumon-sonogo', 'seimu', 'seijishikin']
+        for name in pages:
+            styles = page_styles((ROOT / f'{name}.html').read_text(encoding='utf-8'))
+            with self.subTest(page=name):
+                # ページ側に、枠・背景・色の定義を持たない（余白や段数の上書きだけは可）
+                self.assertNotRegex(styles, r'(^|\n)\s*\.(stat|overview-card)( [a-z]+)?\s*\{')
+                self.assertNotRegex(styles, r'\.(stats|stat-row|overview-grid)\s*\{[^}]*(border|background)')
+
     def test_search_results_fit_the_screen(self) -> None:
         # 列幅を指定しない grid は、結果の中の長い語1つで全行が画面より広がる（375pxで横スクロールが出ていた）
         styles = page_styles((ROOT / 'kensaku.html').read_text(encoding='utf-8'))
