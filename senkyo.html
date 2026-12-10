@@ -20,9 +20,8 @@
        一元管理している。ここで :root を再定義すると上書きしてしまうので置かない */
     main section { padding: 32px 0 48px; }
     .reference-panel {
-      margin-top: 32px; padding: 20px;
-      border: 1px solid var(--c-border); border-top: 4px solid var(--c-main);
-      border-radius: 3px; background: var(--c-card);
+      margin-top: 32px; padding: 16px 0;
+      border-block: 1px solid var(--c-border);
     }
     .reference-panel h2 { margin: 0 0 6px; }
     .reference-panel > p { margin: 0; color: var(--c-ink-soft); font-size: calc(13px * var(--fs)); line-height: 1.8; }
@@ -48,15 +47,14 @@
     }
     #candidate-search { width: min(100%, 240px); }
     #hit-count { color: var(--c-ink-soft); font-size: calc(13px * var(--fs)); font-weight: 700; }
-    .election-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+    .election-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; border-bottom: 1px solid var(--c-border); }
     .election-card {
       min-width: 0;
-      border: 1px solid var(--c-border); border-left: 4px solid var(--c-main);
-      border-radius: 3px; background: var(--c-card);
+      border-top: 1px solid var(--c-border);
     }
     .election-card details { padding: 0; }
     .election-card summary {
-      cursor: pointer; padding: 18px 20px; color: var(--c-main-dark);
+      cursor: pointer; padding: 14px 4px; color: var(--c-main-dark);
       font-weight: 700; line-height: 1.6;
     }
     .election-card summary:hover { background: var(--c-surface-sub); }
@@ -67,9 +65,9 @@
       background: var(--c-soft-blue); color: var(--c-main-dark); font-size: calc(12px * var(--fs));
     }
     .summary-meta { display: block; margin: 6px 0 0 20px; color: var(--c-ink-soft); font-size: calc(13px * var(--fs)); }
-    .election-body { padding: 0 20px 20px; border-top: 1px solid var(--c-border); }
+    .election-body { padding: 0 4px 16px; }
     .election-body h3 { margin: 20px 0 10px; font-size: calc(17px * var(--fs)); }
-    .table-wrap { overflow-x: auto; border: 1px solid var(--c-border); }
+    .table-wrap { overflow-x: auto; border-block: 1px solid var(--c-border); }
     table { width: 100%; min-width: 680px; border-collapse: collapse; font-size: calc(13px * var(--fs)); }
     th, td { padding: 9px 10px; border-bottom: 1px solid var(--c-border); text-align: left; }
     th { background: var(--c-soft-blue); white-space: nowrap; }
@@ -83,8 +81,6 @@
     .pill-plain { border-style: dashed; color: var(--c-ink-soft); }
     /* 推薦・支援・年齢の列が出る選挙は、列が9本になるので最低幅を広げる */
     .table--wide { min-width: 880px; }
-    /* 沿革カード。選挙ではないので左罫を青にしない */
-    .history-card { border-left-color: var(--c-border-strong); }
     .history-list { margin: 16px 0 0; padding: 0; list-style: none; }
     .history-list li {
       display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 4px 16px;
@@ -109,10 +105,10 @@
       .controls label { width: 100%; margin-bottom: -8px; }
       /* iOSで入力・選択時に画面が自動で拡大しないよう16pxにする */
       select, #candidate-search { width: 100%; font-size: calc(16px * var(--fs)); }
-      .reference-panel { padding: 16px; }
+      .reference-panel { padding: 14px 0; }
       .reference-list a { align-items: flex-start; flex-direction: column; }
       .summary-meta { margin-left: 0; }
-      .election-card summary, .election-body { padding-left: 14px; padding-right: 14px; }
+      .election-card summary, .election-body { padding-left: 2px; padding-right: 2px; }
       /* 表の横スクロール量を減らす */
       table { min-width: 560px; font-size: calc(12px * var(--fs)); }
       .table--wide { min-width: 760px; }
