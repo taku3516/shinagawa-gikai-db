@@ -228,6 +228,7 @@
           <label for="party-select">会派・政党</label>
           <select id="party-select"><option value="">すべて</option></select>
           <span id="hit-count" role="status"></span>
+          <button type="button" data-csv>この表示をCSVで保存</button>
         </div>
         <!-- 名簿の区分を切り替える -->
         <div class="seg layout-switch" role="group" aria-label="一覧の表示方式" style="--seg-columns: 2">
@@ -251,6 +252,7 @@
   <script src="data/speaker-members.js"></script>
   <script src="data/politicians.js"></script>
   <script src="giin-table.js"></script>
+  <script src="civic-data.js"></script>
 
   <script>
     "use strict";
@@ -622,6 +624,8 @@
       const sel = document.getElementById("party-select");
       sel.innerHTML = `<option value="">すべての会派・政党</option>` +
         parties.map((p) => `<option value="${esc(p)}">${esc(p)}</option>`).join("");
+      // ?party= で来たときは、その会派を選んだ状態で始める（名簿に無い会派は無視する）
+      if (parties.includes(params.get("party"))) sel.value = params.get("party");
 
       // 表示方式（表／行）は端末に覚える。保存できない環境（プライベートモードなど）でも動くようにする
       let layout = TABLE.resolveLayout(readStoredLayout());
@@ -629,10 +633,17 @@
       const byId = new Map(members.map((m) => [m.id, m]));
       const root = document.getElementById("member-root");
 
+      // いま画面に出している並び（並べ替え後）。CSVはこの順のまま保存する
+      let shownList = [];
+      // 条件を変えたときだけURLへ書き戻す。開いただけでは、何も指定していないURLに条件を足さない
+      let changed = false;
+
       function render(focusSortKey) {
         const filtered = applyFilter(members);
         const isTable = layout === "table";
         const list = isTable ? TABLE.sortMembers(filtered, sort.key, sort.dir) : filtered;
+        shownList = list;
+        if (changed) writeFilterToUrl();
         root.classList.toggle("is-table", isTable);
         root.innerHTML = !list.length
           ? `<div class="empty-state" role="status">
@@ -655,8 +666,29 @@
         }
       }
 
-      document.getElementById("search-box").addEventListener("input", () => render());
-      sel.addEventListener("change", () => render());
+      // 検索語と会派をURLに残す（名簿の種類 view は保つ）。書き戻せない環境（file:// の一部のブラウザ）では、
+      // URLに残らないだけにして、絞り込みは止めない
+      function writeFilterToUrl() {
+        const next = new URLSearchParams();
+        if (rosterId !== "current-ward") next.set("view", rosterId);
+        const q = document.getElementById("search-box").value.trim();
+        if (q) next.set("q", q);
+        if (sel.value) next.set("party", sel.value);
+        try {
+          history.replaceState(null, "", window.location.pathname + (next.size ? "?" + next : "") + window.location.hash);
+        } catch (error) { /* URLに残せないだけ */ }
+      }
+
+      document.getElementById("search-box").addEventListener("input", () => { changed = true; render(); });
+      sel.addEventListener("change", () => { changed = true; render(); });
+
+      // いま画面に出ている並びを、そのままCSVで保存する
+      document.querySelector("[data-csv]").addEventListener("click", () => {
+        const civic = window.SHINAGAWA_CIVIC;
+        const rows = TABLE.csvRows(shownList, rosterId);
+        civic.download(`shinagawa-giin-${rosterId}.csv`, civic.csv(rows, TABLE.csvKeys(rosterId)), "text/csv;charset=utf-8");
+        document.getElementById("hit-count").textContent = `${rows.length}名のCSV保存を開始しました。`;
+      });
 
       for (const button of document.querySelectorAll("[data-layout]")) {
         button.addEventListener("click", () => {
