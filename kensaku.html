@@ -370,6 +370,8 @@
   <script src="data/civic-sources.js"></script>
   <script src="kensaku-bills.js"></script>
   <script src="data/council-sessions.js"></script>
+  <script src="data/bill-search.js"></script>
+  <script src="data/jigyo-search.js"></script>
 
   <script>
     "use strict";
@@ -539,18 +541,23 @@
       }
 
       for (const bill of yearData.bills || []) {
-        // 付託先の委員会名で議案を引けるように、見出し行と検索の対象に加える
-        const committees = window.SHINAGAWA_BILL_SEARCH.committees(window.SHINAGAWA_CIVIC_SOURCES.billDetails[window.SHINAGAWA_CIVIC.billId(bill)]);
+        // 付託先の委員会名と、審査した会議の日付、直ちに採決したことでも議案を引けるように、見出し行と検索の対象に加える
+        const billKey = window.SHINAGAWA_CIVIC.billId(bill);
+        const committees = window.SHINAGAWA_BILL_SEARCH.committees(window.SHINAGAWA_CIVIC_SOURCES.billDetails[billKey]);
+        const review = window.SHINAGAWA_BILL_SEARCH.reviews(window.SHINAGAWA_BILL_SEARCH_INDEX, billKey);
+        const reviewMeta = review.dates.length
+          ? "委員会の審査 " + review.dates.slice(0, 3).join("・") + (review.dates.length > 3 ? `ほか${review.dates.length - 3}日` : "")
+          : "";
         addItem({
-          id: `bill-${window.SHINAGAWA_CIVIC.billId(bill)}`,
+          id: `bill-${billKey}`,
           category: "council",
           type: "議案",
           year,
           title: bill.title,
-          meta: [yearData.label, meetingNames[bill.meetingId], bill.proposer, committees.length ? "付託先 " + committees.join("・") : ""].filter(Boolean).join("／"),
+          meta: [yearData.label, meetingNames[bill.meetingId], bill.proposer, committees.length ? "付託先 " + committees.join("・") : "", reviewMeta, review.immediate ? "本会議で直ちに採決" : ""].filter(Boolean).join("／"),
           body: bill.summary || "",
           result: bill.result || "",
-          primary: [bill.number, bill.proposer, meetingNames[bill.meetingId], ...committees],
+          primary: [bill.number, bill.proposer, meetingNames[bill.meetingId], ...committees, ...review.committees, ...review.dates, review.immediate ? "直ちに採決" : ""],
           tags: bill.tags || [],
           links: [{ type: "internal", label: "議案の詳細・経過", url: window.SHINAGAWA_CIVIC.billUrl(bill) },
             { type: "internal", label: "会議録の議案一覧", url: `kaigiroku.html#bills-${bill.meetingId}` }].concat(bill.links || [])
@@ -764,6 +771,16 @@
         || Boolean(filterValue("type") || filterValue("tag") || filterValue("year"));
     }
 
+    // 事業を質疑した議員ID → 氏名。名簿の氏名には現在の役職（「（副議長）」）が付くので落とす（事業ページと同じ）
+    let jigyoMemberNames = null;
+    function jigyoRelation() {
+      if (!jigyoMemberNames) {
+        jigyoMemberNames = new Map([...((db.membersData && db.membersData.members) || []), ...((db.formerMembersData && db.formerMembersData.members) || [])]
+          .map((member) => [member.id, String(member.name).replace(/[（(][^）)]*[）)]\s*$/, "").replace(/\s+/g, " ").trim()]));
+      }
+      return { index: window.SHINAGAWA_JIGYO_SEARCH_INDEX, memberNames: jigyoMemberNames };
+    }
+
     function requestJimujigyo() {
       if (jimujigyoState !== "idle" || !needsJimujigyo()) return Promise.resolve();
       jimujigyoState = "loading";
@@ -771,7 +788,7 @@
       return Promise.all(sheetYears.map((key) => loadScript(`data/jimujigyo-${key}.js`))).then(() => {
         for (const key of sheetYears) {
           const name = `SHINAGAWA_JIMUJIGYO_${key.toUpperCase()}`;
-          for (const item of window.SHINAGAWA_JIMUJIGYO_SEARCH.items(window[name])) addItem(item);
+          for (const item of window.SHINAGAWA_JIMUJIGYO_SEARCH.items(window[name], jigyoRelation())) addItem(item);
           delete window[name];
         }
         jimujigyoState = "loaded";
@@ -836,7 +853,9 @@
           { type: "official", label: session.source.label, url: session.source.url }] });
     }
     for (const item of window.SHINAGAWA_CIVIC_SOURCES.projects) {
+      const rel = window.SHINAGAWA_JIMUJIGYO_SEARCH.related(window.SHINAGAWA_JIGYO_SEARCH_INDEX, item.name, jigyoRelation().memberNames);
       addItem({ category: "services", type: "事業", title: item.name, body: item.purpose,
+        meta: window.SHINAGAWA_JIMUJIGYO_SEARCH.relatedMeta(rel), primary: rel.members,
         links: [{ type: "internal", label: "事業ごとの記録", url: `jigyo.html?id=${encodeURIComponent(item.id)}` }] });
     }
 

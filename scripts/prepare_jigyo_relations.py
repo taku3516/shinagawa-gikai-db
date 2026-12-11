@@ -43,6 +43,7 @@ from scripts.prepare_petitions import load_committee_sessions, read_json_value  
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 OUT_PATH = DATA / "jigyo-relations.js"
+SEARCH_PATH = DATA / "jigyo-search.js"
 
 # 評価シートを収録している評価年度（data/jimujigyo-<キー>.js）
 SHEET_KEYS = ("r05", "r06", "r07")
@@ -316,6 +317,37 @@ def render(relations: dict[str, dict], generated_at: str) -> str:
     )
 
 
+def build_search_index(names: dict[str, dict]) -> dict[str, dict]:
+    """横断検索用の小さい索引。事業ごとに、質疑の件数・質疑した議員のID・関連請願の件数だけを持つ。
+
+    発言ごとの会議ID・発言番号は検索に使わないので載せない（関連データ本体は検索ページには重い）。
+    議員IDは氏名に直す表が検索ページにあるので、IDのまま持つ。
+    """
+    index: dict[str, dict] = {}
+    for key, entry in sorted(names.items()):
+        hits = entry.get("q") or []
+        members = sorted({hit[5] for hit in hits if hit[5]})
+        index[key] = {"n": len(hits), "m": members, "p": len(entry.get("p") or [])}
+    return index
+
+
+def render_search(index: dict[str, dict], generated_at: str) -> str:
+    body = json.dumps({"generatedAt": generated_at, "names": index}, ensure_ascii=False, separators=(",", ":"))
+    return (
+        "// 品川区議会DB データファイル（横断検索用: 事業名 → 質疑の件数・質疑した議員ID・関連請願の件数）\n"
+        "// scripts/prepare_jigyo_relations.py が data/jigyo-relations.js と同時に生成。手で編集しない。\n"
+        "// キーは事業名を正規化した形。n は質疑・議題の件数、m は質疑した議員ID、p は関連請願・陳情の件数。\n"
+        f"window.SHINAGAWA_JIGYO_SEARCH_INDEX = {body};\n"
+    )
+
+
+def read_generated_search() -> dict:
+    value = read_json_value(SEARCH_PATH.read_text(encoding="utf-8"), "window.SHINAGAWA_JIGYO_SEARCH_INDEX =")
+    if value is None:
+        raise SystemExit(f"{SEARCH_PATH.name} から検索用の索引を読み取れませんでした")
+    return value
+
+
 def read_generated() -> dict:
     value = read_json_value(OUT_PATH.read_text(encoding="utf-8"), "window.SHINAGAWA_JIGYO_RELATIONS =")
     if value is None:
@@ -344,14 +376,24 @@ def main() -> int:
         if current.get("names") == relations:
             generated_at = current.get("generatedAt", generated_at)
     content = render(relations, generated_at)
+    index = build_search_index(relations)
+    search_at = generated_at
+    if SEARCH_PATH.exists():
+        current_index = read_generated_search()
+        if current_index.get("names") == index:
+            search_at = current_index.get("generatedAt", search_at)
+    search_content = render_search(index, search_at)
     if args.check:
-        if not OUT_PATH.exists() or OUT_PATH.read_text(encoding="utf-8") != content:
-            print("data/jigyo-relations.js が元データと食い違っています。再生成してください", file=sys.stderr)
+        stale = [path.name for path, text in ((OUT_PATH, content), (SEARCH_PATH, search_content))
+                 if not path.exists() or path.read_text(encoding="utf-8") != text]
+        if stale:
+            print(f"data/{', data/'.join(stale)} が元データと食い違っています。再生成してください", file=sys.stderr)
             return 1
-        print("data/jigyo-relations.js は元データと一致しています")
+        print("data/jigyo-relations.js と data/jigyo-search.js は元データと一致しています")
         return 0
     OUT_PATH.write_text(content, encoding="utf-8")
-    print(f"{OUT_PATH.relative_to(ROOT)} を書き込みました")
+    SEARCH_PATH.write_text(search_content, encoding="utf-8")
+    print(f"{OUT_PATH.relative_to(ROOT)} と {SEARCH_PATH.relative_to(ROOT)} を書き込みました")
     return 0
 
 

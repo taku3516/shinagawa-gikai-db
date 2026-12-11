@@ -241,3 +241,35 @@ class StraddlingDayTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class SearchIndexTest(unittest.TestCase):
+    """横断検索で、事業を質疑した議員や件数から引くための小さい索引（data/jigyo-search.js）。"""
+
+    def test_事業ごとに質疑の件数と質疑した議員と請願の件数を持つ(self) -> None:
+        names = {"事業a": {"q": [["c", "s1", 1, "2024-03-11", "西村委員", "naoko_nishimura", "予算特別委員会"],
+                                 ["c", "s1", 2, "2024-03-11", "西村委員", "naoko_nishimura", "予算特別委員会"],
+                                 ["p", "s2", 3, "2024-06-01", "吉田議員", "yumiko_yoshida", "本会議"],
+                                 ["t", "s3", 0, "2024-07-01", "", None, "厚生委員会"]],
+                          "p": [{"id": "p1"}, {"id": "p2"}]}}
+        index = rel.build_search_index(names)
+        self.assertEqual(index, {"事業a": {"n": 4, "m": ["naoko_nishimura", "yumiko_yoshida"], "p": 2}})
+
+    def test_議員IDの無い発言は件数にだけ数え請願だけの事業も残す(self) -> None:
+        names = {"事業b": {"q": [["c", "s1", 1, "2024-03-11", "ひがし委員", None, "決算特別委員会"]]},
+                 "事業c": {"p": [{"id": "p1"}]}}
+        index = rel.build_search_index(names)
+        self.assertEqual(index["事業b"], {"n": 1, "m": [], "p": 0})
+        self.assertEqual(index["事業c"], {"n": 0, "m": [], "p": 1})
+
+
+class GeneratedSearchIndexTest(unittest.TestCase):
+    """生成済みの data/jigyo-search.js が、data/jigyo-relations.js と食い違っていない。"""
+
+    def test_関連データから作り直した索引と一致する(self) -> None:
+        expected = rel.build_search_index(rel.read_generated()["names"])
+        actual = rel.read_generated_search()
+        self.assertEqual(actual["names"], expected)
+
+    def test_索引は元の関連データより十分小さい(self) -> None:
+        self.assertLess(rel.SEARCH_PATH.stat().st_size, rel.OUT_PATH.stat().st_size // 3)
