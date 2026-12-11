@@ -102,6 +102,21 @@ class RunHostTest(unittest.TestCase):
 
 
 class RobotsTest(unittest.TestCase):
+    def test_Crawl_Delayがあれば間隔を引き上げる(self) -> None:
+        rules = links.parse_robots("User-agent: *\nCrawl-delay: 10\n")
+        self.assertEqual(links.effective_delay(rules, 2.0), 11.0)
+        self.assertEqual(links.effective_delay(None, 2.0), 2.0)
+        self.assertEqual(links.effective_delay(links.parse_robots("User-agent: *\n"), 2.0), 2.0)
+
+    def test_中断で欠けた行を取り除いて再開できる(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "r.jsonl"
+            path.write_text('{"url": "https://a.example/1", "status": "ok"}\n{"url": "https://a.exa', encoding="utf-8")
+            rows = links.read_results(path)
+            self.assertEqual(list(rows), ["https://a.example/1"])
+            self.assertEqual(path.read_text(encoding="utf-8").count("\n"), 1)
+            self.assertTrue(path.read_text(encoding="utf-8").endswith("\n"))
+
     def test_robotsで禁止されたパスは確認しない(self) -> None:
         rules = links.parse_robots("User-agent: *\nDisallow: /private/\n")
         self.assertFalse(links.robots_allows(rules, "https://a.example/private/x"))

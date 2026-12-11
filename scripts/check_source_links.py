@@ -165,22 +165,52 @@ def robots_allows(rules: Optional[urllib.robotparser.RobotFileParser], url: str)
     return True if rules is None else rules.can_fetch(USER_AGENT, url)
 
 
-def load_robots(host: str, scheme: str = "https") -> Optional[urllib.robotparser.RobotFileParser]:
-    try:
-        request = urllib.request.Request(f"{scheme}://{host}/robots.txt", headers={"User-Agent": USER_AGENT})
-        with urllib.request.urlopen(request, timeout=25) as response:
-            return parse_robots(response.read().decode("utf-8", "replace"))
-    except Exception:
-        return None
+def load_robots(host: str, scheme: str = "https") -> tuple[Optional[urllib.robotparser.RobotFileParser], bool]:
+    """robots.txt を読む。戻り値は（規則, 読めたか）。
+
+    404・410 は「robots.txt が無い＝制限なし」なので（None, True）。
+    タイムアウトや403・503など、有無が確かめられないときは1回やり直し、それでも駄目なら（None, False）を返す。
+    """
+    for attempt in range(2):
+        try:
+            request = urllib.request.Request(f"{scheme}://{host}/robots.txt", headers={"User-Agent": USER_AGENT})
+            with urllib.request.urlopen(request, timeout=25) as response:
+                return parse_robots(response.read().decode("utf-8", "replace")), True
+        except urllib.error.HTTPError as error:
+            if error.code in (404, 410):
+                return None, True
+        except Exception:
+            pass
+        if attempt == 0:
+            time.sleep(5)
+    return None, False
+
+
+def effective_delay(rules: Optional[urllib.robotparser.RobotFileParser], base: float) -> float:
+    """発信元が Crawl-Delay を指定していれば、それに1秒足した間隔まで引き上げる。"""
+    crawl = rules.crawl_delay(USER_AGENT) if rules is not None else None
+    return max(base, float(crawl) + 1) if crawl else base
 
 
 def read_results(path: Path) -> dict[str, dict]:
+    """結果ファイルを読む。中断で欠けた行は取り除き、残りの結果から再開できるようにする。"""
     rows: dict[str, dict] = {}
-    if path.exists():
-        for line in path.read_text(encoding="utf-8").splitlines():
-            if line.strip():
-                row = json.loads(line)
-                rows[row["url"]] = row
+    if not path.exists():
+        return rows
+    good: list[str] = []
+    broken = 0
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if not line.strip():
+            continue
+        try:
+            row = json.loads(line)
+            rows[row["url"]] = row
+            good.append(line)
+        except (json.JSONDecodeError, KeyError):
+            broken += 1
+    if broken:
+        print(f"結果ファイルの壊れた行 {broken}件を取り除きました（その分は再度確認します）", file=sys.stderr, flush=True)
+        path.write_text("".join(line + "\n" for line in good), encoding="utf-8")
     return rows
 
 
@@ -234,7 +264,16 @@ def main() -> int:
 
     def work(host: str) -> None:
         urls = by_host[host][: args.limit or None]
-        rules = load_robots(host)
+        rules, readable = load_robots(host)
+        if not readable:
+            # robots.txt の有無を確かめられない発信元は、禁止の規則があるかもしれないので取りに行かない
+            for url in urls:
+                if url not in done:
+                    write({"url": url, "status": "error", "httpStatus": None, "finalUrl": None, "attempts": 0,
+                           "detail": "robots.txtを読めなかったので確認しなかった"})
+            return
+        delay = effective_delay(rules, args.delay)
+        time.sleep(delay)  # robots.txt の取得直後にも間隔をあける
         allowed = []
         for url in urls:
             if robots_allows(rules, url):
@@ -242,7 +281,7 @@ def main() -> int:
             elif url not in done:
                 write({"url": url, "status": "robots", "httpStatus": None, "finalUrl": None, "attempts": 0,
                        "detail": "robots.txtが禁じているので確認しない"})
-        for row in run_host(allowed, fetch_real, time.sleep, args.delay, done):
+        for row in run_host(allowed, fetch_real, time.sleep, delay, done):
             write(row)
 
     with ThreadPoolExecutor(max_workers=args.workers) as pool:
