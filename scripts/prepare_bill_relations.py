@@ -43,6 +43,7 @@ from scripts.prepare_petitions import load_committee_sessions, read_json_value  
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 OUT_PATH = DATA / "bill-relations.js"
+SEARCH_PATH = DATA / "bill-search.js"
 
 BASIS_TOPIC_NUMBER = "委員会の議題名に議案番号あり"
 BASIS_SAME_TOPIC = "同じ議題で審査"
@@ -1110,6 +1111,42 @@ def render(relations: dict[str, dict], generated_at: str, immediate: Optional[di
     )
 
 
+def build_search_index(relations: dict[str, dict], immediate: dict[str, dict]) -> dict:
+    """横断検索用の小さい索引。議案ごとに、審査した委員会と日付だけを持つ。
+
+    会議録の発言番号や議題名の断片は検索に使わないので載せない（関連データ本体は1.4MBあり、検索ページには重い）。
+    委員会名は表にまとめ、議案側は表の番号と日付で持つ。
+    """
+    rows: dict[str, set[tuple[str, str]]] = {}
+    for key, entry in relations.items():
+        for row in entry.get("committees", []):
+            if row.get("committee") and row.get("dateIso"):
+                rows.setdefault(key, set()).add((row["committee"], row["dateIso"]))
+    names = sorted({name for pairs in rows.values() for name, _ in pairs})
+    number = {name: i for i, name in enumerate(names)}
+    bills = {key: [[number[name], date_iso] for name, date_iso in sorted(pairs, key=lambda p: (p[1], p[0]))]
+             for key, pairs in sorted(rows.items())}
+    return {"committees": names, "bills": bills, "immediate": sorted(immediate)}
+
+
+def render_search(index: dict, generated_at: str) -> str:
+    body = json.dumps({"generatedAt": generated_at, **index}, ensure_ascii=False, separators=(",", ":"))
+    return (
+        "// 品川区議会DB データファイル（横断検索用: 議案ID → 審査した委員会と日付）\n"
+        "// scripts/prepare_bill_relations.py が data/bill-relations.js と同時に生成。手で編集しない。\n"
+        "// bills は [委員会名の表の番号, 審査の日付]。immediate は委員会に付託せず本会議で直ちに採決した議案。\n"
+        f"window.SHINAGAWA_BILL_SEARCH_INDEX = {body};\n"
+    )
+
+
+def read_generated_search() -> dict:
+    """生成済みの data/bill-search.js を読む。"""
+    value = read_json_value(SEARCH_PATH.read_text(encoding="utf-8"), "window.SHINAGAWA_BILL_SEARCH_INDEX =")
+    if value is None:
+        raise SystemExit(f"{SEARCH_PATH.name} から検索用の索引を読み取れませんでした")
+    return value
+
+
 def read_generated() -> dict:
     """生成済みの data/bill-relations.js を読む。"""
     value = read_json_value(OUT_PATH.read_text(encoding="utf-8"), "window.SHINAGAWA_BILL_RELATIONS =")
@@ -1140,14 +1177,24 @@ def main() -> int:
                 and current.get("immediate") == dict(sorted(immediate.items()))):
             generated_at = current.get("generatedAt", generated_at)
     content = render(relations, generated_at, immediate)
+    index = build_search_index(relations, immediate)
+    search_at = generated_at
+    if SEARCH_PATH.exists():
+        current_index = read_generated_search()
+        if {k: current_index.get(k) for k in index} == index:
+            search_at = current_index.get("generatedAt", search_at)
+    search_content = render_search(index, search_at)
     if args.check:
-        if not OUT_PATH.exists() or OUT_PATH.read_text(encoding="utf-8") != content:
-            print("data/bill-relations.js が元データと食い違っています。再生成してください", file=sys.stderr)
+        stale = [path.name for path, text in ((OUT_PATH, content), (SEARCH_PATH, search_content))
+                 if not path.exists() or path.read_text(encoding="utf-8") != text]
+        if stale:
+            print(f"data/{', data/'.join(stale)} が元データと食い違っています。再生成してください", file=sys.stderr)
             return 1
-        print("data/bill-relations.js は元データと一致しています")
+        print("data/bill-relations.js と data/bill-search.js は元データと一致しています")
         return 0
     OUT_PATH.write_text(content, encoding="utf-8")
-    print(f"{OUT_PATH.relative_to(ROOT)} を書き込みました")
+    SEARCH_PATH.write_text(search_content, encoding="utf-8")
+    print(f"{OUT_PATH.relative_to(ROOT)} と {SEARCH_PATH.relative_to(ROOT)} を書き込みました")
     return 0
 
 

@@ -1307,3 +1307,44 @@ class MinutesNumberTableTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class SearchIndexTest(unittest.TestCase):
+    """横断検索で、議案を審査した委員会と日付から引くための小さい索引（data/bill-search.js）。"""
+
+    def test_議案ごとに審査した委員会と日付を重複なく日付順で持つ(self) -> None:
+        rels = {"r08-1t:第10号議案": {"committees": [
+            {"committee": "総務委員会", "dateIso": "2026-02-24", "topicId": "topic-01", "sessionId": "a"},
+            {"committee": "総務委員会", "dateIso": "2026-02-24", "topicId": "topic-02", "sessionId": "a"},
+            {"committee": "区民委員会", "dateIso": "2026-02-20", "topicId": "topic-01", "sessionId": "b"}]}}
+        index = relations.build_search_index(rels, {})
+        names = index["committees"]
+        rows = [[names[i], d] for i, d in index["bills"]["r08-1t:第10号議案"]]
+        self.assertEqual(rows, [["区民委員会", "2026-02-20"], ["総務委員会", "2026-02-24"]])
+
+    def test_直ちに採決した議案は議案IDだけを並べる(self) -> None:
+        index = relations.build_search_index({}, {"h13-1r:第60号議案": {"date": "2001年5月25日"}, "h13-1r:第59号議案": {}})
+        self.assertEqual(index["immediate"], ["h13-1r:第59号議案", "h13-1r:第60号議案"])
+        self.assertEqual(index["bills"], {})
+
+    def test_委員会名は表にまとめて番号で参照する(self) -> None:
+        rels = {f"k{i}": {"committees": [{"committee": "厚生委員会", "dateIso": "2020-01-01"}]} for i in range(3)}
+        index = relations.build_search_index(rels, {})
+        self.assertEqual(index["committees"], ["厚生委員会"])
+
+    def test_日付の無い審査は索引に入れない(self) -> None:
+        rels = {"k": {"committees": [{"committee": "厚生委員会", "dateIso": ""}]}}
+        self.assertEqual(relations.build_search_index(rels, {})["bills"], {})
+
+
+class GeneratedSearchIndexTest(unittest.TestCase):
+    """生成済みの data/bill-search.js が、data/bill-relations.js と食い違っていない。"""
+
+    def test_関連データから作り直した索引と一致する(self) -> None:
+        data = relations.read_generated()
+        expected = relations.build_search_index(data["bills"], data["immediate"])
+        actual = relations.read_generated_search()
+        self.assertEqual({k: actual[k] for k in expected}, expected)
+
+    def test_索引は元の関連データより十分小さい(self) -> None:
+        self.assertLess(relations.SEARCH_PATH.stat().st_size, relations.OUT_PATH.stat().st_size // 5)

@@ -28,5 +28,30 @@
     return names;
   }
 
-  window.SHINAGAWA_BILL_SEARCH = { committees };
+  /**
+   * 議案を審査した委員会と会議の日付を、検索用の索引（data/bill-search.js）から取り出す。
+   * @param {{committees?: string[], bills?: Object<string, Array<[number, string]>>, immediate?: string[]} | undefined} index 検索用の索引
+   * @param {string} billKey 議案ID（例: "r08-1t:第10号議案"）
+   * @returns {{committees: string[], dates: string[], immediate: boolean}} 委員会名・日付（「2026年2月24日」の形）・直ちに採決したか
+   */
+  function reviews(index, billKey) {
+    const result = { committees: [], dates: [], immediate: false };
+    try {
+      for (const [number, iso] of index?.bills?.[billKey] || []) {
+        const name = index.committees?.[number];
+        if (name && !result.committees.includes(name)) result.committees.push(name);
+        const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso));
+        const text = match ? `${match[1]}年${Number(match[2])}月${Number(match[3])}日` : "";
+        if (text && !result.dates.includes(text)) result.dates.push(text);
+      }
+      result.immediate = (index?.immediate || []).includes(billKey);
+    } catch (error) {
+      // 索引が壊れていても検索は止めず、この議案だけ何も足さない
+      console.error("審査の索引の読み取りに失敗しました", error);
+      return { committees: [], dates: [], immediate: false };
+    }
+    return result;
+  }
+
+  window.SHINAGAWA_BILL_SEARCH = { committees, reviews };
 })();
