@@ -1,7 +1,154 @@
 // 自動生成ファイル。scripts/collect_news.py で更新する。
 window.SHINAGAWA_NEWS = {
-  "generatedAt": "2026-12-10T14:40:26.853733Z",
+  "generatedAt": "2026-12-11T07:42:49.722783Z",
   "items": [
+    {
+      "id": "dce69572c2d918cd6967",
+      "title": "12月おしゃべりテラスNene",
+      "summary": "品川区立総合区民会館（きゅりあん）4階 第1グループ活動室 住所：東京都品川区東大井5-18-1 品川区に在住・在勤・在学の、主に15歳から29歳までの方",
+      "source": "品川区 新着情報",
+      "sourceId": "shinagawa-city-new",
+      "sourceType": "rss",
+      "url": "https://www.city.shinagawa.tokyo.jp/kodomo/seishonen/1009456/1012598/1012600.html",
+      "publishedAt": "2026-12-11T07:00:05Z",
+      "dateKind": "published",
+      "collectedAt": "2026-12-07T13:56:13.472081Z",
+      "tags": [
+        "その他"
+      ],
+      "locations": [
+        "東大井",
+        "大井",
+        "きゅりあん"
+      ],
+      "relevanceScore": 18,
+      "sourcePriority": 100
+    },
+    {
+      "id": "eeb63fd489da55cf6e77",
+      "title": "【楽待】東京都品川区 1棟商業ビル | 収益物件数No.1不動産投資サイト",
+      "summary": "",
+      "source": "Googleニュース（品川区）",
+      "sourceId": "google-shinagawa",
+      "sourceType": "rss",
+      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQNFlGUDJuNzJsa2Y5OUhGSkU3UmFsTXJNY3pOOWtPRF95c3hDakdGRVFnYWpjaVlibTFING1ZYVBZME84Ym9BTE5HZmV4X3V6M2UzTEg4T0lpMWJxLXhxTkFzQmd4UHp6amhPOTY2Q3VBMl9IakVVVFFNRWFMR1FsaWpR?oc=5",
+      "publishedAt": "2026-12-11T06:25:36Z",
+      "dateKind": "published",
+      "collectedAt": "2026-12-11T07:42:42.044162Z",
+      "tags": [
+        "経済"
+      ],
+      "locations": [],
+      "relevanceScore": 8,
+      "sourcePriority": 10,
+      "viaAggregator": "Googleニュース",
+      "outlet": "rakumachi.jp",
+      "outletUrl": "https://www.rakumachi.jp"
+    },
+    {
+      "id": "8e3365bb80cbae43357e",
+      "title": "品川区、子育て世帯に家賃補助へ 森沢恭子区長「来年度踏み込みたい」",
+      "summary": "",
+      "source": "Googleニュース（議会・区政・区長）",
+      "sourceId": "google-kusei",
+      "sourceType": "rss",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE96eU1QTXpINzhnV2xSb3pNenZxS1NOaEhnOXhlUXVUcTVEVF9wSDlhclAtdGlPenBNR1FKYmlSUGpCSUJuVks0eXc5V3B4OV95ZGVEVEdrNjJGaGdsT1V4bW9BNWphNlZzRFFGdQ?oc=5",
+      "publishedAt": "2026-12-11T02:00:00Z",
+      "dateKind": "published",
+      "collectedAt": "2026-12-11T07:42:42.044162Z",
+      "tags": [
+        "行政",
+        "子育て教育"
+      ],
+      "locations": [],
+      "relevanceScore": 8,
+      "sourcePriority": 10,
+      "viaAggregator": "Googleニュース",
+      "outlet": "日本経済新聞",
+      "outletUrl": "https://www.nikkei.com"
+    },
+    {
+      "id": "56d5de5ffbb68a4ffcdb",
+      "title": "「共働き子育てしやすい街」1位は神戸市と品川区 ピンチを救う支援が評価",
+      "summary": "",
+      "source": "Googleニュース（品川区）",
+      "sourceId": "google-shinagawa",
+      "sourceType": "rss",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5uajlsak81Q25BRnpWdFo1LWNBdVBCMTRiVTV3NTRjU0RxQlB1Rjh3R3BsaTl4TzJrTGxjRk1VOW0yLUhDYnozdzFTYzg4S3p3clZxNVpOamNkRWVsLXJNOG5rbkNVdjZldXZuZQ?oc=5",
+      "publishedAt": "2026-12-11T02:00:00Z",
+      "dateKind": "published",
+      "collectedAt": "2026-12-11T07:42:42.044162Z",
+      "tags": [
+        "子育て教育",
+        "福祉"
+      ],
+      "locations": [],
+      "relevanceScore": 8,
+      "sourcePriority": 10,
+      "viaAggregator": "Googleニュース",
+      "outlet": "日本経済新聞",
+      "outletUrl": "https://woman.nikkei.com"
+    },
+    {
+      "id": "13b90b157dbab6c69d9c",
+      "title": "12月10日開催の委員会の結果を掲載。",
+      "summary": "12月10日開催の委員会の結果を掲載。 は 品川区議会 で公開された投稿です。",
+      "source": "品川区議会",
+      "sourceId": "shinagawa-council",
+      "sourceType": "rss",
+      "url": "https://gikai.city.shinagawa.tokyo.jp/info/21108.html",
+      "publishedAt": "2026-12-11T01:50:29Z",
+      "dateKind": "published",
+      "collectedAt": "2026-12-09T05:58:03.456455Z",
+      "tags": [
+        "選挙政治",
+        "地域イベント"
+      ],
+      "locations": [
+        "品川区議会"
+      ],
+      "relevanceScore": 14,
+      "sourcePriority": 100
+    },
+    {
+      "id": "335659aaa60dd55c2ca9",
+      "title": "品川区 賃貸中 RC造",
+      "summary": "",
+      "source": "Googleニュース（品川区）",
+      "sourceId": "google-shinagawa",
+      "sourceType": "rss",
+      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNWVhNbERSMlpOUUV3NmtZaHRRUUlhaVNqUzhoY2pUcG5qLTlJWTNvVmFIRy1EY3B2bFJ5Q1J0UktDcm05Z21aRFQ1UC1mQ2F0ejAyZ0hpTWhnd3pnREtUeUNlb1M1NHBlMWpaWUVrVWtEem1PLUVmSS1ibEl2ZGhVbmVB?oc=5",
+      "publishedAt": "2026-12-11T00:41:29Z",
+      "dateKind": "published",
+      "collectedAt": "2026-12-11T07:42:42.044162Z",
+      "tags": [
+        "その他"
+      ],
+      "locations": [],
+      "relevanceScore": 8,
+      "sourcePriority": 10,
+      "viaAggregator": "Googleニュース",
+      "outlet": "www.rakumachi.jp",
+      "outletUrl": "https://www.rakumachi.jp"
+    },
+    {
+      "id": "4f17fec9ff1ac4c10078",
+      "title": "すまいるスクールの利用登録・変更",
+      "summary": "2026年度（令和8年度）から、すまいるスクールの利用登録はすべて品川区電子申請サービスからオンラインで申請できます。 2027年度（令和9年度）の利用登録についてご案内します。",
+      "source": "品川区 新着情報",
+      "sourceId": "shinagawa-city-new",
+      "sourceType": "rss",
+      "url": "https://www.city.shinagawa.tokyo.jp/kodomo/kodomoshisetsu/1002226/1002231.html",
+      "publishedAt": "2026-12-11T00:00:07Z",
+      "dateKind": "published",
+      "collectedAt": "2026-12-11T07:42:42.044162Z",
+      "tags": [
+        "その他"
+      ],
+      "locations": [],
+      "relevanceScore": 8,
+      "sourcePriority": 100
+    },
     {
       "id": "1ac24ee41bd28a2fde3f",
       "title": "オルビス、キッズドア・ジャパンハートの両理事長を迎え、社内講演会を開催",
@@ -70,8 +217,8 @@ window.SHINAGAWA_NEWS = {
       "id": "ac42a99e28f4f72fcf73",
       "title": "加害生徒に別室指導せず被害者不登校 「適応障害は風邪」は謝罪 品川区立学校いじめ問題",
       "summary": "",
-      "source": "Googleニュース（品川区）",
-      "sourceId": "google-shinagawa",
+      "source": "Googleニュース（福祉・保育・学校・教育）",
+      "sourceId": "google-kurashi",
       "sourceType": "rss",
       "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1kVEhFd0hUSDdhRWlEQS1mUmhNRXk3MWk4eFlKQXhsamg2ckwzdkprSjBmTVdVQWxRdmRWUms2YnJfM1lfWmV2NDRTY0JKZ3lNcTBqa1d5bHBFYl9DZ2hmN2hOMEFuTGlnZHRXV05LZjJUbUhiWlE?oc=5",
       "publishedAt": "2026-12-10T08:58:10Z",
@@ -370,27 +517,6 @@ window.SHINAGAWA_NEWS = {
       "publishedAt": "2026-12-09T02:39:02Z",
       "dateKind": "published",
       "collectedAt": "2026-12-04T15:10:20.713020Z",
-      "tags": [
-        "選挙政治",
-        "地域イベント"
-      ],
-      "locations": [
-        "品川区議会"
-      ],
-      "relevanceScore": 14,
-      "sourcePriority": 100
-    },
-    {
-      "id": "13b90b157dbab6c69d9c",
-      "title": "12月10日開催の委員会の予定を掲載。",
-      "summary": "12月10日開催の委員会の予定を掲載。 は 品川区議会 で公開された投稿です。",
-      "source": "品川区議会",
-      "sourceId": "shinagawa-council",
-      "sourceType": "rss",
-      "url": "https://gikai.city.shinagawa.tokyo.jp/info/21108.html",
-      "publishedAt": "2026-12-09T02:33:29Z",
-      "dateKind": "published",
-      "collectedAt": "2026-12-09T05:58:03.456455Z",
       "tags": [
         "選挙政治",
         "地域イベント"
@@ -819,28 +945,6 @@ window.SHINAGAWA_NEWS = {
         "品川区議会"
       ],
       "relevanceScore": 14,
-      "sourcePriority": 100
-    },
-    {
-      "id": "dce69572c2d918cd6967",
-      "title": "12月おしゃべりテラスNēne",
-      "summary": "品川区立総合区民会館（きゅりあん）4階 第1グループ活動室 住所：東京都品川区東大井5-18-1 品川区に在住・在勤・在学の、主に15歳から29歳までの方",
-      "source": "品川区 新着情報",
-      "sourceId": "shinagawa-city-new",
-      "sourceType": "rss",
-      "url": "https://www.city.shinagawa.tokyo.jp/kodomo/seishonen/1009456/1012598/1012600.html",
-      "publishedAt": "2026-12-07T02:00:05Z",
-      "dateKind": "published",
-      "collectedAt": "2026-12-07T13:56:13.472081Z",
-      "tags": [
-        "その他"
-      ],
-      "locations": [
-        "東大井",
-        "大井",
-        "きゅりあん"
-      ],
-      "relevanceScore": 18,
       "sourcePriority": 100
     },
     {
@@ -5641,6 +5745,26 @@ window.SHINAGAWA_NEWS = {
       "sourcePriority": 100
     },
     {
+      "id": "3c83635b73c4c07bc1e6",
+      "title": "2026-005「品川区福祉オンブズマン制度(素案)」に対する意見募集",
+      "summary": "令和8年11月15日掲載「品川区福祉オンブズマン制度（素案）」に関する意見募集を行います。 福祉オンブズマン制度とは、福祉サービスの利用について苦情が発生した際に、オンブズマン（福祉や法律の有識者）が公正・中立の立場から福祉サービスを提供する事業者や区の関係課の対応を調査し、必要に応じて改善を促す取り組みです。 令和8年度は、福祉制度に知見を有する大学教授および弁護士を外部委員に加え、合計2回の制度導入検討委員会を開催し、制度素案を検討してきました。区民の皆さんから頂いたご…",
+      "source": "品川区 新着情報",
+      "sourceId": "shinagawa-city-new",
+      "sourceType": "rss",
+      "url": "https://www.city.shinagawa.tokyo.jp/kusei/kohokocho/1006648/1006650/1006651/1006653/1012243.html",
+      "publishedAt": "2026-11-14T22:05:28Z",
+      "dateKind": "published",
+      "collectedAt": "2026-12-11T07:42:42.044162Z",
+      "tags": [
+        "福祉",
+        "地域イベント",
+        "経済"
+      ],
+      "locations": [],
+      "relevanceScore": 12,
+      "sourcePriority": 100
+    },
+    {
       "id": "e5458db59db5ab941d73",
       "title": "2026-005「品川区福祉オンブズマン制度(素案)」に対する意見募集",
       "summary": "",
@@ -7321,7 +7445,7 @@ window.SHINAGAWA_NEWS = {
     },
     {
       "id": "3411aaa2bae9d5ed6fc5",
-      "title": "【速報】戸越銀座商店街で火事 中華料理店から出火 現在も延焼中（2026年11月4日掲載）｜日テレNEWS NNN",
+      "title": "【速報】戸越銀座商店街で火事 中華料理店から出火 現在も延焼中（2026年11月4日掲載）",
       "summary": "",
       "source": "Googleニュース（戸越・中延・旗の台・武蔵小山）",
       "sourceId": "google-area-togoshi",
@@ -21323,18 +21447,18 @@ window.SHINAGAWA_NEWS = {
     {
       "source": "品川区 新着情報",
       "sourceId": "shinagawa-city-new",
-      "fetchedAt": "2026-12-10T14:40:16.385158Z",
-      "durationMs": 1016,
+      "fetchedAt": "2026-12-11T07:42:42.044162Z",
+      "durationMs": 594,
       "status": "ok",
-      "scanned": 56,
-      "accepted": 56,
+      "scanned": 55,
+      "accepted": 55,
       "duplicates": 0
     },
     {
       "source": "品川区議会",
       "sourceId": "shinagawa-council",
-      "fetchedAt": "2026-12-10T14:40:16.385158Z",
-      "durationMs": 1220,
+      "fetchedAt": "2026-12-11T07:42:42.044162Z",
+      "durationMs": 913,
       "status": "ok",
       "scanned": 10,
       "accepted": 10,
@@ -21343,8 +21467,8 @@ window.SHINAGAWA_NEWS = {
     {
       "source": "品川経済新聞",
       "sourceId": "shinagawa-keizai",
-      "fetchedAt": "2026-12-10T14:40:16.385158Z",
-      "durationMs": 483,
+      "fetchedAt": "2026-12-11T07:42:42.044162Z",
+      "durationMs": 367,
       "status": "ok",
       "scanned": 10,
       "accepted": 8,
@@ -21353,8 +21477,8 @@ window.SHINAGAWA_NEWS = {
     {
       "source": "警視庁",
       "sourceId": "keishicho",
-      "fetchedAt": "2026-12-10T14:40:16.385158Z",
-      "durationMs": 1619,
+      "fetchedAt": "2026-12-11T07:42:42.044162Z",
+      "durationMs": 1339,
       "status": "ok",
       "scanned": 7,
       "accepted": 0,
@@ -21363,18 +21487,18 @@ window.SHINAGAWA_NEWS = {
     {
       "source": "東京消防庁",
       "sourceId": "tokyo-fire",
-      "fetchedAt": "2026-12-10T14:40:16.385158Z",
-      "durationMs": 2399,
+      "fetchedAt": "2026-12-11T07:42:42.044162Z",
+      "durationMs": 1023,
       "status": "ok",
-      "scanned": 142,
+      "scanned": 143,
       "accepted": 0,
       "duplicates": 0
     },
     {
       "source": "NHK NEWS",
       "sourceId": "nhk",
-      "fetchedAt": "2026-12-10T14:40:16.385158Z",
-      "durationMs": 847,
+      "fetchedAt": "2026-12-11T07:42:42.044162Z",
+      "durationMs": 359,
       "status": "ok",
       "scanned": 7,
       "accepted": 0,
@@ -21383,8 +21507,8 @@ window.SHINAGAWA_NEWS = {
     {
       "source": "日テレNEWS NNN",
       "sourceId": "ntv-news",
-      "fetchedAt": "2026-12-10T14:40:16.385158Z",
-      "durationMs": 1199,
+      "fetchedAt": "2026-12-11T07:42:42.044162Z",
+      "durationMs": 743,
       "status": "ok",
       "scanned": 200,
       "accepted": 0,
@@ -21393,8 +21517,8 @@ window.SHINAGAWA_NEWS = {
     {
       "source": "朝日新聞",
       "sourceId": "asahi-news",
-      "fetchedAt": "2026-12-10T14:40:16.385158Z",
-      "durationMs": 412,
+      "fetchedAt": "2026-12-11T07:42:42.044162Z",
+      "durationMs": 129,
       "status": "ok",
       "scanned": 40,
       "accepted": 0,
@@ -21403,8 +21527,8 @@ window.SHINAGAWA_NEWS = {
     {
       "source": "FNNプライムオンライン",
       "sourceId": "fnn-news",
-      "fetchedAt": "2026-12-10T14:40:16.385158Z",
-      "durationMs": 1140,
+      "fetchedAt": "2026-12-11T07:42:42.044162Z",
+      "durationMs": 804,
       "status": "ok",
       "scanned": 50,
       "accepted": 0,
@@ -21413,8 +21537,8 @@ window.SHINAGAWA_NEWS = {
     {
       "source": "時事ドットコム アクセスランキング",
       "sourceId": "jiji-ranking",
-      "fetchedAt": "2026-12-10T14:40:16.385158Z",
-      "durationMs": 321,
+      "fetchedAt": "2026-12-11T07:42:42.044162Z",
+      "durationMs": 564,
       "status": "ok",
       "scanned": 10,
       "accepted": 0,
@@ -21423,18 +21547,18 @@ window.SHINAGAWA_NEWS = {
     {
       "source": "PR TIMES",
       "sourceId": "pr-times",
-      "fetchedAt": "2026-12-10T14:40:16.385158Z",
-      "durationMs": 2252,
+      "fetchedAt": "2026-12-11T07:42:42.044162Z",
+      "durationMs": 163,
       "status": "ok",
       "scanned": 200,
-      "accepted": 1,
+      "accepted": 0,
       "duplicates": 0
     },
     {
       "source": "東急ニュースリリース",
       "sourceId": "tokyu-news",
-      "fetchedAt": "2026-12-10T14:40:16.385158Z",
-      "durationMs": 1000,
+      "fetchedAt": "2026-12-11T07:42:42.044162Z",
+      "durationMs": 389,
       "status": "ok",
       "scanned": 10,
       "accepted": 0,
@@ -21443,8 +21567,8 @@ window.SHINAGAWA_NEWS = {
     {
       "source": "東急からのお知らせ",
       "sourceId": "tokyu-information",
-      "fetchedAt": "2026-12-10T14:40:16.385158Z",
-      "durationMs": 483,
+      "fetchedAt": "2026-12-11T07:42:42.044162Z",
+      "durationMs": 285,
       "status": "ok",
       "scanned": 10,
       "accepted": 0,
@@ -21453,8 +21577,8 @@ window.SHINAGAWA_NEWS = {
     {
       "source": "東京都下水道局 報道発表",
       "sourceId": "gesui-press",
-      "fetchedAt": "2026-12-10T14:40:16.385158Z",
-      "durationMs": 1811,
+      "fetchedAt": "2026-12-11T07:42:42.044162Z",
+      "durationMs": 1575,
       "status": "ok",
       "scanned": 11,
       "accepted": 0,
@@ -21463,18 +21587,18 @@ window.SHINAGAWA_NEWS = {
     {
       "source": "東京都下水道局 トピックス",
       "sourceId": "gesui-topics",
-      "fetchedAt": "2026-12-10T14:40:16.385158Z",
-      "durationMs": 863,
+      "fetchedAt": "2026-12-11T07:42:42.044162Z",
+      "durationMs": 1772,
       "status": "ok",
-      "scanned": 46,
+      "scanned": 48,
       "accepted": 0,
       "duplicates": 0
     },
     {
       "source": "東京都下水道局 イベント",
       "sourceId": "gesui-events",
-      "fetchedAt": "2026-12-10T14:40:16.385158Z",
-      "durationMs": 603,
+      "fetchedAt": "2026-12-11T07:42:42.044162Z",
+      "durationMs": 465,
       "status": "ok",
       "scanned": 2,
       "accepted": 0,
@@ -21489,8 +21613,8 @@ window.SHINAGAWA_NEWS = {
     {
       "source": "号外NET 品川区",
       "sourceId": "shinagawa-goguynet",
-      "fetchedAt": "2026-12-10T14:40:16.385158Z",
-      "durationMs": 1742,
+      "fetchedAt": "2026-12-11T07:42:42.044162Z",
+      "durationMs": 787,
       "status": "ok",
       "scanned": 10,
       "accepted": 10,
@@ -21511,8 +21635,8 @@ window.SHINAGAWA_NEWS = {
     {
       "source": "Googleニュース（品川区）",
       "sourceId": "google-shinagawa",
-      "fetchedAt": "2026-12-10T14:40:16.385158Z",
-      "durationMs": 793,
+      "fetchedAt": "2026-12-11T07:42:42.044162Z",
+      "durationMs": 449,
       "status": "ok",
       "scanned": 40,
       "accepted": 5,
@@ -21521,8 +21645,8 @@ window.SHINAGAWA_NEWS = {
     {
       "source": "Googleニュース（議会・区政・区長）",
       "sourceId": "google-kusei",
-      "fetchedAt": "2026-12-10T14:40:16.385158Z",
-      "durationMs": 485,
+      "fetchedAt": "2026-12-11T07:42:42.044162Z",
+      "durationMs": 437,
       "status": "ok",
       "scanned": 40,
       "accepted": 5,
@@ -21531,8 +21655,8 @@ window.SHINAGAWA_NEWS = {
     {
       "source": "Googleニュース（再開発・都市計画・道路）",
       "sourceId": "google-machi",
-      "fetchedAt": "2026-12-10T14:40:16.385158Z",
-      "durationMs": 557,
+      "fetchedAt": "2026-12-11T07:42:42.044162Z",
+      "durationMs": 459,
       "status": "ok",
       "scanned": 40,
       "accepted": 3,
@@ -21541,8 +21665,8 @@ window.SHINAGAWA_NEWS = {
     {
       "source": "Googleニュース（福祉・保育・学校・教育）",
       "sourceId": "google-kurashi",
-      "fetchedAt": "2026-12-10T14:40:16.385158Z",
-      "durationMs": 530,
+      "fetchedAt": "2026-12-11T07:42:42.044162Z",
+      "durationMs": 501,
       "status": "ok",
       "scanned": 40,
       "accepted": 1,
@@ -21551,8 +21675,8 @@ window.SHINAGAWA_NEWS = {
     {
       "source": "Googleニュース（防災・浸水・交通・事故）",
       "sourceId": "google-bosai",
-      "fetchedAt": "2026-12-10T14:40:16.385158Z",
-      "durationMs": 566,
+      "fetchedAt": "2026-12-11T07:42:42.044162Z",
+      "durationMs": 428,
       "status": "ok",
       "scanned": 40,
       "accepted": 0,
@@ -21561,8 +21685,8 @@ window.SHINAGAWA_NEWS = {
     {
       "source": "Googleニュース（商店街・祭り・イベント）",
       "sourceId": "google-chiiki",
-      "fetchedAt": "2026-12-10T14:40:16.385158Z",
-      "durationMs": 679,
+      "fetchedAt": "2026-12-11T07:42:42.044162Z",
+      "durationMs": 458,
       "status": "ok",
       "scanned": 40,
       "accepted": 1,
@@ -21571,28 +21695,28 @@ window.SHINAGAWA_NEWS = {
     {
       "source": "Googleニュース（西大井・大井町・二葉・豊町）",
       "sourceId": "google-area-oi",
-      "fetchedAt": "2026-12-10T14:40:16.385158Z",
-      "durationMs": 621,
+      "fetchedAt": "2026-12-11T07:42:42.044162Z",
+      "durationMs": 431,
       "status": "ok",
       "scanned": 40,
-      "accepted": 3,
-      "duplicates": 1
+      "accepted": 2,
+      "duplicates": 0
     },
     {
       "source": "Googleニュース（戸越・中延・旗の台・武蔵小山）",
       "sourceId": "google-area-togoshi",
-      "fetchedAt": "2026-12-10T14:40:16.385158Z",
-      "durationMs": 575,
+      "fetchedAt": "2026-12-11T07:42:42.044162Z",
+      "durationMs": 414,
       "status": "ok",
       "scanned": 40,
-      "accepted": 14,
+      "accepted": 12,
       "duplicates": 1
     },
     {
       "source": "品川区 地域センター新着情報",
       "sourceId": "shinagawa-city-community",
-      "fetchedAt": "2026-12-10T14:40:16.385158Z",
-      "durationMs": 691,
+      "fetchedAt": "2026-12-11T07:42:42.044162Z",
+      "durationMs": 685,
       "status": "ok",
       "scanned": 30,
       "accepted": 30,
@@ -21601,8 +21725,8 @@ window.SHINAGAWA_NEWS = {
     {
       "source": "品川区社会福祉協議会",
       "sourceId": "shinagawa-shakyo",
-      "fetchedAt": "2026-12-10T14:40:16.385158Z",
-      "durationMs": 3195,
+      "fetchedAt": "2026-12-11T07:42:42.044162Z",
+      "durationMs": 3653,
       "status": "ok",
       "scanned": 30,
       "accepted": 30,
@@ -21611,8 +21735,8 @@ window.SHINAGAWA_NEWS = {
     {
       "source": "しながわ観光協会",
       "sourceId": "shinagawa-tourism",
-      "fetchedAt": "2026-12-10T14:40:16.385158Z",
-      "durationMs": 4200,
+      "fetchedAt": "2026-12-11T07:42:42.044162Z",
+      "durationMs": 1943,
       "status": "ok",
       "scanned": 14,
       "accepted": 14,
@@ -21623,7 +21747,7 @@ window.SHINAGAWA_NEWS = {
       "sourceId": "_dedupe",
       "status": "ok",
       "accepted": 0,
-      "duplicates": 4
+      "duplicates": 3
     }
   ]
 };
