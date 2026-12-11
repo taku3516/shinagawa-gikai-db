@@ -1100,8 +1100,8 @@ window.SHINAGAWA_DB.years["r08"] = {
       ],
       "stats": [
         {
-          "value": "14件",
-          "label": "公開済みの区長提出議案"
+          "value": "25件",
+          "label": "公開済みの議案（区長提出23件・議員提出2件）"
         },
         {
           "value": "9人・36項目",
@@ -1785,6 +1785,204 @@ window.SHINAGAWA_DB.years["r08"] = {
           "type": "video",
           "label": "録画一覧を見る",
           "url": "https://gikaichukei.city.shinagawa.tokyo.jp/?tpl=gikai_list"
+        }
+      ]
+    },
+    {
+      "meetingId": "r08-4t",
+      "number": "第121号 議案",
+      "proposer": "区長提出",
+      "title": "第121号 議案 品川区議会議員の議員報酬、費用弁償及び期末手当に関する条例の一部を改正する条例",
+      "summary": "特別職報酬等審議会からの答申を踏まえ、区議会議員の議員報酬の支給月額を増額する。 施行期日 公布の日（適用は令和８年１２月１日）",
+      "tags": [
+        "条例議案"
+      ],
+      "result": "",
+      "links": [
+        {
+          "type": "official",
+          "label": "公式の議案一覧を見る",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/r08_04t/r08_04t1"
+        }
+      ]
+    },
+    {
+      "meetingId": "r08-4t",
+      "number": "第122号 議案",
+      "proposer": "区長提出",
+      "title": "第122号 議案 品川区長および副区長の給与および旅費条例の一部を改正する条例",
+      "summary": "特別職報酬等審議会からの答申を踏まえ、区長および副区長の給料の支給月額を増額するとともに、期末手当の支給月数を引き上げる。 施行期日 公布の日（令和９年度以降の期末手当に係る改正規定は令和９年４月１日、給料の支給月額および令和８年度の期末手当に係る改正規定の適用は令和８年１２月１日）",
+      "tags": [
+        "条例議案"
+      ],
+      "result": "",
+      "links": [
+        {
+          "type": "official",
+          "label": "公式の議案一覧を見る",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/r08_04t/r08_04t1"
+        }
+      ]
+    },
+    {
+      "meetingId": "r08-4t",
+      "number": "第123号 議案",
+      "proposer": "区長提出",
+      "title": "第123号 議案 品川区教育委員会教育長の給与および旅費ならびに勤務時間その他の勤務条件に関する条例の一部を改正する条例",
+      "summary": "特別職報酬等審議会からの答申を踏まえ、教育長の給料の支給月額を増額するとともに、期末手当の支給月数を引き上げる。 施行期日 公布の日（令和９年度以降の期末手当に係る改正規定は令和９年４月１日、給料の支給月額および令和８年度の期末手当に係る改正規定の適用は令和８年１２月１日）",
+      "tags": [
+        "条例議案"
+      ],
+      "result": "",
+      "links": [
+        {
+          "type": "official",
+          "label": "公式の議案一覧を見る",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/r08_04t/r08_04t1"
+        }
+      ]
+    },
+    {
+      "meetingId": "r08-4t",
+      "number": "第124号 議案",
+      "proposer": "区長提出",
+      "title": "第124号 議案 品川区監査委員の給与等に関する条例の一部を改正する条例",
+      "summary": "特別職報酬等審議会からの答申の趣旨を勘案し、常勤監査委員の給料の支給月額を増額する。 施行期日 公布の日（適用は令和８年１２月１日）",
+      "tags": [
+        "条例議案"
+      ],
+      "result": "",
+      "links": [
+        {
+          "type": "official",
+          "label": "公式の議案一覧を見る",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/r08_04t/r08_04t1"
+        }
+      ]
+    },
+    {
+      "meetingId": "r08-4t",
+      "number": "第125号 議案",
+      "proposer": "区長提出",
+      "title": "第125号 議案 一般職の任期付職員の採用および給与の特例に関する条例の一部を改正する条例",
+      "summary": "特別区人事委員会勧告を踏まえ、給料表の引上げ改定を行うとともに、期末・勤勉手当の支給月数を引き上げる。 施行期日 公布の日（令和９年度以降の期末・勤勉手当に係る改正規定は令和９年４月１日、給料表の引上げ改定の適用は令和８年４月１日、令和８年度の期末・勤勉手当に係る改正規定の適用は令和８年１２月１日）",
+      "tags": [
+        "条例議案"
+      ],
+      "result": "",
+      "links": [
+        {
+          "type": "official",
+          "label": "公式の議案一覧を見る",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/r08_04t/r08_04t1"
+        }
+      ]
+    },
+    {
+      "meetingId": "r08-4t",
+      "number": "第126号 議案",
+      "proposer": "区長提出",
+      "title": "第126号 議案 職員の給与に関する条例の一部を改正する条例",
+      "summary": "特別区人事委員会勧告を踏まえ、給料表の引上げ改定を行うとともに、期末・勤勉手当の支給月数を引き上げる。また、医師および歯科医師の初任給調整手当の限度額を引き上げる。 施行期日 公布の日（令和９年度以降の期末・勤勉手当に係る改正規定は令和９年４月１日、給料表および初任給調整手当の引上げ改定の適用は令和８年４月１日、令和８年度の期末・勤勉手当に係る改正規定の適用は令和８年１２月１日）",
+      "tags": [
+        "条例議案"
+      ],
+      "result": "",
+      "links": [
+        {
+          "type": "official",
+          "label": "公式の議案一覧を見る",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/r08_04t/r08_04t1"
+        }
+      ]
+    },
+    {
+      "meetingId": "r08-4t",
+      "number": "第127号 議案",
+      "proposer": "区長提出",
+      "title": "第127号 議案 会計年度任用職員の給与および費用弁償に関する条例の一部を改正する条例",
+      "summary": "特別区人事委員会勧告を踏まえ、給料表の引上げ改定を行うとともに、期末・勤勉手当の支給月数を引き上げる。 施行期日 公布の日（令和９年度以降の期末・勤勉手当に係る改正規定は令和９年４月１日、給料表の引上げ改定の適用は令和８年４月１日、令和８年度の期末・勤勉手当に係る改正規定の適用は令和８年１２月１日）",
+      "tags": [
+        "条例議案"
+      ],
+      "result": "",
+      "links": [
+        {
+          "type": "official",
+          "label": "公式の議案一覧を見る",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/r08_04t/r08_04t1"
+        }
+      ]
+    },
+    {
+      "meetingId": "r08-4t",
+      "number": "第128号 議案",
+      "proposer": "区長提出",
+      "title": "第128号 議案 学校教育職員の給与に関する条例の一部を改正する条例",
+      "summary": "特別区人事委員会勧告を踏まえ、給料表の引上げ改定を行うとともに、期末・勤勉手当の支給月数を引き上げる。 施行期日 公布の日（令和９年度以降の期末・勤勉手当に係る改正規定は令和９年４月１日、給料表の引上げ改定の適用は令和８年４月１日、令和８年度の期末・勤勉手当に係る改正規定の適用は令和８年１２月１日）",
+      "tags": [
+        "条例議案"
+      ],
+      "result": "",
+      "links": [
+        {
+          "type": "official",
+          "label": "公式の議案一覧を見る",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/r08_04t/r08_04t1"
+        }
+      ]
+    },
+    {
+      "meetingId": "r08-4t",
+      "number": "第129号 議案",
+      "proposer": "区長提出",
+      "title": "第129号 議案 幼稚園教育職員の給与に関する条例の一部を改正する条例",
+      "summary": "特別区人事委員会勧告を踏まえ、給料表の引上げ改定を行うとともに、期末・勤勉手当の支給月数を引き上げる。 施行期日 公布の日（令和９年度以降の期末・勤勉手当に係る改正規定は令和９年４月１日、給料表の引上げ改定の適用は令和８年４月１日、令和８年度の期末・勤勉手当に係る改正規定の適用は令和８年１２月１日）",
+      "tags": [
+        "条例議案"
+      ],
+      "result": "",
+      "links": [
+        {
+          "type": "official",
+          "label": "公式の議案一覧を見る",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/r08_04t/r08_04t1"
+        }
+      ]
+    },
+    {
+      "meetingId": "r08-4t",
+      "number": "議員提出 第4号 議案",
+      "proposer": "議員提出",
+      "title": "議員提出 第4号 議案 品川区旅館業に関する条例の一部を改正する条例",
+      "summary": "旅館業の適切な運営を推進し、周辺住民の生活環境への悪影響を防止するため、品川区旅館業に関する条例を改正する。 施行期日 令和９年４月１日（事前の周知および説明等に関する改正規定は、公布の日）",
+      "tags": [
+        "条例議案"
+      ],
+      "result": "",
+      "links": [
+        {
+          "type": "official",
+          "label": "公式の議案一覧を見る",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/r08_04t/r08_04t1"
+        }
+      ]
+    },
+    {
+      "meetingId": "r08-4t",
+      "number": "議員提出 第5号 議案",
+      "proposer": "議員提出",
+      "title": "議員提出 第5号 議案 品川区住宅宿泊事業の適正な運営の確保に関する条例の一部を改正する条例",
+      "summary": "住宅宿泊事業の適切な運営を推進し、周辺住民の生活環境への悪影響を防止するため、品川区住宅宿泊事業の適正な運営の確保に関する条例を改正する。 施行期日 令和９年４月１日（事前の周知および説明等に関する改正規定は、公布の日）",
+      "tags": [
+        "条例議案"
+      ],
+      "result": "",
+      "links": [
+        {
+          "type": "official",
+          "label": "公式の議案一覧を見る",
+          "url": "https://gikai.city.shinagawa.tokyo.jp/katsudou/honkaigi-schedule/r08_04t/r08_04t1"
         }
       ]
     }

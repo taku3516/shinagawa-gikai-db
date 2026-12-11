@@ -2168,8 +2168,13 @@ test("令和8年第2回定例会の表決25件を公式PDFの記号どおりに�
 test("令和8年第4回定例会の公開済み議案と質問通告を収録する", () => {
   const { billDetails, votes } = context.window.SHINAGAWA_CIVIC_SOURCES;
   const session = civic.bills().filter(bill => bill.meetingId === "r08-4t");
-  assert.deepEqual(Array.from(session, bill => Number(/第(\d+)号/.exec(bill.id)[1])).sort((a, b) => a - b),
-    Array.from({ length: 14 }, (_, i) => i + 107));
+  // 区長提出は第107〜129号の23件、議員提出は第4・5号の2件（公式「提出議案」ページの全件）
+  const mayor = session.filter(bill => bill.proposer === "区長提出");
+  const members = session.filter(bill => bill.proposer === "議員提出");
+  assert.deepEqual(Array.from(mayor, bill => Number(/第(\d+)号/.exec(bill.id)[1])).sort((a, b) => a - b),
+    Array.from({ length: 23 }, (_, i) => i + 107));
+  assert.deepEqual(Array.from(members, bill => bill.id).sort(), ["r08-4t:議員提出第4号議案", "r08-4t:議員提出第5号議案"]);
+  assert.equal(session.length, 25);
   for (const bill of session) {
     assert.equal(bill.meeting.name, "令和8年第4回定例会");
     assert.equal(bill.result, "");
@@ -2190,7 +2195,7 @@ test("令和8年第4回定例会の公開済み議案と質問通告を収録す
 test("令和8年第4回定例会の議案解説は、公式の提出議案一覧の内容等だけを根拠にする", () => {
   const { billDetails } = context.window.SHINAGAWA_CIVIC_SOURCES;
   const session = civic.bills().filter(bill => bill.meetingId === "r08-4t");
-  assert.equal(session.length, 14);
+  assert.equal(session.length, 25);
   // 内容等に無い数字を作らないための検査。要約の数字と、内容等の数字から計算した値だけを許す
   const digits = text => (String(text).normalize("NFKC").replace(/(\d),(?=\d)/g, "$1").match(/\d+/g) || []);
   const derived = {
