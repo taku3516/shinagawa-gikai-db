@@ -301,7 +301,9 @@ kaigiroku.html と横断検索に、発言単位の検索と録画への時刻�
   - ファイルの形式は正常。カレンダーアプリへの取り込みは未確認
 - [x] 「未収録」「未確認」の表示が、実施済みや登録済みと誤認される見た目になっていない
 - [ ] 出典リンクがすべて実在し、出典のない本文や数値が混入していない
-  - `data/civic-sources.js`・`data/promises.js`・`data/council-sessions.js` のURL 78件を調べ、切れていた3件を差し替えた（#329）。ほかのデータの出典リンクと、出典のない本文・数値の有無は調べていない
+  - `data/civic-sources.js`・`data/promises.js`・`data/council-sessions.js` のURL 78件を調べ、切れていた3件を差し替えた（#329）。
+  - 2026-12-11に `scripts/check_source_links.py` で全データ・全ページのURL 11,477件のうち7,123件を確認した（正常6,506／移転59／消滅339／確認できず216／robots禁止3）。会議録検索・WARP・Google News・SNSなど4,354件は規約や性質上確認していない。消滅339件の多くは過年度のパブリックコメント資料とニュース記事。リンクの修正は別PRで行う
+  - 出典のない本文・数値の有無は調べていない
 - [x] テストが通る：`python3 scripts/check_rekishi_data.py`
 - [x] テストが通る：`python3 -m unittest discover -s scripts -p 'test_*.py'`
   - 837件（うち7件は対象外）
