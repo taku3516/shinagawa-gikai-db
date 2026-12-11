@@ -270,6 +270,24 @@
     return query.size ? "?" + query : "";
   }
 
+  /** 絞り込み条件をアドレス欄へ書き戻せなかったときに、画面で出す知らせ。全ページで同じ文にする */
+  const urlSaveFailedMessage = "この条件は、アドレス欄に保存できませんでした（このブラウザでは、ページのアドレスを書き換えられません）。絞り込みはそのまま使えます。";
+
+  /**
+   * 絞り込み条件をアドレス欄へ書き戻す。file:// の一部のブラウザなど、書き戻せない環境では例外を出さずに false を返す
+   * （絞り込み自体は止めない）。呼び出し側は、false のときに urlSaveFailedMessage を画面に出す。
+   * アドレス欄に残らないと、利用者は現在の条件を保存できたと思って、別の条件のURLを共有してしまうため。
+   * @param {string} query filterQuery の戻り値（"" か "?…"） @returns {boolean} 書き戻せたら true
+   */
+  function saveFilterToUrl(query) {
+    try {
+      history.replaceState(null, "", location.pathname + query + location.hash);
+      return true;
+    } catch (error) {
+      return false;
+    }
+  }
+
   /** @param {string} name @param {string} content @param {string} type @returns {void} */
   function download(name, content, type) {
     const url = URL.createObjectURL(new Blob([content], { type }));
@@ -328,5 +346,5 @@
     };
   }
 
-  window.SHINAGAWA_CIVIC = { billCsvKeys, billCsvRows, billId, billUrl, bills, csv, districtTowns, download, filterQuery, loadScript, loadYears, memberVote, normalize, petitionProgress, policyArea, promiseStatus, sessionProgress, today, voteAnalysis, voteEntries };
+  window.SHINAGAWA_CIVIC = { saveFilterToUrl, urlSaveFailedMessage, billCsvKeys, billCsvRows, billId, billUrl, bills, csv, districtTowns, download, filterQuery, loadScript, loadYears, memberVote, normalize, petitionProgress, policyArea, promiseStatus, sessionProgress, today, voteAnalysis, voteEntries };
 })();

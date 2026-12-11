@@ -203,6 +203,6 @@ test("請願一覧は、いまの絞り込みをCSVで保存でき、URLへの�
   assert.match(html, /id="f-csv"/);
   assert.match(html, /petitionCsvRows\(/);
   assert.match(html, /const civic = window\.SHINAGAWA_CIVIC;[\s\S]{0,200}civic\.download\(/);
-  assert.match(html, /try \{\s*history\.replaceState\(null, "", `\$\{location\.pathname\}\$\{query/);
-  assert.match(html, /try \{\s*history\.replaceState\(null, "", location\.pathname\);\s*\} catch/);
+  assert.match(html, /saveFilterToUrl\(query \? `\?\$\{query\}` : ""\)/);
+  assert.match(html, /saveFilterToUrl\(""\)/);
 });

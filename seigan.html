@@ -45,6 +45,7 @@
     }
     .filter-actions button:hover { background: var(--c-main-pale); }
     .hit-count { color: var(--c-ink-soft); font-size: calc(13px * var(--fs)); font-weight: 700; }
+    .url-note { flex-basis: 100%; margin: 0; color: var(--c-ink-soft); font-size: calc(13px * var(--fs)); }
     /* 一覧 */
     .list { display: grid; gap: 0; border-bottom: 1px solid var(--c-border); }
     .petition {
@@ -313,6 +314,8 @@
     }
 
     let shownCount = PAGE_SIZE;
+    // URLへ書き戻せなかったとき（file:// の一部のブラウザ）に、画面で知らせるための印
+    let urlSaveFailed = false;
 
     function renderList() {
       const filters = currentFilters();
@@ -391,6 +394,7 @@
             <button type="button" id="f-reset">絞り込みを解除</button>
             <button type="button" id="f-csv">この絞り込みをCSVで保存</button>
             <span class="hit-count">${esc(hits.length.toLocaleString())}件 / 全${esc(DATA.items.length.toLocaleString())}件</span>
+            ${urlSaveFailed ? `<span class="url-note" role="status">${esc(window.SHINAGAWA_CIVIC.urlSaveFailedMessage)}</span>` : ""}
           </div>
         </div>
 
@@ -416,10 +420,8 @@
         if (value) params.set(key, value); else params.delete(key);
       });
       const query = params.toString();
-      // file:// などで書き戻せないブラウザでも、URLに残らないだけにして、絞り込みは止めない
-      try {
-        history.replaceState(null, "", `${location.pathname}${query ? `?${query}` : ""}`);
-      } catch (error) { /* URLに残せないだけ */ }
+      // file:// などで書き戻せないブラウザでも絞り込みは止めないが、アドレス欄が前の条件のままになるので、知らせる
+      urlSaveFailed = !window.SHINAGAWA_CIVIC.saveFilterToUrl(query ? `?${query}` : "");
       shownCount = PAGE_SIZE;
       renderList();
     }
@@ -444,9 +446,7 @@
         });
       const reset = document.getElementById("f-reset");
       if (reset) reset.addEventListener("click", () => {
-        try {
-          history.replaceState(null, "", location.pathname);
-        } catch (error) { /* URLに残せないだけ */ }
+        urlSaveFailed = !window.SHINAGAWA_CIVIC.saveFilterToUrl("");
         shownCount = PAGE_SIZE;
         renderList();
       });

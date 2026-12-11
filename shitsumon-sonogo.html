@@ -36,6 +36,7 @@
     }
     .filter-actions button:hover { background: var(--c-main-pale); }
     .hit-count { color: var(--c-ink-soft); font-size: calc(13px * var(--fs)); font-weight: 700; }
+    .url-note { flex-basis: 100%; margin: 0; color: var(--c-ink-soft); font-size: calc(13px * var(--fs)); }
     /* 一覧 */
     .list { display: grid; gap: 0; border-bottom: 1px solid var(--c-border); }
     .promise {
@@ -208,10 +209,13 @@
      * 答弁を、CSVに書き出す行にする。答弁の原文は画面と同じく要約せず、そのまま書く。
      * 項目が欠けているときだけ「未収録」と書く。「その後」が公式資料で確かめられていないものは、
      * 欠けているのではなく調べた結果なので、「未確認」のまま書く（画面と同じ区分）。
-     * @param {{item: object, area: string, status: {label: string, entries: object[], overdue: boolean}}[]} views
+     * 「答弁の時期を過ぎているか」は、期限の日と今日を直接比べて決める。画面の status.overdue は、
+     * 「その後」の根拠がある答弁では常に false で、未確認の答弁に注記を出すためだけの値なので使わない。
+     * @param {{item: object, area: string, status: {label: string, entries: object[]}}[]} views
+     * @param {string} [today] 比べる日（YYYY-MM-DD）。省略すると今日
      * @returns {Record<string, string>[]}
      */
-    function promiseCsvRows(views) {
+    function promiseCsvRows(views, today = new Date().toISOString().slice(0, 10)) {
       return views.map((v) => {
         const item = v.item;
         const evidence = v.status.entries.length
@@ -228,7 +232,7 @@
           "答弁（会議録の原文）": item.quote || "未収録",
           "答弁で述べた時期": item.due ? item.due.label : "述べられていません",
           "その後の状況": v.status.label,
-          "答弁の時期を過ぎているか": item.due ? (v.status.overdue ? "過ぎている" : "過ぎていない") : "判定できません",
+          "答弁の時期を過ぎているか": item.due && item.due.end ? (item.due.end < today ? "過ぎている" : "過ぎていない") : "判定できません",
           "その後の根拠": evidence,
           "会議録（このサイト）": new URL(`kaigiroku.html#plenary-${item.sessionId}-${anchor(item.voice)}`, location.href).href,
           "公式の会議録検索システム": item.sourceUrl || "未収録"
@@ -252,12 +256,13 @@
       };
     }
 
+    // URLへ書き戻せなかったとき（file:// などの一部のブラウザ）に、画面で知らせるための印
+    let urlSaveFailed = false;
+
     // 条件を変えたときだけURLへ書き戻す。開いただけでは、何も指定していないURLに条件を足さない。
-    // file:// などで書き戻せないブラウザでは、URLに残らないだけにして、絞り込みは止めない
+    // 書き戻せなくても絞り込みは止めないが、アドレス欄は前の条件のままなので、保存できなかったことを画面で知らせる
     function writeFilterToUrl() {
-      try {
-        history.replaceState(null, "", location.pathname + CIVIC.filterQuery(Object.entries(filters)) + location.hash);
-      } catch (error) { /* URLに残せないだけ */ }
+      urlSaveFailed = !CIVIC.saveFilterToUrl(CIVIC.filterQuery(Object.entries(filters)));
     }
 
     /** @param {string} [focusId] 再描画のあとにフォーカスを戻す操作部品の id（絞り込みを続けて操作できるようにする） */
@@ -288,6 +293,7 @@
             <span class="hit-count" role="status">${shown.length}件を表示（全${all.length}件）</span>
             <button type="button" id="f-reset">絞り込みを解除</button>
             <button type="button" id="f-csv" data-csv>この絞り込みをCSVで保存</button>
+            ${urlSaveFailed ? `<span class="url-note" role="status">${esc(CIVIC.urlSaveFailedMessage)}</span>` : ""}
           </div>
         </div>
 
