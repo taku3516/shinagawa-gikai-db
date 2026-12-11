@@ -118,6 +118,17 @@
         fiscalYear: item.fiscalYear, applicants: item.applicants, opinions: item.opinions, department: item.department || null,
         documents: item.documents.map(doc => doc.url).filter(Boolean).join(" ") || null }))
     },
+    // 答弁の原文は載せない（このページの注記のとおり、資料本文は出力対象外）。会議録への出典URLだけを持つ。
+    // 「答弁の時期を過ぎているか」は日によって変わるので、固定の値として出さず、時期の終わり（dueEnd）を出す
+    promises: {
+      label: "一般質問のその後（答弁の追跡）", sources: ["promises"],
+      rows: () => window.SHINAGAWA_PROMISES.items.map(item => ({
+        ...record(item.id, item.title, item.dateIso, "shitsumon-sonogo.html#" + item.id, item.sourceUrl,
+          window.SHINAGAWA_PROMISES.updated, civic.promiseStatus(item).label),
+        member: item.member, meeting: item.meetingName, kind: item.kind, area: item.kan || null,
+        due: item.due?.label || null, dueEnd: item.due?.end || null, followupCount: (item.followup || []).length
+      }))
+    },
     projects: {
       label: "事業カルテ",
       rows: () => data.projects.map(item => record(item.id, item.name, item.startYear, "jigyo.html?id=" + item.id, sourceUrl(item.sources), null, item.office))
