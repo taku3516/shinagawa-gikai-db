@@ -54,5 +54,5 @@ test("意見書一覧は、絞り込みをURLへ書き戻し、?q・?category・
   assert.match(html, /params\.get\("category"\)/);
   assert.match(html, /params\.get\("year"\)/);
   // 書き戻しは、失敗しても絞り込みを止めない
-  assert.match(html, /try \{\s*history\.replaceState\(/);
+  assert.match(html, /civic\.saveFilterToUrl\(/);
 });

@@ -106,21 +106,17 @@ test("URLの条件は、収録されている値だけを取り込み、無い�
   assert.deepEqual(plain(context.filtersFromQuery("", views)), { member: "", meeting: "", area: "", status: "" });
 });
 
-test("URLへ書き戻せない環境では、絞り込みは続けつつ、保存できなかったことを知らせる", () => {
-  const history = { replaceState: () => { throw new DOMException("x", "SecurityError"); } };
-  Object.assign(context, {
-    history, location: { href: "https://example.test/dir/shitsumon-sonogo.html", pathname: "/dir/shitsumon-sonogo.html", hash: "" },
-    CIVIC: { filterQuery: () => "?status=x" },
-  });
+test("URLへ書き戻せなかったら、共通の関数の結果を印にして、画面に知らせを出す", () => {
+  let saved = false;
+  Object.assign(context, { CIVIC: { filterQuery: () => "?status=x", saveFilterToUrl: () => saved } });
   context.writeFilterToUrl();
   assert.equal(vm.runInContext("urlSaveFailed", context), true);
   // 書き戻せたら、知らせを消す
-  context.history = { replaceState: () => {} };
+  saved = true;
   context.writeFilterToUrl();
   assert.equal(vm.runInContext("urlSaveFailed", context), false);
-  // 画面には、知らせの文が出る場所がある
-  assert.match(html, /urlSaveFailed \? `<span class="url-note"/);
-  assert.match(html, /アドレス欄に保存できませんでした/);
+  // 画面には、共通の知らせの文が出る場所がある
+  assert.match(html, /urlSaveFailed \? `<span class="url-note" role="status">\$\{esc\(CIVIC\.urlSaveFailedMessage\)\}/);
 });
 
 test("ページは、絞り込みをURLへ書き戻し、CSVで保存できる。書き戻しは失敗しても止まらない", () => {
@@ -128,5 +124,5 @@ test("ページは、絞り込みをURLへ書き戻し、CSVで保存できる�
   assert.match(html, /promiseCsvRows\(/);
   assert.match(html, /CIVIC\.download\(/);
   assert.match(html, /filtersFromQuery\(location\.search/);
-  assert.match(html, /try \{\s*history\.replaceState\(/);
+  assert.match(html, /CIVIC\.saveFilterToUrl\(/);
 });

@@ -3560,11 +3560,39 @@ test("絞り込み条件は、空の項目を除いてURLの検索文字列に�
 
 test("議案一覧は、絞り込みの条件をURLへ書き戻し、いまの絞り込みをCSVで保存できる", () => {
   const code = readFileSync(new URL("../civic-legislation.js", import.meta.url), "utf8");
-  assert.match(code, /history\.replaceState\(/);
-  // file:// などで replaceState が例外を出しても、URL保存が効かなくなるだけで、絞り込みは動き続ける
-  assert.match(code, /try \{\s*history\.replaceState\([^\n]*\);?\s*\} catch/);
+  assert.match(code, /civic\.saveFilterToUrl\(civic\.filterQuery\(filter\)\)/);
   assert.match(code, /civic\.filterQuery\(/);
   assert.match(code, /data-csv/);
   assert.match(code, /civic\.billCsvRows\(/);
   assert.match(code, /civic\.download\(/);
+});
+
+test("絞り込み条件のアドレス欄への書き戻しは、成否を返し、失敗しても例外を出さない", () => {
+  const calls = [];
+  const env = createContext({
+    window: {}, URLSearchParams, URL,
+    history: { replaceState: (...args) => calls.push(args) },
+    location: { pathname: "/dir/page.html", hash: "#top" },
+  });
+  runInContext(readFileSync(new URL("../data/site.js", import.meta.url), "utf8"), env);
+  runInContext(readFileSync(new URL("../civic-data.js", import.meta.url), "utf8"), env);
+  const helper = env.window.SHINAGAWA_CIVIC;
+  assert.equal(helper.saveFilterToUrl("?q=%E7%A8%8E"), true);
+  assert.deepEqual(calls[0], [null, "", "/dir/page.html?q=%E7%A8%8E#top"]);
+  // 書き戻せない環境（file:// の一部）では false を返し、絞り込みは止めない
+  env.history = { replaceState: () => { throw new DOMException("x", "SecurityError"); } };
+  assert.equal(helper.saveFilterToUrl("?q=x"), false);
+  // 知らせの文は、全ページで同じ
+  assert.match(helper.urlSaveFailedMessage, /アドレス欄に保存できませんでした/);
+  assert.match(helper.urlSaveFailedMessage, /絞り込みはそのまま使えます/);
+});
+
+test("5つの一覧は、アドレス欄に保存できなかったことを、黙って捨てずに画面で知らせる", () => {
+  const read = (name) => readFileSync(new URL(`../${name}`, import.meta.url), "utf8");
+  for (const name of ["giin.html", "ikensho.html", "seigan.html", "shitsumon-sonogo.html", "civic-legislation.js"]) {
+    const source = read(name);
+    assert.match(source, /saveFilterToUrl\(/, `${name} は共通の書き戻し関数を使う`);
+    assert.match(source, /urlSaveFailedMessage/, `${name} は共通の知らせの文を出す`);
+    assert.doesNotMatch(source, /catch \((error|e|err)\) \{ \/\* URLに残せないだけ \*\/ \}/, `${name} は失敗を黙って捨てない`);
+  }
 });

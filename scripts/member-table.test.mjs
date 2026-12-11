@@ -187,6 +187,6 @@ test("議員名簿は、絞り込みの条件をURLへ書き戻し、いまの�
   // 初期表示で ?q=・?party= を読む
   assert.match(page, /params\.get\("party"\)/);
   // 書き戻しは、失敗しても絞り込みを止めない。名簿の種類（view）は保つ
-  assert.match(page, /try \{\s*history\.replaceState\(/);
+  assert.match(page, /civic\.saveFilterToUrl\(/);
   assert.match(page, /set\("view"/);
 });

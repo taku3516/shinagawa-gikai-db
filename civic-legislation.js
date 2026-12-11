@@ -242,6 +242,7 @@
     let currentRequest = 0;
     let initialFilters = params;
     let filteredRows = [];
+    let urlSaveFailed = false;
     // 条件を変えたときだけURLへ書き戻す。開いただけで、何も指定していないURLに条件を足さない
     let changed = false;
     const render = async () => {
@@ -275,10 +276,8 @@
           && (!filter.get("result") || (matrix ? (data.votes[item.id]?.type || (item.splitPartyVote && "split")) : item.result) === filter.get("result"))
           && matches([item.number, item.title, item.summary], filter.get("q")));
         filteredRows = filtered;
-        // file:// などで書き戻せないブラウザでも、URL保存が効かないだけにして、絞り込みは止めない
-        if (changed) {
-          try { history.replaceState(null, "", location.pathname + civic.filterQuery(filter) + location.hash); } catch (error) { /* URLに残せないだけ */ }
-        }
+        // file:// などで書き戻せないブラウザでも絞り込みは止めないが、アドレス欄が前の条件のままになるので、知らせる
+        if (changed) urlSaveFailed = !civic.saveFilterToUrl(civic.filterQuery(filter));
         const text = matrix && filter.get("result") === "unanimous" ? "全会一致を確認できた案件は未収録です。" : "条件に一致する収録データがありません。";
         result.innerHTML = filtered.slice(0, limit).map(item => {
           const vote = data.votes[item.id];
@@ -295,7 +294,8 @@
               : vote || item.splitPartyVote ? `<div class="civic-result-row__extra">${link(voteLabel, detailsUrl + "#bill-votes")}</div>` : ""}
           </article>`;
         }).join("") || `<p>${esc(text)}</p>`;
-        status.textContent = `${filtered.length.toLocaleString("ja-JP")}件中 ${Math.min(limit, filtered.length)}件を表示`;
+        status.textContent = `${filtered.length.toLocaleString("ja-JP")}件中 ${Math.min(limit, filtered.length)}件を表示`
+          + (urlSaveFailed ? " " + civic.urlSaveFailedMessage : "");
         more.hidden = filtered.length <= limit;
       } catch (error) {
         if (request === currentRequest) {

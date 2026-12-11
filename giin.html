@@ -230,6 +230,7 @@
           <span id="hit-count" role="status"></span>
           <button type="button" data-csv>この表示をCSVで保存</button>
         </div>
+        <p id="url-note" class="fine-print" role="status" hidden></p>
         <!-- 名簿の区分を切り替える -->
         <div class="seg layout-switch" role="group" aria-label="一覧の表示方式" style="--seg-columns: 2">
           <button type="button" data-layout="table" aria-pressed="true">表</button>
@@ -666,17 +667,20 @@
         }
       }
 
-      // 検索語と会派をURLに残す（名簿の種類 view は保つ）。書き戻せない環境（file:// の一部のブラウザ）では、
-      // URLに残らないだけにして、絞り込みは止めない
+      // 検索語と会派をURLに残す（名簿の種類 view は保つ）。書き戻せない環境（file:// の一部のブラウザ）でも、
+      // 絞り込みは止めない
       function writeFilterToUrl() {
         const next = new URLSearchParams();
         if (rosterId !== "current-ward") next.set("view", rosterId);
         const q = document.getElementById("search-box").value.trim();
         if (q) next.set("q", q);
         if (sel.value) next.set("party", sel.value);
-        try {
-          history.replaceState(null, "", window.location.pathname + (next.size ? "?" + next : "") + window.location.hash);
-        } catch (error) { /* URLに残せないだけ */ }
+        // アドレス欄が前の条件のままになるときは、保存できなかったことを画面で知らせる
+        const civic = window.SHINAGAWA_CIVIC;
+        const note = document.getElementById("url-note");
+        const saved = civic.saveFilterToUrl(next.size ? "?" + next : "");
+        note.textContent = saved ? "" : civic.urlSaveFailedMessage;
+        note.hidden = saved;
       }
 
       document.getElementById("search-box").addEventListener("input", () => { changed = true; render(); });

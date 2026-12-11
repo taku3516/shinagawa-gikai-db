@@ -262,12 +262,7 @@
     // 条件を変えたときだけURLへ書き戻す。開いただけでは、何も指定していないURLに条件を足さない。
     // 書き戻せなくても絞り込みは止めないが、アドレス欄は前の条件のままなので、保存できなかったことを画面で知らせる
     function writeFilterToUrl() {
-      try {
-        history.replaceState(null, "", location.pathname + CIVIC.filterQuery(Object.entries(filters)) + location.hash);
-        urlSaveFailed = false;
-      } catch (error) {
-        urlSaveFailed = true;
-      }
+      urlSaveFailed = !CIVIC.saveFilterToUrl(CIVIC.filterQuery(Object.entries(filters)));
     }
 
     /** @param {string} [focusId] 再描画のあとにフォーカスを戻す操作部品の id（絞り込みを続けて操作できるようにする） */
@@ -298,7 +293,7 @@
             <span class="hit-count" role="status">${shown.length}件を表示（全${all.length}件）</span>
             <button type="button" id="f-reset">絞り込みを解除</button>
             <button type="button" id="f-csv" data-csv>この絞り込みをCSVで保存</button>
-            ${urlSaveFailed ? `<span class="url-note" role="status">この条件は、アドレス欄に保存できませんでした（このブラウザでは、ページのアドレスを書き換えられません）。絞り込みはそのまま使えます。</span>` : ""}
+            ${urlSaveFailed ? `<span class="url-note" role="status">${esc(CIVIC.urlSaveFailedMessage)}</span>` : ""}
           </div>
         </div>
 

@@ -23,6 +23,7 @@
     .filter-grid { display:grid; grid-template-columns:2fr 1fr 1fr; gap:12px; }
     input,select { width:100%; min-height:44px; border:1px solid var(--c-border); border-radius: 3px; background:#fff; padding:8px 10px; color:var(--c-ink); font:inherit; font-size: calc(16px * var(--fs)); }
     .filter-foot { display:flex; align-items:center; gap:12px; margin-top:12px; }
+    .url-note { margin:8px 0 0; color:var(--c-ink-soft); font-size: calc(13px * var(--fs)); }
     .reset { min-height:44px; border:1px solid var(--c-main); border-radius: 3px; background:#fff; padding:8px 14px; color:var(--c-main-dark); font:inherit; font-weight: 700; cursor:pointer; }
     .count { color:var(--c-ink-soft); font-size: calc(13px * var(--fs)); font-weight: 700; }
     .groups { display:grid; gap:0; border-bottom:1px solid var(--c-border); }
@@ -63,6 +64,7 @@
           <div class="field"><label for="year">年</label><select id="year"><option value="">すべて</option></select></div>
         </div>
         <div class="filter-foot"><button class="reset" type="reset">条件をリセット</button><button class="reset" type="button" data-csv>この絞り込みをCSVで保存</button><span class="count" id="hit-count" aria-live="polite"></span></div>
+        <p class="url-note" id="url-note" role="status" hidden></p>
       </form>
       <div class="groups" id="list"></div>
     </div></section>
@@ -114,12 +116,13 @@
     // 条件を変えたときだけURLへ書き戻す。開いただけでは、何も指定していないURLに条件を足さない
     let changed=false;
 
-    // file:// などで書き戻せないブラウザでは、URLに残らないだけにして、絞り込みは止めない
+    // file:// などで書き戻せないブラウザでも絞り込みは止めないが、アドレス欄が前の条件のままになるので、知らせる
     function writeFilterToUrl() {
-      const query=SHINAGAWA_CIVIC.filterQuery([["q",q.value.trim()],["category",category.value],["year",year.value]]);
-      try {
-        history.replaceState(null,"",location.pathname+query+location.hash);
-      } catch (error) { /* URLに残せないだけ */ }
+      const civic=SHINAGAWA_CIVIC;
+      const saved=civic.saveFilterToUrl(civic.filterQuery([["q",q.value.trim()],["category",category.value],["year",year.value]]));
+      const note=document.getElementById("url-note");
+      note.textContent=saved?"":civic.urlSaveFailedMessage;
+      note.hidden=saved;
     }
 
     function render() {
