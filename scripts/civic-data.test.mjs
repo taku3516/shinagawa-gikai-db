@@ -3662,3 +3662,32 @@ test("議員名簿の詳細は、出典欄があれば「出典」の行にリ�
   assert.match(html, /detailRow\("出典"|sourcesRowHtml/);
   assert.match(html, /m\.sources/);
 });
+
+// 区長選の古い8回分（1947〜1995年）は、出典が「提供された集計表」だけで一次資料は未確認。
+// 一次資料の所在（品川区選挙管理委員会『選挙の記録』）が分かった回は「照合先」として注記に残す。
+// 出典（確認済み）とは区別し、リンクは付けず、「未確認」の表示は消さない。
+const oldMayorElections = (() => {
+  const ctx = createContext({ window: {} });
+  runInContext(readFileSync(new URL("../data/elections.js", import.meta.url), "utf8"), ctx, { filename: "data/elections.js" });
+  return JSON.parse(JSON.stringify(ctx.window.SHINAGAWA_DB.electionsData));
+})();
+
+test("区長選の古い回: 一次資料の照合先を注記し、確認済みの出典とは区別する", () => {
+  const publishedYear = { 1979: 1979, 1983: 1983, 1987: 1987, 1991: 1991, 1995: 1995 };
+  const old = oldMayorElections.elections.filter(e => e.type === "ward-mayor" && e.electionDate < "1996");
+  assert.equal(old.length, 8, "1995年以前の区長選は8回");
+  for (const e of old) {
+    const year = Number(e.electionDate.slice(0, 4));
+    assert.equal(e.sources.length, 1, `${e.id} の出典欄は集計表の1件のまま`);
+    const [s] = e.sources;
+    assert.ok(!s.url, `${e.id} に未確認の出典のリンクを付けない`);
+    assert.match(s.label, /提供された集計表「歴代区長選」/);
+    assert.match(s.label, /一次資料は未確認/, `${e.id} の「未確認」の表示は消さない`);
+    if (publishedYear[year]) {
+      assert.match(s.label, new RegExp(`照合先：品川区選挙管理委員会『選挙の記録』（${publishedYear[year]}年刊`), `${e.id} に照合先がある`);
+    } else {
+      assert.match(s.label, /照合先は特定できていない/, `${e.id} は照合先を特定できていない`);
+    }
+  }
+  assert.match(oldMayorElections.note, /品川区選挙管理委員会『選挙の記録』/, "冒頭の注記にも照合先の説明がある");
+});
