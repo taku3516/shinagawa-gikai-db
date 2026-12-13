@@ -23,6 +23,14 @@ class ExtractUrlsTest(unittest.TestCase):
         text = 'xmlns="http://www.w3.org/2000/svg" `https://a.example/${id}` http://localhost:8793/x'
         self.assertEqual(links.extract_urls(text), set())
 
+    def test_original欄の元URLは押せるリンクではないので対象にしない(self) -> None:
+        text = '{"original": "https://a.example/old.pdf", "url": "https://web.archive.org/web/2022/https://a.example/old.pdf", "x": "https://a.example/live"}'
+        self.assertEqual(
+            links.extract_urls(text),
+            {"https://web.archive.org/web/2022/https://a.example/old.pdf", "https://a.example/live"},
+        )
+        self.assertEqual(links.extract_urls("original: 'https://a.example/old2.pdf'"), set())
+
     def test_ファイルごとに出どころを持つ(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -62,6 +70,23 @@ class ClassifyTest(unittest.TestCase):
 
     def test_転送先がトップページや検索ページだけなら移ったのではなく消えたとみなす(self) -> None:
         self.assertEqual(links.classify("https://a.example/deep/page.html", 200, "https://a.example/"), "gone")
+
+
+    def test_Waybackの保存日の違いだけの転送は生きているとみなす(self) -> None:
+        c = links.classify
+        self.assertEqual(
+            c("https://web.archive.org/web/20260123/https://a.example/x", 200,
+              "https://web.archive.org/web/20260123041556/https://a.example/x"), "ok")
+        self.assertEqual(
+            c("https://web.archive.org/web/20260123/https://a.example/x", 200,
+              "https://web.archive.org/web/20260123041556/https://a.example/y"), "moved")
+
+    def test_個別記事が一覧や別記事へ転送されるのは消えたとみなす(self) -> None:
+        c = links.classify
+        self.assertEqual(c("https://gikai.city.shinagawa.tokyo.jp/info/20516.html", 200,
+                           "https://gikai.city.shinagawa.tokyo.jp/katsudou/inkai-schedule"), "gone")
+        self.assertEqual(c("https://gikai.city.shinagawa.tokyo.jp/news/20723.html", 200,
+                           "https://gikai.city.shinagawa.tokyo.jp/news/20375.html"), "gone")
 
 
 class CheckOneTest(unittest.TestCase):
