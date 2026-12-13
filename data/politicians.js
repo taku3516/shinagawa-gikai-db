@@ -534,7 +534,7 @@ window.SHINAGAWA_DB.politiciansData = {
           "statusLabel": "元職区長",
           "office": "品川区長",
           "serviceHistory": "昭和62年〜平成18年（区長5期）",
-          "career": "昭和62年に品川区長へ初当選し、5期目の在任中に死去。区は平成18年4月に、全国初の施設一体型小中一貫校（品川区立日野学園）を開校した。",
+          "career": "昭和62年に品川区長へ初当選し、5期目の在任中の平成18年8月に死去。区は平成18年4月に、全国初の施設一体型小中一貫校（品川区立日野学園）を開校した。",
           "electionHistory": [
             "2003 品川区長選挙：当選（48,829票）",
             "1999 品川区長選挙：当選（79,988票）",
@@ -544,7 +544,8 @@ window.SHINAGAWA_DB.politiciansData = {
           ],
           "elections": "5回",
           "sources": [
-            { "label": "品川区 日野学園が開校10周年（公式・保存版）", "url": "https://web.archive.org/web/20260412060141/https://www.city.shinagawa.tokyo.jp/PC/shinagawaphotonews/shinagawaphotonews-2015/hpg000025406.html" }
+            { "label": "品川区 日野学園が開校10周年（公式・保存版）", "url": "https://web.archive.org/web/20260412060141/https://www.city.shinagawa.tokyo.jp/PC/shinagawaphotonews/shinagawaphotonews-2015/hpg000025406.html" },
+            { "label": "品川区 区報（平成18年9月1日号）高橋区長の逝去・区長選挙のお知らせ（公式・保存版）", "url": "https://web.archive.org/web/20250420184225/https://www.city.shinagawa.tokyo.jp/ct/other000001600/kouhou20060901.pdf" }
           ]
         },
         {

@@ -3624,7 +3624,16 @@ test("政治家名簿: 公的資料で確認できなかった経歴を断定で
   const takahashi = politicians["m-takahashi-kyuji"].career;
   assert.doesNotMatch(takahashi, /公立小中一貫校/, "区の発表は「施設一体型」");
   assert.match(takahashi, /全国初の施設一体型小中一貫校/);
-  assert.doesNotMatch(takahashi, /8月/, "死去の月は公的資料で未確認");
+  // 区報（2006年9月1日号）に「平成18年8月21日午前1時58分、胃がんのため77歳で逝去」とある。
+  assert.match(takahashi, /5期目の在任中の平成18年8月に死去/, "死去の年月は区報で確認できた");
+  assert.doesNotMatch(takahashi, /8月\d+日|午前|胃がん/, "日付・時刻・病名までは経歴文に書かない");
+});
+
+test("政治家名簿: 高橋久二の死去は区報（保存版）を出典に挙げる", () => {
+  const sources = politicians["m-takahashi-kyuji"].sources;
+  const kouhou = /^https:\/\/web\.archive\.org\/web\/\d{14}\/https:\/\/www\.city\.shinagawa\.tokyo\.jp\/ct\/other000001600\/kouhou20060901\.pdf$/;
+  assert.ok(sources.some(s => kouhou.test(s.url) && /区報/.test(s.label)), "区報2006年9月1日号の保存版が出典に入っている");
+  assert.ok(sources.some(s => /hpg000025406\.html$/.test(s.url)), "日野学園の出典は残す");
 });
 
 test("政治家名簿: 出典欄は https の公的ページを指し、確認できた経歴に付いている", () => {
