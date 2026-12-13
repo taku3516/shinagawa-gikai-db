@@ -88,8 +88,8 @@ window.SHINAGAWA_DB.electionsData = {
           "url": "https://go2senkyo.com/local/senkyo/26429"
         },
         {
-          "label": "品川区 品川区長選挙 開票結果（公式）",
-          "url": "https://www.city.shinagawa.tokyo.jp/kusei/senkyo/1010746/1010757.html"
+          "label": "品川区 品川区長選挙 開票結果（公式・保存版）",
+          "url": "https://web.archive.org/web/20261116025509/https://www.city.shinagawa.tokyo.jp/kusei/senkyo/1010746/1010757.html"
         }
       ],
       "verifiedAt": "2026-11-17"

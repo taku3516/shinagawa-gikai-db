@@ -177,27 +177,6 @@ window.SHINAGAWA_NEWS = {
       "outletUrl": "https://woman.nikkei.com"
     },
     {
-      "id": "13b90b157dbab6c69d9c",
-      "title": "12月10日開催の委員会の結果を掲載。",
-      "summary": "12月10日開催の委員会の結果を掲載。 は 品川区議会 で公開された投稿です。",
-      "source": "品川区議会",
-      "sourceId": "shinagawa-council",
-      "sourceType": "rss",
-      "url": "https://gikai.city.shinagawa.tokyo.jp/info/21108.html",
-      "publishedAt": "2026-12-11T01:50:29Z",
-      "dateKind": "published",
-      "collectedAt": "2026-12-09T05:58:03.456455Z",
-      "tags": [
-        "選挙政治",
-        "地域イベント"
-      ],
-      "locations": [
-        "品川区議会"
-      ],
-      "relevanceScore": 14,
-      "sourcePriority": 100
-    },
-    {
       "id": "335659aaa60dd55c2ca9",
       "title": "品川区 賃貸中 RC造",
       "summary": "",
@@ -341,27 +320,6 @@ window.SHINAGAWA_NEWS = {
       "sourcePriority": 100
     },
     {
-      "id": "d1fd74e7b83c03bfc1fb",
-      "title": "12月9日開催の委員会の結果を掲載。",
-      "summary": "12月9日開催の委員会の結果を掲載。 は 品川区議会 で公開された投稿です。",
-      "source": "品川区議会",
-      "sourceId": "shinagawa-council",
-      "sourceType": "rss",
-      "url": "https://gikai.city.shinagawa.tokyo.jp/info/21102.html",
-      "publishedAt": "2026-12-10T05:40:05Z",
-      "dateKind": "published",
-      "collectedAt": "2026-12-08T18:53:15.840604Z",
-      "tags": [
-        "選挙政治",
-        "地域イベント"
-      ],
-      "locations": [
-        "品川区議会"
-      ],
-      "relevanceScore": 14,
-      "sourcePriority": 100
-    },
-    {
       "id": "1a05fc80517b8d87bcdd",
       "title": "【品川区主催ウェビナー】今あるデータを経営改善に活かすAI活用セミナー【DX・デジタル技術活用推進事業】",
       "summary": "",
@@ -492,27 +450,6 @@ window.SHINAGAWA_NEWS = {
       "sourcePriority": 100
     },
     {
-      "id": "e61af47cc4199ab9f462",
-      "title": "12月8日開催の委員会の結果を掲載。",
-      "summary": "12月8日開催の委員会の結果を掲載。 は 品川区議会 で公開された投稿です。",
-      "source": "品川区議会",
-      "sourceId": "shinagawa-council",
-      "sourceType": "rss",
-      "url": "https://gikai.city.shinagawa.tokyo.jp/info/21095.html",
-      "publishedAt": "2026-12-09T10:22:42Z",
-      "dateKind": "published",
-      "collectedAt": "2026-12-08T04:31:17.836806Z",
-      "tags": [
-        "選挙政治",
-        "地域イベント"
-      ],
-      "locations": [
-        "品川区議会"
-      ],
-      "relevanceScore": 14,
-      "sourcePriority": 100
-    },
-    {
       "id": "1b92620e2cfdbbefb176",
       "title": "武蔵小山駅3分・満室RC店舗ビル5.8%・賃料UP余地",
       "summary": "",
@@ -591,27 +528,6 @@ window.SHINAGAWA_NEWS = {
       ],
       "locations": [],
       "relevanceScore": 8,
-      "sourcePriority": 100
-    },
-    {
-      "id": "9d53fd10351c0f0f2989",
-      "title": "12月7日開催の委員会の結果を掲載。",
-      "summary": "12月7日開催の委員会の結果を掲載。 は 品川区議会 で公開された投稿です。",
-      "source": "品川区議会",
-      "sourceId": "shinagawa-council",
-      "sourceType": "rss",
-      "url": "https://gikai.city.shinagawa.tokyo.jp/info/21045.html",
-      "publishedAt": "2026-12-09T02:39:02Z",
-      "dateKind": "published",
-      "collectedAt": "2026-12-04T15:10:20.713020Z",
-      "tags": [
-        "選挙政治",
-        "地域イベント"
-      ],
-      "locations": [
-        "品川区議会"
-      ],
-      "relevanceScore": 14,
       "sourcePriority": 100
     },
     {
@@ -1015,26 +931,6 @@ window.SHINAGAWA_NEWS = {
       "outletUrl": "https://www.rakumachi.jp"
     },
     {
-      "id": "4ccd1d03d6a0e5cd6d34",
-      "title": "１２月8日（火）午後１時から第４回定例会のインターネット生中継を放映。",
-      "summary": "１２月8日（火）午後１時から第４回定例会のインターネット生中継を放映。 は 品川区議会 で公開された投稿です。",
-      "source": "品川区議会",
-      "sourceId": "shinagawa-council",
-      "sourceType": "rss",
-      "url": "https://gikai.city.shinagawa.tokyo.jp/news/21040.html",
-      "publishedAt": "2026-12-07T02:56:14Z",
-      "dateKind": "published",
-      "collectedAt": "2026-12-02T03:14:49.215054Z",
-      "tags": [
-        "選挙政治"
-      ],
-      "locations": [
-        "品川区議会"
-      ],
-      "relevanceScore": 14,
-      "sourcePriority": 100
-    },
-    {
       "id": "ed0f65da773662d312fd",
       "title": "特別展記念イベント～学芸員による「品川歴史絵巻」の解説を行います！～",
       "summary": "第1回目：正午～ 第2回目：14時～ ※各回約15分間 品川の歴史を身近に感じることができるアニメーション映像「品川歴史絵巻」の解説を当館の学芸員が解説いたします。",
@@ -1435,26 +1331,6 @@ window.SHINAGAWA_NEWS = {
       "sourcePriority": 50
     },
     {
-      "id": "cd0ac9bd71ad4c765cb0",
-      "title": "【電子入札】制限付き一般競争入札 工第118号（建築工事）",
-      "summary": "電子入札 工事件名：浅間台小学校校舎等改築準備工事 対象業種：建築工事 申請期限：令和9年1月6日 午後5時まで 詳細は、「東京電子自治体共同運営サービス＞電子調達＞入札情報＞発注案件情報」をご覧ください。 下記「関連情報」をクリックすると、該当画面が表示されます。発注案件表の案件情報を確認のうえ、 配布資料等欄に添付している「公告文」をよく読み、電子入札で希望申請してください。",
-      "source": "品川区 新着情報",
-      "sourceId": "shinagawa-city-new",
-      "sourceType": "rss",
-      "url": "https://www.city.shinagawa.tokyo.jp/jigyosha/nyusatsukeiyaku/1005346/1012603.html",
-      "publishedAt": "2026-12-03T08:00:15Z",
-      "dateKind": "published",
-      "collectedAt": "2026-12-04T04:38:44.456546Z",
-      "tags": [
-        "事件事故",
-        "子育て教育",
-        "都市開発"
-      ],
-      "locations": [],
-      "relevanceScore": 6,
-      "sourcePriority": 100
-    },
-    {
       "id": "5e4ec04048035b509594",
       "title": "民泊の平日営業禁止へ 品川区、条例改正を議員提案",
       "summary": "",
@@ -1496,27 +1372,6 @@ window.SHINAGAWA_NEWS = {
       "viaAggregator": "Googleニュース",
       "outlet": "NHKニュース",
       "outletUrl": "https://news.web.nhk"
-    },
-    {
-      "id": "81e4712f426b9c5c0c9f",
-      "title": "12月2日開催の委員会の結果を掲載。",
-      "summary": "12月2日開催の委員会の結果を掲載。 は 品川区議会 で公開された投稿です。",
-      "source": "品川区議会",
-      "sourceId": "shinagawa-council",
-      "sourceType": "rss",
-      "url": "https://gikai.city.shinagawa.tokyo.jp/info/21038.html",
-      "publishedAt": "2026-12-03T02:40:40Z",
-      "dateKind": "published",
-      "collectedAt": "2026-12-01T05:56:47.925337Z",
-      "tags": [
-        "選挙政治",
-        "地域イベント"
-      ],
-      "locations": [
-        "品川区議会"
-      ],
-      "relevanceScore": 14,
-      "sourcePriority": 100
     },
     {
       "id": "ba98b757b036b00ccaa7",
@@ -1750,25 +1605,6 @@ window.SHINAGAWA_NEWS = {
         "荏原"
       ],
       "relevanceScore": 4,
-      "sourcePriority": 100
-    },
-    {
-      "id": "b4bc4778f5b9de49b241",
-      "title": "品川区セーフティネット住宅入居者募集（募集期間延長）",
-      "summary": "「品川区セーフティネット住宅」は、独立行政法人都市再生機構「以下（UR）」より 住戸の提供をいただき、住宅セーフティネット制度を活用した住宅確保要配慮者のみが入居可能な 民間賃貸住宅として、品川区内のひとり親世帯を対象に入居支援をおこなう事業です。 入居者の方は一定期間、月額家賃（最大4万円）が減額されます。 品川区の補助要件（家賃補助を受けられる所得の上限）とURの入居資格（ご入居に必要な収入の下限）が 細かく定められており、双方を満たす必要があります。 ※詳細は募集案内…",
-      "source": "品川区 新着情報",
-      "sourceId": "shinagawa-city-new",
-      "sourceType": "rss",
-      "url": "https://www.city.shinagawa.tokyo.jp/kurashi/sumai/1004314/1011528.html",
-      "publishedAt": "2026-12-02T01:00:04Z",
-      "dateKind": "published",
-      "collectedAt": "2026-10-14T19:32:11.536084Z",
-      "tags": [
-        "行政",
-        "福祉"
-      ],
-      "locations": [],
-      "relevanceScore": 12,
       "sourcePriority": 100
     },
     {
@@ -2208,25 +2044,6 @@ window.SHINAGAWA_NEWS = {
         "きゅりあん"
       ],
       "relevanceScore": 8,
-      "sourcePriority": 100
-    },
-    {
-      "id": "f25bdc503073623d0914",
-      "title": "【電子入札】制限付き一般競争入札 工第115号（金網さく）",
-      "summary": "電子入札 工事件名：出石公園フェンス設置工事 対象業種：金網さく 申請期限：令和8年12月10日 午後5時まで 詳細は、「東京電子自治体共同運営サービス＞電子調達＞入札情報＞発注案件情報」をご覧ください。 下記「関連情報」をクリックすると、該当画面が表示されます。発注案件表の案件情報を確認のうえ、 配布資料等欄に添付している「公告文」をよく読み、電子入札で希望申請してください。",
-      "source": "品川区 新着情報",
-      "sourceId": "shinagawa-city-new",
-      "sourceType": "rss",
-      "url": "https://www.city.shinagawa.tokyo.jp/jigyosha/nyusatsukeiyaku/1005346/1011539/1012510.html",
-      "publishedAt": "2026-11-30T23:05:04Z",
-      "dateKind": "published",
-      "collectedAt": "2026-12-01T05:56:47.925337Z",
-      "tags": [
-        "事件事故",
-        "都市開発"
-      ],
-      "locations": [],
-      "relevanceScore": 6,
       "sourcePriority": 100
     },
     {
@@ -3032,24 +2849,6 @@ window.SHINAGAWA_NEWS = {
       "sourcePriority": 50
     },
     {
-      "id": "1df121ecad590fb77efe",
-      "title": "文化財一般公開【令和8年10月31日（土曜日）〜令和8年11月3日（火曜日・祝日）】",
-      "summary": "",
-      "source": "品川区 新着情報",
-      "sourceId": "shinagawa-city-new",
-      "sourceType": "rss",
-      "url": "https://www.city.shinagawa.tokyo.jp/bunka/bunkazaikanko/1003758/1011511.html",
-      "publishedAt": "2026-11-26T09:00:08Z",
-      "dateKind": "published",
-      "collectedAt": "2026-11-19T12:03:37.516426Z",
-      "tags": [
-        "文化歴史"
-      ],
-      "locations": [],
-      "relevanceScore": 0,
-      "sourcePriority": 100
-    },
-    {
       "id": "8ba04badd6c854c96ba7",
       "title": "【楽待】東京都品川区 1棟マンション | 収益物件数No.1不動産投資サイト",
       "summary": "",
@@ -3132,26 +2931,6 @@ window.SHINAGAWA_NEWS = {
       "sourcePriority": 60
     },
     {
-      "id": "f50d6f41e58a0c84bc09",
-      "title": "区議会だより第320号を掲載。",
-      "summary": "区議会だより第320号を掲載。 は 品川区議会 で公開された投稿です。",
-      "source": "品川区議会",
-      "sourceId": "shinagawa-council",
-      "sourceType": "rss",
-      "url": "https://gikai.city.shinagawa.tokyo.jp/news/21019.html",
-      "publishedAt": "2026-11-26T01:01:03Z",
-      "dateKind": "published",
-      "collectedAt": "2026-11-26T03:40:36.447083Z",
-      "tags": [
-        "選挙政治"
-      ],
-      "locations": [
-        "品川区議会"
-      ],
-      "relevanceScore": 14,
-      "sourcePriority": 100
-    },
-    {
       "id": "e1ee6795de666cca005f",
       "title": "【終了】第10回 大井蔵王権現神社「ごんげん市」",
       "summary": "2026年11月29日（日）、大井蔵王権現神社前にて第10回目となる「ごんげん市」が開催されます。 ～ごんげん市とは～ 大井エリアの子どもたちや商店街、人々のコミュニケーションを大切にはぐくむプロジェクト。障がいのあるアーティストを含めたアーティストと共に食・体験・音楽を通してつながる取り組みです。",
@@ -3170,27 +2949,6 @@ window.SHINAGAWA_NEWS = {
         "大井"
       ],
       "relevanceScore": 2,
-      "sourcePriority": 100
-    },
-    {
-      "id": "021cc0eaa68e69953e70",
-      "title": "info＆cafe SQUARE「ボードゲームで学ぶ」",
-      "summary": "2026年12月5日（土）、スクエア荏原1階 info＆cafe SQUARE（インフォアンドカフェスクエア）にて「ボードゲームで学ぶ」が開催されます。 世界のボードゲームの中から厳選した、誰でもできるボードゲームが10種類以上！無料で体験できます。",
-      "source": "しながわ観光協会",
-      "sourceId": "shinagawa-tourism",
-      "sourceType": "html",
-      "url": "https://shinagawa-kanko.or.jp/event/infows20261205",
-      "publishedAt": "2026-11-26T00:00:00Z",
-      "dateKind": "published",
-      "collectedAt": "2026-11-26T17:09:42.698097Z",
-      "tags": [
-        "地域イベント"
-      ],
-      "locations": [
-        "荏原",
-        "スクエア荏原"
-      ],
-      "relevanceScore": 8,
       "sourcePriority": 100
     },
     {
@@ -3549,24 +3307,6 @@ window.SHINAGAWA_NEWS = {
       "outletUrl": "https://japan.zdnet.com"
     },
     {
-      "id": "ca9cf3a42050dc18a4e8",
-      "title": "すまいるスクールの利用申請 2027年度（令和9年度）",
-      "summary": "2027年度（令和9年度）の利用登録に関するご案内は、現在準備中です。 詳細が決まり次第、本ページでお知らせします。 2026年（令和8年）12月末時点に品川区に住民登録がある新1年生のいるご家庭には、 2027年1月中旬に利用登録案内と口座振替依頼書を郵送予定です。 しばらくお待ちください。 また、 利用登録は、2027年1月中旬開始予定です。",
-      "source": "品川区 新着情報",
-      "sourceId": "shinagawa-city-new",
-      "sourceType": "rss",
-      "url": "https://www.city.shinagawa.tokyo.jp/kodomo/kodomoshisetsu/1002226/1012461.html",
-      "publishedAt": "2026-11-25T00:00:05Z",
-      "dateKind": "published",
-      "collectedAt": "2026-11-25T08:56:03.415271Z",
-      "tags": [
-        "その他"
-      ],
-      "locations": [],
-      "relevanceScore": 8,
-      "sourcePriority": 100
-    },
-    {
       "id": "cfea4cc05d534ed3cbe0",
       "title": "【終了】海雲寺「千躰荒神秋季大祭」",
       "summary": "2026年11月27日（金）、28日（土）、旧東海道品川宿にある海雲寺にて「千躰荒神秋季大祭」が行われます。 海雲寺は、鎌倉時代中期の建長3年（1251）のに海晏寺（臨済宗）の一塔頭として開かれ、慶長元年（1596）に曹洞宗に改められ独立。本堂には本尊十一面観音像を安置しています。また、鎮守として千躰三宝大荒神王を祀っています。",
@@ -3582,46 +3322,6 @@ window.SHINAGAWA_NEWS = {
       ],
       "locations": [],
       "relevanceScore": 0,
-      "sourcePriority": 100
-    },
-    {
-      "id": "9f836e05f173fcd2ff00",
-      "title": "品川区主催 空き家バンク相談会",
-      "summary": "",
-      "source": "品川区 新着情報",
-      "sourceId": "shinagawa-city-new",
-      "sourceType": "rss",
-      "url": "https://www.city.shinagawa.tokyo.jp/kurashi/sumai/1009378/1011996.html",
-      "publishedAt": "2026-11-24T23:59:49Z",
-      "dateKind": "published",
-      "collectedAt": "2026-11-17T16:18:53.602642Z",
-      "tags": [
-        "その他"
-      ],
-      "locations": [],
-      "relevanceScore": 8,
-      "sourcePriority": 100
-    },
-    {
-      "id": "4d77a5e8c47d1bb23272",
-      "title": "【電子入札】制限付き一般競争入札 工第114号（道路舗装工事）",
-      "summary": "電子入札 工事件名：私道整備受託工事（品川区二葉一丁目11番内） 対象業種：道路舗装工事 申請期限：令和8年12月4日 午後5時まで 詳細は、「東京電子自治体共同運営サービス＞電子調達＞入札情報＞発注案件情報」をご覧ください。 下記「関連情報」をクリックすると、該当画面が表示されます。発注案件表の案件情報を確認のうえ、 配布資料等欄に添付している「公告文」をよく読み、電子入札で希望申請してください。",
-      "source": "品川区 新着情報",
-      "sourceId": "shinagawa-city-new",
-      "sourceType": "rss",
-      "url": "https://www.city.shinagawa.tokyo.jp/jigyosha/nyusatsukeiyaku/1005346/1011539/1012485.html",
-      "publishedAt": "2026-11-24T23:05:03Z",
-      "dateKind": "published",
-      "collectedAt": "2026-11-24T23:58:40.046856Z",
-      "tags": [
-        "事件事故",
-        "都市開発",
-        "交通"
-      ],
-      "locations": [
-        "二葉"
-      ],
-      "relevanceScore": 16,
       "sourcePriority": 100
     },
     {
@@ -3643,28 +3343,6 @@ window.SHINAGAWA_NEWS = {
       "locations": [],
       "relevanceScore": 10,
       "sourcePriority": 50
-    },
-    {
-      "id": "5f08964d6096d470cf02",
-      "title": "【災害時、トイレどうする？】災害時のトイレ問題を考える「防災トイレワークショップ」を品川区で開催",
-      "summary": "～知る・触れる・考える。誰もが安心できる地域づくりを目指して～ 合同会社ＢＯＵＫＥＮは、品川区ウェルビーイング・SDGs助成事業の一環として、2026年11月から2027年2月にかけて、品川区立総合区民会館「きゅりあん」 […]",
-      "source": "号外NET 品川区",
-      "sourceId": "shinagawa-goguynet",
-      "sourceType": "rss",
-      "url": "https://shinagawa.goguynet.jp/2026/11/25/ad_bouken",
-      "publishedAt": "2026-11-24T21:00:59Z",
-      "dateKind": "published",
-      "collectedAt": "2026-11-24T23:58:40.046856Z",
-      "tags": [
-        "事件事故",
-        "地域イベント",
-        "経済"
-      ],
-      "locations": [
-        "きゅりあん"
-      ],
-      "relevanceScore": 16,
-      "sourcePriority": 60
     },
     {
       "id": "d860152a8e534d72e9f9",
@@ -3866,25 +3544,6 @@ window.SHINAGAWA_NEWS = {
       "viaAggregator": "Googleニュース",
       "outlet": "ｄメニューニュース",
       "outletUrl": "https://topics.smt.docomo.ne.jp"
-    },
-    {
-      "id": "c3a190b76a8f8e7c24a7",
-      "title": "マイナンバーカード受取予約サイトのメンテナンス終了のお知らせ",
-      "summary": "M365の障害発生にともない、下記の業務の取扱いを停止しておりましたが、現在は取扱いを再開しております。 ご迷惑をおかけし誠に申し訳ございませんでした。 電話：03-5742-6660 ファクス：03-5709-7625",
-      "source": "品川区 新着情報",
-      "sourceId": "shinagawa-city-new",
-      "sourceType": "rss",
-      "url": "https://www.city.shinagawa.tokyo.jp/kurashi/mynumber/1009372/1012453.html",
-      "publishedAt": "2026-11-24T04:26:44Z",
-      "dateKind": "published",
-      "collectedAt": "2026-11-17T16:18:53.602642Z",
-      "tags": [
-        "行政",
-        "福祉"
-      ],
-      "locations": [],
-      "relevanceScore": 0,
-      "sourcePriority": 100
     },
     {
       "id": "82d8a8d59461f95e613d",
@@ -4430,25 +4089,6 @@ window.SHINAGAWA_NEWS = {
       "outletUrl": "https://hobby.dengeki.com"
     },
     {
-      "id": "d5af7df691101fe8f998",
-      "title": "終活専門家相談会を開催します",
-      "summary": "行政書士による終活無料相談会（1組40分程度）を開催します。 「自分の意思を活かすため」、「家族の負担を減らすため」 人生の最終段階に向けて、必要なことを整理してみませんか。",
-      "source": "品川区社会福祉協議会",
-      "sourceId": "shinagawa-shakyo",
-      "sourceType": "html",
-      "url": "https://shinashakyo.jp/news/2026/11/post-64471.html",
-      "publishedAt": "2026-11-20T02:27:13.203650Z",
-      "dateKind": "collected",
-      "collectedAt": "2026-11-20T02:27:13.203650Z",
-      "tags": [
-        "行政",
-        "地域イベント"
-      ],
-      "locations": [],
-      "relevanceScore": 2,
-      "sourcePriority": 100
-    },
-    {
       "id": "c68112c47d648340be2f",
       "title": "ニュース「さわやかさん」更新しました！",
       "summary": "",
@@ -4561,26 +4201,6 @@ window.SHINAGAWA_NEWS = {
       ],
       "locations": [],
       "relevanceScore": 0,
-      "sourcePriority": 100
-    },
-    {
-      "id": "c5e9f46731d3c7f04872",
-      "title": "【終了】しながわクルーズ 11月",
-      "summary": "品川区と（一社）天王洲・キャナルサイド活性化協会では、屋形船や観光船で巡る「しながわクルーズ」を年間を通じて運航しています。 11月21日(土)、22日(日)の2日間は、日ごとに異なるコースをお楽しみいただけます。 （すでに満席となっている便もございますので、空席状況は 予約サイト よりご確認ください）",
-      "source": "しながわ観光協会",
-      "sourceId": "shinagawa-tourism",
-      "sourceType": "html",
-      "url": "https://shinagawa-kanko.or.jp/event/shinagawacuruise11",
-      "publishedAt": "2026-11-20T00:00:00Z",
-      "dateKind": "published",
-      "collectedAt": "2026-11-20T11:58:14.536506Z",
-      "tags": [
-        "その他"
-      ],
-      "locations": [
-        "天王洲"
-      ],
-      "relevanceScore": 18,
       "sourcePriority": 100
     },
     {
@@ -5231,24 +4851,6 @@ window.SHINAGAWA_NEWS = {
       "sourcePriority": 60
     },
     {
-      "id": "5997c6febfb301b3eb87",
-      "title": "星薬科大学公開講座「秋の薬草見学会」",
-      "summary": "2026年11月21日（土）、星薬科大学公開講座「秋の薬草見学会」が開催されます。 「実践・ウェルビーイング植物学入門」の講義では、 植物が私たちの心身の健康に果たす役割について、身近な事例を交えながら分かりやすく解説します。",
-      "source": "しながわ観光協会",
-      "sourceId": "shinagawa-tourism",
-      "sourceType": "html",
-      "url": "https://shinagawa-kanko.or.jp/event/hoshi-univ-yakuso2026",
-      "publishedAt": "2026-11-17T00:00:00Z",
-      "dateKind": "published",
-      "collectedAt": "2026-11-17T16:18:53.602642Z",
-      "tags": [
-        "地域イベント"
-      ],
-      "locations": [],
-      "relevanceScore": 2,
-      "sourcePriority": 100
-    },
-    {
       "id": "26ace96fcd3600159ffb",
       "title": "【終了】小山八幡神社 「新嘗祭」・「ご飯に合うおかずフェス」",
       "summary": "2026年11月22日（日）、小山八幡神社にて「新嘗祭」・「ご飯に合うおかずフェス」が開催されます。 新嘗祭（にいなめさい）は、その年に収穫された新穀を神前に供え、実りへの感謝を捧げる行事です。当日は全国から奉納された新米を神社で炊き上げ、来場者へ無料で振る舞います（12:00～16:00 無くなり次第終了）。",
@@ -5472,48 +5074,6 @@ window.SHINAGAWA_NEWS = {
       "sourcePriority": 100
     },
     {
-      "id": "e0e8f52e9b955e6de9b5",
-      "title": "【電子入札】制限付き一般競争入札 工第113号（建築工事）",
-      "summary": "電子入札 工事件名：東海中学校屋内運動場防水改修その他工事 対象業種：建築工事 申請期限：令和8年11月25日 午後5時まで 詳細は、「東京電子自治体共同運営サービス＞電子調達＞入札情報＞発注案件情報」をご覧ください。 下記「関連情報」をクリックすると、該当画面が表示されます。発注案件表の案件情報を確認のうえ、 配布資料等欄に添付している「公告文」をよく読み、電子入札で希望申請してください。",
-      "source": "品川区 新着情報",
-      "sourceId": "shinagawa-city-new",
-      "sourceType": "rss",
-      "url": "https://www.city.shinagawa.tokyo.jp/jigyosha/nyusatsukeiyaku/1005346/1011539/1012257.html",
-      "publishedAt": "2026-11-15T23:05:03Z",
-      "dateKind": "published",
-      "collectedAt": "2026-11-17T16:18:53.602642Z",
-      "tags": [
-        "事件事故",
-        "子育て教育",
-        "都市開発"
-      ],
-      "locations": [],
-      "relevanceScore": 6,
-      "sourcePriority": 100
-    },
-    {
-      "id": "2d99bda6df8a903f71ab",
-      "title": "【電子入札】制限付き一般競争入札 工第112号（道路標示塗装）",
-      "summary": "電子入札 工事件名：自転車通行空間整備工事（大井） 対象業種：道路標示塗装 申請期限：令和8年11月25日 午後5時まで 詳細は、「東京電子自治体共同運営サービス＞電子調達＞入札情報＞発注案件情報」をご覧ください。 下記「関連情報」をクリックすると、該当画面が表示されます。発注案件表の案件情報を確認のうえ、 配布資料等欄に添付している「公告文」をよく読み、電子入札で希望申請してください。",
-      "source": "品川区 新着情報",
-      "sourceId": "shinagawa-city-new",
-      "sourceType": "rss",
-      "url": "https://www.city.shinagawa.tokyo.jp/jigyosha/nyusatsukeiyaku/1005346/1011539/1012429.html",
-      "publishedAt": "2026-11-15T23:05:03Z",
-      "dateKind": "published",
-      "collectedAt": "2026-11-17T16:18:53.602642Z",
-      "tags": [
-        "事件事故",
-        "都市開発",
-        "交通"
-      ],
-      "locations": [
-        "大井"
-      ],
-      "relevanceScore": 10,
-      "sourcePriority": 100
-    },
-    {
       "id": "74ffcfdb587596ad97e7",
       "title": "最新モデルに改装した「イトーヨーカドー大井町店」の売り場＝13日午前、東京都品川区 - ヨーカ堂、店舗の6割改装 28年、鮮魚と総菜注力 - 写真・画像(1/1)",
       "summary": "",
@@ -5734,42 +5294,6 @@ window.SHINAGAWA_NEWS = {
       "outletUrl": "https://www.asahi.com"
     },
     {
-      "id": "7385e238118e6763d725",
-      "title": "エシカルカフェ第5回「アップサイクルレザークラフトワークショップ」",
-      "summary": "",
-      "source": "品川区 新着情報",
-      "sourceId": "shinagawa-city-new",
-      "sourceType": "rss",
-      "url": "https://www.city.shinagawa.tokyo.jp/kurashi/sumai/1003539/1011826.html",
-      "publishedAt": "2026-11-15T02:28:52Z",
-      "dateKind": "published",
-      "collectedAt": "2026-11-17T16:18:53.602642Z",
-      "tags": [
-        "その他"
-      ],
-      "locations": [],
-      "relevanceScore": 0,
-      "sourcePriority": 100
-    },
-    {
-      "id": "5b332aa414c2d4ed788e",
-      "title": "【児童相談所】会計年度任用職員募集(令和9年4月1日以降採用）",
-      "summary": "",
-      "source": "品川区 新着情報",
-      "sourceId": "shinagawa-city-new",
-      "sourceType": "rss",
-      "url": "https://www.city.shinagawa.tokyo.jp/boshu/shokuinboshu/1011536.html",
-      "publishedAt": "2026-11-15T02:28:52Z",
-      "dateKind": "published",
-      "collectedAt": "2026-11-17T16:18:53.602642Z",
-      "tags": [
-        "子育て教育"
-      ],
-      "locations": [],
-      "relevanceScore": 2,
-      "sourcePriority": 100
-    },
-    {
       "id": "f48e131ee60838d69cc0",
       "title": "【品川区】30団体が活動を紹介「しながわ地域貢献活動展」11/21（土）きゅりあんで開催",
       "summary": "NPO法人やボランティア団体など30団体が集まる「しながわ地域貢献活動展」が、2026年11月21日（土）に大井町駅前のきゅりあん7階イベントホールで開かれます。地域の課題解決をめざす団体と直接交流できるイベントで、入場 […]",
@@ -5852,24 +5376,6 @@ window.SHINAGAWA_NEWS = {
       "sourcePriority": 100
     },
     {
-      "id": "e5458db59db5ab941d73",
-      "title": "2026-005「品川区福祉オンブズマン制度(素案)」に対する意見募集",
-      "summary": "",
-      "source": "品川区 新着情報",
-      "sourceId": "shinagawa-city-new",
-      "sourceType": "rss",
-      "url": "https://www.city.shinagawa.tokyo.jp/kusei/kohokocho/1006648/1006650/1006651/1006652/1012243.html",
-      "publishedAt": "2026-11-14T22:05:28Z",
-      "dateKind": "published",
-      "collectedAt": "2026-11-17T16:18:53.602642Z",
-      "tags": [
-        "福祉"
-      ],
-      "locations": [],
-      "relevanceScore": 12,
-      "sourcePriority": 100
-    },
-    {
       "id": "b64ed8f26d9713ff5e50",
       "title": "【12月19日、1月10日実施】プロスポーツ連携事業 フットサル＆バスケットボール教室",
       "summary": "",
@@ -5919,43 +5425,6 @@ window.SHINAGAWA_NEWS = {
       "tags": [
         "福祉",
         "地域イベント"
-      ],
-      "locations": [],
-      "relevanceScore": 10,
-      "sourcePriority": 100
-    },
-    {
-      "id": "cf22683ab7902e3b92a1",
-      "title": "歴史講座「江戸の地図出版を読み解くー日本橋・芝から東海道・品川へー」",
-      "summary": "",
-      "source": "品川区 新着情報",
-      "sourceId": "shinagawa-city-new",
-      "sourceType": "rss",
-      "url": "https://www.city.shinagawa.tokyo.jp/historyhp/event/moyoshi/1011978.html",
-      "publishedAt": "2026-11-14T22:05:02Z",
-      "dateKind": "published",
-      "collectedAt": "2026-11-17T16:18:53.602642Z",
-      "tags": [
-        "地域イベント"
-      ],
-      "locations": [],
-      "relevanceScore": 2,
-      "sourcePriority": 100
-    },
-    {
-      "id": "2c5bb2f5b1737c960da3",
-      "title": "令和8年11月15日執行 品川区長選挙",
-      "summary": "",
-      "source": "品川区 新着情報",
-      "sourceId": "shinagawa-city-new",
-      "sourceType": "rss",
-      "url": "https://www.city.shinagawa.tokyo.jp/kusei/senkyo/1010746/index.html",
-      "publishedAt": "2026-11-14T12:00:27Z",
-      "dateKind": "published",
-      "collectedAt": "2026-11-17T16:18:53.602642Z",
-      "tags": [
-        "行政",
-        "選挙政治"
       ],
       "locations": [],
       "relevanceScore": 10,
@@ -6157,24 +5626,6 @@ window.SHINAGAWA_NEWS = {
       "sourcePriority": 100
     },
     {
-      "id": "902f3b5a869c69985f75",
-      "title": "第6回U-10ホッケー品川カップに出場する「品川チャレンジャーズ」大募集",
-      "summary": "",
-      "source": "品川区 新着情報",
-      "sourceId": "shinagawa-city-new",
-      "sourceType": "rss",
-      "url": "https://www.city.shinagawa.tokyo.jp/bunka/bunkasports/1009534/1011581.html",
-      "publishedAt": "2026-11-13T01:15:44Z",
-      "dateKind": "published",
-      "collectedAt": "2026-11-17T16:18:53.602642Z",
-      "tags": [
-        "その他"
-      ],
-      "locations": [],
-      "relevanceScore": 2,
-      "sourcePriority": 100
-    },
-    {
       "id": "dcdcf58e3a1afbda27cd",
       "title": "大商業まつり2026",
       "summary": "2026年11月21日（土）、「大商業まつり2026」が開催されます。主催は品川区商店街連合会。 品川区内の商店街店舗や友好都市、企業のブースが約50軒、屋外のステージでは楽しいイベントが開催されます。また各種スポーツ体験や、ワークショップも。",
@@ -6209,24 +5660,6 @@ window.SHINAGAWA_NEWS = {
       ],
       "locations": [],
       "relevanceScore": 0,
-      "sourcePriority": 100
-    },
-    {
-      "id": "32c1ed8d4244d4cce1e5",
-      "title": "TOKYO周穫祭2026",
-      "summary": "2026年11月21日（土）・22日（日）、東京国際フォーラムにて「TOKYO周穫祭2026」が開催されます。 東京の各地域をもっと皆さんに知ってほしい！という想いから、各地の観光情報・特産品をぎゅっと集めたイベントが開催！ 食べて触れて・・・まるで旅をしているかのような気分があじわえる、そんなイベントです。",
-      "source": "しながわ観光協会",
-      "sourceId": "shinagawa-tourism",
-      "sourceType": "html",
-      "url": "https://shinagawa-kanko.or.jp/event/syuukaku2026",
-      "publishedAt": "2026-11-13T00:00:00Z",
-      "dateKind": "published",
-      "collectedAt": "2026-11-13T11:19:44.371902Z",
-      "tags": [
-        "地域イベント"
-      ],
-      "locations": [],
-      "relevanceScore": 2,
       "sourcePriority": 100
     },
     {
@@ -6333,24 +5766,6 @@ window.SHINAGAWA_NEWS = {
       "viaAggregator": "Googleニュース",
       "outlet": "Yahoo!ニュース",
       "outletUrl": "https://news.yahoo.co.jp"
-    },
-    {
-      "id": "3836cddb2df322214b04",
-      "title": "こどもの権利条例制定に向けたアンケート調査",
-      "summary": "（仮称）品川区こどもの権利条例の制定に向けて、アンケートを実施します。",
-      "source": "品川区 新着情報",
-      "sourceId": "shinagawa-city-new",
-      "sourceType": "rss",
-      "url": "https://www.city.shinagawa.tokyo.jp/kodomo/seishonen/1008886/1011761.html",
-      "publishedAt": "2026-11-12T07:35:18Z",
-      "dateKind": "published",
-      "collectedAt": "2026-11-17T16:18:53.602642Z",
-      "tags": [
-        "行政"
-      ],
-      "locations": [],
-      "relevanceScore": 10,
-      "sourcePriority": 100
     },
     {
       "id": "6507fb037695edbba280",
@@ -6505,42 +5920,6 @@ window.SHINAGAWA_NEWS = {
       "sourcePriority": 60
     },
     {
-      "id": "e202a7e326322583ca0c",
-      "title": "令和8年度品川区職員【看護師・歯科衛生・栄養士・臨時的任用（事務・保育士・栄養士・保健師）】募集",
-      "summary": "",
-      "source": "品川区 新着情報",
-      "sourceId": "shinagawa-city-new",
-      "sourceType": "rss",
-      "url": "https://www.city.shinagawa.tokyo.jp/boshu/shokuinboshu/1011986.html",
-      "publishedAt": "2026-11-10T23:33:33Z",
-      "dateKind": "published",
-      "collectedAt": "2026-11-17T16:18:53.602642Z",
-      "tags": [
-        "その他"
-      ],
-      "locations": [],
-      "relevanceScore": 10,
-      "sourcePriority": 100
-    },
-    {
-      "id": "250f315b744b70de3ede",
-      "title": "【電子入札】制限付き一般競争入札 工第111号（一般土木工事）",
-      "summary": "",
-      "source": "品川区 新着情報",
-      "sourceId": "shinagawa-city-new",
-      "sourceType": "rss",
-      "url": "https://www.city.shinagawa.tokyo.jp/jigyosha/nyusatsukeiyaku/1005346/1011539/1012234.html",
-      "publishedAt": "2026-11-10T23:32:21Z",
-      "dateKind": "published",
-      "collectedAt": "2026-11-17T16:18:53.602642Z",
-      "tags": [
-        "都市開発"
-      ],
-      "locations": [],
-      "relevanceScore": 2,
-      "sourcePriority": 100
-    },
-    {
       "id": "3700c39c6370db6c37f2",
       "title": "都市計画の案の縦覧・意見書の提出・説明会",
       "summary": "",
@@ -6663,64 +6042,6 @@ window.SHINAGAWA_NEWS = {
       "sourcePriority": 100
     },
     {
-      "id": "7c1cc2d2f0a11f41d298",
-      "title": "11月9日開催の委員会の結果を掲載。",
-      "summary": "11月9日開催の委員会の結果を掲載。 は 品川区議会 で公開された投稿です。",
-      "source": "品川区議会",
-      "sourceId": "shinagawa-council",
-      "sourceType": "rss",
-      "url": "https://gikai.city.shinagawa.tokyo.jp/info/20987.html",
-      "publishedAt": "2026-11-10T01:00:04Z",
-      "dateKind": "published",
-      "collectedAt": "2026-11-06T11:14:18.583664Z",
-      "tags": [
-        "選挙政治",
-        "地域イベント"
-      ],
-      "locations": [
-        "品川区議会"
-      ],
-      "relevanceScore": 14,
-      "sourcePriority": 100
-    },
-    {
-      "id": "052a92e163be57c79e37",
-      "title": "大井町トラックス「防災アクション」",
-      "summary": "2026年11 月15 日（日）、OIMACHI TRACKS内、TRACKS PARK にて「防災アクション」が開催されます。 今回は、OIMACHI TRACKSの中にある防災クイズを巡る「クイズ＆防災体験ラリー」をはじめ、大井消防署・仁医会ミラベル健診プラザ大井町・品川区防災課による防災・健康にまつわるさまざまな体験や、身体を動かして楽しむ「防災スポーツ®」など、防災について「知る・学ぶ・楽しむ」コンテンツが盛りだくさんです。さらに、「クイズ＆防災体験ラリー」の条件を…",
-      "source": "しながわ観光協会",
-      "sourceId": "shinagawa-tourism",
-      "sourceType": "html",
-      "url": "https://shinagawa-kanko.or.jp/event/bosai-a",
-      "publishedAt": "2026-11-10T00:00:00Z",
-      "dateKind": "published",
-      "collectedAt": "2026-11-10T17:10:27.530082Z",
-      "tags": [
-        "地域イベント"
-      ],
-      "locations": [
-        "大井"
-      ],
-      "relevanceScore": 14
-    },
-    {
-      "id": "de41042df8e99a2c9476",
-      "title": "「みんなでつくろう！品川汁 〜江戸東京野菜で楽しむ、まちの食卓交流会 〜」",
-      "summary": "2026年11月23日（月・祝）、 CAFE & HALL ours にて「みんなでつくろう！品川汁 〜江戸東京野菜で楽しむ、まちの食卓交流会 〜」が開催されます。 かつて品川宿周辺で栽培されていた「品川蕪（かぶ）」。 明治以降に姿を消しましたが、2004年に「 特定非営利活動法人 東海道品川宿なすびの花 」の皆さんが復活させました。",
-      "source": "しながわ観光協会",
-      "sourceId": "shinagawa-tourism",
-      "sourceType": "html",
-      "url": "https://shinagawa-kanko.or.jp/event/shinagawa-soup2026",
-      "publishedAt": "2026-11-10T00:00:00Z",
-      "dateKind": "published",
-      "collectedAt": "2026-11-10T07:34:01.294427Z",
-      "tags": [
-        "地域イベント"
-      ],
-      "locations": [],
-      "relevanceScore": 0,
-      "sourcePriority": 100
-    },
-    {
       "id": "a4a431368d97de69b7d8",
       "title": "下神明天祖神社「しんめい縁日」",
       "summary": "2026年11月28日（土）、29日（日） 下神明天祖神社 境内にて「しんめい縁日」が開催されます。 地域の商店や町会による出店や様々な屋台が並びます。詳しい内容は特設ページ（ https://shin-en.site/ ）よりご覧ください。",
@@ -6817,27 +6138,6 @@ window.SHINAGAWA_NEWS = {
       "sourcePriority": 100
     },
     {
-      "id": "eb6fda9acc0fe8286a96",
-      "title": "11月6日開催の委員会の結果を掲載。",
-      "summary": "11月6日開催の委員会の結果を掲載。 は 品川区議会 で公開された投稿です。",
-      "source": "品川区議会",
-      "sourceId": "shinagawa-council",
-      "sourceType": "rss",
-      "url": "https://gikai.city.shinagawa.tokyo.jp/info/20967.html",
-      "publishedAt": "2026-11-09T01:00:47Z",
-      "dateKind": "published",
-      "collectedAt": "2026-11-05T01:33:42.073247Z",
-      "tags": [
-        "選挙政治",
-        "地域イベント"
-      ],
-      "locations": [
-        "品川区議会"
-      ],
-      "relevanceScore": 14,
-      "sourcePriority": 100
-    },
-    {
       "id": "2ba20cfdb7d86c24dc2a",
       "title": "神奈川県山北町との交流",
       "summary": "",
@@ -6856,24 +6156,6 @@ window.SHINAGAWA_NEWS = {
       "sourcePriority": 100
     },
     {
-      "id": "b3ae72a92e396dfafa0d",
-      "title": "令和8年度品川区職員【福祉（保育士）】募集",
-      "summary": "令和8年度品川区職員【福祉（保育士）】募集",
-      "source": "品川区 新着情報",
-      "sourceId": "shinagawa-city-new",
-      "sourceType": "rss",
-      "url": "https://www.city.shinagawa.tokyo.jp/boshu/shokuinboshu/1011962.html",
-      "publishedAt": "2026-11-09T00:26:32Z",
-      "dateKind": "published",
-      "collectedAt": "2026-11-17T16:18:53.602642Z",
-      "tags": [
-        "福祉"
-      ],
-      "locations": [],
-      "relevanceScore": 12,
-      "sourcePriority": 100
-    },
-    {
       "id": "18f0a336b1a6f575ec1a",
       "title": "チエルネクサス、さくらインターネット主催ウェビナー「300万人の学びを支えるサービスから学ぶ！」に登壇",
       "summary": "[チエル株式会社] 学校教育におけるICT利活用を支援するチエル株式会社（本社：東京都品川区、代表取締役：川居 睦）のグループ会社である、チエルネクサス株式会社（本社：東京都品川区、代表取締役：品田 淳智）は、2026年11月24...",
@@ -6887,23 +6169,6 @@ window.SHINAGAWA_NEWS = {
       "tags": [
         "子育て教育",
         "福祉"
-      ],
-      "locations": [],
-      "relevanceScore": 10
-    },
-    {
-      "id": "2f32af5e33ee425a0966",
-      "title": "トラックと車が衝突事故 歩行者巻き込み4人けが 東京・品川区",
-      "summary": "トラックと車が衝突事故 歩行者巻き込み4人けが 東京・品川区",
-      "source": "FNNプライムオンライン",
-      "sourceId": "fnn-news",
-      "sourceType": "rss",
-      "url": "https://www.fnn.jp/articles/-/1148566",
-      "publishedAt": "2026-11-08T21:56:00Z",
-      "dateKind": "published",
-      "collectedAt": "2026-11-09T01:03:28.462282Z",
-      "tags": [
-        "事件事故"
       ],
       "locations": [],
       "relevanceScore": 10
@@ -7203,27 +6468,6 @@ window.SHINAGAWA_NEWS = {
       "sourcePriority": 100
     },
     {
-      "id": "5387f993d40e48ca949f",
-      "title": "11月5日開催の委員会の結果を掲載。",
-      "summary": "11月5日開催の委員会の結果を掲載。 は 品川区議会 で公開された投稿です。",
-      "source": "品川区議会",
-      "sourceId": "shinagawa-council",
-      "sourceType": "rss",
-      "url": "https://gikai.city.shinagawa.tokyo.jp/info/20963.html",
-      "publishedAt": "2026-11-06T02:00:31Z",
-      "dateKind": "published",
-      "collectedAt": "2026-11-04T11:19:21.330749Z",
-      "tags": [
-        "選挙政治",
-        "地域イベント"
-      ],
-      "locations": [
-        "品川区議会"
-      ],
-      "relevanceScore": 14,
-      "sourcePriority": 100
-    },
-    {
       "id": "74a6f81d0b67f9e8dc80",
       "title": "第48回 荏原第四地区子どもまつり(品川区民まつり)を開催",
       "summary": "",
@@ -7264,27 +6508,6 @@ window.SHINAGAWA_NEWS = {
         "スクエア荏原"
       ],
       "relevanceScore": 10
-    },
-    {
-      "id": "54168d6bf1da33397873",
-      "title": "11月4日開催の委員会の結果を掲載。",
-      "summary": "11月4日開催の委員会の結果を掲載。 は 品川区議会 で公開された投稿です。",
-      "source": "品川区議会",
-      "sourceId": "shinagawa-council",
-      "sourceType": "rss",
-      "url": "https://gikai.city.shinagawa.tokyo.jp/info/20958.html",
-      "publishedAt": "2026-11-05T09:37:12Z",
-      "dateKind": "published",
-      "collectedAt": "2026-11-02T19:38:44.437160Z",
-      "tags": [
-        "選挙政治",
-        "地域イベント"
-      ],
-      "locations": [
-        "品川区議会"
-      ],
-      "relevanceScore": 14,
-      "sourcePriority": 100
     },
     {
       "id": "75570afbaa4a08e07d0d",
@@ -7373,26 +6596,6 @@ window.SHINAGAWA_NEWS = {
       "relevanceScore": 12
     },
     {
-      "id": "6c451630e325c07d7a93",
-      "title": "第４回定例会の議会放送番組表を掲載。",
-      "summary": "第４回定例会の議会放送番組表を掲載。 は 品川区議会 で公開された投稿です。",
-      "source": "品川区議会",
-      "sourceId": "shinagawa-council",
-      "sourceType": "rss",
-      "url": "https://gikai.city.shinagawa.tokyo.jp/news/20971.html",
-      "publishedAt": "2026-11-05T05:54:44Z",
-      "dateKind": "published",
-      "collectedAt": "2026-11-05T11:17:27.383505Z",
-      "tags": [
-        "選挙政治"
-      ],
-      "locations": [
-        "品川区議会"
-      ],
-      "relevanceScore": 14,
-      "sourcePriority": 100
-    },
-    {
       "id": "3f6587722484447cd782",
       "title": "【品川区】7月から工事で休業していた五反田「桜田みそら」が11/10(火)に営業再開",
       "summary": "西五反田2丁目の「濃厚背脂みそらーめん 桜田みそら」が、2026年11月10日（火）から営業を再開します。店舗の工事のため、7月から長く休業していました。 休業に入ったのは7月22日（水）で、そのときは営業再開の時期は未 […]",
@@ -7411,46 +6614,6 @@ window.SHINAGAWA_NEWS = {
       ],
       "relevanceScore": 14,
       "sourcePriority": 60
-    },
-    {
-      "id": "c53dfc45fbc7c075e53e",
-      "title": "大崎ニューシティ「第5回 パン＆スイーツマルシェ」",
-      "summary": "2026年11月15日（日）・16日（月）、「大崎ニューシティパン＆スイーツマルシェ」が開催されます。 品川区内の人気店が大崎ニューシティに大集合。パンやスイーツを販売します。",
-      "source": "しながわ観光協会",
-      "sourceId": "shinagawa-tourism",
-      "sourceType": "html",
-      "url": "https://shinagawa-kanko.or.jp/event/breadmarche2026",
-      "publishedAt": "2026-11-05T00:00:00Z",
-      "dateKind": "published",
-      "collectedAt": "2026-11-05T20:09:38.691567Z",
-      "tags": [
-        "地域イベント"
-      ],
-      "locations": [
-        "大崎",
-        "大崎ニューシティ"
-      ],
-      "relevanceScore": 16
-    },
-    {
-      "id": "e312ca6f91b75e19fc38",
-      "title": "【終了】不動前 ほおバル よくバル はしご酒 2026",
-      "summary": "2026年11月5日（木）～7日（土）、「不動前 ほおバルよくバル はしご酒」が開催されます。 不動前駅前通り商店街の人気のバルイベント。 従来の参加店を巡る街バルイベント「中バル」に加え、今年から新たに駅通りの商店街を中心とした「外バル」が登場。外呑みスペースや露店、イベントブースなどが並びます。（外バルの開催は、6日と7日の2日間のみ）",
-      "source": "しながわ観光協会",
-      "sourceId": "shinagawa-tourism",
-      "sourceType": "html",
-      "url": "https://shinagawa-kanko.or.jp/event/hoobaluyokubalu2026",
-      "publishedAt": "2026-11-05T00:00:00Z",
-      "dateKind": "published",
-      "collectedAt": "2026-11-05T11:17:27.383505Z",
-      "tags": [
-        "交通",
-        "地域イベント"
-      ],
-      "locations": [
-        "不動前駅"
-      ],
-      "relevanceScore": 4
     },
     {
       "id": "bfc485834043723ff476",
@@ -7472,25 +6635,6 @@ window.SHINAGAWA_NEWS = {
         "大井競馬場"
       ],
       "relevanceScore": 20
-    },
-    {
-      "id": "d5f267cc019c6945ac8f",
-      "title": "戸越銀座の中華料理店で火事 食料品や油などの保管倉庫から出火 1人ケガ 東京・品川区",
-      "summary": "戸越銀座の中華料理店で火事 食料品や油などの保管倉庫から出火 1人ケガ 東京・品川区",
-      "source": "FNNプライムオンライン",
-      "sourceId": "fnn-news",
-      "sourceType": "rss",
-      "url": "https://www.fnn.jp/articles/-/1146014",
-      "publishedAt": "2026-11-04T10:09:00Z",
-      "dateKind": "published",
-      "collectedAt": "2026-11-04T19:55:58.685584Z",
-      "tags": [
-        "その他"
-      ],
-      "locations": [
-        "戸越"
-      ],
-      "relevanceScore": 12
     },
     {
       "id": "814e2895ccbe7b813f4c",
@@ -7579,24 +6723,6 @@ window.SHINAGAWA_NEWS = {
       "outletUrl": "https://news.ksb.co.jp"
     },
     {
-      "id": "fcac67a1e64070111ac6",
-      "title": "「やさしい日本語講座」開催",
-      "summary": "",
-      "source": "品川区 新着情報",
-      "sourceId": "shinagawa-city-new",
-      "sourceType": "rss",
-      "url": "https://www.city.shinagawa.tokyo.jp/kurashi/tabunka/1011708/1004734.html",
-      "publishedAt": "2026-11-04T02:01:04Z",
-      "dateKind": "published",
-      "collectedAt": "2026-11-17T16:18:53.602642Z",
-      "tags": [
-        "地域イベント"
-      ],
-      "locations": [],
-      "relevanceScore": 2,
-      "sourcePriority": 100
-    },
-    {
       "id": "2a6248b419ee670d96dd",
       "title": "品川宿交流館「第三回 品川宿場寄席」",
       "summary": "2026年11月18日（水）、19日（木）、20日（金）、品川宿交流館にて「品川宿場寄席」が開かれます。 出演は、品川区在住、真打落語家の柳家吉緑、二つ目講談師の一龍齋貞奈。日替わりゲストも迎え、楽しいひとときとなりそうです。",
@@ -7650,24 +6776,6 @@ window.SHINAGAWA_NEWS = {
         "五反田駅"
       ],
       "relevanceScore": 16
-    },
-    {
-      "id": "156bb5f1ab461db11cc2",
-      "title": "令和8年度マンション管理セミナー（第一回）参加者募集（申込み11月19日まで）",
-      "summary": "",
-      "source": "品川区 新着情報",
-      "sourceId": "shinagawa-city-new",
-      "sourceType": "rss",
-      "url": "https://www.city.shinagawa.tokyo.jp/kurashi/sumai/1009380/1011964.html",
-      "publishedAt": "2026-11-02T08:27:50Z",
-      "dateKind": "published",
-      "collectedAt": "2026-11-17T16:18:53.602642Z",
-      "tags": [
-        "都市開発"
-      ],
-      "locations": [],
-      "relevanceScore": 4,
-      "sourcePriority": 100
     },
     {
       "id": "2174a969b4e9a345a1c4",
@@ -7797,25 +6905,6 @@ window.SHINAGAWA_NEWS = {
       "sourcePriority": 100
     },
     {
-      "id": "3f21a56b5127536f2d87",
-      "title": "しながわ学びの杜 しなカレント講座第5回「幕末の江戸幕府と小栗忠順-開明的な保守派」（12月21日開催）",
-      "summary": "生涯にわたる学びなおしのきっかけとして幅広いジャンルのテーマを設定し、多彩で充実した講座です。 幕末、地球を一周して帰ってきた開明的な旗本・小栗忠順は、滅びゆく幕府を支え続けたことで、新政府からは逆賊扱いで処刑されました。教科書に載らない2027年歴史ドラマの主人公を前向きにとらえ直す、楽しい講義です。",
-      "source": "品川区 新着情報",
-      "sourceId": "shinagawa-city-new",
-      "sourceType": "rss",
-      "url": "https://www.city.shinagawa.tokyo.jp/bunka/shogaigakushu/1003706/1003708/1011732.html",
-      "publishedAt": "2026-11-02T01:00:06Z",
-      "dateKind": "published",
-      "collectedAt": "2026-11-19T12:03:37.516426Z",
-      "tags": [
-        "地域イベント",
-        "文化歴史"
-      ],
-      "locations": [],
-      "relevanceScore": 2,
-      "sourcePriority": 100
-    },
-    {
       "id": "fde7cc4f856228595e01",
       "title": "平田梨奈×「推しガチャ(R)」コラボ企画を10月31日より開催！サイン入りチェキ付きSOLUNAグッズや、あなたの質問に答える個別動画が登場",
       "summary": "[株式会社Ｏｓｈｉｍａｔｅ] 株式会社Oshimate（本社：東京都品川区西五反田3丁目15番6号、代表取締役：孫 熙久）は、同社が企画・運営するオンラインくじサービス「推しガチャ(R)」において、平田梨奈との期間限定コラボ企画「ひらりーから...",
@@ -7833,24 +6922,6 @@ window.SHINAGAWA_NEWS = {
         "西五反田"
       ],
       "relevanceScore": 12
-    },
-    {
-      "id": "83c8fd4aa20f8adcef64",
-      "title": "地域猫活動学びの会",
-      "summary": "地域猫活動の概要に加え、不妊・去勢手術後の猫の行方など、活動の実態に迫った内容となっております。 人にとっても猫にとっても快適な暮らしが送れる「きっかけ」となれば幸いです。",
-      "source": "品川区 新着情報",
-      "sourceId": "shinagawa-city-new",
-      "sourceType": "rss",
-      "url": "https://www.city.shinagawa.tokyo.jp/kurashi/pet/1003219/1011741.html",
-      "publishedAt": "2026-11-01T15:05:09Z",
-      "dateKind": "published",
-      "collectedAt": "2026-11-19T12:03:37.516426Z",
-      "tags": [
-        "その他"
-      ],
-      "locations": [],
-      "relevanceScore": 0,
-      "sourcePriority": 100
     },
     {
       "id": "c8b5b9e74d1c54dcb463",
@@ -7916,48 +6987,6 @@ window.SHINAGAWA_NEWS = {
       "relevanceScore": 10
     },
     {
-      "id": "9a3092b495e1a10d770a",
-      "title": "区立高齢者住宅の募集案内を配布（11月2日（月曜日）から）",
-      "summary": "区内地域センター、シルバーセンター、サービスコーナー、品川区役所（高齢者地域支援課） ※添付資料からもダウンロードできますのでご活用ください。 期間／令和8年11月16日(月曜日)～11月25日(水曜日) ※土日・祝日を除く 時間／午前8時30分～午後5時 会場／本庁舎3階 高齢者地域支援課 高齢者住宅担当窓口",
-      "source": "品川区 新着情報",
-      "sourceId": "shinagawa-city-new",
-      "sourceType": "rss",
-      "url": "https://www.city.shinagawa.tokyo.jp/kenko/koreisha/1004284/1011730.html",
-      "publishedAt": "2026-10-31T23:05:03Z",
-      "dateKind": "published",
-      "collectedAt": "2026-11-19T12:03:37.516426Z",
-      "tags": [
-        "行政",
-        "福祉"
-      ],
-      "locations": [
-        "品川区役所"
-      ],
-      "relevanceScore": 24,
-      "sourcePriority": 100
-    },
-    {
-      "id": "7d91c724a772b36d0398",
-      "title": "エシカルカフェ第4回「アラスカ写真家 松本紀生さんライブシアター」",
-      "summary": "エコルとごし 多目的スペース （東京都品川区豊町2-1-30） アラスカではほかの地域と比べて約3倍の速さで温暖化が進んでいるといわれます。",
-      "source": "品川区 新着情報",
-      "sourceId": "shinagawa-city-new",
-      "sourceType": "rss",
-      "url": "https://www.city.shinagawa.tokyo.jp/kurashi/sumai/1003539/1011762.html",
-      "publishedAt": "2026-10-31T23:05:03Z",
-      "dateKind": "published",
-      "collectedAt": "2026-11-19T12:03:37.516426Z",
-      "tags": [
-        "環境"
-      ],
-      "locations": [
-        "豊町",
-        "エコルとごし"
-      ],
-      "relevanceScore": 14,
-      "sourcePriority": 100
-    },
-    {
       "id": "d070a7000a669f0b1d73",
       "title": "東京都立産業技術大学院大学パートナーシップ講座「第34回AIITフォーラム」共同開催(12月1日～28日オンライン 講座)",
       "summary": "あらゆる世代に多彩な生涯学習講座を提供する「しながわ学びの杜」。 産業や文化などをテーマに、日常生活に活かせるきっかけとなるような内容を、 様々な観点から学ぶ入門講座です。 東京都立産業技術大学院大学と品川区の共催で開催する、受講料無料の公開講座です。 パソコンやスマートフォンなどから視聴可能なオンラインでの開催です。 令和8年度は、「はじめて学ぶ生成AI」ー身近な活用例と社会との関わりーについてご紹介します。 2026年12月1日（火曜日）から2026年12月28日（月曜…",
@@ -7974,67 +7003,6 @@ window.SHINAGAWA_NEWS = {
       ],
       "locations": [],
       "relevanceScore": 10,
-      "sourcePriority": 100
-    },
-    {
-      "id": "6a5f824207b86a764dcc",
-      "title": "星薬科大学公開講座 秋の薬草見学会（11月21日 土曜日開催）",
-      "summary": "星薬科大学 （品川区荏原2－4－41） ※ご来場の際は公共交通機関をご利用ください。 あらゆる世代に多彩な生涯学習講座を提供する「しながわ学びの杜」 品川区内および近隣区の学校と連携して、各学校の特色や強みをいかした講座です。 様々な分野における、専門的でより深い学習の機会を創出します。",
-      "source": "品川区 新着情報",
-      "sourceId": "shinagawa-city-new",
-      "sourceType": "rss",
-      "url": "https://www.city.shinagawa.tokyo.jp/bunka/shogaigakushu/1003706/1003708/1011765.html",
-      "publishedAt": "2026-10-31T15:05:42Z",
-      "dateKind": "published",
-      "collectedAt": "2026-11-19T12:03:37.516426Z",
-      "tags": [
-        "子育て教育",
-        "地域イベント"
-      ],
-      "locations": [
-        "荏原"
-      ],
-      "relevanceScore": 16,
-      "sourcePriority": 100
-    },
-    {
-      "id": "688547586e9886be3689",
-      "title": "令和8年度品川区障害者作品展",
-      "summary": "障害者作品展は障害のある方への理解を深めるために開催される作品展です。 障害のある方が作成した、書道・絵画・手工芸の力作をぜひご覧ください。 2026年11月20日（金曜日）から2026年11月24日（火曜日）まで",
-      "source": "品川区 新着情報",
-      "sourceId": "shinagawa-city-new",
-      "sourceType": "rss",
-      "url": "https://www.city.shinagawa.tokyo.jp/kenko/shogai/1002758/1011763.html",
-      "publishedAt": "2026-10-31T15:05:40Z",
-      "dateKind": "published",
-      "collectedAt": "2026-11-19T12:03:37.516426Z",
-      "tags": [
-        "福祉",
-        "地域イベント"
-      ],
-      "locations": [],
-      "relevanceScore": 8,
-      "sourcePriority": 100
-    },
-    {
-      "id": "551006ebcc66e0d7047d",
-      "title": "年末保育(令和8年度)",
-      "summary": "区内在住で、年末に保護者が就労のため保育が必要な満4カ月から就学前までのお子さんをお預かりします。 必要書類と利用料金を確認し、中延保育園は「品川区電子申請サービス」内「【保育施設運営課】年末保育受付申請」から、 大井保育園は「大井保育園のホームページ」からお申し込みください。 令和8年12月29日（火曜日）、30日（水曜日） 午前7時30分～午後6時30分の間で、保育が必要な時間",
-      "source": "品川区 新着情報",
-      "sourceId": "shinagawa-city-new",
-      "sourceType": "rss",
-      "url": "https://www.city.shinagawa.tokyo.jp/kodomo/hoikuenyochien/1002030/1011596.html",
-      "publishedAt": "2026-10-31T15:05:36Z",
-      "dateKind": "published",
-      "collectedAt": "2026-11-19T12:03:37.516426Z",
-      "tags": [
-        "子育て教育"
-      ],
-      "locations": [
-        "大井",
-        "中延"
-      ],
-      "relevanceScore": 14,
       "sourcePriority": 100
     },
     {
@@ -8070,24 +7038,6 @@ window.SHINAGAWA_NEWS = {
       "tags": [
         "福祉",
         "地域イベント"
-      ],
-      "locations": [],
-      "relevanceScore": 8,
-      "sourcePriority": 100
-    },
-    {
-      "id": "01709128b158a27b1519",
-      "title": "品川区障害者週間 記念のつどい",
-      "summary": "",
-      "source": "品川区 新着情報",
-      "sourceId": "shinagawa-city-new",
-      "sourceType": "rss",
-      "url": "https://www.city.shinagawa.tokyo.jp/kenko/shogai/1009484/1011796.html",
-      "publishedAt": "2026-10-31T15:00:00Z",
-      "dateKind": "published",
-      "collectedAt": "2026-11-19T12:03:37.516426Z",
-      "tags": [
-        "福祉"
       ],
       "locations": [],
       "relevanceScore": 8,
@@ -8285,45 +7235,6 @@ window.SHINAGAWA_NEWS = {
       "sourcePriority": 100
     },
     {
-      "id": "69ea445a81fad5c26877",
-      "title": "空き家対策セミナーの開催（品川区後援）",
-      "summary": "",
-      "source": "品川区 新着情報",
-      "sourceId": "shinagawa-city-new",
-      "sourceType": "rss",
-      "url": "https://www.city.shinagawa.tokyo.jp/kurashi/sumai/1009378/1011737.html",
-      "publishedAt": "2026-10-29T09:00:16Z",
-      "dateKind": "published",
-      "collectedAt": "2026-11-19T12:03:37.516426Z",
-      "tags": [
-        "地域イベント"
-      ],
-      "locations": [],
-      "relevanceScore": 8,
-      "sourcePriority": 100
-    },
-    {
-      "id": "04d783a01f54ae459e82",
-      "title": "JR大崎駅近くで銅線約220キロ窃盗か 男（26）逮捕",
-      "summary": "",
-      "source": "日テレNEWS NNN",
-      "sourceId": "ntv-news",
-      "sourceType": "rss",
-      "url": "https://news.ntv.co.jp/category/society/ea67f5acea454b0ebcf05e6bcd0fac68",
-      "publishedAt": "2026-10-29T07:00:00Z",
-      "dateKind": "published",
-      "collectedAt": "2026-10-29T10:15:53.320004Z",
-      "tags": [
-        "事件事故",
-        "交通"
-      ],
-      "locations": [
-        "大崎",
-        "大崎駅"
-      ],
-      "relevanceScore": 8
-    },
-    {
       "id": "40a15c10203fb7254812",
       "title": "【サイバー攻撃や外部サービスの障害でも、現場の重要業務を止めない】イオレ、液浸冷却を活用した「閉域エッジ基盤」のPoCを実施、参加事業者およびセキュリティパートナーを募集",
       "summary": "[株式会社イオレ] 株式会社イオレ（本社：東京都港区、代表取締役社長 兼 CEO：瀧野 諭吾、以下イオレ）と、イオレが本年11月末に完全子会社化を予定しているWOODMAN株式会社（本社：東京都品川区、代表取締役：小野 慎二郎、以...",
@@ -8419,44 +7330,6 @@ window.SHINAGAWA_NEWS = {
       "relevanceScore": 10
     },
     {
-      "id": "7ec0cfc2bfaabe26f63e",
-      "title": "STUDIO EASE 目黒「日本蒸奇博覧会 2026」",
-      "summary": "2026年10月31日（土）、11月1日（日）目黒駅より徒歩5分のSTUDIO EASE目黒にて今年も「日本蒸奇博覧会 2026」が開催されます。主催は 一般社団法人スチームパンク協会 。 「スチームパンク（Steampunk）」とは、今の世界とは異なる文化や科学技術で発展した「未来世界」を意味するSFジャンルのひとつ。まるで海外の街角のようなSTUDIO EASEを会場に、 全国から集うクリエイターや職人によるオリジナル作品即売会をメインに、フォト体験、音楽ライブ、個性派…",
-      "source": "しながわ観光協会",
-      "sourceId": "shinagawa-tourism",
-      "sourceType": "html",
-      "url": "https://shinagawa-kanko.or.jp/event/steampunk2026",
-      "publishedAt": "2026-10-28T00:00:00Z",
-      "dateKind": "published",
-      "collectedAt": "2026-10-28T05:59:17.229604Z",
-      "tags": [
-        "交通",
-        "地域イベント"
-      ],
-      "locations": [
-        "目黒駅"
-      ],
-      "relevanceScore": 4
-    },
-    {
-      "id": "52c50a4fb4174f902fd4",
-      "title": "大盛湯 Ｘ 筆文字アート体験",
-      "summary": "2026年11月1日（日）～3日（火・祝）、大盛湯にて「筆文字アート体験」が開催されます。 主催は、合同会社梵梵 Terrace。開店前の静かな時間帯に、脱衣所を貸し切った特別な空間で筆文字アートを楽しめる約1時間半の体験イベントです。 アート体験のあとは、開店直後の澄んだお湯にゆっくり浸かれる入浴チケットが付いています。",
-      "source": "しながわ観光協会",
-      "sourceId": "shinagawa-tourism",
-      "sourceType": "html",
-      "url": "https://shinagawa-kanko.or.jp/event/bonbon",
-      "publishedAt": "2026-10-28T00:00:00Z",
-      "dateKind": "published",
-      "collectedAt": "2026-10-28T05:59:17.229604Z",
-      "tags": [
-        "地域イベント",
-        "店舗開店閉店"
-      ],
-      "locations": [],
-      "relevanceScore": 2
-    },
-    {
       "id": "1578f738651034967046",
       "title": "DYM人事部主催「第23回 人事クラブ（人事交流会）」開催",
       "summary": "[DYM] WEB事業、人材事業、海外医療事業などを中心に、M&A事業やスポーツ事業など多角的に事業を展開する株式会社DYM（読み：ディーワイエム、本社：東京都品川区、代表取締役社長：水谷佑毅）は、2026年10月14日（...",
@@ -8509,26 +7382,6 @@ window.SHINAGAWA_NEWS = {
         "天王洲"
       ],
       "relevanceScore": 4
-    },
-    {
-      "id": "67ef2924f23e968fba95",
-      "title": "大井競馬場フリーマーケット -Tokyo City Flea Market- 11月",
-      "summary": "「Tokyo City Flea Market」は毎週土曜日・日曜日に大井競馬場第一駐車場で開催される都内最大級のフリーマーケットです。 専門的なお店も多数出店。バラエティ豊かな品揃えで、地元客だけでなく海外からの観光客も訪れます。週末は、大井競馬場でお宝探しはいかがでしょう。",
-      "source": "しながわ観光協会",
-      "sourceId": "shinagawa-tourism",
-      "sourceType": "html",
-      "url": "https://shinagawa-kanko.or.jp/event/tokyo-city-flea-market-202611",
-      "publishedAt": "2026-10-27T00:00:00Z",
-      "dateKind": "published",
-      "collectedAt": "2026-10-27T09:12:52.738199Z",
-      "tags": [
-        "地域イベント"
-      ],
-      "locations": [
-        "大井",
-        "大井競馬場"
-      ],
-      "relevanceScore": 10
     },
     {
       "id": "25a051e6ff31b6926e7a",
@@ -8606,46 +7459,6 @@ window.SHINAGAWA_NEWS = {
         "大井"
       ],
       "relevanceScore": 4
-    },
-    {
-      "id": "0880f980bb40e04cf77a",
-      "title": "【11/6,7,8限定】しながわクルーズ「水上オペラ特別便」（夜）",
-      "summary": "品川区と（一社）天王洲・キャナルサイド活性化協会では、屋形船や観光船で巡る「しながわクルーズ」を年間を通じて運航しています。 11月6日（金）、7日（土）、8日（日）は、「 天王洲水上オペラ2026『リトルマーメイド』」の公演に合わせ、開演前にロマンチックな天王洲の夜景とレインボーブリッジを船上から楽しむ特別クルーズを運航。船内では1ドリンクをお楽しみいただけます。また、オペラ観覧（SS席）がセットになったセットチケットもご用意しています。",
-      "source": "しながわ観光協会",
-      "sourceId": "shinagawa-tourism",
-      "sourceType": "html",
-      "url": "https://shinagawa-kanko.or.jp/event/shinagawacruise202611opera",
-      "publishedAt": "2026-10-26T00:00:00Z",
-      "dateKind": "published",
-      "collectedAt": "2026-10-26T13:22:56.535720Z",
-      "tags": [
-        "その他"
-      ],
-      "locations": [
-        "天王洲"
-      ],
-      "relevanceScore": 14
-    },
-    {
-      "id": "cd7b93c9a64780bdb74a",
-      "title": "REACH大崎クラフトマーケット",
-      "summary": "2026年11月4日（水）、JR大崎駅南口東西自由通路夢さん橋にて「REACH大崎クラフトマーケット」が開催されます。 雑貨やアクセサリーなど、個性豊かな作品が集まる毎月恒例の「手作り市」。大崎駅から徒歩0分というアクセスの良さで、周辺住民だけでなくオフィスワーカーにも人気のクラフトマーケットです。",
-      "source": "しながわ観光協会",
-      "sourceId": "shinagawa-tourism",
-      "sourceType": "html",
-      "url": "https://shinagawa-kanko.or.jp/event/reachcraftmarket-202611",
-      "publishedAt": "2026-10-26T00:00:00Z",
-      "dateKind": "published",
-      "collectedAt": "2026-10-26T05:04:32.365725Z",
-      "tags": [
-        "交通",
-        "地域イベント"
-      ],
-      "locations": [
-        "大崎",
-        "大崎駅"
-      ],
-      "relevanceScore": 8
     },
     {
       "id": "10e3bd6a4cc922cfef2a",
@@ -8742,26 +7555,6 @@ window.SHINAGAWA_NEWS = {
       "relevanceScore": 4
     },
     {
-      "id": "d86df5d87d6d1734fcf5",
-      "title": "第4回定例会のポスターを掲載。",
-      "summary": "第4回定例会のポスターを掲載。 は 品川区議会 で公開された投稿です。",
-      "source": "品川区議会",
-      "sourceId": "shinagawa-council",
-      "sourceType": "rss",
-      "url": "https://gikai.city.shinagawa.tokyo.jp/news/20936.html",
-      "publishedAt": "2026-10-23T08:16:40Z",
-      "dateKind": "published",
-      "collectedAt": "2026-10-23T11:53:03.744011Z",
-      "tags": [
-        "選挙政治"
-      ],
-      "locations": [
-        "品川区議会"
-      ],
-      "relevanceScore": 14,
-      "sourcePriority": 100
-    },
-    {
       "id": "3a2d7d5c51d61b229965",
       "title": "大井第2地域情報ニュース 2026年11月号",
       "summary": "",
@@ -8825,27 +7618,6 @@ window.SHINAGAWA_NEWS = {
       "outletUrl": "https://www.yomiuri.co.jp"
     },
     {
-      "id": "47a3a5a8886a2c4cac02",
-      "title": "10月22日開催の委員会の結果を掲載。",
-      "summary": "10月22日開催の委員会の結果を掲載。 は 品川区議会 で公開された投稿です。",
-      "source": "品川区議会",
-      "sourceId": "shinagawa-council",
-      "sourceType": "rss",
-      "url": "https://gikai.city.shinagawa.tokyo.jp/info/20927.html",
-      "publishedAt": "2026-10-23T05:01:43Z",
-      "dateKind": "published",
-      "collectedAt": "2026-10-21T12:07:10.601491Z",
-      "tags": [
-        "選挙政治",
-        "地域イベント"
-      ],
-      "locations": [
-        "品川区議会"
-      ],
-      "relevanceScore": 14,
-      "sourcePriority": 100
-    },
-    {
       "id": "449bd29a12a17ccdb880",
       "title": "躯体工事の次世代の担い手へ。躯体サブコンのエルライン、2027年卒内定式を開催",
       "summary": "[株式会社エルライン] 株式会社エルライン（本社：東京都品川区東品川2-1-11 ハーバープレミアムビル5階、代表取締役社長：浅野勝人、以下エルライン）は、2026年10月1日（木）、エルライン本社にて「2027年卒 内定式」を開催し、グル...",
@@ -8904,25 +7676,6 @@ window.SHINAGAWA_NEWS = {
       "relevanceScore": 8
     },
     {
-      "id": "3a1843e992fbc7f724f5",
-      "title": "品川らくご会 Vol.1 柳家吉緑独演「芝浜」",
-      "summary": "2026年11月28日（土）、品川区立品川歴史館 2階講堂にて、「品川らくご会 Vol.1 」が開催されます。 初回となる今回は、品川区在住の真打・柳家吉緑の独演会です。同館で開催中の特別展「 品川湾から東京港へー未完の港湾都市ー 」に合わせ、情緒あふれる人情噺の名作『芝浜』を口演します。 記念すべき第一回目のゲストは、動物ものまねでお馴染みの江戸家猫八師匠です。",
-      "source": "しながわ観光協会",
-      "sourceId": "shinagawa-tourism",
-      "sourceType": "html",
-      "url": "https://shinagawa-kanko.or.jp/event/rakugo1",
-      "publishedAt": "2026-10-23T00:00:00Z",
-      "dateKind": "published",
-      "collectedAt": "2026-10-23T17:19:41.701744Z",
-      "tags": [
-        "地域イベント"
-      ],
-      "locations": [
-        "品川歴史館"
-      ],
-      "relevanceScore": 12
-    },
-    {
       "id": "8461308f888f81c1217d",
       "title": "天王洲をスタートアップの集積拠点へ。寺田倉庫、ワークプレイス事業「Creation Hub TENNOZ」を始動",
       "summary": "[寺田倉庫] 寺田倉庫株式会社（東京都品川区 代表取締役社長：寺田航平）は、スタートアップの成長支援および天王洲におけるビジネスイノベーション拠点の形成を目的に、スタートアップ向けワークプレイス事業「Creation Hub...",
@@ -8962,25 +7715,6 @@ window.SHINAGAWA_NEWS = {
       "relevanceScore": 16
     },
     {
-      "id": "0aa0d75ad4615e85bc2d",
-      "title": "10月23日（金）午後１時から第３回定例会のインターネット生中継を放映。",
-      "summary": "10月23日（金）午後１時から第３回定例会のインターネット生中継を放映。 は 品川区議会 で公開された投稿です。",
-      "source": "品川区議会",
-      "sourceId": "shinagawa-council",
-      "sourceType": "rss",
-      "url": "https://gikai.city.shinagawa.tokyo.jp/news/20929.html",
-      "publishedAt": "2026-10-22T04:37:06Z",
-      "dateKind": "published",
-      "collectedAt": "2026-10-22T05:07:22.596216Z",
-      "tags": [
-        "選挙政治"
-      ],
-      "locations": [
-        "品川区議会"
-      ],
-      "relevanceScore": 14
-    },
-    {
       "id": "64800a2045e100f3cd01",
       "title": "「きみの“すき”はどんないろ？」をテーマに展開する学童向け鉛筆『uni Palette（ユニ パレット）』より 子どもたちの“すき”をかたちにする、新デザインが登場 11月6日（金）より新発売",
       "summary": "[三菱鉛筆株式会社] 三菱鉛筆株式会社（本社：東京都品川区 社長：数原滋彦）は、「きみの“すき”はどんないろ？」をテーマに展開する学童向け鉛筆『uni Palette（ユニ パレット）』より、子どもたちの“すき”をかたちにする新デザ...",
@@ -9016,25 +7750,6 @@ window.SHINAGAWA_NEWS = {
       "sourcePriority": 100
     },
     {
-      "id": "99f28ecfc0a8dd397328",
-      "title": "旗ヶ岡商店街「たまご祭り」",
-      "summary": "2026年10月23日（金）、旗の台・旗ヶ岡商店街にて「たまご祭り」が開催されます。 旗が岡商店会の7軒の飲食店が「たまご」をテーマにコラボレーション。 「卵」を通じて 『食べて、飲んで、楽しんで』 旗ヶ岡商店会から 新たなムーブメントが産み落とされるかもしれません。",
-      "source": "しながわ観光協会",
-      "sourceId": "shinagawa-tourism",
-      "sourceType": "html",
-      "url": "https://shinagawa-kanko.or.jp/event/tamago",
-      "publishedAt": "2026-10-22T00:00:00Z",
-      "dateKind": "published",
-      "collectedAt": "2026-10-22T17:25:45.941309Z",
-      "tags": [
-        "地域イベント"
-      ],
-      "locations": [
-        "旗の台"
-      ],
-      "relevanceScore": 6
-    },
-    {
       "id": "8ae6ed8114f79e7b702d",
       "title": "KLP塾2026、高知県室戸市で初のフィールドワークを実施！第4回ではMGM大阪・渡辺会長が登壇",
       "summary": "[ワクセル] ソーシャルビジネスコミュニティ「ワクセル」（所在地：東京都品川区、主催：嶋村吉洋、総合プロデューサー：住谷知厚）がメディアで全面協力している、KLP合同会社（代表社員：島田大輝）と公益財団法人大阪観光...",
@@ -9052,34 +7767,13 @@ window.SHINAGAWA_NEWS = {
       "relevanceScore": 10
     },
     {
-      "id": "06aa0e2e23220124638e",
-      "title": "五反田駅近くにレストラン＆カフェ「茶房〇△□」 都心で自然を感じる空間に",
-      "summary": "レストラン＆カフェ「茶房〇△□（まるさんかくしかく）」（品川区東五反田2、TEL 03-5860-2357）が10月1日、五反田駅近くにオープンした。 #品川経済新聞",
-      "source": "品川経済新聞",
-      "sourceId": "shinagawa-keizai",
-      "sourceType": "rss",
-      "url": "https://shinagawa.keizai.biz/headline/5100",
-      "publishedAt": "2026-10-21T10:43:36Z",
-      "dateKind": "published",
-      "collectedAt": "2026-10-22T12:11:35.158630Z",
-      "tags": [
-        "交通",
-        "店舗開店閉店"
-      ],
-      "locations": [
-        "東五反田",
-        "五反田駅"
-      ],
-      "relevanceScore": 16
-    },
-    {
       "id": "4e5c91cd6cdb2b167ac7",
       "title": "五反田駅近くにレストラン＆カフェ「茶房〇△□」 都心で自然を感じる空間に",
       "summary": "レストラン＆カフェ「茶房〇△□（まるさんかくしかく）」（品川区東五反田2、TEL 03-5860-2357）が10月1日、五反田駅近くにオープンした。 #品川経済新聞",
       "source": "品川経済新聞",
       "sourceId": "shinagawa-keizai",
       "sourceType": "rss",
-      "url": "http://shinagawa.keizai.biz/headline/5100",
+      "url": "https://shinagawa.keizai.biz/headline/5100",
       "publishedAt": "2026-10-21T10:43:36Z",
       "dateKind": "published",
       "collectedAt": "2026-10-21T12:07:10.601491Z",
@@ -9189,25 +7883,6 @@ window.SHINAGAWA_NEWS = {
       "sourcePriority": 100
     },
     {
-      "id": "3157e5c07e0c197d5f07",
-      "title": "【アンケート】子育て支援情報発信アプリ「しながわこどもぽけっと」満足度調査",
-      "summary": "いつも「しながわこどもぽけっと」をご利用いただきありがとうございます。 今後のサービス向上のため、アンケートを実施しております。 1分程度の簡単な内容ですので、ぜひご協力をお願いいたします。 実施期間：10月20日（火曜日）～11月20日（金曜日） 皆様からのご意見をお待ちしております。",
-      "source": "品川区 新着情報",
-      "sourceId": "shinagawa-city-new",
-      "sourceType": "rss",
-      "url": "https://www.city.shinagawa.tokyo.jp/kodomo/kosodate/1009436/1011654.html",
-      "publishedAt": "2026-10-20T09:00:37Z",
-      "dateKind": "published",
-      "collectedAt": "2026-10-20T00:28:31.044767Z",
-      "tags": [
-        "子育て教育",
-        "福祉"
-      ],
-      "locations": [],
-      "relevanceScore": 0,
-      "sourcePriority": 100
-    },
-    {
       "id": "9b42e07962b6e9c4411d",
       "title": "ニュース「さわやかさん」更新しました！",
       "summary": "",
@@ -9224,23 +7899,6 @@ window.SHINAGAWA_NEWS = {
       "locations": [],
       "relevanceScore": 0,
       "sourcePriority": 100
-    },
-    {
-      "id": "79cc7a0e0d0a96025a32",
-      "title": "ファミサポ通信更新しました！",
-      "summary": "",
-      "source": "品川区社会福祉協議会",
-      "sourceId": "shinagawa-shakyo",
-      "sourceType": "html",
-      "url": "https://shinashakyo.jp/news/2026/10/post-63831.html",
-      "publishedAt": "2026-10-20T08:44:31.703491Z",
-      "dateKind": "collected",
-      "collectedAt": "2026-10-20T08:44:31.703491Z",
-      "tags": [
-        "その他"
-      ],
-      "locations": [],
-      "relevanceScore": 0
     },
     {
       "id": "b599906413cc96db7596",
@@ -9410,33 +8068,13 @@ window.SHINAGAWA_NEWS = {
       "sourcePriority": 100
     },
     {
-      "id": "bc5b21697a19e36205a6",
-      "title": "しながわ水族館が開業35周年 記念式典で新水族館構想のアイデア表彰",
-      "summary": "「しながわ水族館」（品川区勝島3）は10月18日、イルカ・アシカスタジアムで開業35周年を記念したセレモニーを行った。 #品川経済新聞",
-      "source": "品川経済新聞",
-      "sourceId": "shinagawa-keizai",
-      "sourceType": "rss",
-      "url": "https://shinagawa.keizai.biz/headline/5098",
-      "publishedAt": "2026-10-19T09:55:56Z",
-      "dateKind": "published",
-      "collectedAt": "2026-10-22T12:11:35.158630Z",
-      "tags": [
-        "その他"
-      ],
-      "locations": [
-        "勝島",
-        "しながわ水族館"
-      ],
-      "relevanceScore": 16
-    },
-    {
       "id": "b3f5765a3bafa4dff965",
       "title": "しながわ水族館が開業35周年 記念式典で新水族館構想のアイデア表彰",
       "summary": "「しながわ水族館」（品川区勝島3）は10月18日、イルカ・アシカスタジアムで開業35周年を記念したセレモニーを行った。 #品川経済新聞",
       "source": "品川経済新聞",
       "sourceId": "shinagawa-keizai",
       "sourceType": "rss",
-      "url": "http://shinagawa.keizai.biz/headline/5098",
+      "url": "https://shinagawa.keizai.biz/headline/5098",
       "publishedAt": "2026-10-19T09:55:56Z",
       "dateKind": "published",
       "collectedAt": "2026-10-19T13:44:39.751209Z",
@@ -9584,34 +8222,13 @@ window.SHINAGAWA_NEWS = {
       "relevanceScore": 16
     },
     {
-      "id": "10673a0e3c6a973de545",
-      "title": "西小山にカカオジェラート専門店「リエノ」 酒場「オニール」営業時間外に",
-      "summary": "カカオジェラート専門店「LLENO（リエノ） cacao&gelato」（品川区小山6）が、西小山駅近くにオープンして2カ月がたった。 #品川経済新聞",
-      "source": "品川経済新聞",
-      "sourceId": "shinagawa-keizai",
-      "sourceType": "rss",
-      "url": "https://shinagawa.keizai.biz/headline/5097",
-      "publishedAt": "2026-10-16T06:47:46Z",
-      "dateKind": "published",
-      "collectedAt": "2026-10-22T12:11:35.158630Z",
-      "tags": [
-        "交通",
-        "店舗開店閉店"
-      ],
-      "locations": [
-        "小山",
-        "西小山駅"
-      ],
-      "relevanceScore": 16
-    },
-    {
       "id": "f5e568d461c14bfe32dc",
       "title": "西小山にカカオジェラート専門店「リエノ」 酒場「オニール」営業時間外に",
       "summary": "カカオジェラート専門店「LLENO（リエノ） cacao&gelato」（品川区小山6）が、西小山駅近くにオープンして2カ月がたった。 #品川経済新聞",
       "source": "品川経済新聞",
       "sourceId": "shinagawa-keizai",
       "sourceType": "rss",
-      "url": "http://shinagawa.keizai.biz/headline/5097",
+      "url": "https://shinagawa.keizai.biz/headline/5097",
       "publishedAt": "2026-10-16T06:47:46Z",
       "dateKind": "published",
       "collectedAt": "2026-10-16T11:42:22.728128Z",
@@ -9702,43 +8319,6 @@ window.SHINAGAWA_NEWS = {
       "relevanceScore": 4
     },
     {
-      "id": "22fd391481d793ba07a8",
-      "title": "【終了】大井町トラックス「第2回 鉄道FESTA！」",
-      "summary": "2026年10 月17 日（土）、OIMACHI TRACKS内、TRACKS PARK にて「第2回 鉄道FESTA」が開催されます。 今年4月に大盛況に終わった「鉄道FESTA！」が、さらにパワーアップ。今回は、大井町にゆかりのあるJR東日本、JR東日本ステーションサービス、東急電鉄、東京臨海高速鉄道の4社が大集合して、鉄道の魅力を楽しく体験できるイベントを開催します。",
-      "source": "しながわ観光協会",
-      "sourceId": "shinagawa-tourism",
-      "sourceType": "html",
-      "url": "https://shinagawa-kanko.or.jp/event/trainfesta2",
-      "publishedAt": "2026-10-16T00:00:00Z",
-      "dateKind": "published",
-      "collectedAt": "2026-10-16T11:42:22.728128Z",
-      "tags": [
-        "交通",
-        "地域イベント"
-      ],
-      "locations": [
-        "大井"
-      ],
-      "relevanceScore": 4
-    },
-    {
-      "id": "0f33fa1328ecded92694",
-      "title": "【受付終了】目黒川 秋の歴史クルーズ ～目黒川から台場跡をめぐる～",
-      "summary": "2026年10月31日（土）、「目黒川 秋の歴史クルーズ ～目黒川から台場跡をめぐる～」が運航します。 毎回大好評の目黒川の歴史クルーズ。船に乗りながら、ガイドが目黒川沿いや台場跡周辺の名所や歴史を解説します。普段は見られない船の上からの街の景色を眺めながら歴史に思いを馳せてみてはいかがでしょう。",
-      "source": "しながわ観光協会",
-      "sourceId": "shinagawa-tourism",
-      "sourceType": "html",
-      "url": "https://shinagawa-kanko.or.jp/event/autmuncruise2026",
-      "publishedAt": "2026-10-16T00:00:00Z",
-      "dateKind": "published",
-      "collectedAt": "2026-10-16T11:42:22.728128Z",
-      "tags": [
-        "その他"
-      ],
-      "locations": [],
-      "relevanceScore": 0
-    },
-    {
       "id": "07a7c3725db94bf7e59a",
       "title": "八潮地区総合防災訓練を実施",
       "summary": "八潮地域センター 電話：03-3799-2000 FAX：03-3799-3310",
@@ -9812,33 +8392,13 @@ window.SHINAGAWA_NEWS = {
       "relevanceScore": 10
     },
     {
-      "id": "bba78c6eeac346ef6416",
-      "title": "大崎のO美術館で「小林敬生展」 木口木版画70点超、ギャラリートークも",
-      "summary": "企画展「陽はまた昇る Sunrise Again 小林敬生（けいせい）展 版画 1967-2024」が10月17日、大崎ニューシティ2号館2階のO美術館（品川区大崎1、TEL 03-3495-4040）で始まる。 #品川経済新聞",
-      "source": "品川経済新聞",
-      "sourceId": "shinagawa-keizai",
-      "sourceType": "rss",
-      "url": "https://shinagawa.keizai.biz/headline/5096",
-      "publishedAt": "2026-10-15T11:07:25Z",
-      "dateKind": "published",
-      "collectedAt": "2026-10-22T12:11:35.158630Z",
-      "tags": [
-        "その他"
-      ],
-      "locations": [
-        "大崎",
-        "大崎ニューシティ"
-      ],
-      "relevanceScore": 16
-    },
-    {
       "id": "62171eb1d5dd57de47bc",
       "title": "大崎のO美術館で「小林敬生展」 木口木版画70点超、ギャラリートークも",
       "summary": "企画展「陽はまた昇る Sunrise Again 小林敬生（けいせい）展 版画 1967-2024」が10月17日、大崎ニューシティ2号館2階のO美術館（品川区大崎1、TEL 03-3495-4040）で始まる。 #品川経済新聞",
       "source": "品川経済新聞",
       "sourceId": "shinagawa-keizai",
       "sourceType": "rss",
-      "url": "http://shinagawa.keizai.biz/headline/5096",
+      "url": "https://shinagawa.keizai.biz/headline/5096",
       "publishedAt": "2026-10-15T11:07:25Z",
       "dateKind": "published",
       "collectedAt": "2026-10-15T11:49:49.286174Z",
@@ -9905,34 +8465,13 @@ window.SHINAGAWA_NEWS = {
       "relevanceScore": 12
     },
     {
-      "id": "749f991b9eb44f9446f2",
-      "title": "武蔵小山に飲食店「アトラス」 昼は総菜・弁当販売、夜は立ち飲み店に",
-      "summary": "総菜・弁当店とスタンディングバー「atlas（アトラス）」（品川区小山4）が武蔵小山駅近くにオープンして1カ月がたった。 #品川経済新聞",
-      "source": "品川経済新聞",
-      "sourceId": "shinagawa-keizai",
-      "sourceType": "rss",
-      "url": "https://shinagawa.keizai.biz/headline/5095",
-      "publishedAt": "2026-10-14T12:38:45Z",
-      "dateKind": "published",
-      "collectedAt": "2026-10-22T12:11:35.158630Z",
-      "tags": [
-        "交通",
-        "店舗開店閉店"
-      ],
-      "locations": [
-        "小山",
-        "武蔵小山駅"
-      ],
-      "relevanceScore": 16
-    },
-    {
       "id": "9fdf53593af8acc06317",
       "title": "武蔵小山に飲食店「アトラス」 昼は総菜・弁当販売、夜は立ち飲み店に",
       "summary": "総菜・弁当店とスタンディングバー「atlas（アトラス）」（品川区小山4）が武蔵小山駅近くにオープンして1カ月がたった。 #品川経済新聞",
       "source": "品川経済新聞",
       "sourceId": "shinagawa-keizai",
       "sourceType": "rss",
-      "url": "http://shinagawa.keizai.biz/headline/5095",
+      "url": "https://shinagawa.keizai.biz/headline/5095",
       "publishedAt": "2026-10-14T12:38:45Z",
       "dateKind": "published",
       "collectedAt": "2026-10-14T14:35:24.666244Z",
@@ -10143,35 +8682,13 @@ window.SHINAGAWA_NEWS = {
       "sourcePriority": 100
     },
     {
-      "id": "bb16fd374206a771d0df",
-      "title": "戸越公園にカレー店「スリランカスタイル パル」 週1ランチ営業から独立",
-      "summary": "スリランカカレー店「Sri Lanka Style Pal（スリランカスタイル パル）」（品川区戸越5）が戸越公園駅近くにオープンして1カ月がたった。 #品川経済新聞",
-      "source": "品川経済新聞",
-      "sourceId": "shinagawa-keizai",
-      "sourceType": "rss",
-      "url": "https://shinagawa.keizai.biz/headline/5094",
-      "publishedAt": "2026-10-13T10:50:53Z",
-      "dateKind": "published",
-      "collectedAt": "2026-10-22T12:11:35.158630Z",
-      "tags": [
-        "交通",
-        "店舗開店閉店"
-      ],
-      "locations": [
-        "戸越",
-        "戸越公園駅",
-        "戸越公園"
-      ],
-      "relevanceScore": 22
-    },
-    {
       "id": "13140533180af194a750",
       "title": "戸越公園にカレー店「スリランカスタイル パル」 週1ランチ営業から独立",
       "summary": "スリランカカレー店「Sri Lanka Style Pal（スリランカスタイル パル）」（品川区戸越5）が戸越公園駅近くにオープンして1カ月がたった。 #品川経済新聞",
       "source": "品川経済新聞",
       "sourceId": "shinagawa-keizai",
       "sourceType": "rss",
-      "url": "http://shinagawa.keizai.biz/headline/5094",
+      "url": "https://shinagawa.keizai.biz/headline/5094",
       "publishedAt": "2026-10-13T10:50:53Z",
       "dateKind": "published",
       "collectedAt": "2026-10-13T19:24:07.246516Z",
@@ -10331,34 +8848,13 @@ window.SHINAGAWA_NEWS = {
       "outletUrl": "https://j-town.net"
     },
     {
-      "id": "4f7a1ea87e79d11555ef",
-      "title": "北品川に焼き菓子店「マウントベイク」 週3営業、日替わりメニューで",
-      "summary": "焼き菓子店「MT.BAKE （マウントベイク）」（品川区北品川1）が、京急本線北品川駅近くにオープンして2カ月がたった。 #品川経済新聞",
-      "source": "品川経済新聞",
-      "sourceId": "shinagawa-keizai",
-      "sourceType": "rss",
-      "url": "https://shinagawa.keizai.biz/headline/5093",
-      "publishedAt": "2026-10-09T10:50:33Z",
-      "dateKind": "published",
-      "collectedAt": "2026-10-22T12:11:35.158630Z",
-      "tags": [
-        "交通",
-        "店舗開店閉店"
-      ],
-      "locations": [
-        "北品川",
-        "北品川駅"
-      ],
-      "relevanceScore": 16
-    },
-    {
       "id": "dc8f091dbb63aae7e27e",
       "title": "北品川に焼き菓子店「マウントベイク」 週3営業、日替わりメニューで",
       "summary": "焼き菓子店「MT.BAKE （マウントベイク）」（品川区北品川1）が、京急本線北品川駅近くにオープンして2カ月がたった。 #品川経済新聞",
       "source": "品川経済新聞",
       "sourceId": "shinagawa-keizai",
       "sourceType": "rss",
-      "url": "http://shinagawa.keizai.biz/headline/5093",
+      "url": "https://shinagawa.keizai.biz/headline/5093",
       "publishedAt": "2026-10-09T10:50:33Z",
       "dateKind": "published",
       "collectedAt": "2026-10-09T18:26:39.883853Z",
@@ -10567,34 +9063,13 @@ window.SHINAGAWA_NEWS = {
       "relevanceScore": 10
     },
     {
-      "id": "aaf0c66fe2f55bac1e5f",
-      "title": "品プリが野外スポーツ「ロゲイニング」開催へ 「広域品川圏」を歩いて得点競う",
-      "summary": "品川プリンスホテル（港区高輪4）は10月1日、高輪ゲートウェイ駅、品川駅、大井町駅などを含む「広域品川圏」で、野外スポーツ「シナプリ ロゲイニング」を開始した。 #品川経済新聞",
-      "source": "品川経済新聞",
-      "sourceId": "shinagawa-keizai",
-      "sourceType": "rss",
-      "url": "https://shinagawa.keizai.biz/headline/5092",
-      "publishedAt": "2026-10-07T15:00:55Z",
-      "dateKind": "published",
-      "collectedAt": "2026-10-22T12:11:35.158630Z",
-      "tags": [
-        "交通",
-        "地域イベント"
-      ],
-      "locations": [
-        "大井",
-        "大井町駅"
-      ],
-      "relevanceScore": 8
-    },
-    {
       "id": "cf52d0f44c8ed6bcb6d9",
       "title": "品プリが野外スポーツ「ロゲイニング」開催へ 「広域品川圏」を歩いて得点競う",
       "summary": "品川プリンスホテル（港区高輪4）は10月1日、高輪ゲートウェイ駅、品川駅、大井町駅などを含む「広域品川圏」で、野外スポーツ「シナプリ ロゲイニング」を開始した。 #品川経済新聞",
       "source": "品川経済新聞",
       "sourceId": "shinagawa-keizai",
       "sourceType": "rss",
-      "url": "http://shinagawa.keizai.biz/headline/5092",
+      "url": "https://shinagawa.keizai.biz/headline/5092",
       "publishedAt": "2026-10-07T15:00:55Z",
       "dateKind": "published",
       "collectedAt": "2026-10-07T20:41:35.095946Z",
@@ -10615,7 +9090,7 @@ window.SHINAGAWA_NEWS = {
       "source": "品川経済新聞",
       "sourceId": "shinagawa-keizai",
       "sourceType": "rss",
-      "url": "http://shinagawa.keizai.biz/headline/5091",
+      "url": "https://shinagawa.keizai.biz/headline/5091",
       "publishedAt": "2026-10-07T09:07:11Z",
       "dateKind": "published",
       "collectedAt": "2026-10-07T13:40:06.897657Z",
@@ -10670,26 +9145,6 @@ window.SHINAGAWA_NEWS = {
       "relevanceScore": 10
     },
     {
-      "id": "0e476494f521a31d312d",
-      "title": "info＆cafe SQUARE「ボードゲームで学ぶ」",
-      "summary": "2026年10月18日（日）、スクエア荏原1階 info＆cafe SQUARE（インフォアンドカフェスクエア）にて「ボードゲームで学ぶ」が開催されます。 世界のボードゲームの中から厳選した、誰でもできるボードゲームが10種類以上！無料で体験できます。",
-      "source": "しながわ観光協会",
-      "sourceId": "shinagawa-tourism",
-      "sourceType": "html",
-      "url": "https://shinagawa-kanko.or.jp/event/infows20261018",
-      "publishedAt": "2026-10-07T00:00:00Z",
-      "dateKind": "published",
-      "collectedAt": "2026-10-07T13:40:06.897657Z",
-      "tags": [
-        "地域イベント"
-      ],
-      "locations": [
-        "荏原",
-        "スクエア荏原"
-      ],
-      "relevanceScore": 8
-    },
-    {
       "id": "6c64cb03e526f1aa749c",
       "title": "美容医療業界向け｜外注費の削減戦略と最新トレンドレポート【2026年10月版】",
       "summary": "[株式会社中央構想研究所] 株式会社中央構想研究所（東京都品川区、代表取締役社長、信谷康邦、以下「当社」）は、「外注費の削減戦略と最新トレンド」2026年10月版（全26ページ）を無料公開いたしました。 [画像1: https://prcdn.freetls....",
@@ -10713,7 +9168,7 @@ window.SHINAGAWA_NEWS = {
       "source": "品川経済新聞",
       "sourceId": "shinagawa-keizai",
       "sourceType": "rss",
-      "url": "http://shinagawa.keizai.biz/headline/5090",
+      "url": "https://shinagawa.keizai.biz/headline/5090",
       "publishedAt": "2026-10-06T08:38:10Z",
       "dateKind": "published",
       "collectedAt": "2026-10-06T16:04:40.058522Z",
@@ -10727,65 +9182,6 @@ window.SHINAGAWA_NEWS = {
         "大井町駅"
       ],
       "relevanceScore": 20
-    },
-    {
-      "id": "d05f58bd337a81051b78",
-      "title": "議長の出席会議等（令和8年7月～9月）を掲載。",
-      "summary": "議長の出席会議等（令和8年7月～9月）を掲載。 は 品川区議会 で公開された投稿です。",
-      "source": "品川区議会",
-      "sourceId": "shinagawa-council",
-      "sourceType": "rss",
-      "url": "https://gikai.city.shinagawa.tokyo.jp/news/20917.html",
-      "publishedAt": "2026-10-06T06:05:16Z",
-      "dateKind": "published",
-      "collectedAt": "2026-10-06T06:37:28.526888Z",
-      "tags": [
-        "選挙政治"
-      ],
-      "locations": [
-        "品川区議会"
-      ],
-      "relevanceScore": 14,
-      "sourcePriority": 100
-    },
-    {
-      "id": "50399719ed68cb230c18",
-      "title": "議長交際費の支出状況（令和8年7月～9月）を掲載。",
-      "summary": "議長交際費の支出状況（令和8年7月～9月）を掲載。 は 品川区議会 で公開された投稿です。",
-      "source": "品川区議会",
-      "sourceId": "shinagawa-council",
-      "sourceType": "rss",
-      "url": "https://gikai.city.shinagawa.tokyo.jp/news/20916.html",
-      "publishedAt": "2026-10-06T06:05:03Z",
-      "dateKind": "published",
-      "collectedAt": "2026-10-06T06:37:28.526888Z",
-      "tags": [
-        "選挙政治"
-      ],
-      "locations": [
-        "品川区議会"
-      ],
-      "relevanceScore": 14,
-      "sourcePriority": 100
-    },
-    {
-      "id": "d48f27c65aa1277de2c3",
-      "title": "決算特別委員会(総括質疑)の議会放送番組表を掲載。",
-      "summary": "決算特別委員会(総括質疑)の議会放送番組表を掲載。 は 品川区議会 で公開された投稿です。",
-      "source": "品川区議会",
-      "sourceId": "shinagawa-council",
-      "sourceType": "rss",
-      "url": "https://gikai.city.shinagawa.tokyo.jp/news/20909.html",
-      "publishedAt": "2026-10-06T02:41:13Z",
-      "dateKind": "published",
-      "collectedAt": "2026-10-06T06:37:28.526888Z",
-      "tags": [
-        "選挙政治"
-      ],
-      "locations": [
-        "品川区議会"
-      ],
-      "relevanceScore": 14
     },
     {
       "id": "dd2bc3d3ddfdd4af112d",
@@ -10807,59 +9203,6 @@ window.SHINAGAWA_NEWS = {
         "エコルとごし"
       ],
       "relevanceScore": 24
-    },
-    {
-      "id": "c93e091c41461e677567",
-      "title": "品川 港南「東京食肉市場まつり 2026」",
-      "summary": "2026年10月17日（土）、18日（日）、東京都中央卸売市場食肉市場にて「東京食肉市場まつり2026」が開催されます。 今年で45回目の開催となる「東京食肉市場まつり2026」は、国内産の牛肉・豚肉の消費拡大、市場の存在についての認知と役割の理解促進、また「ブランド牛は、おいしくて安心」のイメージ確立を目的に、市場を年に一度だけ特別に開放し、開催するお肉のフェスティバルです。",
-      "source": "しながわ観光協会",
-      "sourceId": "shinagawa-tourism",
-      "sourceType": "html",
-      "url": "https://shinagawa-kanko.or.jp/event/nikumatsuri2026",
-      "publishedAt": "2026-10-06T00:00:00Z",
-      "dateKind": "published",
-      "collectedAt": "2026-10-07T06:14:40.913674Z",
-      "tags": [
-        "地域イベント"
-      ],
-      "locations": [],
-      "relevanceScore": 0
-    },
-    {
-      "id": "fffcac8a0d5cb83bf28c",
-      "title": "目黒川 オータムプロムナード",
-      "summary": "2026年10月10日（土）～31日（土）、目黒川の大崎・五反田間（御成橋～山本橋）にて、「目黒川 オータムプロムナード」が開催されます。 多様な街の魅力を表現した約3,000本のリボンが目黒川を彩ります。飾りつけには、地域のみなさんも参加しました。色とりどりのリボンが風に揺れる景色をお楽しみください。",
-      "source": "しながわ観光協会",
-      "sourceId": "shinagawa-tourism",
-      "sourceType": "html",
-      "url": "https://shinagawa-kanko.or.jp/event/autumnpromunade2026",
-      "publishedAt": "2026-10-06T00:00:00Z",
-      "dateKind": "published",
-      "collectedAt": "2026-10-06T16:04:40.058522Z",
-      "tags": [
-        "地域イベント"
-      ],
-      "locations": [
-        "大崎"
-      ],
-      "relevanceScore": 4
-    },
-    {
-      "id": "eda97869c79126a6f680",
-      "title": "しながわ観光大使 ”見習い” ハタチの龍馬×坂井市公式キャラクター 坂井ほや丸 スタンプラリー",
-      "summary": "2026年10月1日（木）～11月15日（日）、「しながわ観光大使 ”見習い” ハタチの龍馬×坂井市公式キャラクター 坂井ほや丸 スタンプラリー」が開催されます。 品川区内で行われる期間限定のイベント会場や、品川区と連携協定を結んでいる福井県坂井市のアンテナショップなどを巡りながらスタンプを集め、品川区・坂井市の魅力を感じられるスタンプラリー。3個以上のスタンプを集め、専用はがきで応募すると、坂井市の特産品グルメ10,000円相当などが当たる抽選に参加できます。",
-      "source": "しながわ観光協会",
-      "sourceId": "shinagawa-tourism",
-      "sourceType": "html",
-      "url": "https://shinagawa-kanko.or.jp/event/ryoma-hoyamaru",
-      "publishedAt": "2026-10-06T00:00:00Z",
-      "dateKind": "published",
-      "collectedAt": "2026-10-06T16:04:40.058522Z",
-      "tags": [
-        "地域イベント"
-      ],
-      "locations": [],
-      "relevanceScore": 10
     },
     {
       "id": "3f19438d60abb837ae54",
@@ -10888,7 +9231,7 @@ window.SHINAGAWA_NEWS = {
       "source": "品川経済新聞",
       "sourceId": "shinagawa-keizai",
       "sourceType": "rss",
-      "url": "http://shinagawa.keizai.biz/headline/5089",
+      "url": "https://shinagawa.keizai.biz/headline/5089",
       "publishedAt": "2026-10-05T10:34:19Z",
       "dateKind": "published",
       "collectedAt": "2026-10-05T15:04:04.518582Z",
@@ -10922,23 +9265,6 @@ window.SHINAGAWA_NEWS = {
       ],
       "relevanceScore": 8,
       "sourcePriority": 100
-    },
-    {
-      "id": "3959f57ad893599ea61f",
-      "title": "協力会員募集説明会を開催します！",
-      "summary": "",
-      "source": "品川区社会福祉協議会",
-      "sourceId": "shinagawa-shakyo",
-      "sourceType": "html",
-      "url": "https://shinashakyo.jp/news/2026/10/post-58691.html",
-      "publishedAt": "2026-10-05T05:59:14.000136Z",
-      "dateKind": "collected",
-      "collectedAt": "2026-10-05T05:59:14.000136Z",
-      "tags": [
-        "地域イベント"
-      ],
-      "locations": [],
-      "relevanceScore": 2
     },
     {
       "id": "344495b44c5377ce2960",
@@ -11541,7 +9867,7 @@ window.SHINAGAWA_NEWS = {
       "source": "品川経済新聞",
       "sourceId": "shinagawa-keizai",
       "sourceType": "rss",
-      "url": "http://shinagawa.keizai.biz/headline/5086",
+      "url": "https://shinagawa.keizai.biz/headline/5086",
       "publishedAt": "2026-09-30T12:16:53Z",
       "dateKind": "published",
       "collectedAt": "2026-09-30T12:50:39.727307Z",
@@ -11553,23 +9879,6 @@ window.SHINAGAWA_NEWS = {
         "大井"
       ],
       "relevanceScore": 4
-    },
-    {
-      "id": "e56a49d657c7bed33935",
-      "title": "ファミサポ通信更新しました！",
-      "summary": "",
-      "source": "品川区社会福祉協議会",
-      "sourceId": "shinagawa-shakyo",
-      "sourceType": "html",
-      "url": "https://shinashakyo.jp/news/2026/09/post-63530.html",
-      "publishedAt": "2026-09-30T05:46:26.423098Z",
-      "dateKind": "collected",
-      "collectedAt": "2026-09-30T05:46:26.423098Z",
-      "tags": [
-        "その他"
-      ],
-      "locations": [],
-      "relevanceScore": 0
     },
     {
       "id": "ae431a32ffe8cde9017e",
@@ -11588,26 +9897,6 @@ window.SHINAGAWA_NEWS = {
       "locations": [],
       "relevanceScore": 0,
       "sourcePriority": 100
-    },
-    {
-      "id": "4787ca9a9c8b8039797f",
-      "title": "9月29日開催の委員会の結果を掲載。",
-      "summary": "9月29日開催の委員会の結果を掲載。 は 品川区議会 で公開された投稿です。",
-      "source": "品川区議会",
-      "sourceId": "shinagawa-council",
-      "sourceType": "rss",
-      "url": "https://gikai.city.shinagawa.tokyo.jp/info/20872.html",
-      "publishedAt": "2026-09-30T01:30:05Z",
-      "dateKind": "published",
-      "collectedAt": "2026-09-28T05:38:22.929973Z",
-      "tags": [
-        "選挙政治",
-        "地域イベント"
-      ],
-      "locations": [
-        "品川区議会"
-      ],
-      "relevanceScore": 14
     },
     {
       "id": "c038311121fab0e4cf36",
@@ -11645,26 +9934,6 @@ window.SHINAGAWA_NEWS = {
         "大井"
       ],
       "relevanceScore": 8
-    },
-    {
-      "id": "a8fd6e30265693165961",
-      "title": "大井競馬場フリーマーケット -Tokyo City Flea Market- 10月",
-      "summary": "「Tokyo City Flea Market」は毎週土曜日・日曜日に大井競馬場第一駐車場で開催される都内最大級のフリーマーケットです。 （※10月4日(日)、10日(土）、11日(日)、17日(土）、18日(日)の開催はありません。また、10月31日（土）は, 東京メガイルミ初日のため、8：45〜12：00の時短開催となります。） 専門的なお店も多数出店。バラエティ豊かな品揃えで、地元客だけでなく海外からの観光客も訪れます。週末は、大井競馬場でお宝探しはいかがでしょう。",
-      "source": "しながわ観光協会",
-      "sourceId": "shinagawa-tourism",
-      "sourceType": "html",
-      "url": "https://shinagawa-kanko.or.jp/event/tokyo-city-flea-market-202610",
-      "publishedAt": "2026-09-30T00:00:00Z",
-      "dateKind": "published",
-      "collectedAt": "2026-09-30T05:46:26.423098Z",
-      "tags": [
-        "地域イベント"
-      ],
-      "locations": [
-        "大井",
-        "大井競馬場"
-      ],
-      "relevanceScore": 10
     },
     {
       "id": "4c2b76e997c22e3142d2",
@@ -11800,7 +10069,7 @@ window.SHINAGAWA_NEWS = {
       "source": "品川経済新聞",
       "sourceId": "shinagawa-keizai",
       "sourceType": "rss",
-      "url": "http://shinagawa.keizai.biz/headline/5085",
+      "url": "https://shinagawa.keizai.biz/headline/5085",
       "publishedAt": "2026-09-29T11:07:52Z",
       "dateKind": "published",
       "collectedAt": "2026-09-29T18:09:54.506488Z",
@@ -11835,46 +10104,6 @@ window.SHINAGAWA_NEWS = {
       "viaAggregator": "Googleニュース",
       "outlet": "San-xネット",
       "outletUrl": "https://www.san-x.co.jp"
-    },
-    {
-      "id": "fc420ec49fd9cacc8ab7",
-      "title": "9月25日開催の委員会の結果を掲載。",
-      "summary": "9月25日開催の委員会の結果を掲載。 は 品川区議会 で公開された投稿です。",
-      "source": "品川区議会",
-      "sourceId": "shinagawa-council",
-      "sourceType": "rss",
-      "url": "https://gikai.city.shinagawa.tokyo.jp/info/20830.html",
-      "publishedAt": "2026-09-29T05:30:39Z",
-      "dateKind": "published",
-      "collectedAt": "2026-09-18T04:56:13.906985Z",
-      "tags": [
-        "選挙政治",
-        "地域イベント"
-      ],
-      "locations": [
-        "品川区議会"
-      ],
-      "relevanceScore": 14
-    },
-    {
-      "id": "751f748cf02d2799eb4f",
-      "title": "9月28日開催の委員会の結果を掲載。",
-      "summary": "9月28日開催の委員会の結果を掲載。 は 品川区議会 で公開された投稿です。",
-      "source": "品川区議会",
-      "sourceId": "shinagawa-council",
-      "sourceType": "rss",
-      "url": "https://gikai.city.shinagawa.tokyo.jp/info/20868.html",
-      "publishedAt": "2026-09-29T02:34:48Z",
-      "dateKind": "published",
-      "collectedAt": "2026-09-25T05:09:00.556953Z",
-      "tags": [
-        "選挙政治",
-        "地域イベント"
-      ],
-      "locations": [
-        "品川区議会"
-      ],
-      "relevanceScore": 14
     },
     {
       "id": "fe3922dde886f20b3cd3",
@@ -11993,7 +10222,7 @@ window.SHINAGAWA_NEWS = {
       "source": "品川経済新聞",
       "sourceId": "shinagawa-keizai",
       "sourceType": "rss",
-      "url": "http://shinagawa.keizai.biz/headline/5084",
+      "url": "https://shinagawa.keizai.biz/headline/5084",
       "publishedAt": "2026-09-28T10:08:19Z",
       "dateKind": "published",
       "collectedAt": "2026-09-28T14:16:08.909015Z",
@@ -12007,26 +10236,6 @@ window.SHINAGAWA_NEWS = {
         "大崎広小路駅"
       ],
       "relevanceScore": 12
-    },
-    {
-      "id": "1e5e9be0c46488d95297",
-      "title": "9月24日開催の委員会の結果を掲載。",
-      "summary": "9月24日開催の委員会の結果を掲載。 は 品川区議会 で公開された投稿です。",
-      "source": "品川区議会",
-      "sourceId": "shinagawa-council",
-      "sourceType": "rss",
-      "url": "https://gikai.city.shinagawa.tokyo.jp/info/20882.html",
-      "publishedAt": "2026-09-28T06:18:59Z",
-      "dateKind": "published",
-      "collectedAt": "2026-09-28T14:16:08.909015Z",
-      "tags": [
-        "選挙政治",
-        "地域イベント"
-      ],
-      "locations": [
-        "品川区議会"
-      ],
-      "relevanceScore": 14
     },
     {
       "id": "bd1b4d265825ebbe1565",
@@ -12106,25 +10315,6 @@ window.SHINAGAWA_NEWS = {
       "relevanceScore": 4
     },
     {
-      "id": "f4c6f9002fd5c59f0816",
-      "title": "目黒川Eボート体験",
-      "summary": "2026年10月11（日）、「目黒川Eボート体験」が開催されます。 目黒川の美しいリボン装飾を眺めながら、手漕ぎボート（Eボート）で東品川海上公園～五反田ふれあい水辺広場間の水上ルートを体験できる特別なイベントです。 普段は見ることのできない東京の水辺の魅力を、冒険気分で楽しく発見してみてはいかがでしょうか。",
-      "source": "しながわ観光協会",
-      "sourceId": "shinagawa-tourism",
-      "sourceType": "html",
-      "url": "https://shinagawa-kanko.or.jp/event/eboat",
-      "publishedAt": "2026-09-28T00:00:00Z",
-      "dateKind": "published",
-      "collectedAt": "2026-09-28T05:38:22.929973Z",
-      "tags": [
-        "地域イベント"
-      ],
-      "locations": [
-        "東品川"
-      ],
-      "relevanceScore": 6
-    },
-    {
       "id": "fa3cae7a0a275e978d61",
       "title": "休日・夜間（平日・土曜日）の診療",
       "summary": "",
@@ -12157,23 +10347,6 @@ window.SHINAGAWA_NEWS = {
       ],
       "locations": [],
       "relevanceScore": 10
-    },
-    {
-      "id": "91e192eca2d53d25e976",
-      "title": "品川宿交流館「第ニ回 品川宿場寄席」",
-      "summary": "2026年10月13日（火）、14日（水）、15日（木）、品川宿交流館にて「品川宿場寄席」が開かれます。 出演は、品川区在住、真打落語家の柳家吉緑、二つ目講談師の一龍齋貞奈。日替わりゲストも迎え、楽しいひとときとなりそうです。",
-      "source": "しながわ観光協会",
-      "sourceId": "shinagawa-tourism",
-      "sourceType": "html",
-      "url": "https://shinagawa-kanko.or.jp/event/shukubayose2",
-      "publishedAt": "2026-09-27T00:00:00Z",
-      "dateKind": "published",
-      "collectedAt": "2026-09-27T05:29:43.070877Z",
-      "tags": [
-        "その他"
-      ],
-      "locations": [],
-      "relevanceScore": 8
     },
     {
       "id": "cf3186129b3518f1ccce",
@@ -12340,25 +10513,6 @@ window.SHINAGAWA_NEWS = {
       "relevanceScore": 12
     },
     {
-      "id": "19a8bfdea720dba07777",
-      "title": "声の区議会だよりを掲載。",
-      "summary": "声の区議会だよりを掲載。 は 品川区議会 で公開された投稿です。",
-      "source": "品川区議会",
-      "sourceId": "shinagawa-council",
-      "sourceType": "rss",
-      "url": "https://gikai.city.shinagawa.tokyo.jp/news/20862.html",
-      "publishedAt": "2026-09-25T01:26:19Z",
-      "dateKind": "published",
-      "collectedAt": "2026-09-25T05:09:00.556953Z",
-      "tags": [
-        "選挙政治"
-      ],
-      "locations": [
-        "品川区議会"
-      ],
-      "relevanceScore": 14
-    },
-    {
       "id": "d6f079419574dca07959",
       "title": "ペンライト作り＆コンサート・ぐるっぽみんな食堂開催のお知らせ",
       "summary": "福祉部障害者支援課事業者支援担当 （区役所本庁舎3階） 電話：03-5742-7844 FAX：03-3775-2000",
@@ -12495,7 +10649,7 @@ window.SHINAGAWA_NEWS = {
       "source": "品川経済新聞",
       "sourceId": "shinagawa-keizai",
       "sourceType": "rss",
-      "url": "http://shinagawa.keizai.biz/headline/5082",
+      "url": "https://shinagawa.keizai.biz/headline/5082",
       "publishedAt": "2026-09-24T12:17:42Z",
       "dateKind": "published",
       "collectedAt": "2026-09-24T17:24:30.049429Z",
@@ -12578,27 +10732,6 @@ window.SHINAGAWA_NEWS = {
       ],
       "locations": [],
       "relevanceScore": 2
-    },
-    {
-      "id": "140c072768ca04450ed3",
-      "title": "REACH大崎クラフトマーケット",
-      "summary": "2026年10月7日（水）、JR大崎駅南口東西自由通路夢さん橋にて「REACH大崎クラフトマーケット」が開催されます。 雑貨やアクセサリーなど、個性豊かな作品が集まる毎月恒例の「手作り市」。大崎駅から徒歩0分というアクセスの良さで、周辺住民だけでなくオフィスワーカーにも人気のクラフトマーケットです。",
-      "source": "しながわ観光協会",
-      "sourceId": "shinagawa-tourism",
-      "sourceType": "html",
-      "url": "https://shinagawa-kanko.or.jp/event/reachcraftmarket-202610",
-      "publishedAt": "2026-09-23T00:00:00Z",
-      "dateKind": "published",
-      "collectedAt": "2026-09-23T11:54:08.738362Z",
-      "tags": [
-        "交通",
-        "地域イベント"
-      ],
-      "locations": [
-        "大崎",
-        "大崎駅"
-      ],
-      "relevanceScore": 8
     },
     {
       "id": "85b5011a6dd6d19c10ab",
@@ -12754,7 +10887,7 @@ window.SHINAGAWA_NEWS = {
       "source": "品川経済新聞",
       "sourceId": "shinagawa-keizai",
       "sourceType": "rss",
-      "url": "http://shinagawa.keizai.biz/headline/5081",
+      "url": "https://shinagawa.keizai.biz/headline/5081",
       "publishedAt": "2026-09-18T12:09:48Z",
       "dateKind": "published",
       "collectedAt": "2026-09-18T16:35:50.519787Z",
@@ -12866,7 +10999,7 @@ window.SHINAGAWA_NEWS = {
       "source": "品川経済新聞",
       "sourceId": "shinagawa-keizai",
       "sourceType": "rss",
-      "url": "http://shinagawa.keizai.biz/headline/5080",
+      "url": "https://shinagawa.keizai.biz/headline/5080",
       "publishedAt": "2026-09-17T12:08:55Z",
       "dateKind": "published",
       "collectedAt": "2026-09-17T17:10:22.226803Z",
@@ -12896,25 +11029,6 @@ window.SHINAGAWA_NEWS = {
       "relevanceScore": 10
     },
     {
-      "id": "41d0c1c70ed5912c2843",
-      "title": "会派構成が変更になりました。",
-      "summary": "会派構成が変更になりました。 は 品川区議会 で公開された投稿です。",
-      "source": "品川区議会",
-      "sourceId": "shinagawa-council",
-      "sourceType": "rss",
-      "url": "https://gikai.city.shinagawa.tokyo.jp/news/20821.html",
-      "publishedAt": "2026-09-17T08:03:39Z",
-      "dateKind": "published",
-      "collectedAt": "2026-09-17T11:55:15.197370Z",
-      "tags": [
-        "選挙政治"
-      ],
-      "locations": [
-        "品川区議会"
-      ],
-      "relevanceScore": 14
-    },
-    {
       "id": "bdfd60013cb9b52dc384",
       "title": "地元 21 団体と築く防災の輪「新たな備えサポート隊in 松山」2026 年度も継続",
       "summary": "[ＤＣＭホールディングス株式会社] ＤＣＭホールディングス株式会社（本社：東京都品川区、代表取締役社長 兼 CEO：石黒 靖規）は、発 起人となり2022年に発足した「新たな備えサポート隊 in 松山」の活動に、 2026年度も引き続き参画してまいりま...",
@@ -12930,26 +11044,6 @@ window.SHINAGAWA_NEWS = {
       ],
       "locations": [],
       "relevanceScore": 10
-    },
-    {
-      "id": "b317e5dc8b1d8c6a6385",
-      "title": "9月16日開催の委員会の結果を掲載。",
-      "summary": "9月16日開催の委員会の結果を掲載。 は 品川区議会 で公開された投稿です。",
-      "source": "品川区議会",
-      "sourceId": "shinagawa-council",
-      "sourceType": "rss",
-      "url": "https://gikai.city.shinagawa.tokyo.jp/info/20813.html",
-      "publishedAt": "2026-09-17T01:54:41Z",
-      "dateKind": "published",
-      "collectedAt": "2026-09-15T11:56:30.393298Z",
-      "tags": [
-        "選挙政治",
-        "地域イベント"
-      ],
-      "locations": [
-        "品川区議会"
-      ],
-      "relevanceScore": 14
     },
     {
       "id": "291bb50939219d393243",
@@ -12975,7 +11069,7 @@ window.SHINAGAWA_NEWS = {
       "source": "品川経済新聞",
       "sourceId": "shinagawa-keizai",
       "sourceType": "rss",
-      "url": "http://shinagawa.keizai.biz/headline/5079",
+      "url": "https://shinagawa.keizai.biz/headline/5079",
       "publishedAt": "2026-09-16T11:00:57Z",
       "dateKind": "published",
       "collectedAt": "2026-09-16T11:52:29.909327Z",
@@ -12988,25 +11082,6 @@ window.SHINAGAWA_NEWS = {
         "不動前駅"
       ],
       "relevanceScore": 16
-    },
-    {
-      "id": "3d98bd65011411eb1f3e",
-      "title": "9月17日（木）午後１時、9月18日（金）午前１０時から第３回定例会のインターネット生中継を放映。",
-      "summary": "9月17日（木）午後１時、9月18日（金）午前１０時から第３回定例会のインターネット生中継を放映。 は 品川区議会 で公開された投稿です。",
-      "source": "品川区議会",
-      "sourceId": "shinagawa-council",
-      "sourceType": "rss",
-      "url": "https://gikai.city.shinagawa.tokyo.jp/news/20817.html",
-      "publishedAt": "2026-09-16T05:24:41Z",
-      "dateKind": "published",
-      "collectedAt": "2026-09-16T11:52:29.909327Z",
-      "tags": [
-        "選挙政治"
-      ],
-      "locations": [
-        "品川区議会"
-      ],
-      "relevanceScore": 14
     },
     {
       "id": "847ac32ee8cdec90cba0",
@@ -13167,7 +11242,7 @@ window.SHINAGAWA_NEWS = {
       "source": "品川経済新聞",
       "sourceId": "shinagawa-keizai",
       "sourceType": "rss",
-      "url": "http://shinagawa.keizai.biz/headline/5078",
+      "url": "https://shinagawa.keizai.biz/headline/5078",
       "publishedAt": "2026-09-15T10:46:38Z",
       "dateKind": "published",
       "collectedAt": "2026-09-15T11:56:30.393298Z",
@@ -13254,44 +11329,6 @@ window.SHINAGAWA_NEWS = {
       "relevanceScore": 4
     },
     {
-      "id": "0d16e8252e7f33df7ca2",
-      "title": "第14回 BON DANCE フェスティバル",
-      "summary": "2026年9月19日（土）、旗の台東口通りにて「第14回 BON DANCEフェスティバル」が開催されます。 10:30～ 野菜・果物大特価市 12:30～17:30 日光さる軍団「猿まわし」 13:00～18:00 BON DANCE パフォーマンス 18:00～ 太鼓の演奏 18:30～20:30 盆踊り大会 16:00～20:30 商店会による露店販売",
-      "source": "しながわ観光協会",
-      "sourceId": "shinagawa-tourism",
-      "sourceType": "html",
-      "url": "https://shinagawa-kanko.or.jp/event/bon-dance-festival2026",
-      "publishedAt": "2026-09-15T00:00:00Z",
-      "dateKind": "published",
-      "collectedAt": "2026-09-15T17:10:32.447733Z",
-      "tags": [
-        "地域イベント"
-      ],
-      "locations": [
-        "旗の台"
-      ],
-      "relevanceScore": 4
-    },
-    {
-      "id": "77f656bfe536211a28ee",
-      "title": "北品川本通り商店会「第7回 しながわ宿場ナイト」",
-      "summary": "2026年9月26日（土）、北品川本通り商店会エリアで第7回目の「しながわ宿場ナイト」が開催されます。 旧東海道沿いの今も宿場町の面影を残す北品川本通り商店会エリアに、江戸風俗衣装を着た人々が出没し、商店街を盛り上げます。協力店舗は赤いちょうちんが目印です。",
-      "source": "しながわ観光協会",
-      "sourceId": "shinagawa-tourism",
-      "sourceType": "html",
-      "url": "https://shinagawa-kanko.or.jp/event/shukubanite2026a",
-      "publishedAt": "2026-09-15T00:00:00Z",
-      "dateKind": "published",
-      "collectedAt": "2026-09-15T05:06:20.617779Z",
-      "tags": [
-        "地域イベント"
-      ],
-      "locations": [
-        "北品川"
-      ],
-      "relevanceScore": 4
-    },
-    {
       "id": "4ba1f068e48aefe7df44",
       "title": "2026-002「品川区大井町駅周辺地区バリアフリー計画」に関する結果公表",
       "summary": "「品川区大井町駅周辺地区バリアフリー計画」の作成に当たり、計画案に対する意見募集を行ったところ、22人の方から31件のご意見をいただきました。 令和8年6月1日(月)から令和8年6月30日(火)まで",
@@ -13318,7 +11355,7 @@ window.SHINAGAWA_NEWS = {
       "source": "品川経済新聞",
       "sourceId": "shinagawa-keizai",
       "sourceType": "rss",
-      "url": "http://shinagawa.keizai.biz/headline/5077",
+      "url": "https://shinagawa.keizai.biz/headline/5077",
       "publishedAt": "2026-09-14T10:45:55Z",
       "dateKind": "published",
       "collectedAt": "2026-09-14T13:07:09.798582Z",
@@ -13406,7 +11443,7 @@ window.SHINAGAWA_NEWS = {
       "source": "品川経済新聞",
       "sourceId": "shinagawa-keizai",
       "sourceType": "rss",
-      "url": "http://shinagawa.keizai.biz/headline/5076",
+      "url": "https://shinagawa.keizai.biz/headline/5076",
       "publishedAt": "2026-09-11T14:26:20Z",
       "dateKind": "published",
       "collectedAt": "2026-09-11T16:38:34.936406Z",
@@ -13586,7 +11623,7 @@ window.SHINAGAWA_NEWS = {
       "source": "品川経済新聞",
       "sourceId": "shinagawa-keizai",
       "sourceType": "rss",
-      "url": "http://shinagawa.keizai.biz/headline/5075",
+      "url": "https://shinagawa.keizai.biz/headline/5075",
       "publishedAt": "2026-09-10T10:59:16Z",
       "dateKind": "published",
       "collectedAt": "2026-09-10T11:35:47.365946Z",
@@ -13624,7 +11661,7 @@ window.SHINAGAWA_NEWS = {
       "source": "品川経済新聞",
       "sourceId": "shinagawa-keizai",
       "sourceType": "rss",
-      "url": "http://shinagawa.keizai.biz/headline/5074",
+      "url": "https://shinagawa.keizai.biz/headline/5074",
       "publishedAt": "2026-09-09T06:13:26Z",
       "dateKind": "published",
       "collectedAt": "2026-09-09T11:37:17.100170Z",
@@ -13654,25 +11691,6 @@ window.SHINAGAWA_NEWS = {
       ],
       "locations": [],
       "relevanceScore": 6
-    },
-    {
-      "id": "e35a4e63876ac540ffe9",
-      "title": "【9/26限定】しながわクルーズ「しながわ宿場まつり特別便」",
-      "summary": "品川区と（一社）天王洲・キャナルサイド活性化協会では、屋形船や観光船で巡る「しながわクルーズ」を年間を通じて運航しています。 9月26日（土）は、品川宿で開催される「しながわ宿場まつり」に合わせて、「しながわ宿場まつり特別便」が運航します。",
-      "source": "しながわ観光協会",
-      "sourceId": "shinagawa-tourism",
-      "sourceType": "html",
-      "url": "https://shinagawa-kanko.or.jp/event/shinagawacruise2026shukuba",
-      "publishedAt": "2026-09-09T00:00:00Z",
-      "dateKind": "published",
-      "collectedAt": "2026-09-09T11:37:17.100170Z",
-      "tags": [
-        "地域イベント"
-      ],
-      "locations": [
-        "天王洲"
-      ],
-      "relevanceScore": 14
     },
     {
       "id": "461aa6268fac142bd5d6",
@@ -13804,7 +11822,7 @@ window.SHINAGAWA_NEWS = {
       "source": "品川経済新聞",
       "sourceId": "shinagawa-keizai",
       "sourceType": "rss",
-      "url": "http://shinagawa.keizai.biz/headline/5072",
+      "url": "https://shinagawa.keizai.biz/headline/5072",
       "publishedAt": "2026-09-07T12:30:43Z",
       "dateKind": "published",
       "collectedAt": "2026-09-07T19:18:03.625487Z",
@@ -13859,7 +11877,7 @@ window.SHINAGAWA_NEWS = {
       "source": "品川経済新聞",
       "sourceId": "shinagawa-keizai",
       "sourceType": "rss",
-      "url": "http://shinagawa.keizai.biz/headline/5071",
+      "url": "https://shinagawa.keizai.biz/headline/5071",
       "publishedAt": "2026-09-04T06:04:48Z",
       "dateKind": "published",
       "collectedAt": "2026-09-04T11:32:09.614198Z",
@@ -13915,7 +11933,7 @@ window.SHINAGAWA_NEWS = {
       "source": "品川経済新聞",
       "sourceId": "shinagawa-keizai",
       "sourceType": "rss",
-      "url": "http://shinagawa.keizai.biz/headline/5070",
+      "url": "https://shinagawa.keizai.biz/headline/5070",
       "publishedAt": "2026-09-03T09:31:53Z",
       "dateKind": "published",
       "collectedAt": "2026-09-03T11:28:57.417652Z",
@@ -13945,25 +11963,6 @@ window.SHINAGAWA_NEWS = {
         "福祉"
       ],
       "locations": [],
-      "relevanceScore": 12
-    },
-    {
-      "id": "e337152d21a8c87683c4",
-      "title": "大井新地 講談会 vol.26",
-      "summary": "2026年9月20日（日）、大井蔵王権現神社にて「大井新地 講談会 vol.26」が開催されます。 ※チケットのご予約、購入はインスタグラムのダイレクトメール、お電話（090-1813-7229/企画：ゼロメートル先）、またはイベントチラシの掲示してある大井新地（品川区大井1-21）の協力店にて。",
-      "source": "しながわ観光協会",
-      "sourceId": "shinagawa-tourism",
-      "sourceType": "html",
-      "url": "https://shinagawa-kanko.or.jp/event/oikodan-26",
-      "publishedAt": "2026-09-03T00:00:00Z",
-      "dateKind": "published",
-      "collectedAt": "2026-09-03T16:34:59.995790Z",
-      "tags": [
-        "地域イベント"
-      ],
-      "locations": [
-        "大井"
-      ],
       "relevanceScore": 12
     },
     {
@@ -14134,7 +12133,7 @@ window.SHINAGAWA_NEWS = {
       "source": "品川経済新聞",
       "sourceId": "shinagawa-keizai",
       "sourceType": "rss",
-      "url": "http://shinagawa.keizai.biz/headline/5068",
+      "url": "https://shinagawa.keizai.biz/headline/5068",
       "publishedAt": "2026-09-01T09:37:10Z",
       "dateKind": "published",
       "collectedAt": "2026-09-01T14:13:12.177768Z",
@@ -14160,27 +12159,6 @@ window.SHINAGAWA_NEWS = {
       ],
       "locations": [],
       "relevanceScore": 10
-    },
-    {
-      "id": "fd0a74165b1053790b4f",
-      "title": "物価高対応の子育て支援給付金 対象者の一部に案内通知を送らず 職員に戒告の懲戒処分 宮城・大崎市",
-      "summary": "",
-      "source": "日テレNEWS NNN",
-      "sourceId": "ntv-news",
-      "sourceType": "rss",
-      "url": "https://news.ntv.co.jp/n/mmt/category/society/mmabdf3f788a154c66b5e9a98e8be4b265",
-      "publishedAt": "2026-09-01T05:24:00Z",
-      "dateKind": "published",
-      "collectedAt": "2026-09-01T08:48:26.899424Z",
-      "tags": [
-        "子育て教育",
-        "福祉",
-        "経済"
-      ],
-      "locations": [
-        "大崎"
-      ],
-      "relevanceScore": 8
     },
     {
       "id": "f15c378336cce923f02d",
@@ -14253,42 +12231,6 @@ window.SHINAGAWA_NEWS = {
       ],
       "locations": [],
       "relevanceScore": 10
-    },
-    {
-      "id": "b5b1ac98cd01202eb056",
-      "title": "【終了】Meguro River Night Ambience（目黒川ナイトアンビエンス）",
-      "summary": "2026年9月4日（金）～22日（火・祝） 目黒川沿い遊歩道、五反田ふれあい水辺広場を中心に「Meguro River Night Ambience」 が開催されます。 中心となるのは、アーティスト・國本怜（Ray Kunimoto）によるサウンドインスタレーション《KAZE — body》。風を受けて音を発する“音の彫刻”を載せた船が目黒川を往来し、川辺のサウンド、映像上映、ライブパフォーマンスとともに、都市と自然を「聴く」体験をつくります。イベントの詳しい内容は こちら",
-      "source": "しながわ観光協会",
-      "sourceId": "shinagawa-tourism",
-      "sourceType": "html",
-      "url": "https://shinagawa-kanko.or.jp/event/mrna",
-      "publishedAt": "2026-09-01T00:00:00Z",
-      "dateKind": "published",
-      "collectedAt": "2026-09-01T18:40:37.378572Z",
-      "tags": [
-        "地域イベント"
-      ],
-      "locations": [],
-      "relevanceScore": 0
-    },
-    {
-      "id": "27c5da6936e127864824",
-      "title": "【受付終了】ガイドしながわ「ガイドと歩く 鎌倉古道をたどる大井の歴史さんぽ」",
-      "summary": "2026年10月10日（土）、ガイドしながわによるガイドと歩くしながわとその周辺「鎌倉古道をたどる大井の歴史さんぽ」が開催されます。 縄文の大森貝塚から、中世の寺社、現代の大井町トラックスへ。悠久の大井を巡ります。",
-      "source": "しながわ観光協会",
-      "sourceId": "shinagawa-tourism",
-      "sourceType": "html",
-      "url": "https://shinagawa-kanko.or.jp/event/guide-oi",
-      "publishedAt": "2026-09-01T00:00:00Z",
-      "dateKind": "published",
-      "collectedAt": "2026-09-01T18:40:37.378572Z",
-      "tags": [
-        "地域イベント"
-      ],
-      "locations": [
-        "大井"
-      ],
-      "relevanceScore": 4
     },
     {
       "id": "a53131987fd8b7531565",
@@ -14471,7 +12413,7 @@ window.SHINAGAWA_NEWS = {
       "source": "品川経済新聞",
       "sourceId": "shinagawa-keizai",
       "sourceType": "rss",
-      "url": "http://shinagawa.keizai.biz/headline/5067",
+      "url": "https://shinagawa.keizai.biz/headline/5067",
       "publishedAt": "2026-08-31T10:57:23Z",
       "dateKind": "published",
       "collectedAt": "2026-08-31T14:13:07.521277Z",
@@ -14485,25 +12427,6 @@ window.SHINAGAWA_NEWS = {
         "戸越銀座商店街"
       ],
       "relevanceScore": 20
-    },
-    {
-      "id": "e62507344d2ca73db196",
-      "title": "第３回定例会の議会放送番組表を掲載。",
-      "summary": "第３回定例会の議会放送番組表を掲載。 は 品川区議会 で公開された投稿です。",
-      "source": "品川区議会",
-      "sourceId": "shinagawa-council",
-      "sourceType": "rss",
-      "url": "https://gikai.city.shinagawa.tokyo.jp/news/20800.html",
-      "publishedAt": "2026-08-31T09:11:20Z",
-      "dateKind": "published",
-      "collectedAt": "2026-08-31T14:13:07.521277Z",
-      "tags": [
-        "選挙政治"
-      ],
-      "locations": [
-        "品川区議会"
-      ],
-      "relevanceScore": 14
     },
     {
       "id": "0b6690352cbad52e9e17",
@@ -14557,23 +12480,6 @@ window.SHINAGAWA_NEWS = {
         "南品川"
       ],
       "relevanceScore": 6
-    },
-    {
-      "id": "7bed8ba3b5bad3827de1",
-      "title": "五反田 TOC「徳の市」",
-      "summary": "2026年9月11日（金）、12日（土）、13日（日） の3日間 、 五反田 TOCビル にて「徳の市」が開催されます。 メーカー御売りが出品する直売ビックセール。 ファッション、雑貨、インテリア、食品など 約170店舗 が出店し、さまざまな商品がお得な価格で売り出されます。",
-      "source": "しながわ観光協会",
-      "sourceId": "shinagawa-tourism",
-      "sourceType": "html",
-      "url": "https://shinagawa-kanko.or.jp/event/toctokunoichi202609",
-      "publishedAt": "2026-08-31T00:00:00Z",
-      "dateKind": "published",
-      "collectedAt": "2026-08-31T05:51:11.262433Z",
-      "tags": [
-        "地域イベント"
-      ],
-      "locations": [],
-      "relevanceScore": 0
     },
     {
       "id": "8fe7f0e92a45a393f2af",
@@ -14735,7 +12641,7 @@ window.SHINAGAWA_NEWS = {
       "source": "品川経済新聞",
       "sourceId": "shinagawa-keizai",
       "sourceType": "rss",
-      "url": "http://shinagawa.keizai.biz/headline/5066",
+      "url": "https://shinagawa.keizai.biz/headline/5066",
       "publishedAt": "2026-08-28T09:31:14Z",
       "dateKind": "published",
       "collectedAt": "2026-08-28T15:32:11.027247Z",
@@ -14748,103 +12654,6 @@ window.SHINAGAWA_NEWS = {
         "西小山駅"
       ],
       "relevanceScore": 16
-    },
-    {
-      "id": "457bae5618a40808692f",
-      "title": "8月27日開催の委員会の結果を掲載。",
-      "summary": "8月27日開催の委員会の結果を掲載。 は 品川区議会 で公開された投稿です。",
-      "source": "品川区議会",
-      "sourceId": "shinagawa-council",
-      "sourceType": "rss",
-      "url": "https://gikai.city.shinagawa.tokyo.jp/info/20786.html",
-      "publishedAt": "2026-08-28T01:37:32Z",
-      "dateKind": "published",
-      "collectedAt": "2026-08-26T07:23:26.439634Z",
-      "tags": [
-        "選挙政治",
-        "地域イベント"
-      ],
-      "locations": [
-        "品川区議会"
-      ],
-      "relevanceScore": 14
-    },
-    {
-      "id": "76e14d5146e8c32fa6b6",
-      "title": "第3回定例会のポスターを掲載。",
-      "summary": "第3回定例会のポスターを掲載。 は 品川区議会 で公開された投稿です。",
-      "source": "品川区議会",
-      "sourceId": "shinagawa-council",
-      "sourceType": "rss",
-      "url": "https://gikai.city.shinagawa.tokyo.jp/news/20792.html",
-      "publishedAt": "2026-08-28T01:35:24Z",
-      "dateKind": "published",
-      "collectedAt": "2026-08-28T15:32:11.027247Z",
-      "tags": [
-        "選挙政治"
-      ],
-      "locations": [
-        "品川区議会"
-      ],
-      "relevanceScore": 14
-    },
-    {
-      "id": "e0324acff032d8220ede",
-      "title": "バスの日イベント2026 in大井競馬場",
-      "summary": "2026年9月26日（土）、大井競馬場ウマイルスクエアにて「 バスの日イベント2026 in大井競馬場」が開催され ます。 車両撮影会や運転席での記念撮影のほか、マスコットキャラクターが勢ぞろいするステージイベント、グッズ販売など、お子様連れのご家族からバスファンまで楽しめる企画が盛りだくさんです。",
-      "source": "しながわ観光協会",
-      "sourceId": "shinagawa-tourism",
-      "sourceType": "html",
-      "url": "https://shinagawa-kanko.or.jp/event/busfes2026",
-      "publishedAt": "2026-08-28T00:00:00Z",
-      "dateKind": "published",
-      "collectedAt": "2026-08-28T15:32:11.027247Z",
-      "tags": [
-        "交通",
-        "地域イベント"
-      ],
-      "locations": [
-        "大井",
-        "大井競馬場"
-      ],
-      "relevanceScore": 8
-    },
-    {
-      "id": "107f06b55f761dd1069b",
-      "title": "品川区民芸術祭 品川アーティスト展2026",
-      "summary": "2026年9月12日（土）・13日（日）、きゅりあんにて「品川区民芸術祭 品川アーティスト展2026」が開催されます。 今年で18回目をむかえる、子どもから大人まで楽しめるアートイベント！ 品川ゆかりアーティストによる作品展示、アート体験のほか、ファミリーコンサートなど、楽しい企画がいっぱい。 特設フォトスポットでは毎年好評の”しなーと”と”シナガワン”とのコラボ撮影会も実施予定！",
-      "source": "しながわ観光協会",
-      "sourceId": "shinagawa-tourism",
-      "sourceType": "html",
-      "url": "https://shinagawa-kanko.or.jp/event/artist2026",
-      "publishedAt": "2026-08-28T00:00:00Z",
-      "dateKind": "published",
-      "collectedAt": "2026-08-28T15:32:11.027247Z",
-      "tags": [
-        "子育て教育",
-        "地域イベント"
-      ],
-      "locations": [
-        "きゅりあん"
-      ],
-      "relevanceScore": 14
-    },
-    {
-      "id": "e021d5506d13f3860ad4",
-      "title": "令和9年度 奨学研究資金奨学生募集",
-      "summary": "奨学研究資金とは、ひとり親世帯の生活の安定と人材の育成を図るため、学費の一部を交付する制度（給付型）です。昭和50年9月に区内篤志家の寄付金をもとに創設されました。現在は、品川区内の町会・自治会をはじめ、区民の皆様にご支援いただいている「歳末たすけあい募金」を原資とし交付しています。 (1)申請の日の1年前から、引き続き区内に住所を有する ひとり親世帯 のお子さん。",
-      "source": "品川区社会福祉協議会",
-      "sourceId": "shinagawa-shakyo",
-      "sourceType": "html",
-      "url": "https://shinashakyo.jp/news/2026/08/post-62231.html",
-      "publishedAt": "2026-08-27T14:23:22.387210Z",
-      "dateKind": "collected",
-      "collectedAt": "2026-08-27T14:23:22.387210Z",
-      "tags": [
-        "福祉"
-      ],
-      "locations": [],
-      "relevanceScore": 12
     },
     {
       "id": "69467107379ad8ed0433",
@@ -14871,7 +12680,7 @@ window.SHINAGAWA_NEWS = {
       "source": "品川経済新聞",
       "sourceId": "shinagawa-keizai",
       "sourceType": "rss",
-      "url": "http://shinagawa.keizai.biz/headline/5065",
+      "url": "https://shinagawa.keizai.biz/headline/5065",
       "publishedAt": "2026-08-27T01:35:22Z",
       "dateKind": "published",
       "collectedAt": "2026-08-27T14:23:22.387210Z",
@@ -14884,26 +12693,6 @@ window.SHINAGAWA_NEWS = {
         "武蔵小山駅"
       ],
       "relevanceScore": 16
-    },
-    {
-      "id": "cb4d1ef17f4e512f75b1",
-      "title": "8月26日開催の委員会の結果を掲載。",
-      "summary": "8月26日開催の委員会の結果を掲載。 は 品川区議会 で公開された投稿です。",
-      "source": "品川区議会",
-      "sourceId": "shinagawa-council",
-      "sourceType": "rss",
-      "url": "https://gikai.city.shinagawa.tokyo.jp/info/20763.html",
-      "publishedAt": "2026-08-27T01:00:58Z",
-      "dateKind": "published",
-      "collectedAt": "2026-08-25T01:57:59.202837Z",
-      "tags": [
-        "選挙政治",
-        "地域イベント"
-      ],
-      "locations": [
-        "品川区議会"
-      ],
-      "relevanceScore": 14
     },
     {
       "id": "6a7013a186d29d28037d",
@@ -14943,40 +12732,6 @@ window.SHINAGAWA_NEWS = {
       "relevanceScore": 0
     },
     {
-      "id": "1b9a56144f7ad5fd2554",
-      "title": "OIMACHI Wine Picnic",
-      "summary": "2026年9月4日（金）～6日（日）、OIMACHI TRACKS内、TRACKS PARKにて、日本各地の個性豊かな日本ワインを楽しむイベント「OIMACHI Wine Picnic」が開催されます。 国内外で注目を集める日本ワイン。その魅力は、地域ごとの風土や気候、生産者の想いによって生み出される多様な味わいにあります。",
-      "source": "しながわ観光協会",
-      "sourceId": "shinagawa-tourism",
-      "sourceType": "html",
-      "url": "https://shinagawa-kanko.or.jp/event/oimachi-wine-picnic",
-      "publishedAt": "2026-08-27T00:00:00Z",
-      "dateKind": "published",
-      "collectedAt": "2026-08-27T14:23:22.387210Z",
-      "tags": [
-        "地域イベント"
-      ],
-      "locations": [],
-      "relevanceScore": 0
-    },
-    {
-      "id": "187a80c8c5be2070f4a2",
-      "title": "品川宿交流館「第一回 品川宿場寄席」",
-      "summary": "2026年9月17日（木）、18日（金）、19日（土）、品川宿交流館にて「品川宿場寄席」が開かれます。 出演は、品川区在住、真打落語家の柳家吉緑さん、二つ目講談師の一龍齋貞奈さん。今回は、品川にまつわる話特集として、「品川心中」（17日）、「紀伊国屋文左衛門 かっぽれの由来」（18日）、「居残り佐平治」（19日）を披露。日替わりゲストも迎え、楽しいひとときとなりそうです。",
-      "source": "しながわ観光協会",
-      "sourceId": "shinagawa-tourism",
-      "sourceType": "html",
-      "url": "https://shinagawa-kanko.or.jp/event/shukubayose1",
-      "publishedAt": "2026-08-27T00:00:00Z",
-      "dateKind": "published",
-      "collectedAt": "2026-08-27T14:23:22.387210Z",
-      "tags": [
-        "その他"
-      ],
-      "locations": [],
-      "relevanceScore": 8
-    },
-    {
       "id": "53a157b7e809d8beb52c",
       "title": "令和8年熊本地震被災者の区立住宅への受け入れ",
       "summary": "木密整備推進課 木密整備担当 電話：03-5742-6925 FAX：03-5742-6756 メール：mokumitsu-seibi@city.shinagawa.tokyo.jp 本ページに掲載されたPDFファイルを表示・印刷するためには、アドビシステムズ株式会社のAdobe® Reader™（無料提供）が必要です。お持ちでない方は、Adobe® Reader™をダウンロードして下さい。",
@@ -15000,7 +12755,7 @@ window.SHINAGAWA_NEWS = {
       "source": "品川経済新聞",
       "sourceId": "shinagawa-keizai",
       "sourceType": "rss",
-      "url": "http://shinagawa.keizai.biz/headline/5064",
+      "url": "https://shinagawa.keizai.biz/headline/5064",
       "publishedAt": "2026-08-26T10:21:51Z",
       "dateKind": "published",
       "collectedAt": "2026-08-26T13:31:57.961307Z",
@@ -15012,65 +12767,6 @@ window.SHINAGAWA_NEWS = {
         "中延"
       ],
       "relevanceScore": 16
-    },
-    {
-      "id": "5bb1b777908702746a79",
-      "title": "8月25日開催の委員会の結果を掲載。",
-      "summary": "8月25日開催の委員会の結果を掲載。 は 品川区議会 で公開された投稿です。",
-      "source": "品川区議会",
-      "sourceId": "shinagawa-council",
-      "sourceType": "rss",
-      "url": "https://gikai.city.shinagawa.tokyo.jp/info/20759.html",
-      "publishedAt": "2026-08-26T03:03:38Z",
-      "dateKind": "published",
-      "collectedAt": "2026-08-24T04:12:27.033580Z",
-      "tags": [
-        "選挙政治",
-        "地域イベント"
-      ],
-      "locations": [
-        "品川区議会"
-      ],
-      "relevanceScore": 14
-    },
-    {
-      "id": "e1e232ca5c2f64142430",
-      "title": "8月24日開催の委員会の結果を掲載。",
-      "summary": "8月24日開催の委員会の結果を掲載。 は 品川区議会 で公開された投稿です。",
-      "source": "品川区議会",
-      "sourceId": "shinagawa-council",
-      "sourceType": "rss",
-      "url": "https://gikai.city.shinagawa.tokyo.jp/info/20740.html",
-      "publishedAt": "2026-08-26T03:00:59Z",
-      "dateKind": "published",
-      "collectedAt": "2026-08-21T02:05:24.555099Z",
-      "tags": [
-        "選挙政治",
-        "地域イベント"
-      ],
-      "locations": [
-        "品川区議会"
-      ],
-      "relevanceScore": 14
-    },
-    {
-      "id": "9e6e3e1f28e32637d49b",
-      "title": "区議会だより第319号を掲載。",
-      "summary": "区議会だより第319号を掲載。 は 品川区議会 で公開された投稿です。",
-      "source": "品川区議会",
-      "sourceId": "shinagawa-council",
-      "sourceType": "rss",
-      "url": "https://gikai.city.shinagawa.tokyo.jp/news/20766.html",
-      "publishedAt": "2026-08-26T02:44:36Z",
-      "dateKind": "published",
-      "collectedAt": "2026-08-26T04:08:52.450840Z",
-      "tags": [
-        "選挙政治"
-      ],
-      "locations": [
-        "品川区議会"
-      ],
-      "relevanceScore": 14
     },
     {
       "id": "703a3d8520911332c95b",
@@ -15092,32 +12788,13 @@ window.SHINAGAWA_NEWS = {
       "relevanceScore": 12
     },
     {
-      "id": "5a0a830e0c25150f1ca8",
-      "title": "グループ展「散らかしガーデンプレイス2 -酷暑天国-」",
-      "summary": "2026年8月28日（金）～9月6日（日）、品川区二葉の アトリエ サロン-コウシンキョクにて、『散らかしガーデンプレイス2 -酷暑天国-』 が開催されます。 アーティスト・ 藤城嘘 が主催するグループ展『散らかしガーデンプレイス2 -酷暑天国-』。「散らかし」は、作品を整然と商品然に並べるのではなく、あえてカジュアルに展示し、一見すると「散らかった」状態そのものを楽しむグループ展です。今回は40名を超える作家が参加し、作品やグッズの販売が行われます。会場は、即売会や学園祭…",
-      "source": "しながわ観光協会",
-      "sourceId": "shinagawa-tourism",
-      "sourceType": "html",
-      "url": "https://shinagawa-kanko.or.jp/event/cgp2",
-      "publishedAt": "2026-08-26T00:00:00Z",
-      "dateKind": "published",
-      "collectedAt": "2026-08-26T16:35:49.657836Z",
-      "tags": [
-        "地域イベント"
-      ],
-      "locations": [
-        "二葉"
-      ],
-      "relevanceScore": 12
-    },
-    {
       "id": "2088cd448e48f907bee1",
       "title": "荏原町にかき氷専門店「スノーカフェ」 店主はソムリエ、ワイン使うかき氷も",
       "summary": "かき氷専門店「スノーカフェ」（品川区中延5）が8月3日、荏原町駅近くの立会川緑道沿いにオープンした。 #品川経済新聞",
       "source": "品川経済新聞",
       "sourceId": "shinagawa-keizai",
       "sourceType": "rss",
-      "url": "http://shinagawa.keizai.biz/headline/5063",
+      "url": "https://shinagawa.keizai.biz/headline/5063",
       "publishedAt": "2026-08-25T04:24:01Z",
       "dateKind": "published",
       "collectedAt": "2026-08-25T07:23:32.506022Z",
@@ -15229,7 +12906,7 @@ window.SHINAGAWA_NEWS = {
       "source": "品川経済新聞",
       "sourceId": "shinagawa-keizai",
       "sourceType": "rss",
-      "url": "http://shinagawa.keizai.biz/headline/5062",
+      "url": "https://shinagawa.keizai.biz/headline/5062",
       "publishedAt": "2026-08-24T10:15:24Z",
       "dateKind": "published",
       "collectedAt": "2026-08-24T13:28:45.200282Z",
@@ -15297,25 +12974,6 @@ window.SHINAGAWA_NEWS = {
       "relevanceScore": 2
     },
     {
-      "id": "822df1388bdec4f5dc7b",
-      "title": "【終了：9/12,13限定】しながわクルーズ「天王洲周遊アートクルーズ」",
-      "summary": "品川区と（一社）天王洲・キャナルサイド活性化協会では、屋形船や観光船で巡る「しながわクルーズ」を年間を通じて運航しています。 9月12日（土）、13日（日）は、天王洲で開催されるアートイベント「 TENNOZ ART WEEK 2026 」に合わせ、天王洲を囲む運河でアートクルーズを運航します。ビルに描かれた大型壁画などを船上から鑑賞し、普段とは異なる視点で天王洲の街並みとアートをお楽しみいただけます。",
-      "source": "しながわ観光協会",
-      "sourceId": "shinagawa-tourism",
-      "sourceType": "html",
-      "url": "https://shinagawa-kanko.or.jp/event/shinagawacruise202609tennoz",
-      "publishedAt": "2026-08-24T00:00:00Z",
-      "dateKind": "published",
-      "collectedAt": "2026-08-24T07:34:48.202749Z",
-      "tags": [
-        "地域イベント"
-      ],
-      "locations": [
-        "天王洲"
-      ],
-      "relevanceScore": 14
-    },
-    {
       "id": "c2239cc31b8a79cf085f",
       "title": "小山両社祭",
       "summary": "2026年9月6日（日）、 小山八幡神社 ・ 三谷八幡神社 の例大祭「小山両社祭」が行われます 。 両神社の氏子町会神輿７基が17:00に武蔵小山駅前に集結。町内を練り歩き、19:00頃に西小山駅前に到着予定です。",
@@ -15337,24 +12995,6 @@ window.SHINAGAWA_NEWS = {
       "relevanceScore": 12
     },
     {
-      "id": "33cb30c95125db231a4f",
-      "title": "にほんの夏フェス2026",
-      "summary": "2026年9月1日（火）～ 19日（土）、品川駅港南口にある品川インターシティ・品川グランドコモンズの屋外空間・屋内アトリウムにて、日本の文化を体験できる「にほんの夏フェス2026」が開催されます。 古くから、日本・東京の玄関口として知られる品川を舞台に、日本の伝統芸能を披露するステージパフォーマンスや和文化を体験できるワークショップや各種ブースが出展します。",
-      "source": "しながわ観光協会",
-      "sourceId": "shinagawa-tourism",
-      "sourceType": "html",
-      "url": "https://shinagawa-kanko.or.jp/event/nihon-no-natsu2026",
-      "publishedAt": "2026-08-24T00:00:00Z",
-      "dateKind": "published",
-      "collectedAt": "2026-08-24T04:12:27.033580Z",
-      "tags": [
-        "交通",
-        "地域イベント"
-      ],
-      "locations": [],
-      "relevanceScore": 0
-    },
-    {
       "id": "f0085228e601e2a90620",
       "title": "アマナ、8月19日「世界写真の日」に合わせ、写真の魅力を伝える自社広告を天王洲アイル駅に掲出",
       "summary": "[株式会社アマナ] コミュニケーション変革をクリエイティブで実現する株式会社アマナ（本社：東京都品川区、代表取締役社長：金子剛章、以下「アマナ」）は、8月19日の「世界写真の日」に合わせ、写真の魅力や撮ることの楽しさを伝...",
@@ -15374,26 +13014,6 @@ window.SHINAGAWA_NEWS = {
         "天王洲"
       ],
       "relevanceScore": 20
-    },
-    {
-      "id": "3e3d0c46b290270cd30e",
-      "title": "大井競馬場フリーマーケット -Tokyo City Flea Market- 9月",
-      "summary": "「Tokyo City Flea Market」は毎週土曜日・日曜日に大井競馬場第一駐車場で開催される都内最大級のフリーマーケットです。 （※9月26日(土)の開催はありません） 専門的なお店も多数出店。バラエティ豊かな品揃えで、地元客だけでなく海外からの観光客も訪れます。週末は、大井競馬場でお宝探しはいかがでしょう。",
-      "source": "しながわ観光協会",
-      "sourceId": "shinagawa-tourism",
-      "sourceType": "html",
-      "url": "https://shinagawa-kanko.or.jp/event/tokyo-city-flea-market-202609",
-      "publishedAt": "2026-08-22T00:00:00Z",
-      "dateKind": "published",
-      "collectedAt": "2026-08-22T01:56:02.148020Z",
-      "tags": [
-        "地域イベント"
-      ],
-      "locations": [
-        "大井",
-        "大井競馬場"
-      ],
-      "relevanceScore": 10
     },
     {
       "id": "a5839e229e656f17d134",
@@ -15419,7 +13039,7 @@ window.SHINAGAWA_NEWS = {
       "source": "品川経済新聞",
       "sourceId": "shinagawa-keizai",
       "sourceType": "rss",
-      "url": "http://shinagawa.keizai.biz/headline/5061",
+      "url": "https://shinagawa.keizai.biz/headline/5061",
       "publishedAt": "2026-08-21T11:46:03Z",
       "dateKind": "published",
       "collectedAt": "2026-08-21T13:25:12.605988Z",
@@ -15671,65 +13291,6 @@ window.SHINAGAWA_NEWS = {
       "relevanceScore": 12
     },
     {
-      "id": "69e4f4d3d21241b97dee",
-      "title": "REACH大崎クラフトマーケット",
-      "summary": "2026年9月2日（水）、JR大崎駅南口東西自由通路夢さん橋にて「REACH大崎クラフトマーケット」が開催されます。 雑貨やアクセサリーなど、個性豊かな作品が集まる毎月恒例の「手作り市」。大崎駅から徒歩0分というアクセスの良さで、周辺住民だけでなくオフィスワーカーにも人気のクラフトマーケットです。",
-      "source": "しながわ観光協会",
-      "sourceId": "shinagawa-tourism",
-      "sourceType": "html",
-      "url": "https://shinagawa-kanko.or.jp/event/reachcraftmarket-202609",
-      "publishedAt": "2026-08-20T00:00:00Z",
-      "dateKind": "published",
-      "collectedAt": "2026-08-20T13:25:48.325271Z",
-      "tags": [
-        "交通",
-        "地域イベント"
-      ],
-      "locations": [
-        "大崎",
-        "大崎駅"
-      ],
-      "relevanceScore": 8
-    },
-    {
-      "id": "ba247023fa940e6677df",
-      "title": "【終了】第36回 大崎ニューシティ盆踊り大会",
-      "summary": "2026年8月21日（金）、22日（土）、「第36回 大崎ニューシティ盆踊り大会」が開催されます。 盆踊りや地元ダンスチームによるステージ、ものまねショーなど楽しい企画がもりだくさんです。 詳しくは こちら",
-      "source": "しながわ観光協会",
-      "sourceId": "shinagawa-tourism",
-      "sourceType": "html",
-      "url": "https://shinagawa-kanko.or.jp/event/osakincbon36",
-      "publishedAt": "2026-08-20T00:00:00Z",
-      "dateKind": "published",
-      "collectedAt": "2026-08-20T07:14:50.213342Z",
-      "tags": [
-        "地域イベント"
-      ],
-      "locations": [
-        "大崎",
-        "大崎ニューシティ"
-      ],
-      "relevanceScore": 8
-    },
-    {
-      "id": "11cb4865554afb6427c2",
-      "title": "しながわツアー「復刻、大本山成田山新勝寺への特別参拝」日帰りバスツアー",
-      "summary": "2026年9月20日（日）、 しながわツアー× 宿場トラベル によるバスツアー 「復刻、大本山成田山新勝寺への特別参拝 」が開催されます。 しながわツアーとは 品川区にまつわる多彩なスポットを体験できる旅行企画を応援する品川区の制度を活用した、特別な旅のラインナップです。",
-      "source": "しながわ観光協会",
-      "sourceId": "shinagawa-tourism",
-      "sourceType": "html",
-      "url": "https://shinagawa-kanko.or.jp/event/shinagawa-tour-nrt",
-      "publishedAt": "2026-08-20T00:00:00Z",
-      "dateKind": "published",
-      "collectedAt": "2026-08-20T07:14:50.213342Z",
-      "tags": [
-        "交通",
-        "地域イベント"
-      ],
-      "locations": [],
-      "relevanceScore": 8
-    },
-    {
       "id": "d1ef78d94a37cfc791c1",
       "title": "株式会社神戸製鋼所との資本業務提携契約の締結について- 製造現場でのDX活用による少人化・高度化を推進 -",
       "summary": "[株式会社センシンロボティクス] 社会インフラDXのリーディングカンパニーである株式会社センシンロボティクス（本社：東京都品川区、代表取締役社長 CEO：北村 卓也、以下「センシンロボティクス」）は、株式会社神戸製鋼所（本社：兵庫県神戸市...",
@@ -15792,7 +13353,7 @@ window.SHINAGAWA_NEWS = {
       "source": "品川経済新聞",
       "sourceId": "shinagawa-keizai",
       "sourceType": "rss",
-      "url": "http://shinagawa.keizai.biz/headline/5059",
+      "url": "https://shinagawa.keizai.biz/headline/5059",
       "publishedAt": "2026-08-19T11:09:02Z",
       "dateKind": "published",
       "collectedAt": "2026-08-19T13:24:53.970567Z",
@@ -15906,7 +13467,7 @@ window.SHINAGAWA_NEWS = {
       "source": "品川経済新聞",
       "sourceId": "shinagawa-keizai",
       "sourceType": "rss",
-      "url": "http://shinagawa.keizai.biz/headline/5058",
+      "url": "https://shinagawa.keizai.biz/headline/5058",
       "publishedAt": "2026-08-18T10:49:48Z",
       "dateKind": "published",
       "collectedAt": "2026-08-18T13:23:04.852236Z",
@@ -16029,25 +13590,6 @@ window.SHINAGAWA_NEWS = {
       ],
       "locations": [],
       "relevanceScore": 0
-    },
-    {
-      "id": "79b56e51c7fd36389dcb",
-      "title": "天王洲ハーバーマーケット『天王洲夏夜祭 ～真夏の怪談ナイト～』",
-      "summary": "2026年8月21日（金）、22日（土）、アイルしながわにて天王洲ハーバーマーケット『天王洲夏夜祭』（てんのうず かやさい）が開催されます。 8月は「真夏の怪談ナイト」と銘打ち、親子で楽しめるやさしい怪談から、背筋が凍るような本格怪談までお楽しみいただけます。",
-      "source": "しながわ観光協会",
-      "sourceId": "shinagawa-tourism",
-      "sourceType": "html",
-      "url": "https://shinagawa-kanko.or.jp/event/tennozmarket202606-2",
-      "publishedAt": "2026-08-17T00:00:00Z",
-      "dateKind": "published",
-      "collectedAt": "2026-08-17T13:15:08.417313Z",
-      "tags": [
-        "地域イベント"
-      ],
-      "locations": [
-        "天王洲"
-      ],
-      "relevanceScore": 4
     },
     {
       "id": "141bbb2b714a15ff5e66",
@@ -16210,24 +13752,6 @@ window.SHINAGAWA_NEWS = {
       "relevanceScore": 10
     },
     {
-      "id": "fe27c3ddc318e1dc0a8e",
-      "title": "大田区立郷土博物館 特集展示「大森駅開業前夜」",
-      "summary": "2026年6月24日（水）～9月13日（日）、大田区立郷土博物館にて、特別展示「大森駅開業前夜ー150年前の大森を振り返るー」が開催されます。 明治時代初期は、移動手段が東海道の往来（徒歩）から鉄道へと移り変わる時期でした。本展示は大森駅が2026年6月に開業150周年を迎えることを記念し、東海道の間の宿（あいのしゅく）の成り立ちや大森停車場（大森駅）の設置準備について紹介します。また、地場産業であった海苔の養殖と麦わら細工の生産をとおして、大森駅開業前後の大森地域を見つめ…",
-      "source": "しながわ観光協会",
-      "sourceId": "shinagawa-tourism",
-      "sourceType": "html",
-      "url": "https://shinagawa-kanko.or.jp/event/omori-zenya",
-      "publishedAt": "2026-08-12T00:00:00Z",
-      "dateKind": "published",
-      "collectedAt": "2026-08-12T07:57:56.935603Z",
-      "tags": [
-        "交通",
-        "地域イベント"
-      ],
-      "locations": [],
-      "relevanceScore": 0
-    },
-    {
       "id": "e2bd0470b0ea2959d262",
       "title": "【終了】第72回 大井どんたく 夏まつり 2026",
       "summary": "2026年8月22日（土）・23日（日）、大井町駅前中央通りにて「第72回大井どんたく夏まつり」が開催されます。 盆踊りやダンス、音楽ステージや、バラエティ豊かなグルメコーナー、屋台の出店など、さまざまなイベントを予定しています。",
@@ -16270,34 +13794,13 @@ window.SHINAGAWA_NEWS = {
       "relevanceScore": 8
     },
     {
-      "id": "16286736ac22c4b7b8cf",
-      "title": "しながわ子ども議会（議場見学会）を開催しました。",
-      "summary": "しながわ子ども議会（議場見学会）を開催しました。 は 品川区議会 で公開された投稿です。",
-      "source": "品川区議会",
-      "sourceId": "shinagawa-council",
-      "sourceType": "rss",
-      "url": "https://gikai.city.shinagawa.tokyo.jp/news/20723.html",
-      "publishedAt": "2026-08-10T08:46:05Z",
-      "dateKind": "published",
-      "collectedAt": "2026-08-10T10:41:33.766147Z",
-      "tags": [
-        "子育て教育",
-        "選挙政治",
-        "地域イベント"
-      ],
-      "locations": [
-        "品川区議会"
-      ],
-      "relevanceScore": 16
-    },
-    {
       "id": "c48123382a00045a28c6",
       "title": "五反田TOCにスーパー「ストックマート」 毎朝コストコ商品を仕入れ販売",
       "summary": "「ストックマート五反田TOCビル店」（品川区西五反田7、TEL 03-6275-3305）が8月6日、五反田TOCビル地下1階にオープンした。 #品川経済新聞",
       "source": "品川経済新聞",
       "sourceId": "shinagawa-keizai",
       "sourceType": "rss",
-      "url": "http://shinagawa.keizai.biz/headline/5056",
+      "url": "https://shinagawa.keizai.biz/headline/5056",
       "publishedAt": "2026-08-10T08:25:16Z",
       "dateKind": "published",
       "collectedAt": "2026-08-10T10:41:33.766147Z",
@@ -16322,63 +13825,6 @@ window.SHINAGAWA_NEWS = {
       "collectedAt": "2026-08-10T02:39:53.879002Z",
       "tags": [
         "その他"
-      ],
-      "locations": [],
-      "relevanceScore": 0
-    },
-    {
-      "id": "916479465b78b4a0fd04",
-      "title": "しながわクルーズ 9・10・11月",
-      "summary": "品川区と（一社）天王洲・キャナルサイド活性化協会では、屋形船や観光船で巡る「しながわクルーズ」を年間を通じて運航しています。 9～11月の「しながわクルーズ」は、月ごとに東京湾の魅力を発見できるコースとなっています。",
-      "source": "しながわ観光協会",
-      "sourceId": "shinagawa-tourism",
-      "sourceType": "html",
-      "url": "https://shinagawa-kanko.or.jp/event/shinagawacruise202609",
-      "publishedAt": "2026-08-10T00:00:00Z",
-      "dateKind": "published",
-      "collectedAt": "2026-08-10T13:51:49.488768Z",
-      "tags": [
-        "その他"
-      ],
-      "locations": [
-        "天王洲"
-      ],
-      "relevanceScore": 14
-    },
-    {
-      "id": "f3c6ccdda92ea27646c8",
-      "title": "info＆cafe SQUARE「ボードゲームで学ぶ」",
-      "summary": "2026年8月29日（土）、スクエア荏原1階 info＆cafe SQUARE（インフォアンドカフェスクエア）にて「ボードゲームで学ぶ」が開催されます。 世界のボードゲームの中から厳選した、誰でもできるボードゲームが10種類以上！無料で体験できます。",
-      "source": "しながわ観光協会",
-      "sourceId": "shinagawa-tourism",
-      "sourceType": "html",
-      "url": "https://shinagawa-kanko.or.jp/event/infows20260829",
-      "publishedAt": "2026-08-10T00:00:00Z",
-      "dateKind": "published",
-      "collectedAt": "2026-08-10T10:41:33.766147Z",
-      "tags": [
-        "地域イベント"
-      ],
-      "locations": [
-        "荏原",
-        "スクエア荏原"
-      ],
-      "relevanceScore": 8
-    },
-    {
-      "id": "bf9f3d4ab36cb1a45117",
-      "title": "物流博物館「JR貨物音楽部 ミニコンサート」",
-      "summary": "2026年9月21日（月・祝）物流博物館にて「ＪＲ貨物音楽部 ミニコンサート」が開催されます。 親子でも大人だけでも楽しめる、鉄道をテーマにした楽曲をＪＲ貨物音楽部が演奏します。 当日は、ＪＲ貨物の仕事紹介コーナーや、制服を着て記念撮影ができる体験もご用意しています。",
-      "source": "しながわ観光協会",
-      "sourceId": "shinagawa-tourism",
-      "sourceType": "html",
-      "url": "https://shinagawa-kanko.or.jp/event/buturyuconcert2026",
-      "publishedAt": "2026-08-10T00:00:00Z",
-      "dateKind": "published",
-      "collectedAt": "2026-08-10T10:41:33.766147Z",
-      "tags": [
-        "交通",
-        "地域イベント"
       ],
       "locations": [],
       "relevanceScore": 0
@@ -16428,23 +13874,6 @@ window.SHINAGAWA_NEWS = {
       "outletUrl": "https://www.kenbiya.com"
     },
     {
-      "id": "db321cfdabbce5f73614",
-      "title": "協力会員募集説明会を開催します！",
-      "summary": "",
-      "source": "品川区社会福祉協議会",
-      "sourceId": "shinagawa-shakyo",
-      "sourceType": "html",
-      "url": "https://shinashakyo.jp/news/2026/08/post-58691.html",
-      "publishedAt": "2026-08-08T02:26:52.662642Z",
-      "dateKind": "collected",
-      "collectedAt": "2026-08-08T02:26:52.662642Z",
-      "tags": [
-        "地域イベント"
-      ],
-      "locations": [],
-      "relevanceScore": 2
-    },
-    {
       "id": "41b4fc304f51c665d524",
       "title": "品川区戸越六丁目18・20番東地区防災街区整備事業組合設立",
       "summary": "[旭化成ホームズ株式会社] 旭化成ホームズ株式会社（本社：東京都千代田区、代表取締役社長：大和久 裕二）は、東京都品川区戸越六丁目18・20番東地区防災街区整備事業において、2026年7月17日、防災街区整備事業組合が設立されましたので...",
@@ -16487,7 +13916,7 @@ window.SHINAGAWA_NEWS = {
       "source": "品川経済新聞",
       "sourceId": "shinagawa-keizai",
       "sourceType": "rss",
-      "url": "http://shinagawa.keizai.biz/headline/5055",
+      "url": "https://shinagawa.keizai.biz/headline/5055",
       "publishedAt": "2026-08-07T08:29:00Z",
       "dateKind": "published",
       "collectedAt": "2026-08-07T10:23:48.255849Z",
@@ -16536,26 +13965,6 @@ window.SHINAGAWA_NEWS = {
       ],
       "locations": [],
       "relevanceScore": 10
-    },
-    {
-      "id": "3046a4105f97df459871",
-      "title": "8月6日開催の委員会の結果を掲載。",
-      "summary": "8月6日開催の委員会の結果を掲載。 は 品川区議会 で公開された投稿です。",
-      "source": "品川区議会",
-      "sourceId": "shinagawa-council",
-      "sourceType": "rss",
-      "url": "https://gikai.city.shinagawa.tokyo.jp/info/20717.html",
-      "publishedAt": "2026-08-07T01:28:26Z",
-      "dateKind": "published",
-      "collectedAt": "2026-08-05T01:43:44.908185Z",
-      "tags": [
-        "選挙政治",
-        "地域イベント"
-      ],
-      "locations": [
-        "品川区議会"
-      ],
-      "relevanceScore": 14
     },
     {
       "id": "b7d0726dec6ea1c7e9c8",
@@ -16619,7 +14028,7 @@ window.SHINAGAWA_NEWS = {
       "source": "品川経済新聞",
       "sourceId": "shinagawa-keizai",
       "sourceType": "rss",
-      "url": "http://shinagawa.keizai.biz/headline/5054",
+      "url": "https://shinagawa.keizai.biz/headline/5054",
       "publishedAt": "2026-08-06T07:16:58Z",
       "dateKind": "published",
       "collectedAt": "2026-08-06T07:35:23.830016Z",
@@ -16724,7 +14133,7 @@ window.SHINAGAWA_NEWS = {
       "source": "品川経済新聞",
       "sourceId": "shinagawa-keizai",
       "sourceType": "rss",
-      "url": "http://shinagawa.keizai.biz/headline/5053",
+      "url": "https://shinagawa.keizai.biz/headline/5053",
       "publishedAt": "2026-08-05T08:04:30Z",
       "dateKind": "published",
       "collectedAt": "2026-08-05T10:25:28.215624Z",
@@ -16861,7 +14270,7 @@ window.SHINAGAWA_NEWS = {
       "source": "品川経済新聞",
       "sourceId": "shinagawa-keizai",
       "sourceType": "rss",
-      "url": "http://shinagawa.keizai.biz/headline/5052",
+      "url": "https://shinagawa.keizai.biz/headline/5052",
       "publishedAt": "2026-08-04T10:35:59Z",
       "dateKind": "published",
       "collectedAt": "2026-08-04T12:53:09.583642Z",
@@ -16930,44 +14339,6 @@ window.SHINAGAWA_NEWS = {
       ],
       "locations": [],
       "relevanceScore": 2
-    },
-    {
-      "id": "8fc3b441ac399866d406",
-      "title": "令和8年11月15日執行品川区長選挙における立候補予定者説明会開催のご案内",
-      "summary": "令和8年11月15日(日)執行の品川区長選挙に立候補を予定している方を対象に、説明会を開催します。 日時：令和8年9月2日(水）午前10時から 場所：品川区役所第二庁舎6階 261会議室 配布物：立候補の届出等に必要な書類一式 その他：出席者は1候補者につき2人までです。 配布する資料は、候補者1人分のみです。 選挙管理委員会事務局 電話：03-5742-6845 FAX：03-5742-6894",
-      "source": "品川区 新着情報",
-      "sourceId": "shinagawa-city-new",
-      "sourceType": "html",
-      "url": "https://www.city.shinagawa.tokyo.jp/kusei/senkyo/1009265/1009999.html",
-      "publishedAt": "2026-08-04T00:00:00Z",
-      "dateKind": "published",
-      "collectedAt": "2026-08-05T01:43:44.908185Z",
-      "tags": [
-        "行政",
-        "選挙政治",
-        "地域イベント"
-      ],
-      "locations": [
-        "品川区役所"
-      ],
-      "relevanceScore": 22
-    },
-    {
-      "id": "28b0f0021212a321755b",
-      "title": "五反田宇宙ミュージアム2026",
-      "summary": "2026年9月12日（土）・13日（日）、五反田文化センター プラネタリウムにて「五反田宇宙ミュージアム」が開催されます。 番組上映や展示、講演、ワークショップなど、 盛りだくさんの内容です。入場無料。",
-      "source": "しながわ観光協会",
-      "sourceId": "shinagawa-tourism",
-      "sourceType": "html",
-      "url": "https://shinagawa-kanko.or.jp/event/planetarium_museum2026",
-      "publishedAt": "2026-08-04T00:00:00Z",
-      "dateKind": "published",
-      "collectedAt": "2026-08-04T10:27:17.898259Z",
-      "tags": [
-        "地域イベント"
-      ],
-      "locations": [],
-      "relevanceScore": 0
     },
     {
       "id": "e5807aa4641521cca495",
@@ -17064,7 +14435,7 @@ window.SHINAGAWA_NEWS = {
       "source": "品川経済新聞",
       "sourceId": "shinagawa-keizai",
       "sourceType": "rss",
-      "url": "http://shinagawa.keizai.biz/headline/5051",
+      "url": "https://shinagawa.keizai.biz/headline/5051",
       "publishedAt": "2026-08-03T05:43:57Z",
       "dateKind": "published",
       "collectedAt": "2026-08-03T09:22:28.623619Z",
@@ -17094,26 +14465,6 @@ window.SHINAGAWA_NEWS = {
       ],
       "locations": [],
       "relevanceScore": 0
-    },
-    {
-      "id": "e816e7ee7a41d33640e3",
-      "title": "大井町トラックス「SUMMER DISCOVERY 2026 -まだまだ知らない海のこと-」",
-      "summary": "2026年7 月18 日（土）～8月31日（月）、OIMACHI TRACKS SHOPS & RESTAURANTSにて「OIMACHI TRACKS SUMMER DISCOVERY 2026 -まだまだ知らない海のこと-」が開催されます。 今夏、OIMACHI TRACKS SHOPS & RESTAURANTS では、知的好奇心を刺激する「発見の旅」をテーマとした、夏の体験型エデュテインメント（教育＋エンターテインメント）の企画が開催されます。",
-      "source": "しながわ観光協会",
-      "sourceId": "shinagawa-tourism",
-      "sourceType": "html",
-      "url": "https://shinagawa-kanko.or.jp/event/summerdiscovery",
-      "publishedAt": "2026-08-03T00:00:00Z",
-      "dateKind": "published",
-      "collectedAt": "2026-08-03T05:32:58.168975Z",
-      "tags": [
-        "子育て教育",
-        "地域イベント"
-      ],
-      "locations": [
-        "大井"
-      ],
-      "relevanceScore": 4
     },
     {
       "id": "ae3f935605c56566602c",
@@ -17158,7 +14509,7 @@ window.SHINAGAWA_NEWS = {
       "source": "NHK NEWS",
       "sourceId": "nhk",
       "sourceType": "rss",
-      "url": "http://www3.nhk.or.jp/news/html/20260801/k10015193801000.html",
+      "url": "https://news.web.nhk/newsweb/na/na-k10015193801000",
       "publishedAt": "2026-08-01T11:52:58Z",
       "dateKind": "published",
       "collectedAt": "2026-08-01T13:02:10.142571Z",
@@ -17300,7 +14651,7 @@ window.SHINAGAWA_NEWS = {
       "source": "品川経済新聞",
       "sourceId": "shinagawa-keizai",
       "sourceType": "rss",
-      "url": "http://shinagawa.keizai.biz/headline/5050",
+      "url": "https://shinagawa.keizai.biz/headline/5050",
       "publishedAt": "2026-07-31T07:33:33Z",
       "dateKind": "published",
       "collectedAt": "2026-07-31T08:35:02.289088Z",
@@ -17330,26 +14681,6 @@ window.SHINAGAWA_NEWS = {
       ],
       "locations": [],
       "relevanceScore": 10
-    },
-    {
-      "id": "6563d3f9359a1a8d8d07",
-      "title": "7月30日開催の委員会の結果を掲載。",
-      "summary": "7月30日開催の委員会の結果を掲載。 は 品川区議会 で公開された投稿です。",
-      "source": "品川区議会",
-      "sourceId": "shinagawa-council",
-      "sourceType": "rss",
-      "url": "https://gikai.city.shinagawa.tokyo.jp/info/20692.html",
-      "publishedAt": "2026-07-31T02:30:40Z",
-      "dateKind": "published",
-      "collectedAt": "2026-07-29T01:44:34.446179Z",
-      "tags": [
-        "選挙政治",
-        "地域イベント"
-      ],
-      "locations": [
-        "品川区議会"
-      ],
-      "relevanceScore": 14
     },
     {
       "id": "f6bb985bfd5c48aa47e2",
@@ -17426,33 +14757,13 @@ window.SHINAGAWA_NEWS = {
       "relevanceScore": 10
     },
     {
-      "id": "3fd65a37a4a251089daa",
-      "title": "7月29日開催の委員会の結果を掲載。",
-      "summary": "7月29日開催の委員会の結果を掲載。 は 品川区議会 で公開された投稿です。",
-      "source": "品川区議会",
-      "sourceId": "shinagawa-council",
-      "sourceType": "rss",
-      "url": "https://gikai.city.shinagawa.tokyo.jp/info/20678.html",
-      "publishedAt": "2026-07-30T05:00:12Z",
-      "dateKind": "published",
-      "collectedAt": "2026-07-28T04:55:39.586214Z",
-      "tags": [
-        "選挙政治",
-        "地域イベント"
-      ],
-      "locations": [
-        "品川区議会"
-      ],
-      "relevanceScore": 14
-    },
-    {
       "id": "74d79939a36b6cfaf706",
       "title": "西品川の住宅街にカフェ「22nd」 18時までランチメニューを提供",
       "summary": "カフェ「22nd-TWENTY SECOND-（トゥエンティーセカンド）」（品川区西品川1）が、大崎駅と大井町駅間の住宅街にオープンして1カ月がたった。 #品川経済新聞",
       "source": "品川経済新聞",
       "sourceId": "shinagawa-keizai",
       "sourceType": "rss",
-      "url": "http://shinagawa.keizai.biz/headline/5049",
+      "url": "https://shinagawa.keizai.biz/headline/5049",
       "publishedAt": "2026-07-30T04:32:43Z",
       "dateKind": "published",
       "collectedAt": "2026-07-30T07:27:51.811393Z",
@@ -17601,7 +14912,7 @@ window.SHINAGAWA_NEWS = {
       "source": "品川経済新聞",
       "sourceId": "shinagawa-keizai",
       "sourceType": "rss",
-      "url": "http://shinagawa.keizai.biz/headline/5048",
+      "url": "https://shinagawa.keizai.biz/headline/5048",
       "publishedAt": "2026-07-29T10:57:41Z",
       "dateKind": "published",
       "collectedAt": "2026-07-29T13:46:10.252502Z",
@@ -17612,45 +14923,6 @@ window.SHINAGAWA_NEWS = {
         "西五反田"
       ],
       "relevanceScore": 12
-    },
-    {
-      "id": "0ce4f8a236aa803b33a0",
-      "title": "区議会だより表紙等に掲載する写真の応募を終了しました。",
-      "summary": "区議会だより表紙等に掲載する写真の応募を終了しました。 は 品川区議会 で公開された投稿です。",
-      "source": "品川区議会",
-      "sourceId": "shinagawa-council",
-      "sourceType": "rss",
-      "url": "https://gikai.city.shinagawa.tokyo.jp/news/20707.html",
-      "publishedAt": "2026-07-29T10:00:47Z",
-      "dateKind": "published",
-      "collectedAt": "2026-07-31T11:21:04.927907Z",
-      "tags": [
-        "選挙政治"
-      ],
-      "locations": [
-        "品川区議会"
-      ],
-      "relevanceScore": 14
-    },
-    {
-      "id": "2033881046567486c66b",
-      "title": "7月28日開催の委員会の結果を掲載。",
-      "summary": "7月28日開催の委員会の結果を掲載。 は 品川区議会 で公開された投稿です。",
-      "source": "品川区議会",
-      "sourceId": "shinagawa-council",
-      "sourceType": "rss",
-      "url": "https://gikai.city.shinagawa.tokyo.jp/info/20674.html",
-      "publishedAt": "2026-07-29T01:50:07Z",
-      "dateKind": "published",
-      "collectedAt": "2026-07-27T02:00:04.964019Z",
-      "tags": [
-        "選挙政治",
-        "地域イベント"
-      ],
-      "locations": [
-        "品川区議会"
-      ],
-      "relevanceScore": 14
     },
     {
       "id": "723d4081724162cad7ed",
@@ -17710,7 +14982,7 @@ window.SHINAGAWA_NEWS = {
       "source": "品川経済新聞",
       "sourceId": "shinagawa-keizai",
       "sourceType": "rss",
-      "url": "http://shinagawa.keizai.biz/headline/5046",
+      "url": "https://shinagawa.keizai.biz/headline/5046",
       "publishedAt": "2026-07-28T06:21:08Z",
       "dateKind": "published",
       "collectedAt": "2026-07-28T07:33:40.750778Z",
@@ -17722,26 +14994,6 @@ window.SHINAGAWA_NEWS = {
         "しながわ水族館"
       ],
       "relevanceScore": 16
-    },
-    {
-      "id": "4dfe8c953ccd1085e7ee",
-      "title": "7月27日開催の委員会の結果を掲載。",
-      "summary": "7月27日開催の委員会の結果を掲載。 は 品川区議会 で公開された投稿です。",
-      "source": "品川区議会",
-      "sourceId": "shinagawa-council",
-      "sourceType": "rss",
-      "url": "https://gikai.city.shinagawa.tokyo.jp/info/20667.html",
-      "publishedAt": "2026-07-28T04:35:05Z",
-      "dateKind": "published",
-      "collectedAt": "2026-07-24T01:49:17.074439Z",
-      "tags": [
-        "選挙政治",
-        "地域イベント"
-      ],
-      "locations": [
-        "品川区議会"
-      ],
-      "relevanceScore": 14
     },
     {
       "id": "f46e495579755d10506e",
@@ -17759,62 +15011,6 @@ window.SHINAGAWA_NEWS = {
       ],
       "locations": [],
       "relevanceScore": 2
-    },
-    {
-      "id": "6a2ac1d3abcdc2ed961a",
-      "title": "容器文化ミュージアム 「夏休みイベント ～身近な容器を使って、工作や遊びを楽しもう！～」",
-      "summary": "2026年8月5日（水）・6日（木）、容器文化ミュージアムにて 小学生向けの夏休みイベント が開催されます。 ミュージアム内を巡りながら挑戦するクイズラリーや容器を使った工作・遊び体験など、容器について楽しく学べるイベントとなっています。",
-      "source": "しながわ観光協会",
-      "sourceId": "shinagawa-tourism",
-      "sourceType": "html",
-      "url": "https://shinagawa-kanko.or.jp/event/packagemuseum2608",
-      "publishedAt": "2026-07-28T00:00:00Z",
-      "dateKind": "published",
-      "collectedAt": "2026-07-28T07:33:40.750778Z",
-      "tags": [
-        "地域イベント"
-      ],
-      "locations": [],
-      "relevanceScore": 0
-    },
-    {
-      "id": "497c6b2e566d6e050ee8",
-      "title": "FUNFUNスクール",
-      "summary": "2026年8月2日（日）、きゅりあん小ホールにて「FUNFUNスクール」が開催されます。 NHKちゅらさんなどの音楽監督を手がけた音楽家 丸山先生のビアノコンサート＆山口ともさんを慕い集まったfun fun音楽団による演奏会。",
-      "source": "しながわ観光協会",
-      "sourceId": "shinagawa-tourism",
-      "sourceType": "html",
-      "url": "https://shinagawa-kanko.or.jp/event/funfun260802",
-      "publishedAt": "2026-07-28T00:00:00Z",
-      "dateKind": "published",
-      "collectedAt": "2026-07-28T07:33:40.750778Z",
-      "tags": [
-        "地域イベント"
-      ],
-      "locations": [
-        "きゅりあん"
-      ],
-      "relevanceScore": 4
-    },
-    {
-      "id": "0e38ff3b5f693bbe6a6d",
-      "title": "大井競馬場フリーマーケット -Tokyo City Flea Market- 8月",
-      "summary": "「Tokyo City Flea Market」は毎週土曜日・日曜日に大井競馬場第一駐車場で開催される都内最大級のフリーマーケットです。 （※8月15日(土)、16日(日）の開催はありません） 専門的なお店も多数出店。バラエティ豊かな品揃えで、地元客だけでなく海外からの観光客も訪れます。週末は、大井競馬場でお宝探しはいかがでしょう。",
-      "source": "しながわ観光協会",
-      "sourceId": "shinagawa-tourism",
-      "sourceType": "html",
-      "url": "https://shinagawa-kanko.or.jp/event/tokyo-city-flea-market-202608",
-      "publishedAt": "2026-07-28T00:00:00Z",
-      "dateKind": "published",
-      "collectedAt": "2026-07-28T04:55:39.586214Z",
-      "tags": [
-        "地域イベント"
-      ],
-      "locations": [
-        "大井",
-        "大井競馬場"
-      ],
-      "relevanceScore": 10
     },
     {
       "id": "36ce439794a0bf7caf58",
@@ -17967,7 +15163,7 @@ window.SHINAGAWA_NEWS = {
       "source": "品川経済新聞",
       "sourceId": "shinagawa-keizai",
       "sourceType": "rss",
-      "url": "http://shinagawa.keizai.biz/headline/5045",
+      "url": "https://shinagawa.keizai.biz/headline/5045",
       "publishedAt": "2026-07-24T10:52:41Z",
       "dateKind": "published",
       "collectedAt": "2026-07-24T12:12:58.016732Z",
@@ -18083,7 +15279,7 @@ window.SHINAGAWA_NEWS = {
       "source": "品川経済新聞",
       "sourceId": "shinagawa-keizai",
       "sourceType": "rss",
-      "url": "http://shinagawa.keizai.biz/headline/5044",
+      "url": "https://shinagawa.keizai.biz/headline/5044",
       "publishedAt": "2026-07-23T08:05:12Z",
       "dateKind": "published",
       "collectedAt": "2026-07-23T11:00:50.145904Z",
@@ -18225,29 +15421,6 @@ window.SHINAGAWA_NEWS = {
       "relevanceScore": 16
     },
     {
-      "id": "d263b166319461865e56",
-      "title": "西大井「駅前PORTマルシェ」",
-      "summary": "2026年7月26日、（日）、西大井駅前のJタワー広場にて「駅前PORTマルシェ」が開催されます。 「駅前PORTマルシェ」は、 品川区立西大井創業支援センター が主催し、品川区在住・在学の小・中学生・大学生と、西大井周辺の人気店がコラボするマルシェイベントです。",
-      "source": "しながわ観光協会",
-      "sourceId": "shinagawa-tourism",
-      "sourceType": "html",
-      "url": "https://shinagawa-kanko.or.jp/event/portmarche",
-      "publishedAt": "2026-07-22T00:00:00Z",
-      "dateKind": "published",
-      "collectedAt": "2026-07-22T07:36:26.068524Z",
-      "tags": [
-        "福祉",
-        "交通",
-        "地域イベント"
-      ],
-      "locations": [
-        "大井",
-        "西大井",
-        "西大井駅"
-      ],
-      "relevanceScore": 20
-    },
-    {
       "id": "ff2c48ac44bcf2b7da93",
       "title": "目黒川夢まつり 2026 夏",
       "summary": "2026年8月21日（金）、22日（土）、品川区立五反田ふれあい水辺広場にて「目黒川夢まつり 2026 夏」が開催されます。 夏の目黒川の風物詩となったプロジェクションマッピング。今年、目黒川の護岸と水面を彩るのは品川区立日野学園、品川女子学院中等部・高等部、清泉女子大学の3校の作品。 当日は19:00～21:00の間、素敵な作品が繰り返し上映されます。",
@@ -18306,7 +15479,7 @@ window.SHINAGAWA_NEWS = {
       "source": "品川経済新聞",
       "sourceId": "shinagawa-keizai",
       "sourceType": "rss",
-      "url": "http://shinagawa.keizai.biz/headline/5042",
+      "url": "https://shinagawa.keizai.biz/headline/5042",
       "publishedAt": "2026-07-21T09:27:28Z",
       "dateKind": "published",
       "collectedAt": "2026-07-21T10:56:36.711431Z",
@@ -18381,7 +15554,7 @@ window.SHINAGAWA_NEWS = {
       "source": "品川経済新聞",
       "sourceId": "shinagawa-keizai",
       "sourceType": "rss",
-      "url": "http://shinagawa.keizai.biz/headline/5041",
+      "url": "https://shinagawa.keizai.biz/headline/5041",
       "publishedAt": "2026-07-17T11:25:58Z",
       "dateKind": "published",
       "collectedAt": "2026-07-17T13:05:33.202759Z",
@@ -18403,23 +15576,6 @@ window.SHINAGAWA_NEWS = {
       "sourceId": "shinagawa-shakyo",
       "sourceType": "html",
       "url": "https://shinashakyo.jp/news/2026/07/post-61661.html",
-      "publishedAt": "2026-07-17T07:19:54.181675Z",
-      "dateKind": "collected",
-      "collectedAt": "2026-07-17T07:19:54.181675Z",
-      "tags": [
-        "その他"
-      ],
-      "locations": [],
-      "relevanceScore": 0
-    },
-    {
-      "id": "64c104c0a343265f4e23",
-      "title": "ファミサポ通信更新しました！",
-      "summary": "",
-      "source": "品川区社会福祉協議会",
-      "sourceId": "shinagawa-shakyo",
-      "sourceType": "html",
-      "url": "https://shinashakyo.jp/news/2026/07/post-61669.html",
       "publishedAt": "2026-07-17T07:19:54.181675Z",
       "dateKind": "collected",
       "collectedAt": "2026-07-17T07:19:54.181675Z",
@@ -18571,23 +15727,6 @@ window.SHINAGAWA_NEWS = {
       "relevanceScore": 2
     },
     {
-      "id": "b9848cbf2c11a1812e7c",
-      "title": "【終了】蛇窪神社「夏フェス盆踊り2026」",
-      "summary": "",
-      "source": "しながわ観光協会",
-      "sourceId": "shinagawa-tourism",
-      "sourceType": "html",
-      "url": "https://shinagawa-kanko.or.jp/event/snake-summerfes2026",
-      "publishedAt": "2026-07-17T05:43:09.171245Z",
-      "dateKind": "collected",
-      "collectedAt": "2026-07-17T05:43:09.171245Z",
-      "tags": [
-        "その他"
-      ],
-      "locations": [],
-      "relevanceScore": 0
-    },
-    {
       "id": "aa4ed973f4155973c781",
       "title": "【無料職業紹介所：サポしながわ】求人票一覧（令和8年6月8日号）を公開しました‼",
       "summary": "",
@@ -18620,23 +15759,6 @@ window.SHINAGAWA_NEWS = {
       ],
       "locations": [],
       "relevanceScore": 0
-    },
-    {
-      "id": "a1ae65d2c4255e18e49a",
-      "title": "協力会員募集説明会を開催します！",
-      "summary": "",
-      "source": "品川区社会福祉協議会",
-      "sourceId": "shinagawa-shakyo",
-      "sourceType": "html",
-      "url": "https://shinashakyo.jp/news/2026/07/post-58691.html",
-      "publishedAt": "2026-07-17T05:43:09.171245Z",
-      "dateKind": "collected",
-      "collectedAt": "2026-07-17T05:43:09.171245Z",
-      "tags": [
-        "地域イベント"
-      ],
-      "locations": [],
-      "relevanceScore": 2
     },
     {
       "id": "a06211d89faf0a0d8f52",
@@ -18845,23 +15967,6 @@ window.SHINAGAWA_NEWS = {
       "relevanceScore": 0
     },
     {
-      "id": "250425d4a4a0ab410ab1",
-      "title": "「ふらっと広域品川圏 Vol.3 ぐるっとお出かけスタンプラリー」",
-      "summary": "",
-      "source": "しながわ観光協会",
-      "sourceId": "shinagawa-tourism",
-      "sourceType": "html",
-      "url": "https://shinagawa-kanko.or.jp/event/gurutto-shinagawa",
-      "publishedAt": "2026-07-17T05:43:09.171245Z",
-      "dateKind": "collected",
-      "collectedAt": "2026-07-17T05:43:09.171245Z",
-      "tags": [
-        "その他"
-      ],
-      "locations": [],
-      "relevanceScore": 0
-    },
-    {
       "id": "229ac1265ffbec3e6c57",
       "title": "「しながわ社協だより６月号」 更新しました！",
       "summary": "",
@@ -18877,43 +15982,6 @@ window.SHINAGAWA_NEWS = {
       ],
       "locations": [],
       "relevanceScore": 0
-    },
-    {
-      "id": "1f9916a7093aae7304ac",
-      "title": "O美術館「cosmos 2026 DAIGO 全作品展」",
-      "summary": "",
-      "source": "しながわ観光協会",
-      "sourceId": "shinagawa-tourism",
-      "sourceType": "html",
-      "url": "https://shinagawa-kanko.or.jp/event/daigo",
-      "publishedAt": "2026-07-17T05:43:09.171245Z",
-      "dateKind": "collected",
-      "collectedAt": "2026-07-17T05:43:09.171245Z",
-      "tags": [
-        "その他"
-      ],
-      "locations": [],
-      "relevanceScore": 0
-    },
-    {
-      "id": "19053e0f0b252f8fa2c5",
-      "title": "大井競馬場フリーマーケット -Tokyo City Flea Market- 7月",
-      "summary": "",
-      "source": "しながわ観光協会",
-      "sourceId": "shinagawa-tourism",
-      "sourceType": "html",
-      "url": "https://shinagawa-kanko.or.jp/event/tokyo-city-flea-market-202607",
-      "publishedAt": "2026-07-17T05:43:09.171245Z",
-      "dateKind": "collected",
-      "collectedAt": "2026-07-17T05:43:09.171245Z",
-      "tags": [
-        "その他"
-      ],
-      "locations": [
-        "大井",
-        "大井競馬場"
-      ],
-      "relevanceScore": 8
     },
     {
       "id": "1611a84838f1fcc70f95",
@@ -18940,23 +16008,6 @@ window.SHINAGAWA_NEWS = {
       "sourceId": "shinagawa-shakyo",
       "sourceType": "html",
       "url": "https://shinashakyo.jp/news/2026/06/post-61113.html",
-      "publishedAt": "2026-07-17T05:43:09.171245Z",
-      "dateKind": "collected",
-      "collectedAt": "2026-07-17T05:43:09.171245Z",
-      "tags": [
-        "その他"
-      ],
-      "locations": [],
-      "relevanceScore": 0
-    },
-    {
-      "id": "0b5a75d7b59e625b306b",
-      "title": "ファミサポ通信更新しました！",
-      "summary": "",
-      "source": "品川区社会福祉協議会",
-      "sourceId": "shinagawa-shakyo",
-      "sourceType": "html",
-      "url": "https://shinashakyo.jp/news/2026/07/post-61263.html",
       "publishedAt": "2026-07-17T05:43:09.171245Z",
       "dateKind": "collected",
       "collectedAt": "2026-07-17T05:43:09.171245Z",
@@ -19035,25 +16086,6 @@ window.SHINAGAWA_NEWS = {
       "relevanceScore": 10
     },
     {
-      "id": "c7e7bab70f9af99fecc3",
-      "title": "声の区議会だよりを掲載。",
-      "summary": "声の区議会だよりを掲載。 は 品川区議会 で公開された投稿です。",
-      "source": "品川区議会",
-      "sourceId": "shinagawa-council",
-      "sourceType": "rss",
-      "url": "https://gikai.city.shinagawa.tokyo.jp/news/20657.html",
-      "publishedAt": "2026-07-17T01:01:05Z",
-      "dateKind": "published",
-      "collectedAt": "2026-07-17T05:43:09.171245Z",
-      "tags": [
-        "選挙政治"
-      ],
-      "locations": [
-        "品川区議会"
-      ],
-      "relevanceScore": 14
-    },
-    {
       "id": "b86a82946b3866c1c068",
       "title": "令和8年度 荏原第二地区「春の企画 潮干狩り」を実施",
       "summary": "荏原第二地域センター 電話：03-3782-2000 FAX：03-3782-2511",
@@ -19080,7 +16112,7 @@ window.SHINAGAWA_NEWS = {
       "source": "しながわ観光協会",
       "sourceId": "shinagawa-tourism",
       "sourceType": "html",
-      "url": "https://shinagawa-kanko.or.jp/event/meiwadenki",
+      "url": "https://shinagawa-kanko.or.jp/event/meiwadenki-jolijoli/",
       "publishedAt": "2026-07-17T00:00:00Z",
       "dateKind": "published",
       "collectedAt": "2026-07-17T05:43:09.171245Z",
@@ -19097,7 +16129,7 @@ window.SHINAGAWA_NEWS = {
       "source": "品川経済新聞",
       "sourceId": "shinagawa-keizai",
       "sourceType": "rss",
-      "url": "http://shinagawa.keizai.biz/headline/5040",
+      "url": "https://shinagawa.keizai.biz/headline/5040",
       "publishedAt": "2026-07-16T07:59:34Z",
       "dateKind": "published",
       "collectedAt": "2026-07-17T05:43:09.171245Z",
@@ -19120,7 +16152,7 @@ window.SHINAGAWA_NEWS = {
       "source": "品川経済新聞",
       "sourceId": "shinagawa-keizai",
       "sourceType": "rss",
-      "url": "http://shinagawa.keizai.biz/headline/5039",
+      "url": "https://shinagawa.keizai.biz/headline/5039",
       "publishedAt": "2026-07-15T08:54:59Z",
       "dateKind": "published",
       "collectedAt": "2026-07-17T05:43:09.171245Z",
@@ -19158,7 +16190,7 @@ window.SHINAGAWA_NEWS = {
       "source": "品川経済新聞",
       "sourceId": "shinagawa-keizai",
       "sourceType": "rss",
-      "url": "http://shinagawa.keizai.biz/headline/5038",
+      "url": "https://shinagawa.keizai.biz/headline/5038",
       "publishedAt": "2026-07-14T12:44:07Z",
       "dateKind": "published",
       "collectedAt": "2026-07-17T05:43:09.171245Z",
@@ -19215,7 +16247,7 @@ window.SHINAGAWA_NEWS = {
       "source": "品川経済新聞",
       "sourceId": "shinagawa-keizai",
       "sourceType": "rss",
-      "url": "http://shinagawa.keizai.biz/headline/5037",
+      "url": "https://shinagawa.keizai.biz/headline/5037",
       "publishedAt": "2026-07-13T10:34:17Z",
       "dateKind": "published",
       "collectedAt": "2026-07-17T05:43:09.171245Z",
@@ -19231,124 +16263,13 @@ window.SHINAGAWA_NEWS = {
       "relevanceScore": 22
     },
     {
-      "id": "67d0ff5fb362ee7f2736",
-      "title": "品川宿交流館「品川宿場寄席」",
-      "summary": "2026年8月5日（水）、６日（木）、7日（金）、品川宿交流館にて「品川宿場寄席」が開かれます。 出演は、品川区在住、真打落語家の柳家吉緑さん、二つ目講談師の一龍齋貞奈さん。楽しいひとときとなりそうです。",
-      "source": "しながわ観光協会",
-      "sourceId": "shinagawa-tourism",
-      "sourceType": "html",
-      "url": "https://shinagawa-kanko.or.jp/event/pre-shukubayose",
-      "publishedAt": "2026-07-13T00:00:00Z",
-      "dateKind": "published",
-      "collectedAt": "2026-07-17T05:43:09.171245Z",
-      "tags": [
-        "その他"
-      ],
-      "locations": [],
-      "relevanceScore": 0
-    },
-    {
-      "id": "5864ea0f7e0170662883",
-      "title": "ウィラ大井「サマーフェスタ2026」",
-      "summary": "2026年7月18日（土）～26日（日）、大井競馬場前のショッピングモール、ウィラ大井にて「サマーフェスタ2026」が開催されます。 7月18日（土）・19日（日）・25日（土）・26日（日）の4日間は、『夏休み 自由研究プロジェクト』として様々な企業とコラボイベントが実施されます 。自由研究のテーマにもおすすめなワークショップや楽しいイベントが盛りだくさんです。",
-      "source": "しながわ観光協会",
-      "sourceId": "shinagawa-tourism",
-      "sourceType": "html",
-      "url": "https://shinagawa-kanko.or.jp/event/wirasummerfesta2026",
-      "publishedAt": "2026-07-13T00:00:00Z",
-      "dateKind": "published",
-      "collectedAt": "2026-07-17T05:43:09.171245Z",
-      "tags": [
-        "その他"
-      ],
-      "locations": [
-        "大井"
-      ],
-      "relevanceScore": 4
-    },
-    {
-      "id": "35f5aad70494b8ee96dc",
-      "title": "7月8日開催の委員会の結果を掲載。",
-      "summary": "7月8日開催の委員会の結果を掲載。 は 品川区議会 で公開された投稿です。",
-      "source": "品川区議会",
-      "sourceId": "shinagawa-council",
-      "sourceType": "rss",
-      "url": "https://gikai.city.shinagawa.tokyo.jp/info/20626.html",
-      "publishedAt": "2026-07-10T01:03:09Z",
-      "dateKind": "published",
-      "collectedAt": "2026-07-17T05:43:09.171245Z",
-      "tags": [
-        "選挙政治",
-        "地域イベント"
-      ],
-      "locations": [
-        "品川区議会"
-      ],
-      "relevanceScore": 14
-    },
-    {
-      "id": "6080c856482e1d2cab51",
-      "title": "議長の出席会議等（令和8年4月～6月）を掲載。",
-      "summary": "議長の出席会議等（令和8年4月～6月）を掲載。 は 品川区議会 で公開された投稿です。",
-      "source": "品川区議会",
-      "sourceId": "shinagawa-council",
-      "sourceType": "rss",
-      "url": "https://gikai.city.shinagawa.tokyo.jp/news/20641.html",
-      "publishedAt": "2026-07-10T01:00:13Z",
-      "dateKind": "published",
-      "collectedAt": "2026-07-17T05:43:09.171245Z",
-      "tags": [
-        "選挙政治"
-      ],
-      "locations": [
-        "品川区議会"
-      ],
-      "relevanceScore": 14
-    },
-    {
-      "id": "138d4dff19e05d1e83f9",
-      "title": "議長交際費の支出状況（令和8年4月～6月）を掲載。",
-      "summary": "議長交際費の支出状況（令和8年4月～6月）を掲載。 は 品川区議会 で公開された投稿です。",
-      "source": "品川区議会",
-      "sourceId": "shinagawa-council",
-      "sourceType": "rss",
-      "url": "https://gikai.city.shinagawa.tokyo.jp/news/20640.html",
-      "publishedAt": "2026-07-10T01:00:04Z",
-      "dateKind": "published",
-      "collectedAt": "2026-07-17T05:43:09.171245Z",
-      "tags": [
-        "選挙政治"
-      ],
-      "locations": [
-        "品川区議会"
-      ],
-      "relevanceScore": 14
-    },
-    {
-      "id": "4fee21b1381bbac1a891",
-      "title": "MATSURI JAPAN 2026",
-      "summary": "2026年8月8日（土）、9日（日）、TAKANAWA GATEWAY Convention Center LINKPILLAR Hallにて「MATSURI JAPAN 2026」（祭ジャパン2026）が開催されます。 ステージでは、北海道のYOSAKOIソーラン祭り、山形の黒獅子まつり、島根の石見神楽、沖縄のエイサーなど、全国の祭りが次々と登場。都心にいながら、迫力ある伝統芸能を“体感”できる貴重な機会です。 今年は、鳥取のしゃんしゃん傘踊りや島根の石見神楽東京社中など…",
-      "source": "しながわ観光協会",
-      "sourceId": "shinagawa-tourism",
-      "sourceType": "html",
-      "url": "https://shinagawa-kanko.or.jp/event/matsuri-japan-2026",
-      "publishedAt": "2026-07-10T00:00:00Z",
-      "dateKind": "published",
-      "collectedAt": "2026-07-17T05:43:09.171245Z",
-      "tags": [
-        "その他"
-      ],
-      "locations": [],
-      "relevanceScore": 0
-    },
-    {
       "id": "c0aa882c6409cfd3625e",
       "title": "東五反田に「ラーメンチューン」と焼き鳥店「希哲」 昼と夜で2ブランド展開",
       "summary": "ラーメン店「RAMEN TUNE（ラーメンチューン）」（品川区東五反田1、TEL 03-6277-3050）と焼き鳥店「希哲」（同）が、東五反田にオープンして1カ月がたつ。 #品川経済新聞",
       "source": "品川経済新聞",
       "sourceId": "shinagawa-keizai",
       "sourceType": "rss",
-      "url": "http://shinagawa.keizai.biz/headline/5035",
+      "url": "https://shinagawa.keizai.biz/headline/5035",
       "publishedAt": "2026-07-09T04:42:37Z",
       "dateKind": "published",
       "collectedAt": "2026-07-17T05:43:09.171245Z",
@@ -19361,47 +16282,13 @@ window.SHINAGAWA_NEWS = {
       "relevanceScore": 12
     },
     {
-      "id": "d31fc3f3aa71d573c8f1",
-      "title": "物流博物館 夏休み工作イベント「内航船ペーパークラフトを作ろう！」",
-      "summary": "2026年8月19日（水）、 物流博物館 にて夏休み工作イベント「内航船ペーパークラフトを作ろう！」が開催されます。（共催： 日本内航海運組合総連合会 ） くらしと産業に欠かせない貨物をたくさん運んでいる内航船についての楽しいお話を聞いて、かっこいいペーパークラフトを作ります。 ※要電話予約・先着順",
-      "source": "しながわ観光協会",
-      "sourceId": "shinagawa-tourism",
-      "sourceType": "html",
-      "url": "https://shinagawa-kanko.or.jp/event/buturyupapercraft2026",
-      "publishedAt": "2026-07-09T00:00:00Z",
-      "dateKind": "published",
-      "collectedAt": "2026-07-17T05:43:09.171245Z",
-      "tags": [
-        "地域イベント"
-      ],
-      "locations": [],
-      "relevanceScore": 0
-    },
-    {
-      "id": "0cf497d5044dfc907f1c",
-      "title": "物流博物館 夏休み工作イベント「ダンボールで運ぶのりものを作ろう！」",
-      "summary": "2026年8月8日（土）・9日（日）、 物流博物館 にて夏休み工作イベント「ダンボールで運ぶのりものを作ろう！」が開催されます。 段ボールを使って貨物を運ぶ乗り物（車・船・機関車）が作れます。 ※要電話予約・先着順",
-      "source": "しながわ観光協会",
-      "sourceId": "shinagawa-tourism",
-      "sourceType": "html",
-      "url": "https://shinagawa-kanko.or.jp/event/buturyunatsukousaku2026",
-      "publishedAt": "2026-07-09T00:00:00Z",
-      "dateKind": "published",
-      "collectedAt": "2026-07-17T05:43:09.171245Z",
-      "tags": [
-        "地域イベント"
-      ],
-      "locations": [],
-      "relevanceScore": 0
-    },
-    {
       "id": "133c3a9c93c53d9c42ed",
       "title": "西小山にハワイアンカフェ「コモハナマウナ」 スフレパンケーキ看板に",
       "summary": "ハワイアンカフェ「コモハナマウナ」（品川区小山5）が7月4日、西小山エリアにオープンした。 #品川経済新聞",
       "source": "品川経済新聞",
       "sourceId": "shinagawa-keizai",
       "sourceType": "rss",
-      "url": "http://shinagawa.keizai.biz/headline/5034",
+      "url": "https://shinagawa.keizai.biz/headline/5034",
       "publishedAt": "2026-07-08T06:25:12Z",
       "dateKind": "published",
       "collectedAt": "2026-07-17T05:43:09.171245Z",
@@ -19437,7 +16324,7 @@ window.SHINAGAWA_NEWS = {
       "source": "品川経済新聞",
       "sourceId": "shinagawa-keizai",
       "sourceType": "rss",
-      "url": "http://shinagawa.keizai.biz/headline/5033",
+      "url": "https://shinagawa.keizai.biz/headline/5033",
       "publishedAt": "2026-07-07T10:27:06Z",
       "dateKind": "published",
       "collectedAt": "2026-07-17T05:43:09.171245Z",
@@ -19520,7 +16407,7 @@ window.SHINAGAWA_NEWS = {
       "source": "品川経済新聞",
       "sourceId": "shinagawa-keizai",
       "sourceType": "rss",
-      "url": "http://shinagawa.keizai.biz/headline/5032",
+      "url": "https://shinagawa.keizai.biz/headline/5032",
       "publishedAt": "2026-07-06T12:20:12Z",
       "dateKind": "published",
       "collectedAt": "2026-07-17T05:43:09.171245Z",
@@ -19559,7 +16446,7 @@ window.SHINAGAWA_NEWS = {
       "source": "品川経済新聞",
       "sourceId": "shinagawa-keizai",
       "sourceType": "rss",
-      "url": "http://shinagawa.keizai.biz/headline/5031",
+      "url": "https://shinagawa.keizai.biz/headline/5031",
       "publishedAt": "2026-07-03T12:27:58Z",
       "dateKind": "published",
       "collectedAt": "2026-07-17T05:43:09.171245Z",
@@ -19624,26 +16511,6 @@ window.SHINAGAWA_NEWS = {
       "outletUrl": "https://www.tokyu.co.jp"
     },
     {
-      "id": "f94de389073fe456bd89",
-      "title": "7月2日開催の委員会の結果を掲載。",
-      "summary": "7月2日開催の委員会の結果を掲載。 は 品川区議会 で公開された投稿です。",
-      "source": "品川区議会",
-      "sourceId": "shinagawa-council",
-      "sourceType": "rss",
-      "url": "https://gikai.city.shinagawa.tokyo.jp/info/20600.html",
-      "publishedAt": "2026-07-03T01:00:19Z",
-      "dateKind": "published",
-      "collectedAt": "2026-07-17T05:43:09.171245Z",
-      "tags": [
-        "選挙政治",
-        "地域イベント"
-      ],
-      "locations": [
-        "品川区議会"
-      ],
-      "relevanceScore": 14
-    },
-    {
       "id": "b7a472251d35d30185f9",
       "title": "『小学生紙ヒコーキグランプリ 荏原第二地区大会』開催のお知らせ",
       "summary": "荏原第二地域センター 電話：03-3782-2000 FAX：03-3782-2511",
@@ -19682,66 +16549,6 @@ window.SHINAGAWA_NEWS = {
       ],
       "relevanceScore": 12,
       "sourcePriority": 100
-    },
-    {
-      "id": "0a4c1c3069dddb303b15",
-      "title": "7月1日開催の委員会の結果を掲載。",
-      "summary": "7月1日開催の委員会の結果を掲載。 は 品川区議会 で公開された投稿です。",
-      "source": "品川区議会",
-      "sourceId": "shinagawa-council",
-      "sourceType": "rss",
-      "url": "https://gikai.city.shinagawa.tokyo.jp/info/20546.html",
-      "publishedAt": "2026-07-02T01:00:03Z",
-      "dateKind": "published",
-      "collectedAt": "2026-07-17T05:43:09.171245Z",
-      "tags": [
-        "選挙政治",
-        "地域イベント"
-      ],
-      "locations": [
-        "品川区議会"
-      ],
-      "relevanceScore": 14
-    },
-    {
-      "id": "3ad0c9ddb7eaee2ba324",
-      "title": "スクエア荏原「第2回 しぶパラーと展 in 品川」",
-      "summary": "2026年8月1日（土）、2日（日）、スクエア荏原 展示室にて、「第2回 しぶパラーと展 in 品川」が開催されます。 アートを通じた自己表現の場と周囲からの理解を得られる機会を障がいのある本人だけでなく、きょうだいや家族にも共有したいという願いの込められた展覧会。ダウン症少年画家、大村ごうきさんを中心に様々な作品を展示します。",
-      "source": "しながわ観光協会",
-      "sourceId": "shinagawa-tourism",
-      "sourceType": "html",
-      "url": "https://shinagawa-kanko.or.jp/event/sibuparart",
-      "publishedAt": "2026-07-02T00:00:00Z",
-      "dateKind": "published",
-      "collectedAt": "2026-07-17T05:43:09.171245Z",
-      "tags": [
-        "その他"
-      ],
-      "locations": [
-        "荏原",
-        "スクエア荏原"
-      ],
-      "relevanceScore": 8
-    },
-    {
-      "id": "a1b1e67c8f4791a10e85",
-      "title": "6月30日開催の委員会の結果を掲載。",
-      "summary": "6月30日開催の委員会の結果を掲載。 は 品川区議会 で公開された投稿です。",
-      "source": "品川区議会",
-      "sourceId": "shinagawa-council",
-      "sourceType": "rss",
-      "url": "https://gikai.city.shinagawa.tokyo.jp/info/20539.html",
-      "publishedAt": "2026-07-01T02:00:58Z",
-      "dateKind": "published",
-      "collectedAt": "2026-07-17T05:43:09.171245Z",
-      "tags": [
-        "選挙政治",
-        "地域イベント"
-      ],
-      "locations": [
-        "品川区議会"
-      ],
-      "relevanceScore": 14
     },
     {
       "id": "feda9cb0db331d4a2e15",
@@ -19834,23 +16641,6 @@ window.SHINAGAWA_NEWS = {
       "relevanceScore": 0
     },
     {
-      "id": "a251e8caa2718d7c9ab6",
-      "title": "しながわクルーズ 7・8月 2026/07/24(金) ~ 2026/08/22(土) 遊ぶ 観る",
-      "summary": "品川区と（一社）天王洲・キャナルサイド活性化協会では、屋形船や観光船で巡る「しながわクルーズ」を年間を通じて運航しています。 7・8月の「しながわクルーズ」は、東京アクアシンフォニーを船上から眺めながら、夜の天王洲運河を進む約70分間の幻想的なナイトクルーズ。 運河沿いに灯る明かりと、水面に揺れる光の反射が織り成す夜景は、昼間とはまったく違う表情を見せてくれます。",
-      "source": "しながわ観光協会",
-      "sourceId": "shinagawa-tourism",
-      "sourceType": "html",
-      "url": "https://shinagawa-kanko.or.jp/event/shinagawacruise20260708",
-      "publishedAt": "2026-07-01T00:00:00Z",
-      "dateKind": "published",
-      "collectedAt": "2026-07-17T05:43:09.171245Z",
-      "tags": [
-        "その他"
-      ],
-      "locations": [],
-      "relevanceScore": 0
-    },
-    {
       "id": "964d117ffb414badb3d6",
       "title": "きせつ風(品川第二地域ニュース)令和8年7月号 No.245",
       "summary": "",
@@ -19919,46 +16709,6 @@ window.SHINAGAWA_NEWS = {
       ],
       "locations": [],
       "relevanceScore": 0
-    },
-    {
-      "id": "1ff5dae5f05ffe0240dc",
-      "title": "6月29日開催の委員会の結果を掲載。",
-      "summary": "6月29日開催の委員会の結果を掲載。 は 品川区議会 で公開された投稿です。",
-      "source": "品川区議会",
-      "sourceId": "shinagawa-council",
-      "sourceType": "rss",
-      "url": "https://gikai.city.shinagawa.tokyo.jp/info/20591.html",
-      "publishedAt": "2026-06-30T08:50:19Z",
-      "dateKind": "published",
-      "collectedAt": "2026-07-17T05:43:09.171245Z",
-      "tags": [
-        "選挙政治",
-        "地域イベント"
-      ],
-      "locations": [
-        "品川区議会"
-      ],
-      "relevanceScore": 14
-    },
-    {
-      "id": "7107b878121b5dc6aa31",
-      "title": "6月24日開催の委員会の結果を掲載。",
-      "summary": "6月24日開催の委員会の結果を掲載。 は 品川区議会 で公開された投稿です。",
-      "source": "品川区議会",
-      "sourceId": "shinagawa-council",
-      "sourceType": "rss",
-      "url": "https://gikai.city.shinagawa.tokyo.jp/info/20516.html",
-      "publishedAt": "2026-06-25T01:30:17Z",
-      "dateKind": "published",
-      "collectedAt": "2026-07-17T05:43:09.171245Z",
-      "tags": [
-        "選挙政治",
-        "地域イベント"
-      ],
-      "locations": [
-        "品川区議会"
-      ],
-      "relevanceScore": 14
     },
     {
       "id": "3cb63abc44cede75587b",
@@ -20060,28 +16810,6 @@ window.SHINAGAWA_NEWS = {
       ],
       "relevanceScore": 4,
       "sourcePriority": 100
-    },
-    {
-      "id": "6ce8426e1787df7f7542",
-      "title": "品川歴史館 企画展「学芸員のイチオシ！」 2026/04/29(水) ~ 2026/08/30(日) 知る 大井町駅, 立会川駅, 大森駅",
-      "summary": "2026年4月29日（水・祝）～8月30日（日）、 品川歴史館 にて、企画展「学芸員のイチオシ！」が開催されます。 品川歴史館の学芸員が館蔵の歴史資料の中からイチオシの資料を選び、資料が持つ魅力や見どころを紹介します。",
-      "source": "しながわ観光協会",
-      "sourceId": "shinagawa-tourism",
-      "sourceType": "html",
-      "url": "https://shinagawa-kanko.or.jp/event/ichioshi",
-      "publishedAt": "2026-05-14T00:00:00Z",
-      "dateKind": "published",
-      "collectedAt": "2026-07-17T05:43:09.171245Z",
-      "tags": [
-        "交通"
-      ],
-      "locations": [
-        "大井",
-        "大井町駅",
-        "立会川駅",
-        "品川歴史館"
-      ],
-      "relevanceScore": 16
     },
     {
       "id": "97854d030bd1ecea4193",

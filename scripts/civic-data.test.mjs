@@ -19,7 +19,8 @@ test("選挙収支報告書の閲覧先は候補者別の資料がなくても�
   assert.match(guide, /href="https:\/\/www\.city\.shinagawa\.tokyo\.jp\/reiki\/H412925500006\/H412925500006_j\.html"/);
   assert.match(guide, /href="https:\/\/www\.city\.shinagawa\.tokyo\.jp\/contacts\/1004817\.html"/);
   assert.match(guide, /令和8年11月15日執行の品川区長選挙/);
-  assert.match(guide, /sikkoukeikaku\.pdf/);
+  assert.match(guide, /web\.archive\.org\/web\/20261110102808\/https:\/\/www\.city\.shinagawa\.tokyo\.jp\/kusei\/senkyo\/1010746\/index\.html/);
+  assert.doesNotMatch(guide, /sikkoukeikaku\.pdf/);
   assert.match(guide, /令和5年4月23日執行の品川区議会議員選挙/);
   assert.match(guide, /20250130100847_1\.pdf/);
 });

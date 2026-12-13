@@ -59,6 +59,11 @@ EXCLUDED_HOSTS = {
     "cyberjapandata.gsi.go.jp": "地図タイルの配信元で、ページではない",
 }
 
+ORIGINAL_KEY_RE = re.compile(r"""["']?original["']?\s*:\s*["']$""")
+
+WAYBACK_RE = re.compile(r"/web/\d+[a-z_]*/")
+ARTICLE_RE = re.compile(r"^/(?:info|news)/\d+\.html$")
+
 Fetcher = Callable[[str], tuple[Optional[int], Optional[str]]]
 
 
@@ -72,6 +77,9 @@ def extract_urls(text: str) -> set[str]:
         if text[match.end():match.end() + 1] == "{" or url.endswith("$"):
             continue
         if urllib.parse.urlparse(url).hostname in IGNORED_HOSTS:
+            continue
+        # 「original」欄は「元はここにあった」という記録で、画面ではリンクにしない
+        if ORIGINAL_KEY_RE.search(text[max(0, match.start() - 20):match.start()]):
             continue
         found.add(url)
     return found
@@ -112,6 +120,11 @@ def classify(requested: str, status: Optional[int], final: Optional[str]) -> str
         return "error"
     if _normalize(requested) == _normalize(final):
         return "ok"
+    if WAYBACK_RE.sub("/web/", requested) == WAYBACK_RE.sub("/web/", final) and "web.archive.org" in requested:
+        return "ok"  # 保存日の指定が、いちばん近い保存日に置き換わっただけ
+    req = urllib.parse.urlparse(requested)
+    if req.hostname == "gikai.city.shinagawa.tokyo.jp" and ARTICLE_RE.search(req.path):
+        return "gone"  # 区議会サイトの個別記事が一覧や別の記事へ転送された。その記事は消えている
     final_path = urllib.parse.urlparse(final).path.strip("/")
     if not final_path and urllib.parse.urlparse(requested).path.strip("/"):
         return "gone"  # 深いページがトップに飛ばされた。移ったのではなく消えている
