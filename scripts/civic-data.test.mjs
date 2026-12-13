@@ -3615,8 +3615,12 @@ const politicians = (() => {
 test("政治家名簿: 公的資料で確認できなかった経歴を断定で載せない", () => {
   assert.doesNotMatch(politicians["m-hamano-ken"].career, /旭日/, "叙勲は内閣府の名簿で確認できていない");
   const kurimoto = politicians["h-kurimoto-shinichiro"];
-  assert.doesNotMatch(kurimoto.career + kurimoto.serviceHistory, /平成8年|1期/, "当選年と回数は公式資料で未確認");
-  assert.match(kurimoto.career, /未確認|確認できていない/);
+  // 国会会議録の発言記録（第128回〜第147回国会）で、1993年と1996年の総選挙をまたいで在職したことを確かめた。
+  assert.match(kurimoto.serviceHistory, /平成5年.*平成12年.*2期/, "在職期間と回数は国会会議録で確認できた");
+  assert.match(kurimoto.career, /平成5年.*当選.*平成8年.*再選/);
+  assert.match(kurimoto.career, /経済企画政務次官/);
+  assert.match(kurimoto.career, /選挙区は.*確かめていない/, "各回の選挙区は国会会議録では確かめられない");
+  assert.doesNotMatch(kurimoto.career, /当選年と回数は.*未確認/, "確認できたので未確認のままにしない");
   const takahashi = politicians["m-takahashi-kyuji"].career;
   assert.doesNotMatch(takahashi, /公立小中一貫校/, "区の発表は「施設一体型」");
   assert.match(takahashi, /全国初の施設一体型小中一貫校/);
@@ -3628,6 +3632,7 @@ test("政治家名簿: 出典欄は https の公的ページを指し、確認�
     "t-morisawa-kyoko": /city\.shinagawa\.tokyo\.jp\/kucho\/1007171\.html/,
     "h-ishihara-hirotaka": /kantei\.go\.jp\//,
     "h-matsubara-hitoshi": /rachi\.go\.jp\/jp\/minister\/kaiken\/2012\/1001kaiken\.pdf/,
+    "h-kurimoto-shinichiro": /^https:\/\/kokkai\.ndl\.go\.jp\/$/,
     "m-takahashi-kyuji": /^https:\/\/web\.archive\.org\/web\/20260412060141\/https:\/\/www\.city\.shinagawa\.tokyo\.jp\/PC\/shinagawaphotonews\/shinagawaphotonews-2015\/hpg000025406\.html$/
   };
   for (const [id, pattern] of Object.entries(expected)) {
