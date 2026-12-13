@@ -390,6 +390,14 @@
     }
 
     // 詳細テーブルの1行（値が空の項目は行ごと省略する）
+    // 経歴の出典（m.sources は {label, url} の並び。公的ページだけを載せる）
+    function sourcesRowHtml(m) {
+      const items = (m.sources || []).filter(it => it && it.url && it.label);
+      if (!items.length) return "";
+      const links = items.map(it => `<a class="pill" href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.label)}</a>`).join("");
+      return `<tr><th>出典</th><td>${links}</td></tr>`;
+    }
+
     function detailRow(label, value, isMultiline) {
       if (!value) return "";
       return `<tr><th>${esc(label)}</th><td>${isMultiline ? multiline(value) : esc(value)}</td></tr>`;
@@ -435,6 +443,7 @@
               ${detailRow("職業", m.occupation, true)}
               ${detailRow("主な履歴", m.career, true)}
               ${detailRow("在職・発言確認期間", m.serviceHistory, true)}
+              ${sourcesRowHtml(m)}
               ${detailRow("品川区議会DBの発言年度", m.questionYears, true)}
               ${detailRow("趣味", m.hobby, true)}
             </table>`;
