@@ -3602,3 +3602,49 @@ test("5つの一覧は、アドレス欄に保存できなかったことを、�
     assert.doesNotMatch(source, /catch \((error|e|err)\) \{ \/\* URLに残せないだけ \*\/ \}/, `${name} は失敗を黙って捨てない`);
   }
 });
+
+// 元職・現職の政治家名簿（data/politicians.js）の経歴文。
+// 公的資料で確かめられない記述を断定で載せない。確かめられた経歴には出典を付ける。
+const politicians = (() => {
+  const ctx = createContext({ window: {} });
+  runInContext(readFileSync(new URL("../data/politicians.js", import.meta.url), "utf8"), ctx, { filename: "data/politicians.js" });
+  const rosters = ctx.window.SHINAGAWA_DB.politiciansData.rosters;
+  return Object.fromEntries(Object.values(rosters).flatMap(r => r.members.map(m => [m.id, JSON.parse(JSON.stringify(m))])));
+})();
+
+test("政治家名簿: 公的資料で確認できなかった経歴を断定で載せない", () => {
+  assert.doesNotMatch(politicians["m-hamano-ken"].career, /旭日/, "叙勲は内閣府の名簿で確認できていない");
+  const kurimoto = politicians["h-kurimoto-shinichiro"];
+  assert.doesNotMatch(kurimoto.career + kurimoto.serviceHistory, /平成8年|1期/, "当選年と回数は公式資料で未確認");
+  assert.match(kurimoto.career, /未確認|確認できていない/);
+  const takahashi = politicians["m-takahashi-kyuji"].career;
+  assert.doesNotMatch(takahashi, /公立小中一貫校/, "区の発表は「施設一体型」");
+  assert.match(takahashi, /全国初の施設一体型小中一貫校/);
+  assert.doesNotMatch(takahashi, /8月/, "死去の月は公的資料で未確認");
+});
+
+test("政治家名簿: 出典欄は https の公的ページを指し、確認できた経歴に付いている", () => {
+  const expected = {
+    "t-morisawa-kyoko": /city\.shinagawa\.tokyo\.jp\/kucho\/1007171\.html/,
+    "h-ishihara-hirotaka": /kantei\.go\.jp\//,
+    "h-matsubara-hitoshi": /rachi\.go\.jp\/jp\/minister\/kaiken\/2012\/1001kaiken\.pdf/,
+    "m-takahashi-kyuji": /^https:\/\/web\.archive\.org\/web\/20260412060141\/https:\/\/www\.city\.shinagawa\.tokyo\.jp\/PC\/shinagawaphotonews\/shinagawaphotonews-2015\/hpg000025406\.html$/
+  };
+  for (const [id, pattern] of Object.entries(expected)) {
+    const sources = politicians[id]?.sources;
+    assert.ok(Array.isArray(sources) && sources.length, `${id} に出典欄がある`);
+    assert.ok(sources.some(s => pattern.test(s.url)), `${id} の出典が ${pattern} を指す`);
+  }
+  for (const m of Object.values(politicians)) {
+    for (const s of m.sources || []) {
+      assert.ok(s.label, `${m.id} の出典に表示名がある`);
+      assert.match(s.url, /^https:\/\//, `${m.id} の出典は https`);
+    }
+  }
+});
+
+test("議員名簿の詳細は、出典欄があれば「出典」の行にリンクで出す", () => {
+  const html = readFileSync(new URL("../giin.html", import.meta.url), "utf8");
+  assert.match(html, /detailRow\("出典"|sourcesRowHtml/);
+  assert.match(html, /m\.sources/);
+});

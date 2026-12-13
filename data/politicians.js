@@ -161,7 +161,10 @@ window.SHINAGAWA_DB.politiciansData = {
             "2021 東京都議会議員選挙：当選（22,413票・15.8%）",
             "2017 東京都議会議員選挙：当選（32,261票・19.8%）"
           ],
-          "elections": "2回"
+          "elections": "2回",
+          "sources": [
+            { "label": "品川区 区長プロフィール（経歴）", "url": "https://www.city.shinagawa.tokyo.jp/kucho/1007171.html" }
+          ]
         },
         {
           "id": "x-abe-yumiko",
@@ -392,6 +395,9 @@ window.SHINAGAWA_DB.politiciansData = {
               "label": "石原ひろたかの会（2024年分）",
               "url": "https://www.senkyo.metro.tokyo.lg.jp/documents/d/senkyo/06teiki-shikin-i_38"
             }
+          ],
+          "sources": [
+            { "label": "首相官邸 石原宏高 人物紹介（初当選・補佐官就任）", "url": "https://www.kantei.go.jp/jp/104/meibo/daijin/ishihara_hirotaka.html" }
           ]
         }
       ]
@@ -444,6 +450,9 @@ window.SHINAGAWA_DB.politiciansData = {
           ],
           "aliases": [
             "まつばら仁"
+          ],
+          "sources": [
+            { "label": "拉致問題対策本部 松原大臣会見録（国家公安委員長・拉致問題担当大臣の在任 平成24年1月〜10月）", "url": "https://www.rachi.go.jp/jp/minister/kaiken/2012/1001kaiken.pdf" }
           ]
         },
         {
@@ -453,8 +462,8 @@ window.SHINAGAWA_DB.politiciansData = {
           "party": "自由民主党（当時）",
           "statusLabel": "元職衆議",
           "electoralDistrict": "東京都第3区（品川区）",
-          "serviceHistory": "平成8年 当選（東京都第3区、1期）",
-          "career": "経済人類学者・大学教授を経て、平成8年の総選挙で東京都第3区から衆議院議員に当選（1期）。 衆院選アーカイブは平成26年（第47回）以降のみ収録しているため、当選回数は表示していません。"
+          "serviceHistory": "衆議院議員（東京都第3区）・在職期間は未確認",
+          "career": "経済人類学者・大学教授を経て、衆議院議員を務めた（東京都第3区）。当選年と回数は、衆議院の公式資料で確認できていない（未確認）。 衆院選アーカイブは平成26年（第47回）以降のみ収録しているため、当選回数は表示していません。"
         }
       ]
     },
@@ -484,7 +493,10 @@ window.SHINAGAWA_DB.politiciansData = {
             "2021 東京都議会議員選挙：当選（22,413票・15.8%）",
             "2017 東京都議会議員選挙：当選（32,261票・19.8%）"
           ],
-          "elections": "2回"
+          "elections": "2回",
+          "sources": [
+            { "label": "品川区 区長プロフィール（経歴）", "url": "https://www.city.shinagawa.tokyo.jp/kucho/1007171.html" }
+          ]
         }
       ]
     },
@@ -502,7 +514,7 @@ window.SHINAGAWA_DB.politiciansData = {
             "浜野健",
             "はまの健"
           ],
-          "career": "品川区職員・副区長を経て、前区長の死去に伴う平成18年10月の区長選挙で初当選。4期16年務め、令和4年10月に退任。令和5年に旭日重光章。選挙により「浜野 健」「はまの 健」表記もある。",
+          "career": "品川区職員・副区長を経て、前区長の死去に伴う平成18年10月の区長選挙で初当選。4期16年務め、令和4年10月に退任。選挙により「浜野 健」「はまの 健」表記もある。",
           "electionHistory": [
             "2018 品川区長選挙：当選（49,965票・48.1%）",
             "2014 品川区長選挙：当選（51,378票）",
@@ -519,7 +531,7 @@ window.SHINAGAWA_DB.politiciansData = {
           "statusLabel": "元職区長",
           "office": "品川区長",
           "serviceHistory": "昭和62年〜平成18年（区長5期）",
-          "career": "昭和62年に品川区長へ初当選し、5期目の在任中の平成18年8月に死去。全国初の公立小中一貫校（品川区立日野学園）を開校。",
+          "career": "昭和62年に品川区長へ初当選し、5期目の在任中に死去。区は平成18年4月に、全国初の施設一体型小中一貫校（品川区立日野学園）を開校した。",
           "electionHistory": [
             "2003 品川区長選挙：当選（48,829票）",
             "1999 品川区長選挙：当選（79,988票）",
@@ -527,7 +539,10 @@ window.SHINAGAWA_DB.politiciansData = {
             "1991 品川区長選挙：当選（83,354票）",
             "1987 品川区長選挙：当選（72,922票）"
           ],
-          "elections": "5回"
+          "elections": "5回",
+          "sources": [
+            { "label": "品川区 日野学園が開校10周年（公式・保存版）", "url": "https://web.archive.org/web/20260412060141/https://www.city.shinagawa.tokyo.jp/PC/shinagawaphotonews/shinagawaphotonews-2015/hpg000025406.html" }
+          ]
         },
         {
           "id": "m-taga-eitaro",
