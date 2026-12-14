@@ -36,6 +36,7 @@ function load(options = {}) {
   const posts = [];
   const registered = [];
   const warnings = [];
+  const timers = [];
 
   const registration = {
     active: { postMessage: (message) => posts.push(message) }
@@ -65,15 +66,15 @@ function load(options = {}) {
   const window = {
     SHINAGAWA_SITE_BASE: siteBase,
     addEventListener: (type, handler) => { listeners.window[type] = handler; },
-    setTimeout: (fn) => { fn.__scheduled = true; return 0; },
-    clearTimeout: () => {}
+    setTimeout: (fn, ms) => { timers.push({ fn, ms }); return timers.length; },
+    clearTimeout: (id) => { if (timers[id - 1]) timers[id - 1].cleared = true; }
   };
   const console = { warn: (...args) => warnings.push(args.join(" ")) };
 
   new Function("window", "navigator", "document", "location", "console", SOURCE)(
     window, navigator, document, { protocol, href: "https://example.test/site/index.html" }, console
   );
-  return { window, listeners, created, posts, registered, warnings, body, navigator };
+  return { window, listeners, created, posts, registered, warnings, body, navigator, timers };
 }
 
 const flush = () => new Promise((resolve) => setImmediate(resolve));
@@ -228,4 +229,34 @@ test("オフライン用の案内ページがある", () => {
   const html = readFileSync(new URL("offline.html", ROOT), "utf-8");
   assert.match(html, /オフライン/);
   assert.match(html, /href="index\.html"/);
+});
+
+test("保存側から「続きを頼む」と知らされたら、すぐ続きを頼む", async () => {
+  const env = load();
+  await flush();
+  env.posts.length = 0;
+  env.listeners.worker.message({ data: { type: "offline-status", state: "saving", done: 50, total: 100, resume: true } });
+  assert.deepEqual(env.posts, [{ type: "warm" }]);
+});
+
+test("保存中に知らせが途絶えたら、止められたとみて続きを頼む", async () => {
+  const env = load();
+  await flush();
+  env.posts.length = 0;
+  env.listeners.worker.message({ data: { type: "offline-status", state: "saving", done: 50, total: 100 } });
+  const watchdog = env.timers.filter((t) => !t.cleared).at(-1);
+  assert.ok(watchdog && watchdog.ms >= 10000 && watchdog.ms <= 60000, "10〜60秒の見張りを置く");
+  assert.deepEqual(env.posts, [], "知らせが続いている間は頼まない");
+
+  watchdog.fn();
+  assert.deepEqual(env.posts, [{ type: "warm" }]);
+});
+
+test("完了したら、見張りを外す", async () => {
+  const env = load();
+  await flush();
+  env.listeners.worker.message({ data: { type: "offline-status", state: "saving", done: 50, total: 100 } });
+  const watchdog = env.timers.filter((t) => !t.cleared).at(-1);
+  env.listeners.worker.message({ data: { type: "offline-status", state: "ready", done: 100, total: 100 } });
+  assert.ok(watchdog.cleared, "完了で見張りを止める");
 });

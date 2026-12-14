@@ -317,6 +317,41 @@ test("warm は保存済みを取り直さず、失敗分だけ続きから取る
   assert.equal(second.posted.filter((m) => m.type === "offline-status").at(-1).state, "ready");
 });
 
+test("1回の保存は時間で区切り、残りがあれば続きを頼む（ブラウザに止められる前に終える）", async () => {
+  // 本番では、1回で6〜7分かけたところ、ブラウザが保存の途中でService Workerを止めて92%で止まった
+  const data = Object.fromEntries(Array.from({ length: 10 }, (_, i) => [`data/f${i}.js`, "x"]));
+  const spec = { version: "v1", shell: { "index.html": "a1", "offline.html": "b1" }, data };
+  const network = makeNetwork(siteFiles(spec));
+  const sw = load({ network, options: { warmBudgetMs: 0 } });
+  await sw.install();
+  await sw.warm();
+
+  const statuses = sw.posted.filter((m) => m.type === "offline-status");
+  const last = statuses.at(-1);
+  assert.equal(last.state, "saving", "時間切れで終えたときは、完了にも一部失敗にもしない");
+  assert.equal(last.resume, true, "続きを頼んでほしいと知らせる");
+  assert.ok(last.done > 2 && last.done < last.total, "少しは進み、全部は終わっていない");
+
+  // 続きを頼むたびに前へ進み、いずれ終わる
+  let guard = 0;
+  while (sw.posted.filter((m) => m.type === "offline-status").at(-1).state !== "ready" && guard < 20) {
+    await sw.warm();
+    guard += 1;
+  }
+  const finalStatus = sw.posted.filter((m) => m.type === "offline-status").at(-1);
+  assert.equal(finalStatus.state, "ready");
+  assert.equal(finalStatus.done, finalStatus.total);
+});
+
+test("時間が余っているうちは、続きを頼まず1回で終える", async () => {
+  const sw = load({ network: makeNetwork(siteFiles()), options: { warmBudgetMs: 60000 } });
+  await sw.install();
+  await sw.warm();
+  const last = sw.posted.filter((m) => m.type === "offline-status").at(-1);
+  assert.equal(last.state, "ready");
+  assert.ok(!last.resume);
+});
+
 test("データが更新されたときは、変わったファイルだけ取り直す", async () => {
   const caches = new FakeCaches();
   const first = load({ network: makeNetwork(siteFiles()), caches });
