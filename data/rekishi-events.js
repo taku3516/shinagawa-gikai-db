@@ -14762,6 +14762,729 @@ window.SHINAGAWA_DB.rekishiEvents = {
           }
         ],
         "verifiedAt": "2026-12-14"
+      },
+      {
+        "id": "ev-1952-kusei-monsho",
+        "name": "品川区が区の紋章を定める",
+        "summary": "昭和27年（1952年）、品川区は区の紋章を制定した。",
+        "description": "区勢要覧（2026年版）の「歴史と区のあゆみ」は、昭和27年の項に「区の紋章を制定」と記す。品川区と荏原区が合併して現在の品川区となった昭和22年から5年後にあたる。",
+        "year": 1952,
+        "yearText": "昭和27年（1952年）",
+        "era": "showa-post",
+        "areas": ["ward"],
+        "categories": ["admin"],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-kusei-youran",
+            "locator": "区勢要覧（2026年版）「歴史と区のあゆみ」「昭和時代」"
+          }
+        ],
+        "verifiedAt": "2026-12-14"
+      },
+      {
+        "id": "ev-1967-jukyo-hyoji-kanryo",
+        "name": "区内の住居表示が完了する",
+        "summary": "昭和42年（1967年）、区勢要覧によれば、区内の住居表示が完了した。",
+        "description": "区勢要覧（2026年版）は、昭和42年の項に「区内の住居表示が完了」と記す。同じ項には、品川ふ頭の一部（東品川5丁目）が品川区の帰属になったことも載っている。",
+        "year": 1967,
+        "yearText": "昭和42年（1967年）",
+        "era": "showa-post",
+        "areas": ["ward"],
+        "categories": [
+          "admin",
+          "placename"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-kusei-youran",
+            "locator": "区勢要覧（2026年版）「歴史と区のあゆみ」「昭和時代」"
+          }
+        ],
+        "verifiedAt": "2026-12-14"
+      },
+      {
+        "id": "ev-1968-sogo-chosha-kansei",
+        "name": "品川区総合庁舎が完成する",
+        "summary": "昭和43年（1968年）、品川区総合庁舎が完成した。",
+        "description": "区勢要覧（2026年版）は、昭和43年の項に「品川区総合庁舎完成」と記す。同じ年には、都営地下鉄1号線（押上〜西馬込間）の開通も載っている。",
+        "year": 1968,
+        "yearText": "昭和43年（1968年）",
+        "era": "showa-post",
+        "areas": ["ward"],
+        "categories": [
+          "admin",
+          "building"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-kusei-youran",
+            "locator": "区勢要覧（2026年版）「歴史と区のあゆみ」「昭和時代」"
+          }
+        ],
+        "verifiedAt": "2026-12-14"
+      },
+      {
+        "id": "ev-1975-hokenjo-ikan",
+        "name": "自治権の拡充で、保健所などが東京都から区に移る",
+        "summary": "昭和50年（1975年）、市並みの自治体へ自治権が拡充され、保健所などが東京都から品川区に移管された。",
+        "description": "区勢要覧（2026年版）は、昭和50年の項に「市並みの自治体へ自治権拡充、保健所など都から区に移管」と記し、続けて24年ぶりに区長選挙が行われたと書く。区長公選の復活については別の項目にまとめている。",
+        "year": 1975,
+        "yearText": "昭和50年（1975年）",
+        "era": "showa-post",
+        "areas": ["ward"],
+        "categories": ["admin"],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-kusei-youran",
+            "locator": "区勢要覧（2026年版）「歴史と区のあゆみ」「昭和時代」"
+          }
+        ],
+        "verifiedAt": "2026-12-14"
+      },
+      {
+        "id": "ev-1978-shinagawa-ondo",
+        "name": "「品川音頭」が制定される",
+        "summary": "昭和53年（1978年）、品川区は品川音頭を制定した。",
+        "description": "区勢要覧（2026年版）は、昭和53年の項に「品川音頭を制定」と記す。同じ項には、区の木・花・鳥の決定と品川区長期基本計画の策定も載っている。",
+        "year": 1978,
+        "yearText": "昭和53年（1978年）",
+        "era": "showa-post",
+        "areas": ["ward"],
+        "categories": ["culture"],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-kusei-youran",
+            "locator": "区勢要覧（2026年版）「歴史と区のあゆみ」「昭和時代」"
+          }
+        ],
+        "verifiedAt": "2026-12-14"
+      },
+      {
+        "id": "ev-1978-ku-no-ki-hana-tori",
+        "name": "区の木・花・鳥が決まる",
+        "summary": "昭和53年（1978年）、品川区は区の木・花・鳥を決めた。",
+        "description": "区勢要覧（2026年版）は、昭和53年の項に「区の木・花・鳥を決定」と記す。何が選ばれたかは、この年表には書かれていない。",
+        "year": 1978,
+        "yearText": "昭和53年（1978年）",
+        "era": "showa-post",
+        "areas": ["ward"],
+        "categories": [
+          "admin",
+          "culture"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-kusei-youran",
+            "locator": "区勢要覧（2026年版）「歴史と区のあゆみ」「昭和時代」"
+          }
+        ],
+        "verifiedAt": "2026-12-14"
+      },
+      {
+        "id": "ev-1980-kinrosha-fukushi-kaikan",
+        "name": "勤労者福祉会館が完成する",
+        "summary": "昭和55年（1980年）、勤労者福祉会館が完成した。区勢要覧は、これを現在の中小企業センターと注記している。",
+        "description": "区勢要覧（2026年版）は、昭和55年の項に「第二庁舎、勤労者福祉会館（現在の中小企業センター）完成」と記す。「現在」は、この要覧の発行時点（2026年版）の呼び名である。同じ項には、大井ふ頭の新町名を八潮と命名したことも載っている。",
+        "year": 1980,
+        "yearText": "昭和55年（1980年）",
+        "era": "showa-post",
+        "areas": ["ward"],
+        "categories": [
+          "building",
+          "life"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-kusei-youran",
+            "locator": "区勢要覧（2026年版）「歴史と区のあゆみ」「昭和時代」"
+          }
+        ],
+        "verifiedAt": "2026-12-14"
+      },
+      {
+        "id": "ev-1982-kumin-kensho",
+        "name": "品川区民憲章が制定される",
+        "summary": "昭和57年（1982年）、品川区は品川区民憲章を制定した。",
+        "description": "区勢要覧（2026年版）は、昭和57年の項に「品川区民憲章を制定」と記す。同じ年表には、昭和53年の品川音頭、昭和59年の品川甚句の制定も載っている。",
+        "year": 1982,
+        "yearText": "昭和57年（1982年）",
+        "era": "showa-post",
+        "areas": ["ward"],
+        "categories": [
+          "admin",
+          "culture"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-kusei-youran",
+            "locator": "区勢要覧（2026年版）「歴史と区のあゆみ」「昭和時代」"
+          }
+        ],
+        "verifiedAt": "2026-12-14"
+      },
+      {
+        "id": "ev-1983-sogo-fukushi-center",
+        "name": "社会福祉法人品川総合福祉センターが八潮に完成する",
+        "summary": "昭和58年（1983年）、八潮に社会福祉法人品川総合福祉センターが完成した。",
+        "description": "区勢要覧（2026年版）は、昭和58年の項に「八潮に社会福祉法人品川総合福祉センター完成」と記す。",
+        "year": 1983,
+        "yearText": "昭和58年（1983年）",
+        "era": "showa-post",
+        "areas": ["yashio"],
+        "categories": [
+          "building",
+          "life"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-kusei-youran",
+            "locator": "区勢要覧（2026年版）「歴史と区のあゆみ」「昭和時代」"
+          }
+        ],
+        "verifiedAt": "2026-12-14"
+      },
+      {
+        "id": "ev-1984-shinagawa-jinku",
+        "name": "「品川甚句」が制定される",
+        "summary": "昭和59年（1984年）、品川区は品川甚句を制定した。",
+        "description": "区勢要覧（2026年版）は、昭和59年の項に「品川甚句を制定」と記す。同じ年表には、昭和53年の品川音頭の制定も載っている。",
+        "year": 1984,
+        "yearText": "昭和59年（1984年）",
+        "era": "showa-post",
+        "areas": ["ward"],
+        "categories": ["culture"],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-kusei-youran",
+            "locator": "区勢要覧（2026年版）「歴史と区のあゆみ」「昭和時代」"
+          }
+        ],
+        "verifiedAt": "2026-12-14"
+      },
+      {
+        "id": "ev-1985-omori-kaizuka-teien",
+        "name": "大森貝塚遺跡庭園が開設される",
+        "summary": "昭和60年（1985年）、大森貝塚遺跡庭園が開設された。",
+        "description": "区勢要覧（2026年版）は、昭和60年の項に「品川歴史館、大森貝塚遺跡庭園開設」と記す。品川歴史館の設立は別の項目にまとめている。",
+        "year": 1985,
+        "yearText": "昭和60年（1985年）",
+        "era": "showa-post",
+        "areas": ["ward"],
+        "categories": [
+          "site",
+          "culture"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-kusei-youran",
+            "locator": "区勢要覧（2026年版）「歴史と区のあゆみ」「昭和時代」"
+          }
+        ],
+        "verifiedAt": "2026-12-14"
+      },
+      {
+        "id": "ev-1986-nishi-oi-eki",
+        "name": "横須賀線の西大井駅が開業する",
+        "summary": "昭和61年（1986年）、横須賀線の西大井駅が開業した。",
+        "description": "区勢要覧（2026年版）は、昭和61年の項に「横須賀線西大井駅開業」と記す。",
+        "year": 1986,
+        "yearText": "昭和61年（1986年）",
+        "era": "showa-post",
+        "areas": ["oi"],
+        "categories": ["transport"],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-kusei-youran",
+            "locator": "区勢要覧（2026年版）「歴史と区のあゆみ」「昭和時代」"
+          }
+        ],
+        "verifiedAt": "2026-12-14"
+      },
+      {
+        "id": "ev-1987-shinagawa-kumin-koen",
+        "name": "しながわ区民公園がオープンする",
+        "summary": "昭和62年（1987年）、しながわ区民公園がオープンした。",
+        "description": "区勢要覧（2026年版）は、昭和62年の項に「しながわ区民公園オープン」と記す。同じ項には、しながわ百景の選定と大崎ニューシティの完成も載っている。",
+        "year": 1987,
+        "yearText": "昭和62年（1987年）",
+        "era": "showa-post",
+        "areas": ["ward"],
+        "categories": [
+          "building",
+          "life"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-kusei-youran",
+            "locator": "区勢要覧（2026年版）「歴史と区のあゆみ」「昭和時代」"
+          }
+        ],
+        "verifiedAt": "2026-12-14"
+      },
+      {
+        "id": "ev-1987-shinagawa-hyakkei",
+        "name": "「しながわ百景」が選ばれる",
+        "summary": "昭和62年（1987年）、品川区は「しながわ百景」を選定した。",
+        "description": "区勢要覧（2026年版）は、昭和62年の項に「しながわ百景選定」と記す。どの景が選ばれたかは、この年表には書かれていない。",
+        "year": 1987,
+        "yearText": "昭和62年（1987年）",
+        "era": "showa-post",
+        "areas": ["ward"],
+        "categories": ["culture"],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-kusei-youran",
+            "locator": "区勢要覧（2026年版）「歴史と区のあゆみ」「昭和時代」"
+          }
+        ],
+        "verifiedAt": "2026-12-14"
+      },
+      {
+        "id": "ev-1987-osaki-new-city",
+        "name": "大崎ニューシティが完成する",
+        "summary": "昭和62年（1987年）、大崎ニューシティが完成した。",
+        "description": "区勢要覧（2026年版）は、昭和62年の項に「大崎ニューシティ完成」と記す。",
+        "year": 1987,
+        "yearText": "昭和62年（1987年）",
+        "era": "showa-post",
+        "areas": ["osaki"],
+        "categories": ["building"],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-kusei-youran",
+            "locator": "区勢要覧（2026年版）「歴史と区のあゆみ」「昭和時代」"
+          }
+        ],
+        "verifiedAt": "2026-12-14"
+      },
+      {
+        "id": "ev-1988-kihon-koso",
+        "name": "品川区が「品川区基本構想」を策定する",
+        "summary": "昭和63年（1988年）、品川区は品川区基本構想を策定した。",
+        "description": "区勢要覧（2026年版）は、昭和63年の項に「品川区基本構想を策定」と記す。昭和51年（1976年）に制定された品川区長期基本構想の後にあたる。",
+        "year": 1988,
+        "yearText": "昭和63年（1988年）",
+        "era": "showa-post",
+        "areas": ["ward"],
+        "categories": ["admin"],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-kusei-youran",
+            "locator": "区勢要覧（2026年版）「歴史と区のあゆみ」「昭和時代」"
+          }
+        ],
+        "verifiedAt": "2026-12-14"
+      },
+      {
+        "id": "ev-1989-curian",
+        "name": "品川区立総合区民会館「きゅりあん」がオープンする",
+        "summary": "平成元年（1989年）、品川区立総合区民会館「きゅりあん」がオープンした。",
+        "description": "区勢要覧（2026年版）は、平成元年の項に「品川区立総合区民会館『きゅりあん』オープン」と記す。同じ項には、第二次長期基本計画と品川区総合実施計画の策定も載っている。",
+        "year": 1989,
+        "yearText": "平成元年（1989年）",
+        "era": "heisei-reiwa",
+        "areas": ["ward"],
+        "categories": [
+          "building",
+          "culture"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-kusei-youran",
+            "locator": "区勢要覧（2026年版）「歴史と区のあゆみ」「平成」"
+          }
+        ],
+        "verifiedAt": "2026-12-14"
+      },
+      {
+        "id": "ev-1991-shinagawa-suizokukan",
+        "name": "しながわ水族館がオープンする",
+        "summary": "平成3年（1991年）、しながわ水族館がオープンした。",
+        "description": "区勢要覧（2026年版）は、平成3年の項に「しながわ水族館オープン」と記す。令和3年（2021年）の項には「しながわ水族館開館30周年」とも載っている。",
+        "year": 1991,
+        "yearText": "平成3年（1991年）",
+        "era": "heisei-reiwa",
+        "areas": ["ward"],
+        "categories": [
+          "building",
+          "culture"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-kusei-youran",
+            "locator": "区勢要覧（2026年版）「歴史と区のあゆみ」「平成」"
+          }
+        ],
+        "verifiedAt": "2026-12-14"
+      },
+      {
+        "id": "ev-1992-nagisa-kaikan",
+        "name": "区民斎場「なぎさ会館」が開館する",
+        "summary": "平成4年（1992年）、区民斎場「なぎさ会館」が開館した。",
+        "description": "区勢要覧（2026年版）は、平成4年の項に「区民斎場『なぎさ会館』開館」と記す。同じ項には、東京モノレール「天王洲アイル」駅の開業も載っている。",
+        "year": 1992,
+        "yearText": "平成4年（1992年）",
+        "era": "heisei-reiwa",
+        "areas": ["ward"],
+        "categories": [
+          "building",
+          "life"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-kusei-youran",
+            "locator": "区勢要覧（2026年版）「歴史と区のあゆみ」「平成」"
+          }
+        ],
+        "verifiedAt": "2026-12-14"
+      },
+      {
+        "id": "ev-1992-tennozu-isle-monorail",
+        "name": "東京モノレールの「天王洲アイル」駅が開業する",
+        "summary": "平成4年（1992年）、東京モノレールの「天王洲アイル」駅が開業した。",
+        "description": "区勢要覧（2026年版）は、平成4年の項に「東京モノレール『天王洲アイル』駅開業」と記す。平成13年（2001年）の項には、りんかい線の「天王洲アイル」駅の開業も載っている。",
+        "year": 1992,
+        "yearText": "平成4年（1992年）",
+        "era": "heisei-reiwa",
+        "areas": ["ward"],
+        "categories": ["transport"],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-kusei-youran",
+            "locator": "区勢要覧（2026年版）「歴史と区のあゆみ」「平成」"
+          }
+        ],
+        "verifiedAt": "2026-12-14"
+      },
+      {
+        "id": "ev-1994-bosai-center",
+        "name": "防災センターが完成する",
+        "summary": "平成6年（1994年）、品川区の防災センターが完成した。",
+        "description": "区勢要覧（2026年版）は、平成6年の項に「防災センター・第二庁舎完成」と記す。第二庁舎は昭和55年（1980年）の項にも完成として載っており、この年表だけでは両者の関係は分からない。",
+        "year": 1994,
+        "yearText": "平成6年（1994年）",
+        "era": "heisei-reiwa",
+        "areas": ["ward"],
+        "categories": ["building"],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-kusei-youran",
+            "locator": "区勢要覧（2026年版）「歴史と区のあゆみ」「平成」"
+          }
+        ],
+        "verifiedAt": "2026-12-14"
+      },
+      {
+        "id": "ev-2000-seiso-jigyo-ikan",
+        "name": "都区制度改革で、清掃事業が区に移管される",
+        "summary": "平成12年（2000年）、都区制度改革により、清掃事業が東京都から区に移管された。",
+        "description": "区勢要覧（2026年版）は、平成12年の項に「都区制度改革により、清掃事業が区に移管」と記す。同じ項には、介護保険制度の開始と、出張所が「地域センター」になったことも載っている。",
+        "year": 2000,
+        "yearText": "平成12年（2000年）",
+        "era": "heisei-reiwa",
+        "areas": ["ward"],
+        "categories": [
+          "admin",
+          "life"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-kusei-youran",
+            "locator": "区勢要覧（2026年版）「歴史と区のあゆみ」「平成」"
+          }
+        ],
+        "verifiedAt": "2026-12-14"
+      },
+      {
+        "id": "ev-2000-shucchojo-chiiki-center",
+        "name": "区の出張所が「地域センター」になる",
+        "summary": "平成12年（2000年）、品川区の出張所が「地域センター」に改められた。",
+        "description": "区勢要覧（2026年版）は、平成12年の項に「出張所が『地域センター』に」と記す。令和3年（2021年）の項に荏原第一地域センターの移転、令和6年（2024年）の項に大井第三地域センターの移転が載っている。",
+        "year": 2000,
+        "yearText": "平成12年（2000年）",
+        "era": "heisei-reiwa",
+        "areas": ["ward"],
+        "categories": ["admin"],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-kusei-youran",
+            "locator": "区勢要覧（2026年版）「歴史と区のあゆみ」「平成」"
+          }
+        ],
+        "verifiedAt": "2026-12-14"
+      },
+      {
+        "id": "ev-2001-rinkai-tennozu-isle",
+        "name": "りんかい線の「天王洲アイル」駅が開業する",
+        "summary": "平成13年（2001年）、りんかい線の「天王洲アイル」駅が開業した。",
+        "description": "区勢要覧（2026年版）は、平成13年の項に「りんかい線『天王洲アイル』駅開業」と記す。翌平成14年（2002年）の項には「りんかい線全線開通」が載っている。",
+        "year": 2001,
+        "yearText": "平成13年（2001年）",
+        "era": "heisei-reiwa",
+        "areas": ["ward"],
+        "categories": ["transport"],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-kusei-youran",
+            "locator": "区勢要覧（2026年版）「歴史と区のあゆみ」「平成」"
+          }
+        ],
+        "verifiedAt": "2026-12-14"
+      },
+      {
+        "id": "ev-2003-aruki-tabako-kinshi",
+        "name": "「歩きたばこ禁止条例」が施行される",
+        "summary": "平成15年（2003年）、罰則付きの「歩きたばこ禁止条例」が施行された。",
+        "description": "区勢要覧（2026年版）は、平成15年の項に「罰則付き『歩きたばこ禁止条例』施行」と記す。同じ項には、区民向け公募債の発売も載っている。",
+        "year": 2003,
+        "yearText": "平成15年（2003年）",
+        "era": "heisei-reiwa",
+        "areas": ["ward"],
+        "categories": [
+          "admin",
+          "life"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-kusei-youran",
+            "locator": "区勢要覧（2026年版）「歴史と区のあゆみ」「平成」"
+          }
+        ],
+        "verifiedAt": "2026-12-14"
+      },
+      {
+        "id": "ev-2006-hino-gakuen",
+        "name": "小中一貫校「日野学園」が開校する",
+        "summary": "平成18年（2006年）、小中一貫校「日野学園」が開校した。",
+        "description": "区勢要覧（2026年版）は、平成18年の項に「小中一貫校『日野学園』開校」と記す。同じ項には、小・中学校全校での小中一貫教育の開始も載っている。",
+        "year": 2006,
+        "yearText": "平成18年（2006年）",
+        "era": "heisei-reiwa",
+        "areas": ["ward"],
+        "categories": [
+          "culture",
+          "admin"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-kusei-youran",
+            "locator": "区勢要覧（2026年版）「歴史と区のあゆみ」「平成」"
+          }
+        ],
+        "verifiedAt": "2026-12-14"
+      },
+      {
+        "id": "ev-2006-shochu-ikkan-kyoiku",
+        "name": "区立の小・中学校全校で小中一貫教育が始まる",
+        "summary": "平成18年（2006年）、区立の小・中学校全校で小中一貫教育が始まった。",
+        "description": "区勢要覧（2026年版）は、平成18年の項に「小・中学校全校で小中一貫教育開始」と記す。",
+        "year": 2006,
+        "yearText": "平成18年（2006年）",
+        "era": "heisei-reiwa",
+        "areas": ["ward"],
+        "categories": [
+          "culture",
+          "admin"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-kusei-youran",
+            "locator": "区勢要覧（2026年版）「歴史と区のあゆみ」「平成」"
+          }
+        ],
+        "verifiedAt": "2026-12-14"
+      },
+      {
+        "id": "ev-2014-kushi-2014",
+        "name": "『品川区史2014』が刊行される",
+        "summary": "平成26年（2014年）、『品川区史2014』が刊行された。",
+        "description": "区勢要覧（2026年版）は、平成26年の項に「品川区史2014刊行」と記す。同じ項には、品川区長期基本計画の改訂と、品川区災害対策基本条例の制定も載っている。",
+        "year": 2014,
+        "yearText": "平成26年（2014年）",
+        "era": "heisei-reiwa",
+        "areas": ["ward"],
+        "categories": [
+          "culture",
+          "admin"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-kusei-youran",
+            "locator": "区勢要覧（2026年版）「歴史と区のあゆみ」「平成」"
+          }
+        ],
+        "verifiedAt": "2026-12-14"
+      },
+      {
+        "id": "ev-2017-kusei-70shunen",
+        "name": "品川区制70周年記念式典が開かれる",
+        "summary": "平成29年（2017年）、品川区制70周年の記念式典が開かれた。",
+        "description": "区勢要覧（2026年版）は、平成29年の項に「品川区制70周年記念式典開催」と記す。同じ年表の昭和22年（1947年）の項には、品川区と荏原区が合併して品川区となり、初の区長選挙が行われたと載っている。",
+        "year": 2017,
+        "yearText": "平成29年（2017年）",
+        "era": "heisei-reiwa",
+        "areas": ["ward"],
+        "categories": ["admin"],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-kusei-youran",
+            "locator": "区勢要覧（2026年版）「歴史と区のあゆみ」「平成」"
+          }
+        ],
+        "verifiedAt": "2026-12-14"
+      },
+      {
+        "id": "ev-2019-jinko-40man",
+        "name": "区の人口が40万人に達する",
+        "summary": "令和元年（2019年）、品川区の人口が40万人に達した。",
+        "description": "区勢要覧（2026年版）は、令和元年の項に「人口40万人到達」と記す。何月何日に達したかは、この年表には書かれていない。",
+        "year": 2019,
+        "yearText": "令和元年（2019年）",
+        "era": "heisei-reiwa",
+        "areas": ["ward"],
+        "categories": ["life"],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-kusei-youran",
+            "locator": "区勢要覧（2026年版）「歴史と区のあゆみ」「令和」"
+          }
+        ],
+        "verifiedAt": "2026-12-14"
+      },
+      {
+        "id": "ev-2020-corona-taisaku-honbu",
+        "name": "新型コロナウイルス感染症対策本部が設置される",
+        "summary": "令和2年（2020年）、品川区新型コロナウイルス感染症対策本部が設置された。",
+        "description": "区勢要覧（2026年版）は、令和2年の項に「品川区新型コロナウイルス感染症対策本部設置」と記す。同じ項には、品川区PCR検査センターの開設と公式LINEアカウントの開設も載っている。",
+        "year": 2020,
+        "yearText": "令和2年（2020年）",
+        "era": "heisei-reiwa",
+        "areas": ["ward"],
+        "categories": [
+          "admin",
+          "life"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-kusei-youran",
+            "locator": "区勢要覧（2026年版）「歴史と区のあゆみ」「令和」"
+          }
+        ],
+        "verifiedAt": "2026-12-14"
+      },
+      {
+        "id": "ev-2023-zero-carbon-city",
+        "name": "「ゼロカーボンシティしながわ宣言」が行われる",
+        "summary": "令和5年（2023年）、品川区長と品川区議会議長による「ゼロカーボンシティしながわ宣言」が行われた。",
+        "description": "区勢要覧（2026年版）は、令和5年の項に「品川区長、品川区議会議長による『ゼロカーボンシティしながわ宣言』」と記す。",
+        "year": 2023,
+        "yearText": "令和5年（2023年）",
+        "era": "heisei-reiwa",
+        "areas": ["ward"],
+        "categories": ["admin"],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-kusei-youran",
+            "locator": "区勢要覧（2026年版）「歴史と区のあゆみ」「令和」"
+          }
+        ],
+        "verifiedAt": "2026-12-14"
       }
   ]
 };
