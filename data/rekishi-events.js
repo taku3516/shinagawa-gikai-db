@@ -14689,31 +14689,6 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "verifiedAt": "2026-12-14"
       },
       {
-        "id": "ev-1695-shimo-osaki-kenchi",
-        "name": "下大崎村が検地を受け、村高が32石余と定まる",
-        "summary": "元禄8年（1695年）、織田越前守の検地で、下大崎村の村高は32石3斗6升9合と定まった。反別は33町4反4畝9歩で、田が13町8反7畝余、畑が19町5反6畝余だった。",
-        "description": "区史によれば、下大崎村は上大崎村の東にあり、東西・南北ともおよそ5町の小さな村で、上大崎村や品川宿との境は入り組んで線を引きにくいほどだった。元禄8年の検地による田の比率は、関東の農村全体と比べても、品川区域の村々と比べても高い。区史は、この村を目黒川の下流の北側に広がる低地にある村と述べている。",
-        "year": 1695,
-        "yearEnd": null,
-        "yearText": "元禄8年（1695年）",
-        "era": "kinsei",
-        "areas": ["osaki"],
-        "categories": [
-          "admin",
-          "life"
-        ],
-        "certainty": "fact",
-        "relatedEvents": [],
-        "relatedPeople": [],
-        "sources": [
-          {
-            "ref": "sgw-kushi-tsushi-jo",
-            "locator": "四 近世編（一）品川区地域の町と村「下大崎村」423頁"
-          }
-        ],
-        "verifiedAt": "2026-12-14"
-      },
-      {
         "id": "ev-1697-futsuka-gonichiichi-kenchi",
         "name": "二日五日市村が検地を受け、総高が94石余と定まる",
         "summary": "元禄10年（1697年）、織田越前守の検地で、二日五日市村の総高は94石7斗7升5合、反別は11町6反1畝と定まった。",
