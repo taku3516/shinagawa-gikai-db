@@ -236,6 +236,9 @@ self.addEventListener("activate", (event) => {
 /* ---------- データの保存（warm） ---------- */
 
 let warming = null;
+// 直前の保存で失敗したファイル。次の保存では後回しにする。
+// 先頭の数件が失敗し続けると、時間切れの続きがいつまでも後ろに進めなくなるため
+let deferredPaths = new Set();
 
 async function notify(message) {
   const clients = await self.clients.matchAll({ includeUncontrolled: true, type: "window" });
@@ -254,7 +257,11 @@ async function runWarm() {
   const wantedAll = { ...manifest.shell, ...manifest.data };
   const total = Object.keys(wantedAll).length;
   await removeFiles(cache, state, planSync(wantedAll, state.files).remove);
-  const { fetch: missing } = planSync(wantedAll, state.files);
+  const { fetch: planned } = planSync(wantedAll, state.files);
+  const missing = [
+    ...planned.filter((path) => !deferredPaths.has(path)),
+    ...planned.filter((path) => deferredPaths.has(path))
+  ];
 
   let done = total - missing.length;
   await notify({ state: missing.length ? "saving" : "ready", done, total });
@@ -270,6 +277,7 @@ async function runWarm() {
       await notify({ state: "saving", done, total });
     }
   }, deadline);
+  deferredPaths = new Set(failed);
   if (failed.untouched > 0) {
     // 時間で区切った。終わった印は出さず、続きを頼んでほしいと知らせる
     await notify({ state: "saving", done, total, resume: true });

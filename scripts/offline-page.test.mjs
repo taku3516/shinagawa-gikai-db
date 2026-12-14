@@ -260,3 +260,18 @@ test("完了したら、見張りを外す", async () => {
   env.listeners.worker.message({ data: { type: "offline-status", state: "ready", done: 100, total: 100 } });
   assert.ok(watchdog.cleared, "完了で見張りを止める");
 });
+
+test("見張りが頼み直したあとも、知らせが戻るまで見張りを続ける", async () => {
+  const env = load();
+  await flush();
+  env.listeners.worker.message({ data: { type: "offline-status", state: "saving", done: 50, total: 100 } });
+  const first = env.timers.filter((t) => !t.cleared).at(-1);
+  env.posts.length = 0;
+
+  first.fn();
+  assert.deepEqual(env.posts, [{ type: "warm" }]);
+  const second = env.timers.filter((t) => !t.cleared).at(-1);
+  assert.notEqual(second, first, "頼み直したあとも、次の見張りが置かれる");
+  second.fn();
+  assert.deepEqual(env.posts, [{ type: "warm" }, { type: "warm" }]);
+});

@@ -343,6 +343,21 @@ test("1回の保存は時間で区切り、残りがあれば続きを頼む（�
   assert.equal(finalStatus.done, finalStatus.total);
 });
 
+test("先頭の数件が失敗し続けても、後ろのファイルは保存できる（時間切れの続きで飢えない）", async () => {
+  const data = Object.fromEntries(Array.from({ length: 12 }, (_, i) => [`data/f${i}.js`, "x"]));
+  const spec = { version: "v1", shell: { "index.html": "a1", "offline.html": "b1" }, data };
+  const broken = Object.fromEntries([0, 1, 2, 3].map((i) => [`data/f${i}.js`, { body: "err", status: 500 }]));
+  const network = makeNetwork(siteFiles(spec, broken));
+  const sw = load({ network, options: { warmBudgetMs: 0 } });
+  await sw.install();
+  for (let i = 0; i < 6; i += 1) await sw.warm();
+
+  const saved = await cachedPaths(sw.caches);
+  for (let i = 4; i < 12; i += 1) {
+    assert.ok(saved.includes(`data/f${i}.js`), `data/f${i}.js が保存される`);
+  }
+});
+
 test("時間が余っているうちは、続きを頼まず1回で終える", async () => {
   const sw = load({ network: makeNetwork(siteFiles()), options: { warmBudgetMs: 60000 } });
   await sw.install();

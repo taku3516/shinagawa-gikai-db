@@ -80,7 +80,14 @@
   let watchdogTimer = 0;
   function watchSaving(on) {
     window.clearTimeout(watchdogTimer);
-    if (on) watchdogTimer = window.setTimeout(() => requestWarm(), SAVING_WATCHDOG_MS);
+    if (on) {
+      watchdogTimer = window.setTimeout(() => {
+        requestWarm();
+        // 頼み直しても、遅い回線などで知らせがすぐ戻るとは限らない。
+        // 完了・一部失敗の知らせが届くまで、見張りを続ける
+        watchSaving(true);
+      }, SAVING_WATCHDOG_MS);
+    }
   }
 
   function onStatus(status) {
