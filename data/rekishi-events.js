@@ -14711,7 +14711,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
             "locator": "四 近世編（一）品川区地域の町と村「下大崎村」423頁"
           }
         ],
-        "verifiedAt": "2026-12-15"
+        "verifiedAt": "2026-12-14"
       },
       {
         "id": "ev-1697-futsuka-gonichiichi-kenchi",
@@ -14736,7 +14736,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
             "locator": "四 近世編（一）品川区地域の町と村「二日五日市村」419頁"
           }
         ],
-        "verifiedAt": "2026-12-15"
+        "verifiedAt": "2026-12-14"
       },
       {
         "id": "ev-1761-futsuka-gonichiichi-shinden-kenchi",
@@ -14761,7 +14761,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
             "locator": "四 近世編（一）品川区地域の町と村「二日五日市村」419〜420頁"
           }
         ],
-        "verifiedAt": "2026-12-15"
+        "verifiedAt": "2026-12-14"
       },
       {
         "id": "ev-1775-yayama-nengu-menjo",
@@ -14786,7 +14786,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
             "locator": "四 近世編（一）品川区地域の町と村「谷山村」424〜425頁"
           }
         ],
-        "verifiedAt": "2026-12-15"
+        "verifiedAt": "2026-12-14"
       }
   ]
 };
