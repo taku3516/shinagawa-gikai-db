@@ -74,11 +74,30 @@
     }
   }
 
+  // 保存中は、知らせが途絶えていないか見張る。ブラウザに Service Worker を止められると、
+  // 何も知らせないまま保存が止まるため（本番で92%のまま進まなくなった）、続きを頼み直す
+  const SAVING_WATCHDOG_MS = 20000;
+  let watchdogTimer = 0;
+  function watchSaving(on) {
+    window.clearTimeout(watchdogTimer);
+    if (on) {
+      watchdogTimer = window.setTimeout(() => {
+        requestWarm();
+        // 頼み直しても、遅い回線などで知らせがすぐ戻るとは限らない。
+        // 完了・一部失敗の知らせが届くまで、見張りを続ける
+        watchSaving(true);
+      }, SAVING_WATCHDOG_MS);
+    }
+  }
+
   function onStatus(status) {
+    watchSaving(status.state === "saving");
     if (status.state === "saving") {
       sawSaving = true;
       const percent = status.total ? Math.floor((status.done / status.total) * 100) : 0;
       showProgress(`オフライン用に保存しています… ${percent}%`);
+      // 保存側が時間で区切ったとき。続きをすぐ頼む
+      if (status.resume) requestWarm();
     } else if (status.state === "ready") {
       // 毎回のページ表示で届く。この表示中に保存を見ていないなら、知らせることが無い
       if (sawSaving) showProgress("オフライン用の保存が完了しました。", DONE_NOTICE_MS);

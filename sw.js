@@ -35,11 +35,16 @@ const NEVER_HANDLED = new Set(["sw.js", MANIFEST_PATH]);
 
 const DEFAULT_NETWORK_TIMEOUT_MS = 6000;
 const WARM_CONCURRENCY = 4;
+// 1回の保存の長さ。ブラウザは長く動き続けるService Workerを途中で止める
+// （本番で、1回6〜7分かけた保存が92%で止まった）。止められる前に区切って終え、
+// 続きは画面側に頼み直してもらう。保存済みは取り直さないので、何回に分けても無駄にならない。
+const DEFAULT_WARM_BUDGET_MS = 90000;
 // 途中で止まっても続きから取れるよう、何件かごとに保存済みの印を書く。
 const STATE_FLUSH_EVERY = 25;
 
 const options = self.SHINAGAWA_SW_OPTIONS || {};
 const networkTimeoutMs = options.networkTimeoutMs ?? DEFAULT_NETWORK_TIMEOUT_MS;
+const warmBudgetMs = options.warmBudgetMs ?? DEFAULT_WARM_BUDGET_MS;
 
 const SCOPE = new URL(self.registration.scope);
 
@@ -139,26 +144,33 @@ async function fingerprintOf(response) {
   return hex.join("").slice(0, 16);
 }
 
-async function runPool(items, limit, worker) {
+/**
+ * items を limit 件ずつ並べて処理する。deadline（ms）を過ぎたら、新しい取得は始めない。
+ * 1件も進まずに終わらないよう、各走者は最低1件は処理する。戻り値は着手しなかった件数
+ */
+async function runPool(items, limit, worker, deadline = Infinity) {
   let next = 0;
   const runners = Array.from({ length: Math.min(limit, items.length) }, async () => {
-    while (next < items.length) {
+    let handled = 0;
+    while (next < items.length && (handled === 0 || Date.now() < deadline)) {
       const item = items[next];
       next += 1;
+      handled += 1;
       await worker(item);
     }
   });
   await Promise.all(runners);
+  return items.length - next;
 }
 
 /**
  * paths を取得して保存する。失敗した分は印に書かず、次の機会に取り直す。
  * onSaved は1件保存できるたびに呼ぶ。戻り値は失敗したパスの一覧
  */
-async function saveFiles(cache, state, paths, wanted, onSaved) {
+async function saveFiles(cache, state, paths, wanted, onSaved, deadline) {
   const failed = [];
   let sinceFlush = 0;
-  await runPool(paths, WARM_CONCURRENCY, async (path) => {
+  const untouched = await runPool(paths, WARM_CONCURRENCY, async (path) => {
     try {
       // ブラウザの古い保存分（HTTPキャッシュ）を使うと、版が混ざる
       const response = await self.fetch(absoluteUrl(path), { cache: "reload" });
@@ -182,8 +194,10 @@ async function saveFiles(cache, state, paths, wanted, onSaved) {
       console.warn(`[sw] 保存できませんでした: ${path}`, error);
       failed.push(path);
     }
-  });
+  }, deadline);
   await writeState(cache, state);
+  // 時間切れで着手しなかった分は、失敗ではなく「続き」。次の保存で取る
+  failed.untouched = untouched;
   return failed;
 }
 
@@ -222,6 +236,9 @@ self.addEventListener("activate", (event) => {
 /* ---------- データの保存（warm） ---------- */
 
 let warming = null;
+// 直前の保存で失敗したファイル。次の保存では後回しにする。
+// 先頭の数件が失敗し続けると、時間切れの続きがいつまでも後ろに進めなくなるため
+let deferredPaths = new Set();
 
 async function notify(message) {
   const clients = await self.clients.matchAll({ includeUncontrolled: true, type: "window" });
@@ -240,13 +257,18 @@ async function runWarm() {
   const wantedAll = { ...manifest.shell, ...manifest.data };
   const total = Object.keys(wantedAll).length;
   await removeFiles(cache, state, planSync(wantedAll, state.files).remove);
-  const { fetch: missing } = planSync(wantedAll, state.files);
+  const { fetch: planned } = planSync(wantedAll, state.files);
+  const missing = [
+    ...planned.filter((path) => !deferredPaths.has(path)),
+    ...planned.filter((path) => deferredPaths.has(path))
+  ];
 
   let done = total - missing.length;
   await notify({ state: missing.length ? "saving" : "ready", done, total });
   if (!missing.length) return;
 
   let sinceNotice = 0;
+  const deadline = Date.now() + warmBudgetMs;
   const failed = await saveFiles(cache, state, missing, wantedAll, async () => {
     done += 1;
     sinceNotice += 1;
@@ -254,7 +276,13 @@ async function runWarm() {
       sinceNotice = 0;
       await notify({ state: "saving", done, total });
     }
-  });
+  }, deadline);
+  deferredPaths = new Set(failed);
+  if (failed.untouched > 0) {
+    // 時間で区切った。終わった印は出さず、続きを頼んでほしいと知らせる
+    await notify({ state: "saving", done, total, resume: true });
+    return;
+  }
   await notify({ state: failed.length ? "partial" : "ready", done, total });
 }
 

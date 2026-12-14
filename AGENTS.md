@@ -56,6 +56,9 @@ python3 -m unittest discover -s scripts -p 'test_*.py'
   `python3 scripts/build_offline_manifest.py _site` が作る。**RSSなどの生成（`build_civic_feeds.mjs`）より
   後に実行すること。** 後からファイルが書き換わると、指紋と中身が食い違う
 - `sw.js` の `__BUILD_VERSION__` は差し込み先なので、書き換えない
+- データの保存は90秒ほどで区切り、残りは画面側（`offline.js`）が頼み直す。ブラウザは長く動く
+  Service Worker を止めるため、1回で最後まで取ろうとすると途中で止まる（本番で92%で止まった）。
+  画面側には、知らせが20秒途絶えたら頼み直す見張りもある。**1回の保存を長くしないこと**
 - 共通メニュー（`site-nav.js`）を読み込むページは `offline.js` も読み込む（検査あり）。
   別ドメインのニュースページ（Firebase）では、`offline.js` が自分で止まる
 - 検査: `node --test scripts/offline-sw.test.mjs scripts/offline-page.test.mjs` と
