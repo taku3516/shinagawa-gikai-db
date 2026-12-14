@@ -14687,6 +14687,106 @@ window.SHINAGAWA_DB.rekishiEvents = {
           }
         ],
         "verifiedAt": "2026-12-14"
+      },
+      {
+        "id": "ev-1695-shimo-osaki-kenchi",
+        "name": "下大崎村が検地を受け、村高が32石余と定まる",
+        "summary": "元禄8年（1695年）、織田越前守の検地で、下大崎村の村高は32石3斗6升9合と定まった。反別は33町4反4畝9歩で、田が13町8反7畝余、畑が19町5反6畝余だった。",
+        "description": "区史によれば、下大崎村は上大崎村の東にあり、東西・南北ともおよそ5町の小さな村で、上大崎村や品川宿との境は入り組んで線を引きにくいほどだった。元禄8年の検地による田の比率は、関東の農村全体と比べても、品川区域の村々と比べても高い。区史は、この村を目黒川の下流の北側に広がる低地にある村と述べている。",
+        "year": 1695,
+        "yearEnd": null,
+        "yearText": "元禄8年（1695年）",
+        "era": "kinsei",
+        "areas": ["osaki"],
+        "categories": [
+          "admin",
+          "life"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-kushi-tsushi-jo",
+            "locator": "四 近世編（一）品川区地域の町と村「下大崎村」423頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1697-futsuka-gonichiichi-kenchi",
+        "name": "二日五日市村が検地を受け、総高が94石余と定まる",
+        "summary": "元禄10年（1697年）、織田越前守の検地で、二日五日市村の総高は94石7斗7升5合、反別は11町6反1畝と定まった。",
+        "description": "区史によれば、二日五日市村は南品川宿・北品川宿・居木橋村などに接し、他村との入り組みがはげしくて広さを測れないほどの村である。村名は、昔ここで毎月2と5のつく日に六斎市が開かれたことによるとされ、隣の妙国寺門前の青物市はその名残と『新編武蔵風土記稿』が述べている。元禄10年の検地帳が残っており、区史は上田・中田などの内訳を載せている。",
+        "year": 1697,
+        "yearEnd": null,
+        "yearText": "元禄10年（1697年）",
+        "era": "kinsei",
+        "areas": ["shinagawa"],
+        "categories": [
+          "admin",
+          "life"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-kushi-tsushi-jo",
+            "locator": "四 近世編（一）品川区地域の町と村「二日五日市村」419頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1761-futsuka-gonichiichi-shinden-kenchi",
+        "name": "二日五日市村で新田検地が行われ、高2石4斗8升が加わる",
+        "summary": "宝暦11年（1761年）、新田検地によって、二日五日市村に高2石4斗8升、反別3反4畝12歩が追加された。",
+        "description": "区史は、元禄10年の検地帳に記された総高に、宝暦11年の新田検地で高2石4斗8升（反別3反4畝12歩）が加わったと書く。文久3年の年貢免状には、本途物成のほか林銭・野銭・芝野銭・質屋稼冥加永、御伝馬宿入用などがかかっていたことが記されている。",
+        "year": 1761,
+        "yearEnd": null,
+        "yearText": "宝暦11年（1761年）",
+        "era": "kinsei",
+        "areas": ["shinagawa"],
+        "categories": [
+          "admin",
+          "life"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-kushi-tsushi-jo",
+            "locator": "四 近世編（一）品川区地域の町と村「二日五日市村」419〜420頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1775-yayama-nengu-menjo",
+        "name": "谷山村の年貢免状が、村高110石余と年貢の内訳を記す",
+        "summary": "安永4年（1775年）の年貢免状によれば、谷山村の高は110石3斗9升1合、反別は16町3反9畝25歩で、田が2町2反3畝15歩、畑が13町8反6畝10歩だった。",
+        "description": "区史は、安永4年の年貢免状をもとに谷山村の姿を述べる。免状には上田・中田・下田・上畑などの内訳と、御伝馬宿入用・六尺給米・御蔵前入用を合わせた年貢（米9石2斗2升6合、永13貫664文）が記されている。谷山は「ややま」と読み、東西6町、南北6〜7町ほどの村で、上・下大崎村との境に飛地があった。",
+        "year": 1775,
+        "yearEnd": null,
+        "yearText": "安永4年（1775年）",
+        "era": "kinsei",
+        "areas": ["osaki"],
+        "categories": [
+          "admin",
+          "life"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-kushi-tsushi-jo",
+            "locator": "四 近世編（一）品川区地域の町と村「谷山村」424〜425頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
       }
   ]
 };
