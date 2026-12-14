@@ -14614,7 +14614,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "sources": [
           {
             "ref": "sgw-kushi-tsushi-ge",
-            "locator": "七 昭和編「私鉄電鉄の動向」497〜498頁"
+            "locator": "五 近代編（四）都市化時代の品川「私鉄電鉄の動向」497〜498頁"
           }
         ],
         "verifiedAt": "2026-12-14"
@@ -14636,7 +14636,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "sources": [
           {
             "ref": "sgw-kushi-tsushi-ge",
-            "locator": "七 昭和編「私鉄電鉄の動向」498頁"
+            "locator": "五 近代編（四）都市化時代の品川「私鉄電鉄の動向」498頁"
           }
         ],
         "verifiedAt": "2026-12-14"
@@ -14661,7 +14661,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "sources": [
           {
             "ref": "sgw-kushi-tsushi-ge",
-            "locator": "七 昭和編「私鉄電鉄の動向」497〜498頁"
+            "locator": "五 近代編（四）都市化時代の品川「私鉄電鉄の動向」497〜498頁"
           }
         ],
         "verifiedAt": "2026-12-14"
@@ -14683,7 +14683,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "sources": [
           {
             "ref": "sgw-kushi-tsushi-ge",
-            "locator": "七 昭和編「地租付加税市移管反対問題」626〜632頁"
+            "locator": "六 現代編（一）非常時下の品川「地租付加税市移管反対問題」626〜632頁"
           }
         ],
         "verifiedAt": "2026-12-14"
