@@ -14285,6 +14285,93 @@ window.SHINAGAWA_DB.rekishiEvents = {
           }
         ],
         "verifiedAt": "2026-12-14"
+      },
+      {
+        "id": "ev-1959-shoda-michiko-kekkon",
+        "name": "品川区民の正田美智子さんが皇太子妃に決まり、翌年4月に結婚式が行われる",
+        "summary": "昭和33年11月に品川区民の正田美智子さんが皇太子妃になると発表され、翌34年4月10日に結婚式が挙行された。区内の池田山周辺は祝賀の気分にあふれた。",
+        "description": "『品川の歴史』によれば、この出来事はいわゆるミッチー・ブームを呼び、池田山周辺には祝賀気分があふれたという。同書は、このころ区民生活が高度成長期に入って変わり始め、家庭電化製品の普及や団地生活が広がっていったと続ける。",
+        "year": 1959,
+        "yearText": "昭和34年（1959年）4月10日",
+        "era": "showa-post",
+        "areas": ["osaki"],
+        "categories": ["life"],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-shinagawa-no-rekishi",
+            "locator": "近代・現代の品川 4 戦後と品川区の誕生「区民生活の変化」247頁"
+          }
+        ],
+        "verifiedAt": "2026-12-14"
+      },
+      {
+        "id": "ev-1975-kucho-koosen-fukkatsu",
+        "name": "区長公選が23年ぶりに復活し、準公選で選ばれた多賀榮太郎が公選区長になる",
+        "summary": "昭和50年4月27日、地方自治法の改正にもとづいて23年ぶりに区長公選が行われた。先に準公選で選ばれていた多賀榮太郎が、文字どおりの公選区長となった。",
+        "description": "『品川の歴史』によれば、区長公選は昭和27年の地方自治法の改正で廃止され、区民が区長を自分たちの手で選ぶ権利は20年ほど奪われたままだった。品川区民は区長準公選運動に強い関心を寄せ、昭和47年11月12日に区民投票を行った。同書は、この準公選が公選復活への布石になったとみる。",
+        "year": 1975,
+        "yearText": "昭和50年（1975年）4月27日",
+        "era": "showa-post",
+        "areas": ["ward"],
+        "categories": ["admin"],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1972-kucho-junkosen-jorei",
+          "ev-1947-ward-togo-process"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-shinagawa-no-rekishi",
+            "locator": "近代・現代の品川 4 戦後と品川区の誕生「品川区の発足」246頁"
+          }
+        ],
+        "verifiedAt": "2026-12-14"
+      },
+      {
+        "id": "ev-1976-choki-kihon-koso-gikettei",
+        "name": "区議会が「品川区長期基本構想」を議決し、2年後に基本計画の素案が示される",
+        "summary": "昭和51年7月、区議会が「品川区長期基本構想」を議決した。昭和53年4月には「品川区長期基本計画（素案）」が示され、住民参加による再開発計画が動き出した。",
+        "description": "『品川の歴史』によれば、構想は将来の品川区を「住宅と産業の調和のとれた緑豊かな近代都市」にすることをめざしていた。人口の減少や騒音・大気汚染などの環境の悪化を背景に、長期的で総合的な再開発計画が必要とされた。区の面積のおよそ半分にあたる大井ふ頭の開発利用が計画の大きな比重を占めると同書は記し、その帰属問題が結着するかどうかが区の将来を左右するとみていた。",
+        "year": 1976,
+        "yearText": "昭和51年（1976年）7月",
+        "era": "showa-post",
+        "areas": ["ward"],
+        "categories": ["admin"],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1972-chouki-kihon-kosou"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-shinagawa-no-rekishi",
+            "locator": "近代・現代の品川 4 戦後と品川区の誕生「環境問題と再開発」248〜249頁"
+          }
+        ],
+        "verifiedAt": "2026-12-14"
+      },
+      {
+        "id": "ev-1979-oi-futo-kizoku-chotei-an",
+        "name": "都の調停委員会議が大井ふ頭の帰属で調停案を示し、8年越しの品川区と大田区の争いが決着に向かう",
+        "summary": "昭和54年2月23日、都自治紛争調停委員会議が大井ふ頭の帰属についての調停案を示した。大田区との間で8年間争われた問題は、この案で決着し、総面積792ヘクタールの56％が品川区の区域に編入された。",
+        "description": "『品川の歴史』によれば、大井ふ頭は区の現在の面積のおよそ半分にあたる広さで、区の長期的な再開発計画の実施で大きな比重を占めると考えられていた。そのため大田区との帰属問題がどう結着するかは、区の将来を左右する重大な問題とされた。",
+        "year": 1979,
+        "yearText": "昭和54年（1979年）2月23日",
+        "era": "showa-post",
+        "areas": ["yashio"],
+        "categories": ["admin"],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1979-yashio-kyokai-kettei"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-shinagawa-no-rekishi",
+            "locator": "近代・現代の品川 4 戦後と品川区の誕生「環境問題と再開発」249頁"
+          }
+        ],
+        "verifiedAt": "2026-12-14"
       }
   ]
 };
