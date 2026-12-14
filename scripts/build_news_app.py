@@ -62,6 +62,8 @@ FILES = [
     "news-migration.js",
     "site-url.js",
     "site-nav.js",
+    # 全ページが読み込む。別ドメインからの配信では、中で自分を止める（Service Workerを登録しない）
+    "offline.js",
     "site-theme.css",
     "site-base.css",
     "site-nav.css",

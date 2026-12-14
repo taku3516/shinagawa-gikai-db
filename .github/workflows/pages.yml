@@ -45,8 +45,15 @@ jobs:
         run: |
           python3 -m unittest scripts.test_prepare_votes
           node --test scripts/civic-data.test.mjs scripts/jimujigyo-search.test.mjs scripts/seimu-search.test.mjs scripts/gyosei-search.test.mjs scripts/public-comment-council.test.mjs scripts/public-comment-jigyo.test.mjs scripts/public-comment-links.test.mjs scripts/public-comment-search.test.mjs scripts/public-comment-feed.test.mjs scripts/council-schedule.test.mjs
+      - name: オフライン対応を検査
+        run: |
+          python3 -m unittest scripts.test_build_offline_manifest
+          node --test scripts/offline-sw.test.mjs scripts/offline-page.test.mjs
       - name: 新着RSSと収録件数を生成
         run: node scripts/build_civic_feeds.mjs _site
+      - name: オフライン用の保存一覧を生成
+        # RSSなどの生成が終わったあとに実行する。ファイルが書き換わると指紋が食い違うため
+        run: python3 scripts/build_offline_manifest.py _site
       - name: 公開ファイルをアップロード
         uses: actions/upload-pages-artifact@v4
         with:

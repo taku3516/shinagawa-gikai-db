@@ -53,3 +53,5 @@ jobs:
           FIREBASE_API_KEY="AIza$(printf 'x%.0s' {1..35})" python3 scripts/build_pages.py
       - name: 新着RSSと収録件数を生成
         run: node scripts/build_civic_feeds.mjs _site
+      - name: オフライン用の保存一覧を生成
+        run: python3 scripts/build_offline_manifest.py _site
