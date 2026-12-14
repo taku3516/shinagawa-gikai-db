@@ -12322,31 +12322,6 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "verifiedAt": "2026-12-14"
       },
       {
-        "id": "ev-1686-jokobako-bekkan",
-        "name": "老中あての御状箱と荷物が別々に着き、保土ヶ谷の宿役人が追放される",
-        "summary": "貞享3年、京都所司代が老中へ送った状箱と京菜が別々に品川へ着いた。調べると保土ヶ谷で別れたと分かり、帳付は関八州追放の上で田畑や家を取り上げられ、問屋は二十里四方追放になった。",
-        "description": "区史によれば、公用文書を入れた御状箱は、荷物とともに送るとき、一緒に継ぎ立てなければならなかった。貞享3年、京都所司代の土屋政直が宿次証文を添えて状箱と京菜5荷を老中へ送ったところ、品川町から証文と状箱だけが届けられ、しばらくして京菜が着いた。調べると、保土ヶ谷町で別々になったと分かった。保土ヶ谷の帳付は、罪を戸塚町へかぶせようと画策したことが露顕し、関八州追放の上で田畑・家・諸道具を闕所（没収）にされた。問屋は病気中で知らなかったが、平素の取り扱いが悪いとして、保土ヶ谷町から二十里四方追放になり、田畑・家は闕所にされた。区史は「まことにきびしいものであった」と記す。",
-        "year": 1686,
-        "yearEnd": null,
-        "yearText": "貞享3年（1686年）",
-        "era": "kinsei",
-        "areas": ["shinagawa"],
-        "categories": [
-          "transport",
-          "admin"
-        ],
-        "certainty": "fact",
-        "relatedEvents": ["ev-1843-ojobako-otsugisho"],
-        "relatedPeople": [],
-        "sources": [
-          {
-            "ref": "sgw-kushi-tsushi-jo",
-            "locator": "四 近世編（四）宿駅制度「御状箱と御用物」705〜710頁"
-          }
-        ],
-        "verifiedAt": "2026-12-14"
-      },
-      {
         "id": "ev-1754-oiwai-mochi-tsugitate",
         "name": "京都御所へ送る祝儀餅の荷73箇が、江戸から宿継ぎされる",
         "summary": "宝暦4年12月、幕府が京都御所へ送る祝儀餅など荷73箇と御状箱が、江戸の大伝馬町・南伝馬町から宿ごとに継ぎ立てられた。伝馬町は人足420人を出し、先触で先々の宿に人足の用意を触れた。",
@@ -12359,8 +12334,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "categories": ["transport"],
         "certainty": "fact",
         "relatedEvents": [
-          "ev-1843-ojobako-otsugisho",
-          "ev-1686-jokobako-bekkan"
+          "ev-1843-ojobako-otsugisho"
         ],
         "relatedPeople": [],
         "sources": [
@@ -12407,31 +12381,6 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "verifiedAt": "2026-12-14"
       },
       {
-        "id": "ev-1782-shichiri-hikyaku-bakuchi",
-        "name": "七里飛脚の小屋で博奕が行われ、道中奉行が宿に見回りを命じる",
-        "summary": "天明2年、尾張・紀伊両家の七里飛脚の小屋に無宿者が集まって博奕をしていると分かり、道中奉行が老中田沼意次に伺ったうえで、宿方から小屋を見回るよう道中筋に触を出した。",
-        "description": "区史によれば、七里飛脚は尾張徳川家と紀伊徳川家が置いた通信機関で、七里ごとに中継の小屋を設け、尾張家は六郷村から池鯉鮒宿までに18か所、紀伊家は神奈川宿から佐屋宿までに14か所あった。ここには駐在員がいて、宿人馬で継ぎ送る御用物のときも付き添ったが、御三家の権威を笠に着て横暴な振る舞いが多く、状箱の継立まで宿人足にさせて自分は監督だけをした。川崎宿の問屋から幕府の代官になった田中丘隅は『民間省要』で、その費用をすべて宿々にかけさせ、難題を吹きかけて金を借りる口実にしたと記す。小屋で博奕が行われているという噂を幕府が調べると事実だったため、天明2年に道中奉行が触を出したが、区史は、宿方の者にどうして取り締まれたであろうかと疑問を示す。尾張家は文政5年に主法替えで七里飛脚を廃したとされ、紀伊家のものは寛政元年に大坂屋へ御用物輸送を委託したときに廃止されたのだろうという。",
-        "year": 1782,
-        "yearEnd": null,
-        "yearText": "天明2年（1782年）",
-        "era": "kinsei",
-        "areas": ["shinagawa"],
-        "categories": [
-          "transport",
-          "admin"
-        ],
-        "certainty": "fact",
-        "relatedEvents": ["ev-1843-ojobako-otsugisho"],
-        "relatedPeople": [],
-        "sources": [
-          {
-            "ref": "sgw-kushi-tsushi-jo",
-            "locator": "四 近世編（四）宿駅制度「大名飛脚」719〜724頁"
-          }
-        ],
-        "verifiedAt": "2026-12-14"
-      },
-      {
         "id": "ev-1856-owari-kokobito-tsumesho",
         "name": "尾張家の御小人目付の詰所が、南品川宿四町目に設けられる",
         "summary": "安政3年、尾張家が国許から差し下す御状箱・御用物に付き添っていた七里役所詰合の者を廃し、品川宿から府内まで御小人目付を付き添わせることにして、南品川宿四町目に詰所を置いた。",
@@ -12453,7 +12402,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
             "locator": "四 近世編（四）宿駅制度「大名飛脚」719〜724頁"
           }
         ],
-        "relatedEvents": ["ev-1782-shichiri-hikyaku-bakuchi"],
+        "relatedEvents": [],
         "relatedPeople": [],
         "sources": [
           {
@@ -12478,7 +12427,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
           "life"
         ],
         "certainty": "fact",
-        "relatedEvents": ["ev-1782-shichiri-hikyaku-bakuchi"],
+        "relatedEvents": [],
         "relatedPeople": [],
         "sources": [
           {
