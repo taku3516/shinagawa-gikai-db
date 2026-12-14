@@ -169,6 +169,13 @@ window.SHINAGAWA_DB.rekishi = {
       "note": "常設展示・企画展・調査報告。"
     },
     {
+      "id": "sgw-koho",
+      "label": "広報しながわ（区報）",
+      "publisher": "品川区",
+      "url": "https://www.city.shinagawa.tokyo.jp/kusei/kohokocho/1005753/index.html",
+      "note": "品川区の広報紙。公式サイトのバックナンバーは令和5年版〜8年版（月3回→月2回発行、PDF）。しながわデジタルアーカイブの区広報紙は画像と書誌のみで本文が無い。記事は転載せず、日付・数・場所といった事実だけを使い、その時点の記述は発行日を添えて書く。locator には号と記事の見出し、掲載頁を書く。"
+    },
+    {
       "id": "bunka-online",
       "label": "文化遺産オンライン",
       "publisher": "文化庁",
