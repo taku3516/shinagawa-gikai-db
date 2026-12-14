@@ -548,6 +548,8 @@ class Classifier:
     そこで語を3種に分ける。
 
     - areas / stations / landmarks: 区内と判る固有の手がかり。そのまま加点する。
+    - uniqueTerms: 区内にしかない固有名（立会川・鮫洲・五反田など）。「駅」を付けない
+      形でも出るため、1語だけで採用ラインに届く点（8点）を与える。
     - ambiguousAreas: 他地域にもある地名。ほかに区内の手がかりがあるときだけ加点する。
     - negativeTerms: 区外を指す語。「品川区」と書かれていないときだけ減点する。
     """
@@ -557,25 +559,28 @@ class Classifier:
         self.areas = config["areas"]
         self.stations = config["stations"]
         self.landmarks = config["landmarks"]
+        self.unique = config.get("uniqueTerms", [])
         self.related = config["relatedTerms"]
         self.tag_rules = config["tagRules"]
         self.ambiguous = config.get("ambiguousAreas", [])
         self.negative = config.get("negativeTerms", [])
         # 区外語を探す前に伏せる語。長いものから当てる。
         self._local_terms = sorted(
-            set(self.areas + self.stations + self.landmarks), key=len, reverse=True
+            set(self.areas + self.stations + self.landmarks + self.unique), key=len, reverse=True
         )
 
     def score(self, text: str, extra_terms: list[str] | None = None) -> int:
         base_hits = sum(term in text for term in self.base)
+        unique_hits = sum(term in text for term in self.unique)
         strong_hits = (
             sum(term in text for term in self.areas)
             + sum(term in text for term in self.stations)
             + sum(term in text for term in self.landmarks)
         )
         score = 8 * base_hits + 4 * strong_hits
+        score += 8 * min(2, unique_hits)
         score += 8 * sum(term in text for term in (extra_terms or []))
-        if base_hits or strong_hits:
+        if base_hits or strong_hits or unique_hits:
             # 紛らわしい地名は、区内の手がかりと一緒に出たときだけ効かせる。
             score += 2 * min(3, sum(term in text for term in self.ambiguous))
         score += 2 * min(3, sum(term in text for term in self.related))
@@ -603,7 +608,7 @@ class Classifier:
         return tags or ["その他"]
 
     def locations(self, text: str) -> list[str]:
-        terms = self.areas + self.ambiguous + self.stations + self.landmarks
+        terms = self.areas + self.ambiguous + self.stations + self.landmarks + self.unique
         return list(dict.fromkeys(term for term in terms if term in text))[:8]
 
 

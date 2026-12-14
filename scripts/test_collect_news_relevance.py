@@ -55,6 +55,27 @@ class RelevanceTest(unittest.TestCase):
         self.assertGreater(with_hint, without_hint)
 
 
+    def test_区内にしかない固有名は単独でも拾う(self) -> None:
+        # 立会川・鮫洲・青物横丁・五反田などは区内にしかない。「駅」が付かない形でも
+        # 一般紙の minScore=8 に届くこと（駅名だけでは4点止まりで取りこぼしていた）。
+        for text in (
+            "立会川に鮨ダイニングが開店",
+            "鮫洲の商店街で歳末セール",
+            "青物横丁の交差点で工事",
+            "五反田のオフィスビルで火災",
+            "「しなるん大崎」実証運行を開始",
+        ):
+            with self.subTest(text=text):
+                self.assertGreaterEqual(self.classifier.score(text), 8, text)
+
+    def test_固有名を足しても区外の記事は拾わない(self) -> None:
+        for text in ("品川駅の港南口で再開発ビルが開業", "宮城県大崎市で大雨", "神奈川県大井町長選挙の開票結果"):
+            with self.subTest(text=text):
+                self.assertLess(self.classifier.score(text), 8, text)
+
+    def test_大井町の駅ビルは区内の手がかりとして拾う(self) -> None:
+        self.assertGreaterEqual(self.classifier.score("アトレ大井町にAI館内案内を導入"), 8)
+
     def test_紛らわしい地名も単独では満点にしない(self) -> None:
         # 「大井」は区内の地名だが、他地域にもある。区内の手がかりと一緒のときだけ効かせる。
         alone = self.classifier.score("大井で工事が始まる")
