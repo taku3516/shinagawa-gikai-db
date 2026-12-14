@@ -97,10 +97,6 @@
     if (data && data.type === "offline-status") onStatus(data);
   });
 
-  window.addEventListener("online", () => showOfflineBanner(false));
-  window.addEventListener("offline", () => showOfflineBanner(true));
-  if (navigator.onLine === false) showOfflineBanner(true);
-
   function shouldWarm() {
     if (navigator.onLine === false) return false;
     // 通信量を節約する設定の人には、160MBの保存を勝手に始めない
@@ -108,12 +104,31 @@
     return !(connection && connection.saveData);
   }
 
+  // 登録できたら入る。接続が戻ったときの再開に使う
+  let activeRegistration = null;
+
+  function requestWarm() {
+    if (activeRegistration && activeRegistration.active && shouldWarm()) {
+      activeRegistration.active.postMessage({ type: "warm" });
+    }
+  }
+
+  window.addEventListener("online", () => {
+    showOfflineBanner(false);
+    // オフラインで開いた・保存の途中で切れたときの続きを、ページを開き直さなくても始める。
+    // 保存済みのものは取り直さないので、頼んでも無駄にならない
+    requestWarm();
+  });
+  window.addEventListener("offline", () => showOfflineBanner(true));
+  if (navigator.onLine === false) showOfflineBanner(true);
+
   const swUrl = new URL("sw.js", (document.currentScript && document.currentScript.src) || location.href);
 
   navigator.serviceWorker.register(swUrl).then(
     () => navigator.serviceWorker.ready
   ).then((registration) => {
-    if (registration.active && shouldWarm()) registration.active.postMessage({ type: "warm" });
+    activeRegistration = registration;
+    requestWarm();
   }).catch((error) => {
     // 登録できなくても画面は今までどおり使える
     console.warn("オフライン対応を有効にできませんでした:", error);

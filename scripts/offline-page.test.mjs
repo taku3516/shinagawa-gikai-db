@@ -176,6 +176,36 @@ test("関係のないメッセージと、保存済みで変化のない完了�
   assert.ok(!progress(env));
 });
 
+test("オフラインで開いたあと接続が戻ったら、保存を始めるよう頼む", async () => {
+  const env = load({ online: false });
+  await flush();
+  assert.deepEqual(env.posts, []);
+
+  env.navigator.onLine = true;
+  env.listeners.window.online();
+  assert.deepEqual(env.posts, [{ type: "warm" }]);
+});
+
+test("保存の途中で切れたあとも、接続が戻れば続きを頼む", async () => {
+  const env = load();
+  await flush();
+  env.posts.length = 0;
+  env.listeners.worker.message({ data: { type: "offline-status", state: "partial", done: 90, total: 100 } });
+
+  env.listeners.window.offline();
+  env.navigator.onLine = true;
+  env.listeners.window.online();
+  assert.deepEqual(env.posts, [{ type: "warm" }]);
+});
+
+test("接続が戻っても、通信量を節約する設定のときは頼まない", async () => {
+  const env = load({ online: false, saveData: true });
+  await flush();
+  env.navigator.onLine = true;
+  env.listeners.window.online();
+  assert.deepEqual(env.posts, []);
+});
+
 /* ---------- 各ページへの組み込み ---------- */
 
 import { readdirSync } from "node:fs";

@@ -13,6 +13,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
 
 const SCOPE = "https://example.test/site/";
 const SW_SOURCE = readFileSync(new URL("../sw.js", import.meta.url), "utf-8");
@@ -94,6 +95,7 @@ function load({ network, caches = new FakeCaches(), options = {} } = {}) {
       matchAll: async () => [{ postMessage: (message) => posted.push(message) }]
     },
     caches,
+    crypto: globalThis.crypto,
     fetch: (request, init) => network.fetch(request, init),
     SHINAGAWA_SW_OPTIONS: options
   };
@@ -138,18 +140,30 @@ function request(path, { method = "GET", navigate = false, headers = {}, base = 
   };
 }
 
+/*
+ * 画面とデータの定義。値は「本文の目印」で、指紋は本文から本物のSHA-256を計算して作る
+ * （sw.js は、取得した本文の指紋が一覧と一致することを確かめてから保存するため）。
+ */
 const MANIFEST = {
   version: "v1",
-  shell: { "index.html": "h-index1", "offline.html": "h-off1", "site-base.css": "h-css1" },
-  data: { "data/site.js": "h-site1", "data/elections.js": "h-elec1" }
+  shell: { "index.html": "a1", "offline.html": "b1", "site-base.css": "c1" },
+  data: { "data/site.js": "d1", "data/elections.js": "e1" }
 };
 
-function siteFiles(manifest = MANIFEST, extra = {}) {
-  const files = { "sw-manifest.json": JSON.stringify(manifest) };
-  for (const group of [manifest.shell, manifest.data]) {
-    for (const path of Object.keys(group)) files[path] = `本文:${path}:${group[path]}`;
+const bodyOf = (path, tag) => `本文:${path}:${tag}`;
+const fingerprintOf = (body) => createHash("sha256").update(body, "utf8").digest("hex").slice(0, 16);
+
+function siteFiles(spec = MANIFEST, extra = {}) {
+  const manifest = { version: spec.version, shell: {}, data: {} };
+  const files = {};
+  for (const group of ["shell", "data"]) {
+    for (const [path, tag] of Object.entries(spec[group])) {
+      const body = bodyOf(path, tag);
+      manifest[group][path] = fingerprintOf(body);
+      files[path] = body;
+    }
   }
-  return { ...files, ...extra };
+  return { "sw-manifest.json": JSON.stringify(manifest), ...files, ...extra };
 }
 
 const text = (response) => response.text();
@@ -228,7 +242,7 @@ test("版が上がったら、変わった画面だけ取り直す", async () =>
 
   const next = {
     version: "v2",
-    shell: { ...MANIFEST.shell, "site-base.css": "h-css2" },
+    shell: { ...MANIFEST.shell, "site-base.css": "c2" },
     data: MANIFEST.data
   };
   const second = makeNetwork(siteFiles(next));
@@ -242,7 +256,7 @@ test("一覧から消えたファイルは保存分からも消す", async () =>
   await load({ network: makeNetwork(siteFiles()), caches }).install();
   const next = {
     version: "v2",
-    shell: { "index.html": "h-index1", "offline.html": "h-off1" },
+    shell: { "index.html": "a1", "offline.html": "b1" },
     data: MANIFEST.data
   };
   await load({ network: makeNetwork(siteFiles(next)), caches }).install();
@@ -312,7 +326,7 @@ test("データが更新されたときは、変わったファイルだけ取�
   const next = {
     version: "v2",
     shell: MANIFEST.shell,
-    data: { ...MANIFEST.data, "data/elections.js": "h-elec2" }
+    data: { ...MANIFEST.data, "data/elections.js": "e2" }
   };
   const net = makeNetwork(siteFiles(next));
   const second = load({ network: net, caches });
@@ -457,4 +471,31 @@ test("会議録全文は、画面の保存対象に混ざらない", async () =>
   await sw.install();
   await sw.warm();
   assert.ok(!network.urls().includes(MINUTES));
+});
+
+/* ---------- 取得した本文の検証 ---------- */
+
+test("古いエッジキャッシュの本文は、保存済みとして記録しない", async () => {
+  // デプロイ直後は、新しい一覧と古い本文が混ざって届くことがある。
+  // 指紋が合わない本文を保存済みにすると、あとで正しい本文が出ても取り直されない。
+  const caches = new FakeCaches();
+  const stale = siteFiles(MANIFEST, { "data/elections.js": "古い本文" });
+  const first = load({ network: makeNetwork(stale), caches });
+  await first.install();
+  await first.warm();
+  assert.ok(!(await cachedPaths(caches)).includes("data/elections.js"), "古い本文を保存している");
+  assert.equal(first.posted.filter((m) => m.type === "offline-status").at(-1).state, "partial");
+
+  const fresh = makeNetwork(siteFiles());
+  const second = load({ network: fresh, caches });
+  await second.warm();
+  assert.deepEqual(fresh.urls().filter((u) => u !== "sw-manifest.json"), ["data/elections.js"]);
+  assert.equal(second.posted.filter((m) => m.type === "offline-status").at(-1).state, "ready");
+});
+
+test("画面の保存でも、指紋が合わない本文は保存しない", async () => {
+  const caches = new FakeCaches();
+  const stale = siteFiles(MANIFEST, { "site-base.css": "古い本文" });
+  await load({ network: makeNetwork(stale), caches }).install();
+  assert.ok(!(await cachedPaths(caches)).includes("site-base.css"));
 });

@@ -130,6 +130,15 @@ async function loadManifest() {
   }
 }
 
+/**
+ * 本文の指紋。一覧の作り方と同じ（SHA-256の先頭16桁。scripts/build_offline_manifest.py の file_hash）
+ */
+async function fingerprintOf(response) {
+  const digest = await self.crypto.subtle.digest("SHA-256", await response.arrayBuffer());
+  const hex = Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, "0"));
+  return hex.join("").slice(0, 16);
+}
+
 async function runPool(items, limit, worker) {
   let next = 0;
   const runners = Array.from({ length: Math.min(limit, items.length) }, async () => {
@@ -154,6 +163,12 @@ async function saveFiles(cache, state, paths, wanted, onSaved) {
       // ブラウザの古い保存分（HTTPキャッシュ）を使うと、版が混ざる
       const response = await self.fetch(absoluteUrl(path), { cache: "reload" });
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      // デプロイ直後は、新しい一覧と古い配信キャッシュの本文が混ざって届くことがある。
+      // 一覧の指紋と合わない本文を保存済みにすると、あとで取り直されなくなる。
+      const actual = await fingerprintOf(response.clone());
+      if (actual !== wanted[path]) {
+        throw new Error(`本文の指紋が一覧と一致しません（${actual} ≠ ${wanted[path]}）`);
+      }
       await cache.put(absoluteUrl(path), response);
       state.files[path] = wanted[path];
       sinceFlush += 1;
