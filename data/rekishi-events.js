@@ -13434,6 +13434,10 @@ window.SHINAGAWA_DB.rekishiEvents = {
           {
             "ref": "sgw-kushi-tsushi-jo",
             "locator": "四 近世編（六）生活と文化「観音の信仰」1011〜1015頁"
+          },
+          {
+            "ref": "sgw-kushi-tsushi-jo",
+            "locator": "四 近世編（六）生活と文化「念仏講」1051〜1055頁"
           }
         ],
         "verifiedAt": "2026-12-14"
