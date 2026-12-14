@@ -46,6 +46,21 @@ python3 -m unittest discover -s scripts -p 'test_*.py'
 - **それ以外のリポジトリ直下のファイルは公開される。** 置き場所に注意すること
 - `exports/` は公開する（`chokai-map.html` が KML を配信している）
 
+## オフライン対応
+
+電波が無くても画面とデータを開けるよう、Service Worker（`sw.js`）で端末に保存している。
+
+- 保存するのは画面とデータ（`data/` の下）。会議録全文（`data/minutes/`、約500MB）は保存対象に
+  入れず、開いた会期だけ実行時に保存する。**会議録全文を保存対象に足さないこと**
+- 保存対象の一覧（`sw-manifest.json`）と `sw.js` の版は、公開ファイルを組み立てたあとに
+  `python3 scripts/build_offline_manifest.py _site` が作る。**RSSなどの生成（`build_civic_feeds.mjs`）より
+  後に実行すること。** 後からファイルが書き換わると、指紋と中身が食い違う
+- `sw.js` の `__BUILD_VERSION__` は差し込み先なので、書き換えない
+- 共通メニュー（`site-nav.js`）を読み込むページは `offline.js` も読み込む（検査あり）。
+  別ドメインのニュースページ（Firebase）では、`offline.js` が自分で止まる
+- 検査: `node --test scripts/offline-sw.test.mjs scripts/offline-page.test.mjs` と
+  `python3 -m unittest scripts.test_build_offline_manifest`
+
 ---
 
 # 「品川の歴史」のデータ

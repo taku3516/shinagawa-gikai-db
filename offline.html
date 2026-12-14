@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#0017c1" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
+<link rel="manifest" href="manifest.webmanifest" />
+<title>オフラインです | 品川区議会DB</title>
+<!--
+  電波が無く、この端末にも保存していない画面を開いたときに表示する案内です
+  （sw.js が出す）。他のファイルに依存させない。オフラインで必ず表示できる必要があるため、
+  スタイルも中に書いている。
+-->
+<style>
+  body {
+    margin: 0; padding: 48px 20px;
+    font-family: system-ui, -apple-system, "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+    line-height: 1.8; color: #1a1a1a; background: #f2f2f2;
+  }
+  main { max-width: 640px; margin: 0 auto; background: #fff; padding: 32px 28px; border-radius: 12px; border: 1px solid #b3b3b3; }
+  h1 { font-size: 20px; margin: 0 0 16px; color: #00118f; }
+  a.button {
+    display: inline-block; margin-top: 8px; padding: 12px 20px;
+    background: #0017c1; color: #fff; text-decoration: none; border-radius: 8px; font-weight: 700;
+  }
+  .note { font-size: 14px; color: #4d4d4d; margin-top: 20px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>オフラインです</h1>
+  <p>この画面は、まだこの端末に保存されていません。電波のある場所で一度開くと、次からオフラインでも開けます。</p>
+  <p><a class="button" href="index.html">トップへ戻る</a></p>
+  <p class="note">
+    会議録の全文は、一度開いた会期だけ保存されます。
+    ニュースは別の配信元のため、オフラインでは開けません。
+  </p>
+</main>
+</body>
+</html>
