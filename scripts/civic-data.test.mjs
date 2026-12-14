@@ -3431,10 +3431,11 @@ test("令和2年以降に採択された請願のその後は、根拠を確か�
     ongoing: ["p-r06-s15", "p-r05-s15", "p-r04-s11", "p-r03-s11"],
     considering: ["p-r03-s12"],
     // 公式の資料で区の対応を確かめられていないもの
-    unknown: ["p-r08-s7", "p-r04-s1", "p-r03-s1", "p-r03-s2", "p-r02-s12", "p-r02-s14"]
+    // 令和8年12月7日に委員会で採択されたばかりの請願（第18号・第20号）は、区の対応がまだ公表されていない
+    unknown: ["p-r08-s7", "p-r08-s18", "p-r08-s20", "p-r04-s1", "p-r03-s1", "p-r03-s2", "p-r02-s12", "p-r02-s14"]
   };
   const target = items.filter(item => item.kind === "請願" && item.sortYear >= 2020 && ["採択", "趣旨採択"].includes(item.latestResult));
-  assert.equal(target.length, 26);
+  assert.equal(target.length, 28);
   const actual = {};
   // 区分を求める関数は civic-data.js にある（別の領域のオブジェクトなので、写してから渡す）
   for (const item of target) {
