@@ -11143,6 +11143,509 @@ window.SHINAGAWA_DB.rekishiEvents = {
           }
         ],
         "verifiedAt": "2026-11-24"
+      },
+      {
+        "id": "ev-1928-keihin-unga-jikiso",
+        "name": "京浜運河の開さくに反対し、漁業者が天皇に直訴する",
+        "summary": "昭和3年6月22日、大森の海苔漁業者が京浜運河の開さくを止めようと天皇に直訴した。背後には、品川・大井・大森・羽田・大師などの漁業者と海苔業者あわせて約2万世帯・10万人の反対運動があった。",
+        "description": "区史によれば、京浜運河の計画に対しては、品川、大井、大森、入新井、羽田、大師などの漁業者と関係する海苔業者が、生活を守るために激しい反対運動を起こした。直訴はその最中に起きた事件で、計画はいったん中止の形になった。区史はこの事件を、品川区域を含む内湾の漁業者が、埋立てや港湾工事のたびに生活権を守るために闘ってきた歴史の一例として挙げている。計画は昭和10年に再び動き出す。",
+        "year": 1928,
+        "yearEnd": null,
+        "yearText": "昭和3年（1928年）6月22日",
+        "era": "showa-pre",
+        "areas": [
+          "shinagawa",
+          "oi"
+        ],
+        "categories": ["life"],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1962-gyogyoken-hoki"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-kushi-tsushi-ge",
+            "locator": "八 現代編「京浜運河その他の補償問題」982〜985頁"
+          }
+        ],
+        "verifiedAt": "2026-12-14"
+      },
+      {
+        "id": "ev-1938-keihin-unga-hosho-doi",
+        "name": "京浜運河の埋立てに、品川の3漁業組合が同意書を出す",
+        "summary": "昭和13年4月28日、品川猟師町・大井町・南品川の3漁業組合が、京浜運河の埋立てに関する同意書を東京府に提出した。協定により、工事区域の漁業権は消滅した。",
+        "description": "区史によれば、昭和10年に計画が再び動き出すと、前回の反対が激しかっただけに、東京府会は漁業権の補償と漁業者の救済を慎重に扱い、昭和12年12月に東京府補償委員会を置いた。品川区域の漁民は第一期工事区域（品川区鮫洲沖から大田区森ケ崎沖まで）に含まれ、3組合が代表を送って府と協議した。大森町漁業組合が漁場の価値の違いから補償に等級をつけるよう主張したのに対し、品川側は等級の撤廃を主張した。4月14日の協議会で大体の了解点に達し、4月28日付で3組合が同意書を出した。補償金の交付は昭和14年6月に始まり、第二期工事分を含めて昭和18年3月末までかかった。補償額（漁業補償額と救済額の合計）は、大井が約29万9千円、品川猟師町が約22万5千円、南品川が約8万2千円だった。協定書の第一条で工事区域の漁業権は消えたことになったが、区史は、この点が後の大井埠頭の建設をめぐる補償要求でふたたび問題になったと記す。",
+        "year": 1938,
+        "yearEnd": 1943,
+        "yearText": "昭和13年（1938年）4月28日",
+        "era": "showa-pre",
+        "areas": [
+          "shinagawa",
+          "oi"
+        ],
+        "categories": [
+          "life",
+          "admin"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1928-keihin-unga-jikiso",
+          "ev-1962-gyogyoken-hoki"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-kushi-tsushi-ge",
+            "locator": "八 現代編「京浜運河その他の補償問題」982〜985頁"
+          }
+        ],
+        "verifiedAt": "2026-12-14"
+      },
+      {
+        "id": "ev-1939-keihin-unga-kojichaku",
+        "name": "京浜運河の第一期工事が始まり、戦争のため半ばで打ち切られる",
+        "summary": "京浜運河の工事は昭和14年4月1日に着手されたが、日華事変と太平洋戦争で労働力や資材が足りなくなり、昭和18年3月末で打ち切られた。進み具合は第一期工事の半分にも届かなかった。",
+        "description": "区史によれば、第一期工事の区域は品川区鮫洲沖から大田区森ケ崎沖まで。日華事変の勃発と太平洋戦争への突入で、労働力も資材も調達しにくくなって工事が停滞し、昭和18年3月末に打ち切りとなった。区史は日華事変を着手の「その後」のこととして書くが、日華事変の開始は着手より前の昭和12年7月である（variants 参照）。",
+        "year": 1939,
+        "yearEnd": 1943,
+        "yearText": "昭和14年（1939年）4月1日〜昭和18年（1943年）3月末",
+        "era": "showa-pre",
+        "areas": [
+          "shinagawa",
+          "oi"
+        ],
+        "categories": [
+          "transport",
+          "war"
+        ],
+        "certainty": "fact",
+        "variants": [
+          {
+            "claim": "区史は、昭和14年4月1日に着手された工事が「その後日華事変の勃発、太平洋戦争への突入」で停滞したと書くが、日華事変の開始は昭和12年7月で、着手より前にあたる。工事の停滞の原因として日華事変と太平洋戦争を挙げる趣旨と読めるため、年表では着手年と打切り年は区史のとおりとし、前後関係だけを直して書いた。",
+            "ref": "sgw-kushi-tsushi-ge",
+            "locator": "八 現代編「京浜運河その他の補償問題」984頁"
+          }
+        ],
+        "relatedEvents": ["ev-1938-keihin-unga-hosho-doi"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-kushi-tsushi-ge",
+            "locator": "八 現代編「京浜運河その他の補償問題」982〜985頁"
+          }
+        ],
+        "verifiedAt": "2026-12-14"
+      },
+      {
+        "id": "ev-1950-bosen-ami-hosho",
+        "name": "米海軍の防潜網で漁場が狭まり、漁民に補償が支払われる",
+        "summary": "昭和25年ごろから米海軍が東京湾に防潜網を張りめぐらし、漁民は魚道が断たれたと撤去を求めた。防潜網は昭和30年4月19日に撤去が終わり、それまで補償が支給された。",
+        "description": "区史によれば、千葉・神奈川・東京の1都2県の漁業関係者約2万8000人が、防潜網とそれに関連した水中工作物が魚の通り道をふさぎ、操業にも制限が出ていると訴え、即時の撤去を求めた。日米安全保障条約のもとで駐留軍の施設をすぐに撤去させるのは難しく、問題は途中から補償の要求に切り替わった。品川浦の組合では、補償額が昭和28年度に約82万円（対象200人）、昭和29年度に約47万円（対象200人）、昭和30年度の4月18日までに約47万円（対象150人）だった。",
+        "year": 1950,
+        "yearEnd": 1955,
+        "yearText": "昭和25年（1950年）ごろ〜昭和30年（1955年）4月19日",
+        "era": "showa-post",
+        "areas": [
+          "shinagawa",
+          "oi"
+        ],
+        "categories": ["life"],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1962-gyogyoken-hoki"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-kushi-tsushi-ge",
+            "locator": "八 現代編「京浜運河その他の補償問題」982〜985頁（第239表）"
+          }
+        ],
+        "verifiedAt": "2026-12-14"
+      },
+      {
+        "id": "ev-1954-tokyo-gas-juyu-ryushutsu",
+        "name": "東京ガス大森工場の重油が流れ出し、品川の漁協にも補償が出る",
+        "summary": "昭和29年3月5日、東京ガス大森工場から重油が流出して東京湾の海苔漁場が被害を受けた。東京ガスは総額1585万円を補償し、品川と品川東部の漁協は他の組合とあわせて185万円を受け取った。",
+        "description": "区史によれば、流出した重油は湾内の海苔柵のおよそ60％をおおい、全体の26％は甚大な被害を受けた。特定の企業を相手にした漁業補償として注目された事件だった。大森漁協が1100万円、糀谷ほか2組合が300万円を受け取り、品川および品川東部の漁協は、芝・港・中央・佃島・隅田川の各組合とともに185万円の補償金を受け取った。",
+        "year": 1954,
+        "yearEnd": null,
+        "yearText": "昭和29年（1954年）3月5日",
+        "era": "showa-post",
+        "areas": [
+          "shinagawa",
+          "oi"
+        ],
+        "categories": [
+          "life",
+          "war"
+        ],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1950-bosen-ami-hosho"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-kushi-tsushi-ge",
+            "locator": "八 現代編「京浜運河その他の補償問題」982〜985頁"
+          }
+        ],
+        "verifiedAt": "2026-12-14"
+      },
+      {
+        "id": "ev-1961-gotanda-toshikaizo",
+        "name": "五反田駅周辺の都市改造が進み、景観が一変する",
+        "summary": "五反田駅周辺は戦後の復興計画で区画整理が始まり、昭和35年ごろから都市改造が本格化した。昭和36年に放射一号線、39年に歩道橋、42年に都電の廃止、43年に都営地下鉄1号線の工事完成と続いた。",
+        "description": "区史によれば、駅の北側から山手線の下をくぐり、環状六号線と交差して第二京浜国道と中原街道の分岐点に至る幅35メートルの放射一号線が昭和36年に完成した。駅の南側には幅20メートル・長さ100メートルの道路を兼ねた広場、北側には幅50メートル・長さ100メートルの広場ができ、その上をまたぐ横断歩道橋が昭和39年9月10日に竣工した。駅前を起点としていた都電銀座線は昭和42年12月9日に廃止され、地下では都営1号線の地下鉄工事が昭和43年に完成した。あわせて駅付近の建物の高層化も進んだ。区史は、目黒駅や大井町駅の周辺でも同じ変化が起きたと述べる。",
+        "year": 1960,
+        "yearEnd": 1968,
+        "yearText": "昭和35年（1960年）ごろ〜昭和43年（1968年）",
+        "era": "showa-post",
+        "areas": ["osaki"],
+        "categories": [
+          "transport",
+          "building"
+        ],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1963-shin-yatsuyama-bashi"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-kushi-tsushi-ge",
+            "locator": "八 現代編「変わりゆく品川」993〜995頁"
+          }
+        ],
+        "verifiedAt": "2026-12-14"
+      },
+      {
+        "id": "ev-1964-katsushima-soko-bakuhatsu",
+        "name": "勝島の倉庫で連続爆発が起き、消防官19人が殉職する",
+        "summary": "昭和39年7月14日の夜、勝島の「宝組」の倉庫で連続して大爆発が起き、19人の消防官が殉職した。危険物が野積みにされていたことによる化学爆発だった。",
+        "description": "区史によれば、この事故をきっかけに、工場地帯だけでなく商店街や住宅地にも爆発の危険がある物が野積みにされていることが明らかになり、区民の公害に対する危機意識を強めた。区史は、当時の区民の生活をむしばんでいた都市公害の一つとして、交通量の増加による事故や騒音・排気ガス、五反田駅周辺の地盤沈下、目黒川の悪臭、新幹線工事の被害などと並べて取り上げている。",
+        "year": 1964,
+        "yearEnd": null,
+        "yearText": "昭和39年（1964年）7月14日",
+        "era": "showa-post",
+        "areas": ["oi"],
+        "categories": [
+          "war",
+          "life"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-kushi-tsushi-ge",
+            "locator": "八 現代編「品川の公害」1010〜1014頁"
+          }
+        ],
+        "verifiedAt": "2026-12-14"
+      },
+      {
+        "id": "ev-1964-tokaido-shinkansen-kaitsu",
+        "name": "東海道新幹線が開通し、区内を通る",
+        "summary": "昭和39年10月1日、東海道新幹線が開通し、品川区内を通過するようになった。同じころ、羽田空港と都心を結ぶ首都高速1号線やモノレールも区内を通ることになった。",
+        "description": "区史は、昭和39年10月に東京でオリンピックが開かれたことが道路をはじめとする都市改造をいっそう急がせたと述べ、区に関する新しい交通機関として東海道新幹線の通過、首都高速1号線、モノレールを挙げる。モノレールと高速1号線が並んで走る東品川付近の景観を、現代東京の新名所と評している。一方で、新幹線の工事による被害は、同じ時期の公害関係の記事としても取り上げられている。",
+        "year": 1964,
+        "yearEnd": null,
+        "yearText": "昭和39年（1964年）10月1日",
+        "era": "showa-post",
+        "areas": ["ward"],
+        "categories": ["transport"],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1964-monorail-kaigyo"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-kushi-tsushi-ge",
+            "locator": "八 現代編「変わりゆく品川」993〜995頁"
+          }
+        ],
+        "verifiedAt": "2026-12-14"
+      },
+      {
+        "id": "ev-1965-oimachi-kokutetsu-saikaihatsu",
+        "name": "大井町駅付近で、国鉄大井工場の用地が再開発される",
+        "summary": "大井町駅付近の国鉄大井工場の用地では、昭和40年ごろから12階建の国鉄大井高層アパート群が建ちはじめた。区も国鉄用地を買って、鉄筋コンクリート8階建の総合庁舎を建てた。",
+        "description": "区史によれば、この一帯は都市開発の谷間とされていた土地だった。区は総合庁舎によってこの付近を行政の中心、都市的な核のひとつにしようとしたが、交通が不便で十分に機能していないと、新聞に「『足』を忘れた都市開発」と批判されたという。区史は、区内の再開発はようやく動き出したものの、総合性に欠け、対症療法にすぎないと評している。",
+        "year": 1965,
+        "yearEnd": null,
+        "yearText": "昭和40年（1965年）ごろ",
+        "era": "showa-post",
+        "areas": ["oi"],
+        "categories": [
+          "admin",
+          "building"
+        ],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1966-shinagawa-saikaihatsu-kenkyukai"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-kushi-tsushi-ge",
+            "locator": "八 現代編「進行する再開発」1063〜1066頁"
+          }
+        ],
+        "verifiedAt": "2026-12-14"
+      },
+      {
+        "id": "ev-showa40s-higashishinagawa-toei-danchi",
+        "name": "東品川に都営住宅が3か所建ち、バス車庫の上にも団地ができる",
+        "summary": "品川再開発研究会が動き出したころから、東品川では移転した工場の跡地を都が買い、3か所に都営住宅が建った。入居は合計445戸で、うち1棟は都バス車庫の上に建つ11階建（280戸）だった。",
+        "description": "区史によれば、地区内の商店が、客の人口が減った打撃から立ち直るために、移転した工場の敷地を都が買い取って団地を建て、人口を増やすよう関係機関に求め続けてきた。この要望が受け入れられ、都首都整備局の計画で建設された。都交通局品川自動車営業所の車庫の上の1棟は、1階を都バスの車庫に使い、2階以上を住宅にした珍しいものだった。建った年は区史の本文からは分からない。",
+        "year": null,
+        "yearEnd": null,
+        "yearText": "昭和41年（1966年）の品川再開発研究会の発足以後（建設年は区史に無い）",
+        "era": "showa-post",
+        "areas": ["shinagawa"],
+        "categories": [
+          "building",
+          "life"
+        ],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1966-shinagawa-saikaihatsu-kenkyukai"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-kushi-tsushi-ge",
+            "locator": "八 現代編「進行する再開発」1063〜1066頁"
+          }
+        ],
+        "verifiedAt": "2026-12-14"
+      },
+      {
+        "id": "ev-1968-kogai-gakari-secchi",
+        "name": "区に公害係ができ、翌年には公害課になる",
+        "summary": "品川区には昭和40年になっても公害を担当する係すらなかった。昭和43年5月に建設部建築課に公害係が置かれ、翌44年4月に公害課になった。",
+        "description": "区史によれば、昭和43年5月には都が公害パトロール隊を設け、品川区総合庁舎に城南（港・品川・目黒・大田の4区）を受け持つ分駐所を置いた。昭和44年4月に公害係が建設部公害課になると、騒音規制法や公害防止条例の事務が大幅に区長へ委任され、工場を新設するときの届け出も都から区へ移った。昭和49年4月には環境開発部公害課となった。区民からの苦情・陳情は年々増え、昭和46年度は騒音に関するものが46％でもっとも多かった。",
+        "year": 1968,
+        "yearEnd": 1969,
+        "yearText": "昭和43年（1968年）5月・昭和44年（1969年）4月",
+        "era": "showa-post",
+        "areas": ["ward"],
+        "categories": [
+          "admin",
+          "life"
+        ],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1964-katsushima-soko-bakuhatsu"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-kushi-tsushi-ge",
+            "locator": "八 現代編「品川の公害」1010〜1014頁"
+          }
+        ],
+        "verifiedAt": "2026-12-14"
+      },
+      {
+        "id": "ev-1971-jidosha-kogai-chosa",
+        "name": "区が区内21地点で自動車公害の調査を行う",
+        "summary": "昭和46年度の夏・秋・冬の3回、区の公害課は区内21地点で自動車公害を調べた。一酸化炭素濃度・鉛濃度・騒音レベル・交通量の4項目を測った。",
+        "description": "区史によれば、区内全域を1キロメートル四方の碁盤の目に分け、各区画から1地点ずつ選んで行った。区は都心と京浜工業地帯を結ぶ中間にあり、高速1号線・産業道路・第一京浜国道・第二京浜国道・中原街道・高速2号線といった、都内でも交通量の多い幹線道路が南北に通る。そのため騒音・振動・排気ガスの交通公害が区の公害のなかで重い位置を占めていた。",
+        "year": 1971,
+        "yearEnd": null,
+        "yearText": "昭和46年度（1971年度）",
+        "era": "showa-post",
+        "areas": ["ward"],
+        "categories": [
+          "admin",
+          "life"
+        ],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1968-kogai-gakari-secchi"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-kushi-tsushi-ge",
+            "locator": "八 現代編「品川の公害」1010〜1014頁"
+          }
+        ],
+        "verifiedAt": "2026-12-14"
+      },
+      {
+        "id": "ev-1971-naiwan-gyogyo-koboshi",
+        "name": "『東京都内湾漁業興亡史』が発行される",
+        "summary": "昭和46年5月、内湾の漁場放棄を機に、内湾漁業の歴史を後世に残すために編集された『東京都内湾漁業興亡史』が刊行会から発行された。",
+        "description": "区史によれば、漁業権を手放した漁民は転業の問題をかかえ、補償金で木造の小アパートや貸家、貸間を建てる人が品川区内には少なくなかった。転業した人は自営が多く、遊船業につく人も目立ったが、埋立てと汚染で湾内にはほとんど漁場が残らず、客が減って遊船業も斜陽になった。区史は、品川をはじめ東京の内湾漁業は完全に姿を消し、古老の語り草としてしか残らなくなるだろうと記している。",
+        "year": 1971,
+        "yearEnd": null,
+        "yearText": "昭和46年（1971年）5月",
+        "era": "showa-post",
+        "areas": [
+          "shinagawa",
+          "oi"
+        ],
+        "categories": [
+          "life",
+          "culture"
+        ],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1962-gyogyoken-hoki"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-kushi-tsushi-ge",
+            "locator": "八 現代編「漁業権放棄後の問題」991〜993頁"
+          }
+        ],
+        "verifiedAt": "2026-12-14"
+      },
+      {
+        "id": "ev-1972-meguro-gawa-saikaihatsu-plan",
+        "name": "区が「目黒川再開発プラン」を発表し、高速道路の高架に対抗する",
+        "summary": "昭和47年11月、目黒川をきれいにして上流に桜並木の歩行者専用道、中流にショッピングセンター、下流に釣りや潮干狩りの場をつくる「目黒川再開発プラン」が新聞で報じられた。",
+        "description": "区史によれば、このプランは、将来、森ケ崎の下水処理場の処理水をポンプで目黒川に戻し、雨水を下水道に回さず川へ流して水を浄化する構想だった。都が計画していた首都高速道路の中央環状線は、区内では目黒川を高架で抜ける予定で、プランはこれを拒むための対抗策として作られた。区史は、広い範囲の都市計画の弊害を区の側から先に防ごうとしたものとして評価している。日本経済新聞が昭和47年11月30日に報じた。",
+        "year": 1972,
+        "yearEnd": null,
+        "yearText": "昭和47年（1972年）11月",
+        "era": "showa-post",
+        "areas": [
+          "shinagawa",
+          "osaki"
+        ],
+        "categories": [
+          "admin",
+          "water"
+        ],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1966-shinagawa-saikaihatsu-kenkyukai"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-kushi-tsushi-ge",
+            "locator": "八 現代編「進行する再開発」1063〜1066頁"
+          }
+        ],
+        "verifiedAt": "2026-12-14"
+      },
+      {
+        "id": "ev-1939-yashio-umetate-chakushu",
+        "name": "東京市が大井埠頭の埋立てに着手する（のちの八潮）",
+        "summary": "昭和14年、東京市が大井埠頭の埋立地の埋立てに着手した。この埋立地がのちの八潮の町になる。",
+        "description": "続資料編（一）の地名辞典によれば、「八潮」は大井埠頭の埋立地につけられた地名で、昭和14年に東京市が埋立てに着手し、昭和54年3月に品川区と大田区の境界が決まった。",
+        "year": 1939,
+        "yearEnd": null,
+        "yearText": "昭和14年（1939年）",
+        "era": "showa-pre",
+        "areas": ["yashio"],
+        "categories": [
+          "admin",
+          "placename"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1939-keihin-unga-kojichaku",
+          "ev-1979-yashio-kyokai-kettei"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-kushi-zokushiryo-1",
+            "locator": "大井地区の地名「勝島・八潮地区」〔八潮〕100頁"
+          }
+        ],
+        "verifiedAt": "2026-12-14"
+      },
+      {
+        "id": "ev-1943-katsushima-meimei",
+        "name": "海軍省が浜川の海辺を埋め立て、「勝島」と名づける",
+        "summary": "昭和18年、海軍省が浜川の海辺を埋め立てた土地が「勝島」と名づけられ、町名も「勝島町」となった。太平洋戦争のさなかで、戦争に勝つという意味がこめられた。",
+        "description": "続資料編（一）の地名辞典によれば、現在は勝島1丁目と2丁目に分かれ、運河の埋立て部分が3丁目になっている。",
+        "year": 1943,
+        "yearEnd": null,
+        "yearText": "昭和18年（1943年）",
+        "era": "showa-pre",
+        "areas": ["oi"],
+        "categories": [
+          "placename",
+          "war"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-kushi-zokushiryo-1",
+            "locator": "大井地区の地名「勝島・八潮地区」〔勝島〕100頁"
+          }
+        ],
+        "verifiedAt": "2026-12-14"
+      },
+      {
+        "id": "ev-1979-yashio-kyokai-kettei",
+        "name": "八潮の埋立地で、品川区と大田区の境界が決まる",
+        "summary": "昭和54年3月、大井埠頭の埋立地（八潮）の、品川区と大田区の境界が決まった。",
+        "description": "続資料編（一）の地名辞典による。埋立てに東京市が着手したのは昭和14年で、境界が決まるまでに40年がかかった。",
+        "year": 1979,
+        "yearEnd": null,
+        "yearText": "昭和54年（1979年）3月",
+        "era": "showa-post",
+        "areas": ["yashio"],
+        "categories": ["admin"],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1939-yashio-umetate-chakushu",
+          "ev-1980-yashio-jukyo-hyoji"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-kushi-zokushiryo-1",
+            "locator": "大井地区の地名「勝島・八潮地区」〔八潮〕100頁"
+          }
+        ],
+        "verifiedAt": "2026-12-14"
+      },
+      {
+        "id": "ev-1980-yashio-jukyo-hyoji",
+        "name": "「八潮」の住居表示が実施される",
+        "summary": "昭和55年2月1日、大井埠頭の埋立地に「八潮」の住居表示が実施された。町名は公募で、511件の応募のなかから「八潮」が選ばれた。",
+        "description": "続資料編（一）の地名辞典によれば、「八潮」は、古語で「多くの潮路」を意味する「八潮路」「八重潮路」から採られた。大井埠頭が多くの潮路の出発点として品川区の発展に役立つようにとの願いがこめられている。公募の時期は、この資料には書かれていない。",
+        "year": 1980,
+        "yearEnd": null,
+        "yearText": "昭和55年（1980年）2月1日",
+        "era": "showa-post",
+        "areas": ["yashio"],
+        "categories": [
+          "placename",
+          "admin"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1979-yashio-kyokai-kettei",
+          "ev-1982-higashi-yashio-kizoku"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-kushi-zokushiryo-1",
+            "locator": "大井地区の地名「勝島・八潮地区」〔八潮〕100頁"
+          }
+        ],
+        "verifiedAt": "2026-12-14"
+      },
+      {
+        "id": "ev-1982-higashi-yashio-kizoku",
+        "name": "13号埋立地の一部が品川区に帰属し、「東八潮」の町名がつく",
+        "summary": "品川埠頭の沖合にある13号埋立地の一部が昭和57年10月15日に品川区へ帰属し、翌58年1月1日から「東八潮」と名づけられた。住居表示は2月1日から実施された。",
+        "description": "続資料編（一）の地名辞典によれば、「東八潮」の名は、八潮地区の東側にあることからつけられた。",
+        "year": 1982,
+        "yearEnd": 1983,
+        "yearText": "昭和57年（1982年）10月15日〜昭和58年（1983年）2月1日",
+        "era": "showa-post",
+        "areas": ["yashio"],
+        "categories": [
+          "placename",
+          "admin"
+        ],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1980-yashio-jukyo-hyoji"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-kushi-zokushiryo-1",
+            "locator": "大井地区の地名「勝島・八潮地区」〔東八潮〕100頁"
+          }
+        ],
+        "verifiedAt": "2026-12-14"
       }
   ]
 };

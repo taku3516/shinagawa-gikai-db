@@ -850,15 +850,19 @@ window.SHINAGAWA_DB.rekishiNames = {
         "id": "nm-41ac8d6b",
         "name": "勝島町",
         "nameKind": "old-town",
-        "summary": "昭和39年から42年の住居表示の実施まで使われていた町名。現在の勝島1丁目・勝島2丁目にあたります。",
-        "origin": null,
-        "description": "住居表示の新旧対照表では、旧「勝島町」の住所が現在の勝島1丁目・勝島2丁目に対応しています（99件の住所）。由来はこの資料からは分かりません。",
+        "summary": "昭和18年に生まれた地名で、昭和39年から42年の住居表示の実施まで使われていた町名。現在の勝島1丁目・勝島2丁目にあたります。太平洋戦争のさなか、戦争に勝つという意味でつけられました。",
+        "origin": "続資料編（一）によれば、昭和18年（1943年）に海軍省が浜川の海辺を埋め立てた土地で、太平洋戦争の最中だったため、戦争に勝つという意味をこめて「勝島」と名づけられ、町名も「勝島町」となりました。",
+        "description": "住居表示の新旧対照表では、旧「勝島町」の住所が現在の勝島1丁目・勝島2丁目に対応しています（99件の住所）。続資料編（一）は、現在は勝島1丁目と2丁目に分かれ、運河の埋立て部分が3丁目になっていると記しています。",
         "areas": ["oi"],
         "categories": ["placename"],
         "certainty": "fact",
+        "relatedEvents": ["ev-1943-katsushima-meimei"],
         "relatedPlaces": ["pl-3d627de238"],
-        "sources": [{ "ref": "adeac-shinagawa", "locator": "住居表示新旧対照表（平成23年11月時点）旧町名「勝島町」" }],
-        "verifiedAt": "2026-11-22"
+        "sources": [
+          { "ref": "adeac-shinagawa", "locator": "住居表示新旧対照表（平成23年11月時点）旧町名「勝島町」" },
+          { "ref": "sgw-kushi-zokushiryo-1", "locator": "大井地区の地名「勝島・八潮地区」〔勝島〕100頁" }
+        ],
+        "verifiedAt": "2026-12-14"
       },
       {
         "id": "nm-3f3c8946",
@@ -1558,6 +1562,40 @@ window.SHINAGAWA_DB.rekishiNames = {
         }
       ],
       "verifiedAt": "2026-11-24"
+    },
+    {
+      "id": "nm-yashio",
+      "name": "八潮",
+      "kana": "やしお",
+      "nameKind": "current-town",
+      "summary": "大井埠頭の埋立地につけられた町名です。公募で511件の応募のなかから選ばれ、昭和55年2月1日に住居表示が実施されました。",
+      "origin": "続資料編（一）によれば、地名は公募され、511件の応募のなかから「八潮」が採用されました。古語で「多くの潮路」を意味する「八潮路」「八重潮路」といった、典雅な響きと壮大さを秘めた言葉に由来し、大井埠頭が多くの潮路の出発点として品川区の発展に役立つようにとの願いがこめられています。",
+      "description": "昭和14年（1939年）に東京市が埋立てに着手し、昭和54年（1979年）3月に品川区と大田区の境界が決まりました。昭和55年（1980年）2月1日に住居表示が実施されました。",
+      "areas": ["yashio"],
+      "categories": ["placename"],
+      "certainty": "fact",
+      "relatedEvents": ["ev-1939-yashio-umetate-chakushu", "ev-1979-yashio-kyokai-kettei", "ev-1980-yashio-jukyo-hyoji"],
+      "sources": [
+        { "ref": "sgw-kushi-zokushiryo-1", "locator": "大井地区の地名「勝島・八潮地区」〔八潮〕100頁" }
+      ],
+      "verifiedAt": "2026-12-14"
+    },
+    {
+      "id": "nm-higashi-yashio",
+      "name": "東八潮",
+      "kana": "ひがしやしお",
+      "nameKind": "current-town",
+      "summary": "品川埠頭の沖合の埋立地（13号埋立地）の町名です。八潮地区の東側にあることからつけられました。",
+      "origin": "続資料編（一）によれば、八潮地区の東側にあるところから「東八潮」と名づけられました。",
+      "description": "13号埋立地の一部が昭和57年（1982年）10月15日に品川区へ帰属し、翌昭和58年（1983年）1月1日から「東八潮」の町名がつきました。住居表示の実施は2月1日からです。",
+      "areas": ["yashio"],
+      "categories": ["placename"],
+      "certainty": "fact",
+      "relatedEvents": ["ev-1982-higashi-yashio-kizoku"],
+      "sources": [
+        { "ref": "sgw-kushi-zokushiryo-1", "locator": "大井地区の地名「勝島・八潮地区」〔東八潮〕100頁" }
+      ],
+      "verifiedAt": "2026-12-14"
     }
   ]
 };
