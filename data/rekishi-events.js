@@ -18385,28 +18385,6 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "verifiedAt": "2026-12-15"
       },
       {
-        "id": "ev-2003-shinkansen-shinagawa-eki",
-        "name": "東海道新幹線の品川駅が開業する",
-        "summary": "平成15年、東海道新幹線の品川駅が開業した。",
-        "description": "区内の八潮には新幹線の車両が集まる大井車両基地があり、広報は、大井中央陸橋から新型の新幹線が休む姿を見渡せると紹介している。",
-        "year": 2003,
-        "yearEnd": null,
-        "yearText": "平成15年（2003年）",
-        "era": "heisei-reiwa",
-        "areas": ["shinagawa"],
-        "categories": ["transport"],
-        "certainty": "fact",
-        "relatedEvents": ["ev-1964-tokaido-shinkansen-kaitsu"],
-        "relatedPeople": [],
-        "sources": [
-          {
-            "ref": "sgw-koho-20160901",
-            "locator": "広報しながわ（2016年9月1日号・区制70周年特集号）6頁"
-          }
-        ],
-        "verifiedAt": "2026-12-15"
-      },
-      {
         "id": "ev-2004-nemunoki-niwa",
         "name": "正田邸の跡地が区立公園「ねむの木の庭」として開園する",
         "summary": "平成16年、皇后陛下のご実家である正田邸の跡地が区立公園「ねむの木の庭」として整備され、開園した。",
