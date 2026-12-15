@@ -17795,7 +17795,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
           "industry",
           "life"
         ],
-        "certainty": "estimate",
+        "certainty": "tradition",
         "relatedEvents": ["ev-1883-nori-ishoku"],
         "relatedPeople": [],
         "sources": [
