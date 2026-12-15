@@ -2618,10 +2618,17 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "yearEnd": 1964,
         "yearText": "昭和38年（1963年）",
         "era": "showa-post",
-        "areas": ["ebara"],
-        "categories": ["transport"],
+        "areas": [
+          "ebara"
+        ],
+        "categories": [
+          "transport"
+        ],
         "certainty": "fact",
-        "relatedEvents": [],
+        "relatedEvents": [
+          "ev-1951-hatanodai-eki",
+          "ev-1954-tetsudo-tairitsu-kosa"
+        ],
         "relatedPeople": [],
         "sources": [
           {
@@ -6264,7 +6271,9 @@ window.SHINAGAWA_DB.rekishiEvents = {
           "ebara",
           "osaki"
         ],
-        "categories": ["transport"],
+        "categories": [
+          "transport"
+        ],
         "certainty": "fact",
         "variants": [
           {
@@ -6273,7 +6282,11 @@ window.SHINAGAWA_DB.rekishiEvents = {
             "locator": "七 昭和編「大震災後の近郊町村の急変貌」449〜450頁"
           }
         ],
-        "relatedEvents": ["ev-1923-shinsai"],
+        "relatedEvents": [
+          "ev-1923-shinsai",
+          "ev-2000-mekama-chikatetsu-chokutsu",
+          "ev-2006-meguro-sen-rittai"
+        ],
         "relatedPeople": [],
         "sources": [
           {
@@ -8684,7 +8697,19 @@ window.SHINAGAWA_DB.rekishiEvents = {
           "building"
         ],
         "certainty": "fact",
-        "relatedEvents": ["ev-1963-hatanodai-koka"],
+        "variants": [
+          {
+            "claim": "京浜急行電鉄の年代記は、鈴ヶ森〜平和島間の高架化を昭和45年（1970年）とし、上り線は1月20日、上下線は12月1日に開通したとする。区史の「昭和47〜48年、立会川〜大森町間」とは、年も区間の示し方も合わない。",
+            "ref": "keikyu-rekishikan",
+            "locator": "年代記「発展期」1970年の項"
+          }
+        ],
+        "relatedEvents": [
+          "ev-1963-hatanodai-koka",
+          "ev-1970-keikyu-suzugamori-koka",
+          "ev-1976-shinbamba-eki",
+          "ev-2006-meguro-sen-rittai"
+        ],
         "relatedPeople": [],
         "sources": [
           {
@@ -8692,7 +8717,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
             "locator": "八 現代編「進展する鉄道の高架工事」977〜978頁"
           }
         ],
-        "verifiedAt": "2026-11-24"
+        "verifiedAt": "2026-12-15"
       },
       {
         "id": "ev-1962-gyogyo-hosho-kyotei",
@@ -10785,11 +10810,20 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "year": 2018,
         "yearText": "平成30年（2018年）2月5日〜3月12日",
         "era": "heisei-reiwa",
-        "areas": ["osaki"],
-        "categories": ["site"],
+        "areas": [
+          "osaki"
+        ],
+        "categories": [
+          "site"
+        ],
         "certainty": "fact",
+        "relatedEvents": [
+          "ev-1668-ikeda-osaki-yashiki"
+        ],
         "relatedPeople": [],
-        "relatedPlaces": ["pl-b9d5afe16d"],
+        "relatedPlaces": [
+          "pl-b9d5afe16d"
+        ],
         "sources": [
           {
             "ref": "nabunken-sitereports",
@@ -14742,7 +14776,9 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "yearEnd": null,
         "yearText": "昭和9年（1934年）",
         "era": "showa-pre",
-        "areas": ["ebara"],
+        "areas": [
+          "ebara"
+        ],
         "categories": [
           "transport",
           "industry"
@@ -14750,7 +14786,8 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "certainty": "fact",
         "relatedEvents": [
           "ev-1921-ikegami-line-opens",
-          "ev-1923-meguro-kamata-line"
+          "ev-1923-meguro-kamata-line",
+          "ev-1951-hatanodai-eki"
         ],
         "relatedPeople": [],
         "sources": [
@@ -15231,10 +15268,17 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "year": 1987,
         "yearText": "昭和62年（1987年）",
         "era": "showa-post",
-        "areas": ["osaki"],
-        "categories": ["building"],
+        "areas": [
+          "osaki"
+        ],
+        "categories": [
+          "building"
+        ],
         "certainty": "fact",
-        "relatedEvents": [],
+        "relatedEvents": [
+          "ev-1982-osaki-fukutoshin",
+          "ev-1999-gate-city-osaki"
+        ],
         "relatedPeople": [],
         "sources": [
           {
@@ -18637,9 +18681,15 @@ window.SHINAGAWA_DB.rekishiEvents = {
           "shinagawa",
           "osaki"
         ],
-        "categories": ["transport"],
+        "categories": [
+          "transport"
+        ],
         "certainty": "fact",
-        "relatedEvents": ["ev-1884-shinagawa-sen"],
+        "relatedEvents": [
+          "ev-1884-shinagawa-sen",
+          "ev-meiji-kume-meguro-sanso",
+          "ev-2017-meguro-ekimae-saikaihatsu"
+        ],
         "relatedPeople": [],
         "sources": [
           {
@@ -18893,10 +18943,18 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "yearEnd": null,
         "yearText": "昭和57年（1982年）",
         "era": "showa-post",
-        "areas": ["osaki"],
-        "categories": ["admin"],
+        "areas": [
+          "osaki"
+        ],
+        "categories": [
+          "admin"
+        ],
         "certainty": "fact",
-        "relatedEvents": ["ev-2002-osaki-toshi-saisei"],
+        "relatedEvents": [
+          "ev-2002-osaki-toshi-saisei",
+          "ev-1987-osaki-new-city",
+          "ev-1999-gate-city-osaki"
+        ],
         "relatedPeople": [],
         "sources": [
           {
@@ -18962,10 +19020,20 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "yearEnd": null,
         "yearText": "平成14年（2002年）",
         "era": "heisei-reiwa",
-        "areas": ["osaki"],
-        "categories": ["admin"],
+        "areas": [
+          "osaki"
+        ],
+        "categories": [
+          "admin"
+        ],
         "certainty": "fact",
-        "relatedEvents": ["ev-1982-osaki-fukutoshin"],
+        "relatedEvents": [
+          "ev-1982-osaki-fukutoshin",
+          "ev-2007-art-village-osaki",
+          "ev-2009-osaki-west-city-towers",
+          "ev-2015-park-city-osaki",
+          "ev-2018-nishishinagawa-saikaihatsu"
+        ],
         "relatedPeople": [],
         "sources": [
           {
@@ -22120,13 +22188,19 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "yearEnd": null,
         "yearText": "平成19年（2007年）",
         "era": "heisei-reiwa",
-        "areas": ["osaki"],
+        "areas": [
+          "osaki"
+        ],
         "categories": [
           "building",
           "life"
         ],
         "certainty": "fact",
-        "relatedEvents": ["ev-1913-meidensha-osaki"],
+        "relatedEvents": [
+          "ev-1913-meidensha-osaki",
+          "ev-2007-art-village-osaki",
+          "ev-2009-osaki-west-city-towers"
+        ],
         "relatedPeople": [],
         "sources": [
           {
@@ -22167,6 +22241,770 @@ window.SHINAGAWA_DB.rekishiEvents = {
           {
             "ref": "nikon-rekishi",
             "locator": "「歴史」1918年の項"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1668-ikeda-osaki-yashiki",
+        "name": "岡山藩の池田家が、大崎村の高台に下屋敷を構える",
+        "summary": "寛文8年、岡山藩主の池田家が、いまの東五反田の高台に下屋敷を建てた。大崎村にあったことから「大崎屋敷」とも呼ばれた。",
+        "description": "広い敷地には、カモを捕る鴨場もあった。高台はのちに「池田山」と呼ばれるようになる。昭和の初めまで池田家ゆかりの人が住み、その後、分譲されて住宅地になった。",
+        "year": 1668,
+        "yearEnd": null,
+        "yearText": "寛文8年（1668年）",
+        "era": "kinsei",
+        "areas": ["osaki"],
+        "categories": ["life"],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1984-ikedayama-koen",
+          "ev-2018-ikeyama-chosa"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "okayama-ikedayama",
+            "locator": "「池田山公園 岡山藩下屋敷」"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1984-ikedayama-koen",
+        "name": "池田家の屋敷の跡に、池田山公園が開園する",
+        "summary": "昭和59年、品川区が旧池田邸の一部、約7千平方メートルを買い取って整備し、池のまわりをめぐる庭園として開園させた。",
+        "description": "岡山県の東京事務所が、整備に携わった区の担当者の話として、土地は当時の持ち主の青果市場から買い、庭園はだいぶ荒れていたと伝えている。",
+        "year": 1984,
+        "yearEnd": null,
+        "yearText": "昭和59年（1984年）",
+        "era": "showa-post",
+        "areas": [
+          "osaki"
+        ],
+        "categories": [
+          "life"
+        ],
+        "certainty": "fact",
+        "variants": [
+          {
+            "claim": "しながわ観光協会は、区立の公園としての開園を昭和60年（1985年）とする。区の公式サイトの公園の紹介には開園の年が無く、どちらが正しいかは確かめられていない。",
+            "ref": "sgw-kanko-ikedayama",
+            "locator": "「池田山公園」"
+          }
+        ],
+        "relatedEvents": [
+          "ev-1668-ikeda-osaki-yashiki"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "okayama-ikedayama",
+            "locator": "「池田山公園 岡山藩下屋敷」"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1900-meguro-shiken-byoho",
+        "name": "目黒村と平塚村にまたがる土地に、山林局の目黒試験苗圃がつくられる",
+        "summary": "明治33年、荏原郡目黒村下目黒と平塚村戸越にまたがる4万5千坪あまりの土地に、山林局の目黒試験苗圃が発足した。のちの林業試験場、いまの都立林試の森公園にあたる。",
+        "description": "滝野川村西ケ原の樹木試験所で育てていた樹木が、ここへ移し植えられた。明治38年に林業試験所、明治43年に林業試験場と名を改めた。開設のころ、まわりは麦畑やススキの原、竹林だったという。",
+        "year": 1900,
+        "yearEnd": null,
+        "yearText": "明治33年（1900年）",
+        "era": "meiji",
+        "areas": [
+          "ebara"
+        ],
+        "categories": [
+          "culture"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1978-ringyo-shikenjo-iten",
+          "ev-1989-rinshi-no-mori"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "meguro-ringyo-shikenjo",
+            "locator": "「歴史を訪ねて 林業試験場」"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1978-ringyo-shikenjo-iten",
+        "name": "林業試験場が、78年間あった目黒・小山台から筑波へ移る",
+        "summary": "昭和53年、目黒区と品川区にまたがっていた農林水産省の林業試験場が、筑波研究学園都市へ移転した。明治33年の試験苗圃の発足から78年だった。",
+        "description": "移転は昭和36年に決まっていた。昭和55年5月、国有財産中央審議会が、跡地を避難場所を兼ねた公園として使うよう答申した。昭和49年の調査では、場内に400種あまりの草木が茂り、77種の鳥が見られた。",
+        "year": 1978,
+        "yearEnd": null,
+        "yearText": "昭和53年（1978年）",
+        "era": "showa-post",
+        "areas": [
+          "ebara"
+        ],
+        "categories": [
+          "culture",
+          "lost"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1900-meguro-shiken-byoho",
+          "ev-1989-rinshi-no-mori"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "meguro-ringyo-shikenjo",
+            "locator": "「歴史を訪ねて 林業試験場」"
+          },
+          {
+            "ref": "tokyo-rinshinomori-seibi-2020",
+            "locator": "「1. 所在地」「3. 開園」「5. (2) 計画区域拡張までの経緯」1頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1989-rinshi-no-mori",
+        "name": "林業試験場の跡地に、都立林試の森公園が開園する",
+        "summary": "平成元年6月1日、小山台二丁目と目黒区下目黒五丁目にまたがる林業試験場の跡地に、都立林試の森公園が開園した。",
+        "description": "品川区と目黒区による一部の暫定開放を経て開園した。試験場のころに植えられた樹木と地形を生かしている。公園の南側にあった財務省の小山台住宅が廃止され、平成31年3月に公園の区域を広げる都市計画の変更が行われた。",
+        "year": 1989,
+        "yearEnd": null,
+        "yearText": "平成元年（1989年）6月1日",
+        "era": "heisei-reiwa",
+        "areas": [
+          "ebara"
+        ],
+        "categories": [
+          "life"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1978-ringyo-shikenjo-iten",
+          "ev-1900-meguro-shiken-byoho"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "tokyo-rinshinomori-seibi-2020",
+            "locator": "「1. 所在地」「3. 開園」「5. (2) 計画区域拡張までの経緯」1頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-meiji-kume-meguro-sanso",
+        "name": "久米邦武が『米欧回覧実記』の下賜金で、目黒駅前の一帯の土地を買う",
+        "summary": "明治10年代、歴史家の久米邦武が、『米欧回覧実記』を編修した功で受けた500円をもとに、いまの目黒駅前の一帯の土地を買った。",
+        "description": "富士山がよく見えることを好み、京橋の本邸とは別の山荘として使った。明治30年代に本拠を目黒へ移し、大正6年には長男で洋画家の桂一郎の一家も同居した。久米家は、昭和43年に目黒通りの拡張で移るまで、ここに住んだ。",
+        "year": null,
+        "yearEnd": null,
+        "yearText": "明治10年代（買った年は出典に無い）",
+        "era": "meiji",
+        "areas": ["osaki"],
+        "categories": [
+          "life",
+          "culture"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1982-kume-bijutsukan",
+          "ev-1885-shinagawa-akabane-meguro-eki"
+        ],
+        "relatedPeople": ["pe-kume-kunitake"],
+        "sources": [
+          {
+            "ref": "kume-museum-yurai",
+            "locator": "「美術館の概要」「美術館の由来」"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1982-kume-bijutsukan",
+        "name": "目黒駅前の久米邸の跡に、久米美術館が開館する",
+        "summary": "昭和57年、歴史家の久米邦武と、その長男で洋画家の桂一郎を記念して、目黒駅の西口前に久米美術館が開館した。",
+        "description": "前の年に旧久米邸の跡の一角に建った久米ビルの8階にある。桂一郎の長女の晴が設けた。",
+        "year": 1982,
+        "yearEnd": null,
+        "yearText": "昭和57年（1982年）",
+        "era": "showa-post",
+        "areas": ["osaki"],
+        "categories": ["culture"],
+        "certainty": "fact",
+        "relatedEvents": ["ev-meiji-kume-meguro-sanso"],
+        "relatedPeople": ["pe-kume-kunitake"],
+        "sources": [
+          {
+            "ref": "kume-museum-yurai",
+            "locator": "「美術館の概要」「美術館の由来」"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1938-hara-tei",
+        "name": "実業家の原邦造の邸宅が、渡辺仁の設計で建つ",
+        "summary": "昭和13年、実業家の原邦造の邸宅が品川に建った。設計は、いまの東京国立博物館の本館や、銀座の旧服部時計店（和光）を手がけた渡辺仁。",
+        "description": "中庭を囲むように弧を描く、白い壁の洋館だった。戦後は占領軍に接収されて将校の宿舎になり、昭和26年ごろに返された。昭和54年に原美術館として開かれた。",
+        "year": 1938,
+        "yearEnd": null,
+        "yearText": "昭和13年（1938年）",
+        "era": "showa-pre",
+        "areas": ["shinagawa"],
+        "categories": [
+          "building",
+          "lost"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1979-hara-bijutsukan",
+          "ev-2021-hara-bijutsukan-heikan"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "hara-museum-about",
+            "locator": "「美術館について」「建築について」"
+          },
+          {
+            "ref": "bijutsutecho-hara-2020",
+            "locator": "原邸と開館の経緯"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1979-hara-bijutsukan",
+        "name": "旧原邸を生かして、現代美術の原美術館が開館する",
+        "summary": "昭和54年12月、空き家になっていた旧原邸を生かして、原美術館が開館した。当時の日本では数少ない、現代美術を専門とする美術館だった。",
+        "description": "原邦造の孫の原俊夫が、昭和52年に設立した財団が運営した。居間や食堂、寝室は展示室に変わり、浴室などには作家に依頼した常設の作品が置かれた。平成15年には、近代建築の記録と保存を進める国際組織DOCOMOMOにも認められた。",
+        "year": 1979,
+        "yearEnd": null,
+        "yearText": "昭和54年（1979年）12月",
+        "era": "showa-post",
+        "areas": ["shinagawa"],
+        "categories": ["culture"],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1938-hara-tei",
+          "ev-2021-hara-bijutsukan-heikan"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "hara-museum-about",
+            "locator": "「美術館について」「建築について」"
+          },
+          {
+            "ref": "bijutsutecho-hara-2020",
+            "locator": "原邸と開館の経緯"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-2021-hara-bijutsukan-heikan",
+        "name": "原美術館が、品川での活動を終える",
+        "summary": "令和3年1月、原美術館が品川での活動を終えた。昭和54年の開館から40年あまりだった。",
+        "description": "同じ財団が群馬県渋川市に持つ別館と統合し、同年4月からそちらが「原美術館ARC」となった。建物は、5月から9月までの予定で解体工事が行われることになった。",
+        "year": 2021,
+        "yearEnd": null,
+        "yearText": "令和3年（2021年）1月",
+        "era": "heisei-reiwa",
+        "areas": ["shinagawa"],
+        "categories": [
+          "culture",
+          "lost"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1979-hara-bijutsukan",
+          "ev-1938-hara-tei"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "hara-museum-about",
+            "locator": "「美術館について」「建築について」"
+          },
+          {
+            "ref": "bijutsutecho-hara-2021",
+            "locator": "解体工事の予定"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1944-isuzu-minamioi",
+        "name": "ヂーゼル自動車工業（いまのいすゞ自動車）が、本社を東品川から南大井へ移す",
+        "summary": "昭和19年3月、ヂーゼル自動車工業が、本社をいまの東品川から南大井へ移した。のちのいすゞ自動車にあたる。",
+        "description": "会社は昭和12年に東京自動車工業として創立され、昭和16年に名を改めていた。本社は令和4年5月に横浜へ移った。",
+        "year": 1944,
+        "yearEnd": null,
+        "yearText": "昭和19年（1944年）3月",
+        "era": "showa-pre",
+        "areas": [
+          "oi",
+          "shinagawa"
+        ],
+        "categories": ["industry"],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "isuzu-enkaku",
+            "locator": "「歴史・沿革」1941年・1944年・2022年"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1951-toyo-genzosho-gotanda",
+        "name": "映画フィルムの現像を手がける東洋現像所が、五反田の工場で操業を始める",
+        "summary": "昭和26年、映画フィルムの現像と上映用プリントを手がける東洋現像所（のちのIMAGICA）が、五反田の工場で操業を始めた。",
+        "description": "会社は昭和10年に京都の太秦で極東現像所として生まれ、昭和17年に東洋現像所と改めた。昭和61年にIMAGICAとなり、平成元年には五反田に映像センターを開いた。五反田の拠点は、令和4年に公表された記事によれば、機能を竹芝へ移して閉じられた。",
+        "year": 1951,
+        "yearEnd": null,
+        "yearText": "昭和26年（1951年）",
+        "era": "showa-post",
+        "areas": ["osaki"],
+        "categories": [
+          "industry",
+          "culture"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "imagica-rekishi",
+            "locator": "「IMAGICA GROUPの歴史」1935年・1951年・1986年・1989年"
+          },
+          {
+            "ref": "rockonpro-imagica-2022",
+            "locator": "「五反田から竹芝の新拠点へ」"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1982-yuport",
+        "name": "五反田に「ゆうぽうと」が開業する",
+        "summary": "昭和57年4月1日、西五反田に東京簡易保険会館、愛称「ゆうぽうと」が開業した。郵政省の簡易生命保険の資金をもとにした施設だった。",
+        "description": "廃止されたあとの跡地には、地上20階の五反田JPビルディングが建ち、令和6年4月26日に開業した。3階と4階のホールとギャラリーは品川区が運営する。",
+        "year": 1982,
+        "yearEnd": null,
+        "yearText": "昭和57年（1982年）4月1日",
+        "era": "showa-post",
+        "areas": ["osaki"],
+        "categories": [
+          "culture",
+          "lost"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "impress-gotanda-jp-2024",
+            "locator": "ゆうぽうとの説明と、施設の紹介"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1951-hatanodai-eki",
+        "name": "大井町線の東洗足駅と池上線の旗ヶ岡駅がまとめられ、旗の台駅になる",
+        "summary": "昭和26年、大井町線の東洗足駅が移転して旗の台駅と改め、2か月後に池上線の駅も移ってきて、ひとつの乗換駅になった。",
+        "description": "2つの線はもともと競い合う別の会社の路線で、駅も離れていた。両方が東急の路線になったあと、旗ヶ岡駅は空襲で駅舎が全焼していた。",
+        "year": 1951,
+        "yearEnd": null,
+        "yearText": "昭和26年（1951年）",
+        "era": "showa-post",
+        "areas": ["ebara"],
+        "categories": ["transport"],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1934-megama-ikegami-gappei",
+          "ev-1963-hatanodai-koka"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "norimono-togo-eki",
+            "locator": "2頁目「旗の台」"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1970-keikyu-suzugamori-koka",
+        "name": "京浜急行の鈴ヶ森〜平和島間が高架になる",
+        "summary": "昭和45年12月1日、京浜急行の鈴ヶ森から大田区の平和島までの間が、上下線とも高架になった。上り線は同じ年の1月20日に先に開通していた。",
+        "description": "区内の京浜急行の高架化は、昭和51年に北品川〜青物横丁間、平成2年に新馬場〜大森海岸間が完成した。",
+        "year": 1970,
+        "yearEnd": null,
+        "yearText": "昭和45年（1970年）12月1日",
+        "era": "showa-post",
+        "areas": ["oi"],
+        "categories": ["transport"],
+        "certainty": "fact",
+        "variants": [
+          {
+            "claim": "区史は、立会川〜大森町間が昭和47年から48年にかけて高架になり、踏切8か所が除かれたとする。京急の年代記とは、年も区間の示し方も合わない。",
+            "ref": "sgw-kushi-tsushi-ge",
+            "locator": "八 現代編「進展する鉄道の高架工事」977〜978頁"
+          }
+        ],
+        "relatedEvents": [
+          "ev-1954-tetsudo-tairitsu-kosa",
+          "ev-1976-shinbamba-eki",
+          "ev-1990-keikyu-shinbamba-omorikaigan"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "keikyu-rekishikan",
+            "locator": "年代記「発展期」1970年の項"
+          },
+          {
+            "ref": "keikyu-rekishikan",
+            "locator": "年代記「発展期」1976年の項"
+          },
+          {
+            "ref": "keikyu-rekishikan",
+            "locator": "年代記「飛躍期」1990年の項"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1976-shinbamba-eki",
+        "name": "北馬場駅と南馬場駅がひとつになり、新馬場駅が開業する",
+        "summary": "昭和51年10月15日、京浜急行の北品川〜青物横丁間の高架化が完成した。これにあわせて北馬場駅と南馬場駅がまとめられ、新馬場駅が開業した。",
+        "description": "目黒川をはさんで北と南にあった駅を合わせたため、約200メートルの長いホームが川をまたいでいる。下り線は前の年に先に高架になり、それからの約1年は「北馬場・南馬場」と案内されていた。",
+        "year": 1976,
+        "yearEnd": null,
+        "yearText": "昭和51年（1976年）10月15日",
+        "era": "showa-post",
+        "areas": ["shinagawa"],
+        "categories": ["transport"],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1970-keikyu-suzugamori-koka",
+          "ev-1990-keikyu-shinbamba-omorikaigan",
+          "ev-1954-tetsudo-tairitsu-kosa"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "keikyu-rekishikan",
+            "locator": "年代記「発展期」1976年の項"
+          },
+          {
+            "ref": "norimono-togo-eki",
+            "locator": "2頁目「新馬場」"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1990-keikyu-shinbamba-omorikaigan",
+        "name": "京浜急行の新馬場〜大森海岸間の立体交差化が完成し、踏切13か所がなくなる",
+        "summary": "平成2年12月2日、京浜急行の新馬場〜大森海岸間で下り線の立体交差化が完成した。前の年の6月25日に完成した上り線とあわせて、13か所の踏切がなくなった。",
+        "description": "なくなったのは、新馬場第1踏切道から立会川第3踏切道までの踏切だった。",
+        "year": 1990,
+        "yearEnd": null,
+        "yearText": "平成2年（1990年）12月2日",
+        "era": "heisei-reiwa",
+        "areas": [
+          "shinagawa",
+          "oi"
+        ],
+        "categories": ["transport"],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1976-shinbamba-eki",
+          "ev-1970-keikyu-suzugamori-koka"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "keikyu-rekishikan",
+            "locator": "年代記「飛躍期」1990年の項"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-2000-mekama-chikatetsu-chokutsu",
+        "name": "目蒲線が、地下鉄南北線・都営三田線との直通運転を始める",
+        "summary": "平成12年9月、東急目蒲線と、地下鉄の南北線・都営三田線が直通運転を始めた。横浜の方面から都心へ抜ける路線になった。",
+        "description": "直通のため、目黒駅は地下に移っている。路線は名を目黒線に変え、目黒〜武蔵小杉間の運行になった（名を変えた日は、ここで使った出典には無い）。平成13年3月からは埼玉高速鉄道とも直通し、平成18年9月には急行の運転が始まった。",
+        "year": 2000,
+        "yearEnd": null,
+        "yearText": "平成12年（2000年）9月",
+        "era": "heisei-reiwa",
+        "areas": [
+          "osaki",
+          "ebara"
+        ],
+        "categories": ["transport"],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1923-meguro-kamata-line",
+          "ev-2006-meguro-sen-rittai"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "tokyo-mekama-rittai-2010",
+            "locator": "「事業目的」「事業概要」"
+          },
+          {
+            "ref": "sgw-meguro-sen-rittai",
+            "locator": "冒頭の説明"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-2006-meguro-sen-rittai",
+        "name": "目黒線の目黒〜洗足駅付近の立体化が完成し、踏切18か所がなくなる",
+        "summary": "平成18年7月2日、東急目黒線の地下化の切り替えが終わった。目黒駅付近から洗足駅付近までの約2.8キロメートルで、目黒区の分も含めて18か所あった踏切が、すべてなくなった。",
+        "description": "平成7年10月に着手した東京都の事業で、平成15年1月には不動前の高架区間が完成していた。線路の跡は緑道などに使われ、武蔵小山駅には駅前広場がつくられた。総事業費は約873億円で、平成21年3月に事業を終えた。",
+        "year": 2006,
+        "yearEnd": null,
+        "yearText": "平成18年（2006年）7月2日",
+        "era": "heisei-reiwa",
+        "areas": [
+          "osaki",
+          "ebara"
+        ],
+        "categories": [
+          "transport"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-2000-mekama-chikatetsu-chokutsu",
+          "ev-1923-meguro-kamata-line",
+          "ev-1954-tetsudo-tairitsu-kosa",
+          "ev-2019-musashikoyama-palm-ekimae"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "tokyo-mekama-rittai-2010",
+            "locator": "「事業目的」「事業概要」"
+          },
+          {
+            "ref": "sgw-meguro-sen-rittai",
+            "locator": "「事業の経緯」「立体交差により解消される踏切等」"
+          },
+          {
+            "ref": "sgw-kensetsu-iinkai-20201130",
+            "locator": "「連続立体交差事業と駅周辺のまちづくりについて」(2/2)"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1999-gate-city-osaki",
+        "name": "大崎駅の東口に、ゲートシティ大崎が開業する",
+        "summary": "平成11年2月10日、大崎駅東口第2地区の再開発で建てられたゲートシティ大崎が開業した。昭和59年に準備組合ができてから15年の事業だった。",
+        "description": "オフィスや商業施設、住宅のほか、清掃事務所、工場、変電所、ホール、公園なども組み込まれた。延床面積は約29万平方メートル。昭和62年に完成した大崎ニューシティに続く、東口の再開発だった。",
+        "year": 1999,
+        "yearEnd": null,
+        "yearText": "平成11年（1999年）2月10日",
+        "era": "heisei-reiwa",
+        "areas": ["osaki"],
+        "categories": ["life"],
+        "certainty": "fact",
+        "variants": [
+          {
+            "claim": "大崎駅東口第4地区のまちづくりガイドラインは、写真の説明で、ゲートシティ大崎を平成10年とする。建物の竣工は平成11年1月なので、年度で記したものと思われる。",
+            "ref": "sgw-osaki-higashi4-guideline",
+            "locator": "空中写真（昭和63年・平成26年撮影）の説明文"
+          }
+        ],
+        "relatedEvents": [
+          "ev-1987-osaki-new-city",
+          "ev-1982-osaki-fukutoshin",
+          "ev-2007-art-village-osaki"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "gatecity-osaki-gaiyo",
+            "locator": "「開発概要」「都市デザイン」「建物概要」"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-2007-art-village-osaki",
+        "name": "大崎駅東口第3地区の再開発で、アートヴィレッジ大崎が完成する",
+        "summary": "平成19年1月、大崎一丁目の約2.5ヘクタールで、オフィスと店舗、住宅からなるアートヴィレッジ大崎が完成した。",
+        "description": "大崎駅東口第3地区の再開発組合が、平成16年8月に着工した。大崎駅の周辺は平成14年に都市再生緊急整備地域に指定されていて、同じ年の8月には西口でThinkPark Towerも完成した。",
+        "year": 2007,
+        "yearEnd": null,
+        "yearText": "平成19年（2007年）1月",
+        "era": "heisei-reiwa",
+        "areas": ["osaki"],
+        "categories": ["life"],
+        "certainty": "fact",
+        "variants": [
+          {
+            "claim": "大崎駅東口第4地区のまちづくりガイドラインは、写真の説明で、アートヴィレッジ大崎を平成18年とする。平成19年1月の竣工を、年度で記したものと思われる。",
+            "ref": "sgw-osaki-higashi4-guideline",
+            "locator": "空中写真（昭和63年・平成26年撮影）の説明文"
+          }
+        ],
+        "relatedEvents": [
+          "ev-1999-gate-city-osaki",
+          "ev-2002-osaki-toshi-saisei",
+          "ev-2007-thinkpark-tower"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "naikakufu-osaki-profile",
+            "locator": "「2.主要プロジェクト」大崎駅東口第3地区・大崎駅西口E東地区"
+          },
+          {
+            "ref": "naikakufu-osaki-profile",
+            "locator": "「地域指定・地域整備方針の変遷」"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-2009-osaki-west-city-towers",
+        "name": "大崎駅の西口で、大崎ウエストシティタワーズが完成する",
+        "summary": "平成21年9月、大崎二丁目の約1.8ヘクタールの再開発で、共同住宅とオフィス、店舗、保育所などからなる大崎ウエストシティタワーズが完成した。",
+        "description": "西口の中地区の再開発組合が、平成18年12月に着工した。西口では続いて、平成23年3月にソニーのNBF大崎ビル、平成26年1月に南地区の大崎ウィズシティが完成した。",
+        "year": 2009,
+        "yearEnd": null,
+        "yearText": "平成21年（2009年）9月",
+        "era": "heisei-reiwa",
+        "areas": [
+          "osaki"
+        ],
+        "categories": [
+          "life"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-2007-thinkpark-tower",
+          "ev-2002-osaki-toshi-saisei",
+          "ev-2015-park-city-osaki"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "naikakufu-osaki-profile",
+            "locator": "「2.主要プロジェクト」大崎駅西口中地区・大崎駅西口C地区・大崎駅西口南地区"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-2015-park-city-osaki",
+        "name": "北品川五丁目の約3.6ヘクタールの再開発で、パークシティ大崎が完成する",
+        "summary": "平成27年9月、北品川五丁目第1地区の再開発の建物が竣工した。約3.6ヘクタールに、住宅、オフィス、店舗、公益施設などが建った。",
+        "description": "都市計画は平成19年8月に決まり、平成24年4月に着工した。近くの東五反田二丁目でも、平成22年6月に東京サザンガーデンが、平成23年12月に東洋製罐の大崎フォレストビルディングが完成している。",
+        "year": 2015,
+        "yearEnd": null,
+        "yearText": "平成27年（2015年）9月",
+        "era": "heisei-reiwa",
+        "areas": [
+          "shinagawa",
+          "osaki"
+        ],
+        "categories": ["life"],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-2002-osaki-toshi-saisei",
+          "ev-2009-osaki-west-city-towers"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "naikakufu-osaki-profile",
+            "locator": "「2.主要プロジェクト」北品川五丁目第1地区・東五反田二丁目第2地区・東五反田（B地区）"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-2017-meguro-ekimae-saikaihatsu",
+        "name": "目黒駅の東側で、都有地を核にした再開発の建物が完成する",
+        "summary": "平成29年11月、上大崎二丁目と三丁目の約2.3ヘクタールで進められた、目黒駅前地区の再開発の建物が完成した。",
+        "description": "地区の大半は、使われていない都有地だった。都市計画は平成22年12月に決まり、平成26年8月に着工した。住宅約940戸のほか、商業と業務の施設が入る。",
+        "year": 2017,
+        "yearEnd": null,
+        "yearText": "平成29年（2017年）11月",
+        "era": "heisei-reiwa",
+        "areas": ["osaki"],
+        "categories": ["life"],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1885-shinagawa-akabane-meguro-eki"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "tokyo-meguro-ekimae-saikaihatsu",
+            "locator": "「概要」「計画内容」「主な経過及び予定」"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-2018-nishishinagawa-saikaihatsu",
+        "name": "西品川一丁目の約3.9ヘクタールの再開発で、建物の工事が終わる",
+        "summary": "平成30年7月10日、西品川一丁目地区の再開発で、住宅などの街区の工事完了が公告された。オフィスなどの街区は同じ年の1月29日に公告されていて、これで2つの街区の工事が終わった。",
+        "description": "大きな低利用の土地の転換に、まわりの木造の密集市街地の整備をあわせた事業で、地域の防災活動にも使うオープンスペースや、都市計画道路の拡幅が盛り込まれた。平成21年12月に準備組合ができ、平成27年7月に着工した。",
+        "year": 2018,
+        "yearEnd": null,
+        "yearText": "平成30年（2018年）7月10日",
+        "era": "heisei-reiwa",
+        "areas": ["osaki"],
+        "categories": ["life"],
+        "certainty": "fact",
+        "relatedEvents": ["ev-2002-osaki-toshi-saisei"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "tokyo-nishishinagawa-1",
+            "locator": "「1 計画の概要」「4 事業計画の概要」「5 経緯」"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-2019-musashikoyama-palm-ekimae",
+        "name": "武蔵小山の駅前で、木造の密集地の再開発の建物が完成する",
+        "summary": "令和元年12月、小山三丁目の武蔵小山パルム駅前地区で、再開発の建物が完成した。約0.9ヘクタールに、住宅624戸と店舗などが入る。",
+        "description": "老朽化した木造の建物が密集し、防災の面で課題のある一帯だった。都市計画は平成25年3月に決まり、平成28年3月に着工した。駅のまわりの交通の便がよくなり、基盤の整備も進んだことが、事業の背景に挙げられている。",
+        "year": 2019,
+        "yearEnd": null,
+        "yearText": "令和元年（2019年）12月",
+        "era": "heisei-reiwa",
+        "areas": ["ebara"],
+        "categories": ["life"],
+        "certainty": "fact",
+        "relatedEvents": ["ev-2006-meguro-sen-rittai"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "tokyo-musashikoyama-palm",
+            "locator": "「概要」「計画内容」「主な経過及び予定」"
           }
         ],
         "verifiedAt": "2026-12-15"
