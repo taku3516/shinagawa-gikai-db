@@ -15803,6 +15803,915 @@ window.SHINAGAWA_DB.rekishiEvents = {
           }
         ],
         "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1923-ekawamachi-bunko",
+        "name": "六行会が荏川町倶楽部の階下に荏川町文庫を開く",
+        "summary": "大正12年（1923年）6月、六行会が南品川に荏川町倶楽部を建て、その階下の一部に荏川町文庫を開いた。",
+        "description": "品川区立図書館事業年報（令和7年度）の沿革の表によると、大正12年（1923年）6月、六行会が南品川に荏川町倶楽部を建て、その1階の一部に荏川町文庫を設けた。表はこの項から始まり、区立図書館の沿革の最初に置かれている。",
+        "year": 1923,
+        "yearText": "大正12年（1923年）",
+        "era": "taisho",
+        "areas": ["shinagawa"],
+        "categories": [
+          "culture",
+          "building"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-library-nenpo",
+            "locator": "品川区立図書館事業年報（令和7年度）「七 品川区立図書館の沿革」75頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1928-shinagawa-toshokan-tanjo",
+        "name": "六行会経営の品川図書館が独立館として誕生する",
+        "summary": "昭和3年（1928年）9月、荏川町倶楽部の隣接地に、財団法人六行会が経営する品川図書館が独立館として誕生した。",
+        "description": "品川区立図書館事業年報（令和7年度）の沿革の表によると、昭和3年（1928年）9月、荏川町倶楽部の隣の土地に、財団法人六行会が経営する品川図書館が、独立した建物の館として生まれた。",
+        "year": 1928,
+        "yearText": "昭和3年（1928年）",
+        "era": "showa-pre",
+        "areas": ["shinagawa"],
+        "categories": [
+          "culture",
+          "building"
+        ],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1923-ekawamachi-bunko"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-library-nenpo",
+            "locator": "品川区立図書館事業年報（令和7年度）「七 品川区立図書館の沿革」75頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1932-toshokan-tokyo-shi-kifu",
+        "name": "六行会が図書館を東京市に寄付し、東京市立品川図書館となる",
+        "summary": "昭和7年（1932年）12月、財団法人六行会が図書館を東京市に寄付し、品川図書館は東京市立品川図書館となった。",
+        "description": "品川区立図書館事業年報（令和7年度）の沿革の表によると、昭和7年（1932年）12月、財団法人六行会が図書館を東京市に寄付し、品川図書館は東京市立の図書館になった。",
+        "year": 1932,
+        "yearText": "昭和7年（1932年）",
+        "era": "showa-pre",
+        "areas": ["shinagawa"],
+        "categories": [
+          "culture",
+          "admin"
+        ],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1928-shinagawa-toshokan-tanjo"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-library-nenpo",
+            "locator": "品川区立図書館事業年報（令和7年度）「七 品川区立図書館の沿革」75頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1943-toritsu-shinagawa-toshokan",
+        "name": "品川図書館が東京都立品川図書館と改称される",
+        "summary": "昭和18年（1943年）7月、都制の施行にしたがい、品川図書館は東京都立品川図書館と改称した。",
+        "description": "品川区立図書館事業年報（令和7年度）の沿革の表によると、昭和18年（1943年）7月、都制が施行されたことにともなって、東京都立品川図書館という名称になった。",
+        "year": 1943,
+        "yearText": "昭和18年（1943年）",
+        "era": "showa-pre",
+        "areas": ["shinagawa"],
+        "categories": [
+          "culture",
+          "admin"
+        ],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1932-toshokan-tokyo-shi-kifu"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-library-nenpo",
+            "locator": "品川区立図書館事業年報（令和7年度）「七 品川区立図書館の沿革」75頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1945-toshokan-kyukan",
+        "name": "戦争の激化で品川図書館が休館する",
+        "summary": "昭和20年（1945年）3月、戦争の激化にともない、品川図書館は休館した。",
+        "description": "品川区立図書館事業年報（令和7年度）の沿革の表によると、昭和20年（1945年）3月、戦争が激しくなったため休館した。再開は、昭和21年（1946年）6月の項に載っている。",
+        "year": 1945,
+        "yearText": "昭和20年（1945年）",
+        "era": "showa-pre",
+        "areas": ["shinagawa"],
+        "categories": [
+          "culture",
+          "war"
+        ],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1943-toritsu-shinagawa-toshokan"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-library-nenpo",
+            "locator": "品川区立図書館事業年報（令和7年度）「七 品川区立図書館の沿革」75頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1946-toshokan-saikai",
+        "name": "戦争の終結後、図書館の業務が再開される",
+        "summary": "昭和21年（1946年）6月、戦争が終わったあと、図書館の業務が再開された。",
+        "description": "品川区立図書館事業年報（令和7年度）の沿革の表によると、昭和21年（1946年）6月、戦争の終結後に、図書館の業務を再開した。",
+        "year": 1946,
+        "yearText": "昭和21年（1946年）",
+        "era": "showa-post",
+        "areas": ["shinagawa"],
+        "categories": [
+          "culture",
+          "war"
+        ],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1945-toshokan-kyukan"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-library-nenpo",
+            "locator": "品川区立図書館事業年報（令和7年度）「七 品川区立図書館の沿革」75頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1947-toshokan-kanri-ininn",
+        "name": "図書館管理の一部が東京都から品川区に委任される",
+        "summary": "昭和22年（1947年）4月、都立図書館館則と処務規定が制定され、図書館管理の一部が品川区に委任された。",
+        "description": "品川区立図書館事業年報（令和7年度）の沿革の表によると、昭和22年（1947年）4月、都立図書館の館則と処務規定ができ、図書館の管理の一部が品川区に任された。",
+        "year": 1947,
+        "yearText": "昭和22年（1947年）",
+        "era": "showa-post",
+        "areas": ["ward"],
+        "categories": [
+          "culture",
+          "admin"
+        ],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1943-toritsu-shinagawa-toshokan"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-library-nenpo",
+            "locator": "品川区立図書館事業年報（令和7年度）「七 品川区立図書館の沿革」75頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1950-kumin-jido-toshokan",
+        "name": "大井原町に区民児童図書館が開館する",
+        "summary": "昭和25年（1950年）5月、大井原町に、開架で無料公開の区民児童図書館が開館した。",
+        "description": "品川区立図書館事業年報（令和7年度）の沿革の表によると、昭和25年（1950年）5月、大井原町に、開架式で無料公開の区民児童図書館が開館した。同じ年の10月には、この館が「東京都品川区立品川図書館大井分館」と改称されたことも、表に載っている。",
+        "year": 1950,
+        "yearText": "昭和25年（1950年）",
+        "era": "showa-post",
+        "areas": ["oi"],
+        "categories": [
+          "culture",
+          "building"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-library-nenpo",
+            "locator": "品川区立図書館事業年報（令和7年度）「七 品川区立図書館の沿革」75頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1950-toshokan-kanri-ijo",
+        "name": "東京都が図書館の管理を全面的に品川区へ委譲する",
+        "summary": "昭和25年（1950年）10月、東京都が一部を委任していた図書館の管理が、全面的に品川区へ委譲された。",
+        "description": "品川区立図書館事業年報（令和7年度）の沿革の表によると、昭和25年（1950年）10月、東京都が一部を任せていた図書館の管理が、全面的に品川区へ移された。東京都立品川図書館は「東京都品川区立図書館」に、区民児童図書館は「東京都品川区立品川図書館大井分館」に、それぞれ名前が変わった。",
+        "year": 1950,
+        "yearText": "昭和25年（1950年）",
+        "era": "showa-post",
+        "areas": ["ward"],
+        "categories": [
+          "culture",
+          "admin"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1947-toshokan-kanri-ininn",
+          "ev-1950-kumin-jido-toshokan"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-library-nenpo",
+            "locator": "品川区立図書館事業年報（令和7年度）「七 品川区立図書館の沿革」75頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1951-nyukanryo-haishi",
+        "name": "図書館の入館料の徴収が廃止される",
+        "summary": "昭和26年（1951年）4月、区立図書館の入館料の徴収が廃止された。",
+        "description": "品川区立図書館事業年報（令和7年度）の沿革の表によると、昭和26年（1951年）4月、入館料を取ることをやめた。入館料の額や、取り始めた時期は、表に書かれていない。",
+        "year": 1951,
+        "yearText": "昭和26年（1951年）",
+        "era": "showa-post",
+        "areas": ["ward"],
+        "categories": [
+          "culture",
+          "life"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-library-nenpo",
+            "locator": "品川区立図書館事業年報（令和7年度）「七 品川区立図書館の沿革」75頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1952-osaki-ebara-bunkan",
+        "name": "児童図書館として大崎分館と荏原分館が置かれる",
+        "summary": "昭和27年（1952年）6月、児童図書館として、大崎分館（芳水小学校内）と荏原分館（中延小学校内）が置かれた。",
+        "description": "品川区立図書館事業年報（令和7年度）の沿革の表によると、昭和27年（1952年）6月、児童向けの図書館として、芳水小学校の中に大崎分館を、中延小学校の中に荏原分館を置いた。大崎分館は、同じ年の11月に火災で焼けたことが、続けて載っている。",
+        "year": 1952,
+        "yearText": "昭和27年（1952年）",
+        "era": "showa-post",
+        "areas": [
+          "osaki",
+          "ebara"
+        ],
+        "categories": [
+          "culture",
+          "building"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-library-nenpo",
+            "locator": "品川区立図書館事業年報（令和7年度）「七 品川区立図書館の沿革」75頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1952-osaki-bunkan-shoshitsu",
+        "name": "大崎分館が火災で焼失する",
+        "summary": "昭和27年（1952年）11月、大崎分館が火災で焼失した。",
+        "description": "品川区立図書館事業年報（令和7年度）の沿革の表によると、昭和27年（1952年）11月、大崎分館が火災で焼けてなくなった。原因や被害の様子は、表に書かれていない。",
+        "year": 1952,
+        "yearText": "昭和27年（1952年）",
+        "era": "showa-post",
+        "areas": ["osaki"],
+        "categories": [
+          "culture",
+          "lost"
+        ],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1952-osaki-ebara-bunkan"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-library-nenpo",
+            "locator": "品川区立図書館事業年報（令和7年度）「七 品川区立図書館の沿革」75頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1966-osaki-bunkan-haishi",
+        "name": "青年館（五反田文化センター）の新設で大崎分館が廃止される",
+        "summary": "昭和41年（1966年）2月、青年館（五反田文化センター）の新設にともない、大崎分館が廃止された。",
+        "description": "品川区立図書館事業年報（令和7年度）の沿革の表によると、昭和41年（1966年）2月、青年館（五反田文化センター）が新しくできたことにともない、大崎分館を廃止した。",
+        "year": 1966,
+        "yearText": "昭和41年（1966年）",
+        "era": "showa-post",
+        "areas": ["osaki"],
+        "categories": [
+          "culture",
+          "lost"
+        ],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1952-osaki-bunkan-shoshitsu"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-library-nenpo",
+            "locator": "品川区立図書館事業年報（令和7年度）「七 品川区立図書館の沿革」76頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1970-futaba-toshokan",
+        "name": "二葉図書館が開館する",
+        "summary": "昭和45年（1970年）7月、二葉図書館（二葉1丁目）が開館した。",
+        "description": "品川区立図書館事業年報（令和7年度）の沿革の表によると、昭和45年（1970年）7月、二葉1丁目に二葉図書館が開館した。同じ年の8月には、設置条例の改正で、品川区立図書館が品川区立品川図書館に、大井分館が二葉図書館大井分館に、それぞれ名前が変わったことも載っている。",
+        "year": 1970,
+        "yearText": "昭和45年（1970年）",
+        "era": "showa-post",
+        "areas": ["ebara"],
+        "categories": [
+          "culture",
+          "building"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-library-nenpo",
+            "locator": "品川区立図書館事業年報（令和7年度）「七 品川区立図書館の沿革」76頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1970-ebara-toshokan",
+        "name": "荏原図書館が開館する",
+        "summary": "昭和45年（1970年）11月、荏原図書館（中延1丁目）が開館した。",
+        "description": "品川区立図書館事業年報（令和7年度）の沿革の表によると、昭和45年（1970年）11月、中延1丁目に荏原図書館が開館し、それまでの荏原分館は荏原図書館西中延分館と名前を改めた。",
+        "year": 1970,
+        "yearText": "昭和45年（1970年）",
+        "era": "showa-post",
+        "areas": ["ebara"],
+        "categories": [
+          "culture",
+          "building"
+        ],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1952-osaki-ebara-bunkan"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-library-nenpo",
+            "locator": "品川区立図書館事業年報（令和7年度）「七 品川区立図書館の沿革」76頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1971-minami-oi-toshokan",
+        "name": "南大井図書館が開館する",
+        "summary": "昭和46年（1971年）7月、南大井図書館（南大井3丁目）が開館した。",
+        "description": "品川区立図書館事業年報（令和7年度）の沿革の表によると、昭和46年（1971年）7月、南大井3丁目に南大井図書館が開館した。",
+        "year": 1971,
+        "yearText": "昭和46年（1971年）",
+        "era": "showa-post",
+        "areas": ["oi"],
+        "categories": [
+          "culture",
+          "building"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-library-nenpo",
+            "locator": "品川区立図書館事業年報（令和7年度）「七 品川区立図書館の沿革」76頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1972-genjimae-toshokan",
+        "name": "源氏前図書館が開館する",
+        "summary": "昭和47年（1972年）7月、源氏前図書館（中延4丁目）が開館した。",
+        "description": "品川区立図書館事業年報（令和7年度）の沿革の表によると、昭和47年（1972年）7月、中延4丁目に源氏前図書館が開館した。前の年の10月の項には、旧西中延分館にあたるこの館の開館準備を始めたと載っている。",
+        "year": 1972,
+        "yearText": "昭和47年（1972年）",
+        "era": "showa-post",
+        "areas": ["ebara"],
+        "categories": [
+          "culture",
+          "building"
+        ],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1970-ebara-toshokan"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-library-nenpo",
+            "locator": "品川区立図書館事業年報（令和7年度）「七 品川区立図書館の沿革」76頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1975-yutaka-toshokan",
+        "name": "ゆたか図書館が開館する",
+        "summary": "昭和50年（1975年）10月、ゆたか図書館（豊町1丁目）が開館した。",
+        "description": "品川区立図書館事業年報（令和7年度）の沿革の表によると、昭和50年（1975年）10月、豊町1丁目にゆたか図書館が開館した。昭和49年（1974年）1月の項には、建設のためのプロジェクトチームを作ったと載っている。",
+        "year": 1975,
+        "yearText": "昭和50年（1975年）",
+        "era": "showa-post",
+        "areas": ["ebara"],
+        "categories": [
+          "culture",
+          "building"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-library-nenpo",
+            "locator": "品川区立図書館事業年報（令和7年度）「七 品川区立図書館の沿革」76〜77頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1978-oi-toshokan",
+        "name": "大井図書館が開館する",
+        "summary": "昭和53年（1978年）6月、大井図書館（大井5丁目）が開館した。",
+        "description": "品川区立図書館事業年報（令和7年度）の沿革の表によると、昭和53年（1978年）6月、大井5丁目に大井図書館が開館した。同じ月に、品川図書館の受付と入館票がなくなったことも載っている。",
+        "year": 1978,
+        "yearText": "昭和53年（1978年）",
+        "era": "showa-post",
+        "areas": ["oi"],
+        "categories": [
+          "culture",
+          "building"
+        ],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1950-kumin-jido-toshokan"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-library-nenpo",
+            "locator": "品川区立図書館事業年報（令和7年度）「七 品川区立図書館の沿革」77頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1982-gotanda-toshokan",
+        "name": "五反田図書館が開館する",
+        "summary": "昭和57年（1982年）7月、五反田図書館（西五反田6丁目）が、電算機処理で開館した。",
+        "description": "品川区立図書館事業年報（令和7年度）の沿革の表によると、昭和57年（1982年）7月、西五反田6丁目に五反田図書館が開館し、貸出などは電算機で処理した。",
+        "year": 1982,
+        "yearText": "昭和57年（1982年）",
+        "era": "showa-post",
+        "areas": ["osaki"],
+        "categories": [
+          "culture",
+          "building"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-library-nenpo",
+            "locator": "品川区立図書館事業年報（令和7年度）「七 品川区立図書館の沿革」77頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1983-osaki-toshokan",
+        "name": "大崎図書館が開館する",
+        "summary": "昭和58年（1983年）7月、大崎図書館（大崎2丁目）が、共同書庫を併設して開館した。五反田図書館とはオンラインでつながった。",
+        "description": "品川区立図書館事業年報（令和7年度）の沿革の表によると、昭和58年（1983年）7月、大崎2丁目に大崎図書館が開館した。共同書庫を同じ建物に置き、五反田図書館とオンラインでつないだ。",
+        "year": 1983,
+        "yearText": "昭和58年（1983年）",
+        "era": "showa-post",
+        "areas": ["osaki"],
+        "categories": [
+          "culture",
+          "building"
+        ],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1982-gotanda-toshokan"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-library-nenpo",
+            "locator": "品川区立図書館事業年報（令和7年度）「七 品川区立図書館の沿革」77頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1984-yashio-toshokan",
+        "name": "八潮図書館が開館する",
+        "summary": "昭和59年（1984年）7月、八潮図書館（八潮5丁目）が、コンピュータ処理で開館した。",
+        "description": "品川区立図書館事業年報（令和7年度）の沿革の表によると、昭和59年（1984年）7月、八潮5丁目に八潮図書館が開館し、貸出などはコンピュータで処理した。昭和56年（1981年）12月の項には、新館建設のプロジェクトチームを作ったと載っている。",
+        "year": 1984,
+        "yearText": "昭和59年（1984年）",
+        "era": "showa-post",
+        "areas": ["yashio"],
+        "categories": [
+          "culture",
+          "building"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-library-nenpo",
+            "locator": "品川区立図書館事業年報（令和7年度）「七 品川区立図書館の沿革」77〜78頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1986-heiwa-shiryo-corner",
+        "name": "品川図書館に平和資料コーナーが開設される",
+        "summary": "昭和61年（1986年）7月、品川図書館に、平和資料コーナーが開設された。",
+        "description": "品川区立図書館事業年報（令和7年度）の沿革の表によると、昭和61年（1986年）7月、品川図書館に平和資料コーナーを設けた。資料の内容や冊数は、表に書かれていない。",
+        "year": 1986,
+        "yearText": "昭和61年（1986年）",
+        "era": "showa-post",
+        "areas": ["shinagawa"],
+        "categories": ["culture"],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-library-nenpo",
+            "locator": "品川区立図書館事業年報（令和7年度）「七 品川区立図書館の沿革」78頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1991-ebara-toshokan-shinso",
+        "name": "荏原図書館が改築を終えて新装オープンする",
+        "summary": "平成3年（1991年）6月、荏原図書館が、改築を終えて新装オープンした。",
+        "description": "品川区立図書館事業年報（令和7年度）の沿革の表によると、平成3年（1991年）6月、荏原図書館が新しくなって開いた。平成2年（1990年）には、3月に改築のため休館し、7月から小山小学校に仮の館を置いたと載っている。",
+        "year": 1991,
+        "yearText": "平成3年（1991年）",
+        "era": "heisei-reiwa",
+        "areas": ["ebara"],
+        "categories": [
+          "culture",
+          "building"
+        ],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1970-ebara-toshokan"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-library-nenpo",
+            "locator": "品川区立図書館事業年報（令和7年度）「七 品川区立図書館の沿革」79頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1991-shinagawa-toshokan-kyukan",
+        "name": "品川図書館が改築の準備のため休館する",
+        "summary": "平成3年（1991年）11月、品川図書館が、改築の準備のために休館した。",
+        "description": "品川区立図書館事業年報（令和7年度）の沿革の表によると、平成3年（1991年）11月、品川図書館が改築の準備のため休館した。翌平成4年（1992年）の1月に品川区民会館へ移り、3月から仮の館で業務を始めたと続く。",
+        "year": 1991,
+        "yearText": "平成3年（1991年）",
+        "era": "heisei-reiwa",
+        "areas": ["shinagawa"],
+        "categories": [
+          "culture",
+          "building"
+        ],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1932-toshokan-tokyo-shi-kifu"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-library-nenpo",
+            "locator": "品川区立図書館事業年報（令和7年度）「七 品川区立図書館の沿革」79頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1994-rokugyokai-building-shunko",
+        "name": "六行会総合ビルが竣工する",
+        "summary": "平成6年（1994年）11月、六行会総合ビルが竣工した。翌12月に品川図書館の新館が移転し、翌年3月に開館した。",
+        "description": "品川区立図書館事業年報（令和7年度）の沿革の表によると、平成6年（1994年）11月、六行会総合ビルができあがり、12月に品川図書館の新館がここへ移った。平成4年（1992年）8月に新館の工事が始まり、12月には六行会との間で区分所有建物の売買契約を結んだと載っている。",
+        "year": 1994,
+        "yearText": "平成6年（1994年）",
+        "era": "heisei-reiwa",
+        "areas": ["shinagawa"],
+        "categories": [
+          "building",
+          "culture"
+        ],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1991-shinagawa-toshokan-kyukan"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-library-nenpo",
+            "locator": "品川区立図書館事業年報（令和7年度）「七 品川区立図書館の沿革」79〜80頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1995-shinagawa-toshokan-shinkan",
+        "name": "品川図書館の新館が開館する",
+        "summary": "平成7年（1995年）3月、品川図書館が、六行会総合ビルの新館で開館した。",
+        "description": "品川区立図書館事業年報（令和7年度）の沿革の表によると、平成7年（1995年）3月、新館で品川図書館が開館した。品川図書館だけは、火曜日から土曜日の開館時間を1時間延ばして9時から20時までとし、祝日にも開館するようになったほか、開館を記念する講演会も開かれた。",
+        "year": 1995,
+        "yearText": "平成7年（1995年）",
+        "era": "heisei-reiwa",
+        "areas": ["shinagawa"],
+        "categories": [
+          "culture",
+          "building"
+        ],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1994-rokugyokai-building-shunko"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-library-nenpo",
+            "locator": "品川区立図書館事業年報（令和7年度）「七 品川区立図書館の沿革」80頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-2004-business-shien-toshokan",
+        "name": "大崎図書館2階にビジネス支援図書館がオープンする",
+        "summary": "平成16年（2004年）7月、大崎図書館の2階に、ビジネス支援図書館がオープンした。",
+        "description": "品川区立図書館事業年報（令和7年度）の沿革の表によると、平成16年（2004年）7月、大崎図書館の2階にビジネス支援図書館が開いた。平成27年（2015年）3月の項には、この事業が終わり、ビジネスコーナーになったと載っている。",
+        "year": 2004,
+        "yearText": "平成16年（2004年）",
+        "era": "heisei-reiwa",
+        "areas": ["osaki"],
+        "categories": [
+          "culture",
+          "life"
+        ],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1983-osaki-toshokan"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-library-nenpo",
+            "locator": "品川区立図書館事業年報（令和7年度）「七 品川区立図書館の沿革」82・85頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-2005-toshokan-5block",
+        "name": "区立図書館10館が2館ずつの5ブロック制になる",
+        "summary": "平成17年（2005年）4月、区立図書館10館が、2館ずつの5ブロック制になった。",
+        "description": "品川区立図書館事業年報（令和7年度）の沿革の表によると、平成17年（2005年）4月、区立図書館10館を2館ずつ組み、5つのブロックに分けた（品川と八潮、五反田と大崎、荏原と源氏前、ゆたかと二葉、大井と南大井）。",
+        "year": 2005,
+        "yearText": "平成17年（2005年）",
+        "era": "heisei-reiwa",
+        "areas": ["ward"],
+        "categories": [
+          "culture",
+          "admin"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-library-nenpo",
+            "locator": "品川区立図書館事業年報（令和7年度）「七 品川区立図書館の沿革」82頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-2010-gotanda-toshokan-renewal",
+        "name": "五反田図書館がリニューアルオープンする",
+        "summary": "平成22年（2010年）10月、五反田図書館が、改修工事を終えてリニューアルオープンした。",
+        "description": "品川区立図書館事業年報（令和7年度）の沿革の表によると、平成22年（2010年）10月、五反田図書館が改修を終えて再び開いた。平成20年（2008年）7月には、約2年間休館する改修工事に入り、TOCビル地下1階に臨時の窓口を置いたと載っている。",
+        "year": 2010,
+        "yearText": "平成22年（2010年）",
+        "era": "heisei-reiwa",
+        "areas": ["osaki"],
+        "categories": [
+          "culture",
+          "building"
+        ],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1982-gotanda-toshokan"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-library-nenpo",
+            "locator": "品川区立図書館事業年報（令和7年度）「七 品川区立図書館の沿革」83頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-2012-futaba-toshokan-kaichiku",
+        "name": "二葉図書館が改築を終えてオープンする",
+        "summary": "平成24年（2012年）3月、二葉図書館が、改築を終えてオープンした。",
+        "description": "品川区立図書館事業年報（令和7年度）の沿革の表によると、平成24年（2012年）3月、改築を終えた二葉図書館が開いた。平成23年（2011年）6月には、耐震補強工事のため休館に入ったと載っている。",
+        "year": 2012,
+        "yearText": "平成24年（2012年）",
+        "era": "heisei-reiwa",
+        "areas": ["ebara"],
+        "categories": [
+          "culture",
+          "building"
+        ],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1970-futaba-toshokan"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-library-nenpo",
+            "locator": "品川区立図書館事業年報（令和7年度）「七 品川区立図書館の沿革」84頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-2015-shitei-kanrisha",
+        "name": "品川図書館を除く地区館9館に指定管理者制度が導入される",
+        "summary": "平成27年（2015年）4月、品川図書館を除く地区館9館に、指定管理者制度が導入された。",
+        "description": "品川区立図書館事業年報（令和7年度）の沿革の表によると、平成27年（2015年）4月、品川図書館以外の地区図書館9館に指定管理者制度を取り入れた。あわせて全館の開館日と開館時間を広げ、月曜日の休館をやめて午後8時まで開け（荏原と五反田は第四月曜日が休館）、日曜日と祝日は午後7時まで開けるようにした。",
+        "year": 2015,
+        "yearText": "平成27年（2015年）",
+        "era": "heisei-reiwa",
+        "areas": ["ward"],
+        "categories": [
+          "culture",
+          "admin"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-library-nenpo",
+            "locator": "品川区立図書館事業年報（令和7年度）「七 品川区立図書館の沿革」85頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-2018-osaki-toshokan-iten",
+        "name": "大崎図書館が北品川5丁目へ移転して開館する",
+        "summary": "平成30年（2018年）6月、大崎図書館が北品川5丁目へ移転して開館した。",
+        "description": "品川区立図書館事業年報（令和7年度）の沿革の表によると、平成30年（2018年）、大崎図書館は北品川5丁目へ移るため、3月に縮小して開館したのち3月末で閉館し、6月に移転して開館した。新しい館は介護老人保健施設とリハビリ病院との複合施設で、5月には、運営事業者の公益財団法人河野臨牀医学研究所と合同で、落成式と内覧会を行った。",
+        "year": 2018,
+        "yearText": "平成30年（2018年）",
+        "era": "heisei-reiwa",
+        "areas": ["shinagawa"],
+        "categories": [
+          "culture",
+          "building"
+        ],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1983-osaki-toshokan"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-library-nenpo",
+            "locator": "品川区立図書館事業年報（令和7年度）「七 品川区立図書館の沿革」85〜86頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-2019-osaki-toshokan-bunkan",
+        "name": "大崎図書館分館が芳水小学校内に開館する",
+        "summary": "平成31年（2019年）1月、大崎図書館分館（大崎3丁目・芳水小学校内）が開館した。",
+        "description": "品川区立図書館事業年報（令和7年度）の沿革の表によると、平成31年（2019年）1月、大崎3丁目の芳水小学校内に、大崎図書館分館が開館した。2月には、開館記念の講演会「大崎の歴史－明治以降の出来事を中心に－」が開かれたと載っている。",
+        "year": 2019,
+        "yearText": "平成31年（2019年）",
+        "era": "heisei-reiwa",
+        "areas": ["osaki"],
+        "categories": [
+          "culture",
+          "building"
+        ],
+        "certainty": "fact",
+        "relatedEvents": ["ev-2018-osaki-toshokan-iten"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-library-nenpo",
+            "locator": "品川区立図書館事業年報（令和7年度）「七 品川区立図書館の沿革」86頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-2011-daishinsai-toshokan-kyukan",
+        "name": "東日本大震災の日、区立図書館が早めに閉館し、全館が臨時休館する",
+        "summary": "平成23年（2011年）3月、11日午後2時46分の地震の発生で午後5時に閉館し、12日と15日〜19日は全館を臨時休館した。",
+        "description": "品川区立図書館事業年報（令和7年度）の沿革の表によると、平成23年（2011年）3月11日午後2時46分に地震が発生し、この日は午後5時に閉館した。3月12日と15日〜19日は全館を臨時休館し、3月20日〜4月14日は午後5時、4月15日〜6月30日は午後7時（日・月・祝日は午後5時）に閉めるなど、開館時間を短くした。",
+        "year": 2011,
+        "yearText": "平成23年（2011年）",
+        "era": "heisei-reiwa",
+        "areas": ["ward"],
+        "categories": [
+          "culture",
+          "war"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-library-nenpo",
+            "locator": "品川区立図書館事業年報（令和7年度）「七 品川区立図書館の沿革」84頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-2020-toshokan-rinji-kyukan",
+        "name": "新型コロナウイルスのため区立図書館が全館臨時休館する",
+        "summary": "令和2年（2020年）4月、緊急事態宣言の発出と東京都の休業要請を受け、区立図書館が全館臨時休館した（4月9日から5月25日まで）。",
+        "description": "品川区立図書館事業年報（令和7年度）の沿革の表によると、令和2年（2020年）、国の緊急事態宣言と東京都の休業要請を受けて、4月9日から5月25日まで全館を臨時休館した。2月28日から4月8日までは、予約した資料の貸出・返却と新規登録以外のサービスを休み、5月26日から31日までは、休館前に予約された資料の貸出と返却を再開した。",
+        "year": 2020,
+        "yearText": "令和2年（2020年）",
+        "era": "heisei-reiwa",
+        "areas": ["ward"],
+        "categories": [
+          "culture",
+          "life"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-library-nenpo",
+            "locator": "品川区立図書館事業年報（令和7年度）「七 品川区立図書館の沿革」86頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-2023-digital-archive-unyo",
+        "name": "「しながわデジタルアーカイブ」の運用が始まる",
+        "summary": "令和5年（2023年）3月、「しながわデジタルアーカイブ」の運用が始まった（3月31日から）。",
+        "description": "品川区立図書館事業年報（令和7年度）の沿革の表によると、令和5年（2023年）3月31日から、「しながわデジタルアーカイブ」の運用が始まった。区立図書館の沿革に載る項目で、公開される資料の内容は、表に書かれていない。",
+        "year": 2023,
+        "yearText": "令和5年（2023年）",
+        "era": "heisei-reiwa",
+        "areas": ["ward"],
+        "categories": ["culture"],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-library-nenpo",
+            "locator": "品川区立図書館事業年報（令和7年度）「七 品川区立図書館の沿革」88頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-2023-shinagawa-toshokan-100shunen",
+        "name": "品川図書館の100周年を記念する事業が開かれる",
+        "summary": "令和5年（2023年）9月、品川図書館の100周年を記念して、記念誌の発行とパネル展が行われた。",
+        "description": "品川区立図書館事業年報（令和7年度）の沿革の表によると、令和5年（2023年）9月に品川図書館の100周年記念誌が出され、記念のパネル展が開かれた。10月には、100周年の秋の講演会「町工場から見た品川の百年」（講師は星野博美氏）があった。平成25年（2013年）9月の項には、90周年の記念誌と記念事業も載っている。",
+        "year": 2023,
+        "yearText": "令和5年（2023年）",
+        "era": "heisei-reiwa",
+        "areas": ["shinagawa"],
+        "categories": ["culture"],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1923-ekawamachi-bunko"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-library-nenpo",
+            "locator": "品川区立図書館事業年報（令和7年度）「七 品川区立図書館の沿革」84・88頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
       }
   ]
 };
