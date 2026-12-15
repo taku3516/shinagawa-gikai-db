@@ -16237,7 +16237,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "sources": [
           {
             "ref": "sgw-library-nenpo",
-            "locator": "品川区立図書館事業年報（令和7年度）「七 品川区立図書館の沿革」77頁"
+            "locator": "品川区立図書館事業年報（令和7年度）「七 品川区立図書館の沿革」76〜77頁"
           }
         ],
         "verifiedAt": "2026-12-15"
@@ -16333,7 +16333,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "sources": [
           {
             "ref": "sgw-library-nenpo",
-            "locator": "品川区立図書館事業年報（令和7年度）「七 品川区立図書館の沿革」78頁"
+            "locator": "品川区立図書館事業年報（令和7年度）「七 品川区立図書館の沿革」77〜78頁"
           }
         ],
         "verifiedAt": "2026-12-15"
@@ -16426,7 +16426,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "sources": [
           {
             "ref": "sgw-library-nenpo",
-            "locator": "品川区立図書館事業年報（令和7年度）「七 品川区立図書館の沿革」80頁"
+            "locator": "品川区立図書館事業年報（令和7年度）「七 品川区立図書館の沿革」79〜80頁"
           }
         ],
         "verifiedAt": "2026-12-15"
@@ -16474,7 +16474,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "sources": [
           {
             "ref": "sgw-library-nenpo",
-            "locator": "品川区立図書館事業年報（令和7年度）「七 品川区立図書館の沿革」82頁"
+            "locator": "品川区立図書館事業年報（令和7年度）「七 品川区立図書館の沿革」82・85頁"
           }
         ],
         "verifiedAt": "2026-12-15"
@@ -16594,7 +16594,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "sources": [
           {
             "ref": "sgw-library-nenpo",
-            "locator": "品川区立図書館事業年報（令和7年度）「七 品川区立図書館の沿革」85頁"
+            "locator": "品川区立図書館事業年報（令和7年度）「七 品川区立図書館の沿革」85〜86頁"
           }
         ],
         "verifiedAt": "2026-12-15"
@@ -16708,7 +16708,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "sources": [
           {
             "ref": "sgw-library-nenpo",
-            "locator": "品川区立図書館事業年報（令和7年度）「七 品川区立図書館の沿革」88頁"
+            "locator": "品川区立図書館事業年報（令和7年度）「七 品川区立図書館の沿革」84・88頁"
           }
         ],
         "verifiedAt": "2026-12-15"
