@@ -18296,7 +18296,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "yearEnd": null,
         "yearText": "平成13年（2001年）",
         "era": "heisei-reiwa",
-        "areas": ["ward"],
+        "areas": ["ebara"],
         "categories": [
           "culture",
           "life"
@@ -18321,7 +18321,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "yearEnd": null,
         "yearText": "平成14年（2002年）",
         "era": "heisei-reiwa",
-        "areas": ["ward"],
+        "areas": ["ebara"],
         "categories": [
           "building",
           "life"
