@@ -1822,6 +1822,13 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "areas": ["shinagawa"],
         "categories": ["transport"],
         "certainty": "fact",
+        "variants": [
+          {
+            "claim": "品川歴史館の解説シートは、品川・新橋間の乗合馬車が明治30年（1897年）にレールを走る馬車鉄道となり、のちの市内電車の源流になったと書く。区史の開通年（明治28年）と2年ずれている。",
+            "ref": "sgw-rekishikan-kaisetsu",
+            "locator": "品川歴史館解説シート「品川の鉄道」（2021年）1頁"
+          }
+        ],
         "relatedEvents": [],
         "relatedPeople": ["pe-urushi-shogan"],
         "sources": [
@@ -11862,6 +11869,13 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "areas": ["shinagawa"],
         "categories": ["culture"],
         "certainty": "fact",
+        "variants": [
+          {
+            "claim": "品川歴史館の解説シートは、認可の日を明治7年3月20日とし、名称を「第二中学区第六番公立小学品川学校」と書く。区史の2月20日と1か月ずれている。",
+            "ref": "sgw-rekishikan-kaisetsu",
+            "locator": "品川歴史館解説シートNo.9「品川の学校」（2006年2月第6版）1頁"
+          }
+        ],
         "relatedEvents": ["ev-1889-shinagawa-basha-kaisha"],
         "relatedPeople": [],
         "sources": [
@@ -16724,6 +16738,13 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "areas": ["oi"],
         "categories": ["site"],
         "certainty": "fact",
+        "variants": [
+          {
+            "claim": "品川歴史館の解説シートは、仙台坂トンネルの工事に伴う調査を1987年（昭和62）から88年にかけてと書く。抄録の調査期間（昭和61年11月〜62年3月）と始まりの年が合わない。",
+            "ref": "sgw-rekishikan-kaisetsu",
+            "locator": "品川歴史館解説シートNo.26「発掘された大名屋敷と味噌工場」（2003年11月再版）1頁"
+          }
+        ],
         "relatedPeople": [],
         "relatedPlaces": ["pl-5564831d38"],
         "sources": [
@@ -16835,6 +16856,1001 @@ window.SHINAGAWA_DB.rekishiEvents = {
           {
             "ref": "nabunken-sitereports",
             "locator": "全国文化財総覧「池田山北遺跡５」（1995年刊）所収の池田山北遺跡"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1658-sendai-date-shimoyashiki",
+        "name": "仙台藩伊達家が東大井に下屋敷を構える",
+        "summary": "万治元年、陸奥国仙台藩の伊達家が、のちに仙台坂と呼ばれる一帯に下屋敷を構えた。",
+        "description": "仙台坂の名は、この伊達家の下屋敷に由来する。発掘された仙台坂遺跡は、その屋敷の北東の隅にあたる。屋敷地と外を分ける堀（幅約5メートル、深さ約2メートル）が見つかり、内側には塀があったと考えられるが、堀は屋敷の完成後かなり早くに埋められたらしい。伊達家の家紋のうち縦三引両文と九曜文をあしらった瓦も多く出土し、建物の様子をうかがわせる。",
+        "year": 1658,
+        "yearEnd": null,
+        "yearText": "万治元年（1658年）",
+        "era": "kinsei",
+        "areas": ["oi"],
+        "categories": [
+          "admin",
+          "site"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1986-sendaizaka-chosa",
+          "ev-1991-sendaizaka-chosa"
+        ],
+        "relatedPeople": [],
+        "relatedPlaces": ["pl-5564831d38"],
+        "sources": [
+          {
+            "ref": "sgw-rekishikan-kaisetsu",
+            "locator": "品川歴史館解説シートNo.26「発掘された大名屋敷と味噌工場」（2003年11月再版）1頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1660-date-tsunamune-ingyo",
+        "name": "伊達綱宗が隠居を命じられ、没するまで東大井の下屋敷で暮らす",
+        "summary": "万治3年、仙台藩の3代藩主伊達綱宗が幕府から隠居を命じられ、正徳元年に没するまで50年以上、東大井の下屋敷で暮らした。",
+        "description": "隠居を命じられた理由は不行跡とされる。仙台坂遺跡からは、有田の柿右衛門の皿など上質な陶器の破片や、高級な食卓塩の容器である焼塩壺が比較的多く出土している。解説シートは、これらを綱宗が暮らした時期のものと見て、隠居生活をうかがう手がかりとする。",
+        "year": 1660,
+        "yearEnd": 1711,
+        "yearText": "万治3年（1660年）〜正徳元年（1711年）",
+        "era": "kinsei",
+        "areas": ["oi"],
+        "categories": [
+          "admin",
+          "life"
+        ],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1658-sendai-date-shimoyashiki"],
+        "relatedPeople": [],
+        "relatedPlaces": ["pl-5564831d38"],
+        "sources": [
+          {
+            "ref": "sgw-rekishikan-kaisetsu",
+            "locator": "品川歴史館解説シートNo.26「発掘された大名屋敷と味噌工場」（2003年11月再版）1〜2頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-18c-sendai-miso",
+        "name": "仙台坂の伊達家下屋敷で味噌の醸造が始まる",
+        "summary": "18世紀中頃から、仙台坂の伊達家下屋敷では味噌が醸造されるようになった。",
+        "description": "綱宗が没した後の出土品には日用品が増え、それを追うように味噌醸造の跡が現れる。発掘では、江戸時代の味噌醸造に使ったと推測される石組みの竈の跡が5か所見つかり、いちばん古いものは18世紀中頃とされる。屋敷での味噌造りは、はじめは江戸にいる伊達家の家臣用の小規模なものだったが、やがて商品として大量に作られるようになった。原料の大豆は、仙台藩が常陸国龍ヶ崎（いまの茨城県龍ケ崎市）に持っていた飛び地の産だという。",
+        "year": null,
+        "yearEnd": null,
+        "yearText": "18世紀中頃",
+        "era": "kinsei",
+        "areas": ["oi"],
+        "categories": [
+          "industry",
+          "site"
+        ],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1855-sendai-miso-yashiki"],
+        "relatedPeople": [],
+        "relatedPlaces": ["pl-5564831d38"],
+        "sources": [
+          {
+            "ref": "sgw-rekishikan-kaisetsu",
+            "locator": "品川歴史館解説シートNo.26「発掘された大名屋敷と味噌工場」（2003年11月再版）2頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1855-sendai-miso-yashiki",
+        "name": "切絵図で、伊達家の下屋敷が「仙台味噌屋敷」と記される",
+        "summary": "安政2年の切絵図には、仙台坂の伊達家下屋敷が「仙台味噌屋敷」と書かれている。",
+        "description": "屋敷内で始まった味噌造りは、幕末には切絵図の屋敷名に味噌の名がつくほどの規模に育っていた。解説シートは、これを下屋敷が大名屋敷から味噌の工場へと姿を変えていった例として紹介している。",
+        "year": 1855,
+        "yearEnd": null,
+        "yearText": "安政2年（1855年）",
+        "era": "kinsei",
+        "areas": ["oi"],
+        "categories": [
+          "industry",
+          "site"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-18c-sendai-miso",
+          "ev-1902-yagi-sendai-miso"
+        ],
+        "relatedPeople": [],
+        "relatedPlaces": ["pl-5564831d38"],
+        "sources": [
+          {
+            "ref": "sgw-rekishikan-kaisetsu",
+            "locator": "品川歴史館解説シートNo.26「発掘された大名屋敷と味噌工場」（2003年11月再版）2頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1902-yagi-sendai-miso",
+        "name": "伊達家の味噌醸造会社が八木家に引き継がれ、八木合名会社仙台味噌醸造所となる",
+        "summary": "明治35年、伊達家が営んでいた味噌醸造会社の経営権が八木家に移り、八木合名会社仙台味噌醸造所となった。",
+        "description": "明治になると味噌の醸造施設は煉瓦造りに変わった。ボイラー、煙突、煙道、窯などの煉瓦の遺構が仙台坂遺跡で見つかり、近代的な工場が営まれたことがわかる。この遺構は、経営が八木家へ移った前後に築かれたと考えられている。",
+        "year": 1902,
+        "yearEnd": null,
+        "yearText": "明治35年（1902年）",
+        "era": "meiji",
+        "areas": ["oi"],
+        "categories": ["industry"],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1855-sendai-miso-yashiki"],
+        "relatedPeople": [],
+        "relatedPlaces": ["pl-5564831d38"],
+        "sources": [
+          {
+            "ref": "sgw-rekishikan-kaisetsu",
+            "locator": "品川歴史館解説シートNo.26「発掘された大名屋敷と味噌工場」（2003年11月再版）2頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-6c-sendaizaka-kofun",
+        "name": "仙台坂遺跡で、6世紀の古墳の周溝が2か所見つかる",
+        "summary": "仙台坂遺跡では、近世・近代の遺構のほかに、6世紀前半から中頃に築かれたと考えられる古墳の周溝が2か所見つかった。",
+        "description": "古墳そのものは現存しないが、遺跡の周辺では数基の古墳が確認されており、この一帯に品川大井古墳群が営まれたと考えられている。隣接地には縄文時代後期の貝塚（仙台坂貝塚、現存せず）もあり、縄文のころから人が暮らしていたことがわかる。",
+        "year": null,
+        "yearEnd": null,
+        "yearText": "6世紀前半〜中頃",
+        "era": "kodai",
+        "areas": ["oi"],
+        "categories": ["site"],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "relatedPlaces": ["pl-5564831d38"],
+        "sources": [
+          {
+            "ref": "sgw-rekishikan-kaisetsu",
+            "locator": "品川歴史館解説シートNo.26「発掘された大名屋敷と味噌工場」（2003年11月再版）2頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1885-minakata-omori",
+        "name": "南方熊楠が大森貝塚で土器や骨を採取する",
+        "summary": "明治18年、博物学者の南方熊楠が大森貝塚で土器や骨を採取した。",
+        "description": "モースの発掘から8年後のことで、解説シートは「その後の発掘」の最初に挙げている。",
+        "year": 1885,
+        "yearEnd": null,
+        "yearText": "明治18年（1885年）",
+        "era": "meiji",
+        "areas": ["oi"],
+        "categories": [
+          "site",
+          "culture"
+        ],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1877-omori-kaizuka"],
+        "relatedPeople": [],
+        "relatedPlaces": ["pl-be2e1fa0fd"],
+        "sources": [
+          {
+            "ref": "sgw-rekishikan-kaisetsu",
+            "locator": "品川歴史館解説シート「大森貝塚」（2020年3月）1頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1908-emi-omori-rankutsu",
+        "name": "江見水蔭が大森貝塚で遺物の収集を目的に乱掘し、顛末を『地中の秘密』に記す",
+        "summary": "明治41年、作家の江見水蔭が遺物の収集を目的として大森貝塚を掘り、その顛末を著書『地中の秘密』に書いた。",
+        "description": "解説シートは、この発掘を「乱掘」と呼んでいる。『地中の秘密』は、江見が品川に住んでいた時期に出した考古小説のひとつである。",
+        "year": 1908,
+        "yearEnd": null,
+        "yearText": "明治41年（1908年）",
+        "era": "meiji",
+        "areas": ["oi"],
+        "categories": [
+          "site",
+          "culture"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1877-omori-kaizuka",
+          "ev-gongendai-lost"
+        ],
+        "relatedPeople": ["pe-emi-suiin"],
+        "relatedPlaces": ["pl-be2e1fa0fd"],
+        "sources": [
+          {
+            "ref": "sgw-rekishikan-kaisetsu",
+            "locator": "品川歴史館解説シート「大森貝塚」（2020年3月）1頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1941-keio-omori-hakkutsu",
+        "name": "慶應義塾大学が大山柏を中心に大森貝塚を発掘する",
+        "summary": "昭和16年、大山柏を中心とする慶應義塾大学が大森貝塚を発掘した。出土品と記録は戦災で焼けてしまった。",
+        "description": "モースの調査以来、久しぶりに行われた学術的な発掘だった。だが、その出土品も記録も戦災で失われた。",
+        "year": 1941,
+        "yearEnd": null,
+        "yearText": "昭和16年（1941年）",
+        "era": "showa-pre",
+        "areas": ["oi"],
+        "categories": [
+          "site",
+          "culture"
+        ],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1877-omori-kaizuka"],
+        "relatedPeople": [],
+        "relatedPlaces": ["pl-be2e1fa0fd"],
+        "sources": [
+          {
+            "ref": "sgw-rekishikan-kaisetsu",
+            "locator": "品川歴史館解説シート「大森貝塚」（2020年3月）1頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1955-omori-kuni-shiseki",
+        "name": "大森貝塚が国の史跡に指定される",
+        "summary": "昭和30年、大森貝塚が国の史跡に指定された。",
+        "description": "指定の後、昭和40〜50年代には立ち入れない時期が続いて次第に荒れた。これを心配した地元の有志が大森貝塚保存会をつくり、保存の動きが高まっていった。",
+        "year": 1955,
+        "yearEnd": null,
+        "yearText": "昭和30年（1955年）",
+        "era": "showa-post",
+        "areas": ["oi"],
+        "categories": [
+          "site",
+          "culture"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1877-omori-kaizuka",
+          "ev-1985-omori-kaizuka-teien"
+        ],
+        "relatedPeople": [],
+        "relatedPlaces": ["pl-be2e1fa0fd"],
+        "sources": [
+          {
+            "ref": "sgw-rekishikan-kaisetsu",
+            "locator": "品川歴史館解説シート「大森貝塚」（2020年3月）1〜2頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1977-omori-bunsho-hakken",
+        "name": "モースの発掘保証金の文書から、貝塚の場所を示す地番と付図が見つかる",
+        "summary": "昭和52年、モースが地主と交わした発掘保証金の文書の中から、発掘地の地番と付図が見つかった。",
+        "description": "モースの報告書には正確な場所や周辺の地図がなく、その後の景観の変化もあって、発掘地はわからなくなっていた。文書には「大井村2960番地字鹿島谷」（いまの大井6丁目）の記載があった。のちの発掘調査で縄文後期の貝層や住居跡が近くから見つかったこともあり、モースが掘った貝塚の所在が裏づけられた。",
+        "year": 1977,
+        "yearEnd": null,
+        "yearText": "昭和52年（1977年）",
+        "era": "showa-post",
+        "areas": ["oi"],
+        "categories": [
+          "site",
+          "culture"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1877-omori-kaizuka",
+          "ev-1984-omori-kuchosa"
+        ],
+        "relatedPeople": [],
+        "relatedPlaces": ["pl-be2e1fa0fd"],
+        "sources": [
+          {
+            "ref": "sgw-rekishikan-kaisetsu",
+            "locator": "品川歴史館解説シート「大森貝塚」（2020年3月）2頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1984-omori-kuchosa",
+        "name": "品川区が大森貝塚を発掘調査し、石鏃や貝製装飾品などが見つかる",
+        "summary": "昭和59年、品川区による大森貝塚の発掘調査で、広い範囲の貝層が確認され、石鏃や貝製装飾品など多くの遺物が見つかった。",
+        "description": "石鏃や貝製装飾品は、モースが「未出」と指摘していた種類の遺物である。区による発掘調査は2度行われ、これはその1度目にあたる。",
+        "year": 1984,
+        "yearEnd": null,
+        "yearText": "昭和59年（1984年）",
+        "era": "showa-post",
+        "areas": ["oi"],
+        "categories": [
+          "site",
+          "culture"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1977-omori-bunsho-hakken",
+          "ev-1993-omori-kuchosa"
+        ],
+        "relatedPeople": [],
+        "relatedPlaces": ["pl-be2e1fa0fd"],
+        "sources": [
+          {
+            "ref": "sgw-rekishikan-kaisetsu",
+            "locator": "品川歴史館解説シート「大森貝塚」（2020年3月）2頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1993-omori-kuchosa",
+        "name": "大森貝塚の発掘調査で、貝層のほかに6軒の住居跡が確認される",
+        "summary": "平成5年、品川区による2度目の大森貝塚の発掘調査で、貝層のほかに6軒の住居跡が確認された。",
+        "description": "解説シートは、この住居跡の確認を重要な発見と位置づけている。",
+        "year": 1993,
+        "yearEnd": null,
+        "yearText": "平成5年（1993年）",
+        "era": "heisei-reiwa",
+        "areas": ["oi"],
+        "categories": [
+          "site",
+          "culture"
+        ],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1984-omori-kuchosa"],
+        "relatedPeople": [],
+        "relatedPlaces": ["pl-be2e1fa0fd"],
+        "sources": [
+          {
+            "ref": "sgw-rekishikan-kaisetsu",
+            "locator": "品川歴史館解説シート「大森貝塚」（2020年3月）2頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1996-omori-teien-kakucho",
+        "name": "大森貝塚遺跡庭園の敷地が広げられ、現在の姿になる",
+        "summary": "平成8年、大森貝塚遺跡庭園の敷地が広げられ、現在の庭園になった。",
+        "description": "一帯は、昭和59年にモースの生誕地であるアメリカ合衆国メイン州ポートランド市と姉妹都市の提携を結んだのを記念して整備され、翌年に庭園として開園した。庭園には学習広場と体験広場があり、モースの銅像、姉妹都市提携の記念碑、貝層の剥離標本が置かれている。",
+        "year": 1996,
+        "yearEnd": null,
+        "yearText": "平成8年（1996年）",
+        "era": "heisei-reiwa",
+        "areas": ["oi"],
+        "categories": [
+          "site",
+          "culture"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1985-omori-kaizuka-teien",
+          "ev-1984-portland-shimai-toshi"
+        ],
+        "relatedPeople": [],
+        "relatedPlaces": ["pl-be2e1fa0fd"],
+        "sources": [
+          {
+            "ref": "sgw-rekishikan-kaisetsu",
+            "locator": "品川歴史館解説シート「大森貝塚」（2020年3月）2頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1874-jonan-gakko",
+        "name": "城南学校が寺を借りて開校する",
+        "summary": "明治7年12月、寺を借りて城南学校が開校した。",
+        "description": "同じ年の3月には歩行新宿の法禅寺で品川学校が認可されていた。解説シートは、翌年の大井学校とともに、品川の最初期の公立学校として挙げている。",
+        "year": 1874,
+        "yearEnd": null,
+        "yearText": "明治7年（1874年）12月",
+        "era": "meiji",
+        "areas": ["ward"],
+        "categories": ["culture"],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1874-shinagawa-gakko-ninka",
+          "ev-1875-oi-gakko"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-rekishikan-kaisetsu",
+            "locator": "品川歴史館解説シートNo.9「品川の学校」（2006年2月第6版）1頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1875-oi-gakko",
+        "name": "大井村に、寺を借りて大井学校が開校する",
+        "summary": "明治8年、大井村に、寺を借りて大井学校が開校した。",
+        "description": "前年の城南学校と同じく、寺の建物を借りての出発だった。",
+        "year": 1875,
+        "yearEnd": null,
+        "yearText": "明治8年（1875年）",
+        "era": "meiji",
+        "areas": ["oi"],
+        "categories": ["culture"],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1874-jonan-gakko",
+          "ev-1876-samehama-gakko"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-rekishikan-kaisetsu",
+            "locator": "品川歴史館解説シートNo.9「品川の学校」（2006年2月第6版）1頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1876-samehama-gakko",
+        "name": "鮫浜学校が八幡神社の境内に創設される",
+        "summary": "明治9年9月、八幡神社の境内に鮫浜学校が創設された。",
+        "description": "寺を借りた城南・大井の2校に続いて、今度は神社の境内に建てられた。",
+        "year": 1876,
+        "yearEnd": null,
+        "yearText": "明治9年（1876年）9月",
+        "era": "meiji",
+        "areas": ["oi"],
+        "categories": ["culture"],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1875-oi-gakko",
+          "ev-1900-shogakkorei-kaisei-koto-ka"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-rekishikan-kaisetsu",
+            "locator": "品川歴史館解説シートNo.9「品川の学校」（2006年2月第6版）1頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1878-hino-gakko",
+        "name": "日野学校が上大崎村の徳蔵寺を借りて、4か村の協力で設立される",
+        "summary": "明治11年、上大崎村の徳蔵寺を借りて、4か村の協力により日野学校が設立された。",
+        "description": "このころ、品川・大井・大崎で公立学校の整備が少しずつ進んでいった。",
+        "year": 1878,
+        "yearEnd": null,
+        "yearText": "明治11年（1878年）",
+        "era": "meiji",
+        "areas": ["osaki"],
+        "categories": ["culture"],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1876-samehama-gakko"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-rekishikan-kaisetsu",
+            "locator": "品川歴史館解説シートNo.9「品川の学校」（2006年2月第6版）1頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1878-keiyo-gakko",
+        "name": "荏原で桐渓学校と中山学校が併合し、京陽学校が開かれる",
+        "summary": "明治11年、荏原で、桐ヶ谷の民家で始まった桐渓学校と、中延・小山村の中山学校が併合して京陽学校が開かれた。",
+        "description": "荏原の地区では、民家や村の学校が合わさって公立の学校になった。",
+        "year": 1878,
+        "yearEnd": null,
+        "yearText": "明治11年（1878年）",
+        "era": "meiji",
+        "areas": ["ebara"],
+        "categories": ["culture"],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1879-toshou-gakko"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-rekishikan-kaisetsu",
+            "locator": "品川歴史館解説シートNo.9「品川の学校」（2006年2月第6版）1頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1879-toshou-gakko",
+        "name": "下蛇窪の伊藤塾が、公立の杜松学校となる",
+        "summary": "明治12年、下蛇窪の伊藤塾が、創始者の杜松斎景湖（伊藤清一郎）の名をつけた公立の杜松学校になった。",
+        "description": "景湖は、邸内に寺子屋を設けた下蛇窪村の名主である。解説シートは、品川の学校の設立はどれも当時の人々の先見と努力の賜物だったと結んでいる。",
+        "year": 1879,
+        "yearEnd": null,
+        "yearText": "明治12年（1879年）",
+        "era": "meiji",
+        "areas": ["ebara"],
+        "categories": ["culture"],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1812-keiko",
+          "ev-1878-keiyo-gakko"
+        ],
+        "relatedPeople": ["pe-ito-keiko"],
+        "sources": [
+          {
+            "ref": "sgw-rekishikan-kaisetsu",
+            "locator": "品川歴史館解説シートNo.9「品川の学校」（2006年2月第6版）1頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1944-sokai-kunai-kaishi",
+        "name": "区内の国民学校で学童の集団疎開が始まる",
+        "summary": "昭和19年8月14日から、品川区内の国民学校で学童の集団疎開が始まった。荏原区では21日から28日にかけて出発した。",
+        "description": "品川区は、14日から19日に八王子市と西・南多摩郡へ20校約6,500人が出発した。荏原区は静岡県へ11校約4,000人、富山県へ5校約1,500人が出発した。8月4日に城南第二国民学校が瑞穂町へ出発して東京の第一陣となってから、10日後のことである。",
+        "year": 1944,
+        "yearEnd": null,
+        "yearText": "昭和19年（1944年）8月14日〜28日",
+        "era": "showa-pre",
+        "areas": [
+          "shinagawa",
+          "ebara"
+        ],
+        "categories": [
+          "war",
+          "life"
+        ],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1944-gakudo-shudan-sokai"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-rekishikan-kaisetsu",
+            "locator": "品川歴史館解説シートNo.6「品川の学童疎開」（2006年2月第6版）1頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1945-sokai-dai2ji",
+        "name": "品川・荏原両区で、1・2年生も対象の第二次集団疎開が始まる",
+        "summary": "昭和20年3〜4月、品川・荏原の両区で、1・2年生も対象とした第二次の集団疎開が始まった。荏原区の学童は富山県へ向かった。",
+        "description": "それまでの集団疎開は3年生以上が対象で、1・2年生は対象外だった。",
+        "year": 1945,
+        "yearEnd": null,
+        "yearText": "昭和20年（1945年）3月〜4月",
+        "era": "showa-pre",
+        "areas": [
+          "shinagawa",
+          "ebara"
+        ],
+        "categories": [
+          "war",
+          "life"
+        ],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1944-sokai-kunai-kaishi"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-rekishikan-kaisetsu",
+            "locator": "品川歴史館解説シートNo.6「品川の学童疎開」（2006年2月第6版）1〜2頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1945-sokai-gakuryo-shoshitsu",
+        "name": "疎開先の学寮が空襲を受けて、5月から8月に9か所が全焼する",
+        "summary": "昭和20年5月25日、7月6日、8月2日の空襲で、品川・荏原の学童の疎開先の学寮が計9か所全焼した。学童は全員無事だった。",
+        "description": "5月25日はB29の大空襲で南多摩郡の3つの学寮（妙延寺・万松寺・宝蔵院）が焼け、7月6日の八王子空襲で円通寺の学寮が焼けた。8月2日の八王子大空襲では5つの学寮が全焼し、観栖寺の学寮にも焼夷弾が4か所に落ちた。いずれも学童は避難して無事だった。",
+        "year": 1945,
+        "yearEnd": null,
+        "yearText": "昭和20年（1945年）5月25日〜8月2日",
+        "era": "showa-pre",
+        "areas": [
+          "shinagawa",
+          "ebara"
+        ],
+        "categories": ["war"],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1945-sokai-kidan-gisei"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-rekishikan-kaisetsu",
+            "locator": "品川歴史館解説シートNo.6「品川の学童疎開」（2006年2月第6版）2頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1945-sokai-kidan-gisei",
+        "name": "疎開先で、機銃掃射を受けた2人の学童が亡くなる",
+        "summary": "昭和20年7月、八王子方面で、原国民学校の4年生が戦闘機の銃弾を受けて亡くなり、第一日野国民学校の5年生が機銃掃射を受けて翌日亡くなった。",
+        "description": "解説シートは、8日に原国民学校の4年生が米軍戦闘機P51の銃弾を受けて亡くなり、27日午後2時ごろ、第一日野国民学校の5年生が八王子方面から来た戦闘機の機銃掃射を受けて翌日亡くなったと記録している。",
+        "year": 1945,
+        "yearEnd": null,
+        "yearText": "昭和20年（1945年）7月8日・27日",
+        "era": "showa-pre",
+        "areas": [
+          "shinagawa",
+          "ebara"
+        ],
+        "categories": ["war"],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1945-sokai-gakuryo-shoshitsu"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-rekishikan-kaisetsu",
+            "locator": "品川歴史館解説シートNo.6「品川の学童疎開」（2006年2月第6版）2頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1945-sokai-aomori",
+        "name": "静岡県に疎開した荏原区の11校が、青森県へ再疎開する",
+        "summary": "昭和20年6月1日から12日にかけて、静岡県に疎開していた荏原区の11校の学童が、戦禍を避けて青森県へ再び疎開した。",
+        "description": "写真の解説に、静岡県から青森県大鰐に再疎開した宮前国民学校の学童たちが載っている。",
+        "year": 1945,
+        "yearEnd": null,
+        "yearText": "昭和20年（1945年）6月1日〜12日",
+        "era": "showa-pre",
+        "areas": ["ebara"],
+        "categories": [
+          "war",
+          "life"
+        ],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1944-sokai-kunai-kaishi"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-rekishikan-kaisetsu",
+            "locator": "品川歴史館解説シートNo.6「品川の学童疎開」（2006年2月第6版）2頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1945-sokai-fukki",
+        "name": "疎開学童の復帰が通達され、9月末から引き揚げが始まる",
+        "summary": "昭和20年9月26日に文部省が疎開学童の復帰を通達し、30日から学童は次々に疎開地から引き揚げた。12月13日には歓迎学芸会が開かれた。",
+        "description": "学芸会では、派遣された職員に対して都長官の感謝の言葉が伝えられた。解説シートは、全校の復帰が済むまでに数か月かかったと述べている。",
+        "year": 1945,
+        "yearEnd": null,
+        "yearText": "昭和20年（1945年）9月26日〜12月13日",
+        "era": "showa-post",
+        "areas": [
+          "shinagawa",
+          "ebara"
+        ],
+        "categories": [
+          "war",
+          "life"
+        ],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1944-gakudo-shudan-sokai"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-rekishikan-kaisetsu",
+            "locator": "品川歴史館解説シートNo.6「品川の学童疎開」（2006年2月第6版）1〜2頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1890-shinagawa-denki-kaisha",
+        "name": "品川電灯会社が設立される",
+        "summary": "明治23年、品川に品川電灯会社が設立された。",
+        "description": "解説シートによれば、電気が一般に普及するのは明治40年ごろからで、大正になっても品川町の商店にはガスと電灯の両方を備えた家が多かった。",
+        "year": 1890,
+        "yearEnd": null,
+        "yearText": "明治23年（1890年）",
+        "era": "meiji",
+        "areas": ["shinagawa"],
+        "categories": [
+          "industry",
+          "life"
+        ],
+        "certainty": "fact",
+        "variants": [
+          {
+            "claim": "本文は設立の年を「明治23年(1990)」と書き、西暦が1890年の誤記である。",
+            "ref": "sgw-rekishikan-kaisetsu",
+            "locator": "品川歴史館解説シートNo.19「品川の電球工業」（2004年12月第4版）1頁"
+          }
+        ],
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-rekishikan-kaisetsu",
+            "locator": "品川歴史館解説シートNo.19「品川の電球工業」（2004年12月第4版）1頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1902-tokyo-denki-kitashinagawa",
+        "name": "東京電気が北品川に、電球のガラス球をつくる研究工場を設ける",
+        "summary": "明治35年、東京電気株式会社が北品川に、電球のガラス球を製造する研究工場を設けた。",
+        "description": "東京電気は、京橋の白熱舎が明治32年に社名を改めた会社である。明治44年には大井町に大井工場を設けてタングステン電球の製造を始めた。",
+        "year": 1902,
+        "yearEnd": null,
+        "yearText": "明治35年（1902年）",
+        "era": "meiji",
+        "areas": ["shinagawa"],
+        "categories": ["industry"],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1912-tokyo-denki-oi"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-rekishikan-kaisetsu",
+            "locator": "品川歴史館解説シートNo.19「品川の電球工業」（2004年12月第4版）1頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1946-xmas-bulb-yushutsu",
+        "name": "クリスマスツリー用電球の輸出が始まる",
+        "summary": "昭和21年、戦後の品川でクリスマスツリー用電球の輸出が始まり、翌年には400万個が輸出された。",
+        "description": "アメリカ向けの輸出クリスマスツリー用電球は、零細な家内工業に支えられ、戦前から品川の代表的な地場産業だった。解説シートは、戦後の復興が早かったと述べている。",
+        "year": 1946,
+        "yearEnd": null,
+        "yearText": "昭和21年（1946年）",
+        "era": "showa-post",
+        "areas": ["ward"],
+        "categories": ["industry"],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1936-yushutsu-denkyu-saikoki",
+          "ev-1958-xmas-bulb-kumiai"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-rekishikan-kaisetsu",
+            "locator": "品川歴史館解説シートNo.19「品川の電球工業」（2004年12月第4版）1頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1958-xmas-bulb-kumiai",
+        "name": "日本輸出クリスマス電球工業組合が結成される",
+        "summary": "昭和33年、零細な業者の乱立による低価格競争を抑えるため、日本輸出クリスマス電球工業組合が結成された。",
+        "description": "組合は自主的に生産を調整し、価格の安定をはかった。解説シートの輸出の推移の表では、昭和35年に3億個、昭和41年に4億個を超えて最高を記録しており、品川区内の工場の生産量は日本一の約8割を占めていた。",
+        "year": 1958,
+        "yearEnd": null,
+        "yearText": "昭和33年（1958年）",
+        "era": "showa-post",
+        "areas": ["ward"],
+        "categories": ["industry"],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1946-xmas-bulb-yushutsu",
+          "ev-1964-xmas-bulb-akita"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-rekishikan-kaisetsu",
+            "locator": "品川歴史館解説シートNo.19「品川の電球工業」（2004年12月第4版）2頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1964-xmas-bulb-akita",
+        "name": "クリスマス電球の18工場が、秋田市郊外の新しい工場に移る",
+        "summary": "昭和39年、品川のクリスマスツリー用電球の18工場が、秋田市郊外に建てた新しい設備の工場へ移った。",
+        "description": "賃金の上昇や労働力不足に対し、生産性を高め、労働力の豊富な地方へ工場を移して競争力を保とうとした動きである。ただし必ずしも順調ではなく、秋田県、茨城県、新潟県、五日市町（多摩地区）などへの移転は、区内全工場約360のうちの6〜7パーセントにとどまった。区内には昭和40年でも組合に加盟する162工場があった。",
+        "year": 1964,
+        "yearEnd": null,
+        "yearText": "昭和39年（1964年）",
+        "era": "showa-post",
+        "areas": ["ward"],
+        "categories": ["industry"],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1958-xmas-bulb-kumiai",
+          "ev-1971-xmas-bulb-decline"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-rekishikan-kaisetsu",
+            "locator": "品川歴史館解説シートNo.19「品川の電球工業」（2004年12月第4版）2頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1872-izu-chohachi-shinagawa",
+        "name": "伊豆長八が品川に招かれ、土蔵相模などに漆喰鏝絵を手がける",
+        "summary": "明治5年、左官の名工伊豆長八が貸座敷の相模屋の要請を受けて品川に赴き、明治5〜6年に品川で集中して作品を残した。",
+        "description": "解説シートの一覧では、長八とその門下の鏝絵は、土蔵相模（北品川1丁目）、寄木神社（東品川1丁目）、善福寺（北品川1丁目）、袖ヶ崎神社（東五反田3丁目）、松登楼（北品川1丁目）の5か所にあった。現存するのは寄木神社の「天鈿女命功績図」と善福寺の作品で、ほかは消失している。長八の作品は建築の装飾が中心のため、東京の作品の多くが関東大震災や戦災で失われた。",
+        "year": 1872,
+        "yearEnd": 1873,
+        "yearText": "明治5年（1872年）〜明治6年（1873年）",
+        "era": "meiji",
+        "areas": ["shinagawa"],
+        "categories": [
+          "culture",
+          "life"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": ["pe-izu-chohachi"],
+        "sources": [
+          {
+            "ref": "sgw-rekishikan-kaisetsu",
+            "locator": "品川歴史館解説シートNo.22「伊豆長八の漆喰鏝絵」（2007年3月4版）2頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1901-emi-bunshi-sumo",
+        "name": "江見水蔭の邸で文士相撲大会が開かれる",
+        "summary": "明治34年10月、北品川・陣屋横町に転居した作家の江見水蔭が、邸で文士相撲大会を開いた。",
+        "description": "江見は相撲好きがこうじ、転居した時に文士相撲を思いつき、土俵を築いた。大会には坪井正五郎、与謝野鉄幹、泉鏡花のほか小説家や画家ら200名余りが集まり、盛大だったという。",
+        "year": 1901,
+        "yearEnd": null,
+        "yearText": "明治34年（1901年）10月",
+        "era": "meiji",
+        "areas": ["shinagawa"],
+        "categories": ["culture"],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": ["pe-emi-suiin"],
+        "sources": [
+          {
+            "ref": "sgw-rekishikan-kaisetsu",
+            "locator": "品川歴史館解説シートNo.25「品川ゆかりの文人たち（1）」（2006年2月第2版）2頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1904-emi-taiko-ibutsu-chinretsujo",
+        "name": "江見水蔭が南品川に転居し、自宅に太古遺物陳列所を設ける",
+        "summary": "明治37年7月、江見水蔭が南品川1丁目の御蔵山稲荷神社の裏に転居し、自宅に太古遺物陳列所を設けて公開した。",
+        "description": "江見は遺跡の発掘に熱中し、太古遺跡研究会（翌明治38年5月に発足）を主宰していた。初めて大井の権現台貝塚を発掘したのは明治35年の秋である。のちに『地底探検記』『地中の秘密』『三千年前』の考古小説3部作を残した。",
+        "year": 1904,
+        "yearEnd": null,
+        "yearText": "明治37年（1904年）7月",
+        "era": "meiji",
+        "areas": ["shinagawa"],
+        "categories": [
+          "culture",
+          "site"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-gongendai-lost",
+          "ev-1908-emi-omori-rankutsu"
+        ],
+        "relatedPeople": ["pe-emi-suiin"],
+        "sources": [
+          {
+            "ref": "sgw-rekishikan-kaisetsu",
+            "locator": "品川歴史館解説シートNo.25「品川ゆかりの文人たち（1）」（2006年2月第2版）2頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1953-yoshikawa-shinagawa",
+        "name": "吉川英治が北品川に住み、品川文化人クラブの会長を務める",
+        "summary": "昭和28年8月、作家の吉川英治が子どもの通学のために北品川5丁目へ移り、昭和32年5月に渋谷区へ転居するまで5年ほど品川に住んだ。",
+        "description": "品川では『新・平家物語』を書き継ぎ、昭和30年からは『忘れ残りの記』を連載した。品川文化人クラブの会長を引き受け、東海寺墓地にある江戸時代中期の国学者賀茂真淵の墓の補修のために募金を行って整備を進めた。",
+        "year": 1953,
+        "yearEnd": 1957,
+        "yearText": "昭和28年（1953年）8月〜昭和32年（1957年）5月",
+        "era": "showa-post",
+        "areas": ["shinagawa"],
+        "categories": [
+          "culture",
+          "life"
+        ],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1926-takuan-mabuchi-shiseki"],
+        "relatedPeople": ["pe-yoshikawa-eiji"],
+        "sources": [
+          {
+            "ref": "sgw-rekishikan-kaisetsu",
+            "locator": "品川歴史館解説シートNo.25「品川ゆかりの文人たち（1）」（2006年2月第2版）1頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1673-nori-hibi-yoshoku",
+        "name": "品川の漁業者が、粗朶ヒビによる海苔の養殖法を見つけたと伝わる",
+        "summary": "延宝年間のころ、品川の漁業者が魚簀の木柵に海苔が生えているのを見つけ、それが粗朶ヒビを海中に立てる養殖法につながったと伝わる。",
+        "description": "暴風で流れ着いた木や竹の柵に海苔が育つのを見て養殖法を思いついたとも言われる。ヒビには江戸時代から明治の終わりごろまで粗朶が盛んに使われたが、需要に追いつかず、やがて孟宗竹に代わり、昭和5年にはほとんどが竹ヒビになった。",
+        "year": null,
+        "yearEnd": 1681,
+        "yearText": "延宝年間（1673年〜1681年）ごろ",
+        "era": "kinsei",
+        "areas": [
+          "shinagawa",
+          "oi"
+        ],
+        "categories": [
+          "industry",
+          "life"
+        ],
+        "certainty": "estimate",
+        "relatedEvents": ["ev-1883-nori-ishoku"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-rekishikan-kaisetsu",
+            "locator": "品川歴史館解説シート「品川の海苔」（2021年1月）1頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1963-nori-shinagawa-makuhiki",
+        "name": "品川の海苔づくりが終わる",
+        "summary": "昭和38年、前年の漁業権の放棄を受けて、品川の海苔づくりが終わった。",
+        "description": "品川では昭和30年に約9,500万枚の海苔を生産していたが、東京港の建設のために昭和37年を限りに漁業権が全面的に放棄された。解説シートには、昭和38年2月9日の品川最後の海苔採りの写真が載っている。",
+        "year": 1963,
+        "yearEnd": null,
+        "yearText": "昭和38年（1963年）",
+        "era": "showa-post",
+        "areas": [
+          "shinagawa",
+          "oi"
+        ],
+        "categories": [
+          "industry",
+          "life"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1962-gyogyoken-hoki",
+          "ev-1883-nori-ishoku"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-rekishikan-kaisetsu",
+            "locator": "品川歴史館解説シート「品川の海苔」（2021年1月）2頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1960-minamishinagawa-yokoana",
+        "name": "南品川の工場拡張工事で横穴墓群が見つかり、調査される",
+        "summary": "昭和35年、南品川のゼームス坂上で、工場の拡張工事中に横穴墓群が発見され、調査された。",
+        "description": "調査では人骨と鉄製の釧（腕輪）の破片が出土した。大井鹿嶋遺跡（いまの品川歴史館の所在地）に近いため、解説シートは両者の関連を想起させるとしている。区内の横穴墓は、このほかに平成12年（2000年）調査の大井金子山横穴墓群が知られる。",
+        "year": 1960,
+        "yearEnd": null,
+        "yearText": "昭和35年（1960年）",
+        "era": "showa-post",
+        "areas": ["shinagawa"],
+        "categories": ["site"],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-2000-oikanekoyama-chosa",
+          "ev-kodai-yokoana"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-rekishikan-kaisetsu",
+            "locator": "品川歴史館解説シートNo.30「品川の横穴墓」（2009年3月初版）2頁"
           }
         ],
         "verifiedAt": "2026-12-15"
