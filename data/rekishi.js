@@ -435,6 +435,139 @@ window.SHINAGAWA_DB.rekishi = {
       "note": "しながわ大学連携推進協議会の成り立ち・会員・活動を紹介する区の冊子。公式サイトのPDFは令和8年（2026年）10月のリニューアルで動いたため、リンクはインターネットアーカイブの保存版。"
     },
     {
+      "id": "tokyo-kaijo-koen-shokai",
+      "label": "東京都港湾局「海上公園の紹介」（平成29年12月）",
+      "publisher": "東京都港湾局",
+      "url": "https://www.kouwan.metro.tokyo.lg.jp/documents/d/kouwan/24738_171225kaijoukouennosyoukai",
+      "note": "公園ごとに、開園の日・広さ・所在地を1頁にまとめた資料。広さや設備は平成29年の時点のもの。"
+    },
+    {
+      "id": "tokyo-kaijo-koen-gaiyo-r7",
+      "label": "東京都港湾局「事業概要 令和7年版」第8章 新たな海上公園への取組",
+      "publisher": "東京都港湾局",
+      "url": "https://www.kouwan.metro.tokyo.lg.jp/documents/d/kouwan/08kaijyoukouenr7",
+      "note": "海上公園構想の経緯と、年度ごとに開園・拡張・移管した公園の表。都全体の資料なので、区内の公園だけを使う。locator は冊子に印刷されたページ番号。"
+    },
+    {
+      "id": "spf-tennozu-2016",
+      "label": "小泉武衡「『水辺空間の開発』に想う」（Ocean Newsletter 第389号、2016年10月20日）",
+      "publisher": "笹川平和財団海洋政策研究所",
+      "url": "https://www.spf.org/opri/newsletter/389_3.html",
+      "note": "寺田倉庫の元取締役で、天王洲総合開発協議会の事務局長を務めた筆者による、再開発と水辺利用の回想。沿革の文章は写さず、年・数・場所の事実だけを自分の言葉で書いている。"
+    },
+    {
+      "id": "tennozu-isle-history",
+      "label": "天王洲アイル「天王洲の歴史」",
+      "publisher": "一般社団法人エリアマネジメントTENNOZ",
+      "url": "https://www.e-tennoz.com/whatstennoz/history.html",
+      "note": "再開発の始まりと、街のつくりの紹介。"
+    },
+    {
+      "id": "sgw-kensetsu-iinkai-20190610",
+      "label": "品川区議会 建設委員会資料「天王洲地区における景観形成基準（案）について」（令和元年6月10日）",
+      "publisher": "品川区議会",
+      "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/31061125.pdf",
+      "note": "地区の成り立ちと、まちづくりに関わる団体の紹介を使う。基準は案の段階の資料なので、重点地区に指定された日の根拠にはしない。"
+    },
+    {
+      "id": "tokyo-unga-tennozu-r6",
+      "label": "東京都港湾局「運河ルネサンスによる取組（品川浦・天王洲地区）」令和6年度",
+      "publisher": "東京都港湾局",
+      "url": "https://www.kouwan.metro.tokyo.lg.jp/documents/d/kouwan/250903_tennouzu",
+      "note": "協議会の設立・地区の指定と、桟橋や水上レストランの設置の年月が載る1枚の資料。"
+    },
+    {
+      "id": "tokyo-tokeiba-enkaku",
+      "label": "東京都競馬株式会社「沿革」",
+      "publisher": "東京都競馬株式会社",
+      "url": "https://tokyotokeiba.co.jp/company/history/",
+      "note": "大井競馬場の施設を持つ会社の年表。区外の施設の項目は使わない。"
+    },
+    {
+      "id": "tokyo-shinagawa-byoin-enkaku",
+      "label": "東京品川病院「病院沿革」",
+      "publisher": "東京品川病院",
+      "url": "https://tokyo-shinagawa.jp/about/history",
+      "note": "昭和20年の東芝大井病院からの年表。沿革の文章は写さず、年・数・場所の事実だけを自分の言葉で書いている。"
+    },
+    {
+      "id": "ntt-kanto-byoin-enkaku",
+      "label": "NTT東日本関東病院「病院概要」",
+      "publisher": "NTT東日本関東病院",
+      "url": "https://www.nmct.ntt-east.co.jp/aboutus/data/",
+      "note": "所在地と、昭和26年からの沿革。沿革の文章は写さず、年・数・場所の事実だけを自分の言葉で書いている。"
+    },
+    {
+      "id": "nms-kanto-byoin-2015",
+      "label": "亀山周二「『つなぐ』を使命としたNTT東日本関東病院」（日医大医会誌 11巻4号、2015年）",
+      "publisher": "日本医科大学医学会",
+      "url": "https://www.nms.ac.jp/sh/jmanms/pdf/011040205.pdf",
+      "note": "当時の院長による病院の紹介。開設の経緯と、一般への開放の事情が載る。locator は雑誌のページ番号。沿革の文章は写さず、年・数・場所の事実だけを自分の言葉で書いている。"
+    },
+    {
+      "id": "jihs-enkaku",
+      "label": "国立健康危機管理研究機構「沿革」",
+      "publisher": "国立健康危機管理研究機構",
+      "url": "https://www.jihs.go.jp/aboutus/history.html",
+      "note": "国立感染症研究所の前身である国立予防衛生研究所の沿革を使う。沿革の文章は写さず、年・数・場所の事実だけを自分の言葉で書いている。"
+    },
+    {
+      "id": "nijl-shiryokan-40",
+      "label": "『史料館の歩み四十年』（平成3年11月）",
+      "publisher": "国文学研究資料館",
+      "url": "https://kokubunken.repo.nii.ac.jp/record/3290/files/SH40H.pdf",
+      "note": "史料館の建物（旧三井文庫）と開館式の写真の説明を使う。"
+    },
+    {
+      "id": "nijl-10nen-2002",
+      "label": "国文学研究資料館の「この10年」の概要（国文学研究資料館学術情報リポジトリ）",
+      "publisher": "国文学研究資料館",
+      "url": "https://kokubunken.repo.nii.ac.jp/record/1555/files/SJ302.pdf",
+      "note": "平成4年度から平成14年度までの歩み。史料館の発足から後の経緯も載る。沿革の文章は写さず、年・数・場所の事実だけを自分の言葉で書いている。"
+    },
+    {
+      "id": "nijl-gaiyo-2016",
+      "label": "『国文学研究資料館 概要』2016年度",
+      "publisher": "国文学研究資料館",
+      "url": "https://kokubunken.repo.nii.ac.jp/record/1941/files/SG2016J.pdf",
+      "note": "戸越での創設と、立川への移転の経緯が載る。"
+    },
+    {
+      "id": "archives-jad-nijl",
+      "label": "国立公文書館「ジャパン・アーカイブズ・ディスカバリー」国文学研究資料館",
+      "publisher": "国立公文書館",
+      "url": "https://www.archives.go.jp/jad/repository/JP-1004914.html",
+      "note": "史料館の設置から立川への移転までの年月と、移転前の所在地（品川区豊町）の確認に使う。"
+    },
+    {
+      "id": "toc-enkaku",
+      "label": "株式会社テーオーシー「会社案内」",
+      "publisher": "株式会社テーオーシー",
+      "url": "https://www.toc.co.jp/toc/ir-new/company/",
+      "note": "星製薬としての創業からの沿革。区外の施設の項目は使わない。"
+    },
+    {
+      "id": "meidensha-enkaku",
+      "label": "株式会社明電舎「沿革」",
+      "publisher": "株式会社明電舎",
+      "url": "https://www.meidensha.co.jp/corporate/corp_05/",
+      "note": "明治30年の創業からの年表。区内の工場と本社の項目だけを使う。"
+    },
+    {
+      "id": "nikon-rekishi",
+      "label": "株式会社ニコン「歴史」",
+      "publisher": "株式会社ニコン",
+      "url": "https://www.jp.nikon.com/company/corporate/history/",
+      "note": "大正6年の創立からの年表。区内の工場と本社の項目だけを使う。沿革の文章は写さず、年・数・場所の事実だけを自分の言葉で書いている。"
+    },
+    {
+      "id": "togoshi-ginza-about",
+      "label": "戸越銀座商店街「戸越銀座商店街について」",
+      "publisher": "戸越銀座商店街連合会",
+      "url": "https://www.togoshiginza.jp/about",
+      "note": "商店街の成り立ちと地名の由来。言い伝えとして書かれた部分は、確からしさを「伝承」にする。"
+    },
+    {
       "id": "sgw-machizukuri-ayumi",
       "label": "品川区「第2章 品川区の概況と課題」2.1 市街地形成のあゆみ（まちづくりの検討資料）",
       "publisher": "品川区",
