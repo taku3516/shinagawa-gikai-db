@@ -15485,6 +15485,324 @@ window.SHINAGAWA_DB.rekishiEvents = {
           }
         ],
         "verifiedAt": "2026-12-14"
+      },
+      {
+        "id": "ev-2008-kihon-kosou-sakutei",
+        "name": "品川区が基本構想を策定し、将来像を「輝く笑顔 住み続けたいまち しながわ」と定める",
+        "summary": "平成20年（2008年）4月、品川区は基本構想を策定し、区の将来像を「輝く笑顔 住み続けたいまち しながわ」とした。",
+        "description": "区勢要覧（2026年版）は、基本構想を、区民と区との共同指針として2008（平成20）年4月に策定したと記す。3つの理念（暮らしが息づく国際都市をつくる、伝統と文化を育み活かす、区民と区との協働で「私たちのまち」をつくる）と、5つの都市像（だれもが輝くにぎわい都市、未来を創る子育て・教育都市、みんなで築く健康・福祉都市、次代につなぐ環境都市、暮らしを守る安全・安心都市）に基づき、区が向かうべき基本的方向性を示したという。",
+        "year": 2008,
+        "yearText": "平成20年（2008年）",
+        "era": "heisei-reiwa",
+        "areas": ["ward"],
+        "categories": ["admin"],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-kusei-youran",
+            "locator": "区勢要覧（2026年版）「区の計画・組織・財政・区議会など」「品川区の計画」基本構想 9頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-2009-choki-kihon-keikaku-sakutei",
+        "name": "品川区が最上位の行政計画として長期基本計画を策定する",
+        "summary": "平成21年（2009年）、品川区は基本構想を実現するための最上位の行政計画として長期基本計画を策定した。平成26年（2014年）に改訂している。",
+        "description": "区勢要覧（2026年版）は、長期基本計画を、基本構想を実現するための区の最上位の行政計画として2009（平成21）年に策定し、2014（平成26）年に改訂したと記す。",
+        "year": 2009,
+        "yearText": "平成21年（2009年）",
+        "era": "heisei-reiwa",
+        "areas": ["ward"],
+        "categories": ["admin"],
+        "certainty": "fact",
+        "relatedEvents": ["ev-2008-kihon-kosou-sakutei"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-kusei-youran",
+            "locator": "区勢要覧（2026年版）「区の計画・組織・財政・区議会など」「品川区の計画」長期基本計画 9頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-2020-choki-kihon-keikaku-shinkei",
+        "name": "品川区が新しい長期基本計画を策定する",
+        "summary": "令和2年（2020年）4月、品川区は新しい長期基本計画を策定した。",
+        "description": "区勢要覧（2026年版）は、区内外の社会経済状況の変化や今後の将来動向を考慮したうえで、2020（令和2）年4月に新しい長期基本計画を策定したと記す。新計画は「未来につなぐ4つの視点」と、「地域」「人」「安全」の3つの政策分野で施策を進めるという。",
+        "year": 2020,
+        "yearText": "令和2年（2020年）",
+        "era": "heisei-reiwa",
+        "areas": ["ward"],
+        "categories": ["admin"],
+        "certainty": "fact",
+        "relatedEvents": ["ev-2009-choki-kihon-keikaku-sakutei"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-kusei-youran",
+            "locator": "区勢要覧（2026年版）「区の計画・組織・財政・区議会など」「品川区の計画」長期基本計画 9頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1974-yoron-chosa-kaishi",
+        "name": "品川区が区民を対象にした世論調査を始める",
+        "summary": "区勢要覧（2026年版）によれば、品川区は昭和49年（1974年）から、区民を対象にした世論調査を2年に一度行っている。",
+        "description": "区勢要覧（2026年版）は、1974（昭和49）年から2年に一度、区民を対象に世論調査を実施していると記す。2024（令和6）年の調査では、品川区に「ずっと住みたい」「当分は住みたい」と答えた人が9割を超え（92.6％）、定住意向は高いとしている。",
+        "year": 1974,
+        "yearText": "昭和49年（1974年）",
+        "era": "showa-post",
+        "areas": ["ward"],
+        "categories": [
+          "admin",
+          "life"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-kusei-youran",
+            "locator": "区勢要覧（2026年版）「区の計画・組織・財政・区議会など」「協働による区政運営の推進」世論調査 12頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1984-portland-shimai-toshi",
+        "name": "ポートランド市（米国メイン州）が品川区の姉妹都市になる",
+        "summary": "区勢要覧は、ポートランド市（米国メイン州）を品川区の姉妹都市とし、昭和59年（1984年）と記す。",
+        "description": "区勢要覧（2026年版）は「国際友好都市」の表に、ポートランド市（米国メイン州）を姉妹都市として挙げ、1984（昭和59）年と記す。表は年だけを示し、月日や手続きは書いていない。",
+        "year": 1984,
+        "yearText": "昭和59年（1984年）",
+        "era": "showa-post",
+        "areas": ["ward"],
+        "categories": [
+          "admin",
+          "life"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-kusei-youran",
+            "locator": "区勢要覧（2026年版）「人 すこやか 共生」「多文化共生、国際交流の推進」国際交流 21頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1991-geneve-yuko-toshi",
+        "name": "ジュネーヴ市（スイス連邦）が品川区の友好都市になる",
+        "summary": "区勢要覧は、ジュネーヴ市（スイス連邦）を品川区の友好都市とし、平成3年（1991年）と記す。",
+        "description": "区勢要覧（2026年版）は「国際友好都市」の表に、ジュネーヴ市（スイス連邦）を友好都市として挙げ、1991（平成3）年と記す。表は年だけを示し、月日や手続きは書いていない。",
+        "year": 1991,
+        "yearText": "平成3年（1991年）",
+        "era": "heisei-reiwa",
+        "areas": ["ward"],
+        "categories": [
+          "admin",
+          "life"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-kusei-youran",
+            "locator": "区勢要覧（2026年版）「人 すこやか 共生」「多文化共生、国際交流の推進」国際交流 21頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1993-auckland-yuko-toshi",
+        "name": "オークランド市（ニュージーランド）が品川区の友好都市になる",
+        "summary": "区勢要覧は、オークランド市（ニュージーランド）を品川区の友好都市とし、平成5年（1993年）と記す。",
+        "description": "区勢要覧（2026年版）は「国際友好都市」の表に、オークランド市（ニュージーランド）を友好都市として挙げ、1993（平成5）年と記す。表は年だけを示し、月日や手続きは書いていない。",
+        "year": 1993,
+        "yearText": "平成5年（1993年）",
+        "era": "heisei-reiwa",
+        "areas": ["ward"],
+        "categories": [
+          "admin",
+          "life"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-kusei-youran",
+            "locator": "区勢要覧（2026年版）「人 すこやか 共生」「多文化共生、国際交流の推進」国際交流 21頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-2005-kakko-shushu-zenku",
+        "name": "ごみの各戸収集が区内全域で始まる",
+        "summary": "区勢要覧（2026年版）によれば、品川区は平成17年（2005年）から、区内全域でごみの各戸収集を行っている。",
+        "description": "区勢要覧（2026年版）は、分別意識の向上を目的とする各戸収集を、2005（平成17）年から区内全域で実施していると記す。",
+        "year": 2005,
+        "yearText": "平成17年（2005年）",
+        "era": "heisei-reiwa",
+        "areas": ["ward"],
+        "categories": ["life"],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-kusei-youran",
+            "locator": "区勢要覧（2026年版）「安全 あんしん 持続」「環境にやさしいまちづくりの推進」各戸収集 22頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-2019-kita-shinagawa-ekimae-keikaku",
+        "name": "北品川駅前広場の整備が都市計画決定される",
+        "summary": "令和元年（2019年）6月、北品川駅前広場の整備が都市計画決定され、令和2年（2020年）4月に事業認可を得た。",
+        "description": "区勢要覧（2026年版）によると、京浜急行線の連続立体交差事業にあわせ、交通結節機能の強化と、イベントなどもできる歩行者中心の新たな駅前広場の整備に取り組んでいる。北品川駅の駅前広場は、令和元年6月に都市計画決定し、令和2年4月に事業認可を取得した。",
+        "year": 2019,
+        "yearText": "令和元年（2019年）",
+        "era": "heisei-reiwa",
+        "areas": ["shinagawa"],
+        "categories": [
+          "transport",
+          "building"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-kusei-youran",
+            "locator": "区勢要覧（2026年版）「安全 あんしん 持続」「交通環境の整備」駅前広場等の整備の推進 24頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-2023-togoshi-koen-ekimae-keikaku",
+        "name": "戸越公園駅前広場の整備が都市計画決定される",
+        "summary": "令和5年（2023年）10月、戸越公園駅前広場の整備が都市計画決定され、令和8年（2026年）2月に事業認可を得た。",
+        "description": "区勢要覧（2026年版）によると、東急大井町線の連続立体交差事業にあわせ、交通結節機能の強化と、イベントなどもできる歩行者中心の新たな駅前広場の整備に取り組んでいる。戸越公園駅の駅前広場は、令和5年10月に都市計画決定し、令和8年2月に事業認可を取得した。",
+        "year": 2023,
+        "yearText": "令和5年（2023年）",
+        "era": "heisei-reiwa",
+        "areas": ["ebara"],
+        "categories": [
+          "transport",
+          "building"
+        ],
+        "certainty": "fact",
+        "relatedEvents": ["ev-2019-kita-shinagawa-ekimae-keikaku"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-kusei-youran",
+            "locator": "区勢要覧（2026年版）「安全 あんしん 持続」「交通環境の整備」駅前広場等の整備の推進 24頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-2022-community-bus-shiko",
+        "name": "西大井駅と大森駅を結ぶコミュニティバスの試行運行が始まる",
+        "summary": "令和4年（2022年）3月、西大井駅と大森駅を結ぶ区間でコミュニティバスの試行運行が始まった。",
+        "description": "区勢要覧（2026年版）は、西大井駅と大森駅の間を結ぶ区間で、令和4年3月からコミュニティバスの試行運行が始まったと記す。",
+        "year": 2022,
+        "yearText": "令和4年（2022年）",
+        "era": "heisei-reiwa",
+        "areas": ["ward"],
+        "categories": ["transport"],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-kusei-youran",
+            "locator": "区勢要覧（2026年版）「安全 あんしん 持続」「交通環境の整備」地域公共交通の充実 24頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-2025-ai-ondemand-jisso",
+        "name": "荏原地区の一部でAIオンデマンド交通の実証運行が始まる",
+        "summary": "令和7年（2025年）7月、荏原地区の一部のエリアで、AIオンデマンド交通の実証運行が始まった。",
+        "description": "区勢要覧（2026年版）は、新たな交通サービスであるAIオンデマンド交通の実証運行を、荏原地区の一部エリアで令和7年7月から始めていると記す。",
+        "year": 2025,
+        "yearText": "令和7年（2025年）",
+        "era": "heisei-reiwa",
+        "areas": ["ebara"],
+        "categories": ["transport"],
+        "certainty": "fact",
+        "relatedEvents": ["ev-2022-community-bus-shiko"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-kusei-youran",
+            "locator": "区勢要覧（2026年版）「安全 あんしん 持続」「交通環境の整備」地域公共交通の充実 24頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-2021-shuwa-gengo-jorei",
+        "name": "品川区手話言語条例が制定される",
+        "summary": "令和3年（2021年）7月、品川区は手話言語条例を制定した。",
+        "description": "区勢要覧（2026年版）は、令和3年7月に品川区手話言語条例を制定し、手話を必要とする方が安心して生活できる地域社会の実現を目指すと記す。手話は言語であるとの認識のもと、区民向けの手話体験講座や手話普及動画などで理解の促進と普及を行ってきたという。",
+        "year": 2021,
+        "yearText": "令和3年（2021年）",
+        "era": "heisei-reiwa",
+        "areas": ["ward"],
+        "categories": [
+          "admin",
+          "life"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-kusei-youran",
+            "locator": "区勢要覧（2026年版）「人 すこやか 共生」「障害者福祉」手話は言語 手話でつながる 21頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-2025-ohara-jido-hattatsu-center",
+        "name": "品川区立大原児童発達支援センターが開設される",
+        "summary": "令和7年（2025年）9月、品川区立大原児童発達支援センターが開設された。",
+        "description": "区勢要覧（2026年版）は、令和7年9月に品川区立大原児童発達支援センターが開設したと記す。子どもの発達支援に関する区の中核的施設として、発達支援室や遊戯室を備え、発達段階に応じた支援を行っている。2階に併設するインクルーシブひろばベルは、医療的ケアが必要な子どもやその保護者を中心に、安心安全に過ごせる場を提供しているという。",
+        "year": 2025,
+        "yearText": "令和7年（2025年）",
+        "era": "heisei-reiwa",
+        "areas": ["ward"],
+        "categories": [
+          "building",
+          "life"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-kusei-youran",
+            "locator": "区勢要覧（2026年版）「人 すこやか 共生」「障害者福祉」品川区立大原児童発達支援センター 21頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
       }
   ]
 };
