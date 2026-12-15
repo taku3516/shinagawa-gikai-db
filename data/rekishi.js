@@ -302,6 +302,139 @@ window.SHINAGAWA_DB.rekishi = {
       "note": "区内の特定工場についての答弁。大井火力発電所が区内にあることの確認に使う。本文は収録済みの data/h29-committees-part-01.js で読んだ。"
     },
     {
+      "id": "toritsu-osaki-enkaku",
+      "label": "東京都立大崎高等学校「沿革」",
+      "publisher": "東京都立大崎高等学校",
+      "url": "https://www.metro.ed.jp/osaki-h/our_school/history.html",
+      "note": "明治44年の大崎町立の女子実業補習学校から始まる年表。校舎の焼失・移転・改称が月まで載る。沿革の文章は写さず、年・数・場所の事実だけを自分の言葉で書いている。"
+    },
+    {
+      "id": "toritsu-yashio-enkaku",
+      "label": "東京都立八潮高等学校「沿革」（PDF）",
+      "publisher": "東京都立八潮高等学校",
+      "url": "https://yashio-h.metro.ed.jp/site/zen/content/200001316.pdf",
+      "note": "大正7年の荏原郡立実科女学校から始まる年表。日付まで載る。locator はPDFのページ。沿革の文章は写さず、年・数・場所の事実だけを自分の言葉で書いている。"
+    },
+    {
+      "id": "toritsu-koyamadai-enkaku",
+      "label": "東京都立小山台高等学校「沿革」",
+      "publisher": "東京都立小山台高等学校",
+      "url": "https://www.metro.ed.jp/koyamadai-h/our_school/history.html",
+      "note": "大正12年の府立第八中学校から始まる全日制の年表。沿革の文章は写さず、年・数・場所の事実だけを自分の言葉で書いている。"
+    },
+    {
+      "id": "toritsu-koyamadai-teiji",
+      "label": "東京都立小山台高等学校 定時制課程「沿革」",
+      "publisher": "東京都立小山台高等学校",
+      "url": "https://koyamadai-h.metro.ed.jp/site/tei/page_0000000_00035.html",
+      "note": "昭和10年の府立第八夜間中学校から始まる定時制の年表。沿革の文章は写さず、年・数・場所の事実だけを自分の言葉で書いている。"
+    },
+    {
+      "id": "metrocit-enkaku",
+      "label": "東京都立産業技術高等専門学校「沿革」",
+      "publisher": "東京都立産業技術高等専門学校",
+      "url": "https://www.metro-cit.ac.jp/information/history.html",
+      "note": "前身の2校（品川・荒川）の沿革を左右に並べた表と、統合後の年表。品川の項目には左の列だけを使う。沿革の文章は写さず、年・数・場所の事実だけを自分の言葉で書いている。"
+    },
+    {
+      "id": "metrocit-access",
+      "label": "東京都立産業技術高等専門学校「アクセス」",
+      "publisher": "東京都立産業技術高等専門学校",
+      "url": "https://www.metro-cit.ac.jp/information/access.html",
+      "note": "品川キャンパスが東大井1丁目にあることの確認に使う。"
+    },
+    {
+      "id": "rissho-kosho-6",
+      "label": "『立正大学古書資料館通信』Vol.6（2018年3月）",
+      "publisher": "立正大学図書館",
+      "url": "https://rissho.repo.nii.ac.jp/record/9415/files/kosho06c.pdf",
+      "note": "日蓮宗の教育機関の移り変わりを、当時の新聞や宗規にもとづいてまとめた解説。locator は冊子に印刷されたページ番号。沿革の文章は写さず、年・数・場所の事実だけを自分の言葉で書いている。"
+    },
+    {
+      "id": "rissho-episode",
+      "label": "立正大学「立正大学のエピソード」",
+      "publisher": "立正大学",
+      "url": "https://www.ris.ac.jp/introduction/episode/index.html",
+      "note": "大学の成り立ちと、戦後の学部の広がり。空襲で校舎が焼けたことは載るが、日付は書かれていない。沿革の文章は写さず、年・数・場所の事実だけを自分の言葉で書いている。"
+    },
+    {
+      "id": "rissho-gakucho",
+      "label": "立正大学「歴代学長紹介」",
+      "publisher": "立正大学",
+      "url": "https://www.ris.ac.jp/introduction/presidents/index.html",
+      "note": "歴代の学長と在任期間の表。"
+    },
+    {
+      "id": "rissho-chuko-enkaku",
+      "label": "立正大学付属立正中学校・高等学校「行学二道・沿革」",
+      "publisher": "立正大学付属立正中学校・高等学校",
+      "url": "https://www.rissho-hs.ac.jp/guide/target/",
+      "note": "明治37年に大崎で開かれた中等科から続く年表。学校は平成25年に大田区西馬込へ移っている。沿革の文章は写さず、年・数・場所の事実だけを自分の言葉で書いている。"
+    },
+    {
+      "id": "hoshi-enkaku",
+      "label": "星薬科大学「沿革」",
+      "publisher": "星薬科大学",
+      "url": "https://www.hoshi.ac.jp/gaiyou/enkaku/",
+      "note": "明治44年からの年表。沿革の文章は写さず、年・数・場所の事実だけを自分の言葉で書いている。"
+    },
+    {
+      "id": "showa-enkaku",
+      "label": "昭和医科大学「昭和医科大学の歴史」",
+      "publisher": "昭和医科大学",
+      "url": "https://www.showa-u.ac.jp/about_us/history/index.html",
+      "note": "昭和3年の昭和医学専門学校の開校前後から令和7年までの年譜。「草創期」「成長・発展期」「充実期」に分かれる。沿革の文章は写さず、年・数・場所の事実だけを自分の言葉で書いている。"
+    },
+    {
+      "id": "seisen-enkaku",
+      "label": "清泉女子大学「学校の沿革・設立母体」",
+      "publisher": "清泉女子大学",
+      "url": "https://www.seisen-u.ac.jp/overview/history.html",
+      "note": "昭和10年の清泉寮からの沿革。横須賀から品川へ移った経緯が載る。沿革の文章は写さず、年・数・場所の事実だけを自分の言葉で書いている。"
+    },
+    {
+      "id": "seisen-shimadzu",
+      "label": "清泉女子大学「旧島津家本邸と清泉女子大学のあゆみ」",
+      "publisher": "清泉女子大学",
+      "url": "https://www.seisen-u.ac.jp/shimadzu/history.html",
+      "note": "建物の所有者である大学がまとめた、寛保3年からの土地と建物の年表。沿革の文章は写さず、年・数・場所の事実だけを自分の言葉で書いている。"
+    },
+    {
+      "id": "bunkyo-fuzoku-enkaku",
+      "label": "文教大学付属中学校・付属高等学校「沿革」",
+      "publisher": "文教大学付属中学校・高等学校",
+      "url": "https://www.bunkyo.ac.jp/jsh/school-profile/history.html",
+      "note": "昭和2年の立正幼稚園・立正裁縫女学校からの年表。沿革の文章は写さず、年・数・場所の事実だけを自分の言葉で書いている。"
+    },
+    {
+      "id": "hoyu-enkaku",
+      "label": "朋優学院高等学校「教育理念/メッセージ/沿革」",
+      "publisher": "朋優学院高等学校",
+      "url": "https://www.ho-yu.ed.jp/education/message/",
+      "note": "昭和21年の中延学園高等女学校からの年表。ページの下に所在地（西大井6丁目）が載る。沿革の文章は写さず、年・数・場所の事実だけを自分の言葉で書いている。"
+    },
+    {
+      "id": "sugino-ayumi",
+      "label": "杉野服飾大学「大学の歩み」",
+      "publisher": "杉野服飾大学",
+      "url": "https://www.sugino-fc.ac.jp/about/ayumi/index.html",
+      "note": "大正15年のドレスメーカースクールからの年表。沿革の文章は写さず、年・数・場所の事実だけを自分の言葉で書いている。"
+    },
+    {
+      "id": "sugino-museum",
+      "label": "杉野学園衣裳博物館 公式サイト",
+      "publisher": "杉野学園",
+      "url": "https://www.costumemuseum.jp/access/index.html",
+      "note": "博物館の所在地（上大崎4丁目）と収蔵の分野の確認に使う。"
+    },
+    {
+      "id": "sgw-daigaku-renkei-2019",
+      "label": "品川区「品川区と大学との連携推進2019」",
+      "publisher": "品川区",
+      "url": "https://web.archive.org/web/20191210134144/https://www.city.shinagawa.tokyo.jp/contentshozon/daigakurenkei2019.pdf",
+      "note": "しながわ大学連携推進協議会の成り立ち・会員・活動を紹介する区の冊子。公式サイトのPDFは令和8年（2026年）10月のリニューアルで動いたため、リンクはインターネットアーカイブの保存版。"
+    },
+    {
       "id": "sgw-machizukuri-ayumi",
       "label": "品川区「第2章 品川区の概況と課題」2.1 市街地形成のあゆみ（まちづくりの検討資料）",
       "publisher": "品川区",

@@ -1416,14 +1416,42 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "yearEnd": null,
         "yearText": "大正6年（1917年）",
         "era": "taisho",
-        "areas": ["osaki"],
-        "categories": ["building"],
+        "areas": [
+          "osaki"
+        ],
+        "categories": [
+          "building"
+        ],
         "certainty": "fact",
-        "relatedEvents": ["ev-2019-shimazu-juubun"],
-        "relatedPeople": ["pe-josiah-conder"],
-        "relatedPlaces": ["pl-a6c7b29cf9"],
-        "sources": [{ "ref": "bunka-online", "locator": "「旧島津家本邸 本館」（411775）、「旧島津家本邸 事務所」（441386）" }],
-        "verifiedAt": "2026-11-21"
+        "variants": [
+          {
+            "claim": "清泉女子大学の年表は、邸の竣工を大正4年（1915年）、落成を大正6年（1917年）とする。落成を披露した大正6年5月8日には大正天皇と皇后が訪れた。この項目は、文化財の資料に合わせて大正6年に置いている。",
+            "ref": "seisen-shimadzu",
+            "locator": "「旧島津家本邸と清泉女子大学のあゆみ」"
+          }
+        ],
+        "relatedEvents": [
+          "ev-2019-shimazu-juubun",
+          "ev-1881-shimazu-gyoko",
+          "ev-1929-shimazu-baikyaku"
+        ],
+        "relatedPeople": [
+          "pe-josiah-conder"
+        ],
+        "relatedPlaces": [
+          "pl-a6c7b29cf9"
+        ],
+        "sources": [
+          {
+            "ref": "bunka-online",
+            "locator": "「旧島津家本邸 本館」（411775）、「旧島津家本邸 事務所」（441386）"
+          },
+          {
+            "ref": "seisen-shimadzu",
+            "locator": "「旧島津家本邸と清泉女子大学のあゆみ」"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
       },
       {
         "id": "ev-1921-nagahama",
@@ -6446,25 +6474,38 @@ window.SHINAGAWA_DB.rekishiEvents = {
       {
         "id": "ev-1928-showa-ika-opens",
         "name": "昭和医学専門学校が中延に開校する",
-        "summary": "昭和3年、東京大学の医局員らの企画した早期臨床医の養成校が、中延の農地約1万坪を校地に開校した。現在の昭和大学の前身で、住宅地化が進みながら医療施設の乏しかった荏原に付属の総合病院ができた。",
+        "summary": "昭和3年、東京大学の医局員らの企画した早期臨床医の養成校が、中延の農地約1万坪を校地に開校した。現在の昭和医科大学の前身で、住宅地化が進みながら医療施設の乏しかった荏原に付属の総合病院ができた。",
         "description": "区史によれば、大正14年に医学専門学校の設立が企画され、中延の鏑木忠正氏所有の農地約1万坪を敷地に準備が進められた。昭和3年に東京大学の名誉教授を初代校長に迎えて開校し、区史は、住民にとって「福音」だったと評している。",
         "year": 1928,
         "yearText": "昭和3年（1928年）",
         "era": "showa-pre",
-        "areas": ["ebara"],
+        "areas": [
+          "ebara"
+        ],
         "categories": [
           "admin",
           "culture"
         ],
         "certainty": "fact",
-        "relatedPeople": ["pe-kaburaki-tadamasa", "pe-kamijo-hidesuke"],
+        "relatedEvents": [
+          "ev-1945-showa-ika-senka",
+          "ev-1946-showa-ika-daigaku"
+        ],
+        "relatedPeople": [
+          "pe-kaburaki-tadamasa",
+          "pe-kamijo-hidesuke"
+        ],
         "sources": [
           {
             "ref": "sgw-kushi-tsushi-ge",
             "locator": "七 昭和編「昭和医学専門学校」585〜586頁"
+          },
+          {
+            "ref": "showa-enkaku",
+            "locator": "「沿革」草創期（1928～）・充実期（1990～）の年譜"
           }
         ],
-        "verifiedAt": "2026-11-24"
+        "verifiedAt": "2026-12-15"
       },
       {
         "id": "ev-1926-dressmaker-gakuin-osaki",
@@ -7616,20 +7657,33 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "year": 1935,
         "yearText": "昭和10年（1935年）",
         "era": "showa-pre",
-        "areas": ["shinagawa"],
+        "areas": [
+          "oi"
+        ],
         "categories": [
           "admin",
           "culture"
         ],
         "certainty": "fact",
+        "relatedEvents": [
+          "ev-1962-toritsu-kosen"
+        ],
         "relatedPeople": [],
         "sources": [
           {
             "ref": "sgw-kushi-tsushi-ge",
             "locator": "七 昭和編「公立学校」764頁"
+          },
+          {
+            "ref": "metrocit-enkaku",
+            "locator": "「前身校の沿革」東京都立工業高等専門学校の列"
+          },
+          {
+            "ref": "metrocit-access",
+            "locator": "「アクセス」"
           }
         ],
-        "verifiedAt": "2026-11-24"
+        "verifiedAt": "2026-12-15"
       },
       {
         "id": "ev-1934-shogakko-shinsetsu-showa",
@@ -8130,12 +8184,29 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "year": 1918,
         "yearText": "大正7年（1918年）",
         "era": "taisho",
-        "areas": ["shinagawa"],
+        "areas": [
+          "shinagawa"
+        ],
         "categories": [
           "admin",
           "culture"
         ],
         "certainty": "fact",
+        "variants": [
+          {
+            "claim": "八潮高校の沿革は、設立時の名を荏原郡立実科女学校とし、北品川の郡役所の議事堂を仮校舎にしたとする。浅間台の校舎ができて移転を終えたのは大正8年9月1日とし、区史の大正8年1月と食い違う。",
+            "ref": "toritsu-yashio-enkaku",
+            "locator": "「沿革」の表 1頁目"
+          },
+          {
+            "claim": "八潮高校の沿革は、大正12年に改めた名を東京府立品川高等女学校とする。",
+            "ref": "toritsu-yashio-enkaku",
+            "locator": "「沿革」の表 1頁目"
+          }
+        ],
+        "relatedEvents": [
+          "ev-1934-dai8-kojo-iten"
+        ],
         "relatedPeople": [],
         "sources": [
           {
@@ -8143,7 +8214,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
             "locator": "六 大正編 7 近郊地域としての教育機関の整備「荏原郡立実科高等女学校の誕生」427〜428頁"
           }
         ],
-        "verifiedAt": "2026-11-24"
+        "verifiedAt": "2026-12-15"
       },
       {
         "id": "ev-1923-fu-dai8-chugakko",
@@ -8176,12 +8247,25 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "year": 1921,
         "yearText": "大正10年（1921年）",
         "era": "taisho",
-        "areas": ["ebara"],
+        "areas": [
+          "ebara"
+        ],
         "categories": [
           "admin",
           "culture"
         ],
         "certainty": "fact",
+        "variants": [
+          {
+            "claim": "星薬科大学の沿革は、星製薬商業学校の開校を大正11年（1922年）とする。大正10年は星薬業講習会を始めた年としている。",
+            "ref": "hoshi-enkaku",
+            "locator": "「沿革」大正10年・11年の項"
+          }
+        ],
+        "relatedEvents": [
+          "ev-1943-hoshi-hekiga",
+          "ev-1950-hoshi-yakka-daigaku"
+        ],
         "relatedPeople": [],
         "sources": [
           {
@@ -8189,7 +8273,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
             "locator": "六 大正編 7 近郊地域としての教育機関の整備「星商業学校の誕生」434〜435頁"
           }
         ],
-        "verifiedAt": "2026-11-24"
+        "verifiedAt": "2026-12-15"
       },
       {
         "id": "ev-1918-jitsugyo-hoshu-yagakko",
@@ -18889,27 +18973,39 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "id": "ev-1961-seisen-joshi-daigaku-shoyu",
         "name": "旧島津邸が清泉女子大学の所有となる",
         "summary": "昭和36年から、東五反田三丁目の旧島津邸が清泉女子大学の所有になった。",
-        "description": "資料は、陸奥仙台藩の下屋敷跡にあたる東五反田三丁目周辺の邸宅について、明治初年に島津家の所有となり、大正時代に島津邸が建てられ、戦災を免れて占領期にGHQが使い、昭和36年から清泉女子大学の所有になったと述べる。",
+        "description": "資料は、陸奥仙台藩の下屋敷跡にあたる東五反田三丁目周辺の邸宅について、明治初年に島津家の所有となり、大正時代に島津邸が建てられ、戦災を免れて占領期にGHQが使い、昭和36年から清泉女子大学の所有になったと述べる。清泉女子大学の年表によれば、昭和36年に日本銀行との売買契約がまとまり、大学は翌昭和37年に横須賀から移ってきた。",
         "year": 1961,
         "yearEnd": null,
         "yearText": "昭和36年（1961年）",
         "era": "showa-post",
-        "areas": ["osaki"],
-        "categories": ["building"],
+        "areas": [
+          "osaki"
+        ],
+        "categories": [
+          "building"
+        ],
         "certainty": "fact",
         "variants": [
           {
-            "claim": "同じ資料は、GHQの使用期間の終わりを「昭和29年（1949年）まで」と書く。昭和29年は1954年、1949年は昭和24年にあたり、年が食い違う。このため、GHQ使用の終わりの年は載せていない。",
+            "claim": "同じ資料は、GHQの使用期間の終わりを「昭和29年（1949年）まで」と書く。昭和29年は1954年、1949年は昭和24年にあたり、年が食い違う。建物を所有する清泉女子大学の年表は、接収の解除を昭和29年（1954年）とする。",
             "ref": "sgw-machizukuri-ayumi",
             "locator": "「品川区の概況と課題」2.1 市街地形成のあゆみ4頁"
           }
         ],
-        "relatedEvents": ["ev-1917-shimazu-tei"],
+        "relatedEvents": [
+          "ev-1917-shimazu-tei",
+          "ev-1946-shimazu-sesshu",
+          "ev-1962-seisen-iten"
+        ],
         "relatedPeople": [],
         "sources": [
           {
             "ref": "sgw-machizukuri-ayumi",
             "locator": "「品川区の概況と課題」2.1 市街地形成のあゆみ4頁"
+          },
+          {
+            "ref": "seisen-shimadzu",
+            "locator": "「旧島津家本邸と清泉女子大学のあゆみ」"
           }
         ],
         "verifiedAt": "2026-12-15"
@@ -20214,6 +20310,973 @@ window.SHINAGAWA_DB.rekishiEvents = {
           {
             "ref": "tptc-oi-futo",
             "locator": "「大井コンテナ埠頭」「大井コンテナ埠頭施設一覧」"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1743-date-osaki-shimoyashiki",
+        "name": "いまの清泉女子大学の地が、仙台藩伊達家の下屋敷になる",
+        "summary": "寛保3年、いまの東五反田の清泉女子大学がある土地が、仙台藩伊達家の下屋敷になった。",
+        "description": "大学がまとめた年表による。土地は明治の初めに伊達家から島津家へ移る。",
+        "year": 1743,
+        "yearEnd": null,
+        "yearText": "寛保3年（1743年）",
+        "era": "kinsei",
+        "areas": ["osaki"],
+        "categories": ["building"],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1873-shimazu-tochi",
+          "ev-1658-sendai-date-shimoyashiki"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "seisen-shimadzu",
+            "locator": "「旧島津家本邸と清泉女子大学のあゆみ」"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1873-shimazu-tochi",
+        "name": "伊達家の下屋敷だった東五反田の土地が、島津家に移る",
+        "summary": "明治6年ごろ、仙台藩伊達家の下屋敷だった東五反田の土地の持ち主が、伊達家から島津家に変わった。",
+        "description": "のちにこの地に島津公爵邸の洋館が建つ。いまは清泉女子大学がある。",
+        "year": 1873,
+        "yearEnd": null,
+        "yearText": "明治6年（1873年）頃",
+        "era": "meiji",
+        "areas": ["osaki"],
+        "categories": ["building"],
+        "certainty": "estimate",
+        "relatedEvents": [
+          "ev-1743-date-osaki-shimoyashiki",
+          "ev-1881-shimazu-gyoko",
+          "ev-1917-shimazu-tei"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "seisen-shimadzu",
+            "locator": "「旧島津家本邸と清泉女子大学のあゆみ」"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1881-shimazu-gyoko",
+        "name": "明治天皇が、いまの東五反田にあった島津家の邸を訪れる",
+        "summary": "明治14年、明治天皇が、いまの清泉女子大学の地にあった島津家の邸を訪れた。皇后と皇太后も訪れている。",
+        "description": "洋館が建つ前の邸でのことである。洋館の落成を披露した大正6年5月8日には、大正天皇と皇后が訪れた。",
+        "year": 1881,
+        "yearEnd": null,
+        "yearText": "明治14年（1881年）",
+        "era": "meiji",
+        "areas": ["osaki"],
+        "categories": ["life"],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1873-shimazu-tochi",
+          "ev-1917-shimazu-tei"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "seisen-shimadzu",
+            "locator": "「旧島津家本邸と清泉女子大学のあゆみ」"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1929-shimazu-baikyaku",
+        "name": "島津公爵家が、東五反田の所有地のうち2万坪を売る",
+        "summary": "昭和4年、島津公爵家は東五反田の所有地のうち、中心の8千坪を残して2万坪を売った。",
+        "description": "大学の年表は、売却の理由に金融恐慌を挙げている。公爵家は、大正12年の関東大震災のあと、この邸を住まいにしていた。",
+        "year": 1929,
+        "yearEnd": null,
+        "yearText": "昭和4年（1929年）",
+        "era": "showa-pre",
+        "areas": ["osaki"],
+        "categories": [
+          "building",
+          "life"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1917-shimazu-tei",
+          "ev-1944-shimazu-nichigin"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "seisen-shimadzu",
+            "locator": "「旧島津家本邸と清泉女子大学のあゆみ」"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1944-shimazu-nichigin",
+        "name": "島津公爵邸が日本銀行に売られる",
+        "summary": "昭和19年、戦争が激しくなるなかで、東五反田の島津公爵邸は日本銀行に売られた。",
+        "description": "終戦後は占領軍に接収され、昭和29年に接収が解かれて再び日本銀行のものになった。",
+        "year": 1944,
+        "yearEnd": null,
+        "yearText": "昭和19年（1944年）",
+        "era": "showa-pre",
+        "areas": ["osaki"],
+        "categories": [
+          "building",
+          "war"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1929-shimazu-baikyaku",
+          "ev-1946-shimazu-sesshu"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "seisen-shimadzu",
+            "locator": "「旧島津家本邸と清泉女子大学のあゆみ」"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1946-shimazu-sesshu",
+        "name": "旧島津公爵邸がGHQに接収され、将校クラブになる",
+        "summary": "昭和21年、東五反田の旧島津公爵邸がGHQ（連合国軍総司令部）に接収され、将校クラブとして使われた。",
+        "description": "接収は昭和29年に解かれ、建物は日本銀行に戻った。昭和36年に清泉女子大学が日本銀行から買い取る契約を結んだとき、敷地には雑草が茂り、建物は傷みがひどかったという。",
+        "year": 1946,
+        "yearEnd": 1954,
+        "yearText": "昭和21年（1946年）〜昭和29年（1954年）",
+        "era": "showa-post",
+        "areas": ["osaki"],
+        "categories": [
+          "building",
+          "war"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1944-shimazu-nichigin",
+          "ev-1961-seisen-joshi-daigaku-shoyu"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "seisen-shimadzu",
+            "locator": "「旧島津家本邸と清泉女子大学のあゆみ」"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1962-seisen-iten",
+        "name": "清泉女子大学が横須賀から東五反田へ移る",
+        "summary": "昭和37年、清泉女子大学が神奈川県横須賀市から東五反田に移り、旧島津公爵邸を校舎として使い始めた。",
+        "description": "大学は昭和25年に横須賀で開かれた。米軍基地に隣り合う環境などを理由に、昭和31年に東京へ移る計画が立てられ、昭和36年に日本銀行と建物の売買契約がまとまっていた。",
+        "year": 1962,
+        "yearEnd": null,
+        "yearText": "昭和37年（1962年）",
+        "era": "showa-post",
+        "areas": ["osaki"],
+        "categories": [
+          "culture",
+          "building"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1961-seisen-joshi-daigaku-shoyu",
+          "ev-2019-shimazu-juubun"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "seisen-enkaku",
+            "locator": "「学校の沿革」"
+          },
+          {
+            "ref": "seisen-shimadzu",
+            "locator": "「旧島津家本邸と清泉女子大学のあゆみ」"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1904-nichirenshu-daigakurin",
+        "name": "日蓮宗大学林（のちの立正大学）が大崎に開かれる",
+        "summary": "明治37年、日蓮宗の僧侶を育てる日蓮宗大学林が、大崎で開校した。のちの立正大学である。",
+        "description": "前の年に、宗派の上級の学校を一つにまとめることが決まり、高輪の承教寺から大崎へ移った。専門学校令による学校で、5年制の中等科も置かれ、これがのちの立正中学校・高等学校になった。明治40年4月に日蓮宗大学と改称している。",
+        "year": 1904,
+        "yearEnd": null,
+        "yearText": "明治37年（1904年）",
+        "era": "meiji",
+        "areas": ["osaki"],
+        "categories": [
+          "culture",
+          "temple"
+        ],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1924-rissho-daigaku"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "rissho-kosho-6",
+            "locator": "「日蓮宗の教育機関」2頁"
+          },
+          {
+            "ref": "rissho-chuko-enkaku",
+            "locator": "「沿革」"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1911-osaki-joshi-hoshu",
+        "name": "大崎町が女子実業補習学校を開く（のちの都立大崎高校）",
+        "summary": "明治44年4月、大崎町立の大崎女子実業補習学校が、第一日野尋常高等小学校の中に生徒10人で開校した。いまの都立大崎高校の始まりである。",
+        "description": "校長は小学校の校長が兼ねた。昭和2年に大崎実修女学校と改称し、昭和13年6月に第一日野小学校の隣に専用の校舎ができた。昭和17年に東京市立、昭和18年に東京都立となり、品川高等実践女学校と呼ばれた。",
+        "year": 1911,
+        "yearEnd": null,
+        "yearText": "明治44年（1911年）4月",
+        "era": "meiji",
+        "areas": ["osaki"],
+        "categories": [
+          "admin",
+          "culture"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1945-osaki-jissen-zensho",
+          "ev-1950-osaki-koko-iten"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "toritsu-osaki-enkaku",
+            "locator": "「沿革」"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1924-rissho-daigaku",
+        "name": "大崎の日蓮宗大学が、大学令による立正大学になる",
+        "summary": "大正13年、大崎の日蓮宗大学が、大学令にもとづく立正大学になった。",
+        "description": "校名は、日蓮が著した「立正安国論」にちなむ。翌大正14年、付属の中等部は立正中学と改称し、僧侶の子弟に限らず一般の生徒を受け入れるようになった。",
+        "year": 1924,
+        "yearEnd": null,
+        "yearText": "大正13年（1924年）",
+        "era": "taisho",
+        "areas": ["osaki"],
+        "categories": [
+          "culture",
+          "temple"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1904-nichirenshu-daigakurin",
+          "ev-1952-ishibashi-gakucho"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "rissho-episode",
+            "locator": "「黎明期」"
+          },
+          {
+            "ref": "rissho-chuko-enkaku",
+            "locator": "「沿革」"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1934-dai8-kojo-iten",
+        "name": "府立第八高等女学校が、東品川の新校舎へ移る（いまの八潮高校）",
+        "summary": "昭和9年3月17日、東京府立第八高等女学校が、南品川の浅間台から東品川3丁目の新校舎への移転を終えた。いまの都立八潮高校の場所である。",
+        "description": "校舎は昭和7年8月から3期に分けて造られ、昭和11年11月13日に落成式が行われた。昭和13年には25学級、定員1,200人の学校になった。",
+        "year": 1934,
+        "yearEnd": null,
+        "yearText": "昭和9年（1934年）3月17日",
+        "era": "showa-pre",
+        "areas": ["shinagawa"],
+        "categories": [
+          "culture",
+          "building"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1918-ebara-gunritsu-jikka-jogakko",
+          "ev-1949-koko-kyogaku"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "toritsu-yashio-enkaku",
+            "locator": "「沿革」の表 1頁目"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1935-dai8-yakan-chugaku",
+        "name": "小山に府立第八夜間中学校が開校する（いまの小山台高校定時制）",
+        "summary": "昭和10年4月、府立第八中学校のある小山に、夜に学ぶ東京府立第八夜間中学校が開校した。いまの都立小山台高校の定時制にあたる。",
+        "description": "昭和18年に東京都立第八中学校と改称し、昭和23年の学制改革で新制高等学校になった。",
+        "year": 1935,
+        "yearEnd": null,
+        "yearText": "昭和10年（1935年）4月",
+        "era": "showa-pre",
+        "areas": ["ebara"],
+        "categories": [
+          "culture",
+          "admin"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1923-fu-dai8-chugakko",
+          "ev-1950-toritsu-koko-kaisho"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "toritsu-koyamadai-teiji",
+            "locator": "「沿革」"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1943-hoshi-hekiga",
+        "name": "荏原の星薬学専門学校の本館に、薬狩りの大壁画が完成する",
+        "summary": "昭和18年、荏原にある星薬学専門学校（いまの星薬科大学）の本館に、「薬狩」と「鹿茸狩」の大きな壁画が完成した。",
+        "description": "本館は、大正13年に大講堂として建てられた建物である。学校は昭和16年に専門学校になっていた。",
+        "year": 1943,
+        "yearEnd": null,
+        "yearText": "昭和18年（1943年）",
+        "era": "showa-pre",
+        "areas": ["ebara"],
+        "categories": [
+          "culture",
+          "building"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1921-hoshi-shogyo-gakko",
+          "ev-1979-hoshi-meikenchiku"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "hoshi-enkaku",
+            "locator": "「沿革」"
+          },
+          {
+            "ref": "sgw-kushi-tsushi-ge",
+            "locator": "六 大正編 7 近郊地域としての教育機関の整備「星商業学校の誕生」434〜435頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1945-osaki-jissen-zensho",
+        "name": "都立品川高等実践女学校（いまの大崎高校）が戦災で全焼する",
+        "summary": "昭和20年5月、都立品川高等実践女学校の校舎が戦災で全焼した。芳水小学校の校舎の一部を借りて、仮の校舎にした。",
+        "description": "昭和21年4月に大崎高等女学校となり、昭和22年7月に西大崎1丁目にできた校舎へ移った。",
+        "year": 1945,
+        "yearEnd": null,
+        "yearText": "昭和20年（1945年）5月",
+        "era": "showa-pre",
+        "areas": ["osaki"],
+        "categories": [
+          "war",
+          "lost"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1911-osaki-joshi-hoshu",
+          "ev-1950-osaki-koko-iten",
+          "ev-1945-0524-kushu"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "toritsu-osaki-enkaku",
+            "locator": "「沿革」"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1945-hoshi-sesshu",
+        "name": "星薬学専門学校が校舎の一部を戦災で失い、校舎を進駐軍に接収される",
+        "summary": "昭和20年、荏原の星薬学専門学校は戦災で校舎の一部を焼かれ、戦後はアメリカの進駐軍に校舎を接収された。授業は星製薬の社内の仮校舎で続けられた。",
+        "description": "接収が解かれたのは昭和24年である。その間の昭和21年に男女共学になった。",
+        "year": 1945,
+        "yearEnd": 1949,
+        "yearText": "昭和20年（1945年）〜昭和24年（1949年）",
+        "era": "showa-pre",
+        "areas": ["ebara"],
+        "categories": [
+          "war",
+          "culture"
+        ],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1950-hoshi-yakka-daigaku"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "hoshi-enkaku",
+            "locator": "「沿革」"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1945-rissho-gakuen-zensho",
+        "name": "荏原の立正学園が、戦災で校舎をすべて失う",
+        "summary": "昭和20年、立正学園（いまの文教大学付属中学校・高等学校）は、戦災で校舎をすべて焼失した。",
+        "description": "学校はそののち復興し、学制改革で昭和22年に立正学園中学校、昭和23年に立正学園女子高等学校ができた。",
+        "year": 1945,
+        "yearEnd": null,
+        "yearText": "昭和20年（1945年）",
+        "era": "showa-pre",
+        "areas": ["ebara"],
+        "categories": [
+          "war",
+          "lost"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1927-rissho-gakuen-founded",
+          "ev-1998-bunkyo-kyogaku"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "bunkyo-fuzoku-enkaku",
+            "locator": "「沿革」"
+          },
+          {
+            "ref": "sgw-kushi-tsushi-ge",
+            "locator": "七 昭和編「立正学園女学校（現 立正学園女学校）」585頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1945-showa-ika-senka",
+        "name": "昭和医学専門学校が寄宿舎を取り壊され、入学式を長野県の疎開先で開く",
+        "summary": "昭和20年、旗の台の昭和医学専門学校は、強制疎開の命令で学友会館と看護婦の寄宿舎を取り壊した。7月の1年生の入学式は、疎開先の長野県小海で行われた。",
+        "description": "5月の荏原区の大空襲では、校舎と付属医院の被害はわずかだった。昭和19年には、軍の求めによる文部省の勧告で、総定員を600人から640人に増やしていた。",
+        "year": 1945,
+        "yearEnd": null,
+        "yearText": "昭和20年（1945年）",
+        "era": "showa-pre",
+        "areas": ["ebara"],
+        "categories": [
+          "war",
+          "culture"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1928-showa-ika-opens",
+          "ev-1945-0524-kushu",
+          "ev-1946-showa-ika-daigaku"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "showa-enkaku",
+            "locator": "「沿革」草創期（1928～）の年譜"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1946-showa-ika-daigaku",
+        "name": "昭和医学専門学校が、昭和医科大学になる",
+        "summary": "昭和21年、旗の台の昭和医学専門学校が、予科3年・医学部4年の昭和医科大学に昇格した。",
+        "description": "昭和27年に学校教育法による新しい制度の大学となり、同じ年に新校舎と上條講堂が完成した。",
+        "year": 1946,
+        "yearEnd": null,
+        "yearText": "昭和21年（1946年）",
+        "era": "showa-post",
+        "areas": ["ebara"],
+        "categories": [
+          "culture",
+          "admin"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1945-showa-ika-senka",
+          "ev-1964-showa-daigaku"
+        ],
+        "relatedPeople": ["pe-kamijo-hidesuke"],
+        "sources": [
+          {
+            "ref": "showa-enkaku",
+            "locator": "「沿革」草創期（1928～）の年譜"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1946-nakanobu-gakuen",
+        "name": "中延学園高等女学校（いまの朋優学院高校）が開かれる",
+        "summary": "昭和21年、いまの西大井6丁目に中延学園高等女学校が創立された。いまの朋優学院高校である。",
+        "description": "昭和43年から普通・家政・経理・事務・デザインの5つのコースを置いた。平成13年（2001年）に朋優学院高等学校と改称し、男女共学になった。",
+        "year": 1946,
+        "yearEnd": null,
+        "yearText": "昭和21年（1946年）",
+        "era": "showa-post",
+        "areas": ["oi"],
+        "categories": ["culture"],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1945-korankan-shoshitsu"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "hoyu-enkaku",
+            "locator": "「沿革」"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1949-koko-kyogaku",
+        "name": "高等女学校から変わった区内の都立高校で、男女共学が始まる",
+        "summary": "昭和24年4月、高等女学校だった都立の2校で男女共学が始まった。東品川の第八女子高校（いまの八潮高校）には、男子生徒11人が入学した。",
+        "description": "第八女子高校の定員は、男子100人、女子300人とされた。もう1校は、いまの大崎高校である。大崎高校には、前の年の6月に定時制もできていた。",
+        "year": 1949,
+        "yearEnd": null,
+        "yearText": "昭和24年（1949年）4月",
+        "era": "showa-post",
+        "areas": [
+          "shinagawa",
+          "osaki"
+        ],
+        "categories": [
+          "culture",
+          "admin"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1934-dai8-kojo-iten",
+          "ev-1950-toritsu-koko-kaisho"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "toritsu-yashio-enkaku",
+            "locator": "「沿革」の表 1頁目"
+          },
+          {
+            "ref": "toritsu-osaki-enkaku",
+            "locator": "「沿革」"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1950-toritsu-koko-kaisho",
+        "name": "都立高校が、小山台・八潮・大崎のいまの校名になる",
+        "summary": "昭和25年1月、区内の都立高校の校名が改められ、小山の第八新制高校が小山台高校に、東品川の第八女子高校が八潮高校に変わった。大崎の高校も大崎高校となった。",
+        "description": "八潮高校への改称は1月28日である。いずれも、いまも同じ校名が使われている。",
+        "year": 1950,
+        "yearEnd": null,
+        "yearText": "昭和25年（1950年）1月",
+        "era": "showa-post",
+        "areas": [
+          "ebara",
+          "shinagawa",
+          "osaki"
+        ],
+        "categories": [
+          "culture",
+          "admin"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1923-fu-dai8-chugakko",
+          "ev-1949-koko-kyogaku",
+          "ev-1950-osaki-koko-iten"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "toritsu-koyamadai-enkaku",
+            "locator": "「沿革」"
+          },
+          {
+            "ref": "toritsu-yashio-enkaku",
+            "locator": "「沿革」の表 1頁目"
+          },
+          {
+            "ref": "toritsu-osaki-enkaku",
+            "locator": "「沿革」"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1950-osaki-koko-iten",
+        "name": "都立大崎高校が、西大崎から豊町へ移る",
+        "summary": "昭和25年9月、都立大崎高校が、いまの豊町2丁目に校舎を建てて移った。",
+        "description": "校舎は昭和31年まで5期に分けて建て増された。昭和33年には、北側の校地1,980平方メートルを、戸越公園の同じ広さの敷地と交換している。",
+        "year": 1950,
+        "yearEnd": null,
+        "yearText": "昭和25年（1950年）9月",
+        "era": "showa-post",
+        "areas": ["ebara"],
+        "categories": [
+          "culture",
+          "building"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1945-osaki-jissen-zensho",
+          "ev-1950-toritsu-koko-kaisho"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "toritsu-osaki-enkaku",
+            "locator": "「沿革」"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1950-hoshi-yakka-daigaku",
+        "name": "荏原に星薬科大学ができる",
+        "summary": "昭和25年、荏原の星薬学専門学校をもとに、星薬科大学が設立された。",
+        "description": "はじめは薬学科だけで、昭和38年に衛生薬学科が加わった。創立者の星一は、大学ができた翌年の昭和26年にロサンゼルスで亡くなった。",
+        "year": 1950,
+        "yearEnd": null,
+        "yearText": "昭和25年（1950年）",
+        "era": "showa-post",
+        "areas": ["ebara"],
+        "categories": ["culture"],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1921-hoshi-shogyo-gakko",
+          "ev-1945-hoshi-sesshu"
+        ],
+        "relatedPeople": ["pe-hoshi-hajime"],
+        "sources": [
+          {
+            "ref": "hoshi-enkaku",
+            "locator": "「沿革」"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1950-sugino-tandai",
+        "name": "上大崎に杉野学園女子短期大学ができる",
+        "summary": "昭和25年、ドレスメーカー女学院から始まった上大崎の杉野学園が、杉野学園女子短期大学の被服科を設けた。",
+        "description": "昭和39年には杉野学園女子大学の家政学部もできた。大学は昭和40年に杉野女子大学、平成14年（2002年）に杉野服飾大学と改称し、男女共学になった。",
+        "year": 1950,
+        "yearEnd": null,
+        "yearText": "昭和25年（1950年）",
+        "era": "showa-post",
+        "areas": ["osaki"],
+        "categories": ["culture"],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1926-dressmaker-gakuin-osaki",
+          "ev-1957-sugino-isho"
+        ],
+        "relatedPeople": ["pe-sugino-yoshiko"],
+        "sources": [
+          {
+            "ref": "sugino-ayumi",
+            "locator": "「沿革」"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1952-ishibashi-gakucho",
+        "name": "石橋湛山が立正大学の学長になる",
+        "summary": "昭和27年12月1日、のちに内閣総理大臣になる石橋湛山が、大崎の立正大学の16代学長に就いた。学長は昭和43年3月31日まで務めた。",
+        "description": "大学は戦時中の空襲で一部を除いて校舎を焼かれ、戦後に文学部と仏教学部で新制大学として再出発し、昭和25年に経済学部を設けていた。石橋学長のもとで総合大学への道を進んだ。",
+        "year": 1952,
+        "yearEnd": null,
+        "yearText": "昭和27年（1952年）12月1日",
+        "era": "showa-post",
+        "areas": ["osaki"],
+        "categories": ["culture"],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1924-rissho-daigaku"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "rissho-gakucho",
+            "locator": "「歴代学長紹介」の表"
+          },
+          {
+            "ref": "rissho-episode",
+            "locator": "「新制立正大学の誕生」"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1957-sugino-isho",
+        "name": "杉野学園衣裳博物館が開館する",
+        "summary": "昭和32年、ドレスメーカー女学院から始まった杉野学園が、衣裳博物館を開いた。",
+        "description": "いまの所在地は上大崎4丁目で、西洋や日本の衣装、民族衣装などを集めている。",
+        "year": 1957,
+        "yearEnd": null,
+        "yearText": "昭和32年（1957年）",
+        "era": "showa-post",
+        "areas": ["osaki"],
+        "categories": [
+          "culture",
+          "building"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1926-dressmaker-gakuin-osaki",
+          "ev-1950-sugino-tandai"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sugino-ayumi",
+            "locator": "「沿革」"
+          },
+          {
+            "ref": "sugino-museum",
+            "locator": "「アクセス」"
+          },
+          {
+            "ref": "sugino-museum",
+            "locator": "ページの説明文（meta description・keywords）"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1962-toritsu-kosen",
+        "name": "東大井に都立工業高等専門学校が開校する",
+        "summary": "昭和37年4月1日、東京都立工業高等専門学校が開校した。いまの都立産業技術高等専門学校の品川キャンパス（東大井1丁目）の前身である。",
+        "description": "昭和10年にできた府立電機工業学校の流れをくむ。都立工業短期大学付属工業高校の全日制の1・2年生が、希望と認定によって高専の2・3年に編入した。",
+        "year": 1962,
+        "yearEnd": null,
+        "yearText": "昭和37年（1962年）4月1日",
+        "era": "showa-post",
+        "areas": ["oi"],
+        "categories": [
+          "culture",
+          "admin"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1935-fu-denki-kogyo-gakko",
+          "ev-2006-sangi-kosen"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "metrocit-enkaku",
+            "locator": "「前身校の沿革」東京都立工業高等専門学校の列"
+          },
+          {
+            "ref": "metrocit-access",
+            "locator": "「アクセス」"
+          },
+          {
+            "ref": "sgw-kushi-tsushi-ge",
+            "locator": "七 昭和編「公立学校」764頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1964-showa-daigaku",
+        "name": "昭和医科大学が薬学部を設け、昭和大学に改称する",
+        "summary": "昭和39年、旗の台の昭和医科大学が薬学部を設け、校名を昭和大学に改めた。",
+        "description": "大学の病院も昭和大学病院になった。昭和52年には歯学部が加わった。令和7年に、61年ぶりに昭和医科大学の名に戻る。",
+        "year": 1964,
+        "yearEnd": null,
+        "yearText": "昭和39年（1964年）",
+        "era": "showa-post",
+        "areas": ["ebara"],
+        "categories": ["culture"],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1946-showa-ika-daigaku",
+          "ev-2025-showa-ika-kaisho"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "showa-enkaku",
+            "locator": "「沿革」草創期（1928～）の年譜"
+          },
+          {
+            "ref": "showa-enkaku",
+            "locator": "「沿革」成長・発展期（1965～）の年譜"
+          },
+          {
+            "ref": "showa-enkaku",
+            "locator": "「沿革」充実期（1990～）の年譜"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1979-hoshi-meikenchiku",
+        "name": "星薬科大学の本館が、日本建築学会の「近代日本の名建築」に選ばれる",
+        "summary": "昭和54年、荏原の星薬科大学の本館が、日本建築学会の「近代日本の名建築」に挙げられた。",
+        "description": "本館は大正13年に大講堂として完成した。平成14年に大規模な改修が終わっている。",
+        "year": 1979,
+        "yearEnd": null,
+        "yearText": "昭和54年（1979年）",
+        "era": "showa-post",
+        "areas": ["ebara"],
+        "categories": [
+          "culture",
+          "building"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1921-hoshi-shogyo-gakko",
+          "ev-1943-hoshi-hekiga"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "hoshi-enkaku",
+            "locator": "「沿革」"
+          },
+          {
+            "ref": "sgw-kushi-tsushi-ge",
+            "locator": "六 大正編 7 近郊地域としての教育機関の整備「星商業学校の誕生」434〜435頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1998-bunkyo-kyogaku",
+        "name": "旗の台の文教大学付属中学・高校が、男女共学になる",
+        "summary": "平成10年、旗の台の文教大学付属中学校と付属高校が男女共学になった。昭和2年に女子の学校として始まってから71年後のことである。",
+        "description": "昭和51年から52年にかけて、立正学園から文教大学付属へと校名を改めていた。",
+        "year": 1998,
+        "yearEnd": null,
+        "yearText": "平成10年（1998年）",
+        "era": "heisei-reiwa",
+        "areas": ["ebara"],
+        "categories": ["culture"],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1927-rissho-gakuen-founded",
+          "ev-1945-rissho-gakuen-zensho"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "bunkyo-fuzoku-enkaku",
+            "locator": "「沿革」"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-2006-sangi-kosen",
+        "name": "都立の2つの高専が統合され、都立産業技術高専の品川キャンパスができる",
+        "summary": "平成18年4月1日、東大井の都立工業高専と荒川区の都立航空工業高専が統合・再編され、都立産業技術高等専門学校が開校した。東大井の校地は品川キャンパスになった。",
+        "description": "卒業後にさらに学ぶ専攻科も置かれた。平成20年4月に公立大学法人首都大学東京へ移管された。",
+        "year": 2006,
+        "yearEnd": null,
+        "yearText": "平成18年（2006年）4月1日",
+        "era": "heisei-reiwa",
+        "areas": ["oi"],
+        "categories": [
+          "culture",
+          "admin"
+        ],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1962-toritsu-kosen"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "metrocit-enkaku",
+            "locator": "「東京都立産業技術高等専門学校開校」の表"
+          },
+          {
+            "ref": "metrocit-enkaku",
+            "locator": "「前身校の沿革」東京都立工業高等専門学校の列"
+          },
+          {
+            "ref": "metrocit-access",
+            "locator": "「アクセス」"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-2017-daigaku-renkei",
+        "name": "品川区と区内の4大学が、しながわ大学連携推進協議会をつくる",
+        "summary": "平成29年2月、品川区と立正大学・清泉女子大学・昭和大学・星薬科大学が、しながわ大学連携推進協議会を設立した。",
+        "description": "区はそれまで大学ごとに協定を結んでいた。大学どうしの連携も進めるための組織で、学生が合同で地域の魅力を伝えるレポートを作るなどの活動をした。",
+        "year": 2017,
+        "yearEnd": null,
+        "yearText": "平成29年（2017年）2月",
+        "era": "heisei-reiwa",
+        "areas": [
+          "osaki",
+          "ebara"
+        ],
+        "categories": [
+          "admin",
+          "culture"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-daigaku-renkei-2019",
+            "locator": "「しながわ大学連携推進協議会について」1 成り立ち"
+          },
+          {
+            "ref": "hoshi-enkaku",
+            "locator": "「沿革」平成29年の項"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-2025-showa-ika-kaisho",
+        "name": "昭和大学が、昭和医科大学に改称する",
+        "summary": "令和7年、旗の台で始まった昭和大学が、昭和医科大学に改称した。昭和大学病院も昭和医科大学病院になった。",
+        "description": "昭和21年から昭和39年まで使っていた名に戻ったことになる。学校法人の名も同時に改めた。",
+        "year": 2025,
+        "yearEnd": null,
+        "yearText": "令和7年（2025年）",
+        "era": "heisei-reiwa",
+        "areas": ["ebara"],
+        "categories": ["culture"],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1964-showa-daigaku"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "showa-enkaku",
+            "locator": "「沿革」充実期（1990～）の年譜"
+          },
+          {
+            "ref": "showa-enkaku",
+            "locator": "「沿革」草創期（1928～）の年譜"
           }
         ],
         "verifiedAt": "2026-12-15"
