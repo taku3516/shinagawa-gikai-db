@@ -6283,6 +6283,11 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "certainty": "fact",
         "variants": [
           {
+            "claim": "品川区のまちづくりの資料（市街地形成のあゆみ）は、大井町線と池上線の開業を昭和2年（1927年）とする。区史の設立の節の昭和3年とは年が合わない。",
+            "ref": "sgw-machizukuri-ayumi",
+            "locator": "「品川区の概況と課題」2.1 市街地形成のあゆみ 10頁（図2-4）"
+          },
+          {
             "claim": "区史の別の節は、大井町線の大岡山〜大井町間が昭和2年の秋までに開通していたとし（「昭和初期における各信用組合の動き」）、さらに別の節も「昭和2年の大井町線」と書く（「大震災後の近郊町村の急変貌」）。「目蒲・大井町線の設立」の節は昭和3年とする。年が食い違うため、設立の節の昭和3年を採ったが、確かめられていない。",
             "ref": "sgw-kushi-tsushi-ge",
             "locator": "七 昭和編「昭和初期における各信用組合の動き」546〜550頁、「大震災後の近郊町村の急変貌」449〜450頁"
@@ -18474,6 +18479,433 @@ window.SHINAGAWA_DB.rekishiEvents = {
           {
             "ref": "sgw-koho-20160901",
             "locator": "広報しながわ（2016年9月1日号・区制70周年特集号）6頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1885-shinagawa-akabane-meguro-eki",
+        "name": "品川・赤羽間の鉄道が通じ、目黒駅が開業する",
+        "summary": "明治18年、品川〜赤羽間が開通し、区内では目黒駅が開業した。",
+        "description": "資料は、明治5年の新橋〜横浜に続く鉄道の広がりとして、明治18年の品川〜赤羽間の開通と目黒駅の開業を挙げる。同じ年に東海道が国道に認定された。",
+        "year": 1885,
+        "yearEnd": null,
+        "yearText": "明治18年（1885年）",
+        "era": "meiji",
+        "areas": [
+          "shinagawa",
+          "osaki"
+        ],
+        "categories": ["transport"],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1884-shinagawa-sen"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-machizukuri-ayumi",
+            "locator": "「品川区の概況と課題」2.1 市街地形成のあゆみ5頁、8頁（図2-2）"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1901-osaki-eki-kaigyo",
+        "name": "大崎駅が開業する",
+        "summary": "明治34年、大崎駅が開業した。",
+        "description": "資料は、大崎駅（明治34年）、五反田駅（明治44年）、大井町駅（大正3年）が順に開業したことを、区の工業が目黒川沿いに集まる背景として挙げる。工場の進出は、駅の開業が目黒川の水資源や運輸の便と重なった結果だと資料は述べる。",
+        "year": 1901,
+        "yearEnd": null,
+        "yearText": "明治34年（1901年）",
+        "era": "meiji",
+        "areas": ["osaki"],
+        "categories": [
+          "transport",
+          "industry"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-machizukuri-ayumi",
+            "locator": "「品川区の概況と課題」2.1 市街地形成のあゆみ5頁、9頁（図2-3）"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1911-gotanda-eki-kaigyo",
+        "name": "五反田駅が開業する",
+        "summary": "明治44年、五反田駅が開業した。",
+        "description": "資料は、大崎駅に続く駅として五反田駅の開業を挙げ、大井町駅の開業と合わせて、明電舎・日本精工・荏原製作所など機械・金属・化学の工場が進出したと述べる。",
+        "year": 1911,
+        "yearEnd": null,
+        "yearText": "明治44年（1911年）",
+        "era": "meiji",
+        "areas": ["osaki"],
+        "categories": [
+          "transport",
+          "industry"
+        ],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1901-osaki-eki-kaigyo"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-machizukuri-ayumi",
+            "locator": "「品川区の概況と課題」2.1 市街地形成のあゆみ5頁、9頁（図2-3）"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1914-oimachi-eki-kaigyo",
+        "name": "大井町駅が開業する",
+        "summary": "大正3年、大井町駅が開業した。",
+        "description": "資料は、大崎駅・五反田駅・大井町駅の開業を、目黒川の水資源や運輸の便と並ぶ工場進出の条件として挙げる。同じ時期に、目黒川の上流から大崎にかけて、工場の下請けにあたる町工場も立地していった。",
+        "year": 1914,
+        "yearEnd": null,
+        "yearText": "大正3年（1914年）",
+        "era": "taisho",
+        "areas": ["oi"],
+        "categories": [
+          "transport",
+          "industry"
+        ],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1911-gotanda-eki-kaigyo"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-machizukuri-ayumi",
+            "locator": "「品川区の概況と課題」2.1 市街地形成のあゆみ5頁、9頁（図2-3）"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1929-hinkaku-sen-kaigyo",
+        "name": "品鶴線が開業する",
+        "summary": "昭和4年、品鶴線が開業した。",
+        "description": "資料の図は、昭和初期に開通した鉄道として、品鶴線（昭和4年）、大井町線・池上線（昭和2年）、京浜急行線の品川駅乗り入れ（昭和8年）を示す。",
+        "year": 1929,
+        "yearEnd": null,
+        "yearText": "昭和4年（1929年）",
+        "era": "showa-pre",
+        "areas": ["ward"],
+        "categories": ["transport"],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1969-shinkakusen-mondai"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-machizukuri-ayumi",
+            "locator": "「品川区の概況と課題」2.1 市街地形成のあゆみ10頁（図2-4）"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1933-keikyu-shinagawa-noriire",
+        "name": "京浜急行線が品川駅に乗り入れる",
+        "summary": "昭和8年、京浜急行線が品川駅に乗り入れた。",
+        "description": "資料は、昭和初期の私鉄網の整備が都市化を急がせた例として、目蒲線（大正12年）、大井町線・池上線（昭和2年）とともに、この乗り入れを挙げる。",
+        "year": 1933,
+        "yearEnd": null,
+        "yearText": "昭和8年（1933年）",
+        "era": "showa-pre",
+        "areas": ["shinagawa"],
+        "categories": ["transport"],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1925-keihin-takanawa"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-machizukuri-ayumi",
+            "locator": "「品川区の概況と課題」2.1 市街地形成のあゆみ6頁、10頁（図2-4）"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1947-sensai-fukko-kukaku-gotanda",
+        "name": "戦災復興の土地区画整理が五反田駅周辺で始まる",
+        "summary": "戦災復興の土地区画整理（第5地区・五反田駅）が、昭和22〜41年度に33.68haで行われた。",
+        "description": "整備の中身は、放射1号線と環状6号線（ともに幅員40m）、公園4か所（計1,639平方メートル）、駅前広場（6,837平方メートル）である。資料は、区内では五反田駅、大井町駅、現・二葉二丁目、大森駅周辺の4か所で戦災復興の区画整理が行われ、いまのまちの基盤になっていると述べる。",
+        "year": 1947,
+        "yearEnd": 1966,
+        "yearText": "昭和22年度〜昭和41年度（1947〜1966年度）",
+        "era": "showa-post",
+        "areas": ["osaki"],
+        "categories": [
+          "building",
+          "transport"
+        ],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1961-gotanda-toshikaizo"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-machizukuri-ayumi",
+            "locator": "「品川区の概況と課題」2.1 市街地形成のあゆみ22頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1950-sensai-fukko-kukaku-oimachi",
+        "name": "戦災復興の土地区画整理が大井町駅周辺で始まる",
+        "summary": "戦災復興の土地区画整理（第26-1地区・大井町駅）が、昭和25〜43年度に11.85haで行われた。",
+        "description": "目的は、街の骨格づくり、宅地の規模の適正化、未利用地の宅地化、過密住宅地の解消である。補助26号線（幅員15m）と補助28号線（幅員33m）、公園1か所（2,044平方メートル）、駅前広場（7,738平方メートル）が整えられた。",
+        "year": 1950,
+        "yearEnd": 1968,
+        "yearText": "昭和25年度〜昭和43年度（1950〜1968年度）",
+        "era": "showa-post",
+        "areas": ["oi"],
+        "categories": [
+          "building",
+          "transport"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-machizukuri-ayumi",
+            "locator": "「品川区の概況と課題」2.1 市街地形成のあゆみ22頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1950-sensai-fukko-kukaku-futaba",
+        "name": "戦災復興の土地区画整理が現・二葉二丁目で行われる",
+        "summary": "戦災復興の土地区画整理（第26-2地区・現在の二葉二丁目内）が、昭和25〜31年度に3.36haで行われた。",
+        "description": "整えられた公共施設は、幅員12mと7mの区画街路である。",
+        "year": 1950,
+        "yearEnd": 1956,
+        "yearText": "昭和25年度〜昭和31年度（1950〜1956年度）",
+        "era": "showa-post",
+        "areas": ["ebara"],
+        "categories": ["building"],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-machizukuri-ayumi",
+            "locator": "「品川区の概況と課題」2.1 市街地形成のあゆみ22頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1958-toshi-kaizo-nishiosaki",
+        "name": "都市改造の土地区画整理が西大崎一丁目付近で行われる",
+        "summary": "西大崎一丁目付近（いまの西五反田七丁目付近）の28.6haで、都市改造の土地区画整理が、昭和33年の事業告示から昭和43年の換地処分まで行われた。",
+        "description": "事業告示は昭和33年3月31日、換地処分は昭和43年9月28日である。戦災復興の区画整理とは別の、都市改造の事業にあたる。",
+        "year": 1958,
+        "yearEnd": 1968,
+        "yearText": "昭和33年（1958年）3月31日〜昭和43年（1968年）9月28日",
+        "era": "showa-post",
+        "areas": ["osaki"],
+        "categories": ["building"],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1961-gotanda-toshikaizo"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-machizukuri-ayumi",
+            "locator": "「品川区の概況と課題」2.1 市街地形成のあゆみ23頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1963-toshi-kaizo-oikurata",
+        "name": "都市改造の土地区画整理が大井倉田町付近で行われる",
+        "summary": "大井倉田町付近（いまの大井一〜四丁目付近）の4.7haで、都市改造の土地区画整理が、昭和38年の事業告示から昭和44年の換地処分まで行われた。",
+        "description": "事業告示は昭和38年4月13日、換地処分は昭和44年1月16日である。",
+        "year": 1963,
+        "yearEnd": 1969,
+        "yearText": "昭和38年（1963年）4月13日〜昭和44年（1969年）1月16日",
+        "era": "showa-post",
+        "areas": ["oi"],
+        "categories": ["building"],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-machizukuri-ayumi",
+            "locator": "「品川区の概況と課題」2.1 市街地形成のあゆみ23頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1982-osaki-fukutoshin",
+        "name": "大崎駅周辺が東京の副都心のひとつに位置づけられる",
+        "summary": "昭和57年、大崎駅周辺が東京の副都心のひとつに位置づけられた。",
+        "description": "資料は、この位置づけののち、平成14年に大崎駅周辺が都市再生緊急整備地域に指定され、ものづくり産業をリードする拠点として発展し続けていると述べる。",
+        "year": 1982,
+        "yearEnd": null,
+        "yearText": "昭和57年（1982年）",
+        "era": "showa-post",
+        "areas": ["osaki"],
+        "categories": ["admin"],
+        "certainty": "fact",
+        "relatedEvents": ["ev-2002-osaki-toshi-saisei"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-machizukuri-ayumi",
+            "locator": "「品川区の概況と課題」2.1 市街地形成のあゆみ7頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1995-shinagawa-higashiguchi-kukaku",
+        "name": "品川駅東口地区の土地区画整理事業が行われる",
+        "summary": "品川駅東口地区土地区画整理事業が、平成7〜19年度に行われた。",
+        "description": "資料は、近年の区内の土地区画整理としてこの事業だけを挙げ、ほかに区内での事例はないと述べる。",
+        "year": 1995,
+        "yearEnd": 2007,
+        "yearText": "平成7年度〜平成19年度（1995〜2007年度）",
+        "era": "heisei-reiwa",
+        "areas": ["shinagawa"],
+        "categories": [
+          "building",
+          "transport"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-machizukuri-ayumi",
+            "locator": "「品川区の概況と課題」2.1 市街地形成のあゆみ21頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-2002-rinkai-zensen-kaitsu",
+        "name": "りんかい線が全線開通し、区内の臨海部と副都心がつながる",
+        "summary": "平成14年、りんかい線が全線開通した。",
+        "description": "資料は、埼玉方面から新宿・渋谷などの副都心を経て、区内の大崎・大井町・品川シーサイド・天王洲の各地区を通り、臨海部へつながる鉄道アクセスが整ったと述べる。",
+        "year": 2002,
+        "yearEnd": null,
+        "yearText": "平成14年（2002年）",
+        "era": "heisei-reiwa",
+        "areas": ["ward"],
+        "categories": ["transport"],
+        "certainty": "fact",
+        "relatedEvents": ["ev-2001-rinkai-tennozu-isle"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-machizukuri-ayumi",
+            "locator": "「品川区の概況と課題」2.1 市街地形成のあゆみ7頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-2002-osaki-toshi-saisei",
+        "name": "大崎駅周辺が都市再生緊急整備地域に指定される",
+        "summary": "平成14年、都市再生特別措置法の制定とともに、大崎駅周辺が都市再生緊急整備地域に指定された。",
+        "description": "資料は、これ以降の大崎駅周辺を、東京のものづくり産業をリードする拠点として位置づける。",
+        "year": 2002,
+        "yearEnd": null,
+        "yearText": "平成14年（2002年）",
+        "era": "heisei-reiwa",
+        "areas": ["osaki"],
+        "categories": ["admin"],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1982-osaki-fukutoshin"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-machizukuri-ayumi",
+            "locator": "「品川区の概況と課題」2.1 市街地形成のあゆみ7頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-2009-yashio-chiku-keikaku",
+        "name": "八潮団地で地区計画が策定される",
+        "summary": "平成21年、昭和58年に造成された八潮団地で、地区計画が策定された。",
+        "description": "資料は、策定後は地区のニーズに沿ったまちづくりを進めてきたと述べる。",
+        "year": 2009,
+        "yearEnd": null,
+        "yearText": "平成21年（2009年）",
+        "era": "heisei-reiwa",
+        "areas": ["yashio"],
+        "categories": [
+          "admin",
+          "building"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-machizukuri-ayumi",
+            "locator": "「品川区の概況と課題」2.1 市街地形成のあゆみ7頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-2010-keikan-keikaku",
+        "name": "品川区が景観計画を策定する",
+        "summary": "平成22年度、品川区が景観計画を策定した。",
+        "description": "計画は、歴史・文化、自然、生活、新たなまちづくりの4つの視点から区の景観を整えるものと、資料は述べる。",
+        "year": 2010,
+        "yearEnd": null,
+        "yearText": "平成22年度（2010年度）",
+        "era": "heisei-reiwa",
+        "areas": ["ward"],
+        "categories": ["admin"],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-machizukuri-ayumi",
+            "locator": "「品川区の概況と課題」2.1 市街地形成のあゆみ7頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1961-seisen-joshi-daigaku-shoyu",
+        "name": "旧島津邸が清泉女子大学の所有となる",
+        "summary": "昭和36年から、東五反田三丁目の旧島津邸が清泉女子大学の所有になった。",
+        "description": "資料は、陸奥仙台藩の下屋敷跡にあたる東五反田三丁目周辺の邸宅について、明治初年に島津家の所有となり、大正時代に島津邸が建てられ、戦災を免れて占領期にGHQが使い、昭和36年から清泉女子大学の所有になったと述べる。",
+        "year": 1961,
+        "yearEnd": null,
+        "yearText": "昭和36年（1961年）",
+        "era": "showa-post",
+        "areas": ["osaki"],
+        "categories": ["building"],
+        "certainty": "fact",
+        "variants": [
+          {
+            "claim": "同じ資料は、GHQの使用期間の終わりを「昭和29年（1949年）まで」と書く。昭和29年は1954年、1949年は昭和24年にあたり、年が食い違う。このため、GHQ使用の終わりの年は載せていない。",
+            "ref": "sgw-machizukuri-ayumi",
+            "locator": "「品川区の概況と課題」2.1 市街地形成のあゆみ4頁"
+          }
+        ],
+        "relatedEvents": ["ev-1917-shimazu-tei"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-machizukuri-ayumi",
+            "locator": "「品川区の概況と課題」2.1 市街地形成のあゆみ4頁"
           }
         ],
         "verifiedAt": "2026-12-15"
