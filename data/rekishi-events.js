@@ -18368,7 +18368,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "yearEnd": null,
         "yearText": "平成16年（2004年）",
         "era": "heisei-reiwa",
-        "areas": ["ward"],
+        "areas": ["osaki"],
         "categories": [
           "building",
           "culture"
@@ -18393,7 +18393,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "yearEnd": null,
         "yearText": "平成16年（2004年）",
         "era": "heisei-reiwa",
-        "areas": ["ward"],
+        "areas": ["osaki"],
         "categories": [
           "building",
           "life"
