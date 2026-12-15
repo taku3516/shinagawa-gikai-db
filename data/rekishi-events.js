@@ -18909,6 +18909,262 @@ window.SHINAGAWA_DB.rekishiEvents = {
           }
         ],
         "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1662-togoshi-shimoyashiki-hairyo",
+        "name": "熊本藩の分家・細川利重が戸越に屋敷を拝領する",
+        "summary": "寛文2年、肥後国熊本藩の分家の細川利重が戸越の地に屋敷を拝領し、のちに本家の熊本藩の下屋敷になった。",
+        "description": "のちに西側の土地を戸越村・中延村・下蛇窪村の3か村から抱え上げ、10万坪（約33万平方メートル）近い大きな屋敷になったが、完成から約11年でその部分は村々に返され、3万3309坪（約10万9920平方メートル）とほぼ当初の大きさになった。このうち幕府からの拝領地は7200坪（約2万3760平方メートル）で、残る2万6109坪（約8万6160平方メートル）は戸越村・下蛇窪村の土地を借りたものだった。屋敷の模型は品川歴史館に展示されている。",
+        "year": 1662,
+        "yearEnd": null,
+        "yearText": "寛文2年（1662年）",
+        "era": "kinsei",
+        "areas": ["ebara"],
+        "categories": ["site"],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1758-togoshi-shimoyashiki-henjo"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-koho-20140801",
+            "locator": "広報しながわ2014年8月1日号（品川区史特集号）2頁（『品川区史 2014』350〜351頁の掲載見本）"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1758-togoshi-shimoyashiki-henjo",
+        "name": "戸越下屋敷の南側3729.5坪が幕府に返上される",
+        "summary": "宝暦8年、戸越下屋敷は南側の3729.5坪（約1万2307平方メートル）を幕府に返上した。",
+        "description": "それでも残った2万9579.5坪（約9万7613平方メートル）の屋敷は、北は現在の「文庫の森」から南は旧荏原第四中学校までが入る広さがあった。",
+        "year": 1758,
+        "yearEnd": null,
+        "yearText": "宝暦8年（1758年）",
+        "era": "kinsei",
+        "areas": ["ebara"],
+        "categories": ["site"],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1662-togoshi-shimoyashiki-hairyo",
+          "ev-1806-togoshi-kumamoto-han-tebanasu"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-koho-20140801",
+            "locator": "広報しながわ2014年8月1日号（品川区史特集号）2頁（『品川区史 2014』350〜351頁の掲載見本）"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1806-togoshi-kumamoto-han-tebanasu",
+        "name": "熊本藩が戸越の下屋敷を手放す",
+        "summary": "文化3年、熊本藩が戸越の下屋敷を手放した。",
+        "description": "広報が載せる『品川区史 2014』の一節によれば、この屋敷は幕末には伊予国松山藩の下屋敷になっていた。",
+        "year": 1806,
+        "yearEnd": null,
+        "yearText": "文化3年（1806年）",
+        "era": "kinsei",
+        "areas": ["ebara"],
+        "categories": ["site"],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1758-togoshi-shimoyashiki-henjo"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-koho-20140801",
+            "locator": "広報しながわ2014年8月1日号（品川区史特集号）2頁（『品川区史 2014』350〜351頁の掲載見本）"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1893-mitsui-togoshi-noen",
+        "name": "戸越下屋敷の跡地の大部分が三井財閥の所有となり、農園が設けられる",
+        "summary": "明治26年ごろ、かつての戸越下屋敷の土地の大部分が三井財閥の所有になり、三井は農園を設けた。",
+        "description": "三井はそこで、さまざまな花卉・果実の栽培や品種改良を行った。敷地内には外国からの客をもてなすための別邸も建てられた。正門は現在の「文庫の森」の北東にあり、池に面して和風の木造平屋建ての別邸と能楽堂があった。",
+        "year": 1893,
+        "yearEnd": null,
+        "yearText": "明治26年（1893年）ごろ",
+        "era": "meiji",
+        "areas": ["ebara"],
+        "categories": [
+          "site",
+          "industry"
+        ],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1918-mitsui-bunko-kaisetsu"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-koho-20140801",
+            "locator": "広報しながわ2014年8月1日号（品川区史特集号）2頁（『品川区史 2014』350〜351頁の掲載見本）"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1918-mitsui-bunko-kaisetsu",
+        "name": "三井家の史料を集めた三井文庫が戸越の敷地内に開設される",
+        "summary": "大正7年、三井家の史料を収集した三井文庫が、戸越の三井別邸の敷地内に開設された。",
+        "description": "広報は、別邸・農園・三井文庫を持つこの地が、三井家・三井財閥にとって、かつての大名下屋敷と同じような機能を持っていたと紹介する。",
+        "year": 1918,
+        "yearEnd": null,
+        "yearText": "大正7年（1918年）",
+        "era": "taisho",
+        "areas": ["ebara"],
+        "categories": [
+          "building",
+          "culture"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1893-mitsui-togoshi-noen",
+          "ev-1922-mitsui-bunko"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-koho-20140801",
+            "locator": "広報しながわ2014年8月1日号（品川区史特集号）2頁（『品川区史 2014』350〜351頁の掲載見本）"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1934-mitsui-noen-yoga-iten",
+        "name": "三井財閥が戸越農園を玉川用賀町に移す",
+        "summary": "昭和9年、三井財閥が戸越農園を玉川用賀町（現在の世田谷区用賀）に移した。",
+        "description": "昭和初年に、都市計画道路が敷地内を2本通る計画が明らかになった。1本は敷地の南西を通る補助26号線、もう1本は敷地の西端を通る予定の補助29号線の原形にあたる道路だった。これを機に三井財閥は利用方法を見直し、農園を移転することにした。同時に別邸の一部を宅地として分譲し、のちにゆたか図書館・ゆたか保育園・ゆたか児童センターなどが建つ街区ができた。",
+        "year": 1934,
+        "yearEnd": null,
+        "yearText": "昭和9年（1934年）",
+        "era": "showa-pre",
+        "areas": ["ebara"],
+        "categories": [
+          "site",
+          "industry"
+        ],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1932-togoshi-koen-kifu"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-koho-20140801",
+            "locator": "広報しながわ2014年8月1日号（品川区史特集号）2頁（『品川区史 2014』350〜351頁の掲載見本）"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1935-togoshi-koen-shiritsu",
+        "name": "戸越公園が東京市立公園となる",
+        "summary": "昭和10年3月24日、三井家から寄付された公園用地が東京市立の戸越公園となった。",
+        "description": "昭和7年9月に三井財閥が別邸の南側を小学校用地・公園用地として荏原町に寄付し、同年10月の東京市域拡張で荏原町は荏原区になった。小学校用地には昭和9年に戸越尋常小学校が開校した。公園の中心にある池は、公園と三井別邸の間に道が通されたことや戸越尋常小学校の建設で形が多少変わったが、細川家が下屋敷を構えて以来のものだと広報は述べる。",
+        "year": 1935,
+        "yearEnd": null,
+        "yearText": "昭和10年（1935年）3月24日",
+        "era": "showa-pre",
+        "areas": ["ebara"],
+        "categories": [
+          "site",
+          "life"
+        ],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1932-togoshi-koen-kifu"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-koho-20140801",
+            "locator": "広報しながわ2014年8月1日号（品川区史特集号）2頁（『品川区史 2014』350〜351頁の掲載見本）"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1945-togoshi-koen-senka-manugareru",
+        "name": "空襲で荏原区に大きな被害が出るなか、戸越公園一帯の一角が戦火を免れる",
+        "summary": "昭和20年5月24・25日の空襲で、戸越公園・戸越国民学校・三井別邸（三井文庫）の一角は戦火を免れた。",
+        "description": "戦中の戸越公園には忠魂碑や大砲の弾丸が置かれ、食糧事情が厳しくなると広場は野菜畑になった。地域の人たちは公園を「ヤマ」と呼んでいたと伝えられ、公園一帯だけ樹木が茂っていたためだろうと広報は述べる。空襲の際には、公園付近の人が「ヤマに逃げて助かった」と、その体験を語り継いでいる。",
+        "year": 1945,
+        "yearEnd": null,
+        "yearText": "昭和20年（1945年）5月24・25日",
+        "era": "showa-pre",
+        "areas": ["ebara"],
+        "categories": [
+          "war",
+          "site"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1945-0524-kushu",
+          "ev-1945-0525-kushu"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-koho-20140801",
+            "locator": "広報しながわ2014年8月1日号（品川区史特集号）2頁（『品川区史 2014』350〜351頁の掲載見本）"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1275-rokujo-hachimangu-zoei",
+        "name": "六条八幡宮の造営に、「大井人々」「品河人々」が造営料を負担する",
+        "summary": "建治元年、京都の六条八幡宮の造営に、「大井人々」「品河人々」が造営料を負担した。",
+        "description": "『六条八幡宮造営用途注文』によれば、この年、大井氏・品河氏は京都六条八幡宮（若宮八幡宮）の造営料を負担するまでに、その地位を確立していた。広報が載せる『品川区史 2014』の一節は、大井氏と品河氏が鎌倉幕府の御家人として活躍した武士で、頼朝の家来として源氏と平氏を中心に戦われた治承・寿永の内乱で、大井実春を中心に活躍したと述べる。",
+        "year": 1275,
+        "yearEnd": null,
+        "yearText": "建治元年（1275年）",
+        "era": "chusei",
+        "areas": [
+          "shinagawa",
+          "oi"
+        ],
+        "categories": [
+          "admin",
+          "temple"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-chusei-oishi-shutsuji",
+          "ev-1184-shinagawa-go"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-koho-20140801",
+            "locator": "広報しながわ2014年8月1日号（品川区史特集号）2頁（『品川区史 2014』322〜323頁の掲載見本）"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1275-chiba-myoken-engi-shinagawajuku",
+        "name": "『千葉妙見大縁起絵巻』の建治元年の条に品川宿の名があらわれる",
+        "summary": "後代の作である『千葉妙見大縁起絵巻』（千葉市・栄福寺蔵）の建治元年の条に、品川宿の名があらわれる。",
+        "description": "広報が載せる『品川区史 2014』の一節は、鎌倉時代の品川宿が、宿泊施設を中心とした近世の品川宿とは異なり、在地領主の支配下でその居館の周辺に形成された町場だったと考えられるとする。同じ節は、『曽我物語』（妙本寺本）に建久4年（1193年）に源頼朝が富士の裾野の巻狩へ向かう道すがら品川宿を訪れたと記されていることにも触れている。",
+        "year": 1275,
+        "yearEnd": null,
+        "yearText": "建治元年（1275年）",
+        "era": "chusei",
+        "areas": ["shinagawa"],
+        "categories": [
+          "placename",
+          "road"
+        ],
+        "certainty": "tradition",
+        "relatedEvents": ["ev-1184-shinagawa-go"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-koho-20140801",
+            "locator": "広報しながわ2014年8月1日号（品川区史特集号）2頁（『品川区史 2014』322〜323頁の掲載見本）"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
       }
   ]
 };
