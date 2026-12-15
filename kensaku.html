@@ -145,68 +145,41 @@
     .loading-status[hidden] { display: none; }
     /* 列幅を指定しないと、結果の中の長い英数字（URL・型番など）1つで全行が画面より広がり、
        スマートフォンで横スクロールが出ていた。列を画面幅に収め、長い語は折り返す */
-    .rows { display: grid; grid-template-columns: minmax(0, 1fr); gap: 11px; }
-    .hitrow { min-width: 0; overflow-wrap: anywhere; }
+    .rows { display: grid; grid-template-columns: minmax(0, 1fr); }
     .hitrow {
-      border: 1px solid var(--c-border);
-      border-left: 4px solid var(--c-main);
-      border-radius: 3px;
-      background: var(--c-card);
-      padding: 15px 17px;
+      min-width: 0;
+      overflow-wrap: anywhere;
+      padding: 16px 0;
+      border-top: 1px solid var(--c-rule);
     }
-    /* 以前はカテゴリごとに左罫の色を変えていたが、色の違いに意味がなく
-       （緑＝ニュース、紫＝選挙…と覚える手がかりが無い）、
-       色数だけが増えていた。カテゴリはバッジの文字が示すので、
-       左罫はすべてキーカラーに統一する */
-    .hitrow h3 { margin: 1px 0 7px; line-height: 1.55; }
-    .meta { margin: 0 0 7px; color: var(--c-main-dark); font-size: calc(12px * var(--fs)); font-weight: 700; line-height: 1.6; }
-    .summary { margin: 0; color: var(--c-ink-soft); font-size: calc(13px * var(--fs)); line-height: 1.75; }
+    .hitrow h3 { margin: 4px 0; line-height: 1.55; }
+    .result-info, .result-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 4px 16px;
+    }
+    .result-info, .meta {
+      margin: 0;
+      color: var(--c-ink-soft);
+      font-size: calc(14px * var(--fs));
+      font-variant-numeric: tabular-nums;
+    }
+    .result-info strong { color: var(--c-ink); }
+    .summary { margin: 6px 0 0; font-size: calc(15px * var(--fs)); line-height: 1.75; }
     .qa-summary {
       display: grid;
-      grid-template-columns: 84px 1fr;
+      grid-template-columns: 9em minmax(0, 1fr);
       gap: 5px 10px;
       margin: 9px 0 0;
-      font-size: calc(13px * var(--fs));
+      font-size: calc(15px * var(--fs));
       line-height: 1.75;
     }
-    .qa-summary dt { color: var(--c-main-dark); font-weight: 700; }
-    .qa-summary dd { margin: 0; color: var(--c-ink-soft); }
-    .badges { margin-bottom: 5px; }
-    .badge {
-      display: inline-flex;
-      margin: 0 6px 5px 0;
-      border-radius: 3px;
-      background: var(--c-main-pale);
-      padding: 3px 9px;
-      color: var(--c-main-dark);
-      font-size: calc(11px * var(--fs));
-      font-weight: 700;
-    }
-    .badge--year { background: var(--c-surface-sub); color: var(--c-ink-soft); }
-    .badge--result { background: var(--c-result-bg); color: var(--c-result-text); }
-    .badge--news { background: var(--c-news-bg); color: var(--c-news-text); }
-    .badge--election { background: var(--c-election-bg); color: var(--c-election-text); }
-    .badge--expense { background: var(--c-expense-pale); color: var(--c-main-dark); }
-    .badge--fund { background: var(--c-fund-bg); color: var(--c-fund-text); }
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      min-height: 34px;
-      margin: 10px 6px 0 0;
-      border: 1px solid var(--c-border);
-      border-radius: 3px;
-      background: var(--c-card);
-      padding: 6px 11px;
-      color: var(--c-main-dark);
-      font-size: calc(12px * var(--fs));
-      font-weight: 700;
-    }
-    /* 出典・議事録は標準のリンク見た目、録画だけ映像とわかるライトブルーにする */
-    .pill--source, .pill--minutes {
-      border-color: var(--c-minutes-border); background: var(--c-minutes-bg); color: var(--c-minutes-text);
-    }
-    .pill--video { border-color: var(--c-video-border); background: var(--c-video-bg); color: var(--c-video-text); }
-    mark { border-radius: 3px; background: var(--c-highlight); color: inherit; padding: 0 .08em; }
+    .qa-summary dt { font-weight: 700; }
+    .qa-summary dd { margin: 0; }
+    .result-links { margin-top: 6px; font-size: calc(15px * var(--fs)); }
+    .result-links a { padding-block: 6px; }
+    mark { background: var(--c-highlight); color: var(--c-ink); font-weight: 700; }
     .guide {
       border: 1px dashed var(--c-border);
       border-radius: 3px;
@@ -250,7 +223,7 @@
       .filter-actions { grid-column: auto; }
       .qa-summary { grid-template-columns: 1fr; gap: 2px; }
       .qa-summary dd + dt { margin-top: 6px; }
-      .hitrow { padding: 14px 13px; }
+      .result-links a { min-height: 44px; padding-block: 10px; }
       .pagination { gap: 6px; }
       .page-button { min-width: 78px; }
     }
@@ -544,11 +517,20 @@
       for (const bill of yearData.bills || []) {
         // 付託先の委員会名と、審査した会議の日付、直ちに採決したことでも議案を引けるように、見出し行と検索の対象に加える
         const billKey = window.SHINAGAWA_CIVIC.billId(bill);
-        const committees = window.SHINAGAWA_BILL_SEARCH.committees(window.SHINAGAWA_CIVIC_SOURCES.billDetails[billKey]);
+        const detail = window.SHINAGAWA_CIVIC_SOURCES.billDetails[billKey];
+        const committees = window.SHINAGAWA_BILL_SEARCH.committees(detail);
         const review = window.SHINAGAWA_BILL_SEARCH.reviews(window.SHINAGAWA_BILL_SEARCH_INDEX, billKey);
         const reviewMeta = review.dates.length
           ? "委員会の審査 " + review.dates.slice(0, 3).join("・") + (review.dates.length > 3 ? `ほか${review.dates.length - 3}日` : "")
           : "";
+        // 同日に修正案と原案を別々に採決する場合も、同じ資料へのリンクは一度だけ出す。
+        const documents = linkList(bill.links);
+        for (const step of detail?.timeline || []) {
+          if (step.stage !== "表決" || step.planned || !safeUrl(step.url)) continue;
+          if (documents.some(link => link.url === step.url)) continue;
+          const label = step.date ? `表決の資料（${step.date}）` : "表決の資料";
+          documents.push({ type: "official", label, url: step.url });
+        }
         addItem({
           id: `bill-${billKey}`,
           category: "council",
@@ -561,7 +543,7 @@
           primary: [bill.number, bill.proposer, meetingNames[bill.meetingId], ...committees, ...review.committees, ...review.dates, review.immediate ? "直ちに採決" : ""],
           tags: bill.tags || [],
           links: [{ type: "internal", label: "議案の詳細・経過", url: window.SHINAGAWA_CIVIC.billUrl(bill) },
-            { type: "internal", label: "会議録の議案一覧", url: `kaigiroku.html#bills-${bill.meetingId}` }].concat(bill.links || [])
+            { type: "internal", label: "会議録の議案一覧", url: `kaigiroku.html#bills-${bill.meetingId}` }].concat(documents)
         });
       }
 
@@ -1071,42 +1053,78 @@
       );
     }
 
-    function escapeRegExp(value) {
-      return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-    }
-
-    function highlight(value, terms) {
+    /**
+     * 検索用の表記で一致した範囲を原文に戻す。半角の濁点や結合文字は直前の字と一緒に扱う。
+     * @param {string} value @param {string[]} terms @param {number} [limit] @returns {string}
+     */
+    function highlight(value, terms, limit = Infinity) {
       const text = String(value || "");
-      const visibleTerms = [...new Set(terms.map((term) => String(term).trim()).filter(Boolean))]
-        .sort((left, right) => right.length - left.length);
-      if (!visibleTerms.length) return esc(text);
-      const expression = new RegExp(`(${visibleTerms.map(escapeRegExp).join("|")})`, "giu");
-      return text.split(expression).map((part, index) => index % 2 ? `<mark>${esc(part)}</mark>` : esc(part)).join("");
+      const variants = new Set(terms.flatMap(variantsForTerm).filter(Boolean));
+      if (!variants.size && text.length <= limit) return esc(text);
+
+      const letters = text.match(/.[\p{M}ﾞﾟ]*/gsu) || [];
+      const marked = new Set();
+      if (variants.size) {
+        // 「㍻」は「平成」の2文字に展開され、中黒などは検索時に消える。
+        // 正規化した文字列の各位置に、対応する原文の文字番号を記録する。
+        const positions = [];
+        const normalized = letters.map((letter, index) => {
+          const part = normalizeText(letter);
+          for (let i = 0; i < part.length; i++) positions.push(index);
+          return part;
+        }).join("");
+        for (const term of variants) {
+          let start = normalized.indexOf(term);
+          while (start !== -1) {
+            const end = positions[start + term.length - 1];
+            for (let i = positions[start]; i <= end; i++) marked.add(i);
+            start = normalized.indexOf(term, start + 1);
+          }
+        }
+      }
+
+      // 冒頭の抜粋に一致箇所が入らないときは、その前後を見せる。
+      const first = letters.findIndex((_, index) => marked.has(index));
+      const start = first < limit ? 0 : Math.min(first - Math.floor(limit / 3), letters.length - limit);
+      const end = Math.min(start + limit, letters.length);
+      let html = start ? "…" : "";
+      for (let i = start; i < end; i++) {
+        if (marked.has(i) && (i === start || !marked.has(i - 1))) html += "<mark>";
+        html += esc(letters[i]);
+        if (marked.has(i) && (i === end - 1 || !marked.has(i + 1))) html += "</mark>";
+      }
+      return html + (end < letters.length ? "…" : "");
     }
 
-    function trimText(value, maxLength = 380) {
-      const text = String(value || "").trim();
-      return text.length > maxLength ? `${text.slice(0, maxLength).trim()}…` : text;
-    }
-
-    const pillClasses = { video: "pill pill--video", minutes: "pill pill--minutes", minutesDraft: "pill pill--minutes", source: "pill pill--source" };
-    function pillsHtml(links) {
+    /** @param {object[]} links @returns {string} */
+    function resultLinks(links) {
       return linkList(links).map((link) => {
         const url = safeUrl(link.url);
-        const external = /^https?:\/\//i.test(url) ? ' target="_blank" rel="noopener"' : "";
-        return `<a class="${pillClasses[link.type] || "pill"}" href="${esc(url)}"${external}>${esc(link.label || "リンクを開く")}</a>`;
+        const external = /^https?:\/\//i.test(url);
+        const target = external ? ' target="_blank" rel="noopener"' : "";
+        const suffix = external ? '<span aria-hidden="true"> ↗</span><span class="visually-hidden">（新しいタブで開く）</span>' : "";
+        return `<a href="${esc(url)}"${target}>${esc(link.label || "リンクを開く")}${suffix}</a>`;
       }).join("");
     }
 
+    /** @param {object} item @returns {string} */
+    function resultPeriod(item) {
+      if (item.yearLabel) return item.yearLabel;
+      const year = eraLabel(item.year);
+      // ニュースの日付には収集日も含まれる。配信日は情報源の横にある場合だけ表示する。
+      if (item.category === "news" || !year) return year;
+      const date = /^(\d{4})-(\d{2})-(\d{2})$/.exec(item.date);
+      if (!date || Number(date[1]) !== item.year) return year;
+      return `${year}${Number(date[2])}月${Number(date[3])}日`;
+    }
+
+    /** @param {object} item @param {string[]} terms @returns {string} */
     function resultHtml(item, terms) {
       const categoryLabel = CATEGORY_LABELS[item.category] || item.category;
-      const visibleTags = item.tags.filter((tag) => tag !== item.type && tag !== item.result);
-      const badges = [
-        item.year ? `<span class="badge badge--year">${esc(item.yearLabel || eraLabel(item.year))}</span>` : "",
-        `<span class="badge${item.category === "news" ? " badge--news" : item.category === "elections" ? " badge--election" : item.category === "expenses" ? " badge--expense" : item.category === "political-funds" ? " badge--fund" : ""}">${esc(categoryLabel)}</span>`,
-        `<span class="badge">${esc(item.type)}</span>`,
-        item.result ? `<span class="badge badge--result">${esc(item.result)}</span>` : ""
-      ].concat(visibleTags.slice(0, 3).map((tag) => `<span class="badge">${highlight(tag, terms)}</span>`));
+      const period = resultPeriod(item);
+      const type = [...new Set([categoryLabel, item.type].filter(Boolean))].join("・");
+      const visibleTags = item.tags.filter(tag => ![categoryLabel, item.type, item.result].includes(tag));
+      const links = resultLinks(item.links);
       let body = "";
       if (item.type === "質問・答弁" || item.type === "委員会質疑・答弁") {
         // 本会議は要約を収録している。委員会は会議録の発言から抜き出した文で、
@@ -1117,18 +1135,23 @@
         const answerLabel = committee ? "答弁・対応（会議録からの抜粋）" : "答弁の要約";
         const missing = committee ? "記録なし" : "要約準備中";
         body = `<dl class="qa-summary">
-          <dt>${questionLabel}</dt><dd>${item.question ? highlight(trimText(item.question), terms) : missing}</dd>
-          <dt>${answerLabel}</dt><dd>${item.answer ? highlight(trimText(item.answer), terms) : missing}</dd>
+          <dt>${questionLabel}</dt><dd>${item.question ? highlight(item.question.trim(), terms, 380) : missing}</dd>
+          <dt>${answerLabel}</dt><dd>${item.answer ? highlight(item.answer.trim(), terms, 380) : missing}</dd>
         </dl>`;
       } else if (item.body) {
-        body = `<p class="summary">${highlight(trimText(item.body), terms)}</p>`;
+        body = `<p class="summary">${highlight(item.body.trim(), terms, 380)}</p>`;
       }
       return `<article class="hitrow" data-category="${esc(categoryLabel)}">
-        <div class="badges">${badges.filter(Boolean).join("")}</div>
+        <p class="result-info">
+          ${period ? `<span>${esc(period)}</span>` : ""}
+          <span>${esc(type)}</span>
+          ${item.result ? `<strong>${esc(item.result)}</strong>` : ""}
+          ${visibleTags.slice(0, 3).map(tag => `<span>${highlight(tag, terms)}</span>`).join("")}
+        </p>
         <h3>${highlight(item.title, terms)}</h3>
         ${item.meta ? `<p class="meta">${highlight(item.meta, terms)}</p>` : ""}
         ${body}
-        <div>${pillsHtml(item.links)}</div>
+        ${links ? `<div class="result-links">${links}</div>` : ""}
       </article>`;
     }
 
