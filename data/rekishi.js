@@ -211,6 +211,97 @@ window.SHINAGAWA_DB.rekishi = {
       "note": "区の治水計画。平成元年から平成22年までの区内の水害の表があり、床上・床下の浸水棟数を品川区内だけの数で確かめられる。公式サイトのPDFは令和8年（2026年）10月のリニューアルで404になったため、リンクはインターネットアーカイブの保存版。locator は資料に印刷されたページ番号（PDFのページ数より2小さい）。"
     },
     {
+      "id": "tokyo-kowan-enkaku",
+      "label": "東京都港湾局 港湾統計資料「沿革」「東京港沿革抜粋年表」",
+      "publisher": "東京都港湾局",
+      "url": "https://www.kouwan.metro.tokyo.lg.jp/documents/d/kouwan/35064_3kousei_1",
+      "note": "東京港の沿革と、長禄元年からの抜粋年表（月まで載る）。東京港全体の資料なので、品川ふ頭と大井コンテナふ頭の行だけを使う。locator は資料に印刷されたページ番号。"
+    },
+    {
+      "id": "tokyo-kowan-rekishi",
+      "label": "東京都港湾局「東京港の歴史」",
+      "publisher": "東京都港湾局",
+      "url": "https://www.kouwan.metro.tokyo.lg.jp/yakuwari/rekishi",
+      "note": "東京港の歴史の概説と年表のページ。"
+    },
+    {
+      "id": "tokyo-oi-shunsetsu-2017",
+      "label": "東京都港湾局「平成29年度大井航路泊地維持しゅんせつ工事」",
+      "publisher": "東京都港湾局",
+      "url": "https://www.kouwan.metro.tokyo.lg.jp/documents/d/kouwan/21458_hp_ooishunsetu-30-4",
+      "note": "大井コンテナふ頭の前の水域が「品川区八潮二丁目前面水域」と書かれており、ふ頭が品川区側にあることの確認に使う。"
+    },
+    {
+      "id": "tptc-shinagawa-futo",
+      "label": "東京港埠頭株式会社「品川コンテナ埠頭概要」",
+      "publisher": "東京港埠頭株式会社",
+      "url": "https://www.tptc.co.jp/guide/shinagawa/about",
+      "note": "品川コンテナ埠頭の来歴と施設の一覧。"
+    },
+    {
+      "id": "tptc-oi-futo",
+      "label": "東京港埠頭株式会社「大井コンテナ埠頭概要」",
+      "publisher": "東京港埠頭株式会社",
+      "url": "https://www.tptc.co.jp/guide/oi/about",
+      "note": "大井コンテナ埠頭の再整備と、7つのバースそれぞれの供用開始の年月。"
+    },
+    {
+      "id": "mlit-tokyo-kowan",
+      "label": "国土交通省 関東地方整備局「東京港湾事務所」（港湾空港部の歴史）",
+      "publisher": "国土交通省関東地方整備局",
+      "url": "https://www.pa.ktr.mlit.go.jp/kyoku/history/pdf/2-3.tokyo.pdf",
+      "note": "東京港の主なふ頭の整備の概要。大井ふ頭の再整備の期間と耐震強化岸壁が載る。locator は資料に印刷されたページ番号。"
+    },
+    {
+      "id": "tfd-shinagawa-enkaku",
+      "label": "東京消防庁 品川消防署「品川消防署の沿革」",
+      "publisher": "東京消防庁",
+      "url": "https://www.tfd.metro.tokyo.lg.jp/fs/sinagawa/enkaku.html",
+      "note": "昭和7年の開署から令和4年までの年表。出張所の開設・廃止・改称が日付で載る。"
+    },
+    {
+      "id": "tfd-oi-saigai",
+      "label": "東京消防庁 大井消防署「過去の大きな災害」",
+      "publisher": "東京消防庁",
+      "url": "https://www.tfd.metro.tokyo.lg.jp/fs/ooi/past-disaster.html",
+      "note": "昭和39年7月14日の勝島倉庫爆発火災の概要と、被害・出場規模の数。"
+    },
+    {
+      "id": "tfd-oi-chiiki",
+      "label": "東京消防庁 大井消防署「地域の活動」",
+      "publisher": "東京消防庁",
+      "url": "https://www.tfd.metro.tokyo.lg.jp/fs/ooi/community-activities.html",
+      "note": "大井消防団と大井消防少年団の紹介。発足の年が載る。"
+    },
+    {
+      "id": "mpd-osaki-gaiyo",
+      "label": "警視庁 大崎警察署「大崎警察署の概要」",
+      "publisher": "警視庁",
+      "url": "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/shokai/ichiran/kankatsu/osaki/about_ps/gaiyo.html",
+      "note": "分署からの昇格と庁舎の移転の沿革。"
+    },
+    {
+      "id": "mpd-ebara-gaiyo",
+      "label": "警視庁 荏原警察署「署の概要」",
+      "publisher": "警視庁",
+      "url": "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/shokai/ichiran/kankatsu/ebara/about_ps/gaiyo.html",
+      "note": "大崎署からの独立と庁舎の来歴。"
+    },
+    {
+      "id": "tokyo-kankyo-karyoku",
+      "label": "東京都環境局「老朽火力発電を最新の天然ガスコンバインド発電へ」",
+      "publisher": "東京都環境局",
+      "url": "https://www.kankyo.metro.tokyo.lg.jp/documents/d/kankyo/tochi_energy_suishin-index-files-siryou3_roukyu_combined",
+      "note": "大井火力発電所の3基の運転開始の年と出力の表（全1ページ）。"
+    },
+    {
+      "id": "sgw-kensetsu-iinkai-20170227",
+      "label": "品川区議会 建設委員会会議録（平成29年2月27日）",
+      "publisher": "品川区議会",
+      "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=3468#one",
+      "note": "区内の特定工場についての答弁。大井火力発電所が区内にあることの確認に使う。本文は収録済みの data/h29-committees-part-01.js で読んだ。"
+    },
+    {
       "id": "sgw-machizukuri-ayumi",
       "label": "品川区「第2章 品川区の概況と課題」2.1 市街地形成のあゆみ（まちづくりの検討資料）",
       "publisher": "品川区",
