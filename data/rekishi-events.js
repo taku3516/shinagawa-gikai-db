@@ -18038,31 +18038,6 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "verifiedAt": "2026-12-15"
       },
       {
-        "id": "ev-1971-kodomo-no-mori-koen",
-        "name": "子どもたちの案を取り入れた「子供の森公園」が開園する",
-        "summary": "昭和46年、子どもたちからのアイデアを取り入れた「子供の森公園」が開園した。",
-        "description": "広報は、都内で初めての試みだったと紹介している。同じころ、区は公園の建設を急ピッチで進めていた。",
-        "year": 1971,
-        "yearEnd": null,
-        "yearText": "昭和46年（1971年）",
-        "era": "showa-post",
-        "areas": ["ward"],
-        "categories": [
-          "building",
-          "life"
-        ],
-        "certainty": "fact",
-        "relatedEvents": [],
-        "relatedPeople": [],
-        "sources": [
-          {
-            "ref": "sgw-koho-20160901",
-            "locator": "広報しながわ（2016年9月1日号・区制70周年特集号）3頁"
-          }
-        ],
-        "verifiedAt": "2026-12-15"
-      },
-      {
         "id": "ev-1977-koreisha-jigyodan",
         "name": "品川区高齢者事業団が設立される",
         "summary": "昭和52年、のちのシルバー人材センターの前身にあたる「品川区高齢者事業団」が設立された。",
