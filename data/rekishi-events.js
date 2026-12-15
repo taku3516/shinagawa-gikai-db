@@ -4779,9 +4779,9 @@ window.SHINAGAWA_DB.rekishiEvents = {
       },
       {
         "id": "ev-1958-kanogawa-flood",
-        "name": "狩野川台風で、戦後最大の浸水被害が区内に出る",
+        "name": "狩野川台風で、区内の2,235戸が浸水する",
         "summary": "昭和33年9月26日の狩野川台風で、目黒川・立会川の氾濫と内水氾濫により、区内の浸水面積は約30万平方メートル、床上浸水1,295戸、床下浸水940戸に及んだ。",
-        "description": "区史は、この水害が大河川の氾濫ではなく小河川の氾濫と内水氾濫によるものだった点を特徴に挙げる。浸水は東京の下町や多摩川下流のほぼ全域から、山の手台地の谷底低地まで広がった。区内の表では、西五反田・上大崎・東大井・西大井・戸越・平塚・中延・荏原・小山など広い範囲が被害地区に並び、これ以後の水害と比べても飛び抜けて大きいとされる。",
+        "description": "区史は、この水害が大河川の氾濫ではなく小河川の氾濫と内水氾濫によるものだった点を特徴に挙げる。浸水は東京の下町や多摩川下流のほぼ全域から、山の手台地の谷底低地まで広がった。区内の表では、西五反田・上大崎・東大井・西大井・戸越・平塚・中延・荏原・小山など広い範囲が被害地区に並び、区史が刊行された昭和48年（1973年）の時点では、戦後の水害の中で飛び抜けて大きいとされた。",
         "year": 1958,
         "yearEnd": null,
         "yearText": "昭和33年（1958年）9月26日",
@@ -19162,6 +19162,521 @@ window.SHINAGAWA_DB.rekishiEvents = {
           {
             "ref": "sgw-koho-20140801",
             "locator": "広報しながわ2014年8月1日号（品川区史特集号）2頁（『品川区史 2014』322〜323頁の掲載見本）"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1926-megurogawa-kaishu",
+        "name": "目黒川の河口から大橋までの改修工事が始まる",
+        "summary": "大正15年、目黒川の河口から大橋（目黒区）までの7,036メートルで、護岸の改修と河床の掘削が始まり、昭和14年まで続いた。",
+        "description": "改修は大正11年12月に内閣の認可を受け、都市計画事業に組み入れられていた。沿岸に工場が進出し、水害のたびに操業が止まるようになって、治水の必要が高まったことが背景にある。改修によって目黒川は運河としても使われるようになり、品川駅からの物流の経路が開かれた。",
+        "year": 1926,
+        "yearEnd": 1939,
+        "yearText": "大正15年（1926年）〜昭和14年（1939年）",
+        "era": "taisho",
+        "areas": [
+          "shinagawa",
+          "osaki"
+        ],
+        "categories": [
+          "water",
+          "industry"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1917-tateishi-tomomitsu-osakicho",
+          "ev-1929-sewage-flood"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "tokyo-megurogawa-seibi-2024",
+            "locator": "第2章第1節 表2-2「目黒川の改修工事の経緯」13頁"
+          },
+          {
+            "ref": "tokyo-megurogawa-seibi-2024",
+            "locator": "第1章「歴史・文化」9頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1930-tachiaigawa-kaishu",
+        "name": "立会川のほぼ全川で河川改修が行われる",
+        "summary": "昭和5年から昭和14年にかけて、立会川のほぼ全川で河川改修が行われた。",
+        "description": "立会川は目黒区碑文谷を源に、品川区の小山・中延・大井を経て海に注ぐ。改修が終わってから30年後の昭和44年に、月見橋より上流を暗渠にする工事が始まる。",
+        "year": 1930,
+        "yearEnd": 1939,
+        "yearText": "昭和5年（1930年）〜昭和14年（1939年）",
+        "era": "showa-pre",
+        "areas": [
+          "oi",
+          "ebara"
+        ],
+        "categories": ["water"],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1931-tachiai-flood",
+          "ev-1969-tachiaigawa-ankyo"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "tokyo-tachiaigawa-seibi-2015",
+            "locator": "第2章第1節「洪水対策」11頁"
+          },
+          {
+            "ref": "tokyo-tachiaigawa-seibi-2015",
+            "locator": "第1章「歴史と変遷」8頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1963-kasen-takashio-taisaku",
+        "name": "目黒川と立会川の下流が、伊勢湾台風級の高潮に備える事業の対象になる",
+        "summary": "昭和38年、東京都は伊勢湾台風と同じ規模の台風による高潮に備える事業を始めた。区内では目黒川と立会川の下流が対象になった。",
+        "description": "目黒川では、河口からすずかけ歩道橋までの2.03キロメートルが事業の区間とされた。立会川では、河口の約50メートルの区間に昭和55年・56年に防潮堤が整備された。どちらの川の下流も地盤が低く軟弱で、高潮・洪水・地震に弱い地域とされている。",
+        "year": 1963,
+        "yearEnd": null,
+        "yearText": "昭和38年（1963年）",
+        "era": "showa-post",
+        "areas": [
+          "shinagawa",
+          "osaki",
+          "oi"
+        ],
+        "categories": [
+          "water",
+          "war"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "tokyo-megurogawa-seibi-2024",
+            "locator": "第2章第1節「高潮対策」11頁"
+          },
+          {
+            "ref": "tokyo-tachiaigawa-seibi-2015",
+            "locator": "第2章第1節「高潮対策」10頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1966-megurogawa-kitagawa-umetate",
+        "name": "目黒川の河口部で、北側の流路の埋め立てが始まる",
+        "summary": "2つの流れに分かれて東京湾に注いでいた目黒川の河口部で、昭和41年から北側の流路の埋め立てが行われた。",
+        "description": "北側の流路は、江戸時代に目黒川が流れていた道筋にあたる。新品川橋の付近から北へ向かい、旧東海道の海側を街道と並んで流れて東京湾に注いでいた。埋め立てられた跡は八ツ山通になっている。当時の目黒川は工場や家庭の排水が流れ込み、都内の主な21河川のうち2番目に汚れていた。",
+        "year": 1966,
+        "yearEnd": null,
+        "yearText": "昭和41年（1966年）",
+        "era": "showa-post",
+        "areas": ["shinagawa"],
+        "categories": [
+          "water",
+          "lost"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "tokyo-megurogawa-seibi-2024",
+            "locator": "第1章「歴史・文化」9頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1969-tachiaigawa-ankyo",
+        "name": "立会川の月見橋より上流が暗渠になる",
+        "summary": "昭和44年から昭和47年にかけて、立会川は月見橋より上流が暗渠になり、下水道の幹線（立会川幹線）として整備された。",
+        "description": "暗渠になったのは6.66キロメートルで、川のまま残ったのは月見橋から河口までの0.75キロメートルである。豪雨のときは、立会川幹線から月見橋より下流へ水が放流される。",
+        "year": 1969,
+        "yearEnd": 1972,
+        "yearText": "昭和44年（1969年）〜昭和47年（1972年）",
+        "era": "showa-post",
+        "areas": [
+          "oi",
+          "ebara"
+        ],
+        "categories": [
+          "water",
+          "lost"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1930-tachiaigawa-kaishu",
+          "ev-1970-thunderstorm-tachiai"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "tokyo-tachiaigawa-seibi-2015",
+            "locator": "第2章第1節「洪水対策」11頁"
+          },
+          {
+            "ref": "tokyo-tachiaigawa-seibi-2015",
+            "locator": "第1章「流域及び河川の概要」1頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1974-typhoon8-tachiai",
+        "name": "台風8号で立会川があふれ、流域の214棟が浸水する",
+        "summary": "昭和49年7月7日、台風8号の雨で立会川があふれ、流域で床上28棟・床下186棟が浸水した。",
+        "description": "品川の観測所では総雨量98ミリ、1時間に42ミリの雨を記録した。棟数は立会川の流域全体の数で、品川区のほか目黒区・大田区・世田谷区の一部を含む。",
+        "year": 1974,
+        "yearEnd": null,
+        "yearText": "昭和49年（1974年）7月7日",
+        "era": "showa-post",
+        "areas": [
+          "oi",
+          "ebara"
+        ],
+        "categories": [
+          "war",
+          "water"
+        ],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1969-tachiaigawa-ankyo"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "tokyo-tachiaigawa-seibi-2015",
+            "locator": "第2章第1節 表2-1「主要な浸水実績」9頁"
+          },
+          {
+            "ref": "tokyo-tachiaigawa-seibi-2015",
+            "locator": "第1章 表1-1「立会川流域の諸元」1頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1978-megurogawa-50mm-kaishu",
+        "name": "目黒川で、1時間50ミリの雨に備える改修が始まる",
+        "summary": "昭和53年度から、目黒川の河口から大橋（目黒区）までの7,410メートルで、1時間に50ミリ程度の雨に対応する改修事業が始まった。",
+        "description": "下流は高潮対策事業、中流と上流は中小河川改修事業として工事が行われた。当初は河口から五反田の山手線までの2,500メートルが高潮対策の区間とされ、昭和58年からの計画の変更で、河口からすずかけ歩道橋までの2,030メートルに改められた。",
+        "year": 1978,
+        "yearEnd": null,
+        "yearText": "昭和53年度（1978年度）",
+        "era": "showa-post",
+        "areas": [
+          "shinagawa",
+          "osaki"
+        ],
+        "categories": ["water"],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1926-megurogawa-kaishu",
+          "ev-1963-kasen-takashio-taisaku"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "tokyo-megurogawa-seibi-2024",
+            "locator": "第2章第1節 表2-2「目黒川の改修工事の経緯」13頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1981-gou-tachiai",
+        "name": "1時間80ミリの豪雨で、立会川の流域の164棟が浸水する",
+        "summary": "昭和56年7月22日の集中豪雨で、立会川の流域では床上57棟・床下107棟が浸水した。品川の観測所では1時間に80ミリの雨を記録した。",
+        "description": "下水などから水があふれる内水氾濫による被害だった。棟数は立会川の流域全体の数で、品川区のほか目黒区・大田区・世田谷区の一部を含む。同じ日の豪雨は目黒川の上流でも大きな浸水被害を出し、中目黒から大橋までの区間で緊急の改修が行われるきっかけになった。",
+        "year": 1981,
+        "yearEnd": null,
+        "yearText": "昭和56年（1981年）7月22日",
+        "era": "showa-post",
+        "areas": [
+          "oi",
+          "ebara"
+        ],
+        "categories": [
+          "war",
+          "water"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "tokyo-tachiaigawa-seibi-2015",
+            "locator": "第2章第1節 表2-1「主要な浸水実績」9頁"
+          },
+          {
+            "ref": "tokyo-tachiaigawa-seibi-2015",
+            "locator": "第1章 表1-1「立会川流域の諸元」1頁"
+          },
+          {
+            "ref": "tokyo-megurogawa-seibi-2024",
+            "locator": "第1章「歴史・文化」9頁"
+          },
+          {
+            "ref": "tokyo-megurogawa-seibi-2024",
+            "locator": "第2章第1節 表2-2「目黒川の改修工事の経緯」13頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1987-bosuiban-josei",
+        "name": "区が、建物に防水板を付ける工事への助成を始める",
+        "summary": "昭和62年6月、区は「品川区防水板設置等工事助成要綱」を定め、大雨のときに建物への浸水を防ぐ防水板の工事費の一部を助成する制度を設けた。",
+        "description": "昭和62年度から平成16年度までの助成は107件だった。平成20年度までの設置場所は、五反田駅の周辺、戸越銀座から三ツ木通りにかけて、立会道路沿いに集中している。",
+        "year": 1987,
+        "yearEnd": null,
+        "yearText": "昭和62年（1987年）6月",
+        "era": "showa-post",
+        "areas": ["ward"],
+        "categories": [
+          "admin",
+          "life"
+        ],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1987-gou-tachiai"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-sogo-chisui-2013",
+            "locator": "第5章「防水板設置の促進」25頁"
+          },
+          {
+            "ref": "sgw-sogo-chisui-2013",
+            "locator": "第1章1-2 防水板設置工事助成の実績 3頁"
+          },
+          {
+            "ref": "sgw-sogo-chisui-2013",
+            "locator": "第3章3-5「防水板の設置状況」14頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1987-gou-tachiai",
+        "name": "集中豪雨で、立会川の流域の412棟が浸水する",
+        "summary": "昭和62年7月25日の集中豪雨で、立会川の流域では床上124棟・床下288棟が浸水した。",
+        "description": "下水などから水があふれる内水氾濫による被害だった。棟数は立会川の流域全体の数で、品川区のほか目黒区・大田区・世田谷区の一部を含む。",
+        "year": 1987,
+        "yearEnd": null,
+        "yearText": "昭和62年（1987年）7月25日",
+        "era": "showa-post",
+        "areas": [
+          "oi",
+          "ebara"
+        ],
+        "categories": [
+          "war",
+          "water"
+        ],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1987-bosuiban-josei"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "tokyo-tachiaigawa-seibi-2015",
+            "locator": "第2章第1節 表2-1「主要な浸水実績」9頁"
+          },
+          {
+            "ref": "tokyo-tachiaigawa-seibi-2015",
+            "locator": "第1章 表1-1「立会川流域の諸元」1頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1989-oame-shinsui",
+        "name": "大雨で、区内の823棟が浸水する",
+        "summary": "平成元年8月1日の大雨で、区内では床上590棟・床下233棟が浸水した。",
+        "description": "品川の観測所では総雨量143ミリ、1時間に46ミリの雨を記録した。区の計画によれば、平成10年までの区内の浸水被害は、五反田駅の周辺を中心とした目黒川沿いに集中していた。",
+        "year": 1989,
+        "yearEnd": null,
+        "yearText": "平成元年（1989年）8月1日",
+        "era": "heisei-reiwa",
+        "areas": [
+          "ward",
+          "osaki"
+        ],
+        "categories": [
+          "war",
+          "water"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1999-gou-shinsui",
+          "ev-2002-ebara-chosetsuchi"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-sogo-chisui-2013",
+            "locator": "第2章 表2-1「品川区における過去の降雨と水害の状況」7頁"
+          },
+          {
+            "ref": "sgw-sogo-chisui-2013",
+            "locator": "第2章2-2「近年の浸水被害状況」8頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1991-sogo-chisui-keikaku",
+        "name": "区が「品川区総合治水対策推進計画」をつくる",
+        "summary": "平成3年3月、区は「品川区総合治水対策推進計画」をつくり、雨水をためたり地中にしみ込ませたりする施設を、公共施設と民間施設に設ける対策を進めることにした。",
+        "description": "東京都と区市町村は昭和61年7月に総合的な治水対策のあり方をまとめ、平成元年5月には目黒川の流域の暫定計画ができていた。区の計画は区内全域を対象にしたもので、平成25年3月に改訂された。",
+        "year": 1991,
+        "yearEnd": null,
+        "yearText": "平成3年（1991年）3月",
+        "era": "heisei-reiwa",
+        "areas": ["ward"],
+        "categories": [
+          "admin",
+          "water"
+        ],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1989-oame-shinsui"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-sogo-chisui-2013",
+            "locator": "表紙・第1章1-1「品川区総合治水対策の現状」2頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1999-gou-shinsui",
+        "name": "1時間77ミリの豪雨で、区内の2,751棟が浸水する",
+        "summary": "平成11年8月29日の集中豪雨で、区内では床上1,614棟・床下1,137棟が浸水した。荏原の観測所では1時間に77ミリの雨を記録した。",
+        "description": "立会川の流域だけでも、目黒区などの一部を含めて2,009棟が浸水し、東京都の計画は特に被害が大きかった水害に挙げている。区の計画によれば、平成11年以降は五反田駅周辺の被害が軽くなる一方、立会川と下水道の立会川幹線の周辺や、戸越銀座から三ツ木通りにかけて浸水被害が発生している。",
+        "year": 1999,
+        "yearEnd": null,
+        "yearText": "平成11年（1999年）8月29日",
+        "era": "heisei-reiwa",
+        "areas": [
+          "ward",
+          "oi",
+          "ebara"
+        ],
+        "categories": [
+          "war",
+          "water"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1958-kanogawa-flood",
+          "ev-1989-oame-shinsui",
+          "ev-2002-gou-shinsui"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-sogo-chisui-2013",
+            "locator": "第2章 表2-1「品川区における過去の降雨と水害の状況」7頁"
+          },
+          {
+            "ref": "sgw-sogo-chisui-2013",
+            "locator": "第2章2-2「近年の浸水被害状況」8頁"
+          },
+          {
+            "ref": "tokyo-tachiaigawa-seibi-2015",
+            "locator": "第2章第1節 表2-1「主要な浸水実績」9頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-2002-gou-shinsui",
+        "name": "集中豪雨で、区内の397棟が浸水する",
+        "summary": "平成14年8月4日の集中豪雨で、区内では床上215棟・床下182棟が浸水した。",
+        "description": "品川の観測所では総雨量70ミリのうち、1時間に64ミリが降った。区の計画に載る平成元年から平成22年までの水害のうち、浸水した棟数は平成11年8月29日、平成元年8月1日に次いで3番目に多い。",
+        "year": 2002,
+        "yearEnd": null,
+        "yearText": "平成14年（2002年）8月4日",
+        "era": "heisei-reiwa",
+        "areas": ["ward"],
+        "categories": [
+          "war",
+          "water"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1999-gou-shinsui",
+          "ev-1989-oame-shinsui"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-sogo-chisui-2013",
+            "locator": "第2章 表2-1「品川区における過去の降雨と水害の状況」7頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-2002-tachiaigawa-dosui",
+        "name": "JR総武線の駅にしみ出した地下水を、立会川に流し始める",
+        "summary": "平成14年度、東京都・品川区・JR東日本は、総武線の馬喰町駅と東京駅にしみ出した地下水を、立会川の月見橋付近に流し始めた。",
+        "description": "立会川はふだんの水量がきわめて少なく、平成10年度の調査では、都内の中小河川の中で最も水質の悪い川の一つだった。導水量は1日に1,600立方メートルで、水質の改善と水量の確保が目的である。",
+        "year": 2002,
+        "yearEnd": null,
+        "yearText": "平成14年度（2002年度）",
+        "era": "heisei-reiwa",
+        "areas": ["oi"],
+        "categories": [
+          "water",
+          "nature"
+        ],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1969-tachiaigawa-ankyo"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "tokyo-tachiaigawa-seibi-2015",
+            "locator": "第2章第2節「水量」11頁・「水質」12頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-2002-ebara-chosetsuchi",
+        "name": "荏原市場の跡地の地下に、目黒川の水をためる荏原調節池が完成する",
+        "summary": "平成14年、西五反田三丁目の荏原市場の跡地に、目黒川の増水時に水を取り込む荏原調節池が完成した。容量は20万立方メートルで、地下に4層の貯留部がある。",
+        "description": "工事は平成3年に始まった。上の層から順に造る方法をとったため、工事の途中から水をためることができ、平成9年に暫定的に使われ始めた。上の層がいっぱいになると下の層へ流れ込む。地上には都営住宅や区の福祉施設などが建つ。",
+        "year": 2002,
+        "yearEnd": null,
+        "yearText": "平成14年（2002年）",
+        "era": "heisei-reiwa",
+        "areas": ["osaki"],
+        "categories": [
+          "water",
+          "building"
+        ],
+        "certainty": "fact",
+        "variants": [
+          {
+            "claim": "完成年度を平成13年度とする。都の施設案内は平成14年度としている。",
+            "ref": "sgw-sogo-chisui-2013",
+            "locator": "第3章 表3-2「調節池の整備状況」10頁"
+          }
+        ],
+        "relatedEvents": ["ev-1989-oame-shinsui"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "tokyo-megurogawa-seibi-2024",
+            "locator": "第2章第1節「調節池の整備状況」12頁"
+          },
+          {
+            "ref": "tokyo-ebara-chosetsuchi",
+            "locator": "「施設概要」「施設諸元」1頁"
           }
         ],
         "verifiedAt": "2026-12-15"
