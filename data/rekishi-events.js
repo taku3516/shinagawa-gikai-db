@@ -11327,8 +11327,8 @@ window.SHINAGAWA_DB.rekishiEvents = {
       },
       {
         "id": "ev-1964-katsushima-soko-bakuhatsu",
-        "name": "勝島の倉庫で連続爆発が起き、消防官19人が殉職する",
-        "summary": "昭和39年7月14日の夜、勝島の「宝組」の倉庫で連続して大爆発が起き、19人の消防官が殉職した。危険物が野積みにされていたことによる化学爆発だった。",
+        "name": "勝島の倉庫で連続爆発が起き、消防職員と消防団員の19人が殉職する",
+        "summary": "昭和39年7月14日の夜、勝島の「宝組」の倉庫で連続して大爆発が起き、消防職員18人と消防団員1人の、あわせて19人が殉職した。危険物が野積みにされていたことによる化学爆発だった。",
         "description": "区史によれば、この事故をきっかけに、工場地帯だけでなく商店街や住宅地にも爆発の危険がある物が野積みにされていることが明らかになり、区民の公害に対する危機意識を強めた。区史は、当時の区民の生活をむしばんでいた都市公害の一つとして、交通量の増加による事故や騒音・排気ガス、五反田駅周辺の地盤沈下、目黒川の悪臭、新幹線工事の被害などと並べて取り上げている。",
         "year": 1964,
         "yearEnd": null,
@@ -11346,6 +11346,10 @@ window.SHINAGAWA_DB.rekishiEvents = {
           {
             "ref": "sgw-kushi-tsushi-ge",
             "locator": "八 現代編「品川の公害」1010〜1014頁"
+          },
+          {
+            "ref": "tfd-oi-saigai",
+            "locator": "「勝島倉庫爆発火災」"
           }
         ],
         "verifiedAt": "2026-12-14"
@@ -19677,6 +19681,539 @@ window.SHINAGAWA_DB.rekishiEvents = {
           {
             "ref": "tokyo-ebara-chosetsuchi",
             "locator": "「施設概要」「施設諸元」1頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1925-osaki-keisatsusho",
+        "name": "品川警察署の大崎分署が昇格し、大崎警察署になる",
+        "summary": "大正14年10月、品川警察署の大崎分署が昇格して大崎警察署となり、大崎町下大崎に庁舎が新築された。",
+        "description": "庁舎の場所は、現在の西五反田1丁目にあたる。当時は大崎町だけでなく、隣の平塚村も受け持っていた。平塚村の一帯は、3年後に荏原警察署として分かれる。",
+        "year": 1925,
+        "yearEnd": null,
+        "yearText": "大正14年（1925年）10月",
+        "era": "taisho",
+        "areas": [
+          "osaki",
+          "ebara"
+        ],
+        "categories": [
+          "admin",
+          "building"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1928-ebara-keisatsusho",
+          "ev-1951-osaki-keisatsusho-iten"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "mpd-osaki-gaiyo",
+            "locator": "「沿革」"
+          },
+          {
+            "ref": "mpd-ebara-gaiyo",
+            "locator": "「署の歴史」"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1928-ebara-keisatsusho",
+        "name": "荏原警察署が大崎警察署から分かれて開かれる",
+        "summary": "昭和3年9月1日、荏原警察署が大崎警察署から分離独立し、京陽小学校の分教場だった建物を庁舎にして仕事を始めた。",
+        "description": "昭和10年12月24日には、荏原6丁目の現在地に鉄筋コンクリート2階建ての庁舎が完成した。昭和60年3月7日に、地上6階・地下2階の庁舎に建て替えられている。",
+        "year": 1928,
+        "yearEnd": null,
+        "yearText": "昭和3年（1928年）9月1日",
+        "era": "showa-pre",
+        "areas": ["ebara"],
+        "categories": [
+          "admin",
+          "building"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1925-osaki-keisatsusho",
+          "ev-1926-hiratsuka-machi-seiko"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "mpd-ebara-gaiyo",
+            "locator": "「署の歴史」"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1932-shinagawa-shobosho",
+        "name": "品川消防署が、警視庁第七方面消防署として開かれる",
+        "summary": "昭和7年10月1日、東京市の市域拡張にあわせて、警視庁第七方面消防署（現在の品川消防署）が開かれた。職員84人、ポンプ車6台での出発だった。",
+        "description": "品川町と大井町の消防組から機械器具と詰所を引き継ぎ、品川町消防組の第一部の詰所を仮の本署にした。南浜川・宮本・下大崎・桐ヶ谷の4か所に出張所、三ツ木と南品川に派出所を置いた。新しい庁舎は翌昭和8年3月31日に完成した。",
+        "year": 1932,
+        "yearEnd": null,
+        "yearText": "昭和7年（1932年）10月1日",
+        "era": "showa-pre",
+        "areas": [
+          "shinagawa",
+          "oi",
+          "osaki"
+        ],
+        "categories": [
+          "admin",
+          "war"
+        ],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1932-shinagawa-ebara-ku-setchi"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "tfd-shinagawa-enkaku",
+            "locator": "「品川消防署の沿革」"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1945-shobo-shutchojo-shoshitsu",
+        "name": "空襲で、鈴ヶ森・五反田・大崎の消防の拠点が焼ける",
+        "summary": "昭和20年4月15日の空襲で品川消防署の鈴ヶ森出張所が、5月24日の空襲で五反田出張所・大崎派出所・三ツ木の器具置場が、焼夷弾を受けて焼失した。",
+        "description": "同じ年の6月18日に百反・鈴ヶ森の両出張所と大崎派出所が廃止され、翌年2月15日には五反田出張所も廃止された。大崎と百反の出張所が復活するのは昭和22年3月20日である。",
+        "year": 1945,
+        "yearEnd": null,
+        "yearText": "昭和20年（1945年）4月15日〜5月24日",
+        "era": "showa-pre",
+        "areas": [
+          "oi",
+          "osaki"
+        ],
+        "categories": [
+          "war",
+          "lost"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1945-0415-kushu",
+          "ev-1945-0524-kushu"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "tfd-shinagawa-enkaku",
+            "locator": "「品川消防署の沿革」"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1947-shinagawa-shobodan",
+        "name": "品川消防団が結成される",
+        "summary": "昭和22年10月30日、品川消防団が結成された。",
+        "description": "当時、大井の一帯も品川消防署の受け持ちだった。昭和38年に大井消防署が独立すると、それにあわせて大井消防団が発足している。",
+        "year": 1947,
+        "yearEnd": null,
+        "yearText": "昭和22年（1947年）10月30日",
+        "era": "showa-post",
+        "areas": [
+          "shinagawa",
+          "osaki",
+          "oi"
+        ],
+        "categories": [
+          "life",
+          "war"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1932-shinagawa-shobosho",
+          "ev-1963-oi-shobosho"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "tfd-shinagawa-enkaku",
+            "locator": "「品川消防署の沿革」"
+          },
+          {
+            "ref": "tfd-oi-chiiki",
+            "locator": "「大井消防団」"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1948-osaki-shobo-meguro",
+        "name": "大崎の消防の出張所が、2年あまり目黒消防署の受け持ちになる",
+        "summary": "昭和23年10月21日、管轄区域の変更で、品川消防署の大崎出張所が目黒消防署の管轄に移った。品川消防署に戻ったのは昭和26年3月1日だった。",
+        "description": "入れ替わりに高浜出張所が品川消防署の管轄に入り、昭和26年の見直しで高輪消防署へ移った。大崎出張所は、空襲で焼けたあと昭和22年3月に大崎本町で復活したばかりだった。",
+        "year": 1948,
+        "yearEnd": 1951,
+        "yearText": "昭和23年（1948年）10月21日〜昭和26年（1951年）3月1日",
+        "era": "showa-post",
+        "areas": ["osaki"],
+        "categories": ["admin"],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1945-shobo-shutchojo-shoshitsu"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "tfd-shinagawa-enkaku",
+            "locator": "「品川消防署の沿革」"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1951-osaki-keisatsusho-iten",
+        "name": "大崎警察署が五反田から東大崎4丁目に移る",
+        "summary": "昭和26年7月、大崎警察署が、東大崎4丁目（現在の大崎4丁目2番）の木造モルタル2階建ての庁舎に移った。",
+        "description": "昭和43年6月に鉄筋コンクリート4階建ての庁舎になり、平成21年3月に同じ場所で地上9階・地下2階の庁舎が完成して、4月6日に業務を始めた。",
+        "year": 1951,
+        "yearEnd": null,
+        "yearText": "昭和26年（1951年）7月",
+        "era": "showa-post",
+        "areas": ["osaki"],
+        "categories": [
+          "admin",
+          "building"
+        ],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1925-osaki-keisatsusho"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "mpd-osaki-gaiyo",
+            "locator": "「沿革」"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1954-shinagawa-shobosho-iten",
+        "name": "品川消防署の本署が北品川三丁目に移る",
+        "summary": "昭和29年12月22日、北品川三丁目に品川消防署の本署庁舎が完成し、移転した。",
+        "description": "昭和56年11月30日には、この地で新しい庁舎が完成し、12月11日に仕事を始めた。",
+        "year": 1954,
+        "yearEnd": null,
+        "yearText": "昭和29年（1954年）12月22日",
+        "era": "showa-post",
+        "areas": ["shinagawa"],
+        "categories": [
+          "admin",
+          "building"
+        ],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1932-shinagawa-shobosho"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "tfd-shinagawa-enkaku",
+            "locator": "「品川消防署の沿革」"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1963-oi-shobosho",
+        "name": "大井消防署が品川消防署から独立する",
+        "summary": "昭和38年8月1日、大井消防署が品川消防署から独立した。これにあわせて大井消防団も発足した。",
+        "description": "品川消防署は、本署と東品川・百反・大崎の3つの出張所になった。大井消防署の管内では、独立から1年足らずの昭和39年7月14日に、勝島の倉庫で爆発火災が起きている。",
+        "year": 1963,
+        "yearEnd": null,
+        "yearText": "昭和38年（1963年）8月1日",
+        "era": "showa-post",
+        "areas": ["oi"],
+        "categories": [
+          "admin",
+          "war"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1932-shinagawa-shobosho",
+          "ev-1964-katsushima-soko-bakuhatsu"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "tfd-shinagawa-enkaku",
+            "locator": "「品川消防署の沿革」"
+          },
+          {
+            "ref": "tfd-oi-chiiki",
+            "locator": "「大井消防団」"
+          },
+          {
+            "ref": "tfd-oi-saigai",
+            "locator": "「勝島倉庫爆発火災」"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1963-shinagawa-futo-naibo",
+        "name": "品川ふ頭で、国内貨物の岸壁が使われ始める",
+        "summary": "昭和38年9月、品川ふ頭で、国内の貨物を扱う内貿岸壁の供用が始まった。",
+        "description": "品川ふ頭は段階的に使われ始めた。都港湾局の年表では、昭和41年に外国貿易用の岸壁と桟橋、昭和42年にコンテナ用の桟橋が続く。埠頭そのものは、区史によれば昭和39年に完成した。",
+        "year": 1963,
+        "yearEnd": null,
+        "yearText": "昭和38年（1963年）9月",
+        "era": "showa-post",
+        "areas": ["shinagawa"],
+        "categories": [
+          "transport",
+          "industry"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1964-shinagawa-futo-kansei",
+          "ev-1967-shinagawa-futo-container"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "tokyo-kowan-enkaku",
+            "locator": "2 東京港沿革抜粋年表 9頁"
+          },
+          {
+            "ref": "sgw-kushi-tsushi-ge",
+            "locator": "八 現代編「埠頭の建設」985〜987頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1967-shinagawa-futo-container",
+        "name": "品川ふ頭に、日本で初めてのフルコンテナ船が入港する",
+        "summary": "昭和42年9月、北米西岸定期航路の第一船としてコンテナ船「ハワイアン・プランター号」が品川ふ頭に入港した。都港湾局は、日本で初めてのフルコンテナ船の入港としている。",
+        "description": "品川ふ頭のコンテナ埠頭も同じ月に使われ始め、東京港埠頭株式会社は日本で最初のコンテナ埠頭としている。品川ふ頭の帰属は、この年に港区と品川区でほぼ半分ずつと決まった。",
+        "year": 1967,
+        "yearEnd": null,
+        "yearText": "昭和42年（1967年）9月",
+        "era": "showa-post",
+        "areas": ["shinagawa"],
+        "categories": [
+          "transport",
+          "industry"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1964-shinagawa-futo-kansei",
+          "ev-1971-oi-container-futo"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "tokyo-kowan-enkaku",
+            "locator": "2 東京港沿革抜粋年表 9頁"
+          },
+          {
+            "ref": "tokyo-kowan-rekishi",
+            "locator": "「本格的な国際貿易港への飛躍」「年表で見る東京港の歩み」"
+          },
+          {
+            "ref": "tptc-shinagawa-futo",
+            "locator": "「品川コンテナ埠頭」「品川コンテナ埠頭施設一覧」"
+          },
+          {
+            "ref": "sgw-kushi-tsushi-ge",
+            "locator": "八 現代編「埠頭の建設」985〜987頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1971-oi-container-futo",
+        "name": "大井コンテナふ頭の一部が使われ始め、欧州航路の船が入る",
+        "summary": "昭和46年11月、大井コンテナふ頭の一部の供用が始まった。12月には、欧州定期航路の第一船としてコンテナ船「鎌倉丸」が入港した。",
+        "description": "翌昭和47年には、北米東岸と地中海の定期航路の第一船も大井ふ頭に入っている。コンテナふ頭の前の水域は、現在の八潮二丁目にあたる。大井ふ頭の帰属は品川区と大田区で争われ、昭和54年の調停案で決着した。",
+        "year": 1971,
+        "yearEnd": null,
+        "yearText": "昭和46年（1971年）11月〜12月",
+        "era": "showa-post",
+        "areas": ["yashio"],
+        "categories": [
+          "transport",
+          "industry"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1967-shinagawa-futo-container",
+          "ev-1979-oi-futo-kizoku-chotei-an",
+          "ev-1975-oi-container-futo-zen"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "tokyo-kowan-enkaku",
+            "locator": "2 東京港沿革抜粋年表 9頁"
+          },
+          {
+            "ref": "tokyo-oi-shunsetsu-2017",
+            "locator": "「施工箇所」「工事の目的」1頁"
+          },
+          {
+            "ref": "sgw-shinagawa-no-rekishi",
+            "locator": "近代・現代の品川 4 戦後と品川区の誕生「環境問題と再開発」249頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1971-oi-karyoku",
+        "name": "大井火力発電所の1号機が運転を始める",
+        "summary": "昭和46年、大井火力発電所の1号機が運転を始めた。昭和47年に2号機、昭和48年に3号機が続いた。",
+        "description": "出力は3基とも35万キロワットだった。平成29年の区議会の建設委員会で、区は、緑地の面積などの基準がかかる区内の4つの工場として、品川火力発電所と並べて大井火力発電所を挙げている。",
+        "year": 1971,
+        "yearEnd": 1973,
+        "yearText": "昭和46年（1971年）〜昭和48年（1973年）",
+        "era": "showa-post",
+        "areas": ["yashio"],
+        "categories": ["industry"],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1987-oi-karyoku-bakuhatsu"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "tokyo-kankyo-karyoku",
+            "locator": "「熱効率を向上させ、低炭素化を実現」の表"
+          },
+          {
+            "ref": "sgw-kensetsu-iinkai-20170227",
+            "locator": "第28号議案の質疑、環境課長の答弁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1975-oi-container-futo-zen",
+        "name": "大井コンテナふ頭の8つのバースがすべて使われ始める",
+        "summary": "昭和50年10月、大井コンテナふ頭の全バースの供用が始まり、8つのバースがそろった。",
+        "description": "昭和46年11月に一部が使われ始めてから、4年近くかけて全体が動き出した。のちに平成8年から再整備され、7つのバースに造り直される。",
+        "year": 1975,
+        "yearEnd": null,
+        "yearText": "昭和50年（1975年）10月",
+        "era": "showa-post",
+        "areas": ["yashio"],
+        "categories": [
+          "transport",
+          "industry"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1971-oi-container-futo",
+          "ev-1996-oi-container-futo-saiseibi"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "tokyo-kowan-enkaku",
+            "locator": "2 東京港沿革抜粋年表 10頁"
+          },
+          {
+            "ref": "tokyo-kowan-rekishi",
+            "locator": "「年表で見る東京港の歩み」"
+          },
+          {
+            "ref": "mlit-tokyo-kowan",
+            "locator": "1「東京港の現状」35頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1976-shobo-shonendan",
+        "name": "大井と品川に消防少年団ができる",
+        "summary": "昭和51年に大井消防少年団が、昭和54年7月1日に品川消防少年団が結成された。",
+        "description": "消防の仕事や火災予防に関心のある子どもが、消防署のもとで学ぶ団体である。",
+        "year": 1976,
+        "yearEnd": 1979,
+        "yearText": "昭和51年（1976年）〜昭和54年（1979年）",
+        "era": "showa-post",
+        "areas": [
+          "oi",
+          "shinagawa",
+          "osaki"
+        ],
+        "categories": ["life"],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1963-oi-shobosho"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "tfd-oi-chiiki",
+            "locator": "「大井消防少年団」"
+          },
+          {
+            "ref": "tfd-shinagawa-enkaku",
+            "locator": "「品川消防署の沿革」"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1987-oi-karyoku-bakuhatsu",
+        "name": "大井火力発電所で原油のタンクが爆発し、4人が亡くなる",
+        "summary": "昭和62年5月26日、東京電力の大井火力発電所で原油の中継タンクが爆発して火災になり、4人が亡くなった。",
+        "description": "品川消防署の沿革に記録されている。発電所は、昭和46年から昭和48年にかけて3基が運転を始めていた。",
+        "year": 1987,
+        "yearEnd": null,
+        "yearText": "昭和62年（1987年）5月26日",
+        "era": "showa-post",
+        "areas": ["yashio"],
+        "categories": [
+          "war",
+          "industry"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1971-oi-karyoku",
+          "ev-1964-katsushima-soko-bakuhatsu"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "tfd-shinagawa-enkaku",
+            "locator": "「品川消防署の沿革」"
+          },
+          {
+            "ref": "tokyo-kankyo-karyoku",
+            "locator": "「熱効率を向上させ、低炭素化を実現」の表"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1996-oi-container-futo-saiseibi",
+        "name": "大井コンテナふ頭の再整備が始まり、新しい7バースに造り直される",
+        "summary": "平成8年、船の大型化と貨物の増加に応えるため、大井コンテナふ頭の再整備が始まった。平成16年1月に新しい7つのバースがすべて使えるようになった。",
+        "description": "平成10年10月の新第7バースから順に使われ始めた。第4・第5・第6の3バースは、地震に強い耐震強化岸壁になっている。新しい岸壁は全長2,354メートル、水深15メートルである。",
+        "year": 1996,
+        "yearEnd": 2004,
+        "yearText": "平成8年（1996年）〜平成16年（2004年）1月",
+        "era": "heisei-reiwa",
+        "areas": ["yashio"],
+        "categories": [
+          "transport",
+          "industry"
+        ],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1975-oi-container-futo-zen"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "tokyo-kowan-enkaku",
+            "locator": "2 東京港沿革抜粋年表 12頁"
+          },
+          {
+            "ref": "mlit-tokyo-kowan",
+            "locator": "1「東京港の現状」35頁"
+          },
+          {
+            "ref": "tptc-oi-futo",
+            "locator": "「大井コンテナ埠頭」「大井コンテナ埠頭施設一覧」"
           }
         ],
         "verifiedAt": "2026-12-15"
