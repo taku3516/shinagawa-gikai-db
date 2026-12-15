@@ -16712,6 +16712,132 @@ window.SHINAGAWA_DB.rekishiEvents = {
           }
         ],
         "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1986-sendaizaka-chosa",
+        "name": "仙台坂遺跡の第1次調査で、縄文土器と打製石斧が出土し、近世の味噌醸造の遺構も報告される",
+        "summary": "昭和61年11月から翌62年3月、仙台坂遺跡で道路建設工事に伴う第1次の発掘調査が行われ、約800平方メートルが調べられた。縄文土器と打製石斧が出土したが、この時代の遺構は見つからなかった。",
+        "description": "全国文化財総覧の遺跡抄録による。調査期間と面積は抄録の最初の欄（縄文）に書かれている。同じ抄録には、古墳時代の周溝（埴輪・須恵器・土師器）、近世の大名屋敷の味噌醸造の遺構・堀・井戸、中世の遺物、近代の味噌工場跡の欄も並ぶ。それぞれの欄に調査期間は書かれていない。",
+        "year": 1986,
+        "yearText": "昭和61年（1986年）11月8日〜昭和62年（1987年）3月31日",
+        "era": "showa-post",
+        "areas": ["oi"],
+        "categories": ["site"],
+        "certainty": "fact",
+        "relatedPeople": [],
+        "relatedPlaces": ["pl-5564831d38"],
+        "sources": [
+          {
+            "ref": "nabunken-sitereports",
+            "locator": "全国文化財総覧「仙台坂遺跡 第1次調査概報」（1988年刊）所収の仙台坂遺跡"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1988-irukibashi-b-chosa",
+        "name": "居木橋遺跡B地区で、縄文時代の竪穴住居と土器が調査される",
+        "summary": "昭和63年7月から8月、居木橋遺跡B地区で個人住宅の建設に伴う発掘調査が行われ、縄文時代の竪穴住居と土器が確認された。調査面積は41平方メートルだった。",
+        "description": "全国文化財総覧の遺跡抄録による。遺跡の種別は集落と貝塚とされている。",
+        "year": 1988,
+        "yearText": "昭和63年（1988年）7月29日〜8月4日",
+        "era": "showa-post",
+        "areas": ["osaki"],
+        "categories": ["site"],
+        "certainty": "fact",
+        "relatedPeople": [],
+        "relatedPlaces": ["pl-a07e19c18a"],
+        "sources": [
+          {
+            "ref": "nabunken-sitereports",
+            "locator": "全国文化財総覧「居木橋遺跡３（B・D地区）」（1991年刊）所収の居木橋遺跡B地区２"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1989-irukibashi-chosa",
+        "name": "居木橋遺跡で縄文後期の土器が出土し、貝の散布は確かめられない",
+        "summary": "平成元年1月、居木橋遺跡で共同住宅の建設に伴う発掘調査が行われ、縄文時代後期の土器が出土した。攪乱の影響で貝の散布は確認されず、調査面積は40.8平方メートルだった。",
+        "description": "全国文化財総覧の遺跡抄録による。主な遺構は溝で、時代には縄文のほか中世と近世（細分不明）も挙げられている。抄録は、後期の土器が出たことから、この近くに縄文後期の集落があったと見込まれる、とまとめている。",
+        "year": 1989,
+        "yearText": "平成元年（1989年）1月18日〜1月25日",
+        "era": "heisei-reiwa",
+        "areas": ["osaki"],
+        "categories": ["site"],
+        "certainty": "fact",
+        "relatedPeople": [],
+        "relatedPlaces": ["pl-a07e19c18a"],
+        "sources": [
+          {
+            "ref": "nabunken-sitereports",
+            "locator": "全国文化財総覧「居木橋遺跡２（D地区）」（1989年刊）所収の居木橋遺跡"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1990-irukibashi-chosa",
+        "name": "居木橋遺跡B地区で、事務所の建設に伴い竪穴住居と土器が調査される",
+        "summary": "平成2年5月から6月、居木橋遺跡B地区で事務所の建設に伴う発掘調査が行われ、竪穴住居と土器が確認された。調査面積は83.06平方メートルだった。",
+        "description": "全国文化財総覧の遺跡抄録による。遺跡の種別は集落と貝塚とされているが、時代の欄は空いている。",
+        "year": 1990,
+        "yearText": "平成2年（1990年）5月24日〜6月13日",
+        "era": "heisei-reiwa",
+        "areas": ["osaki"],
+        "categories": ["site"],
+        "certainty": "fact",
+        "relatedPeople": [],
+        "relatedPlaces": ["pl-a07e19c18a"],
+        "sources": [
+          {
+            "ref": "nabunken-sitereports",
+            "locator": "全国文化財総覧「居木橋遺跡３（B・D地区）」（1991年刊）所収の居木橋遺跡B地区３"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1993-ikeyamakita-chosa",
+        "name": "池田山北遺跡で、住宅の建築に伴い多くの竪穴住居と貝層が確認される",
+        "summary": "平成5年5月から7月、池田山北遺跡で住宅の建築に伴う発掘調査が行われ、竪穴住居と貝層が確認された。土器、石器、玦状耳飾、勾玉などが出土した。",
+        "description": "全国文化財総覧の遺跡抄録による。抄録は「多くの住居跡が検出された」と特記し、遺跡の種別は集落としている。時代の欄は空いている。",
+        "year": 1993,
+        "yearText": "平成5年（1993年）5月24日〜7月21日",
+        "era": "heisei-reiwa",
+        "areas": ["osaki"],
+        "categories": ["site"],
+        "certainty": "fact",
+        "relatedPeople": [],
+        "relatedPlaces": ["pl-04a8c24316"],
+        "sources": [
+          {
+            "ref": "nabunken-sitereports",
+            "locator": "全国文化財総覧「池田山北遺跡４」（1996年刊）所収の池田山北遺跡"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1994-ikeyamakita-chosa",
+        "name": "池田山北遺跡で、縄文・弥生・古墳の三つの時代にわたる住居と土坑が調査される",
+        "summary": "平成6年9月から10月、池田山北遺跡で個人住宅の建設に伴う発掘調査が行われ、住居址と土坑が確認された。土器と土師器が出土し、時代は縄文・弥生・古墳にわたる。調査面積は291.86平方メートルだった。",
+        "description": "全国文化財総覧の遺跡抄録による。遺跡の種別は貝塚とされている。",
+        "year": 1994,
+        "yearText": "平成6年（1994年）9月20日〜10月31日",
+        "era": "heisei-reiwa",
+        "areas": ["osaki"],
+        "categories": ["site"],
+        "certainty": "fact",
+        "relatedPeople": [],
+        "relatedPlaces": ["pl-04a8c24316"],
+        "sources": [
+          {
+            "ref": "nabunken-sitereports",
+            "locator": "全国文化財総覧「池田山北遺跡５」（1995年刊）所収の池田山北遺跡"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
       }
   ]
 };
