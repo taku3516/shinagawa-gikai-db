@@ -1825,7 +1825,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "variants": [
           {
             "claim": "品川歴史館の解説シートは、品川・新橋間の乗合馬車が明治30年（1897年）にレールを走る馬車鉄道となり、のちの市内電車の源流になったと書く。区史の開通年（明治28年）と2年ずれている。",
-            "ref": "sgw-rekishikan-kaisetsu",
+            "ref": "sgw-rekishikan-kaisetsu-08",
             "locator": "品川歴史館解説シート「品川の鉄道」（2021年）1頁"
           }
         ],
@@ -11872,7 +11872,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "variants": [
           {
             "claim": "品川歴史館の解説シートは、認可の日を明治7年3月20日とし、名称を「第二中学区第六番公立小学品川学校」と書く。区史の2月20日と1か月ずれている。",
-            "ref": "sgw-rekishikan-kaisetsu",
+            "ref": "sgw-rekishikan-kaisetsu-09",
             "locator": "品川歴史館解説シートNo.9「品川の学校」（2006年2月第6版）1頁"
           }
         ],
@@ -16741,7 +16741,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "variants": [
           {
             "claim": "品川歴史館の解説シートは、仙台坂トンネルの工事に伴う調査を1987年（昭和62）から88年にかけてと書く。抄録の調査期間（昭和61年11月〜62年3月）と始まりの年が合わない。",
-            "ref": "sgw-rekishikan-kaisetsu",
+            "ref": "sgw-rekishikan-kaisetsu-26",
             "locator": "品川歴史館解説シートNo.26「発掘された大名屋敷と味噌工場」（2003年11月再版）1頁"
           }
         ],
@@ -16883,7 +16883,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "relatedPlaces": ["pl-5564831d38"],
         "sources": [
           {
-            "ref": "sgw-rekishikan-kaisetsu",
+            "ref": "sgw-rekishikan-kaisetsu-26",
             "locator": "品川歴史館解説シートNo.26「発掘された大名屋敷と味噌工場」（2003年11月再版）1頁"
           }
         ],
@@ -16909,7 +16909,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "relatedPlaces": ["pl-5564831d38"],
         "sources": [
           {
-            "ref": "sgw-rekishikan-kaisetsu",
+            "ref": "sgw-rekishikan-kaisetsu-26",
             "locator": "品川歴史館解説シートNo.26「発掘された大名屋敷と味噌工場」（2003年11月再版）1〜2頁"
           }
         ],
@@ -16935,7 +16935,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "relatedPlaces": ["pl-5564831d38"],
         "sources": [
           {
-            "ref": "sgw-rekishikan-kaisetsu",
+            "ref": "sgw-rekishikan-kaisetsu-26",
             "locator": "品川歴史館解説シートNo.26「発掘された大名屋敷と味噌工場」（2003年11月再版）2頁"
           }
         ],
@@ -16964,7 +16964,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "relatedPlaces": ["pl-5564831d38"],
         "sources": [
           {
-            "ref": "sgw-rekishikan-kaisetsu",
+            "ref": "sgw-rekishikan-kaisetsu-26",
             "locator": "品川歴史館解説シートNo.26「発掘された大名屋敷と味噌工場」（2003年11月再版）2頁"
           }
         ],
@@ -16987,7 +16987,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "relatedPlaces": ["pl-5564831d38"],
         "sources": [
           {
-            "ref": "sgw-rekishikan-kaisetsu",
+            "ref": "sgw-rekishikan-kaisetsu-26",
             "locator": "品川歴史館解説シートNo.26「発掘された大名屋敷と味噌工場」（2003年11月再版）2頁"
           }
         ],
@@ -16995,8 +16995,8 @@ window.SHINAGAWA_DB.rekishiEvents = {
       },
       {
         "id": "ev-6c-sendaizaka-kofun",
-        "name": "仙台坂遺跡で、6世紀の古墳の周溝が2か所見つかる",
-        "summary": "仙台坂遺跡では、近世・近代の遺構のほかに、6世紀前半から中頃に築かれたと考えられる古墳の周溝が2か所見つかった。",
+        "name": "仙台坂の一帯で、6世紀前半から中頃に古墳が築かれる",
+        "summary": "6世紀前半から中頃、仙台坂の一帯に古墳が築かれたと考えられる。仙台坂遺跡の発掘で、その周溝が2か所見つかっている。",
         "description": "古墳そのものは現存しないが、遺跡の周辺では数基の古墳が確認されており、この一帯に品川大井古墳群が営まれたと考えられている。隣接地には縄文時代後期の貝塚（仙台坂貝塚、現存せず）もあり、縄文のころから人が暮らしていたことがわかる。",
         "year": null,
         "yearEnd": null,
@@ -17010,7 +17010,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "relatedPlaces": ["pl-5564831d38"],
         "sources": [
           {
-            "ref": "sgw-rekishikan-kaisetsu",
+            "ref": "sgw-rekishikan-kaisetsu-26",
             "locator": "品川歴史館解説シートNo.26「発掘された大名屋敷と味噌工場」（2003年11月再版）2頁"
           }
         ],
@@ -17036,7 +17036,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "relatedPlaces": ["pl-be2e1fa0fd"],
         "sources": [
           {
-            "ref": "sgw-rekishikan-kaisetsu",
+            "ref": "sgw-rekishikan-kaisetsu-02",
             "locator": "品川歴史館解説シート「大森貝塚」（2020年3月）1頁"
           }
         ],
@@ -17065,7 +17065,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "relatedPlaces": ["pl-be2e1fa0fd"],
         "sources": [
           {
-            "ref": "sgw-rekishikan-kaisetsu",
+            "ref": "sgw-rekishikan-kaisetsu-02",
             "locator": "品川歴史館解説シート「大森貝塚」（2020年3月）1頁"
           }
         ],
@@ -17091,7 +17091,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "relatedPlaces": ["pl-be2e1fa0fd"],
         "sources": [
           {
-            "ref": "sgw-rekishikan-kaisetsu",
+            "ref": "sgw-rekishikan-kaisetsu-02",
             "locator": "品川歴史館解説シート「大森貝塚」（2020年3月）1頁"
           }
         ],
@@ -17120,7 +17120,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "relatedPlaces": ["pl-be2e1fa0fd"],
         "sources": [
           {
-            "ref": "sgw-rekishikan-kaisetsu",
+            "ref": "sgw-rekishikan-kaisetsu-02",
             "locator": "品川歴史館解説シート「大森貝塚」（2020年3月）1〜2頁"
           }
         ],
@@ -17149,7 +17149,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "relatedPlaces": ["pl-be2e1fa0fd"],
         "sources": [
           {
-            "ref": "sgw-rekishikan-kaisetsu",
+            "ref": "sgw-rekishikan-kaisetsu-02",
             "locator": "品川歴史館解説シート「大森貝塚」（2020年3月）2頁"
           }
         ],
@@ -17178,7 +17178,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "relatedPlaces": ["pl-be2e1fa0fd"],
         "sources": [
           {
-            "ref": "sgw-rekishikan-kaisetsu",
+            "ref": "sgw-rekishikan-kaisetsu-02",
             "locator": "品川歴史館解説シート「大森貝塚」（2020年3月）2頁"
           }
         ],
@@ -17204,7 +17204,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "relatedPlaces": ["pl-be2e1fa0fd"],
         "sources": [
           {
-            "ref": "sgw-rekishikan-kaisetsu",
+            "ref": "sgw-rekishikan-kaisetsu-02",
             "locator": "品川歴史館解説シート「大森貝塚」（2020年3月）2頁"
           }
         ],
@@ -17233,7 +17233,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "relatedPlaces": ["pl-be2e1fa0fd"],
         "sources": [
           {
-            "ref": "sgw-rekishikan-kaisetsu",
+            "ref": "sgw-rekishikan-kaisetsu-02",
             "locator": "品川歴史館解説シート「大森貝塚」（2020年3月）2頁"
           }
         ],
@@ -17258,7 +17258,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "relatedPeople": [],
         "sources": [
           {
-            "ref": "sgw-rekishikan-kaisetsu",
+            "ref": "sgw-rekishikan-kaisetsu-09",
             "locator": "品川歴史館解説シートNo.9「品川の学校」（2006年2月第6版）1頁"
           }
         ],
@@ -17283,7 +17283,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "relatedPeople": [],
         "sources": [
           {
-            "ref": "sgw-rekishikan-kaisetsu",
+            "ref": "sgw-rekishikan-kaisetsu-09",
             "locator": "品川歴史館解説シートNo.9「品川の学校」（2006年2月第6版）1頁"
           }
         ],
@@ -17308,7 +17308,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "relatedPeople": [],
         "sources": [
           {
-            "ref": "sgw-rekishikan-kaisetsu",
+            "ref": "sgw-rekishikan-kaisetsu-09",
             "locator": "品川歴史館解説シートNo.9「品川の学校」（2006年2月第6版）1頁"
           }
         ],
@@ -17330,7 +17330,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "relatedPeople": [],
         "sources": [
           {
-            "ref": "sgw-rekishikan-kaisetsu",
+            "ref": "sgw-rekishikan-kaisetsu-09",
             "locator": "品川歴史館解説シートNo.9「品川の学校」（2006年2月第6版）1頁"
           }
         ],
@@ -17352,7 +17352,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "relatedPeople": [],
         "sources": [
           {
-            "ref": "sgw-rekishikan-kaisetsu",
+            "ref": "sgw-rekishikan-kaisetsu-09",
             "locator": "品川歴史館解説シートNo.9「品川の学校」（2006年2月第6版）1頁"
           }
         ],
@@ -17377,7 +17377,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "relatedPeople": ["pe-ito-keiko"],
         "sources": [
           {
-            "ref": "sgw-rekishikan-kaisetsu",
+            "ref": "sgw-rekishikan-kaisetsu-09",
             "locator": "品川歴史館解説シートNo.9「品川の学校」（2006年2月第6版）1頁"
           }
         ],
@@ -17405,7 +17405,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "relatedPeople": [],
         "sources": [
           {
-            "ref": "sgw-rekishikan-kaisetsu",
+            "ref": "sgw-rekishikan-kaisetsu-06",
             "locator": "品川歴史館解説シートNo.6「品川の学童疎開」（2006年2月第6版）1頁"
           }
         ],
@@ -17433,7 +17433,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "relatedPeople": [],
         "sources": [
           {
-            "ref": "sgw-rekishikan-kaisetsu",
+            "ref": "sgw-rekishikan-kaisetsu-06",
             "locator": "品川歴史館解説シートNo.6「品川の学童疎開」（2006年2月第6版）1〜2頁"
           }
         ],
@@ -17458,7 +17458,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "relatedPeople": [],
         "sources": [
           {
-            "ref": "sgw-rekishikan-kaisetsu",
+            "ref": "sgw-rekishikan-kaisetsu-06",
             "locator": "品川歴史館解説シートNo.6「品川の学童疎開」（2006年2月第6版）2頁"
           }
         ],
@@ -17483,7 +17483,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "relatedPeople": [],
         "sources": [
           {
-            "ref": "sgw-rekishikan-kaisetsu",
+            "ref": "sgw-rekishikan-kaisetsu-06",
             "locator": "品川歴史館解説シートNo.6「品川の学童疎開」（2006年2月第6版）2頁"
           }
         ],
@@ -17508,7 +17508,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "relatedPeople": [],
         "sources": [
           {
-            "ref": "sgw-rekishikan-kaisetsu",
+            "ref": "sgw-rekishikan-kaisetsu-06",
             "locator": "品川歴史館解説シートNo.6「品川の学童疎開」（2006年2月第6版）2頁"
           }
         ],
@@ -17536,7 +17536,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "relatedPeople": [],
         "sources": [
           {
-            "ref": "sgw-rekishikan-kaisetsu",
+            "ref": "sgw-rekishikan-kaisetsu-06",
             "locator": "品川歴史館解説シートNo.6「品川の学童疎開」（2006年2月第6版）1〜2頁"
           }
         ],
@@ -17560,7 +17560,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "variants": [
           {
             "claim": "本文は設立の年を「明治23年(1990)」と書き、西暦が1890年の誤記である。",
-            "ref": "sgw-rekishikan-kaisetsu",
+            "ref": "sgw-rekishikan-kaisetsu-19",
             "locator": "品川歴史館解説シートNo.19「品川の電球工業」（2004年12月第4版）1頁"
           }
         ],
@@ -17568,7 +17568,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "relatedPeople": [],
         "sources": [
           {
-            "ref": "sgw-rekishikan-kaisetsu",
+            "ref": "sgw-rekishikan-kaisetsu-19",
             "locator": "品川歴史館解説シートNo.19「品川の電球工業」（2004年12月第4版）1頁"
           }
         ],
@@ -17578,7 +17578,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "id": "ev-1902-tokyo-denki-kitashinagawa",
         "name": "東京電気が北品川に、電球のガラス球をつくる研究工場を設ける",
         "summary": "明治35年、東京電気株式会社が北品川に、電球のガラス球を製造する研究工場を設けた。",
-        "description": "東京電気は、京橋の白熱舎が明治32年に社名を改めた会社である。明治44年には大井町に大井工場を設けてタングステン電球の製造を始めた。",
+        "description": "東京電気は、京橋の白熱舎が明治32年に社名を改めた会社である。解説シートは、明治44年に大井町へ大井工場を設け、タングステン電球の製造を始めたとする。",
         "year": 1902,
         "yearEnd": null,
         "yearText": "明治35年（1902年）",
@@ -17586,11 +17586,18 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "areas": ["shinagawa"],
         "categories": ["industry"],
         "certainty": "fact",
+        "variants": [
+          {
+            "claim": "解説シートは大井工場の設立とタングステン電球の製造開始をどちらも明治44年とするが、区史は明治44年12月の工場借り受けと明治45年2月の製造開始を分けて書いており、製造開始の年が1年ずれている。",
+            "ref": "sgw-rekishikan-kaisetsu-19",
+            "locator": "品川歴史館解説シートNo.19「品川の電球工業」（2004年12月第4版）1頁"
+          }
+        ],
         "relatedEvents": ["ev-1912-tokyo-denki-oi"],
         "relatedPeople": [],
         "sources": [
           {
-            "ref": "sgw-rekishikan-kaisetsu",
+            "ref": "sgw-rekishikan-kaisetsu-19",
             "locator": "品川歴史館解説シートNo.19「品川の電球工業」（2004年12月第4版）1頁"
           }
         ],
@@ -17615,7 +17622,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "relatedPeople": [],
         "sources": [
           {
-            "ref": "sgw-rekishikan-kaisetsu",
+            "ref": "sgw-rekishikan-kaisetsu-19",
             "locator": "品川歴史館解説シートNo.19「品川の電球工業」（2004年12月第4版）1頁"
           }
         ],
@@ -17640,7 +17647,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "relatedPeople": [],
         "sources": [
           {
-            "ref": "sgw-rekishikan-kaisetsu",
+            "ref": "sgw-rekishikan-kaisetsu-19",
             "locator": "品川歴史館解説シートNo.19「品川の電球工業」（2004年12月第4版）2頁"
           }
         ],
@@ -17665,7 +17672,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "relatedPeople": [],
         "sources": [
           {
-            "ref": "sgw-rekishikan-kaisetsu",
+            "ref": "sgw-rekishikan-kaisetsu-19",
             "locator": "品川歴史館解説シートNo.19「品川の電球工業」（2004年12月第4版）2頁"
           }
         ],
@@ -17690,7 +17697,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "relatedPeople": ["pe-izu-chohachi"],
         "sources": [
           {
-            "ref": "sgw-rekishikan-kaisetsu",
+            "ref": "sgw-rekishikan-kaisetsu-22",
             "locator": "品川歴史館解説シートNo.22「伊豆長八の漆喰鏝絵」（2007年3月4版）2頁"
           }
         ],
@@ -17712,7 +17719,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "relatedPeople": ["pe-emi-suiin"],
         "sources": [
           {
-            "ref": "sgw-rekishikan-kaisetsu",
+            "ref": "sgw-rekishikan-kaisetsu-25",
             "locator": "品川歴史館解説シートNo.25「品川ゆかりの文人たち（1）」（2006年2月第2版）2頁"
           }
         ],
@@ -17740,7 +17747,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "relatedPeople": ["pe-emi-suiin"],
         "sources": [
           {
-            "ref": "sgw-rekishikan-kaisetsu",
+            "ref": "sgw-rekishikan-kaisetsu-25",
             "locator": "品川歴史館解説シートNo.25「品川ゆかりの文人たち（1）」（2006年2月第2版）2頁"
           }
         ],
@@ -17765,7 +17772,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "relatedPeople": ["pe-yoshikawa-eiji"],
         "sources": [
           {
-            "ref": "sgw-rekishikan-kaisetsu",
+            "ref": "sgw-rekishikan-kaisetsu-25",
             "locator": "品川歴史館解説シートNo.25「品川ゆかりの文人たち（1）」（2006年2月第2版）1頁"
           }
         ],
@@ -17793,7 +17800,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "relatedPeople": [],
         "sources": [
           {
-            "ref": "sgw-rekishikan-kaisetsu",
+            "ref": "sgw-rekishikan-kaisetsu-12",
             "locator": "品川歴史館解説シート「品川の海苔」（2021年1月）1頁"
           }
         ],
@@ -17824,7 +17831,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "relatedPeople": [],
         "sources": [
           {
-            "ref": "sgw-rekishikan-kaisetsu",
+            "ref": "sgw-rekishikan-kaisetsu-12",
             "locator": "品川歴史館解説シート「品川の海苔」（2021年1月）2頁"
           }
         ],
@@ -17849,7 +17856,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "relatedPeople": [],
         "sources": [
           {
-            "ref": "sgw-rekishikan-kaisetsu",
+            "ref": "sgw-rekishikan-kaisetsu-30",
             "locator": "品川歴史館解説シートNo.30「品川の横穴墓」（2009年3月初版）2頁"
           }
         ],
