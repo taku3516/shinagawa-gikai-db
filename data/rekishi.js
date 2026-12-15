@@ -582,6 +582,13 @@ window.SHINAGAWA_DB.rekishi = {
       "note": "都市計画の決定から地下化の完了までの日付が載る。区の公式サイトの改修でページが無くなったため、保存版を指す。"
     },
     {
+      "id": "meguro-tayori-18",
+      "label": "目黒区教育委員会『めぐろ歴史資料館・文化財だより』第18号（令和5年3月）",
+      "publisher": "目黒区教育委員会",
+      "url": "https://www.city.meguro.tokyo.jp/documents/6303/tayori18.pdf",
+      "note": "平成12年8月に目蒲線が目黒線と東急多摩川線に分かれたことを確かめるのに使う。"
+    },
+    {
       "id": "sgw-kensetsu-iinkai-20201130",
       "label": "品川区議会 建設委員会資料「連続立体交差事業と駅周辺のまちづくりについて」（令和2年11月30日）",
       "publisher": "品川区議会",
