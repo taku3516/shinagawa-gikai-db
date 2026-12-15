@@ -695,9 +695,9 @@ window.SHINAGAWA_DB.rekishi = {
     },
     {
       "id": "okayama-ikedayama",
-      "label": "岡山県東京事務所「池田山公園 岡山藩下屋敷」",
+      "label": "岡山県東京事務所「池田山公園（品川区東五反田）岡山藩下屋敷」",
       "publisher": "岡山県",
-      "url": "https://www.pref.okayama.jp/page/detail-29242.html",
+      "url": "https://www.pref.okayama.jp/page/detail-29236.html",
       "note": "岡山藩の下屋敷の跡が公園になるまでの紹介。屋敷の広さは資料によって違うため、使わない。沿革の文章は写さず、年・数・場所の事実だけを自分の言葉で書いている。"
     },
     {
