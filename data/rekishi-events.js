@@ -17861,6 +17861,669 @@ window.SHINAGAWA_DB.rekishiEvents = {
           }
         ],
         "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1947-kusei-news-hakko",
+        "name": "広報紙「品川区政ニュース」が発刊される",
+        "summary": "昭和22年10月、新しい品川区が広報紙「品川区政ニュース」を発刊した。",
+        "description": "第1号はザラ紙にガリ版で刷った4ページで、1部2〜3円で売られた。品川区と荏原区が合併してできた区の最初期の取り組みのひとつである。",
+        "year": 1947,
+        "yearEnd": null,
+        "yearText": "昭和22年（1947年）10月",
+        "era": "showa-post",
+        "areas": ["ward"],
+        "categories": [
+          "admin",
+          "culture"
+        ],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1947-ward-founded"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-koho-20160901",
+            "locator": "広報しながわ（2016年9月1日号・区制70周年特集号）2頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1950-mishin-kashitsuke",
+        "name": "区がミシン貸付事業を始める",
+        "summary": "昭和25年、衣料の不足が続くなか、区がミシン貸付事業を始めた。",
+        "description": "衣料品の統制は昭和22〜23年になくなったが、暮らしの立て直しは「食べる」「着る」「住む」を取り戻すことから始まった。ミシンの貸付はそのうち衣の面の施策にあたる。",
+        "year": 1950,
+        "yearEnd": null,
+        "yearText": "昭和25年（1950年）",
+        "era": "showa-post",
+        "areas": ["ward"],
+        "categories": [
+          "admin",
+          "life"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-koho-20160901",
+            "locator": "広報しながわ（2016年9月1日号・区制70周年特集号）2頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1952-kucho-senninsei",
+        "name": "区長が区議会による選任制になる",
+        "summary": "昭和27年から、区議会が都知事の同意を得て区長を選ぶ「区長選任制」になった。",
+        "description": "その後、昭和47年には23区で初めて、区民投票で区長候補を決める「区長準公選」が行われた。",
+        "year": 1952,
+        "yearEnd": null,
+        "yearText": "昭和27年（1952年）",
+        "era": "showa-post",
+        "areas": ["ward"],
+        "categories": ["admin"],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1972-kucho-junkosen-jorei",
+          "ev-1975-kucho-koosen-fukkatsu"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-koho-20160901",
+            "locator": "広報しながわ（2016年9月1日号・区制70周年特集号）3頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1959-sandai-shisetsu",
+        "name": "福祉センター・体育館・品川文化会館が相次いで完成する",
+        "summary": "昭和34年、福祉センター、体育館、品川文化会館が相次いで完成し、福祉・体育・文化の中心となる三大施設がそろった。",
+        "description": "人口が昭和35年に40万人を超えるなか、区は施設の建設や基盤の整備、教育の向上に力を注いでいた時期である。",
+        "year": 1959,
+        "yearEnd": null,
+        "yearText": "昭和34年（1959年）",
+        "era": "showa-post",
+        "areas": ["ward"],
+        "categories": [
+          "building",
+          "culture"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-koho-20160901",
+            "locator": "広報しながわ（2016年9月1日号・区制70周年特集号）2頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1965-gakudo-hoiku-club",
+        "name": "小学3年生までを対象に学童保育クラブが発足する",
+        "summary": "昭和40年、小学3年生までを対象として、学童保育クラブが発足した。",
+        "description": "共働きの家庭が増え、保育や児童福祉への対応が求められるようになった時期にあたる。区は保育園の増設とあわせ、児童センターや学童保育クラブの整備を進めた。",
+        "year": 1965,
+        "yearEnd": null,
+        "yearText": "昭和40年（1965年）",
+        "era": "showa-post",
+        "areas": ["ward"],
+        "categories": [
+          "admin",
+          "life"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-koho-20160901",
+            "locator": "広報しながわ（2016年9月1日号・区制70周年特集号）3頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1967-kotsu-anzen-ku-sengen",
+        "name": "品川区が「交通安全区宣言」をする",
+        "summary": "昭和42年、品川区が「交通安全区宣言」を行い、ガードレールや道路標識、反射ミラーの設置を進めた。",
+        "description": "昭和40年代の品川区は、人口や工場数がピークに達し、交通安全と公害という都市問題を抱えていた。大井町駅前では交通安全パレードも行われた。",
+        "year": 1967,
+        "yearEnd": null,
+        "yearText": "昭和42年（1967年）",
+        "era": "showa-post",
+        "areas": ["ward"],
+        "categories": [
+          "admin",
+          "life"
+        ],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1968-kogai-gakari-secchi"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-koho-20160901",
+            "locator": "広報しながわ（2016年9月1日号・区制70周年特集号）3頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1969-koreisha-fukushi-jigyo",
+        "name": "一人暮らしの高齢者宅を訪ねる高齢者福祉事業が始まる",
+        "summary": "昭和44年、一人暮らしの高齢者宅を定期的に訪問する活動など、区の高齢者福祉事業が始まった。",
+        "description": "写真はホームヘルパーの家庭訪問の様子である。のちに高齢者事業団、特別養護老人ホームの建設へと施策が広がっていく。",
+        "year": 1969,
+        "yearEnd": null,
+        "yearText": "昭和44年（1969年）",
+        "era": "showa-post",
+        "areas": ["ward"],
+        "categories": [
+          "admin",
+          "life"
+        ],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1977-koreisha-jigyodan"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-koho-20160901",
+            "locator": "広報しながわ（2016年9月1日号・区制70周年特集号）3頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1971-kodomo-no-mori-koen",
+        "name": "子どもたちの案を取り入れた「子供の森公園」が開園する",
+        "summary": "昭和46年、子どもたちからのアイデアを取り入れた「子供の森公園」が開園した。",
+        "description": "広報は、都内で初めての試みだったと紹介している。同じころ、区は公園の建設を急ピッチで進めていた。",
+        "year": 1971,
+        "yearEnd": null,
+        "yearText": "昭和46年（1971年）",
+        "era": "showa-post",
+        "areas": ["ward"],
+        "categories": [
+          "building",
+          "life"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-koho-20160901",
+            "locator": "広報しながわ（2016年9月1日号・区制70周年特集号）3頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1977-koreisha-jigyodan",
+        "name": "品川区高齢者事業団が設立される",
+        "summary": "昭和52年、のちのシルバー人材センターの前身にあたる「品川区高齢者事業団」が設立された。",
+        "description": "写真には、ふすま張りの作業の様子が載っている。",
+        "year": 1977,
+        "yearEnd": null,
+        "yearText": "昭和52年（1977年）",
+        "era": "showa-post",
+        "areas": ["ward"],
+        "categories": [
+          "admin",
+          "life"
+        ],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1969-koreisha-fukushi-jigyo"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-koho-20160901",
+            "locator": "広報しながわ（2016年9月1日号・区制70周年特集号）3頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1983-yashio-parktown-nyukyo",
+        "name": "八潮パークタウンの入居が始まる",
+        "summary": "昭和58年、建設中だった八潮パークタウンで入居が始まった。",
+        "description": "広報は、昭和57年に建設中の八潮パークタウンの写真を載せ、入居は翌年からと添えている。",
+        "year": 1983,
+        "yearEnd": null,
+        "yearText": "昭和58年（1983年）",
+        "era": "showa-post",
+        "areas": ["yashio"],
+        "categories": [
+          "building",
+          "life"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-koho-20160901",
+            "locator": "広報しながわ（2016年9月1日号・区制70周年特集号）3頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1986-nishioi-saikaihatsu",
+        "name": "西大井一丁目地区の再開発事業が完了する",
+        "summary": "昭和61年、西大井一丁目地区の再開発事業が完了した。",
+        "description": "翌昭和62年には大崎駅東口第一地区（大崎ニューシティ）の事業が完了し、平成元年には大井町駅東口第一地区の完了で総合区民会館「きゅりあん」が誕生した。昭和50年代から区内で進んでいた再開発が、形になって現れた時期である。",
+        "year": 1986,
+        "yearEnd": null,
+        "yearText": "昭和61年（1986年）",
+        "era": "showa-post",
+        "areas": ["oi"],
+        "categories": [
+          "building",
+          "admin"
+        ],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1987-osaki-new-city"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-koho-20160901",
+            "locator": "広報しながわ（2016年9月1日号・区制70周年特集号）4頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1986-heiwa-no-chikai-zo",
+        "name": "大井町駅前に「平和の誓い」像が置かれる",
+        "summary": "昭和61年、大井町駅前に「平和の誓い」像が設置された。",
+        "description": "前年の昭和60年に品川区は、核兵器の廃絶と恒久平和を願う「非核平和都市品川宣言」を表明している。",
+        "year": 1986,
+        "yearEnd": null,
+        "yearText": "昭和61年（1986年）",
+        "era": "showa-post",
+        "areas": ["oi"],
+        "categories": [
+          "admin",
+          "culture"
+        ],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1985-hikaku-heiwa-sengen"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-koho-20160901",
+            "locator": "広報しながわ（2016年9月1日号・区制70周年特集号）4頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1988-dento-kogei-hozonkai",
+        "name": "品川区伝統工芸保存会が結成される",
+        "summary": "昭和63年、「品川区伝統工芸保存会」が結成された。",
+        "description": "バブル景気のもとで地価が高騰し、工場の移転や転廃業が相次ぐなか、古い街並みや伝統工芸、商店街など地域の良さを見直す活動が始まった。保存会の結成はその動きのひとつである。",
+        "year": 1988,
+        "yearEnd": null,
+        "yearText": "昭和63年（1988年）",
+        "era": "showa-post",
+        "areas": ["ward"],
+        "categories": [
+          "culture",
+          "industry"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-koho-20160901",
+            "locator": "広報しながわ（2016年9月1日号・区制70周年特集号）4頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1993-ikiiki-keikaku21",
+        "name": "「品川区高齢社会保健福祉総合計画（いきいき計画21）」が策定される",
+        "summary": "平成5年、品川区が高齢社会に備えて「品川区高齢社会保健福祉総合計画（いきいき計画21）」を策定した。",
+        "description": "この計画に基づき、高齢者住宅や特別養護老人ホームの建設、24時間ホームヘルプサービスなどが始まった。同じ年に区は、都内で初めて「人権尊重都市品川宣言」も制定している。",
+        "year": 1993,
+        "yearEnd": null,
+        "yearText": "平成5年（1993年）",
+        "era": "heisei-reiwa",
+        "areas": ["ward"],
+        "categories": [
+          "admin",
+          "life"
+        ],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1993-jinken-sonchou-toshi-sengen"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-koho-20160901",
+            "locator": "広報しながわ（2016年9月1日号・区制70周年特集号）4頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1994-english-koho",
+        "name": "英字の広報紙が発刊される",
+        "summary": "平成6年、外国籍の人も暮らしやすいまちをめざして、区が英字の広報紙を発刊した。",
+        "description": "広報は、この取り組みを外国籍の住民に向けたまちづくりのひとつとして挙げている。",
+        "year": 1994,
+        "yearEnd": null,
+        "yearText": "平成6年（1994年）",
+        "era": "heisei-reiwa",
+        "areas": ["ward"],
+        "categories": [
+          "admin",
+          "culture"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-koho-20160901",
+            "locator": "広報しながわ（2016年9月1日号・区制70周年特集号）4頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1996-cable-tv-shinagawa",
+        "name": "「ケーブルテレビ品川」が開局し、「品川区民チャンネル」が始まる",
+        "summary": "平成8年、「ケーブルテレビ品川」が開局し、地元密着の情報を伝える「品川区民チャンネル」の放送が始まった。",
+        "description": "区内の情報を映像で届ける手段が加わった。",
+        "year": 1996,
+        "yearEnd": null,
+        "yearText": "平成8年（1996年）",
+        "era": "heisei-reiwa",
+        "areas": ["ward"],
+        "categories": [
+          "culture",
+          "life"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-koho-20160901",
+            "locator": "広報しながわ（2016年9月1日号・区制70周年特集号）4頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1996-chiiki-bosai-keikaku-minaoshi",
+        "name": "地域防災計画が見直され、小・中学校などが避難所に位置づけられる",
+        "summary": "平成8年、阪神・淡路大震災を受けて品川区が「地域防災計画」を見直し、小・中学校などを避難所に位置づけた。",
+        "description": "見直しとあわせて、仮設トイレや備蓄倉庫の設置、プールのろ過器の配備などが始まった。区は震災の前年の平成6年に、地震を体感できる3Dシアターなどを備えた防災センターを開設していた。",
+        "year": 1996,
+        "yearEnd": null,
+        "yearText": "平成8年（1996年）",
+        "era": "heisei-reiwa",
+        "areas": ["ward"],
+        "categories": [
+          "admin",
+          "war"
+        ],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1994-bosai-center"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-koho-20160901",
+            "locator": "広報しながわ（2016年9月1日号・区制70周年特集号）4頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1999-kyoiku-plan21",
+        "name": "品川の教育改革「プラン21」が策定される",
+        "summary": "平成11年、教師の意識改革と学校教育の質の向上をめざして、品川の教育改革「プラン21」が策定された。",
+        "description": "プランは、各学校が児童・生徒や地域の特性を生かした特色ある学校づくりを行い、学校を活性化することをねらいとした。これに基づいて、学校選択制、外部評価制度、小中一貫教育などが進められた。",
+        "year": 1999,
+        "yearEnd": null,
+        "yearText": "平成11年（1999年）",
+        "era": "heisei-reiwa",
+        "areas": ["ward"],
+        "categories": [
+          "culture",
+          "admin"
+        ],
+        "certainty": "fact",
+        "relatedEvents": ["ev-2006-hino-gakuen"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-koho-20160901",
+            "locator": "広報しながわ（2016年9月1日号・区制70周年特集号）5頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-2001-smile-school",
+        "name": "「すまいるスクール」が第二延山小学校に開設される",
+        "summary": "平成13年、放課後や土曜日に学校で学習・スポーツ・遊びができる「すまいるスクール」が、第二延山小学校に開設された。",
+        "description": "子どもたちの放課後の居場所を学校の中につくる取り組みである。",
+        "year": 2001,
+        "yearEnd": null,
+        "yearText": "平成13年（2001年）",
+        "era": "heisei-reiwa",
+        "areas": ["ward"],
+        "categories": [
+          "culture",
+          "life"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-koho-20160901",
+            "locator": "広報しながわ（2016年9月1日号・区制70周年特集号）5頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-2002-futaba-sukoyaka-en",
+        "name": "区独自の幼保一体施設「二葉すこやか園」が開園する",
+        "summary": "平成14年、保育園と幼稚園の機能を併せ持つ区独自の幼保一体施設「二葉すこやか園」が開園した。",
+        "description": "広報は、20世紀から21世紀への変わり目の区の取り組みのひとつとして、この施設を紹介している。",
+        "year": 2002,
+        "yearEnd": null,
+        "yearText": "平成14年（2002年）",
+        "era": "heisei-reiwa",
+        "areas": ["ward"],
+        "categories": [
+          "building",
+          "life"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-koho-20160901",
+            "locator": "広報しながわ（2016年9月1日号・区制70周年特集号）5頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-2003-student-city",
+        "name": "経済学習の体験施設「スチューデント・シティ」が八潮南小学校に開設される",
+        "summary": "平成15年、子どもたちが社会性を身につけるための経済学習体験施設「スチューデント・シティ」が八潮南小学校に開設された。",
+        "description": "子どもが仕事や買い物を体験しながら経済のしくみを学ぶ施設である。",
+        "year": 2003,
+        "yearEnd": null,
+        "yearText": "平成15年（2003年）",
+        "era": "heisei-reiwa",
+        "areas": ["yashio"],
+        "categories": ["culture"],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-koho-20160901",
+            "locator": "広報しながわ（2016年9月1日号・区制70周年特集号）5頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-2003-shinkansen-shinagawa-eki",
+        "name": "東海道新幹線の品川駅が開業する",
+        "summary": "平成15年、東海道新幹線の品川駅が開業した。",
+        "description": "区内の八潮には新幹線の車両が集まる大井車両基地があり、広報は、大井中央陸橋から新型の新幹線が休む姿を見渡せると紹介している。",
+        "year": 2003,
+        "yearEnd": null,
+        "yearText": "平成15年（2003年）",
+        "era": "heisei-reiwa",
+        "areas": ["shinagawa"],
+        "categories": ["transport"],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1964-tokaido-shinkansen-kaitsu"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-koho-20160901",
+            "locator": "広報しながわ（2016年9月1日号・区制70周年特集号）6頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-2004-nemunoki-niwa",
+        "name": "正田邸の跡地が区立公園「ねむの木の庭」として開園する",
+        "summary": "平成16年、皇后陛下のご実家である正田邸の跡地が区立公園「ねむの木の庭」として整備され、開園した。",
+        "description": "翌平成17年には、天皇・皇后両陛下がこの公園を訪れている。",
+        "year": 2004,
+        "yearEnd": null,
+        "yearText": "平成16年（2004年）",
+        "era": "heisei-reiwa",
+        "areas": ["ward"],
+        "categories": [
+          "building",
+          "culture"
+        ],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1959-shoda-michiko-kekkon"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-koho-20160901",
+            "locator": "広報しながわ（2016年9月1日号・区制70周年特集号）5頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-2004-chuo-koen-zenmen-kaien",
+        "name": "しながわ中央公園が全面開園する",
+        "summary": "平成16年、しながわ中央公園が全面開園した。",
+        "description": "公園には噴水、芝生、英国風のロックガーデンのある広場、スポーツ広場や健康遊具を備えたトリム広場がある。",
+        "year": 2004,
+        "yearEnd": null,
+        "yearText": "平成16年（2004年）",
+        "era": "heisei-reiwa",
+        "areas": ["ward"],
+        "categories": [
+          "building",
+          "life"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-koho-20160901",
+            "locator": "広報しながわ（2016年9月1日号・区制70周年特集号）5頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-2005-kinrin-security",
+        "name": "全国初の「近隣セキュリティシステム」が導入される",
+        "summary": "平成17年、緊急時に児童が専用子機「まもるっち」のスイッチを引くと保護者や学校、付近の協力者に緊急通報が送られる「近隣セキュリティシステム」が、全国で初めて導入された。",
+        "description": "広報は、この仕組みを全国初のものとして紹介している。",
+        "year": 2005,
+        "yearEnd": null,
+        "yearText": "平成17年（2005年）",
+        "era": "heisei-reiwa",
+        "areas": ["ward"],
+        "categories": [
+          "admin",
+          "life"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-koho-20160901",
+            "locator": "広報しながわ（2016年9月1日号・区制70周年特集号）5頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-2006-hamano-kucho-shunin",
+        "name": "髙橋久二区長が急逝し、濱野健が区長に就任する",
+        "summary": "平成18年、5期19年にわたって区長を務めた髙橋久二が急逝し、濱野健が新区長に就任した。",
+        "description": "濱野区長の初登庁は平成18年である。広報は、髙橋区長を卓越した行政手腕を発揮した人として紹介している。",
+        "year": 2006,
+        "yearEnd": null,
+        "yearText": "平成18年（2006年）",
+        "era": "heisei-reiwa",
+        "areas": ["ward"],
+        "categories": ["admin"],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-koho-20160901",
+            "locator": "広報しながわ（2016年9月1日号・区制70周年特集号）5頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1990-shukuba-matsuri",
+        "name": "しながわ宿場まつりが始まる",
+        "summary": "平成2年から、北品川から南品川にかけて「しながわ宿場まつり」が行われている。",
+        "description": "東海道第一の宿場として栄えた品川宿の周辺で開かれ、「おいらん道中」や「江戸風俗行列」のパレードが江戸の情緒を伝える。",
+        "year": 1990,
+        "yearEnd": null,
+        "yearText": "平成2年（1990年）",
+        "era": "heisei-reiwa",
+        "areas": ["shinagawa"],
+        "categories": ["culture"],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-koho-20160901",
+            "locator": "広報しながわ（2016年9月1日号・区制70周年特集号）6頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
       }
   ]
 };
