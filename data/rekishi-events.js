@@ -2043,10 +2043,16 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "yearEnd": null,
         "yearText": "大正2年（1913年）5月",
         "era": "taisho",
-        "areas": ["osaki"],
-        "categories": ["industry"],
+        "areas": [
+          "osaki"
+        ],
+        "categories": [
+          "industry"
+        ],
         "certainty": "fact",
-        "relatedEvents": [],
+        "relatedEvents": [
+          "ev-2007-thinkpark-tower"
+        ],
         "relatedPeople": [],
         "sources": [
           {
@@ -2087,10 +2093,17 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "yearEnd": null,
         "yearText": "大正7年（1918年）1月",
         "era": "taisho",
-        "areas": ["oi"],
-        "categories": ["industry"],
+        "areas": [
+          "oi"
+        ],
+        "categories": [
+          "industry"
+        ],
         "certainty": "fact",
-        "relatedEvents": ["ev-1912-tokyo-denki-oi"],
+        "relatedEvents": [
+          "ev-1912-tokyo-denki-oi",
+          "ev-2024-nikon-honsha-nishioi"
+        ],
         "relatedPeople": [],
         "sources": [
           {
@@ -8590,9 +8603,16 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "year": 1964,
         "yearText": "昭和39年（1964年）9月17日",
         "era": "showa-post",
-        "areas": ["oi"],
-        "categories": ["transport"],
+        "areas": [
+          "oi"
+        ],
+        "categories": [
+          "transport"
+        ],
         "certainty": "fact",
+        "relatedEvents": [
+          "ev-1950-oi-keibajo"
+        ],
         "relatedPeople": [],
         "sources": [
           {
@@ -8783,12 +8803,18 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "year": 1973,
         "yearText": "昭和48年（1973年）3月22日",
         "era": "showa-post",
-        "areas": ["oi"],
+        "areas": [
+          "oi"
+        ],
         "categories": [
           "lost",
           "life"
         ],
         "certainty": "fact",
+        "relatedEvents": [
+          "ev-1954-oi-auto-race",
+          "ev-1950-oi-keibajo"
+        ],
         "relatedPeople": [],
         "sources": [
           {
@@ -9689,11 +9715,20 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "year": 1911,
         "yearText": "明治44年（1911年）11月",
         "era": "meiji",
-        "areas": ["osaki"],
-        "categories": ["industry"],
+        "areas": [
+          "osaki"
+        ],
+        "categories": [
+          "industry"
+        ],
         "certainty": "fact",
-        "relatedEvents": ["ev-1930-hoshi-seiyaku-sogi"],
-        "relatedPeople": ["pe-hoshi-hajime"],
+        "relatedEvents": [
+          "ev-1930-hoshi-seiyaku-sogi",
+          "ev-1970-toc-building"
+        ],
+        "relatedPeople": [
+          "pe-hoshi-hajime"
+        ],
         "sources": [
           {
             "ref": "sgw-kushi-tsushi-ge",
@@ -15306,22 +15341,34 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "id": "ev-1992-tennozu-isle-monorail",
         "name": "東京モノレールの「天王洲アイル」駅が開業する",
         "summary": "平成4年（1992年）、東京モノレールの「天王洲アイル」駅が開業した。",
-        "description": "区勢要覧（2026年版）は、平成4年の項に「東京モノレール『天王洲アイル』駅開業」と記す。平成13年（2001年）の項には、りんかい線の「天王洲アイル」駅の開業も載っている。",
+        "description": "区勢要覧（2026年版）は、平成4年の項に「東京モノレール『天王洲アイル』駅開業」と記す。平成13年（2001年）の項には、りんかい線の「天王洲アイル」駅の開業も載っている。再開発を進めた協議会の元事務局長によれば、駅は天王洲の地権者が55億円を負担して開設された。",
         "year": 1992,
         "yearText": "平成4年（1992年）",
         "era": "heisei-reiwa",
-        "areas": ["ward"],
-        "categories": ["transport"],
+        "areas": [
+          "shinagawa"
+        ],
+        "categories": [
+          "transport"
+        ],
         "certainty": "fact",
-        "relatedEvents": [],
+        "relatedEvents": [
+          "ev-1985-tennozu-kyogikai",
+          "ev-1991-tennozu-daiichigo-building",
+          "ev-2001-rinkai-tennozu-isle"
+        ],
         "relatedPeople": [],
         "sources": [
           {
             "ref": "sgw-kusei-youran",
             "locator": "区勢要覧（2026年版）「歴史と区のあゆみ」「平成」"
+          },
+          {
+            "ref": "spf-tennozu-2016",
+            "locator": "「天王洲アイルの開発」"
           }
         ],
-        "verifiedAt": "2026-12-14"
+        "verifiedAt": "2026-12-15"
       },
       {
         "id": "ev-1994-bosai-center",
@@ -15397,10 +15444,16 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "year": 2001,
         "yearText": "平成13年（2001年）",
         "era": "heisei-reiwa",
-        "areas": ["ward"],
-        "categories": ["transport"],
+        "areas": [
+          "shinagawa"
+        ],
+        "categories": [
+          "transport"
+        ],
         "certainty": "fact",
-        "relatedEvents": [],
+        "relatedEvents": [
+          "ev-1992-tennozu-isle-monorail"
+        ],
         "relatedPeople": [],
         "sources": [
           {
@@ -19113,7 +19166,9 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "yearEnd": null,
         "yearText": "大正7年（1918年）",
         "era": "taisho",
-        "areas": ["ebara"],
+        "areas": [
+          "ebara"
+        ],
         "categories": [
           "building",
           "culture"
@@ -19121,7 +19176,8 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "certainty": "fact",
         "relatedEvents": [
           "ev-1893-mitsui-togoshi-noen",
-          "ev-1922-mitsui-bunko"
+          "ev-1922-mitsui-bunko",
+          "ev-1949-shiryokan"
         ],
         "relatedPeople": [],
         "sources": [
@@ -21277,6 +21333,840 @@ window.SHINAGAWA_DB.rekishiEvents = {
           {
             "ref": "showa-enkaku",
             "locator": "「沿革」草創期（1928～）の年譜"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-taisho-togoshi-ginza-renga",
+        "name": "銀座のレンガのがれきを通りに敷いたことから、「戸越銀座」を名乗る",
+        "summary": "関東大震災のあと、水はけの悪さに困っていた戸越の商店主たちが、銀座で出たレンガのがれきをもらい受けて通りに敷いた。この縁と、銀座のにぎわいにあやかりたいという思いから、「戸越銀座」を名乗ったとされる。",
+        "description": "商店街の公式サイトが伝える話で、年は書かれていない。商店街の東の端が「銀六」を名乗るのは、レンガをもらった先が銀座6丁目だったためという。震災のあとに下町や横浜から商業者が集まり、昭和2年に戸越銀座駅が開業すると、散らばっていた店が駅のまわりに集まった。水はけの悩みは、昭和30年代の中ごろに下水の大工事が行われるまで続いた。",
+        "year": null,
+        "yearEnd": null,
+        "yearText": "大正12年（1923年）の関東大震災のあと（名乗った年は出典に無い）",
+        "era": "taisho",
+        "areas": ["ebara"],
+        "categories": [
+          "placename",
+          "life"
+        ],
+        "certainty": "tradition",
+        "relatedEvents": ["ev-1923-shinsai-higai-kyuugo"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "togoshi-ginza-about",
+            "locator": "「『戸越銀座』という地名の由来」"
+          },
+          {
+            "ref": "togoshi-ginza-about",
+            "locator": "「戸越銀座商店街の概要」「暗渠排水の大工事」"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1945-toshiba-oi-byoin",
+        "name": "南品川のゼームズ坂病院が改修され、東芝大井病院が開院する",
+        "summary": "昭和20年1月15日、南品川のゼームズ坂病院を改修して、東芝大井病院が開院した。内科と外科の40床だった。",
+        "description": "いまの東京品川病院の始まりにあたる。病院の沿革は、戦後の混乱期に、従業員の医療と地域の医療に役立ったと記す。昭和39年に東大井へ移った。",
+        "year": 1945,
+        "yearEnd": null,
+        "yearText": "昭和20年（1945年）1月15日",
+        "era": "showa-pre",
+        "areas": ["shinagawa"],
+        "categories": [
+          "life",
+          "lost"
+        ],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1964-toshiba-chuo-byoin"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "tokyo-shinagawa-byoin-enkaku",
+            "locator": "「病院沿革」"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1964-toshiba-chuo-byoin",
+        "name": "東芝の病院が南品川から東大井へ移り、東芝中央病院になる",
+        "summary": "昭和39年10月1日、南品川にあった東芝の病院が東大井に場所を移し、東芝中央病院として開院した。",
+        "description": "会社の創立85周年の事業の一つだった。品川区医師会との話し合いにより、従業員のための職域病院に徹することになった。昭和45年5月には総合健診センターを設けた。平成5年1月に新しい1号館ができ、名前を東芝病院に改めた。",
+        "year": 1964,
+        "yearEnd": null,
+        "yearText": "昭和39年（1964年）10月1日",
+        "era": "showa-post",
+        "areas": ["oi"],
+        "categories": ["life"],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1945-toshiba-oi-byoin",
+          "ev-2018-tokyo-shinagawa-byoin"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "tokyo-shinagawa-byoin-enkaku",
+            "locator": "「病院沿革」"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-2018-tokyo-shinagawa-byoin",
+        "name": "東芝病院の運営が医療法人に移り、東京品川病院になる",
+        "summary": "平成30年4月、東大井の東芝病院が医療法人社団緑野会に譲られ、東京品川病院になった。",
+        "description": "昭和20年に南品川で始まった会社の病院が、会社の手を離れたことになる。譲られた時の病床は296床だった。",
+        "year": 2018,
+        "yearEnd": null,
+        "yearText": "平成30年（2018年）4月",
+        "era": "heisei-reiwa",
+        "areas": ["oi"],
+        "categories": ["life"],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1964-toshiba-chuo-byoin"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "tokyo-shinagawa-byoin-enkaku",
+            "locator": "「病院沿革」"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1952-kanto-teishin-byoin",
+        "name": "五反田の電気通信研究所の跡地で、関東逓信病院が診療を始める",
+        "summary": "昭和27年1月、東五反田で関東逓信病院が外来の診療を始めた。3月には入院も始まった。いまのNTT東日本関東病院である。",
+        "description": "昭和24年に逓信省が郵政省と電気通信省に分かれ、それまでの東京逓信病院が郵政省のものになったため、電気通信省が自前の病院を建てることになった。昭和25年11月、五反田にあった電気通信研究所の本部が三鷹へ移るのを機に、その敷地に開設準備室が置かれた。診療を受けられるのは職員とその家族に限られていた。",
+        "year": 1952,
+        "yearEnd": null,
+        "yearText": "昭和27年（1952年）1月",
+        "era": "showa-post",
+        "areas": ["osaki"],
+        "categories": ["life"],
+        "certainty": "fact",
+        "variants": [
+          {
+            "claim": "病院の公式サイトは、病院の開設を昭和26年（1951年）12月とし、診療の開始を翌年1月とする。院長の寄稿は、病院の組織を定める省令の公布を昭和26年9月とする。この項目は、両者が一致する診療の開始で立てた。",
+            "ref": "ntt-kanto-byoin-enkaku",
+            "locator": "「病院概要」沿革"
+          }
+        ],
+        "relatedEvents": ["ev-1986-kanto-teishin-ippan-kaiho"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "nms-kanto-byoin-2015",
+            "locator": "205頁"
+          },
+          {
+            "ref": "ntt-kanto-byoin-enkaku",
+            "locator": "「病院概要」沿革"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1986-kanto-teishin-ippan-kaiho",
+        "name": "職員と家族のための病院だった関東逓信病院が、一般に開放される",
+        "summary": "昭和61年5月1日、東五反田の関東逓信病院が保険医療機関の指定を受け、だれでも診療を受けられるようになった。",
+        "description": "それまで34年のあいだ、受診できるのは職員とその家族に限られていた。前の年の昭和60年4月に電電公社が民営化され、病院はNTTの本社の病院になっていた。",
+        "year": 1986,
+        "yearEnd": null,
+        "yearText": "昭和61年（1986年）5月1日",
+        "era": "showa-post",
+        "areas": ["osaki"],
+        "categories": ["life"],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1952-kanto-teishin-byoin",
+          "ev-2000-ntt-kanto-shinbyoin"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "nms-kanto-byoin-2015",
+            "locator": "205頁"
+          },
+          {
+            "ref": "ntt-kanto-byoin-enkaku",
+            "locator": "「病院概要」沿革"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-2000-ntt-kanto-shinbyoin",
+        "name": "NTT東日本関東病院の新しい病院が開院する",
+        "summary": "平成12年10月、東五反田でNTT東日本関東病院の新しい建物が完成し、12月4日に開院した。",
+        "description": "前の年の平成11年7月、NTTの再編成により、関東逓信病院からいまの名前に改めていた。",
+        "year": 2000,
+        "yearEnd": null,
+        "yearText": "平成12年（2000年）12月4日",
+        "era": "heisei-reiwa",
+        "areas": ["osaki"],
+        "categories": [
+          "life"
+        ],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1986-kanto-teishin-ippan-kaiho"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "ntt-kanto-byoin-enkaku",
+            "locator": "「病院概要」沿革"
+          },
+          {
+            "ref": "nms-kanto-byoin-2015",
+            "locator": "206頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1999-showa-higashi-byoin",
+        "name": "昭和大学病院の東棟が分かれ、附属東病院になる",
+        "summary": "平成11年、昭和大学病院の東棟が病院から分かれ、昭和大学病院附属東病院として開院した。",
+        "description": "東棟は昭和62年に完成した建物である。平成11年には中央棟の2期工事も終わり、昭和大学病院の整備計画が完成した。",
+        "year": 1999,
+        "yearEnd": null,
+        "yearText": "平成11年（1999年）",
+        "era": "heisei-reiwa",
+        "areas": ["ebara"],
+        "categories": ["life"],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1964-showa-daigaku",
+          "ev-2025-showa-ika-kaisho"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "showa-enkaku",
+            "locator": "「沿革」充実期（1990～）の年譜"
+          },
+          {
+            "ref": "showa-enkaku",
+            "locator": "「沿革」成長・発展期（1965～）の年譜"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1949-shiryokan",
+        "name": "国が戸越の三井文庫の建物を買い取り、史料館を開く",
+        "summary": "昭和24年10月、国は豊町にあった三井文庫の建物を、史料館の施設として買い取った。11月19日に開館式が行われた。",
+        "description": "戦後の混乱で古い史料が散り散りになるのを防ぐため、文部省は昭和22年から史料を集め始めていた。昭和24年3月には、史料館の設置を求める請願が衆参両院に出された。省令にもとづく文部省史料館として正式に発足したのは、昭和26年5月30日である。",
+        "year": 1949,
+        "yearEnd": null,
+        "yearText": "昭和24年（1949年）11月19日",
+        "era": "showa-post",
+        "areas": ["ebara"],
+        "categories": [
+          "culture",
+          "building"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1918-mitsui-bunko-kaisetsu",
+          "ev-1922-mitsui-bunko",
+          "ev-1945-togoshi-koen-senka-manugareru",
+          "ev-1972-kokubunken"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "nijl-shiryokan-40",
+            "locator": "口絵の写真説明"
+          },
+          {
+            "ref": "nijl-10nen-2002",
+            "locator": "「史料館」ア 創設以来の概要"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1955-yoken-kamiosaki",
+        "name": "国立予防衛生研究所が、上大崎の旧海軍大学校の跡地に移る",
+        "summary": "昭和30年、国立予防衛生研究所が、上大崎の旧海軍大学校の跡地に移ってきた。いまの国立感染症研究所の前身で、ここは品川庁舎と呼ばれた。",
+        "description": "昭和22年に厚生省の研究機関として設けられ、感染症の研究と、ワクチンなどの国の検定を受け持った。それまでは東京大学の伝染病研究所の中に置かれていた。平成4年に新宿区へ移る。",
+        "year": 1955,
+        "yearEnd": null,
+        "yearText": "昭和30年（1955年）",
+        "era": "showa-post",
+        "areas": ["osaki"],
+        "categories": [
+          "culture",
+          "life"
+        ],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1992-yoken-toyama-iten"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "jihs-enkaku",
+            "locator": "「沿革」国立感染症研究所の沿革"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1992-yoken-toyama-iten",
+        "name": "国立予防衛生研究所が、上大崎から新宿区の戸山へ移る",
+        "summary": "平成4年の秋、国立予防衛生研究所が、上大崎の品川庁舎から新宿区戸山へ移った。",
+        "description": "昭和30年から37年にわたって、旧海軍大学校の跡地に置かれていた。",
+        "year": 1992,
+        "yearEnd": null,
+        "yearText": "平成4年（1992年）秋",
+        "era": "heisei-reiwa",
+        "areas": ["osaki"],
+        "categories": [
+          "culture",
+          "lost"
+        ],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1955-yoken-kamiosaki"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "jihs-enkaku",
+            "locator": "「沿革」国立感染症研究所の沿革"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1972-kokubunken",
+        "name": "国文学研究資料館が戸越に設けられる",
+        "summary": "昭和47年5月1日、国文学の文献を調べ、集め、研究者に公開する国の施設として、国文学研究資料館が戸越に設けられた。",
+        "description": "同じ場所にあった文部省史料館は、この館に付置された「史料館」になった。昭和52年7月に開館し、資料の閲覧が始まった。",
+        "year": 1972,
+        "yearEnd": null,
+        "yearText": "昭和47年（1972年）5月1日",
+        "era": "showa-post",
+        "areas": ["ebara"],
+        "categories": ["culture"],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1949-shiryokan",
+          "ev-2008-kokubunken-tachikawa"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "nijl-10nen-2002",
+            "locator": "「管理運営の概況」"
+          },
+          {
+            "ref": "nijl-gaiyo-2016",
+            "locator": "「はじめに」「施設について」"
+          },
+          {
+            "ref": "archives-jad-nijl",
+            "locator": "「アーカイブズ所蔵機関の歴史」"
+          },
+          {
+            "ref": "nijl-10nen-2002",
+            "locator": "「閲覧業務」"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-2008-kokubunken-tachikawa",
+        "name": "国文学研究資料館が、戸越から立川市へ移る",
+        "summary": "平成20年3月、国文学研究資料館が、品川区豊町から立川市へ移った。",
+        "description": "東京の都心への集中をやわらげるための、国の機関の移転の一つである。平成元年8月と平成5年6月の国の連絡会議で決まっていた。",
+        "year": 2008,
+        "yearEnd": null,
+        "yearText": "平成20年（2008年）3月",
+        "era": "heisei-reiwa",
+        "areas": ["ebara"],
+        "categories": [
+          "culture",
+          "lost"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1972-kokubunken",
+          "ev-1949-shiryokan",
+          "ev-1918-mitsui-bunko-kaisetsu"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "nijl-gaiyo-2016",
+            "locator": "「はじめに」「施設について」"
+          },
+          {
+            "ref": "archives-jad-nijl",
+            "locator": "「アーカイブズ所蔵機関の歴史」"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1950-oi-keibajo",
+        "name": "大井競馬場が開場し、第1回の大井競馬が開かれる",
+        "summary": "昭和25年5月、大井競馬場が開場し、第1回の大井競馬が開かれた。",
+        "description": "競馬場の施設を持つ東京都競馬株式会社は、前の年の昭和24年12月に設立された。",
+        "year": 1950,
+        "yearEnd": null,
+        "yearText": "昭和25年（1950年）5月",
+        "era": "showa-post",
+        "areas": ["oi"],
+        "categories": ["life"],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1954-oi-auto-race",
+          "ev-1964-monorail-kaigyo",
+          "ev-1986-oi-nighter"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "tokyo-tokeiba-enkaku",
+            "locator": "「沿革」1949-1969"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1954-oi-auto-race",
+        "name": "大井オートレース場が開場する",
+        "summary": "昭和29年11月、大井オートレース場が開場し、第1回の大井オートレースが開かれた。",
+        "description": "競馬場と同じ東京都競馬株式会社の施設だった。都営のギャンブルをやめる都の方針により、昭和48年3月に廃止された。",
+        "year": 1954,
+        "yearEnd": null,
+        "yearText": "昭和29年（1954年）11月",
+        "era": "showa-post",
+        "areas": ["oi"],
+        "categories": [
+          "life",
+          "lost"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1950-oi-keibajo",
+          "ev-1973-oi-auto-race-haishi"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "tokyo-tokeiba-enkaku",
+            "locator": "「沿革」1949-1969"
+          },
+          {
+            "ref": "tokyo-tokeiba-enkaku",
+            "locator": "「沿革」1970-1999"
+          },
+          {
+            "ref": "sgw-kushi-tsushi-ge",
+            "locator": "八 現代編「ギャンブル公害」1027〜1030頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1986-oi-nighter",
+        "name": "大井競馬場で、ナイター競馬が始まる",
+        "summary": "昭和61年7月、大井競馬場で、夜に照明のもとで走るナイター競馬が開かれた。競馬場の施設を持つ東京都競馬株式会社は、日本で初めてだったとする。",
+        "description": "平成15年12月には、競馬場に新しいスタンド「L-WING」が開いた。",
+        "year": 1986,
+        "yearEnd": null,
+        "yearText": "昭和61年（1986年）7月",
+        "era": "showa-post",
+        "areas": ["oi"],
+        "categories": ["life"],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1950-oi-keibajo"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "tokyo-tokeiba-enkaku",
+            "locator": "「沿革」1970-1999"
+          },
+          {
+            "ref": "tokyo-tokeiba-enkaku",
+            "locator": "「沿革」2000-2019"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1975-keihin-unga-ryokudo",
+        "name": "都の海上公園が開園し始め、京浜運河緑道公園などができる",
+        "summary": "昭和50年12月1日、いまの八潮1丁目・5丁目に京浜運河緑道公園が、いまの東八潮に東八潮緑道公園が開園した。",
+        "description": "都は昭和45年に、埋立地と海辺に公園をつくる「海上公園構想」を決めた。昭和50年度には都内で13の公園が開き、この2つのほか、品川北ふ頭公園と品川南ふ頭公園も含まれる。京浜運河緑道公園は、平成29年（2017年）の都の資料で、運河沿いに約2.5kmの長さがある。",
+        "year": 1975,
+        "yearEnd": null,
+        "yearText": "昭和50年（1975年）12月1日",
+        "era": "showa-post",
+        "areas": ["yashio"],
+        "categories": ["life"],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1977-minatogaoka-futo-koen",
+          "ev-1978-oi-chuo-kaihin-koen",
+          "ev-1980-yashio-jukyo-hyoji"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "tokyo-kaijo-koen-shokai",
+            "locator": "「京浜運河緑道公園」の頁"
+          },
+          {
+            "ref": "tokyo-kaijo-koen-shokai",
+            "locator": "「東八潮緑道公園」の頁"
+          },
+          {
+            "ref": "tokyo-kaijo-koen-gaiyo-r7",
+            "locator": "第8章「海上公園開園面積等の推移」190〜191頁"
+          },
+          {
+            "ref": "tokyo-kaijo-koen-gaiyo-r7",
+            "locator": "第8章「新たな海上公園への取組」181頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1977-minatogaoka-futo-koen",
+        "name": "大井ふ頭に、みなとが丘ふ頭公園と大井ふ頭緑道公園が開園する",
+        "summary": "昭和52年1月20日、いまの八潮3丁目にみなとが丘ふ頭公園が、八潮4丁目・5丁目に大井ふ頭緑道公園が開園した。",
+        "description": "平成29年（2017年）の都の資料で、みなとが丘ふ頭公園は約5haの広さがあり、小高い丘の上からコンテナふ頭を望む。大井ふ頭緑道公園は、八潮団地の東側に約1km続く緑道である。",
+        "year": 1977,
+        "yearEnd": null,
+        "yearText": "昭和52年（1977年）1月20日",
+        "era": "showa-post",
+        "areas": ["yashio"],
+        "categories": ["life"],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1975-keihin-unga-ryokudo",
+          "ev-1978-oi-chuo-kaihin-koen",
+          "ev-1983-yashio-parktown-nyukyo"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "tokyo-kaijo-koen-shokai",
+            "locator": "「みなとが丘ふ頭公園」の頁"
+          },
+          {
+            "ref": "tokyo-kaijo-koen-shokai",
+            "locator": "「大井ふ頭緑道公園」の頁"
+          },
+          {
+            "ref": "tokyo-kaijo-koen-gaiyo-r7",
+            "locator": "第8章「海上公園開園面積等の推移」190〜191頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1978-oi-chuo-kaihin-koen",
+        "name": "大井ふ頭中央海浜公園が開園する",
+        "summary": "昭和53年4月1日、いまの八潮4丁目に大井ふ頭中央海浜公園が開園した。",
+        "description": "都の海上公園の一つで、平成29年（2017年）の時点で水面を含めて約45ha。野球場などのある「スポーツの森」と、水辺の「なぎさの森」に分かれている。開園のあとも、野球場などを加えて広げられた。",
+        "year": 1978,
+        "yearEnd": null,
+        "yearText": "昭和53年（1978年）4月1日",
+        "era": "showa-post",
+        "areas": ["yashio"],
+        "categories": ["life"],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1975-keihin-unga-ryokudo",
+          "ev-1977-minatogaoka-futo-koen"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "tokyo-kaijo-koen-shokai",
+            "locator": "「大井ふ頭中央海浜公園」の頁"
+          },
+          {
+            "ref": "tokyo-kaijo-koen-gaiyo-r7",
+            "locator": "第8章「海上公園開園面積等の推移」190〜191頁"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1985-tennozu-kyogikai",
+        "name": "天王洲の地権者が協議会をつくり、倉庫街の再開発が始まる",
+        "summary": "昭和60年、東品川2丁目の天王洲で、22の地権者が天王洲総合開発協議会をつくり、約22haの再開発に乗り出した。",
+        "description": "天王洲は、幕末に第四台場を築こうとして砂州が埋め立てられ、未完のまま残った土地で、そのあと工場や倉庫が並ぶようになった。地権者は、準工業地域から商業地域への変更を受けるかわりに、公開空地や護岸の整備、ビルどうしを2階でつなぐスカイウォーク、地域冷暖房などを引き受けた。",
+        "year": 1985,
+        "yearEnd": null,
+        "yearText": "昭和60年（1985年）",
+        "era": "showa-post",
+        "areas": ["shinagawa"],
+        "categories": [
+          "life"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1991-tennozu-daiichigo-building",
+          "ev-1992-tennozu-isle-monorail"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "spf-tennozu-2016",
+            "locator": "「天王洲アイルの開発」"
+          },
+          {
+            "ref": "tennozu-isle-history",
+            "locator": "「天王洲アイルの概要と現状」"
+          },
+          {
+            "ref": "sgw-kensetsu-iinkai-20190610",
+            "locator": "「景観形成の方針」歴史と文化の要素"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1991-tennozu-daiichigo-building",
+        "name": "天王洲の再開発で、最初の商業ビルが完成する",
+        "summary": "平成3年、天王洲の再開発で第一号となる商業ビルが完成した。",
+        "description": "協議会の発足から6年後のことである。翌平成4年にはモノレールの駅もでき、再開発は軌道に乗った。",
+        "year": 1991,
+        "yearEnd": null,
+        "yearText": "平成3年（1991年）",
+        "era": "heisei-reiwa",
+        "areas": ["shinagawa"],
+        "categories": [
+          "building",
+          "life"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1985-tennozu-kyogikai",
+          "ev-1992-tennozu-isle-monorail"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "spf-tennozu-2016",
+            "locator": "「天王洲アイルの開発」"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1997-tennozu-soko-restaurant",
+        "name": "天王洲の運河沿いの古い倉庫が、地ビールのレストランに生まれ変わる",
+        "summary": "平成9年、寺田倉庫が、天王洲の運河に面した古い倉庫を改造して、地ビールのレストランを開いた。",
+        "description": "当時、運河の水面は物流のためにしか使えず、水辺を生かそうとした地権者の申請は通っていなかった。運河に浮かぶレストランが実現するのは平成18年である。",
+        "year": 1997,
+        "yearEnd": null,
+        "yearText": "平成9年（1997年）",
+        "era": "heisei-reiwa",
+        "areas": ["shinagawa"],
+        "categories": ["life"],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1985-tennozu-kyogikai",
+          "ev-2006-tennozu-suijo-restaurant"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "spf-tennozu-2016",
+            "locator": "「初めての運河に浮かぶレストラン」"
+          },
+          {
+            "ref": "spf-tennozu-2016",
+            "locator": "「天王洲アイルの開発」"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-2005-unga-renaissance",
+        "name": "品川浦と天王洲が、運河をにぎわいの場にする「運河ルネサンス」の地区になる",
+        "summary": "平成17年4月に品川浦・天王洲地区の協議会ができ、6月に都の「運河ルネサンス」の推進地区に指定された。",
+        "description": "物流に使われてきた運河を、人が楽しみ憩う水辺に変えようとする都の取り組みである。町会やNPO、地元の企業などが加わる協議会が、桟橋や催しの担い手になった。地区は平成24年7月に広げられた。",
+        "year": 2005,
+        "yearEnd": null,
+        "yearText": "平成17年（2005年）6月",
+        "era": "heisei-reiwa",
+        "areas": ["shinagawa"],
+        "categories": ["life"],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-2006-tennozu-suijo-restaurant",
+          "ev-2007-unga-matsuri"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "tokyo-unga-tennozu-r6",
+            "locator": "「運河ルネサンスによる取組（品川浦・天王洲地区）」"
+          },
+          {
+            "ref": "sgw-kensetsu-iinkai-20190610",
+            "locator": "「景観まちづくりの推進について」(2) 周辺との連携による景観まちづくり"
+          },
+          {
+            "ref": "spf-tennozu-2016",
+            "locator": "「天王洲アイルの開発」"
+          },
+          {
+            "ref": "sgw-kensetsu-iinkai-20190610",
+            "locator": "「地元のまちづくり活動団体」の表"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-2006-tennozu-suijo-restaurant",
+        "name": "天王洲の運河に、水上レストランが浮かぶ",
+        "summary": "平成18年2月、天王洲の運河に水上レストランと、船で訪れる人のための桟橋が設けられた。",
+        "description": "運河ルネサンスによる規制緩和の第1号だった。寺田倉庫は初め、使わなくなったはしけを使い直す案で申請したが、縦24m・横8mの新しい台船にレストランを載せる計画に改めた。水の上の建物をどの役所が審査するのかがなかなか決まらず、品川区の建築の許可と国土交通大臣の認定を受けて実現した。",
+        "year": 2006,
+        "yearEnd": null,
+        "yearText": "平成18年（2006年）2月",
+        "era": "heisei-reiwa",
+        "areas": ["shinagawa"],
+        "categories": ["life"],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-2005-unga-renaissance",
+          "ev-1997-tennozu-soko-restaurant"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "tokyo-unga-tennozu-r6",
+            "locator": "「運河ルネサンスによる取組（品川浦・天王洲地区）」"
+          },
+          {
+            "ref": "spf-tennozu-2016",
+            "locator": "「初めての運河に浮かぶレストラン」"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-2007-unga-matsuri",
+        "name": "目黒川水門に鯨の絵が描かれ、「しながわ運河まつり」が始まる",
+        "summary": "平成19年度、運河の景色をよくするため、目黒川水門に鯨の絵が描かれた。これを機に「しながわ運河まつり」が始まった。",
+        "description": "水門の絵の描き替えは、運河ルネサンスの協議会が提案した。",
+        "year": 2007,
+        "yearEnd": null,
+        "yearText": "平成19年度（2007年度）",
+        "era": "heisei-reiwa",
+        "areas": ["shinagawa"],
+        "categories": [
+          "culture",
+          "life"
+        ],
+        "certainty": "fact",
+        "relatedEvents": ["ev-2005-unga-renaissance"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "tokyo-unga-tennozu-r6",
+            "locator": "「運河ルネサンスによる取組（品川浦・天王洲地区）」"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1970-toc-building",
+        "name": "五反田にTOCビルが完成する",
+        "summary": "昭和45年、五反田に、東京卸売りセンターのTOCビルが完成した。",
+        "description": "ビルを運営する株式会社東京卸売りセンターは、明治44年に星製薬として創業した会社の子会社で、昭和42年に設立された。昭和57年に親会社と合併し、社名は株式会社テーオーシーになった。",
+        "year": 1970,
+        "yearEnd": null,
+        "yearText": "昭和45年（1970年）",
+        "era": "showa-post",
+        "areas": ["osaki"],
+        "categories": [
+          "building",
+          "life"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1911-hoshi-seiyaku-osaki-kojo",
+          "ev-1987-osaki-new-city"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "toc-enkaku",
+            "locator": "「会社概要」「沿革」"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-2007-thinkpark-tower",
+        "name": "明電舎の大崎工場の跡地にThinkPark Towerが完成し、本社が大崎に移る",
+        "summary": "平成19年、明電舎の大崎工場の跡地に、地上30階・地下2階のThinkPark Towerが完成した。明電舎は本社を大崎に移した。",
+        "description": "大正2年に開いた大崎工場の土地を、世界貿易センタービルディングとの共同事業で建て替えたもので、平成17年に着工した。明電舎の本社の事務所は、昭和33年から千代田区、平成7年から中央区にあった。",
+        "year": 2007,
+        "yearEnd": null,
+        "yearText": "平成19年（2007年）",
+        "era": "heisei-reiwa",
+        "areas": ["osaki"],
+        "categories": [
+          "building",
+          "life"
+        ],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1913-meidensha-osaki"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "meidensha-enkaku",
+            "locator": "「沿革」2000年代"
+          },
+          {
+            "ref": "meidensha-enkaku",
+            "locator": "「沿革」1897-1930年代・1940年代-1950年代・1990年代"
+          }
+        ],
+        "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-2024-nikon-honsha-nishioi",
+        "name": "ニコンが、本社を西大井に移す",
+        "summary": "令和6年7月29日、ニコンが本社を西大井に移した。大正7年に完成した大井第一工場の場所で、それ以来100年以上にわたって拠点を置いてきた。",
+        "description": "会社の製品の歴史を見せる「ニコンミュージアム」も、本社の移転にあわせて新しく開き直した。",
+        "year": 2024,
+        "yearEnd": null,
+        "yearText": "令和6年（2024年）7月29日",
+        "era": "heisei-reiwa",
+        "areas": ["oi"],
+        "categories": [
+          "life"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1918-nikon-oi",
+          "ev-1930-nikon-oi-expand"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "nikon-rekishi",
+            "locator": "「歴史」2024年の項"
+          },
+          {
+            "ref": "nikon-rekishi",
+            "locator": "「歴史」1918年の項"
           }
         ],
         "verifiedAt": "2026-12-15"
