@@ -813,6 +813,62 @@ window.SHINAGAWA_DB.rekishi = {
       "note": "環境影響評価の手続きの記録。工事の完了の日と、名前が変わったことの裏付けに使う。"
     },
     {
+      "id": "sgw-koen-daicho-r06",
+      "label": "品川区『しながわの公園』（令和6年度、保存版）",
+      "publisher": "品川区",
+      "url": "https://web.archive.org/web/20250314191637/https://www.city.shinagawa.tokyo.jp/contentshozon2024/shinagawanokouen_r06.pdf",
+      "note": "令和6年4月1日現在の、区立公園・児童遊園・広場と、区内の都立公園の一覧。開設年月日、広さ、来歴が載る。廃止されたものも番号を残している。広さは令和6年のもので、開設したときの広さではない。locator は資料に印刷されたページ番号。沿革の文章は写さず、年・数・場所の事実だけを自分の言葉で書いている。"
+    },
+    {
+      "id": "mlit-shutoko-koshin-2014",
+      "label": "首都高速道路「首都高速道路の更新計画」（平成26年6月25日、資料2）",
+      "publisher": "国土交通省",
+      "url": "https://www.mlit.go.jp/common/001044539.pdf",
+      "note": "首都高速道路株式会社が作り、国土交通省の国土幹線道路部会に出された資料。1号羽田線の東品川桟橋と鮫洲埋立部の、供用の年と構造を使う。"
+    },
+    {
+      "id": "tokyo-toshizukuri-ayumi",
+      "label": "東京都都市整備局『東京の都市づくりのあゆみ』第3章04「車社会の到来と地下鉄への移行」",
+      "publisher": "東京都都市整備局",
+      "url": "https://www.toshiseibi.metro.tokyo.lg.jp/keikaku_chousa_singikai/pdf/tokyotoshizukuri/3_04.pdf",
+      "note": "昭和37年の京橋〜芝浦間の開通と、東京オリンピックに向けた整備の説明を使う。"
+    },
+    {
+      "id": "mlit-shinagawa-sen-hyoka-r1",
+      "label": "国土交通省「事後評価結果（令和元年度）首都高速中央環状品川線」",
+      "publisher": "国土交通省",
+      "url": "https://www.mlit.go.jp/road/ir/ir-hyouka/r1jigo/3_r1_025.pdf",
+      "note": "区間、長さ、都市計画の決定・工事着手・供用の年度と、開通が遅れた理由が載る。"
+    },
+    {
+      "id": "mlit-chuokanjo-koka",
+      "label": "国土交通省「首都高都心部の渋滞が緩和」（中央環状線全線開通の効果）",
+      "publisher": "国土交通省",
+      "url": "https://www.mlit.go.jp/common/001101296.pdf",
+      "note": "中央環状品川線の開通の年月と、全線開通の裏付けに使う。"
+    },
+    {
+      "id": "ktr-tokyoko-tunnel",
+      "label": "関東地方整備局 川崎国道事務所「東京港トンネル」",
+      "publisher": "国土交通省 関東地方整備局",
+      "url": "https://www.ktr.mlit.go.jp/kawakoku/kawakoku_index018.html",
+      "note": "国道357号の東京港トンネルの、区間と開通の日が載る。並行する高速湾岸線のトンネルの開通の年は載っていない。"
+    },
+    {
+      "id": "sgw-tokei-hamakawa-2022",
+      "label": "第173回品川区都市計画審議会資料「東京都市計画下水道（浜川ポンプ場）の変更（廃止）」（令和4年3月24日、保存版）",
+      "publisher": "品川区",
+      "url": "https://web.archive.org/web/20260419215823/https://www.city.shinagawa.tokyo.jp/ct/pdf/20181023175752_87.pdf",
+      "note": "浜川ポンプ場と勝島ポンプ場の、稼働の年度と役割が載る。令和4年度から後は、資料の時点での予定。"
+    },
+    {
+      "id": "tokyo-gesui-rekishi-h26",
+      "label": "東京都下水道局 事業概要 第8章「東京下水道の歴史」",
+      "publisher": "東京都下水道局",
+      "url": "https://www.opendata.metro.tokyo.lg.jp/gesui/jg26_chapter08.pdf",
+      "note": "平成26年6月までの、都の下水道の年表。区内のポンプ所と再生水の項目だけを使う。2段組みなので、年は段の流れに沿って読んだ。locator は資料に印刷されたページ番号。"
+    },
+    {
       "id": "sgw-machizukuri-ayumi",
       "label": "品川区「第2章 品川区の概況と課題」2.1 市街地形成のあゆみ（まちづくりの検討資料）",
       "publisher": "品川区",
