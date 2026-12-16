@@ -112,6 +112,37 @@
   }
 
   const BUDGET_COMMITTEE = /^(予算|決算)特別委員会$/;
+  // 会期の日程が「常任委員会」とまとめて書く5つの委員会
+  const STANDING_COMMITTEES = new Set(["総務委員会", "区民委員会", "厚生委員会", "建設委員会", "文教委員会"]);
+
+  /**
+   * 委員会の名前を、会期の日程で使う総称にする。総称の無い委員会（議会運営委員会など）は名前のまま返す。
+   * @param {string} title @returns {string}
+   */
+  function committeeLabel(title) {
+    if (STANDING_COMMITTEES.has(title)) return "常任委員会";
+    if (/特別委員会$/.test(title) && !BUDGET_COMMITTEE.test(title)) return "特別委員会";
+    return title;
+  }
+
+  /**
+   * 収集した委員会（data/events.js）に、会期の日程の開会時刻を付ける。委員会ページには時刻が載っていないため。
+   * 同じ日に常任委員会と議会運営委員会が別の時刻で開かれることがあるので、日付と委員会の種類の両方が合う行だけを使う。
+   * 合う行が無い・公式にも時刻が無い・時刻が1つに決まらないときは、時刻を付けず終日のままにする。
+   * @param {object[]} committees @param {object[]} sessions
+   * @returns {object[]} 元の予定は書き換えず、時刻を付けたものは写しを返す
+   */
+  function withSessionTimes(committees, sessions) {
+    const rows = sessions.flatMap(session => session.events).filter(([, , kind]) => kind === "委員会");
+    return committees.map(item => {
+      if (item.startTime || item.dates.length !== 1) return item;
+      const label = committeeLabel(item.title);
+      const times = new Set(rows.filter(([day, name]) => day === item.dates[0] && name === label).map(([, , , time]) => time || ""));
+      const [time] = times;
+      if (times.size !== 1 || !time) return item;
+      return { ...item, startTime: time, timeText: `${time}開会（会期の日程による）` };
+    });
+  }
 
   /**
    * 購読用の .ics（events-ics.js の buildCalendar）に渡せる予定にする。
@@ -125,6 +156,7 @@
    */
   function plenaryEvents(sessions, siteBase, collectedDays) {
     const rows = [];
+    const used = new Map();
     for (const session of sessions) {
       for (const [day, label, kind, time] of session.events) {
         const plenary = kind === "本会議";
@@ -132,8 +164,12 @@
         const supplement = !plenary && !budget && collectedDays && typeof collectedDays.has === "function" && !collectedDays.has(day);
         if (!plenary && !budget && !supplement) continue;
         const heading = plenary ? (label === "本会議" ? "本会議" : `本会議（${label}）`) : label;
+        // 同じ日に同じ種別が2行あるときは、2行目から番号を付ける（1行目のIDは変えない。購読中の予定が二重にならないように）
+        const id = `council-${plenary ? "plenary" : budget ? "budget" : "committee"}-${session.id}-${day.replace(/-/g, "")}`;
+        const count = (used.get(id) || 0) + 1;
+        used.set(id, count);
         rows.push({
-          id: `council-${plenary ? "plenary" : budget ? "budget" : "committee"}-${session.id}-${day.replace(/-/g, "")}`,
+          id: count > 1 ? `${id}-${count}` : id,
           title: `${session.name} ${heading}`, summary: plenary && label !== "本会議" ? label : `${session.name}の${plenary ? "本会議" : label}${supplement ? "（会期の日程による。個別の委員会は掲載され次第、委員会ページで確認できます）" : ""}`,
           url: session.source.url, source: "品川区議会 区議会の日程", sourceId: "council-schedule",
           category: "区議会", dates: [day], startTime: time || "", endTime: "", timeText: time ? `${time}開会` : "",
@@ -144,5 +180,5 @@
     return rows;
   }
 
-  window.SHINAGAWA_COUNCIL = { pickSession, defaultMeetingId, fallbackMeetingId, splitEvents, renderSession, plenaryEvents };
+  window.SHINAGAWA_COUNCIL = { pickSession, defaultMeetingId, fallbackMeetingId, splitEvents, renderSession, plenaryEvents, withSessionTimes };
 })();
