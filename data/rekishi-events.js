@@ -1317,7 +1317,8 @@ window.SHINAGAWA_DB.rekishiEvents = {
         ],
         "certainty": "fact",
         "relatedEvents": [
-          "ev-1915-jiko-kuyoto"
+          "ev-1915-jiko-kuyoto",
+          "ev-1923-teikoku-zoki-oi"
         ],
         "relatedPlaces": [
           "pl-f1068fbcbb"
@@ -2081,7 +2082,8 @@ window.SHINAGAWA_DB.rekishiEvents = {
         ],
         "certainty": "fact",
         "relatedEvents": [
-          "ev-2007-thinkpark-tower"
+          "ev-2007-thinkpark-tower",
+          "ev-1938-meidensha-haidenban"
         ],
         "relatedPeople": [],
         "sources": [
@@ -2133,7 +2135,8 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "relatedEvents": [
           "ev-1912-tokyo-denki-oi",
           "ev-2024-nikon-honsha-nishioi",
-          "ev-1933-nikon-oi-1gokan"
+          "ev-1933-nikon-oi-1gokan",
+          "ev-1943-nikon-shinryojo"
         ],
         "relatedPeople": [],
         "sources": [
@@ -2206,6 +2209,13 @@ window.SHINAGAWA_DB.rekishiEvents = {
           "lost"
         ],
         "certainty": "fact",
+        "variants": [
+          {
+            "claim": "品川白煉瓦の社史の年表は、昭和2年（1927年）9月12日に品川工場の閉鎖を決め、10月に終えたとする。争議が起きたのも同じ10月とする。区史は、会社の報告を引いて、残っていた工場の川崎への移転を昭和4年の前半とする。",
+            "ref": "shibusawa-shashi",
+            "locator": "『創業100年史』（品川白煉瓦）の年表 昭和2年9月12日・10月の項"
+          }
+        ],
         "relatedEvents": [
           "ev-1887-shinagawa-shirorenga",
           "ev-1924-shirorenga-to-sankyo"
@@ -2217,7 +2227,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
             "locator": "六 大正編 2 近代工業の展開「大正期の品川白煉瓦と品川工場の移転」327〜330頁"
           }
         ],
-        "verifiedAt": "2026-11-22"
+        "verifiedAt": "2026-12-16"
       },
       {
         "id": "ev-1908-sankyo-shinagawa",
@@ -2241,7 +2251,8 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "relatedEvents": [
           "ev-1892-glass-dissolved",
           "ev-1879-kagaku-jikkenjo",
-          "ev-1914-sankyo-bakelite"
+          "ev-1914-sankyo-bakelite",
+          "ev-1937-takamine-kenkyujo"
         ],
         "relatedPeople": [],
         "sources": [
@@ -2294,7 +2305,8 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "certainty": "fact",
         "relatedEvents": [
           "ev-1872-shinagawa-yokohama-rail",
-          "ev-1914-oimachi-hendensho"
+          "ev-1914-oimachi-hendensho",
+          "ev-1954-oi-kojo-keikinzoku"
         ],
         "relatedPeople": [],
         "sources": [
@@ -2396,7 +2408,9 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "relatedEvents": [
           "ev-1912-kochi-seiri",
           "ev-1928-shirokiya-gotanda",
-          "ev-1933-shiden-gotanda"
+          "ev-1933-shiden-gotanda",
+          "ev-1936-gotanda-eki-biru",
+          "ev-1938-gotanda-ginko-shiten"
         ],
         "relatedPeople": [],
         "sources": [
@@ -2424,7 +2438,8 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "certainty": "fact",
         "relatedEvents": [
           "ev-1918-nikon-oi",
-          "ev-1950-mitsubishi-bulldozer"
+          "ev-1950-mitsubishi-bulldozer",
+          "ev-1973-mitsubishi-oi-sagamihara"
         ],
         "relatedPeople": [],
         "sources": [
@@ -2577,7 +2592,8 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "certainty": "fact",
         "relatedEvents": [
           "ev-1908-sankyo-shinagawa",
-          "ev-1914-sankyo-bakelite"
+          "ev-1914-sankyo-bakelite",
+          "ev-1937-takamine-kenkyujo"
         ],
         "relatedPeople": [],
         "sources": [
@@ -2603,7 +2619,10 @@ window.SHINAGAWA_DB.rekishiEvents = {
           "war"
         ],
         "certainty": "fact",
-        "relatedEvents": ["ev-1915-oi-kojo"],
+        "relatedEvents": [
+          "ev-1915-oi-kojo",
+          "ev-1954-oi-kojo-keikinzoku"
+        ],
         "relatedPeople": [],
         "sources": [
           {
@@ -6342,7 +6361,9 @@ window.SHINAGAWA_DB.rekishiEvents = {
           "ev-1923-shinsai",
           "ev-2000-mekama-chikatetsu-chokutsu",
           "ev-2006-meguro-sen-rittai",
-          "ev-1928-nishikoyama-eki"
+          "ev-1928-nishikoyama-eki",
+          "ev-1929-meguro-toyoko-shokudo",
+          "ev-1997-meguro-chika-home"
         ],
         "relatedPeople": [],
         "sources": [
@@ -7066,6 +7087,10 @@ window.SHINAGAWA_DB.rekishiEvents = {
           "life"
         ],
         "certainty": "fact",
+        "relatedEvents": [
+          "ev-1918-tamagawa-suido",
+          "ev-1935-tamagawa-suido-baishu"
+        ],
         "relatedPeople": [],
         "sources": [
           {
@@ -7436,7 +7461,8 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "certainty": "fact",
         "relatedEvents": [
           "ev-1943-bokuu-kuchi-chiku",
-          "ev-1838-kizami-tabako"
+          "ev-1838-kizami-tabako",
+          "ev-1944-isuzu-minamioi"
         ],
         "relatedPeople": [],
         "sources": [
@@ -7490,6 +7516,13 @@ window.SHINAGAWA_DB.rekishiEvents = {
         ],
         "categories": ["war"],
         "certainty": "fact",
+        "variants": [
+          {
+            "claim": "いすゞ自動車の社史の年表は、昭和19年12月10日の夜にB29が1機で来襲し、大井町から本社（いまの南大井）の付近に焼夷弾を落として、まわりの家が焼けたとする。区史は12月11日に2機が来襲して大井の各町に被害が出たと書いており、同じ夜の空襲とみられるが、日付と機数が違う。",
+            "ref": "shibusawa-shashi",
+            "locator": "『いすゞ自動車史』の年表 昭和19年12月10日の項"
+          }
+        ],
         "relatedEvents": ["ev-1942-doolittle-raid"],
         "relatedPeople": [],
         "sources": [
@@ -7498,7 +7531,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
             "locator": "七 昭和編「戦災」748〜761頁"
           }
         ],
-        "verifiedAt": "2026-11-24"
+        "verifiedAt": "2026-12-16"
       },
       {
         "id": "ev-1945-0404-bakugeki",
@@ -7573,7 +7606,9 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "relatedEvents": [
           "ev-1945-0415-kushu",
           "ev-1938-maruzen-ebara",
-          "ev-1945-jonan-shinyo-kumiai"
+          "ev-1945-jonan-shinyo-kumiai",
+          "ev-1945-kojo-kushu-shoshitsu",
+          "ev-1945-jimusho-iten"
         ],
         "relatedPeople": [],
         "sources": [
@@ -7842,6 +7877,16 @@ window.SHINAGAWA_DB.rekishiEvents = {
           "culture"
         ],
         "certainty": "fact",
+        "variants": [
+          {
+            "claim": "京南家政女学校の創立を、区史は昭和8年、大井寺下町とする。いまの品川翔英の沿革は、昭和7年（1932年）10月4日、大井倉田町とする。",
+            "ref": "shinagawa-shouei-enkaku",
+            "locator": "「沿革」昭和7年の項"
+          }
+        ],
+        "relatedEvents": [
+          "ev-1932-keinan-kasei"
+        ],
         "relatedPeople": [],
         "sources": [
           {
@@ -7849,7 +7894,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
             "locator": "七 昭和編「香蘭女学校の転入」765頁、「京南家政女学校」765頁、「町田報徳学舎と青蘭学院」765頁"
           }
         ],
-        "verifiedAt": "2026-11-24"
+        "verifiedAt": "2026-12-16"
       },
       {
         "id": "ev-1868-enomoto-escape",
@@ -8187,6 +8232,9 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "areas": ["osaki"],
         "categories": ["industry"],
         "certainty": "fact",
+        "relatedEvents": [
+          "ev-1919-oki-denki-osaki"
+        ],
         "relatedPeople": [],
         "sources": [
           {
@@ -8664,6 +8712,9 @@ window.SHINAGAWA_DB.rekishiEvents = {
           "lost"
         ],
         "certainty": "fact",
+        "relatedEvents": [
+          "ev-1952-trolleybus-gotanda-shinsei"
+        ],
         "relatedPeople": [],
         "sources": [
           {
@@ -8964,7 +9015,10 @@ window.SHINAGAWA_DB.rekishiEvents = {
           "building"
         ],
         "certainty": "fact",
-        "relatedEvents": ["ev-1932-togoshi-koen-kifu"],
+        "relatedEvents": [
+          "ev-1932-togoshi-koen-kifu",
+          "ev-1968-minamishinagawa-mansion"
+        ],
         "relatedPeople": [],
         "sources": [
           {
@@ -9869,7 +9923,8 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "certainty": "fact",
         "relatedEvents": [
           "ev-1930-hoshi-seiyaku-sogi",
-          "ev-1970-toc-building"
+          "ev-1970-toc-building",
+          "ev-1924-hoshi-seiyaku-reibo"
         ],
         "relatedPeople": [
           "pe-hoshi-hajime"
@@ -11513,7 +11568,10 @@ window.SHINAGAWA_DB.rekishiEvents = {
             "locator": "八 現代編「京浜運河その他の補償問題」984頁"
           }
         ],
-        "relatedEvents": ["ev-1938-keihin-unga-hosho-doi"],
+        "relatedEvents": [
+          "ev-1938-keihin-unga-hosho-doi",
+          "ev-1942-shinagawa-furyo-shuyojo"
+        ],
         "relatedPeople": [],
         "sources": [
           {
@@ -11866,7 +11924,8 @@ window.SHINAGAWA_DB.rekishiEvents = {
         ],
         "certainty": "fact",
         "relatedEvents": [
-          "ev-1927-nakajima-oi-hikojo"
+          "ev-1927-nakajima-oi-hikojo",
+          "ev-1943-katsushima-ginko"
         ],
         "relatedPeople": [],
         "sources": [
@@ -12263,7 +12322,9 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "areas": ["ward"],
         "categories": ["life"],
         "certainty": "fact",
-        "relatedEvents": [],
+        "relatedEvents": [
+          "ev-1931-daiichi-ginko-osaki"
+        ],
         "relatedPeople": [],
         "sources": [
           {
@@ -14311,7 +14372,8 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "certainty": "fact",
         "relatedEvents": [
           "ev-1892-goto-keori-oimura",
-          "ev-1929-goto-keori-hatan"
+          "ev-1929-goto-keori-hatan",
+          "ev-1964-mitsubishi-enpitsu-honsha"
         ],
         "relatedPeople": [],
         "sources": [
@@ -14335,7 +14397,8 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "certainty": "fact",
         "relatedEvents": [
           "ev-1916-masaki-ichikawa-oimachi-iten",
-          "ev-1927-masaki-pencil-sogi"
+          "ev-1927-masaki-pencil-sogi",
+          "ev-1964-mitsubishi-enpitsu-honsha"
         ],
         "relatedPeople": [],
         "sources": [
@@ -18459,7 +18522,8 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "certainty": "fact",
         "relatedEvents": [
           "ev-1983-yashio-chiiki-netsu",
-          "ev-1984-yashio-koen"
+          "ev-1984-yashio-koen",
+          "ev-1983-omori-yashio-bus"
         ],
         "relatedPeople": [],
         "sources": [
@@ -19160,7 +19224,8 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "relatedEvents": [
           "ev-2002-osaki-toshi-saisei",
           "ev-1987-osaki-new-city",
-          "ev-1999-gate-city-osaki"
+          "ev-1999-gate-city-osaki",
+          "ev-1994-sumitomo-jukikai-osaki"
         ],
         "relatedPeople": [],
         "sources": [
@@ -20115,7 +20180,10 @@ window.SHINAGAWA_DB.rekishiEvents = {
             "locator": "第3章 表3-2「調節池の整備状況」10頁"
           }
         ],
-        "relatedEvents": ["ev-1989-oame-shinsui"],
+        "relatedEvents": [
+          "ev-1989-oame-shinsui",
+          "ev-1989-ebara-shijo-heishi"
+        ],
         "relatedPeople": [],
         "sources": [
           {
@@ -20486,7 +20554,8 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "relatedEvents": [
           "ev-1967-shinagawa-futo-container",
           "ev-1979-oi-futo-kizoku-chotei-an",
-          "ev-1975-oi-container-futo-zen"
+          "ev-1975-oi-container-futo-zen",
+          "ev-1973-tokyo-kamotsu-terminal"
         ],
         "relatedPeople": [],
         "sources": [
@@ -20551,7 +20620,8 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "certainty": "fact",
         "relatedEvents": [
           "ev-1971-oi-container-futo",
-          "ev-1996-oi-container-futo-saiseibi"
+          "ev-1996-oi-container-futo-saiseibi",
+          "ev-1973-tokyo-kamotsu-terminal"
         ],
         "relatedPeople": [],
         "sources": [
@@ -21167,7 +21237,8 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "certainty": "fact",
         "relatedEvents": [
           "ev-1945-showa-ika-senka",
-          "ev-1964-showa-daigaku"
+          "ev-1964-showa-daigaku",
+          "ev-1952-trolleybus-gotanda-shinsei"
         ],
         "relatedPeople": ["pe-kamijo-hidesuke"],
         "sources": [
@@ -22434,7 +22505,8 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "relatedEvents": [
           "ev-1913-meidensha-osaki",
           "ev-2007-art-village-osaki",
-          "ev-2009-osaki-west-city-towers"
+          "ev-2009-osaki-west-city-towers",
+          "ev-1994-sumitomo-jukikai-osaki"
         ],
         "relatedPeople": [],
         "sources": [
@@ -22704,7 +22776,9 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "certainty": "fact",
         "relatedEvents": [
           "ev-1979-hara-bijutsukan",
-          "ev-2021-hara-bijutsukan-heikan"
+          "ev-2021-hara-bijutsukan-heikan",
+          "ev-1918-takasago-tekkosho",
+          "ev-1945-jimusho-iten"
         ],
         "relatedPeople": [],
         "sources": [
@@ -22784,7 +22858,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "id": "ev-1944-isuzu-minamioi",
         "name": "ヂーゼル自動車工業（いまのいすゞ自動車）が、本社を東品川から南大井へ移す",
         "summary": "昭和19年3月、ヂーゼル自動車工業が、本社をいまの東品川から南大井へ移した。のちのいすゞ自動車にあたる。",
-        "description": "会社は昭和12年に東京自動車工業として創立され、昭和16年に名を改めていた。本社は令和4年5月に横浜へ移った。",
+        "description": "会社は昭和12年に東京自動車工業として創立され、9月27日に本社を東品川5丁目へ移した。昭和16年に名を改めていた。東品川に残った旧本社の建物は、昭和19年9月に強制疎開で取り壊された。本社は令和4年5月に横浜へ移った。",
         "year": 1944,
         "yearEnd": null,
         "yearText": "昭和19年（1944年）3月",
@@ -22795,15 +22869,21 @@ window.SHINAGAWA_DB.rekishiEvents = {
         ],
         "categories": ["industry"],
         "certainty": "fact",
-        "relatedEvents": [],
+        "relatedEvents": [
+          "ev-1944-kyosei-tatemono-sokai"
+        ],
         "relatedPeople": [],
         "sources": [
           {
             "ref": "isuzu-enkaku",
             "locator": "「歴史・沿革」1941年・1944年・2022年"
+          },
+          {
+            "ref": "shibusawa-shashi",
+            "locator": "『いすゞ自動車史』の年表 昭和12年9月27日・昭和19年9月の項"
           }
         ],
-        "verifiedAt": "2026-12-15"
+        "verifiedAt": "2026-12-16"
       },
       {
         "id": "ev-1951-toyo-genzosho-gotanda",
@@ -22911,7 +22991,8 @@ window.SHINAGAWA_DB.rekishiEvents = {
           "ev-1954-tetsudo-tairitsu-kosa",
           "ev-1976-shinbamba-eki",
           "ev-1990-keikyu-shinbamba-omorikaigan",
-          "ev-1927-keihin-kokudo"
+          "ev-1927-keihin-kokudo",
+          "ev-1944-keihin-eki-haishi"
         ],
         "relatedPeople": [],
         "sources": [
@@ -22946,7 +23027,8 @@ window.SHINAGAWA_DB.rekishiEvents = {
           "ev-1970-keikyu-suzugamori-koka",
           "ev-1990-keikyu-shinbamba-omorikaigan",
           "ev-1954-tetsudo-tairitsu-kosa",
-          "ev-1956-keikyu-senyo-kido"
+          "ev-1956-keikyu-senyo-kido",
+          "ev-1944-keihin-eki-haishi"
         ],
         "relatedPeople": [],
         "sources": [
@@ -23013,7 +23095,8 @@ window.SHINAGAWA_DB.rekishiEvents = {
         ],
         "relatedEvents": [
           "ev-1923-meguro-kamata-line",
-          "ev-2006-meguro-sen-rittai"
+          "ev-2006-meguro-sen-rittai",
+          "ev-1997-meguro-chika-home"
         ],
         "relatedPeople": [],
         "sources": [
@@ -23055,7 +23138,8 @@ window.SHINAGAWA_DB.rekishiEvents = {
           "ev-1954-tetsudo-tairitsu-kosa",
           "ev-2019-musashikoyama-palm-ekimae",
           "ev-2009-meguro-sen-ryokudo",
-          "ev-1928-nishikoyama-eki"
+          "ev-1928-nishikoyama-eki",
+          "ev-1997-meguro-chika-home"
         ],
         "relatedPeople": [],
         "sources": [
@@ -24391,7 +24475,9 @@ window.SHINAGAWA_DB.rekishiEvents = {
           "road"
         ],
         "certainty": "fact",
-        "relatedEvents": [],
+        "relatedEvents": [
+          "ev-1967-shutoko-2go"
+        ],
         "relatedPeople": [],
         "sources": [
           {
@@ -24449,7 +24535,9 @@ window.SHINAGAWA_DB.rekishiEvents = {
           "road"
         ],
         "certainty": "fact",
-        "relatedEvents": [],
+        "relatedEvents": [
+          "ev-1976-shutoko-tokyoko-tunnel"
+        ],
         "relatedPeople": [],
         "sources": [
           {
@@ -24993,7 +25081,10 @@ window.SHINAGAWA_DB.rekishiEvents = {
             "locator": "節「『立会尋常高等小学校』の開校」"
           }
         ],
-        "relatedEvents": ["ev-1926-tachiai-shogakko"],
+        "relatedEvents": [
+          "ev-1926-tachiai-shogakko",
+          "ev-1965-osaki-hifuku-kojo-haishi"
+        ],
         "relatedPeople": [],
         "sources": [
           {
@@ -25053,7 +25144,9 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "areas": ["ebara"],
         "categories": ["life"],
         "certainty": "fact",
-        "relatedEvents": [],
+        "relatedEvents": [
+          "ev-1969-ryokinkyoku-gotanda"
+        ],
         "relatedPeople": [],
         "sources": [
           {
@@ -25229,7 +25322,11 @@ window.SHINAGAWA_DB.rekishiEvents = {
           "industry"
         ],
         "certainty": "fact",
-        "relatedEvents": ["ev-1928-ikegami-gotanda"],
+        "relatedEvents": [
+          "ev-1928-ikegami-gotanda",
+          "ev-1952-shoken-gotanda",
+          "ev-1980-gotanda-tokyu"
+        ],
         "relatedPeople": [],
         "sources": [
           {
@@ -25522,7 +25619,10 @@ window.SHINAGAWA_DB.rekishiEvents = {
           "lost"
         ],
         "certainty": "fact",
-        "relatedEvents": ["ev-1945-0524-kushu"],
+        "relatedEvents": [
+          "ev-1945-0524-kushu",
+          "ev-1945-kojo-kushu-shoshitsu"
+        ],
         "relatedPeople": [],
         "sources": [
           {
@@ -25681,7 +25781,10 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "areas": ["oi"],
         "categories": ["industry"],
         "certainty": "fact",
-        "relatedEvents": ["ev-1928-mitsubishi-oi"],
+        "relatedEvents": [
+          "ev-1928-mitsubishi-oi",
+          "ev-1973-mitsubishi-oi-sagamihara"
+        ],
         "relatedPeople": [],
         "sources": [
           {
@@ -25880,6 +25983,1216 @@ window.SHINAGAWA_DB.rekishiEvents = {
           {
             "ref": "shibusawa-shashi",
             "locator": "『東急100年史』の年表 平成元年3月19日・平成3年5月29日の項、『東京鉄骨橋梁百年史』の年表 昭和54年12月・昭和63年の項"
+          }
+        ],
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "id": "ev-1899-choshumaru-shinsui",
+        "name": "国産の鋼の捕鯨船「第一長周丸」が、品川沖で進水する",
+        "summary": "明治32年10月5日、捕鯨船の第一長周丸が、東京の品川沖で進水した。",
+        "description": "日本水産の社史は、国産の鋼製の捕鯨船のはじめとする。どこの造船所でつくられたかは、年表には書かれていない。",
+        "year": 1899,
+        "yearEnd": null,
+        "yearText": "明治32年（1899年）10月5日",
+        "era": "meiji",
+        "areas": ["shinagawa"],
+        "categories": ["industry"],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "shibusawa-shashi",
+            "locator": "『日本水産百年史』の年表 明治32年10月5日の項"
+          }
+        ],
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "id": "ev-1916-kitashinagawa-taika",
+        "name": "大みそかの北品川で大火が起き、264戸が全焼する",
+        "summary": "大正5年12月31日、北品川で大火があり、264戸が全焼した。",
+        "description": "読売新聞は、年末で休刊にしていたが、この火事のために2ページの臨時の号外を出した。",
+        "year": 1916,
+        "yearEnd": null,
+        "yearText": "大正5年（1916年）12月31日",
+        "era": "taisho",
+        "areas": ["shinagawa"],
+        "categories": ["life"],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "shibusawa-shashi",
+            "locator": "『読売新聞百年史 資料・年表』の年表 大正5年12月31日の項"
+          }
+        ],
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "id": "ev-1918-tamagawa-suido",
+        "name": "玉川水道が、多摩川の水を荏原郡の町村に送り始める",
+        "summary": "大正7年、民間の会社の玉川水道が設立され、水を送り始めた。多摩川の水を取って、品川町など荏原郡の14町村に届けた。",
+        "description": "最初の工事は大正7年9月に始まり、11月に終わった。都の水道局の歴史の本は、会社が水道を敷く条件がゆるめられたあと、最初にできた民営の水道とする。",
+        "year": 1918,
+        "yearEnd": null,
+        "yearText": "大正7年（1918年）",
+        "era": "taisho",
+        "areas": [
+          "shinagawa",
+          "ebara",
+          "oi",
+          "osaki"
+        ],
+        "categories": ["water"],
+        "certainty": "fact",
+        "variants": [
+          {
+            "claim": "区史は、玉川水道が大正7年に入新井・大森・羽田・蒲田の4町の水道組合をもとに創立され、品川・大井・大崎の方面に水を送り始めたのは翌年からとする。",
+            "ref": "sgw-kushi-tsushi-ge",
+            "locator": "七 昭和編「上水道―玉川水道の市営化―」602〜605頁"
+          }
+        ],
+        "relatedEvents": [
+          "ev-1933-tamagawa-suido-enbun",
+          "ev-1935-tamagawa-suido-baishu"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "smtrc-jiyugaoka-3",
+            "locator": "節「『玉川水道』の施設」"
+          },
+          {
+            "ref": "suido-125nenshi",
+            "locator": "第一章「東京水道100年の概観」14頁、統計資料等「浄水施設の沿革」114頁"
+          }
+        ],
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "id": "ev-1918-furukawa-oi-shikenjo",
+        "name": "古河鉱業の分析所が平塚村へ移り、大井試験所になる",
+        "summary": "大正7年11月、古河鉱業の分析所が、平塚村のいまの二葉にあたる場所へ移り、大井試験所が置かれた。",
+        "description": "昭和28年には、この地にあった古河電工の中央研究所のなかに、日本ゼオンが技術研究所を開いている。平成元年10月に三菱地所が借りた二葉の「NFパークビル」は、古河電工の研究所の跡に建つ。",
+        "year": 1918,
+        "yearEnd": null,
+        "yearText": "大正7年（1918年）11月",
+        "era": "taisho",
+        "areas": ["ebara"],
+        "categories": ["industry"],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "shibusawa-shashi",
+            "locator": "『創業100年史』（古河電気工業）の年表 大正7年11月の項、『日本ゼオン二十年史』の年表 昭和28年9月の項、『丸の内百年のあゆみ 三菱地所社史 資料・年表・索引』の年表 平成元年10月1日の項"
+          }
+        ],
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "id": "ev-1918-takasago-tekkosho",
+        "name": "大崎の工場が改組され、高砂鉄工所が創立される",
+        "summary": "大正7年6月、実業家の原邦造が、大正2年にできた斉藤大崎工場を改組し、株式会社高砂鉄工所を創立した。",
+        "description": "原は、のちに北品川の御殿山に邸宅を建てる。工場のくわしい場所は、年表には書かれていない。",
+        "year": 1918,
+        "yearEnd": null,
+        "yearText": "大正7年（1918年）6月",
+        "era": "taisho",
+        "areas": ["osaki"],
+        "categories": ["industry"],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1938-hara-tei"],
+        "relatedPeople": ["pe-hara-kunizo"],
+        "sources": [
+          {
+            "ref": "shibusawa-shashi",
+            "locator": "『高砂熱学工業70年の歩み』の年表 大正7年6月の項"
+          },
+          {
+            "ref": "hara-museum-about",
+            "locator": "「美術館について」「建築について」"
+          }
+        ],
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "id": "ev-1919-oki-denki-osaki",
+        "name": "沖電気が、大崎に工場を開く",
+        "summary": "大正8年、電話機などをつくる沖電気が、大崎工場を開き、そのなかに無線機器の工場を設けた。",
+        "description": "大正13年には、関東鉄工組合の大崎第三支部が、沖電気の分工場に置かれている。",
+        "year": 1919,
+        "yearEnd": null,
+        "yearText": "大正8年（1919年）",
+        "era": "taisho",
+        "areas": ["osaki"],
+        "categories": ["industry"],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1923-kanto-tekko-osaki-shibu"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "shibusawa-shashi",
+            "locator": "『沖電気100年のあゆみ』の年表 大正8年の項、『進取の精神 沖電気120年のあゆみ』の年表 大正8年の項"
+          },
+          {
+            "ref": "sgw-kushi-tsushi-ge",
+            "locator": "六 大正編 5 大正期の民衆運動と地方政界「関東鉄工組合大崎支部連合」412〜416頁"
+          }
+        ],
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "id": "ev-1921-shibuya-yushi-kogyosho",
+        "name": "大崎町居木橋に、織物の仕上げに使う油の工場ができる",
+        "summary": "大正10年、大崎町居木橋38番地に渋谷油脂工業所ができ、染め物や織物の仕上げに使う油をつくり始めた。",
+        "description": "昭和9年に、製品を売っていた三木産業が出資して株式会社になり、大昭化学工業と名のった。本店は東大崎5丁目38番地に置かれた。",
+        "year": 1921,
+        "yearEnd": null,
+        "yearText": "大正10年（1921年）",
+        "era": "taisho",
+        "areas": ["osaki"],
+        "categories": ["industry"],
+        "certainty": "fact",
+        "variants": [
+          {
+            "claim": "同じ年表の大正10年の項は、株式会社になった時期を昭和9年9月とする。昭和9年5月9日の項は、その日に大昭化学工業が設立されたと書いている。",
+            "ref": "shibusawa-shashi",
+            "locator": "『出藍録 三木産業小誌』の年表 大正10年の項"
+          }
+        ],
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "shibusawa-shashi",
+            "locator": "『出藍録 三木産業小誌』の年表 大正10年・昭和9年5月9日の項"
+          }
+        ],
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "id": "ev-1923-teikoku-zoki-oi",
+        "name": "震災で製造が止まった帝国臓器が、大井に応急の工場を建てる",
+        "summary": "大正12年12月、製薬会社の帝国臓器が、関東大震災への応急の対策として大井工場を建て、薬づくりを再開した。",
+        "description": "翌年の1月に、大井工場でつくった最初の4品目を出荷した。工場は昭和3年4月に閉じた。",
+        "year": 1923,
+        "yearEnd": 1928,
+        "yearText": "大正12年（1923年）12月〜昭和3年（1928年）4月",
+        "era": "taisho",
+        "areas": ["oi"],
+        "categories": ["industry"],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1923-shinsai"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "shibusawa-shashi",
+            "locator": "『帝国臓器製薬80年史』の年表 大正12年12月・大正13年1月・昭和3年4月の項"
+          }
+        ],
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "id": "ev-1924-hoshi-seiyaku-reibo",
+        "name": "星製薬の大崎工場に、井戸水を使った冷房が入る",
+        "summary": "大正13年4月、星製薬の大崎工場に、井戸水で冷やす空調の設備が完成した。",
+        "description": "同じ年の9月には、売薬をつくる工場の増築も終わっている。",
+        "year": 1924,
+        "yearEnd": null,
+        "yearText": "大正13年（1924年）4月",
+        "era": "taisho",
+        "areas": ["osaki"],
+        "categories": [
+          "industry",
+          "building"
+        ],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1911-hoshi-seiyaku-osaki-kojo"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "shibusawa-shashi",
+            "locator": "『大気社80年史 環境づくりの記録』の年表 大正13年4月の項、『清水建設兼喜会五十年』の年表 大正13年9月の項"
+          }
+        ],
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "id": "ev-1929-meguro-toyoko-shokudo",
+        "name": "目黒駅に「第2東横食堂」が開店する",
+        "summary": "昭和4年9月21日、東京横浜電鉄が、上大崎にある目黒駅に「第2東横食堂」を開いた。",
+        "description": "昭和28年には目黒駅の改築が行われ、5月22日に始まった工事が12月12日に終わった。",
+        "year": 1929,
+        "yearEnd": null,
+        "yearText": "昭和4年（1929年）9月21日",
+        "era": "showa-pre",
+        "areas": ["osaki"],
+        "categories": ["life"],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1923-meguro-kamata-line",
+          "ev-1997-meguro-chika-home"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "shibusawa-shashi",
+            "locator": "『東京急行電鉄50年史』の年表 昭和4年9月21日・昭和28年5月22日・12月12日の項、『東京横浜電鉄沿革史』の年表 昭和4年9月21日の項"
+          }
+        ],
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "id": "ev-1931-daiichi-ginko-osaki",
+        "name": "第一銀行が古河銀行を引き継ぎ、大崎支店を開く",
+        "summary": "昭和6年8月24日、第一銀行が古河銀行の営業の大部分を引き継ぎ、大崎など5か所に支店を開いた。",
+        "description": "古河銀行は、昭和2年の金融恐慌のときにも大崎町に支店を置いていた。昭和31年3月19日、第一銀行の大崎支店は場所を移し、五反田支店と名を改めた。",
+        "year": 1931,
+        "yearEnd": null,
+        "yearText": "昭和6年（1931年）8月24日",
+        "era": "showa-pre",
+        "areas": ["osaki"],
+        "categories": ["life"],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1927-kinyu-kyoko-toritsuke",
+          "ev-1938-gotanda-ginko-shiten"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "shibusawa-shashi",
+            "locator": "『第一銀行史 下巻』の年表 昭和6年8月24日の項、『第一銀行史追録 稿本』の年表 昭和31年3月19日の項"
+          },
+          {
+            "ref": "sgw-kushi-tsushi-ge",
+            "locator": "七 昭和編 4 昭和恐慌下の世相「失業者の増大」633〜635頁"
+          }
+        ],
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "id": "ev-1932-keinan-kasei",
+        "name": "大井倉田町に京南家政女学校ができる（いまの品川翔英）",
+        "summary": "昭和7年10月4日、大井倉田町に京南家政女学校ができた。いまの品川翔英中学校・高等学校のはじまり。",
+        "description": "昭和13年に大井高等家政女学校と改めた。戦後は昭和22年に大井中学校、翌年に大井女子高等学校を設けて大井森前町へ移り、昭和32年に小野学園女子中学校・高等学校などの名にした。令和2年4月に、いまの校名になった。",
+        "year": 1932,
+        "yearEnd": null,
+        "yearText": "昭和7年（1932年）10月4日",
+        "era": "showa-pre",
+        "areas": ["oi"],
+        "categories": ["culture"],
+        "certainty": "fact",
+        "variants": [
+          {
+            "claim": "区史は、京南家政女学校の創設を昭和8年、場所を大井寺下町とする。学校の沿革は昭和7年10月4日、大井倉田町とするので、この項目は学校の沿革に合わせた。",
+            "ref": "sgw-kushi-tsushi-ge",
+            "locator": "七 昭和編「京南家政女学校」765頁"
+          }
+        ],
+        "relatedEvents": ["ev-1941-korankan-moves-hatanodai"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "shinagawa-shouei-enkaku",
+            "locator": "「沿革」昭和7年・昭和13年・昭和22年・昭和23年・昭和32年・令和2年の項"
+          }
+        ],
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "id": "ev-1935-tamagawa-suido-baishu",
+        "name": "東京市が玉川水道を買い取り、市の水道にする",
+        "summary": "昭和10年3月、東京市が民営の玉川水道を買い取った。23日に引き継ぎが終わり、市の水道になった。",
+        "description": "昭和8年に塩分を含む水が送られて怒りが広がり、市営にするよう求める運動が起きていた。同じ3月に、荏原区中延町に市の水道の荏原派出所が置かれた。昭和13年4月には平塚に移って、荏原営業所になっている。",
+        "year": 1935,
+        "yearEnd": null,
+        "yearText": "昭和10年（1935年）3月23日",
+        "era": "showa-pre",
+        "areas": [
+          "shinagawa",
+          "ebara",
+          "oi",
+          "osaki"
+        ],
+        "categories": [
+          "water",
+          "admin"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1933-tamagawa-suido-enbun",
+          "ev-1918-tamagawa-suido"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "suido-125nenshi",
+            "locator": "統計資料等「事業及び経営計画の沿革」112〜113頁、「営業所の変遷」104〜105頁"
+          },
+          {
+            "ref": "shibusawa-shashi",
+            "locator": "『東京の電話 その五十万加入まで 中』の年表 昭和10年3月23日の項"
+          },
+          {
+            "ref": "smtrc-jiyugaoka-3",
+            "locator": "節「『玉川水道』の施設」"
+          },
+          {
+            "ref": "sgw-kushi-tsushi-ge",
+            "locator": "七 昭和編「上水道―玉川水道の市営化―」602〜605頁"
+          }
+        ],
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "id": "ev-1936-ebara-bunjo",
+        "name": "東京市中央卸売市場の荏原分場が開く",
+        "summary": "昭和11年6月、東京市の中央卸売市場の荏原分場が業務を始めた。淀橋・豊島・足立とともに、市が計画した第2次の分場のひとつだった。",
+        "description": "昭和7年7月に市議会が建設を決め、昭和10年3月に国の認可を受け、昭和11年5月に完成した。昭和12年に世田谷、昭和15年に調布の配給所も置かれた。年表には場所が書かれていないが、平成元年に閉じたときの荏原市場は、いまの西五反田三丁目にあった。",
+        "year": 1936,
+        "yearEnd": null,
+        "yearText": "昭和11年（1936年）6月",
+        "era": "showa-pre",
+        "areas": ["osaki"],
+        "categories": [
+          "life",
+          "admin"
+        ],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1989-ebara-shijo-heishi"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "tokyo-shijo-nenpyo",
+            "locator": "昭和7年7月・10年3月・11年5月・6月・12年1月・15年12月の項"
+          },
+          {
+            "ref": "tokyo-megurogawa-seibi-2024",
+            "locator": "第2章第1節「調節池の整備状況」12頁"
+          }
+        ],
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "id": "ev-1936-gotanda-eki-biru",
+        "name": "五反田駅に、4階建ての駅の建物ができる",
+        "summary": "昭和11年11月、池上線の五反田駅に、地上4階・地下1階の建物が完成した。",
+        "description": "東急の社史は「五反田駅付属建物」と書く。池上線は昭和3年に五反田まで通じ、昭和2年には、五反田駅で乗り換えるための跨線橋を東京鉄骨橋梁が受注していた。橋梁の会社は、これを自社の本格的な橋の第1号とする。",
+        "year": 1936,
+        "yearEnd": null,
+        "yearText": "昭和11年（1936年）11月",
+        "era": "showa-pre",
+        "areas": ["osaki"],
+        "categories": [
+          "building",
+          "transport"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1928-ikegami-gotanda",
+          "ev-1980-gotanda-tokyu"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "shibusawa-shashi",
+            "locator": "『東京急行電鉄50年史』の年表 昭和3年6月17日・昭和11年11月の項、『東京鉄骨橋梁百年史』の年表 昭和2年の項"
+          }
+        ],
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "id": "ev-1937-takamine-kenkyujo",
+        "name": "三共の品川工場の研究部門が、高峰記念研究所になる",
+        "summary": "昭和12年12月、三共は、品川工場のなかの研究部門を高峰記念研究所と名づけた。タカヂアスターゼを見つけた高峰譲吉の業績を記念した名だった。",
+        "description": "終戦の直前には「皇国第45232工場研究部」と呼ばれた。昭和21年1月に、高峰研究所と名を改めた。",
+        "year": 1937,
+        "yearEnd": null,
+        "yearText": "昭和12年（1937年）12月",
+        "era": "showa-pre",
+        "areas": ["shinagawa"],
+        "categories": ["industry"],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1908-sankyo-shinagawa",
+          "ev-1934-sankyo-rc"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "shibusawa-shashi",
+            "locator": "『三共六十年史』の年表 昭和12年・昭和21年1月の項、『三共九十年史』の年表 昭和12年12月・昭和20年8月1日・昭和21年1月の項"
+          },
+          {
+            "ref": "sgw-kushi-tsushi-ge",
+            "locator": "五 近代編（二）明治後期の品川「三共合資会社品川工場の創設」255〜257頁"
+          }
+        ],
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "id": "ev-1938-meidensha-haidenban",
+        "name": "明電舎が、西品川に配電盤の工場を開く",
+        "summary": "昭和13年4月、明電舎が西品川に、電気を分けて送る配電盤の工場を開いた。敷地は6,880坪で、232人が働いた。",
+        "description": "翌年の10月30日には、戸越に明電舎の青年学校ができた。昭和18年8月1日には、大崎に診療所を開いている。",
+        "year": 1938,
+        "yearEnd": null,
+        "yearText": "昭和13年（1938年）4月",
+        "era": "showa-pre",
+        "areas": ["shinagawa"],
+        "categories": ["industry"],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1913-meidensha-osaki"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "shibusawa-shashi",
+            "locator": "『明電舎100年史 沿革・資料編』の年表 昭和13年4月・昭和14年10月30日・昭和18年8月1日の項"
+          }
+        ],
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "id": "ev-1938-gotanda-ginko-shiten",
+        "name": "五反田や南品川に、銀行の支店が相次いで開く",
+        "summary": "昭和13年6月16日に野村銀行が南品川5丁目に品川支店を、11月1日に安田銀行が五反田支店を開いた。五反田には、翌年の7月18日に三井銀行、昭和18年5月5日に住友銀行も支店を開いた。",
+        "description": "三井銀行は昭和18年3月に第一銀行と合併して帝国銀行になった。引き継がれた五反田支店は、昭和20年5月24日の空襲で被災している。",
+        "year": 1938,
+        "yearEnd": 1943,
+        "yearText": "昭和13年（1938年）6月16日〜昭和18年（1943年）5月5日",
+        "era": "showa-pre",
+        "areas": [
+          "osaki",
+          "shinagawa"
+        ],
+        "categories": ["life"],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1928-ikegami-gotanda",
+          "ev-1931-daiichi-ginko-osaki"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "shibusawa-shashi",
+            "locator": "『野村銀行二十年史』の年表 昭和13年6月16日の項、『安田銀行六十年誌』の年表 昭和13年11月1日の項、『三井銀行八十年史』の年表 昭和14年7月18日・昭和20年5月24日の項、『住友銀行史』の年表 昭和18年5月5日の項、『創業100年史』（古河電気工業）の年表 昭和18年3月27日の項"
+          }
+        ],
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "id": "ev-1942-shinagawa-furyo-shuyojo",
+        "name": "東品川に、連合国の捕虜を入れる品川俘虜収容所が置かれる",
+        "summary": "昭和17年9月12日、東品川3丁目にあった京浜運河の建設事務所の建物を使って、品川俘虜収容所が開かれた。9月25日に、東京俘虜収容所の本所となった。",
+        "description": "「俘虜」は捕虜のこと。戦争で捕らえた連合国の兵士が入れられた。昭和18年7月20日、本所は大森区の埋立地、いまの大田区平和島へ移った。移った先には、京浜運河の工事が止まって残った、完成していない埋立地が使われた。",
+        "year": 1942,
+        "yearEnd": 1943,
+        "yearText": "昭和17年（1942年）9月12日〜昭和18年（1943年）7月20日",
+        "era": "showa-pre",
+        "areas": ["shinagawa"],
+        "categories": ["war"],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1939-keihin-unga-kojichaku",
+          "ev-1943-shinagawa-furyo-byoin"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "pow-research-camps",
+            "locator": "「東京俘虜収容所」「本所」の項"
+          },
+          {
+            "ref": "smtrc-omori-6",
+            "locator": "節「『平和島』の由来となった『東京俘虜収容所』」"
+          }
+        ],
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "id": "ev-1943-nikon-shinryojo",
+        "name": "日本光学（いまのニコン）が、二葉町に診療所を開く",
+        "summary": "昭和18年5月15日、日本光学工業が、荏原区二葉町に日本光学診療所を開いた。社史は「大井病院」とも書く。",
+        "description": "会社は昭和9年3月14日に、大井工場の構内にも診療所を設けていた。昭和20年5月25日の空襲では、診療所や青年学校、資材の倉庫などが焼けた。",
+        "year": 1943,
+        "yearEnd": null,
+        "yearText": "昭和18年（1943年）5月15日",
+        "era": "showa-pre",
+        "areas": ["ebara"],
+        "categories": [
+          "life",
+          "industry"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1918-nikon-oi",
+          "ev-1945-kojo-kushu-shoshitsu"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "shibusawa-shashi",
+            "locator": "『光とミクロと共に ニコン75年史 資料集』の年表 昭和9年3月14日・昭和18年5月15日・昭和20年5月25日の項"
+          }
+        ],
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "id": "ev-1943-shinagawa-furyo-byoin",
+        "name": "東品川の収容所の跡が、捕虜の病院「品川俘虜病院」になる",
+        "summary": "昭和18年8月1日、東品川3丁目の捕虜収容所の跡に、品川俘虜病院が開かれた。東京の本所や分所から、病気の重い捕虜が移された。",
+        "description": "戦後の戦犯裁判では、病院長が、捕虜への人体実験の罪に問われた。",
+        "year": 1943,
+        "yearEnd": null,
+        "yearText": "昭和18年（1943年）8月1日",
+        "era": "showa-pre",
+        "areas": ["shinagawa"],
+        "categories": ["war"],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1942-shinagawa-furyo-shuyojo"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "pow-research-camps",
+            "locator": "「品川俘虜病院」の項"
+          }
+        ],
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "id": "ev-1943-katsushima-ginko",
+        "name": "できたばかりの勝島町に、帝国銀行が出張所を開く",
+        "summary": "昭和18年10月1日、帝国銀行が勝島町に出張所を開いた。海軍省が埋め立てた土地に、勝島の名がついた年だった。",
+        "description": "帝国銀行は、同じ年の3月に三井銀行と第一銀行が合併してできた銀行。出張所は、終戦のあとの昭和20年11月30日に廃止された。銀行は昭和23年にまた2つに分かれたため、出張所の開設も廃止も、第一銀行と三井銀行の両方の社史に同じ日付で載っている。",
+        "year": 1943,
+        "yearEnd": 1945,
+        "yearText": "昭和18年（1943年）10月1日〜昭和20年（1945年）11月30日",
+        "era": "showa-pre",
+        "areas": ["oi"],
+        "categories": ["life"],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1943-katsushima-meimei"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "shibusawa-shashi",
+            "locator": "『第一銀行史 下巻』の年表 昭和18年3月27日・10月1日・昭和20年11月30日・昭和23年2月4日の項、『三井銀行八十年史』の年表 昭和18年10月1日・昭和20年11月30日の項"
+          },
+          {
+            "ref": "sgw-kushi-zokushiryo-1",
+            "locator": "大井地区の地名「勝島・八潮地区」〔勝島〕100頁"
+          }
+        ],
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "id": "ev-1944-keihin-eki-haishi",
+        "name": "京浜線の北馬場駅や鈴ヶ森駅などが、戦争中に使われなくなる",
+        "summary": "昭和19年11月10日、いまの京急線にあたる東急の京浜線で、北馬場駅や鈴ヶ森駅などが廃止された。",
+        "description": "京浜電気鉄道は昭和17年5月に東急と合併し、東京急行電鉄の路線になっていた。昭和19年の5月1日には、鮫洲駅が川崎の側へ164メートル移っている。戦後、北馬場駅は昭和51年に南馬場駅とまとめられ、新馬場駅になった。いつから再び使われたかは、確かめられていない。",
+        "year": 1944,
+        "yearEnd": null,
+        "yearText": "昭和19年（1944年）11月10日",
+        "era": "showa-pre",
+        "areas": [
+          "shinagawa",
+          "oi"
+        ],
+        "categories": [
+          "transport",
+          "war"
+        ],
+        "certainty": "fact",
+        "variants": [
+          {
+            "claim": "『東急100年史』の年表は、同じ日に廃止された駅に浜川駅も挙げる。『東京急行電鉄50年史』の年表には、浜川駅は書かれていない。",
+            "ref": "shibusawa-shashi",
+            "locator": "『東急100年史』の年表 昭和19年11月10日の項"
+          },
+          {
+            "claim": "京浜急行の年代記は、浜川・鈴ヶ森・総持寺の3駅を「休止」と書き、北馬場駅を挙げていない。",
+            "ref": "keikyu-rekishikan",
+            "locator": "年代記「統合期」の写真「浜川・鈴ヶ森・総持寺駅休止のポスター」"
+          }
+        ],
+        "relatedEvents": [
+          "ev-1976-shinbamba-eki",
+          "ev-1970-keikyu-suzugamori-koka"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "shibusawa-shashi",
+            "locator": "『東京急行電鉄50年史』の年表 昭和19年5月1日・11月10日の項"
+          },
+          {
+            "ref": "keikyu-rekishikan",
+            "locator": "年代記「統合期」1942年の項、「発展期」1976年の項"
+          }
+        ],
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "id": "ev-1945-kojo-kushu-shoshitsu",
+        "name": "5月の空襲で、大崎や大井の工場と倉庫が相次いで焼ける",
+        "summary": "昭和20年5月24日の空襲で、大崎の電気化学工業と、大井の三菱鉛筆の工場が全焼した。東京ガスの荏原の供給所と大崎の派出所も全焼した。",
+        "description": "明電舎は23日の空襲で大崎の資材倉庫が全焼し、五反田の工場の一部を失った。25日には三共の品川工場の一部が、3月に続いて再び焼けた。同じ5月に、日本油脂の大崎工場と、日本精工の大崎工場の製品倉庫も焼けている。",
+        "year": 1945,
+        "yearEnd": null,
+        "yearText": "昭和20年（1945年）5月23日〜25日",
+        "era": "showa-pre",
+        "areas": [
+          "osaki",
+          "oi",
+          "ebara",
+          "shinagawa"
+        ],
+        "categories": [
+          "war",
+          "industry"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1945-0524-kushu",
+          "ev-1938-maruzen-ebara",
+          "ev-1943-nikon-shinryojo",
+          "ev-1964-mitsubishi-enpitsu-honsha"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "shibusawa-shashi",
+            "locator": "『電気化学工業株式会社三十五年史』の年表 昭和20年5月24日の項、『時代を書きすすむ三菱鉛筆100年』の年表 昭和20年5月24日の項、『東京ガス百年史』の年表 昭和20年5月24日の項、『明電舎100年史 沿革・資料編』の年表 昭和20年5月23日の項、『三共百年史』の年表 昭和20年3月・5月25日の項、『日本油脂50年史』の年表 昭和20年5月の項、『日本精工五十年史 ベアリング その発達と技術』の年表 昭和20年5月の項"
+          }
+        ],
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "id": "ev-1945-jimusho-iten",
+        "name": "都心の会社が、空襲や接収で事務所を品川に移す",
+        "summary": "昭和20年3月、空襲でビルの中まで焼けた町田糸店が、南品川の町田報徳学舎を仮の事務所にした。夏には、高砂熱学工業が本店の事務所を、北品川3丁目の原邦造の邸宅に疎開させた。",
+        "description": "大日本製糖は4月に事務所を五反田の池田山に移したが、5月の空襲で五反田の事務所を失った。終戦のあとの9月15日には、入っていた東京海上ビルを占領軍に接収された東海カーボンが、大井元芝町の工場の跡に仮の事務所を置いた。",
+        "year": 1945,
+        "yearEnd": null,
+        "yearText": "昭和20年（1945年）3月〜9月15日",
+        "era": "showa-pre",
+        "areas": [
+          "shinagawa",
+          "osaki",
+          "oi"
+        ],
+        "categories": [
+          "war",
+          "life"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1938-hara-tei",
+          "ev-1945-0524-kushu"
+        ],
+        "relatedPeople": ["pe-hara-kunizo"],
+        "sources": [
+          {
+            "ref": "shibusawa-shashi",
+            "locator": "『町田百年略史』の年表 昭和20年3月の項、『高砂熱学工業70年の歩み』の年表 昭和20年の項、『日糖六十五年史』の年表 昭和20年4月・5月の項、『東海カーボン六十五年史』の年表 昭和20年9月15日の項"
+          }
+        ],
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "id": "ev-1952-shoken-gotanda",
+        "name": "証券会社が、五反田と大井町に店を出し始める",
+        "summary": "昭和27年9月10日、日興証券が、五反田の白木屋のなかに投資の相談所を開いた。翌年の11月には山一証券も、五反田2丁目に営業所を開いた。",
+        "description": "大井町の近くの大井鎧町にも、昭和30年11月18日に山一証券、昭和34年10月22日に日興証券が営業所を開いた。日興証券の大井町の支店は、昭和39年12月26日に閉じている。山種証券も、同じ年の10月に五反田の営業所を閉じた。",
+        "year": 1952,
+        "yearEnd": 1959,
+        "yearText": "昭和27年（1952年）9月10日〜昭和34年（1959年）10月22日",
+        "era": "showa-post",
+        "areas": [
+          "osaki",
+          "oi"
+        ],
+        "categories": ["life"],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1928-shirokiya-gotanda"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "shibusawa-shashi",
+            "locator": "『五十年史 資料編』（日興証券）の年表 昭和27年9月10日・昭和34年10月22日・昭和39年12月26日の項、『山一証券史』の年表 昭和28年11月17日・昭和30年11月18日の項、『山種証券50史話』の年表 昭和39年10月31日の項"
+          }
+        ],
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "id": "ev-1952-trolleybus-gotanda-shinsei",
+        "name": "五反田駅と昭和医大前を結ぶトロリーバスが計画される",
+        "summary": "昭和27年12月8日、東急が、五反田駅から昭和医大前までを走るトロリーバスの特許を申請した。路線を開くための許可にあたる。",
+        "description": "目黒駅から中根町までの路線も、あわせて申請した。東京では、同じ年の5月に都営のトロリーバスが今井橋〜上野間で走り始めていた。東急の2冊の社史の年表に、この路線が開業した記録は見つからなかった。",
+        "year": 1952,
+        "yearEnd": null,
+        "yearText": "昭和27年（1952年）12月8日",
+        "era": "showa-post",
+        "areas": [
+          "osaki",
+          "ebara"
+        ],
+        "categories": ["transport"],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1956-trolleybus-shinagawa-ikebukuro",
+          "ev-1946-showa-ika-daigaku"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "shibusawa-shashi",
+            "locator": "『東京急行電鉄50年史』の年表 昭和27年5月20日・12月8日の項、『東急100年史』の年表 昭和27年12月8日の項"
+          }
+        ],
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "id": "ev-1954-oi-kojo-keikinzoku",
+        "name": "国鉄の大井工場で、軽い金属を使った電車ができる",
+        "summary": "昭和29年8月12日、国鉄の大井工場で、車体の内側のつくりに軽金属を使った新しい電車6両が完成した。",
+        "description": "日本軽金属の社史の年表に載る。電車の形式や、どの線を走ったかは書かれていない。",
+        "year": 1954,
+        "yearEnd": null,
+        "yearText": "昭和29年（1954年）8月12日",
+        "era": "showa-post",
+        "areas": ["oi"],
+        "categories": [
+          "industry",
+          "transport"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1915-oi-kojo",
+          "ev-1946-oi-kojo-postwar"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "shibusawa-shashi",
+            "locator": "『日本軽金属二十年史』の年表 昭和29年8月12日の項"
+          }
+        ],
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "id": "ev-1964-mitsubishi-enpitsu-honsha",
+        "name": "三菱鉛筆が、本社を大井に移す",
+        "summary": "昭和39年3月5日、三菱鉛筆が、工場のある大井に本社を移した。",
+        "description": "大井工場は昭和20年5月の空襲で全焼したが、翌年には鉛筆づくりを再開していた。昭和43年11月に黒い芯をつくる部門が群馬の工場へ移り始め、昭和44年8月19日、大井工場の焼成炉が火を止めて、50年の歴史を閉じた。",
+        "year": 1964,
+        "yearEnd": null,
+        "yearText": "昭和39年（1964年）3月5日",
+        "era": "showa-post",
+        "areas": ["oi"],
+        "categories": ["industry"],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1916-masaki-ichikawa-oimachi-iten",
+          "ev-1925-masaki-yamato-gappei",
+          "ev-1945-kojo-kushu-shoshitsu"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "shibusawa-shashi",
+            "locator": "『時代を書きすすむ三菱鉛筆100年』の年表 昭和20年5月24日・昭和21年3月・昭和39年3月5日・昭和43年11月11日・昭和44年8月19日の項"
+          }
+        ],
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "id": "ev-1965-osaki-hifuku-kojo-haishi",
+        "name": "国鉄の大崎の被服工場が廃止される",
+        "summary": "昭和40年5月31日かぎりで、国鉄の大崎の被服工場が廃止された。大宮の被服工場も、同じ日に廃止された。",
+        "description": "大正14年に南品川の三ツ木へ移ってきた、鉄道の被服工場にあたるとみられる。社史の年表には、所在地までは書かれていない。",
+        "year": 1965,
+        "yearEnd": null,
+        "yearText": "昭和40年（1965年）5月31日",
+        "era": "showa-post",
+        "areas": ["shinagawa"],
+        "categories": ["industry"],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1925-hifuku-kojo-mitsugi"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "shibusawa-shashi",
+            "locator": "『日本国有鉄道百年史 年表』の昭和40年5月29日の項"
+          },
+          {
+            "ref": "shibusawa-shashi",
+            "locator": "『日本国有鉄道百年史 年表』 大正14年4月15日の項"
+          }
+        ],
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "id": "ev-1967-shutoko-2go",
+        "name": "首都高速2号線が、戸越まで開通する",
+        "summary": "昭和42年9月30日、中央区の銀座から戸越までの首都高速2号線が開通した。全体の長さは8.5キロメートル。",
+        "description": "「2号目黒線」とも呼ばれる。高架の下には、昭和43年から、移転の難しい地権者のために、事務所や店の建物が設けられて貸し出された。",
+        "year": 1967,
+        "yearEnd": null,
+        "yearText": "昭和42年（1967年）9月30日",
+        "era": "showa-post",
+        "areas": ["ebara"],
+        "categories": [
+          "transport",
+          "road"
+        ],
+        "certainty": "fact",
+        "variants": [
+          {
+            "claim": "東急車輛製造の社史の年表は、昭和39年（1964年）8月1日に首都高速道路の1・2号線が開通したとする。2号線のどの区間かは書かれていない。戸越までの全線は昭和42年度に使われ始めたとする都の資料と合わせ、この項目は昭和42年とした。",
+            "ref": "shibusawa-shashi",
+            "locator": "『美しい時代の創造 東急車輛50年史』の年表 昭和39年8月1日の項"
+          }
+        ],
+        "relatedEvents": ["ev-1963-shutoko-haneda-sen"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "shibusawa-shashi",
+            "locator": "『大和運輸五十年史』の年表 昭和42年9月30日の項"
+          },
+          {
+            "ref": "tokyo-kansa-shutoko-2003",
+            "locator": "表1「首都高速道路事業の現況」、2号目黒線高架下の附帯事業の説明"
+          }
+        ],
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "id": "ev-1968-minamishinagawa-mansion",
+        "name": "三菱系の会社が、南品川を皮切りに分譲マンションを建て始める",
+        "summary": "昭和43年、三菱地所の子会社の菱和不動産が、南品川マンションを完成させた。この会社が分譲マンションの建設に進み出た、最初の例とされる。",
+        "description": "三菱地所も、昭和45年12月11日に御殿山パークハウスを、昭和46年2月12日にゼームス坂パークハウスを完成させ、分譲した。",
+        "year": 1968,
+        "yearEnd": 1971,
+        "yearText": "昭和43年（1968年）〜昭和46年（1971年）2月12日",
+        "era": "showa-post",
+        "areas": ["shinagawa"],
+        "categories": [
+          "building",
+          "life"
+        ],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1971-togoshi-koen-mansion-hantai"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "shibusawa-shashi",
+            "locator": "『三菱の百年』の年表 昭和43年の項、『丸の内百年のあゆみ 三菱地所社史 資料・年表・索引』の年表 昭和45年1月・4月の項"
+          }
+        ],
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "id": "ev-1969-ryokinkyoku-gotanda",
+        "name": "電話料金を計算する東京料金局が、五反田に移る",
+        "summary": "昭和44年11月6日、電電公社の東京料金局の五反田庁舎が完成し、電話料金の計算に使うコンピューターが動き始めた。引っ越しは12月24日に終わった。",
+        "description": "工事は昭和41年10月に始まった。昭和42年4月23日には、品川電話局も開いている。",
+        "year": 1969,
+        "yearEnd": null,
+        "yearText": "昭和44年（1969年）11月6日〜12月24日",
+        "era": "showa-post",
+        "areas": ["osaki"],
+        "categories": [
+          "life",
+          "building"
+        ],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1926-ebara-denwakyoku"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "shibusawa-shashi",
+            "locator": "『東京の電信電話 続・東京の電話 下』の年表 昭和41年10月6日・昭和42年4月23日・昭和44年11月6日の項"
+          }
+        ],
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "id": "ev-1973-mitsubishi-oi-sagamihara",
+        "name": "三菱重工の大井工場が、相模原への移転を終える",
+        "summary": "昭和48年4月1日、三菱重工業の東京製作所の大井工場が、神奈川県相模原市への移転を終えた。東京製作所は相模原製作所と名を改めた。",
+        "description": "昭和3年に三菱航空機の東京製作所の工場となり、戦車や、戦後はブルドーザーをつくってきた工場だった。",
+        "year": 1973,
+        "yearEnd": null,
+        "yearText": "昭和48年（1973年）4月1日",
+        "era": "showa-post",
+        "areas": ["oi"],
+        "categories": [
+          "industry",
+          "lost"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1928-mitsubishi-oi",
+          "ev-1950-mitsubishi-bulldozer"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "shibusawa-shashi",
+            "locator": "『海に陸にそして宇宙へ 続三菱重工業社史 1964-1989 資料編』の年表 昭和48年4月1日の項"
+          },
+          {
+            "ref": "sgw-kushi-tsushi-ge",
+            "locator": "七 昭和編「日本光学と三菱航空機株式会社東京製作所の設立」541〜544頁"
+          },
+          {
+            "ref": "shibusawa-shashi",
+            "locator": "『三菱日本重工業株式会社史』の年表 昭和25年2月・昭和26年3月・昭和31年12月21日・昭和35年6月の項"
+          }
+        ],
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "id": "ev-1973-tokyo-kamotsu-terminal",
+        "name": "大井ふ頭に、東京貨物ターミナル駅が開業する",
+        "summary": "昭和48年10月1日、国鉄の東京貨物ターミナル駅が開業した。いまの八潮3丁目にある、鉄道の貨物の駅。",
+        "description": "国鉄は昭和44年7月18日に「大井貨物ターミナル」の建設を決めていた。昭和46年には、近くのコンテナふ頭が一足先に使われ始めている。",
+        "year": 1973,
+        "yearEnd": null,
+        "yearText": "昭和48年（1973年）10月1日",
+        "era": "showa-post",
+        "areas": ["yashio"],
+        "categories": ["transport"],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1971-oi-container-futo",
+          "ev-1975-oi-container-futo-zen"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "shibusawa-shashi",
+            "locator": "『ヤマト運輸70年史』の年表 昭和48年10月1日の項、『陸と海と空と 日本通運創業115年・創立50年の歩み』の年表 昭和48年10月の項、『大和運輸五十年史』の年表 昭和44年7月18日の項"
+          },
+          {
+            "ref": "jrf-railgate-2019",
+            "locator": "「東京レールゲートWEST概要」"
+          },
+          {
+            "ref": "tokyo-kowan-enkaku",
+            "locator": "2 東京港沿革抜粋年表 9頁"
+          }
+        ],
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "id": "ev-1976-shutoko-tokyoko-tunnel",
+        "name": "首都高速湾岸線の、東京港トンネルが開通する",
+        "summary": "昭和51年8月12日、海の底をくぐる首都高速湾岸線の東京港トンネルが開通した。",
+        "description": "函の形の大きな部品を海の底に沈めてつなぐ「沈埋」の方法でつくられた。大林組の社史は、この工事が昭和45年12月に始まったとし、国内で最初の超大型のものとする。昭和53年1月20日には、大井ふ頭から新木場、千葉県の浦安までの湾岸道路が通じた。のちに、八潮2丁目と江東区青海1丁目を結ぶ国道357号の東京港トンネルが、これに並べて造られた。",
+        "year": 1976,
+        "yearEnd": null,
+        "yearText": "昭和51年（1976年）8月12日",
+        "era": "showa-post",
+        "areas": ["yashio"],
+        "categories": [
+          "transport",
+          "road"
+        ],
+        "certainty": "fact",
+        "relatedEvents": ["ev-2016-tokyoko-tunnel-357"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "shibusawa-shashi",
+            "locator": "『若築建設百年史』の年表 昭和51年8月12日の項、『大林組八十年史』の年表 昭和45年12月の項、『モビリティライフの創造 神奈川トヨタ50年の軌跡』の年表 昭和53年1月20日の項"
+          },
+          {
+            "ref": "ktr-tokyoko-tunnel",
+            "locator": "「事業の目的」「事業の概要」"
+          }
+        ],
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "id": "ev-1980-gotanda-tokyu",
+        "name": "五反田駅前に東急五反田ビルができ、「五反田とうきゅう」が開店する",
+        "summary": "昭和55年2月20日、池上線の五反田駅前に東急五反田ビルが開業し、スーパーの「五反田とうきゅう」が開店した。",
+        "description": "東急の社史は、都市型の大型店とする。工事は昭和53年3月に始まっていた。",
+        "year": 1980,
+        "yearEnd": null,
+        "yearText": "昭和55年（1980年）2月20日",
+        "era": "showa-post",
+        "areas": ["osaki"],
+        "categories": [
+          "life",
+          "building"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1928-shirokiya-gotanda",
+          "ev-1936-gotanda-eki-biru"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "shibusawa-shashi",
+            "locator": "『東急100年史』の年表 昭和55年2月20日の項、『東急建設の二十五年 資料編』の年表 昭和53年3月の項"
+          }
+        ],
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "id": "ev-1983-omori-yashio-bus",
+        "name": "大森駅と八潮パークタウンを結ぶバスが走り始める",
+        "summary": "昭和58年3月25日、京浜急行が、大森駅と八潮パークタウンのあいだの8.5キロメートルを結ぶバスを走らせ始めた。",
+        "description": "入居が始まった年だった。4月5日には、大和銀行が八潮に出張所を開いた。",
+        "year": 1983,
+        "yearEnd": null,
+        "yearText": "昭和58年（1983年）3月25日",
+        "era": "showa-post",
+        "areas": ["yashio"],
+        "categories": [
+          "transport",
+          "life"
+        ],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1983-yashio-parktown-nyukyo"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "shibusawa-shashi",
+            "locator": "『京浜急行90年史 写真でつづる最近10年のあゆみ』の年表 昭和58年3月25日の項、『大和銀行七十年史』の年表 昭和58年の項"
+          },
+          {
+            "ref": "sgw-koho-20160901",
+            "locator": "広報しながわ（2016年9月1日号・区制70周年特集号）3頁"
+          }
+        ],
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "id": "ev-1989-ebara-shijo-heishi",
+        "name": "荏原市場が、大田市場の開業にあわせて閉じる",
+        "summary": "平成元年5月、大田市場で野菜と果物の取引が始まり、いまの西五反田三丁目にあった東京都中央卸売市場の荏原市場が廃止された。神田市場も、同じときに廃止された。",
+        "description": "昭和11年に開いた東京市の荏原分場が前身にあたる。昭和47年3月に世田谷市場が開いたときには、荏原市場の世田谷・調布・玉川の3つの分場がなくなっていた。跡地の地下には、目黒川の水をためる調節池がつくられた。",
+        "year": 1989,
+        "yearEnd": null,
+        "yearText": "平成元年（1989年）5月",
+        "era": "heisei-reiwa",
+        "areas": ["osaki"],
+        "categories": [
+          "life",
+          "lost"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-2002-ebara-chosetsuchi",
+          "ev-1936-ebara-bunjo"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "tokyo-shijo-nenpyo",
+            "locator": "昭和11年6月・昭和47年3月・平成元年5月の項"
+          },
+          {
+            "ref": "tokyo-megurogawa-seibi-2024",
+            "locator": "第2章第1節「調節池の整備状況」12頁"
+          }
+        ],
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "id": "ev-1990-gotenyama-hills",
+        "name": "北品川に「御殿山ヒルズ」ができる",
+        "summary": "平成2年7月、森ビル開発の「御殿山ヒルズ」の建物が完成した。",
+        "description": "工事は昭和62年4月に始まり、鹿島建設などが共同で建てた。北品川4丁目の御殿山トラストシティも同じ年月の完成で、同じ施設とみられる。ホテルと事務所、住宅のビルと日本庭園からなり、平成25年12月に御殿山ガーデンから名を改めた。",
+        "year": 1990,
+        "yearEnd": null,
+        "yearText": "平成2年（1990年）7月",
+        "era": "heisei-reiwa",
+        "areas": [
+          "shinagawa"
+        ],
+        "categories": [
+          "building"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "shibusawa-shashi",
+            "locator": "『鹿島建設社史 1970年～2000年 付録・年表』の年表 昭和62年4月・平成2年7月の項"
+          },
+          {
+            "ref": "moritrust-gotenyama-2013",
+            "locator": "1頁の見出し、5頁「御殿山トラストシティについて」「概要」"
+          }
+        ],
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "id": "ev-1994-sumitomo-jukikai-osaki",
+        "name": "住友重機械工業が、本社を大手町から大崎へ移す",
+        "summary": "平成6年8月1日、住友重機械工業が、本社を千代田区の大手町から大崎に移した。都内に8つあった事務所も、大崎にまとめた。",
+        "description": "大きなメーカーが、ほかの場所から品川区内へ本社の機能を移す動きは、その後も続いた。平成11年5月に神戸製鋼所の東京本社が北品川へ、平成19年8月に日本製鋼所の本社が大崎へ移っている。",
+        "year": 1994,
+        "yearEnd": null,
+        "yearText": "平成6年（1994年）8月1日",
+        "era": "heisei-reiwa",
+        "areas": ["osaki"],
+        "categories": ["industry"],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1982-osaki-fukutoshin",
+          "ev-2007-thinkpark-tower"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "shibusawa-shashi",
+            "locator": "『浦賀・追浜百年の航跡 1897-1997』の年表 平成6年8月1日の項、『神戸製鋼100年 1905-2005』の年表 平成11年5月の項、『日本製鋼所百年史 鋼と機械とともに』の年表 平成19年8月の項"
+          }
+        ],
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "id": "ev-1997-meguro-chika-home",
+        "name": "東急の目黒駅が、地下のホームに移る",
+        "summary": "平成9年7月27日、上大崎にある目黒駅で、東急の目蒲線が地下の新しいホームを使い始めた。",
+        "description": "3年後の平成12年9月、地下に移った目黒駅を通じて、目黒線と名を変えた電車が、地下鉄の南北線・都営三田線と直通し始めた。",
+        "year": 1997,
+        "yearEnd": null,
+        "yearText": "平成9年（1997年）7月27日",
+        "era": "heisei-reiwa",
+        "areas": ["osaki"],
+        "categories": ["transport"],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-2000-mekama-chikatetsu-chokutsu",
+          "ev-2006-meguro-sen-rittai",
+          "ev-1923-meguro-kamata-line",
+          "ev-1929-meguro-toyoko-shokudo"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "shibusawa-shashi",
+            "locator": "『東急100年史』の年表 平成9年7月27日の項"
+          },
+          {
+            "ref": "meguro-tayori-18",
+            "locator": "「目蒲線開業100周年」3頁"
           }
         ],
         "verifiedAt": "2026-12-16"
