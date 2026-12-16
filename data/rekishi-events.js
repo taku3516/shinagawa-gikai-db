@@ -26816,12 +26816,12 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "id": "ev-1965-osaki-hifuku-kojo-haishi",
         "name": "国鉄の大崎の被服工場が廃止される",
         "summary": "昭和40年5月31日かぎりで、国鉄の大崎の被服工場が廃止された。大宮の被服工場も、同じ日に廃止された。",
-        "description": "大正14年に南品川の三ツ木へ移ってきた、鉄道の被服工場にあたるとみられる。社史の年表には、所在地までは書かれていない。",
+        "description": "大正14年には、関東大震災で焼けた鉄道の被服工場が、南品川の三ツ木に移っていた。社史の年表には大崎の工場の所在地が書かれておらず、同じ工場かどうかは確かめられていない。",
         "year": 1965,
         "yearEnd": null,
         "yearText": "昭和40年（1965年）5月31日",
         "era": "showa-post",
-        "areas": ["shinagawa"],
+        "areas": ["osaki"],
         "categories": ["industry"],
         "certainty": "fact",
         "relatedEvents": ["ev-1925-hifuku-kojo-mitsugi"],
@@ -27115,7 +27115,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "id": "ev-1990-gotenyama-hills",
         "name": "北品川に「御殿山ヒルズ」ができる",
         "summary": "平成2年7月、森ビル開発の「御殿山ヒルズ」の建物が完成した。",
-        "description": "工事は昭和62年4月に始まり、鹿島建設などが共同で建てた。北品川4丁目の御殿山トラストシティも同じ年月の完成で、同じ施設とみられる。ホテルと事務所、住宅のビルと日本庭園からなり、平成25年12月に御殿山ガーデンから名を改めた。",
+        "description": "工事は昭和62年4月に始まり、鹿島建設などが共同で建てた。区は平成16年の区議会の委員会で、北品川四丁目の御殿山ヒルズを、街区ごとに建物の高さや容積率の上限などを定める「特定街区」の制度を使った、区内の3か所のひとつに挙げている。",
         "year": 1990,
         "yearEnd": null,
         "yearText": "平成2年（1990年）7月",
@@ -27135,8 +27135,8 @@ window.SHINAGAWA_DB.rekishiEvents = {
             "locator": "『鹿島建設社史 1970年～2000年 付録・年表』の年表 昭和62年4月・平成2年7月の項"
           },
           {
-            "ref": "moritrust-gotenyama-2013",
-            "locator": "1頁の見出し、5頁「御殿山トラストシティについて」「概要」"
+            "ref": "sgw-machizukuri-iinkai-20040701",
+            "locator": "地区計画についての都市計画課長の説明、特定街区の制度を活用した地区の段落"
           }
         ],
         "verifiedAt": "2026-12-16"

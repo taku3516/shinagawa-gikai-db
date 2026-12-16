@@ -1009,11 +1009,11 @@ window.SHINAGAWA_DB.rekishi = {
       "note": "東京貨物ターミナル駅の所在地の裏付けに使う。"
     },
     {
-      "id": "moritrust-gotenyama-2013",
-      "label": "森トラスト「『御殿山トラストシティ』12月3日誕生」（2013年10月24日の発表）",
-      "publisher": "森トラスト株式会社",
-      "url": "https://www.mori-trust.co.jp/assets/media/20131024.pdf",
-      "note": "御殿山トラストシティの竣工の年月、建物の階数と所在地を使う。"
+      "id": "sgw-machizukuri-iinkai-20040701",
+      "label": "品川区議会 街づくり特別委員会会議録（平成16年7月1日）",
+      "publisher": "品川区議会",
+      "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=6280#one",
+      "note": "特定街区の制度を使った区内の地区の説明。御殿山ヒルズの場所の確認に使う。本文は収録済みの data/minutes/h16/h16-20040701-16.js で読んだ。"
     },
     {
       "id": "sgw-machizukuri-ayumi",
