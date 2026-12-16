@@ -6,6 +6,7 @@
 
   city-calendar  区の公式イベントカレンダー。開催日が構造化されていて最も確か
   gikai-*        区議会の各委員会の予定・結果。ページに年月日が明記されている
+                 （時刻は載っていないので、会期の日程から付ける。council_times.py）
   kanko          しながわ観光協会のイベント。ページに開催日時が明記されている
   news           data/news-items.js の記事本文から開催日を推定したもの
 
@@ -29,6 +30,7 @@ from urllib.request import Request, urlopen
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import council_times  # noqa: E402
 import events_core as core  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -505,12 +507,43 @@ def write_output(path: Path, payload: dict) -> bool:
     return True
 
 
+def add_session_times(events: list[dict], sessions: Path, reports: list[dict]) -> list[dict]:
+    """委員会に会期の日程の開会時刻を付ける。日程が読めなくても、収集は止めずに時刻なしで続ける。"""
+    try:
+        return council_times.with_session_times(events, council_times.read_session_rows(sessions))
+    except (OSError, ValueError) as error:
+        reports.append({"sourceId": "council-sessions", "source": "区議会 会期の日程", "status": "error", "accepted": 0, "message": str(error)[:180]})
+        print(f"WARN: 区議会の会期の日程: {error}", file=sys.stderr)
+        return events
+
+
+def refresh_session_times(output: Path, sessions: Path) -> int:
+    """通信せず、収集済みの委員会の開会時刻だけを付け直す。会期の日程を直したときに使う。"""
+    payload = read_existing(output)
+    if not payload.get("events"):
+        print(f"ERROR: イベントデータが読めません: {output}", file=sys.stderr)
+        return 1
+    try:
+        rows = council_times.read_session_rows(sessions)
+    except (OSError, ValueError) as error:
+        print(f"ERROR: 区議会の会期の日程: {error}", file=sys.stderr)
+        return 1
+    payload["events"] = council_times.with_session_times(payload["events"], rows)
+    payload.setdefault("holidays", [])
+    print("委員会の開会時刻: " + ("更新しました" if write_output(output, payload) else "変更なし"))
+    return 0
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
     parser.add_argument("--news", type=Path, default=DEFAULT_NEWS)
     parser.add_argument("--skip-network", action="store_true", help="ニュースからの抽出だけを行う（検査用）")
+    parser.add_argument("--sessions", type=Path, default=council_times.DEFAULT_SESSIONS)
+    parser.add_argument("--session-times-only", action="store_true", help="通信せず、委員会の開会時刻だけを会期の日程に合わせて付け直す")
     args = parser.parse_args()
+    if args.session_times_only:
+        return refresh_session_times(args.output, args.sessions)
 
     reports: list[dict] = []
     events: list[dict] = []
@@ -533,6 +566,7 @@ def main() -> int:
         holidays = previous.get("holidays") or []
     events = carry_over(events, previous.get("events") or [], {s for s in failed if s})
     events = core.merge_events(events)
+    events = add_session_times(events, args.sessions, reports)
 
     payload = build_payload(events, holidays, reports, datetime.now(timezone.utc).isoformat())
     changed = write_output(args.output, payload)

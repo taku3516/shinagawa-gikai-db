@@ -805,9 +805,9 @@ window.SHINAGAWA_EVENTS = {
       "dates": [
         "2026-06-24"
       ],
-      "startTime": "",
+      "startTime": "10:30",
       "endTime": "",
-      "timeText": "",
+      "timeText": "10:30開会（会期の日程による）",
       "place": "品川区議会議事堂",
       "application": "",
       "deadline": "",
@@ -826,9 +826,9 @@ window.SHINAGAWA_EVENTS = {
       "dates": [
         "2026-06-29"
       ],
-      "startTime": "",
+      "startTime": "10:00",
       "endTime": "",
-      "timeText": "",
+      "timeText": "10:00開会（会期の日程による）",
       "place": "品川区議会議事堂",
       "application": "",
       "deadline": "",
@@ -847,9 +847,9 @@ window.SHINAGAWA_EVENTS = {
       "dates": [
         "2026-06-29"
       ],
-      "startTime": "",
+      "startTime": "10:00",
       "endTime": "",
-      "timeText": "",
+      "timeText": "10:00開会（会期の日程による）",
       "place": "品川区議会議事堂",
       "application": "",
       "deadline": "",
@@ -868,9 +868,9 @@ window.SHINAGAWA_EVENTS = {
       "dates": [
         "2026-06-29"
       ],
-      "startTime": "",
+      "startTime": "10:00",
       "endTime": "",
-      "timeText": "",
+      "timeText": "10:00開会（会期の日程による）",
       "place": "品川区議会議事堂",
       "application": "",
       "deadline": "",
@@ -889,9 +889,9 @@ window.SHINAGAWA_EVENTS = {
       "dates": [
         "2026-06-29"
       ],
-      "startTime": "",
+      "startTime": "10:00",
       "endTime": "",
-      "timeText": "",
+      "timeText": "10:00開会（会期の日程による）",
       "place": "品川区議会議事堂",
       "application": "",
       "deadline": "",
@@ -910,9 +910,9 @@ window.SHINAGAWA_EVENTS = {
       "dates": [
         "2026-06-29"
       ],
-      "startTime": "",
+      "startTime": "10:00",
       "endTime": "",
-      "timeText": "",
+      "timeText": "10:00開会（会期の日程による）",
       "place": "品川区議会議事堂",
       "application": "",
       "deadline": "",
@@ -931,9 +931,9 @@ window.SHINAGAWA_EVENTS = {
       "dates": [
         "2026-06-30"
       ],
-      "startTime": "",
+      "startTime": "10:00",
       "endTime": "",
-      "timeText": "",
+      "timeText": "10:00開会（会期の日程による）",
       "place": "品川区議会議事堂",
       "application": "",
       "deadline": "",
@@ -952,9 +952,9 @@ window.SHINAGAWA_EVENTS = {
       "dates": [
         "2026-06-30"
       ],
-      "startTime": "",
+      "startTime": "10:00",
       "endTime": "",
-      "timeText": "",
+      "timeText": "10:00開会（会期の日程による）",
       "place": "品川区議会議事堂",
       "application": "",
       "deadline": "",
@@ -973,9 +973,9 @@ window.SHINAGAWA_EVENTS = {
       "dates": [
         "2026-06-30"
       ],
-      "startTime": "",
+      "startTime": "10:00",
       "endTime": "",
-      "timeText": "",
+      "timeText": "10:00開会（会期の日程による）",
       "place": "品川区議会議事堂",
       "application": "",
       "deadline": "",
@@ -994,9 +994,9 @@ window.SHINAGAWA_EVENTS = {
       "dates": [
         "2026-06-30"
       ],
-      "startTime": "",
+      "startTime": "10:00",
       "endTime": "",
-      "timeText": "",
+      "timeText": "10:00開会（会期の日程による）",
       "place": "品川区議会議事堂",
       "application": "",
       "deadline": "",
@@ -1015,9 +1015,9 @@ window.SHINAGAWA_EVENTS = {
       "dates": [
         "2026-06-30"
       ],
-      "startTime": "",
+      "startTime": "10:00",
       "endTime": "",
-      "timeText": "",
+      "timeText": "10:00開会（会期の日程による）",
       "place": "品川区議会議事堂",
       "application": "",
       "deadline": "",
@@ -1036,9 +1036,9 @@ window.SHINAGAWA_EVENTS = {
       "dates": [
         "2026-07-01"
       ],
-      "startTime": "",
+      "startTime": "10:00",
       "endTime": "",
-      "timeText": "",
+      "timeText": "10:00開会（会期の日程による）",
       "place": "品川区議会議事堂",
       "application": "",
       "deadline": "",
@@ -1057,9 +1057,9 @@ window.SHINAGAWA_EVENTS = {
       "dates": [
         "2026-07-01"
       ],
-      "startTime": "",
+      "startTime": "10:00",
       "endTime": "",
-      "timeText": "",
+      "timeText": "10:00開会（会期の日程による）",
       "place": "品川区議会議事堂",
       "application": "",
       "deadline": "",
@@ -1078,9 +1078,9 @@ window.SHINAGAWA_EVENTS = {
       "dates": [
         "2026-07-02"
       ],
-      "startTime": "",
+      "startTime": "10:00",
       "endTime": "",
-      "timeText": "",
+      "timeText": "10:00開会（会期の日程による）",
       "place": "品川区議会議事堂",
       "application": "",
       "deadline": "",
@@ -1099,9 +1099,9 @@ window.SHINAGAWA_EVENTS = {
       "dates": [
         "2026-07-08"
       ],
-      "startTime": "",
+      "startTime": "10:30",
       "endTime": "",
-      "timeText": "",
+      "timeText": "10:30開会（会期の日程による）",
       "place": "品川区議会議事堂",
       "application": "",
       "deadline": "",
@@ -1901,9 +1901,9 @@ window.SHINAGAWA_EVENTS = {
       "dates": [
         "2026-09-16"
       ],
-      "startTime": "",
+      "startTime": "10:30",
       "endTime": "",
-      "timeText": "",
+      "timeText": "10:30開会（会期の日程による）",
       "place": "品川区議会議事堂",
       "application": "",
       "deadline": "",
@@ -1970,9 +1970,9 @@ window.SHINAGAWA_EVENTS = {
       "dates": [
         "2026-09-24"
       ],
-      "startTime": "",
+      "startTime": "10:00",
       "endTime": "",
-      "timeText": "",
+      "timeText": "10:00開会（会期の日程による）",
       "place": "品川区議会議事堂",
       "application": "",
       "deadline": "",
@@ -1991,9 +1991,9 @@ window.SHINAGAWA_EVENTS = {
       "dates": [
         "2026-09-24"
       ],
-      "startTime": "",
+      "startTime": "10:00",
       "endTime": "",
-      "timeText": "",
+      "timeText": "10:00開会（会期の日程による）",
       "place": "品川区議会議事堂",
       "application": "",
       "deadline": "",
@@ -2012,9 +2012,9 @@ window.SHINAGAWA_EVENTS = {
       "dates": [
         "2026-09-24"
       ],
-      "startTime": "",
+      "startTime": "10:00",
       "endTime": "",
-      "timeText": "",
+      "timeText": "10:00開会（会期の日程による）",
       "place": "品川区議会議事堂",
       "application": "",
       "deadline": "",
@@ -2033,9 +2033,9 @@ window.SHINAGAWA_EVENTS = {
       "dates": [
         "2026-09-24"
       ],
-      "startTime": "",
+      "startTime": "10:00",
       "endTime": "",
-      "timeText": "",
+      "timeText": "10:00開会（会期の日程による）",
       "place": "品川区議会議事堂",
       "application": "",
       "deadline": "",
@@ -2054,9 +2054,9 @@ window.SHINAGAWA_EVENTS = {
       "dates": [
         "2026-09-24"
       ],
-      "startTime": "",
+      "startTime": "10:00",
       "endTime": "",
-      "timeText": "",
+      "timeText": "10:00開会（会期の日程による）",
       "place": "品川区議会議事堂",
       "application": "",
       "deadline": "",
@@ -2103,9 +2103,9 @@ window.SHINAGAWA_EVENTS = {
       "dates": [
         "2026-09-25"
       ],
-      "startTime": "",
+      "startTime": "10:00",
       "endTime": "",
-      "timeText": "",
+      "timeText": "10:00開会（会期の日程による）",
       "place": "品川区議会議事堂",
       "application": "",
       "deadline": "",
@@ -2124,9 +2124,9 @@ window.SHINAGAWA_EVENTS = {
       "dates": [
         "2026-09-25"
       ],
-      "startTime": "",
+      "startTime": "10:00",
       "endTime": "",
-      "timeText": "",
+      "timeText": "10:00開会（会期の日程による）",
       "place": "品川区議会議事堂",
       "application": "",
       "deadline": "",
@@ -2145,9 +2145,9 @@ window.SHINAGAWA_EVENTS = {
       "dates": [
         "2026-09-25"
       ],
-      "startTime": "",
+      "startTime": "10:00",
       "endTime": "",
-      "timeText": "",
+      "timeText": "10:00開会（会期の日程による）",
       "place": "品川区議会議事堂",
       "application": "",
       "deadline": "",
@@ -2166,9 +2166,9 @@ window.SHINAGAWA_EVENTS = {
       "dates": [
         "2026-09-25"
       ],
-      "startTime": "",
+      "startTime": "10:00",
       "endTime": "",
-      "timeText": "",
+      "timeText": "10:00開会（会期の日程による）",
       "place": "品川区議会議事堂",
       "application": "",
       "deadline": "",
@@ -2187,9 +2187,9 @@ window.SHINAGAWA_EVENTS = {
       "dates": [
         "2026-09-25"
       ],
-      "startTime": "",
+      "startTime": "10:00",
       "endTime": "",
-      "timeText": "",
+      "timeText": "10:00開会（会期の日程による）",
       "place": "品川区議会議事堂",
       "application": "",
       "deadline": "",
@@ -2230,9 +2230,9 @@ window.SHINAGAWA_EVENTS = {
       "dates": [
         "2026-09-28"
       ],
-      "startTime": "",
+      "startTime": "10:00",
       "endTime": "",
-      "timeText": "",
+      "timeText": "10:00開会（会期の日程による）",
       "place": "品川区議会議事堂",
       "application": "",
       "deadline": "",
@@ -2251,9 +2251,9 @@ window.SHINAGAWA_EVENTS = {
       "dates": [
         "2026-09-28"
       ],
-      "startTime": "",
+      "startTime": "10:00",
       "endTime": "",
-      "timeText": "",
+      "timeText": "10:00開会（会期の日程による）",
       "place": "品川区議会議事堂",
       "application": "",
       "deadline": "",
@@ -2300,9 +2300,9 @@ window.SHINAGAWA_EVENTS = {
       "dates": [
         "2026-09-29"
       ],
-      "startTime": "",
+      "startTime": "10:00",
       "endTime": "",
-      "timeText": "",
+      "timeText": "10:00開会（会期の日程による）",
       "place": "品川区議会議事堂",
       "application": "",
       "deadline": "",
@@ -2806,9 +2806,9 @@ window.SHINAGAWA_EVENTS = {
       "dates": [
         "2026-10-22"
       ],
-      "startTime": "",
+      "startTime": "10:30",
       "endTime": "",
-      "timeText": "",
+      "timeText": "10:30開会（会期の日程による）",
       "place": "品川区議会議事堂",
       "application": "",
       "deadline": "",
@@ -4947,9 +4947,9 @@ window.SHINAGAWA_EVENTS = {
       "dates": [
         "2026-12-02"
       ],
-      "startTime": "",
+      "startTime": "10:30",
       "endTime": "",
-      "timeText": "",
+      "timeText": "10:30開会（会期の日程による）",
       "place": "品川区議会議事堂",
       "application": "",
       "deadline": "",
@@ -5224,9 +5224,9 @@ window.SHINAGAWA_EVENTS = {
       "dates": [
         "2026-12-07"
       ],
-      "startTime": "",
+      "startTime": "10:00",
       "endTime": "",
-      "timeText": "",
+      "timeText": "10:00開会（会期の日程による）",
       "place": "品川区議会議事堂",
       "application": "",
       "deadline": "",
@@ -5245,9 +5245,9 @@ window.SHINAGAWA_EVENTS = {
       "dates": [
         "2026-12-07"
       ],
-      "startTime": "",
+      "startTime": "10:00",
       "endTime": "",
-      "timeText": "",
+      "timeText": "10:00開会（会期の日程による）",
       "place": "品川区議会議事堂",
       "application": "",
       "deadline": "",
@@ -5266,9 +5266,9 @@ window.SHINAGAWA_EVENTS = {
       "dates": [
         "2026-12-07"
       ],
-      "startTime": "",
+      "startTime": "10:00",
       "endTime": "",
-      "timeText": "",
+      "timeText": "10:00開会（会期の日程による）",
       "place": "品川区議会議事堂",
       "application": "",
       "deadline": "",
@@ -5287,9 +5287,9 @@ window.SHINAGAWA_EVENTS = {
       "dates": [
         "2026-12-07"
       ],
-      "startTime": "",
+      "startTime": "10:00",
       "endTime": "",
-      "timeText": "",
+      "timeText": "10:00開会（会期の日程による）",
       "place": "品川区議会議事堂",
       "application": "",
       "deadline": "",
@@ -5308,9 +5308,9 @@ window.SHINAGAWA_EVENTS = {
       "dates": [
         "2026-12-07"
       ],
-      "startTime": "",
+      "startTime": "10:00",
       "endTime": "",
-      "timeText": "",
+      "timeText": "10:00開会（会期の日程による）",
       "place": "品川区議会議事堂",
       "application": "",
       "deadline": "",
@@ -5351,9 +5351,9 @@ window.SHINAGAWA_EVENTS = {
       "dates": [
         "2026-12-08"
       ],
-      "startTime": "",
+      "startTime": "10:00",
       "endTime": "",
-      "timeText": "",
+      "timeText": "10:00開会（会期の日程による）",
       "place": "品川区議会議事堂",
       "application": "",
       "deadline": "",
@@ -5372,9 +5372,9 @@ window.SHINAGAWA_EVENTS = {
       "dates": [
         "2026-12-08"
       ],
-      "startTime": "",
+      "startTime": "10:00",
       "endTime": "",
-      "timeText": "",
+      "timeText": "10:00開会（会期の日程による）",
       "place": "品川区議会議事堂",
       "application": "",
       "deadline": "",
@@ -5393,9 +5393,9 @@ window.SHINAGAWA_EVENTS = {
       "dates": [
         "2026-12-08"
       ],
-      "startTime": "",
+      "startTime": "10:00",
       "endTime": "",
-      "timeText": "",
+      "timeText": "10:00開会（会期の日程による）",
       "place": "品川区議会議事堂",
       "application": "",
       "deadline": "",
@@ -5414,9 +5414,9 @@ window.SHINAGAWA_EVENTS = {
       "dates": [
         "2026-12-08"
       ],
-      "startTime": "",
+      "startTime": "10:00",
       "endTime": "",
-      "timeText": "",
+      "timeText": "10:00開会（会期の日程による）",
       "place": "品川区議会議事堂",
       "application": "",
       "deadline": "",
@@ -5435,9 +5435,9 @@ window.SHINAGAWA_EVENTS = {
       "dates": [
         "2026-12-08"
       ],
-      "startTime": "",
+      "startTime": "10:00",
       "endTime": "",
-      "timeText": "",
+      "timeText": "10:00開会（会期の日程による）",
       "place": "品川区議会議事堂",
       "application": "",
       "deadline": "",
@@ -5456,9 +5456,9 @@ window.SHINAGAWA_EVENTS = {
       "dates": [
         "2026-12-08"
       ],
-      "startTime": "",
+      "startTime": "12:45",
       "endTime": "",
-      "timeText": "",
+      "timeText": "12:45開会（会期の日程による）",
       "place": "品川区議会議事堂",
       "application": "",
       "deadline": "",
@@ -5499,9 +5499,9 @@ window.SHINAGAWA_EVENTS = {
       "dates": [
         "2026-12-09"
       ],
-      "startTime": "",
+      "startTime": "10:00",
       "endTime": "",
-      "timeText": "",
+      "timeText": "10:00開会（会期の日程による）",
       "place": "品川区議会議事堂",
       "application": "",
       "deadline": "",
@@ -5573,9 +5573,9 @@ window.SHINAGAWA_EVENTS = {
       "dates": [
         "2026-12-09"
       ],
-      "startTime": "",
+      "startTime": "10:00",
       "endTime": "",
-      "timeText": "",
+      "timeText": "10:00開会（会期の日程による）",
       "place": "品川区議会議事堂",
       "application": "",
       "deadline": "",
@@ -5681,9 +5681,9 @@ window.SHINAGAWA_EVENTS = {
       "dates": [
         "2026-12-10"
       ],
-      "startTime": "",
+      "startTime": "10:00",
       "endTime": "",
-      "timeText": "",
+      "timeText": "10:00開会（会期の日程による）",
       "place": "品川区議会議事堂",
       "application": "",
       "deadline": "",
@@ -6113,9 +6113,9 @@ window.SHINAGAWA_EVENTS = {
       "dates": [
         "2026-12-16"
       ],
-      "startTime": "",
+      "startTime": "10:30",
       "endTime": "",
-      "timeText": "",
+      "timeText": "10:30開会（会期の日程による）",
       "place": "品川区議会議事堂",
       "application": "",
       "deadline": "",
