@@ -869,6 +869,90 @@ window.SHINAGAWA_DB.rekishi = {
       "note": "平成26年6月までの、都の下水道の年表。区内のポンプ所と再生水の項目だけを使う。2段組みなので、年は段の流れに沿って読んだ。locator は資料に印刷されたページ番号。"
     },
     {
+      "id": "shibusawa-shashi",
+      "label": "渋沢社史データベース",
+      "publisher": "公益財団法人 渋沢栄一記念財団",
+      "url": "https://shashi.shibusawa.or.jp/",
+      "note": "会社が出した歴史の本（社史）の年表・目次・索引・資料編を、言葉で引けるようにしたデータベース。locator には、もとの社史の書名と、年表の日付を書いた。社史の現物は見ておらず、データベースに載る年表の記載による。社史は会社の側の記録なので、「初めて」「最大」は社史の主張として書いた。文章は写さず、年・数・場所の事実だけを自分の言葉で書いている。"
+    },
+    {
+      "id": "meigaku-jonan-shinkin",
+      "label": "森田正隆「城南信用金庫の経営研究⑵」（明治学院大学『経済研究』159号）",
+      "publisher": "明治学院大学",
+      "url": "https://meigaku.repo.nii.ac.jp/record/3158/files/keizai_159_1-40.pdf",
+      "note": "『城南信用金庫史』や小原鐵五郎の著書をもとにした論文。前身の15組合の、設立の日・事務所・組合長の表が載る。locator は論文に印刷されたページ番号。文章は写さず、年・数・場所の事実だけを自分の言葉で書いている。"
+    },
+    {
+      "id": "smtrc-shinagawa-4",
+      "label": "このまちアーカイブス「品川・荏原」4章「工業地となった大井町」",
+      "publisher": "三井住友トラスト不動産株式会社",
+      "url": "https://smtrc.jp/town-archives/city/shinagawa/p04.html",
+      "note": "三井住友トラスト不動産が街ごとにまとめた歴史の紹介。locator は節の見出し。文章は写さず、年・数・場所の事実だけを自分の言葉で書いている。"
+    },
+    {
+      "id": "smtrc-shinagawa-5",
+      "label": "このまちアーカイブス「品川・荏原」5章「交通の要衝としての歴史」",
+      "publisher": "三井住友トラスト不動産株式会社",
+      "url": "https://smtrc.jp/town-archives/city/shinagawa/p05.html",
+      "note": "三井住友トラスト不動産が街ごとにまとめた歴史の紹介。locator は節の見出し。文章は写さず、年・数・場所の事実だけを自分の言葉で書いている。"
+    },
+    {
+      "id": "smtrc-shinagawa-6",
+      "label": "このまちアーカイブス「品川・荏原」6章「住宅地と商業地」",
+      "publisher": "三井住友トラスト不動産株式会社",
+      "url": "https://smtrc.jp/town-archives/city/shinagawa/p06.html",
+      "note": "三井住友トラスト不動産が街ごとにまとめた歴史の紹介。locator は節の見出し。文章は写さず、年・数・場所の事実だけを自分の言葉で書いている。"
+    },
+    {
+      "id": "smtrc-shinagawa-7",
+      "label": "このまちアーカイブス「品川・荏原」7章「大正期・昭和初期の品川区域」",
+      "publisher": "三井住友トラスト不動産株式会社",
+      "url": "https://smtrc.jp/town-archives/city/shinagawa/p07.html",
+      "note": "三井住友トラスト不動産が街ごとにまとめた歴史の紹介。locator は節の見出し。文章は写さず、年・数・場所の事実だけを自分の言葉で書いている。"
+    },
+    {
+      "id": "rengo-enkaku",
+      "label": "レンゴー「沿革」",
+      "publisher": "レンゴー株式会社",
+      "url": "https://www.rengo.co.jp/company/milestones.html",
+      "note": "三盛舎の創業の年月と、のちの名前を使う。"
+    },
+    {
+      "id": "wakayama-yamada-isaburo",
+      "label": "和歌山県文化情報アーカイブ「山田猪三郎」",
+      "publisher": "和歌山県",
+      "url": "https://wave.pref.wakayama.lg.jp/bunka-archive/senjin/yamada.html",
+      "note": "大崎の飛行船の工場と、1号・3号飛行船の飛行を使う。"
+    },
+    {
+      "id": "crd-yamada-hikosen",
+      "label": "レファレンス協同データベース「明治43年9月に山田式1号飛行船が飛んだ区間を知りたい」",
+      "publisher": "国立国会図書館",
+      "url": "https://crd.ndl.go.jp/reference/entry/index.php?id=1000304172&page=ref_view",
+      "note": "図書館が調べて答えた記録。飛行の日と区間、日付の食い違う本が示されている。"
+    },
+    {
+      "id": "genron-ebarago-kaitakudan",
+      "label": "星野博美「世界は五反田から始まった（20）武蔵小山の悲哀（2）」（『ゲンロンβ52』）",
+      "publisher": "ゲンロン",
+      "url": "https://webgenron.com/articles/gb052_05",
+      "note": "朗惺寺の慰霊碑と、武蔵小山商店街が開拓団を送ったことの裏付けに使う。途中から会員向けの記事で、公開されている部分だけを読んだ。"
+    },
+    {
+      "id": "h2o-enkaku",
+      "label": "エイチ・ツー・オー リテイリング「沿革」",
+      "publisher": "エイチ・ツー・オー リテイリング株式会社",
+      "url": "https://www.h2o-retailing.co.jp/ja/company/history.html",
+      "note": "大井の阪急百貨店の食品館の、閉店と開業の日を使う。"
+    },
+    {
+      "id": "tepco-shinagawa-2003",
+      "label": "東京電力「品川火力発電所の完成について」（平成15年8月20日）",
+      "publisher": "東京電力株式会社",
+      "url": "https://www.tepco.co.jp/cc/press/03082003-j.html",
+      "note": "古い設備が止まった時期と、新しい設備の出力、運転を始めた日を使う。"
+    },
+    {
       "id": "sgw-machizukuri-ayumi",
       "label": "品川区「第2章 品川区の概況と課題」2.1 市街地形成のあゆみ（まちづくりの検討資料）",
       "publisher": "品川区",
