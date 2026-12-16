@@ -94,12 +94,17 @@ test("公開ビルドが作る区議会の .ics は、本会議と委員会を�
   const text = readFileSync(join(out, "exports", "shinagawa-gikai.ics"), "utf8");
   const committees = events.events.filter(item => item.sourceId === "gikai-committee");
   const ownRows = sessions.flatMap(session => session.events.filter(row => row[2] === "本会議" || /^(予算|決算)特別委員会$/.test(row[1]))).length;
-  // 収集済みの委員会が無い日の委員会行（例: 12/9・12/10 の特別委員会、12/16 の議会運営委員会）は、会期の日程で補う
+  // 収集済みの委員会が無い日の委員会行は、会期の日程で補う。収集は毎日進むので、どの日が補完の側かは決め打ちしない
   const collected = new Set(committees.flatMap(item => item.dates));
   const supplemented = sessions.flatMap(session => session.events.filter(row => row[2] === "委員会" && !/^(予算|決算)特別委員会$/.test(row[1]) && !collected.has(row[0])));
   assert.ok(supplemented.length > 0, "補完される委員会行がある");
   assert.equal(text.split("BEGIN:VEVENT").length - 1, ownRows + committees.length + supplemented.length, "本会議・予算決算特別委員会＋収集済みの委員会＋補完した委員会");
-  assert.match(text, /DTSTART;TZID=Asia\/Tokyo:20261216T103000/, "12/16 の議会運営委員会が入る");
+  for (const [day, label, , time] of supplemented) {
+    const start = time ? `DTSTART;TZID=Asia/Tokyo:${day.replace(/-/g, "")}T${time.replace(":", "")}00` : `DTSTART;VALUE=DATE:${day.replace(/-/g, "")}`;
+    assert.ok(text.includes(start), `補完した ${day} ${label} が入る`);
+  }
+  // 12/16 の議会運営委員会は、収集の前は会期の日程（10:30）から、収集の後は委員会ページのデータから入る
+  assert.match(text, /^DTSTART;(?:TZID=Asia\/Tokyo:20261216T103000|VALUE=DATE:20261216)\r?$/m, "12/16 の議会運営委員会が入る");
   assert.match(text, /SUMMARY:令和8年第4回定例会 本会議（委員長報告・表決）/);
   assert.match(text, /X-WR-CALNAME:品川区議会の日程（本会議・委員会）/);
   // 同じ予定が2回入らない（IDが重ならない）
@@ -111,6 +116,7 @@ test("収集済みの委員会がある日は、会期の日程から委員会�
   const rows = plain(council.plenaryEvents(plain(sessions), BASE, new Set(["2026-12-09"])));
   assert.ok(!rows.some(event => event.dates[0] === "2026-12-09" && /committee/.test(event.id)), "12/9 は収集済み扱いなので作らない");
   assert.ok(rows.some(event => event.dates[0] === "2026-12-10" && /committee/.test(event.id)), "12/10 は補う");
+  assert.ok(rows.some(event => event.dates[0] === "2026-12-16" && event.startTime === "10:30" && /committee/.test(event.id)), "12/16 は会期の日程の時刻つきで補う");
   const none = plain(council.plenaryEvents(plain(sessions), BASE));
   assert.ok(!none.some(event => /committee/.test(event.id)), "収集済みの日付を渡さなければ委員会は補わない");
 });
