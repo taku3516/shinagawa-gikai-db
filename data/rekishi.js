@@ -953,6 +953,69 @@ window.SHINAGAWA_DB.rekishi = {
       "note": "古い設備が止まった時期と、新しい設備の出力、運転を始めた日を使う。"
     },
     {
+      "id": "suido-125nenshi",
+      "label": "『東京近代水道125年史』",
+      "publisher": "東京都水道局",
+      "url": "https://www.waterworks.metro.tokyo.lg.jp/documents/d/waterworks/125nenshi",
+      "note": "玉川水道の創設工事と買収の年月、荏原に置かれた市の水道の営業所の移り変わりを使う。locator は本に印刷されたページ番号。文章は写さず、年・数・場所の事実だけを自分の言葉で書いている。"
+    },
+    {
+      "id": "smtrc-jiyugaoka-3",
+      "label": "このまちアーカイブス「自由が丘・田園調布」3章「都市郊外としての発展」",
+      "publisher": "三井住友トラスト不動産株式会社",
+      "url": "https://smtrc.jp/town-archives/city/jiyugaoka/p03.html",
+      "note": "三井住友トラスト不動産が街ごとにまとめた歴史の紹介。locator は節の見出し。文章は写さず、年・数・場所の事実だけを自分の言葉で書いている。品川町などに水を送った玉川水道の節だけを使う。"
+    },
+    {
+      "id": "smtrc-omori-6",
+      "label": "このまちアーカイブス「大森・蒲田」6章「『京浜運河』開削計画と『平和島』の変遷」",
+      "publisher": "三井住友トラスト不動産株式会社",
+      "url": "https://smtrc.jp/town-archives/city/omori/p06.html",
+      "note": "三井住友トラスト不動産が街ごとにまとめた歴史の紹介。locator は節の見出し。文章は写さず、年・数・場所の事実だけを自分の言葉で書いている。東品川から移った俘虜収容所の節だけを使う。"
+    },
+    {
+      "id": "tokyo-shijo-nenpyo",
+      "label": "「中央卸売市場の年表」",
+      "publisher": "東京都中央卸売市場",
+      "url": "https://www.shijou.metro.tokyo.lg.jp/documents/d/shijou/shijouchronology",
+      "note": "荏原分場（のちの荏原市場）の計画・完成・業務開始と廃止の年月を使う。locator は年表の年月。"
+    },
+    {
+      "id": "pow-research-camps",
+      "label": "POW研究会「日本国内の捕虜収容所」",
+      "publisher": "POW研究会",
+      "url": "http://www.powresearch.jp/jp/archive/camplist/index.html",
+      "note": "戦争中の捕虜について調べている市民の研究会の一覧。品川に置かれた収容所と病院の、日付と場所を使う。個人の名前は書かない。文章は写さず、年・数・場所の事実だけを自分の言葉で書いている。"
+    },
+    {
+      "id": "shinagawa-shouei-enkaku",
+      "label": "品川翔英中学校・高等学校「学校概要・沿革」",
+      "publisher": "学校法人小野学園",
+      "url": "https://www.shinagawa-shouei.ac.jp/jhhs/about/history/",
+      "note": "学校の創立と改称、移転の年月を使う。創立した人の名前は書かない。"
+    },
+    {
+      "id": "tokyo-kansa-shutoko-2003",
+      "label": "首都高速道路公団に対する監査の報告（平成15年財政援助団体等監査）",
+      "publisher": "東京都監査事務局",
+      "url": "https://www.kansa.metro.tokyo.lg.jp/documents/d/kansa/15zaien362",
+      "note": "首都高速道路の路線ごとの区間・長さ・使われ始めた年度の表と、2号線の高架下の建物の説明を使う。"
+    },
+    {
+      "id": "jrf-railgate-2019",
+      "label": "JR貨物「『東京レールゲートWEST』建物賃貸借予約契約の締結について」（2019年8月8日）",
+      "publisher": "日本貨物鉄道株式会社",
+      "url": "https://www.jrfreight.co.jp/info/2019/files/20190808_02.pdf",
+      "note": "東京貨物ターミナル駅の所在地の裏付けに使う。"
+    },
+    {
+      "id": "sgw-machizukuri-iinkai-20040701",
+      "label": "品川区議会 街づくり特別委員会会議録（平成16年7月1日）",
+      "publisher": "品川区議会",
+      "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=6280#one",
+      "note": "特定街区の制度を使った区内の地区の説明。御殿山ヒルズの場所の確認に使う。本文は収録済みの data/minutes/h16/h16-20040701-16.js で読んだ。"
+    },
+    {
       "id": "sgw-machizukuri-ayumi",
       "label": "品川区「第2章 品川区の概況と課題」2.1 市街地形成のあゆみ（まちづくりの検討資料）",
       "publisher": "品川区",
