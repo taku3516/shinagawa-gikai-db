@@ -1806,7 +1806,10 @@ window.SHINAGAWA_DB.rekishiEvents = {
         ],
         "categories": ["life"],
         "certainty": "fact",
-        "relatedEvents": ["ev-1884-naiwan-gyogyo-kumiai"],
+        "relatedEvents": [
+          "ev-1884-naiwan-gyogyo-kumiai",
+          "ev-1895-akioka-senbei"
+        ],
         "relatedPeople": [],
         "sources": [
           {
@@ -1884,7 +1887,8 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "certainty": "fact",
         "relatedEvents": [
           "ev-1884-naiwan-gyogyo-kumiai",
-          "ev-1883-nori-ishoku"
+          "ev-1883-nori-ishoku",
+          "ev-1895-akioka-senbei"
         ],
         "relatedPeople": [],
         "sources": [
@@ -2102,7 +2106,8 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "certainty": "fact",
         "relatedEvents": [
           "ev-1912-tokyo-denki-oi",
-          "ev-2024-nikon-honsha-nishioi"
+          "ev-2024-nikon-honsha-nishioi",
+          "ev-1933-nikon-oi-1gokan"
         ],
         "relatedPeople": [],
         "sources": [
@@ -2405,7 +2410,10 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "areas": ["oi"],
         "categories": ["industry"],
         "certainty": "fact",
-        "relatedEvents": ["ev-1918-nikon-oi"],
+        "relatedEvents": [
+          "ev-1918-nikon-oi",
+          "ev-1933-nikon-oi-1gokan"
+        ],
         "relatedPeople": [],
         "sources": [
           {
@@ -2574,7 +2582,10 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "areas": ["ward"],
         "categories": ["industry"],
         "certainty": "fact",
-        "relatedEvents": ["ev-1912-tokyo-denki-oi"],
+        "relatedEvents": [
+          "ev-1912-tokyo-denki-oi",
+          "ev-1960-minamishinagawa-supermarket"
+        ],
         "relatedPeople": [],
         "sources": [
           {
@@ -7358,7 +7369,10 @@ window.SHINAGAWA_DB.rekishiEvents = {
           "lost"
         ],
         "certainty": "fact",
-        "relatedEvents": ["ev-1943-bokuu-kuchi-chiku"],
+        "relatedEvents": [
+          "ev-1943-bokuu-kuchi-chiku",
+          "ev-1838-kizami-tabako"
+        ],
         "relatedPeople": [],
         "sources": [
           {
@@ -9005,7 +9019,10 @@ window.SHINAGAWA_DB.rekishiEvents = {
           "building"
         ],
         "certainty": "fact",
-        "relatedEvents": ["ev-1924-osaki-gesuido-kairyo"],
+        "relatedEvents": [
+          "ev-1924-osaki-gesuido-kairyo",
+          "ev-1973-oi-seiso-kojo"
+        ],
         "relatedPeople": [],
         "sources": [
           {
@@ -9156,7 +9173,10 @@ window.SHINAGAWA_DB.rekishiEvents = {
           "life"
         ],
         "certainty": "fact",
-        "relatedEvents": ["ev-1872-shukueki-abolished"],
+        "relatedEvents": [
+          "ev-1872-shukueki-abolished",
+          "ev-1865-maruya-hakimono"
+        ],
         "relatedPeople": [],
         "sources": [
           {
@@ -9694,7 +9714,10 @@ window.SHINAGAWA_DB.rekishiEvents = {
           "lost"
         ],
         "certainty": "fact",
-        "relatedEvents": ["ev-1873-kashizashiki-kisoku"],
+        "relatedEvents": [
+          "ev-1873-kashizashiki-kisoku",
+          "ev-1865-maruya-hakimono"
+        ],
         "relatedPeople": [],
         "sources": [
           {
@@ -15449,7 +15472,9 @@ window.SHINAGAWA_DB.rekishiEvents = {
           "life"
         ],
         "certainty": "fact",
-        "relatedEvents": [],
+        "relatedEvents": [
+          "ev-1973-oi-seiso-kojo"
+        ],
         "relatedPeople": [],
         "sources": [
           {
@@ -17067,7 +17092,8 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "certainty": "fact",
         "relatedEvents": [
           "ev-1986-sendaizaka-chosa",
-          "ev-1991-sendaizaka-chosa"
+          "ev-1991-sendaizaka-chosa",
+          "ev-1761-minatoya-tatami"
         ],
         "relatedPeople": [],
         "relatedPlaces": ["pl-5564831d38"],
@@ -17120,6 +17146,13 @@ window.SHINAGAWA_DB.rekishiEvents = {
           "site"
         ],
         "certainty": "fact",
+        "variants": [
+          {
+            "claim": "区の冊子『しながわ百年力』は、いまの八木合名会社仙台味噌醸造所の創業を寛永2年（1625年）とし、屋敷に詰めた藩士のための味噌の醸造と備蓄の設備に始まるとする。伊達家がこの場所に下屋敷を構えた万治元年（1658年）より前の年にあたる。",
+            "ref": "sgw-hyakunenryoku",
+            "locator": "22頁「八木合名会社仙台味噌醸造所」、4頁「ダイジェスト」"
+          }
+        ],
         "relatedEvents": ["ev-1855-sendai-miso-yashiki"],
         "relatedPeople": [],
         "relatedPlaces": ["pl-5564831d38"],
@@ -17129,7 +17162,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
             "locator": "品川歴史館解説シートNo.26「発掘された大名屋敷と味噌工場」（2003年11月再版）2頁"
           }
         ],
-        "verifiedAt": "2026-12-15"
+        "verifiedAt": "2026-12-16"
       },
       {
         "id": "ev-1855-sendai-miso-yashiki",
@@ -17164,7 +17197,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "id": "ev-1902-yagi-sendai-miso",
         "name": "伊達家の味噌醸造会社が八木家に引き継がれ、八木合名会社仙台味噌醸造所となる",
         "summary": "明治35年、伊達家が営んでいた味噌醸造会社の経営権が八木家に移り、八木合名会社仙台味噌醸造所となった。",
-        "description": "明治になると味噌の醸造施設は煉瓦造りに変わった。ボイラー、煙突、煙道、窯などの煉瓦の遺構が仙台坂遺跡で見つかり、近代的な工場が営まれたことがわかる。この遺構は、経営が八木家へ移った前後に築かれたと考えられている。",
+        "description": "明治になると味噌の醸造施設は煉瓦造りに変わった。ボイラー、煙突、煙道、窯などの煉瓦の遺構が仙台坂遺跡で見つかり、近代的な工場が営まれたことがわかる。この遺構は、経営が八木家へ移った前後に築かれたと考えられている。戦争中は空襲を免れたものの、軍が仙台坂トンネルの予定地として敷地を貫く道路を計画し、古くからの貯蔵庫が取り壊されたところで終戦を迎えた。",
         "year": 1902,
         "yearEnd": null,
         "yearText": "明治35年（1902年）",
@@ -17172,6 +17205,13 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "areas": ["oi"],
         "categories": ["industry"],
         "certainty": "fact",
+        "variants": [
+          {
+            "claim": "区の冊子『しながわ百年力』は、明治維新のあとに醸造所が八木家へ払い下げられ、明治35年（1902年）に合名会社になったとする。払い下げの年は書かれていない。",
+            "ref": "sgw-hyakunenryoku",
+            "locator": "22頁「八木合名会社仙台味噌醸造所」"
+          }
+        ],
         "relatedEvents": ["ev-1855-sendai-miso-yashiki"],
         "relatedPeople": [],
         "relatedPlaces": ["pl-5564831d38"],
@@ -17179,9 +17219,13 @@ window.SHINAGAWA_DB.rekishiEvents = {
           {
             "ref": "sgw-rekishikan-kaisetsu-26",
             "locator": "品川歴史館解説シートNo.26「発掘された大名屋敷と味噌工場」（2003年11月再版）2頁"
+          },
+          {
+            "ref": "sgw-hyakunenryoku",
+            "locator": "22頁「八木合名会社仙台味噌醸造所」"
           }
         ],
-        "verifiedAt": "2026-12-15"
+        "verifiedAt": "2026-12-16"
       },
       {
         "id": "ev-6c-sendaizaka-kofun",
@@ -17807,7 +17851,8 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "certainty": "fact",
         "relatedEvents": [
           "ev-1936-yushutsu-denkyu-saikoki",
-          "ev-1958-xmas-bulb-kumiai"
+          "ev-1958-xmas-bulb-kumiai",
+          "ev-1960-minamishinagawa-supermarket"
         ],
         "relatedPeople": [],
         "sources": [
@@ -18267,7 +18312,9 @@ window.SHINAGAWA_DB.rekishiEvents = {
           "life"
         ],
         "certainty": "fact",
-        "relatedEvents": [],
+        "relatedEvents": [
+          "ev-1983-yashio-chiiki-netsu"
+        ],
         "relatedPeople": [],
         "sources": [
           {
@@ -22230,7 +22277,8 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "certainty": "fact",
         "relatedEvents": [
           "ev-1918-nikon-oi",
-          "ev-1930-nikon-oi-expand"
+          "ev-1930-nikon-oi-expand",
+          "ev-1933-nikon-oi-1gokan"
         ],
         "relatedPeople": [],
         "sources": [
@@ -22943,7 +22991,8 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "certainty": "fact",
         "relatedEvents": [
           "ev-2002-osaki-toshi-saisei",
-          "ev-2009-osaki-west-city-towers"
+          "ev-2009-osaki-west-city-towers",
+          "ev-2000-toyo-seikan-tokyo-kojo-heisa"
         ],
         "relatedPeople": [],
         "sources": [
@@ -23019,6 +23068,587 @@ window.SHINAGAWA_DB.rekishiEvents = {
           }
         ],
         "verifiedAt": "2026-12-15"
+      },
+      {
+        "id": "ev-1761-minatoya-tatami",
+        "name": "品川宿に、畳屋の「湊屋」が店を開く",
+        "summary": "宝暦11年、いまの北品川二丁目で「湊屋」という畳屋が商売を始めた。明治からは加藤畳店と名乗り、区が平成30年（2018年）に出した冊子の時点で14代目が続けていた。",
+        "description": "もらい火で何度も店が全焼し、そのたびに建て直したという。南品川にも安永8年（1779年）創業の畳屋があり、こちらの初代は伊豆の下田から船で品川に来て修業した人で、仙台藩の下屋敷のお抱え職人だったと家に伝わる。",
+        "year": 1761,
+        "yearEnd": null,
+        "yearText": "宝暦11年（1761年）",
+        "era": "kinsei",
+        "areas": ["shinagawa"],
+        "categories": [
+          "industry",
+          "life"
+        ],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1658-sendai-date-shimoyashiki"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-hyakunenryoku",
+            "locator": "22頁「有限会社加藤畳店」"
+          },
+          {
+            "ref": "sgw-hyakunenryoku",
+            "locator": "23頁「有限会社畳松岡」"
+          }
+        ],
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "id": "ev-1838-kizami-tabako",
+        "name": "南品川に残る老舗のたばこ店が、刻みたばこを作って売る商売を始める",
+        "summary": "天保9年、のちに南品川で続いていくたばこ店が商売を始めた。葉を仕入れ、職人が刻みたばこに仕上げて売っていた。",
+        "description": "明治になって仕入れと販売の許しを受けたときの、「煙草仕入鑑札」と「煙草出売鑑札」の木札が店に残る。戦争中は、空襲の火が燃え広がるのを防ぐための強制疎開で店と住まいを取り壊され、戦後すぐに先代が土地を買って店を再開した。出典には、創業したときの店の場所は書かれていない。",
+        "year": 1838,
+        "yearEnd": null,
+        "yearText": "天保9年（1838年）",
+        "era": "kinsei",
+        "areas": ["shinagawa"],
+        "categories": [
+          "industry",
+          "life"
+        ],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1944-kyosei-tatemono-sokai"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-hyakunenryoku",
+            "locator": "24頁「山崎商店」"
+          }
+        ],
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "id": "ev-1849-masuoken",
+        "name": "品川宿の江戸寄りの端に、菓子の店「桝翁軒」が開く",
+        "summary": "嘉永2年、品川宿のなかでも江戸に近い端で「桝翁軒」が商売を始めた。茶店として、長く花柳界を得意先にしていたという。",
+        "description": "空襲で店と住まいが焼けたが、戦地から戻った5代目が建て直した。",
+        "year": 1849,
+        "yearEnd": null,
+        "yearText": "嘉永2年（1849年）",
+        "era": "kinsei",
+        "areas": ["shinagawa"],
+        "categories": [
+          "industry",
+          "life"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-hyakunenryoku",
+            "locator": "25頁「桝翁軒」"
+          }
+        ],
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "id": "ev-1865-maruya-hakimono",
+        "name": "北品川に、遊郭を得意先とする履物店「丸屋」が開く",
+        "summary": "慶応元年、立会川で履物屋をしていた本家から分かれて、「丸屋」が北品川に店を構えた。昭和33年（1958年）に「赤線」が廃止されるまで、品川の遊郭が代々の得意先だった。",
+        "description": "区が平成30年（2018年）に出した冊子で、5代目の店主は、子どものころは店の前の通りを渡れないほどの人出があり、履物屋も10軒ほどあったと話している。冊子の時点で残っていたのはこの店だけだった。",
+        "year": 1865,
+        "yearEnd": null,
+        "yearText": "慶応元年（1865年）",
+        "era": "kinsei",
+        "areas": ["shinagawa"],
+        "categories": [
+          "industry",
+          "life"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1873-kashizashiki-kisoku",
+          "ev-1916-shogi-harimise-haishi"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-hyakunenryoku",
+            "locator": "27頁「丸屋履物店」"
+          }
+        ],
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "id": "ev-1882-yutakacho-kamisuki",
+        "name": "いまの豊町で、岡島幸次郎が紙すきを始める",
+        "summary": "明治15年、岡島幸次郎が、いまの豊町で和紙を作る仕事を始めた。",
+        "description": "家業はしばらく和紙作りを続けたあと、戦後に大崎広小路で文具の卸と小売の店になった。当時、店の周りには東京通信工業（いまのソニー）など、いくつもの大きな会社が社屋を構えていて、その社員が使う文具や事務用品の注文が増えていったという。",
+        "year": 1882,
+        "yearEnd": null,
+        "yearText": "明治15年（1882年）",
+        "era": "meiji",
+        "areas": ["ebara"],
+        "categories": ["industry"],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-hyakunenryoku",
+            "locator": "28頁「株式会社オカジマ」"
+          }
+        ],
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "id": "ev-1895-akioka-senbei",
+        "name": "北品川に、海苔を巻いた「品川巻」を売るせんべいの店が開く",
+        "summary": "明治28年、秋岡松蔵が北品川でせんべいの店を始めた。海苔の漁師から仕入れた海苔を棒の形のあられに巻き、「品川巻」として売り出した。",
+        "description": "当時の品川一帯は海苔の名産地だった。戦中から戦後にかけては米が手に入らず店を休んだが、米が出回るようになると再開した。大正元年（1912年）には、同じ北品川に、品川の海苔を作って料亭や寿司屋に納める店もできている。",
+        "year": 1895,
+        "yearEnd": null,
+        "yearText": "明治28年（1895年）",
+        "era": "meiji",
+        "areas": ["shinagawa"],
+        "categories": [
+          "industry",
+          "life"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1883-nori-ishoku",
+          "ev-1962-gyogyoken-hoki"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-hyakunenryoku",
+            "locator": "33頁「せんべい処あきおか」"
+          },
+          {
+            "ref": "sgw-hyakunenryoku",
+            "locator": "37頁「品川屋海苔店」"
+          }
+        ],
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "id": "ev-1960-minamishinagawa-supermarket",
+        "name": "南品川の酒屋が、スーパーマーケットに変わる",
+        "summary": "昭和35年、天妙国寺の門前で代々続いてきた酒屋「平野屋」が、当時はまだ珍しかったスーパーマーケットの形に店を変えた。",
+        "description": "戦後のこのあたりには海外向けの豆電球を作る工場が並び、それぞれ100人以上が働いていた。店は工場を相手に酒や乾物を売っていたが、工場が減って商売の形を変える必要があったという。店の始まりは寛政12年（1800年）とされる。",
+        "year": 1960,
+        "yearEnd": null,
+        "yearText": "昭和35年（1960年）",
+        "era": "showa-post",
+        "areas": ["shinagawa"],
+        "categories": [
+          "life",
+          "industry"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1946-xmas-bulb-yushutsu",
+          "ev-1971-xmas-bulb-decline"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-hyakunenryoku",
+            "locator": "23頁「株式会社平野屋堀江商店」"
+          }
+        ],
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "id": "ev-1910-takigen-osakimachi",
+        "name": "大崎町に、鍋や釜を売る瀧源商店が開く",
+        "summary": "明治43年3月18日、荏原郡大崎町325番地に、鍋や釜を売る瀧源商店（いまのタキゲン製造）が開いた。",
+        "description": "昭和20年（1945年）の戦災で営業所と工場を失い、翌年、いまの西五反田一丁目で再開した。戦後の五反田の周りには、配電盤や分電盤の箱を作る業者が多くいた。店は、その箱の取っ手の形や材質がメーカーごとにばらばらなことに目をつけ、産業用の金具を扱う会社になっていった。",
+        "year": 1910,
+        "yearEnd": null,
+        "yearText": "明治43年（1910年）3月18日",
+        "era": "meiji",
+        "areas": ["osaki"],
+        "categories": ["industry"],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "takigen-gaiyo",
+            "locator": "「会社概要」創立・沿革1910年・1945年・1946年の項"
+          },
+          {
+            "ref": "sgw-hyakunenryoku",
+            "locator": "12頁「タキゲン製造株式会社」"
+          }
+        ],
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "id": "ev-1916-kogyo-seisakusho",
+        "name": "大崎電気工業の前身、弘業製作所が、いまの品川区で創業する",
+        "summary": "大正5年8月、電気器具を作る弘業製作所が、いまの品川区で創業した。",
+        "description": "昭和16年（1941年）4月に大崎工業を合併し、社名を大崎電気工業に改めた。戦災で焼けた工場を戦後に建て直し、昭和24年（1949年）に最初の電力量計を作った。出典には、創業した場所の町名までは書かれていない。",
+        "year": 1916,
+        "yearEnd": null,
+        "yearText": "大正5年（1916年）8月",
+        "era": "taisho",
+        "areas": ["ward"],
+        "categories": ["industry"],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "osaki-denki-enkaku",
+            "locator": "「大崎電気グループの歴史」1916年・1941年の項"
+          },
+          {
+            "ref": "sgw-hyakunenryoku",
+            "locator": "13頁「大崎電気工業株式会社」"
+          }
+        ],
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "id": "ev-1920-toyo-seikan-tokyo-kojo",
+        "name": "東洋製罐が、いまの東五反田に東京工場を設ける",
+        "summary": "大正9年、缶詰の缶を作る東洋製罐が、いまの東五反田に東京工場を設けた。会社が大阪で生まれてから3年後のことだった。",
+        "description": "ぶりきに印刷する大きな機械を入れて缶作りを広げ、関東大震災のあとは、缶詰のほかに美術缶などの注文も増えて工場を建て増した。戦後しばらくは物が足りず、紙の缶を作っていた。昭和42年（1967年）には美術缶の専門工場になった。",
+        "year": 1920,
+        "yearEnd": null,
+        "yearText": "大正9年（1920年）",
+        "era": "taisho",
+        "areas": ["osaki"],
+        "categories": ["industry"],
+        "certainty": "fact",
+        "relatedEvents": ["ev-2000-toyo-seikan-tokyo-kojo-heisa"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "tskg-enkaku",
+            "locator": "「沿革」1917年・1920年の項"
+          },
+          {
+            "ref": "sgw-hyakunenryoku",
+            "locator": "16頁「東洋製罐グループホールディングス株式会社」"
+          }
+        ],
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "id": "ev-1931-ishikawa-shiki-togoshi",
+        "name": "西洋料理に使う紙の器を作る石川商店が、戸越に工場を移す",
+        "summary": "昭和6年、西洋料理に添える紙の器を作る石川商店（いまの泰正）が、戸越に工場を移した。",
+        "description": "石川禮興が明治24年（1891年）に、西洋料理店「築地精養軒」の創業者・北村重威の指導を受けて始めた仕事だった。昭和20年（1945年）の空襲で工場が全焼していったん解散したが、2年後、3代目が焼け跡から機械を掘り出し、直して再開した。",
+        "year": 1931,
+        "yearEnd": null,
+        "yearText": "昭和6年（1931年）",
+        "era": "showa-pre",
+        "areas": ["ebara"],
+        "categories": ["industry"],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-hyakunenryoku",
+            "locator": "31頁「株式会社泰正」"
+          }
+        ],
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "id": "ev-1933-nikon-oi-1gokan",
+        "name": "日本光学の大井の工場に、4階建ての1号館が完成する",
+        "summary": "昭和8年、日本光学工業（いまのニコン）の大井の工場に、4階建ての1号館が完成した。のちに101号館と呼ばれ、平成29年（2017年）に解体された。",
+        "description": "昭和23年（1948年）に発売された小型カメラ「ニコンⅠ型」や、昭和34年（1959年）の一眼レフカメラ「ニコンF」は、この建物で作られた。大井町駅から工場までの約1キロメートルの道は、通勤する社員が多く、いつしか「光学通り」と呼ばれるようになった。",
+        "year": 1933,
+        "yearEnd": null,
+        "yearText": "昭和8年（1933年）",
+        "era": "showa-pre",
+        "areas": ["oi"],
+        "categories": [
+          "industry",
+          "building",
+          "lost"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1918-nikon-oi",
+          "ev-1930-nikon-oi-expand",
+          "ev-2024-nikon-honsha-nishioi"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-hyakunenryoku",
+            "locator": "15頁「株式会社ニコン」"
+          }
+        ],
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "id": "ev-1934-mitsumura-osaki",
+        "name": "光村原色版印刷所が、大崎に社屋と工場を建てて移る",
+        "summary": "昭和9年、美術印刷で知られた光村原色版印刷所（いまの光村印刷）が、大崎に写真スタジオ、印刷工場、社屋を建てて移ってきた。",
+        "description": "明治34年（1901年）に光村利藻が神戸で始めた会社がもとで、大正3年（1914年）に東京の神田神保町で印刷所を開いていた。昭和24年（1949年）には、教科書を出すために光村図書出版を設立した。いまの本社のビルは平成8年（1996年）に完成した。",
+        "year": 1934,
+        "yearEnd": null,
+        "yearText": "昭和9年（1934年）",
+        "era": "showa-pre",
+        "areas": ["osaki"],
+        "categories": ["industry"],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "mitsumura-enkaku",
+            "locator": "「沿革」1901年・1914年・1928年・1934年・1949年の項"
+          },
+          {
+            "ref": "sgw-hyakunenryoku",
+            "locator": "10頁「光村印刷株式会社」"
+          }
+        ],
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "id": "ev-2000-toyo-seikan-tokyo-kojo-heisa",
+        "name": "東洋製罐の東京工場が閉じ、東五反田での80年の缶作りが終わる",
+        "summary": "平成12年、東洋製罐の東京工場が横浜工場に統合されて閉じた。大正9年（1920年）から続いた東五反田の工場だった。",
+        "description": "跡地には平成23年（2011年）に大崎フォレストビルディングが完成し、会社は翌年、本社をここへ移した。1階には、容器と包装の歴史を見せる容器文化ミュージアムがある（平成30年・2018年の時点）。",
+        "year": 2000,
+        "yearEnd": null,
+        "yearText": "平成12年（2000年）",
+        "era": "heisei-reiwa",
+        "areas": ["osaki"],
+        "categories": [
+          "industry",
+          "lost"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1920-toyo-seikan-tokyo-kojo",
+          "ev-2015-park-city-osaki"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "tskg-enkaku",
+            "locator": "「沿革」2000年・2011年・2012年の項"
+          },
+          {
+            "ref": "sgw-hyakunenryoku",
+            "locator": "16頁「東洋製罐グループホールディングス株式会社」"
+          }
+        ],
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "id": "ev-1925-ikeda-kikunae-tei",
+        "name": "うま味を発見した化学者の池田菊苗が、いまの豊町に鉄筋コンクリートの家を建てる",
+        "summary": "大正14年、昆布のだしから「うま味」のもとを見つけた化学者・池田菊苗の、住まいを兼ねた研究室が、いまの豊町に建てられた。木造の家がまだ多かった時代の、鉄筋コンクリートの家だった。",
+        "description": "学校の説明によれば、池田は東京帝国大学の教授で、明治40年（1907年）に昆布の煮汁からグルタミン酸ナトリウムを取り出した。これはのちに「味の素」の名で売り出されている。建物は戦災を免れ、戦後は音楽学校の校舎になった。いまも品川学藝高等学校の1号館として、レッスン室や小ホールに使われている。",
+        "year": 1925,
+        "yearEnd": null,
+        "yearText": "大正14年（1925年）",
+        "era": "taisho",
+        "areas": ["ebara"],
+        "categories": [
+          "building",
+          "culture"
+        ],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1947-nihon-ongaku-gakko"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "shinagawa-gakugei-annai",
+            "locator": "「1号館の歴史」"
+          },
+          {
+            "ref": "sgw-hyakunenryoku",
+            "locator": "20頁「学校法人三浦学園」"
+          }
+        ],
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "id": "ev-1947-nihon-ongaku-gakko",
+        "name": "明治生まれの音楽学校、日本音楽学校が、豊町に校舎を移す",
+        "summary": "昭和22年、日本音楽学校が校舎を豊町に移した。明治36年（1903年）に山田源一郎が神田に開いた音楽遊戯協会に始まり、学園は日本で最初の私立の音楽学校だったとしている。",
+        "description": "戦争中、中野にあった校舎が陸軍に接収されることになり、大森高等音楽院の院長だった三浦泰が学校を引き継いだ。豊町では昭和24年（1949年）に附属幼稚園を、昭和25年（1950年）に日本音楽高等学校を開いた。高校は令和5年（2023年）に品川学藝高等学校と名を改め、男女共学になった。",
+        "year": 1947,
+        "yearEnd": null,
+        "yearText": "昭和22年（1947年）",
+        "era": "showa-post",
+        "areas": ["ebara"],
+        "categories": [
+          "culture",
+          "admin"
+        ],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1925-ikeda-kikunae-tei"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-hyakunenryoku",
+            "locator": "20頁「学校法人三浦学園」"
+          },
+          {
+            "ref": "miura-gakuen-ayumi",
+            "locator": "「学校法人 三浦学園のあゆみ」明治36年・昭和24年・昭和25年の項"
+          },
+          {
+            "ref": "shinagawa-gakugei-annai",
+            "locator": "「沿革」2023年の項"
+          }
+        ],
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "id": "ev-1973-oi-seiso-kojo",
+        "name": "いまの八潮一丁目に、大井清掃工場が開く（いまの品川清掃工場）",
+        "summary": "昭和48年9月、いまの八潮一丁目に、ごみを燃やして処理する清掃工場が開いた。平成18年（2006年）に設備を造り替え、いまの品川清掃工場になっている。",
+        "description": "東京都が行っていた清掃事業は平成12年（2000年）4月に23区へ移され、工場は23区がつくる東京二十三区清掃一部事務組合に引き継がれた。平成13年（2001年）3月に、設備を入れ替えるため運転を止めた。",
+        "year": 1973,
+        "yearEnd": null,
+        "yearText": "昭和48年（1973年）9月",
+        "era": "showa-post",
+        "areas": ["yashio"],
+        "categories": [
+          "admin",
+          "life"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1924-osaki-jinkai-shokyakujo",
+          "ev-1983-yashio-chiiki-netsu",
+          "ev-2000-seiso-jigyo-ikan",
+          "ev-2006-shinagawa-seiso-kojo"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "seiso-shinagawa-kankyo-2025",
+            "locator": "「はじめに」"
+          },
+          {
+            "ref": "seiso-ichikumi-jigyogaiyo-r8",
+            "locator": "表Ⅵ－５「東京二十三区清掃一部事務組合事業史年表」114〜115頁"
+          }
+        ],
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "id": "ev-1983-yashio-chiiki-netsu",
+        "name": "清掃工場でごみを燃やした熱が、八潮団地の冷暖房に使われ始める",
+        "summary": "昭和58年度、大井清掃工場（いまの品川清掃工場）が、ごみを燃やしたときに出る熱を、八潮団地の地域冷暖房を営む東京熱供給に売り始めた。",
+        "description": "清掃工場の熱を有償で送る取り組みは、光が丘の団地に送る取り組みとあわせて、この年度に始まった。品川清掃工場の熱の供給は、令和8年（2026年）4月の時点でも続いている。",
+        "year": 1983,
+        "yearEnd": null,
+        "yearText": "昭和58年度（1983年度）",
+        "era": "showa-post",
+        "areas": ["yashio"],
+        "categories": [
+          "life",
+          "admin"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1973-oi-seiso-kojo",
+          "ev-1983-yashio-parktown-nyukyo"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "seiso-ichikumi-jigyogaiyo-r8",
+            "locator": "「ごみ焼却熱の有効利用」エ 熱供給、表Ⅲ－20"
+          }
+        ],
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "id": "ev-2006-shinagawa-seiso-kojo",
+        "name": "大井清掃工場の設備が造り替えられ、品川清掃工場として完成する",
+        "summary": "平成18年3月、八潮の大井清掃工場の設備を造り替える工事が終わり、品川清掃工場として完成した。1日に300トンを燃やせる炉を2つ備え、その熱で発電もする。",
+        "description": "工事は平成14年（2002年）9月に始まり、建設費は275億円だった。完成した年の7月には、プラスチックのごみを燃やして熱を使うために試しに集めたごみの受け入れが、この工場で始まった。",
+        "year": 2006,
+        "yearEnd": null,
+        "yearText": "平成18年（2006年）3月",
+        "era": "heisei-reiwa",
+        "areas": ["yashio"],
+        "categories": [
+          "admin",
+          "life"
+        ],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1973-oi-seiso-kojo"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "seiso-shinagawa-gaiyo",
+            "locator": "「概要」の表"
+          },
+          {
+            "ref": "seiso-ichikumi-jigyogaiyo-r8",
+            "locator": "表Ⅵ－５「東京二十三区清掃一部事務組合事業史年表」114〜115頁"
+          },
+          {
+            "ref": "tokyo-assess-shinagawa-seiso",
+            "locator": "「対象事業」「工事完了届」"
+          }
+        ],
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "id": "ev-1995-musashikoyama-kasai",
+        "name": "武蔵小山商店街で火災が起きる",
+        "summary": "平成7年3月、武蔵小山商店街で火災が起きた。",
+        "description": "小山三丁目の時計と眼鏡の店は、延焼は免れたものの、消火の放水で水浸しになった。商店街の人たちが商品を運び出すのを手伝い、店はその年のうちに再開できたという。出典はこの店の話を伝えるもので、火災の全体の規模は書かれていない。",
+        "year": 1995,
+        "yearEnd": null,
+        "yearText": "平成7年（1995年）3月",
+        "era": "heisei-reiwa",
+        "areas": ["ebara"],
+        "categories": ["life"],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-hyakunenryoku",
+            "locator": "36頁「株式会社東京堂」"
+          }
+        ],
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "id": "ev-2015-eizoku-jigyosho-kensho",
+        "name": "区が、100年以上続く事業所をたたえる制度を始める",
+        "summary": "平成27年度、区は、創業から100年以上たち、区内で70年以上続いている事業所の顕彰を始めた。最初の年は22の事業所を選び、平成28年（2016年）2月24日に式典を開いた。",
+        "description": "平成29年度までの3年間に59の事業所が選ばれた。創業した時代は、江戸時代が13、明治時代が29、大正時代が17だった。区は平成30年（2018年）1月、59の事業所の歩みをまとめた冊子『しながわ百年力』を出した。",
+        "year": 2015,
+        "yearEnd": null,
+        "yearText": "平成27年度（2015年度）",
+        "era": "heisei-reiwa",
+        "areas": ["ward"],
+        "categories": [
+          "admin",
+          "industry"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-hyakunenryoku",
+            "locator": "2頁「『しながわ百年力』発行にあたって」、3頁「品川区永年継続事業所顕彰事業とは」、4頁「ダイジェスト」"
+          }
+        ],
+        "verifiedAt": "2026-12-16"
       }
   ]
 };
