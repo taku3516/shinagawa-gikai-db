@@ -568,6 +568,174 @@ window.SHINAGAWA_DB.rekishi = {
       "note": "商店街の成り立ちと地名の由来。言い伝えとして書かれた部分は、確からしさを「伝承」にする。"
     },
     {
+      "id": "tokyo-mekama-rittai-2010",
+      "label": "東京都建設局「東急目蒲線（目黒〜洗足駅付近間）連続立体交差事業」（平成22年2月）",
+      "publisher": "東京都建設局",
+      "url": "https://www.gaisokkyo.jp/doromanage/wp-content/uploads/2017/10/pro-22-7.pdf",
+      "note": "事業の範囲・期間・費用と、地下鉄との直通運転の時期を使う。範囲は目黒区にもまたがる。"
+    },
+    {
+      "id": "sgw-meguro-sen-rittai",
+      "label": "品川区「目黒線連続立体交差事業」（平成19年3月20日更新、保存版）",
+      "publisher": "品川区",
+      "url": "https://web.archive.org/web/20251105165040/http://www.city.shinagawa.tokyo.jp/PC/kankyo/kankyo-toshiseibi/kankyo-toshiseibi-shigaichi/hpg000001098.html",
+      "note": "都市計画の決定から地下化の完了までの日付が載る。区の公式サイトの改修でページが無くなったため、保存版を指す。"
+    },
+    {
+      "id": "meguro-tayori-18",
+      "label": "目黒区教育委員会『めぐろ歴史資料館・文化財だより』第18号（令和5年3月）",
+      "publisher": "目黒区教育委員会",
+      "url": "https://www.city.meguro.tokyo.jp/documents/6303/tayori18.pdf",
+      "note": "平成12年8月に目蒲線が目黒線と東急多摩川線に分かれたことを確かめるのに使う。"
+    },
+    {
+      "id": "sgw-kensetsu-iinkai-20201130",
+      "label": "品川区議会 建設委員会資料「連続立体交差事業と駅周辺のまちづくりについて」（令和2年11月30日）",
+      "publisher": "品川区議会",
+      "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/2020.11.30.ken03.pdf",
+      "note": "目黒線の立体化のあとの、線路跡の緑道と武蔵小山駅の駅前広場の説明を使う。"
+    },
+    {
+      "id": "keikyu-rekishikan",
+      "label": "京浜急行電鉄「京急歴史館」年代記",
+      "publisher": "京浜急行電鉄",
+      "url": "https://www.keikyu.co.jp/history/chronology05.html",
+      "note": "会社の公式の年表。1990年の項は「飛躍期」のページ（chronology06.html）にある。区外の路線の項目は使わない。"
+    },
+    {
+      "id": "norimono-togo-eki",
+      "label": "乗りものニュース「『実は別々の駅でした』東京『統合駅』5選」",
+      "publisher": "メディア・ヴァーグ",
+      "url": "https://trafficnews.jp/post/113422/2",
+      "note": "新馬場駅と旗の台駅の成り立ちの解説。区史と会社の年表に無い経緯を補うために使う。沿革の文章は写さず、年・数・場所の事実だけを自分の言葉で書いている。"
+    },
+    {
+      "id": "gatecity-osaki-gaiyo",
+      "label": "ゲートシティ大崎「開発概要」",
+      "publisher": "ゲートシティ大崎",
+      "url": "https://www.gatecity.jp/about/outline.html",
+      "note": "再開発の経緯と建物の概要。規模を比べる評価の言葉は使わない。沿革の文章は写さず、年・数・場所の事実だけを自分の言葉で書いている。"
+    },
+    {
+      "id": "sgw-osaki-higashi4-guideline",
+      "label": "大崎駅東口第4地区まちづくり連絡会「大崎駅東口第4地区まちづくりガイドライン」（令和元年11月、保存版）",
+      "publisher": "品川区",
+      "url": "https://web.archive.org/web/20241213082314/https://www.city.shinagawa.tokyo.jp/contentshozon2023/osaki_east4_gl_old.pdf",
+      "note": "東口の再開発の完成の年を、ほかの資料と比べるために使う。"
+    },
+    {
+      "id": "naikakufu-osaki-profile",
+      "label": "内閣府「大崎駅周辺地域のプロフィール」（令和6年4月1日現在）",
+      "publisher": "内閣府地方創生推進事務局",
+      "url": "https://www.chisou.go.jp/tiiki/toshisaisei/kinkyuseibi_list/pdf/profile/13_oosakieki.pdf",
+      "note": "都市再生緊急整備地域の中の再開発ごとに、面積・用途・着工と竣工の年月が載る。まだ完成していない事業は項目にしない。"
+    },
+    {
+      "id": "tokyo-nishishinagawa-1",
+      "label": "東京都都市整備局「西品川一丁目地区（組合施行）」",
+      "publisher": "東京都都市整備局",
+      "url": "https://www.toshiseibi.metro.tokyo.lg.jp/documents/d/toshiseibi/pdf_bosai_pdf_kushi_data_9_16",
+      "note": "再開発の計画と経緯。竣工の日ではなく、工事完了の公告の日が載る。"
+    },
+    {
+      "id": "tokyo-meguro-ekimae-saikaihatsu",
+      "label": "東京都都市整備局「目黒駅前地区第一種市街地再開発事業」（平成30年3月31日現在、保存版）",
+      "publisher": "東京都都市整備局",
+      "url": "https://web.archive.org/web/20221207085936/https://www.toshiseibi.metro.tokyo.lg.jp/cpproject/field/meguro/saikaihatsu1.html",
+      "note": "再開発の計画と、認可から完成までの年月。"
+    },
+    {
+      "id": "tokyo-musashikoyama-palm",
+      "label": "東京都都市整備局「武蔵小山パルム駅前地区第一種市街地再開発事業」",
+      "publisher": "東京都都市整備局",
+      "url": "https://www.toshiseibi.metro.tokyo.lg.jp/machizukuri/shigaichi_seibi/sai-kai/saikaihatsu/musasikoyama_9_18",
+      "note": "再開発の計画と、認可から完成までの年月。"
+    },
+    {
+      "id": "meguro-ringyo-shikenjo",
+      "label": "目黒区「歴史を訪ねて 林業試験場」",
+      "publisher": "目黒区",
+      "url": "https://www.city.meguro.tokyo.jp/shougaigakushuu/bunkasports/rekishibunkazai/ringyo.html",
+      "note": "試験場は目黒区と品川区にまたがっていた。昭和54年から昭和60年の区の月刊誌の記事をもとにした読み物。沿革の文章は写さず、年・数・場所の事実だけを自分の言葉で書いている。"
+    },
+    {
+      "id": "tokyo-rinshinomori-seibi-2020",
+      "label": "東京都「都立林試の森公園の整備計画」答申（令和2年3月4日）",
+      "publisher": "東京都公園審議会",
+      "url": "https://www.kensetsu.metro.tokyo.lg.jp/documents/d/kensetsu/000047555",
+      "note": "開園の日と、林業試験場の移転の決定から開園までの経緯を使う。locator は資料に印刷されたページ番号。"
+    },
+    {
+      "id": "hara-museum-about",
+      "label": "原美術館「美術館について」",
+      "publisher": "アルカンシエール美術財団",
+      "url": "https://www.haramuseum.or.jp/jp/hara/about/",
+      "note": "美術館の開館から活動の終了までと、建物の紹介。沿革の文章は写さず、年・数・場所の事実だけを自分の言葉で書いている。"
+    },
+    {
+      "id": "bijutsutecho-hara-2020",
+      "label": "美術手帖「いま、原美術館を見つめ直す。」",
+      "publisher": "美術手帖",
+      "url": "https://bijutsutecho.com/magazine/insight/19057",
+      "note": "戦後の接収から美術館の開館までの経緯を補う。閉館の前に書かれたため、閉館の時期は美術館の公式サイトによる。沿革の文章は写さず、年・数・場所の事実だけを自分の言葉で書いている。"
+    },
+    {
+      "id": "bijutsutecho-hara-2021",
+      "label": "美術手帖「品川の旧原美術館、解体工事へ」",
+      "publisher": "美術手帖",
+      "url": "https://bijutsutecho.com/magazine/news/headline/24067",
+      "note": "解体工事の予定の期間を使う。工事が終わったことの根拠にはしない。"
+    },
+    {
+      "id": "kume-museum-yurai",
+      "label": "久米美術館「当館概要・由来」",
+      "publisher": "久米美術館",
+      "url": "https://kume-museum.com/museum/",
+      "note": "目黒駅前の土地と久米家の関わり。沿革の文章は写さず、年・数・場所の事実だけを自分の言葉で書いている。"
+    },
+    {
+      "id": "okayama-ikedayama",
+      "label": "岡山県東京事務所「池田山公園（品川区東五反田）岡山藩下屋敷」",
+      "publisher": "岡山県",
+      "url": "https://www.pref.okayama.jp/page/detail-29236.html",
+      "note": "岡山藩の下屋敷の跡が公園になるまでの紹介。屋敷の広さは資料によって違うため、使わない。沿革の文章は写さず、年・数・場所の事実だけを自分の言葉で書いている。"
+    },
+    {
+      "id": "sgw-kanko-ikedayama",
+      "label": "しながわ観光協会「池田山公園」",
+      "publisher": "しながわ観光協会",
+      "url": "https://shinagawa-kanko.or.jp/spot/tokyo-park-ikedayama/",
+      "note": "開園の年を、ほかの資料と比べるために使う。"
+    },
+    {
+      "id": "impress-gotanda-jp-2024",
+      "label": "Impress Watch「ゆうぽうと跡地『五反田JPビル』開業」",
+      "publisher": "インプレス",
+      "url": "https://www.watch.impress.co.jp/docs/news/1587530.html",
+      "note": "ゆうぽうとの正式の名と開業の日、跡地の建物の概要を使う。"
+    },
+    {
+      "id": "imagica-rekishi",
+      "label": "IMAGICA GROUP「IMAGICA GROUPの歴史」",
+      "publisher": "株式会社IMAGICA GROUP",
+      "url": "https://www.imagicagroup.co.jp/about/history.html",
+      "note": "昭和10年の創業からの年表。区内の拠点の項目を使う。"
+    },
+    {
+      "id": "rockonpro-imagica-2022",
+      "label": "ROCK ON PRO「IMAGICAエンタテインメントメディアサービス 竹芝メディアスタジオ」（2022年8月25日）",
+      "publisher": "ROCK ON PRO",
+      "url": "https://pro.miroc.co.jp/works/imagicatakeeshiba-proceed2022/",
+      "note": "五反田の拠点が閉じられたことを使う。移転の日は載っていない。"
+    },
+    {
+      "id": "isuzu-enkaku",
+      "label": "いすゞ自動車「歴史・沿革」",
+      "publisher": "いすゞ自動車株式会社",
+      "url": "https://www.isuzu-global.com/ja/company/history.html",
+      "note": "昭和4年からの年表。区内の本社の項目を使う。"
+    },
+    {
       "id": "sgw-machizukuri-ayumi",
       "label": "品川区「第2章 品川区の概況と課題」2.1 市街地形成のあゆみ（まちづくりの検討資料）",
       "publisher": "品川区",
