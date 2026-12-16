@@ -27481,12 +27481,23 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "areas": ["shinagawa"],
         "categories": ["transport"],
         "certainty": "fact",
+        "variants": [
+          {
+            "claim": "燈光会の紙の模型の資料（航路標識便覧表の数字を引く）は、品川燈台の「設置年月」を明治3年（1870年）3月5日とする。社史の3月1日は「点灯」、こちらは「設置」と書かれていて、同じ出来事の日付かどうかは分からない。",
+            "ref": "tokokai-shinagawa-todai",
+            "locator": "1頁「灯台の大きさ等」の設置年月"
+          }
+        ],
         "relatedEvents": ["ev-1957-shinagawa-todai-shoto"],
         "relatedPeople": [],
         "sources": [
           {
             "ref": "shibusawa-shashi",
             "locator": "『日本水産百年史』の年表 明治3年3月1日の項、『日本水産の70年』の年表 明治3年3月1日の項、『日本水産50年史』の年表 明治3年3月1日の項"
+          },
+          {
+            "ref": "tokokai-shinagawa-todai",
+            "locator": "1頁「灯台の大きさ等」の設置年月（明治3年3月5日）"
           }
         ],
         "verifiedAt": "2026-12-16"
