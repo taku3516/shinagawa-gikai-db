@@ -4,6 +4,7 @@ import { readFileSync, mkdtempSync, mkdirSync, readdirSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { createContext, runInContext } from "node:vm";
 import test from "node:test";
 
@@ -104,13 +105,12 @@ test("公開ビルドが作る区議会の .ics は、本会議と委員会を�
     const start = time ? `DTSTART;TZID=Asia/Tokyo:${day.replace(/-/g, "")}T${time.replace(":", "")}00` : `DTSTART;VALUE=DATE:${day.replace(/-/g, "")}`;
     assert.ok(text.includes(start), `補完した ${day} ${label} が入る`);
   }
-  // 収集の前は会期の日程の行から、収集の後は収集した委員会に会期の時刻を付けて入るので、どちらでも時刻つきになる
+  // 収集の前は会期の日程の行から、収集の後は時刻を付けて集めた委員会（scripts/council_times.py）から入るので、どちらでも時刻つきになる
   assert.match(text, /DTSTART;TZID=Asia\/Tokyo:20261216T103000/, "12/16 の議会運営委員会が時刻つきで入る");
   // 収集した委員会は、時刻が付くものは時刻つき、付かないものは終日の予定になる
   const starts = new Map(text.split("BEGIN:VEVENT").slice(1).map(block => [/^UID:([^\r\n]+)/m.exec(block)[1], /^DTSTART[^:]*:([^\r\n]+)/m.exec(block)[1]]));
-  const timed = plain(council.withSessionTimes(plain(committees), plain(sessions)));
-  assert.ok(timed.some(item => item.startTime), "時刻の付く委員会がある");
-  for (const item of timed) {
+  assert.ok(committees.some(item => item.startTime), "時刻の付く委員会がある");
+  for (const item of committees) {
     const day = item.dates[0].replace(/-/g, "");
     const expected = item.startTime ? `${day}T${item.startTime.replace(":", "")}00` : day;
     assert.equal(starts.get(`${item.id}-${day}@shinagawa-gikai-db`), expected, `${item.dates[0]} ${item.title}`);
@@ -139,44 +139,12 @@ test("同じ日に補う委員会が2つあっても、予定のIDは重なら�
   assert.equal(day[0].id, "council-committee-r08-4t-20261208", "1件目のIDは変えない（購読中の予定が二重にならないように）");
 });
 
-test("収集した委員会に、会期の日程の開会時刻を付ける（日付と委員会の種類が合う行だけ）", () => {
-  const session = events => [{ id: "t", name: "試験", start: "2030-01-01", end: "2030-01-31", source: { url: "" }, events }];
-  const item = (title, day, startTime = "") => ({ id: `${title}${day}`, title, dates: [day], startTime, timeText: startTime });
-  const time = (title, day, rows, startTime) => {
-    const [result] = plain(council.withSessionTimes([item(title, day, startTime)], session(rows)));
-    return [result.startTime, result.timeText];
-  };
-  const standing = ["2030-01-08", "常任委員会", "委員会", "10:00"], unei = ["2030-01-08", "議会運営委員会", "委員会", "12:45"];
-  const special = ["2030-01-09", "特別委員会", "委員会", "10:00"], budget = ["2030-01-10", "予算特別委員会", "委員会", "09:30"];
-  for (const title of ["総務委員会", "区民委員会", "厚生委員会", "建設委員会", "文教委員会"]) {
-    assert.deepEqual(time(title, "2030-01-08", [standing, unei]), ["10:00", "10:00開会（会期の日程による）"], title);
-  }
-  assert.equal(time("議会運営委員会", "2030-01-08", [standing, unei])[0], "12:45");
-  assert.equal(time("SDGs推進特別委員会", "2030-01-09", [special])[0], "10:00");
-  // 合う行が無い・時刻が空・決められないときは、推測で埋めない
-  assert.deepEqual(time("議会運営委員会", "2030-01-08", [standing]), ["", ""], "常任委員会の時刻を流用しない");
-  assert.deepEqual(time("総務委員会", "2030-01-20", [standing]), ["", ""], "日程に無い日");
-  assert.deepEqual(time("SDGs推進特別委員会", "2030-01-10", [budget]), ["", ""], "予算特別委員会の時刻を流用しない");
-  assert.deepEqual(time("議会運営委員会", "2030-01-08", [["2030-01-08", "議会運営委員会", "委員会", ""]]), ["", ""], "公式にも時刻が無い");
-  assert.deepEqual(time("総務委員会", "2030-01-08", [standing, ["2030-01-08", "常任委員会", "委員会", "13:00"]]), ["", ""], "時刻が2通りある");
-  assert.deepEqual(time("総務委員会", "2030-01-08", [["2030-01-08", "総務委員会", "本会議", "13:00"]]), ["", ""], "本会議の行は見ない");
-  assert.deepEqual(time("名前の分からない委員会", "2030-01-08", [standing]), ["", ""], "種類が分からない委員会");
-  assert.equal(time("総務委員会", "2030-01-08", [standing], "11:00")[0], "11:00", "すでに時刻があれば変えない");
-  // 元のデータは書き換えない
-  const source = item("総務委員会", "2030-01-08");
-  council.withSessionTimes([source], session([standing]));
-  assert.equal(source.startTime, "");
-});
-
-test("実データ：会期の日程に時刻がある日の委員会は、すべて時刻つきになる", () => {
-  const committees = plain(events.events.filter(item => item.sourceId === "gikai-committee"));
-  const timed = plain(council.withSessionTimes(committees, plain(sessions)));
-  assert.equal(timed.length, committees.length);
-  const scheduled = new Set(sessions.flatMap(session => session.events.filter(row => row[2] === "委員会" && row[3] && !/^(予算|決算)特別委員会$/.test(row[1])).map(row => row[0])));
-  for (const item of timed) {
-    if (scheduled.has(item.dates[0])) assert.match(item.startTime, /^\d{2}:\d{2}$/, `${item.dates[0]} ${item.title}`);
-    else assert.equal(item.startTime, "", `${item.dates[0]} ${item.title} は会期の日程に無い`);
-  }
+test("収集のときに時刻を付ける側（Python）が、会期の日程の行をこのデータと同じに読む", () => {
+  // council-sessions.js はJSONではないので、Python側は行の形で読んでいる。書き方が変わって読み落とすと時刻が消える
+  const script = "import json, sys; sys.path.insert(0, sys.argv[1]); import council_times; print(json.dumps(council_times.read_session_rows()))";
+  const run = spawnSync("python3", ["-c", script, fileURLToPath(new URL(".", import.meta.url))], { encoding: "utf8" });
+  assert.equal(run.status, 0, run.stderr);
+  assert.deepEqual(JSON.parse(run.stdout), plain(sessions).flatMap(session => session.events));
 });
 
 test("会議の指定がないときは、開催中の会期、無ければ直近に始まった会期を選ぶ", () => {
