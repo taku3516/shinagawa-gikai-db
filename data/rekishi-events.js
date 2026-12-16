@@ -256,10 +256,17 @@ window.SHINAGAWA_DB.rekishiEvents = {
       "areas": ["oi"],
       "categories": ["admin"],
       "certainty": "fact",
-      "relatedEvents": [],
+      "relatedEvents": [
+        "ev-1984-nishioi-ryokuchi-koen"
+      ],
       "relatedPeople": ["pe-ito-hirobumi"],
       "relatedPlaces": ["pl-45b14d4676"],
-      "sources": [{ "ref": "sgw-bunkazai", "locator": "大井地区の指定文化財 史跡第19号「伊藤博文墓」" }],
+      "sources": [
+        {
+          "ref": "sgw-bunkazai",
+          "locator": "大井地区の指定文化財 史跡第19号「伊藤博文墓」"
+        }
+      ],
       "verifiedAt": "2026-11-19"
     },
     {
@@ -284,18 +291,33 @@ window.SHINAGAWA_DB.rekishiEvents = {
       "id": "ev-1938-seiseki-park",
       "name": "品川宿本陣跡が公園となり、聖蹟公園と名づけられる",
       "summary": "昭和13年、本陣跡が公園となった。明治元年に明治天皇の行在所となったことにちなみ、聖蹟公園と命名された。",
-      "description": "現在は区立聖蹟公園として、史跡とともに保存されている。",
+      "description": "現在は区立聖蹟公園として、史跡とともに保存されている。区の公園の台帳は、開設の日を11月5日とする。",
       "year": 1938,
       "yearEnd": null,
-      "yearText": "昭和13年（1938年）",
+      "yearText": "昭和13年（1938年）11月5日",
       "era": "showa-pre",
       "areas": ["shinagawa"],
-      "categories": ["admin", "culture"],
+      "categories": [
+        "admin",
+        "culture"
+      ],
       "certainty": "fact",
-      "relatedEvents": ["ev-1868-anzaisho", "ev-1872-shukueki-abolished"],
+      "relatedEvents": [
+        "ev-1868-anzaisho",
+        "ev-1872-shukueki-abolished"
+      ],
       "relatedPeople": ["pe-ohashi-seitaro"],
-      "sources": [{ "ref": "sgw-bunkazai", "locator": "品川地区の指定文化財 史跡第7号「東海道品川宿本陣跡」" }],
-      "verifiedAt": "2026-11-19"
+      "sources": [
+        {
+          "ref": "sgw-bunkazai",
+          "locator": "品川地区の指定文化財 史跡第7号「東海道品川宿本陣跡」"
+        },
+        {
+          "ref": "sgw-koen-daicho-r06",
+          "locator": "6頁 4番「聖蹟公園」"
+        }
+      ],
+      "verifiedAt": "2026-12-16"
     },
     {
       "id": "ev-1947-ward-founded",
@@ -1029,15 +1051,16 @@ window.SHINAGAWA_DB.rekishiEvents = {
           "industry"
         ],
         "certainty": "fact",
-        "relatedEvents": [
-          "ev-1806-takenoko-hi"
-        ],
         "variants": [
           {
             "claim": "区史（産業）は、孟宗竹を手に入れた廻船問屋の栽培のはじまりを「寛政年間（1789〜1800年）」と記し、寛政元年とは特定していない。",
             "ref": "sgw-kushi-tsushi-jo",
             "locator": "四 近世編（五）産業「品川の農業」807〜811頁"
           }
+        ],
+        "relatedEvents": [
+          "ev-1806-takenoko-hi",
+          "ev-1990-ikegami-line-ue-koen"
         ],
         "relatedPeople": ["pe-yamaji-jirobe"],
         "relatedPlaces": [
@@ -5818,7 +5841,8 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "certainty": "fact",
         "relatedEvents": [
           "ev-1695-ishibashi",
-          "ev-1658-shimo-hebikubo-kosuu"
+          "ev-1658-shimo-hebikubo-kosuu",
+          "ev-1994-asahi-koen"
         ],
         "relatedPeople": [],
         "sources": [
@@ -6322,7 +6346,10 @@ window.SHINAGAWA_DB.rekishiEvents = {
         ],
         "categories": ["transport"],
         "certainty": "fact",
-        "relatedEvents": ["ev-1928-ikegami-gotanda"],
+        "relatedEvents": [
+          "ev-1928-ikegami-gotanda",
+          "ev-1990-ikegami-line-ue-koen"
+        ],
         "relatedPeople": [],
         "sources": [
           {
@@ -6879,7 +6906,8 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "certainty": "fact",
         "relatedEvents": [
           "ev-1932-shigun-gappei-kettei",
-          "ev-1947-ward-founded"
+          "ev-1947-ward-founded",
+          "ev-1932-gongenyama-koen"
         ],
         "relatedPeople": [],
         "sources": [
@@ -11698,7 +11726,10 @@ window.SHINAGAWA_DB.rekishiEvents = {
           "water"
         ],
         "certainty": "fact",
-        "relatedEvents": ["ev-1966-shinagawa-saikaihatsu-kenkyukai"],
+        "relatedEvents": [
+          "ev-1966-shinagawa-saikaihatsu-kenkyukai",
+          "ev-2015-shutoko-shinagawa-sen"
+        ],
         "relatedPeople": [],
         "sources": [
           {
@@ -11829,7 +11860,17 @@ window.SHINAGAWA_DB.rekishiEvents = {
           "admin"
         ],
         "certainty": "fact",
-        "relatedEvents": ["ev-1980-yashio-jukyo-hyoji"],
+        "variants": [
+          {
+            "claim": "区の公園の台帳『しながわの公園』は、潮風公園（旧十三号地公園）が、昭和58年（1983年）6月1日付の告示により品川区に所在するとしている。区史の地名辞典が伝える、土地が品川区へ帰属した日（昭和57年10月15日）より後である。帰属とは別の手続きの告示なのかどうかは、確かめられていない。",
+            "ref": "sgw-koen-daicho-r06",
+            "locator": "47頁 1番「潮風公園」"
+          }
+        ],
+        "relatedEvents": [
+          "ev-1980-yashio-jukyo-hyoji",
+          "ev-1974-shiokaze-koen"
+        ],
         "relatedPeople": [],
         "sources": [
           {
@@ -11837,7 +11878,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
             "locator": "大井地区の地名「勝島・八潮地区」〔東八潮〕100頁"
           }
         ],
-        "verifiedAt": "2026-12-14"
+        "verifiedAt": "2026-12-16"
       },
       {
         "id": "ev-1903-shinagawa-shinbashi-densha",
@@ -15242,25 +15283,36 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "id": "ev-1987-shinagawa-kumin-koen",
         "name": "しながわ区民公園がオープンする",
         "summary": "昭和62年（1987年）、しながわ区民公園がオープンした。",
-        "description": "区勢要覧（2026年版）は、昭和62年の項に「しながわ区民公園オープン」と記す。同じ項には、しながわ百景の選定と大崎ニューシティの完成も載っている。",
+        "description": "区勢要覧（2026年版）は、昭和62年の項に「しながわ区民公園オープン」と記す。同じ項には、しながわ百景の選定と大崎ニューシティの完成も載っている。場所は南大井2丁目と勝島3丁目で、令和6年の台帳で広さは約12万7,400平方メートル。海水を入れた人工の湖「勝島の海」や水族館がある。",
         "year": 1987,
         "yearText": "昭和62年（1987年）",
         "era": "showa-post",
-        "areas": ["ward"],
+        "areas": ["oi"],
         "categories": [
           "building",
           "life"
         ],
         "certainty": "fact",
+        "variants": [
+          {
+            "claim": "区の公園の台帳『しながわの公園』は、開設の日を昭和58年（1983年）4月1日とする。昭和62年を「オープン」とする区勢要覧との違いの理由は、台帳に書かれていない。",
+            "ref": "sgw-koen-daicho-r06",
+            "locator": "17頁 91番「しながわ区民公園」"
+          }
+        ],
         "relatedEvents": [],
         "relatedPeople": [],
         "sources": [
           {
             "ref": "sgw-kusei-youran",
             "locator": "区勢要覧（2026年版）「歴史と区のあゆみ」「昭和時代」"
+          },
+          {
+            "ref": "sgw-koen-daicho-r06",
+            "locator": "17頁 91番「しながわ区民公園」"
           }
         ],
-        "verifiedAt": "2026-12-14"
+        "verifiedAt": "2026-12-16"
       },
       {
         "id": "ev-1987-shinagawa-hyakkei",
@@ -17448,7 +17500,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "id": "ev-1996-omori-teien-kakucho",
         "name": "大森貝塚遺跡庭園の敷地が広げられ、現在の姿になる",
         "summary": "平成8年、大森貝塚遺跡庭園の敷地が広げられ、現在の庭園になった。",
-        "description": "一帯は、昭和59年にモースの生誕地であるアメリカ合衆国メイン州ポートランド市と姉妹都市の提携を結んだのを記念して整備され、翌年に庭園として開園した。庭園には学習広場と体験広場があり、モースの銅像、姉妹都市提携の記念碑、貝層の剥離標本が置かれている。",
+        "description": "一帯は、昭和59年にモースの生誕地であるアメリカ合衆国メイン州ポートランド市と姉妹都市の提携を結んだのを記念して整備され、翌年に庭園として開園した。庭園には学習広場と体験広場があり、モースの銅像、姉妹都市提携の記念碑、貝層の剥離標本が置かれている。区の公園の台帳は、公園としての開設の日を、敷地が広げられた平成8年の4月1日としている。",
         "year": 1996,
         "yearEnd": null,
         "yearText": "平成8年（1996年）",
@@ -17469,9 +17521,13 @@ window.SHINAGAWA_DB.rekishiEvents = {
           {
             "ref": "sgw-rekishikan-kaisetsu-02",
             "locator": "品川歴史館解説シート「大森貝塚」（2020年3月）2頁"
+          },
+          {
+            "ref": "sgw-koen-daicho-r06",
+            "locator": "21頁 123番「大森貝塚遺跡庭園」"
           }
         ],
-        "verifiedAt": "2026-12-15"
+        "verifiedAt": "2026-12-16"
       },
       {
         "id": "ev-1874-jonan-gakko",
@@ -18313,7 +18369,8 @@ window.SHINAGAWA_DB.rekishiEvents = {
         ],
         "certainty": "fact",
         "relatedEvents": [
-          "ev-1983-yashio-chiiki-netsu"
+          "ev-1983-yashio-chiiki-netsu",
+          "ev-1984-yashio-koen"
         ],
         "relatedPeople": [],
         "sources": [
@@ -18600,10 +18657,10 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "id": "ev-2004-nemunoki-niwa",
         "name": "正田邸の跡地が区立公園「ねむの木の庭」として開園する",
         "summary": "平成16年、皇后陛下のご実家である正田邸の跡地が区立公園「ねむの木の庭」として整備され、開園した。",
-        "description": "翌平成17年には、天皇・皇后両陛下がこの公園を訪れている。",
+        "description": "翌平成17年には、天皇・皇后両陛下がこの公園を訪れている。公園の名は、上皇后さまが高校生のころに作った詩「ねむの木の子守歌」にちなむ。",
         "year": 2004,
         "yearEnd": null,
-        "yearText": "平成16年（2004年）",
+        "yearText": "平成16年（2004年）8月26日",
         "era": "heisei-reiwa",
         "areas": ["osaki"],
         "categories": [
@@ -18617,15 +18674,19 @@ window.SHINAGAWA_DB.rekishiEvents = {
           {
             "ref": "sgw-koho-20160901",
             "locator": "広報しながわ（2016年9月1日号・区制70周年特集号）5頁"
+          },
+          {
+            "ref": "sgw-koen-daicho-r06",
+            "locator": "22頁 135番「ねむの木の庭」"
           }
         ],
-        "verifiedAt": "2026-12-15"
+        "verifiedAt": "2026-12-16"
       },
       {
         "id": "ev-2004-chuo-koen-zenmen-kaien",
         "name": "しながわ中央公園が全面開園する",
         "summary": "平成16年、しながわ中央公園が全面開園した。",
-        "description": "公園には噴水、芝生、英国風のロックガーデンのある広場、スポーツ広場や健康遊具を備えたトリム広場がある。",
+        "description": "公園には噴水、芝生、英国風のロックガーデンのある広場、スポーツ広場や健康遊具を備えたトリム広場がある。区の公園の台帳によると、公園は平成15年（2003年）4月1日に開設され、平成16年3月30日に約8,300平方メートルが加わった。平成29年（2017年）1月には、災害のときにヘリコプターが離着陸できる広場が西側に加わった。",
         "year": 2004,
         "yearEnd": null,
         "yearText": "平成16年（2004年）",
@@ -18642,9 +18703,13 @@ window.SHINAGAWA_DB.rekishiEvents = {
           {
             "ref": "sgw-koho-20160901",
             "locator": "広報しながわ（2016年9月1日号・区制70周年特集号）5頁"
+          },
+          {
+            "ref": "sgw-koen-daicho-r06",
+            "locator": "22頁 131番「しながわ中央公園」"
           }
         ],
-        "verifiedAt": "2026-12-15"
+        "verifiedAt": "2026-12-16"
       },
       {
         "id": "ev-2005-kinrin-security",
@@ -19582,7 +19647,9 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "certainty": "fact",
         "relatedEvents": [
           "ev-1930-tachiaigawa-kaishu",
-          "ev-1970-thunderstorm-tachiai"
+          "ev-1970-thunderstorm-tachiai",
+          "ev-1973-tachiaigawa-jido-yuen",
+          "ev-1972-hamakawa-pump"
         ],
         "relatedPeople": [],
         "sources": [
@@ -21811,7 +21878,8 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "relatedEvents": [
           "ev-1972-kokubunken",
           "ev-1949-shiryokan",
-          "ev-1918-mitsui-bunko-kaisetsu"
+          "ev-1918-mitsui-bunko-kaisetsu",
+          "ev-2009-bunko-no-mori"
         ],
         "relatedPeople": [],
         "sources": [
@@ -21929,7 +21997,8 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "relatedEvents": [
           "ev-1977-minatogaoka-futo-koen",
           "ev-1978-oi-chuo-kaihin-koen",
-          "ev-1980-yashio-jukyo-hyoji"
+          "ev-1980-yashio-jukyo-hyoji",
+          "ev-1979-yashio-kita-koen"
         ],
         "relatedPeople": [],
         "sources": [
@@ -22000,7 +22069,8 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "certainty": "fact",
         "relatedEvents": [
           "ev-1975-keihin-unga-ryokudo",
-          "ev-1977-minatogaoka-futo-koen"
+          "ev-1977-minatogaoka-futo-koen",
+          "ev-1979-yashio-kita-koen"
         ],
         "relatedPeople": [],
         "sources": [
@@ -22031,7 +22101,8 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "certainty": "fact",
         "relatedEvents": [
           "ev-1991-tennozu-daiichigo-building",
-          "ev-1992-tennozu-isle-monorail"
+          "ev-1992-tennozu-isle-monorail",
+          "ev-1953-tennozu-koen"
         ],
         "relatedPeople": [],
         "sources": [
@@ -22325,7 +22396,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "description": "岡山県の東京事務所が、整備に携わった区の担当者の話として、土地は当時の持ち主の青果市場から買い、庭園はだいぶ荒れていたと伝えている。",
         "year": 1984,
         "yearEnd": null,
-        "yearText": "昭和59年（1984年）",
+        "yearText": "昭和59年（1984年）4月1日",
         "era": "showa-post",
         "areas": [
           "osaki"
@@ -22336,7 +22407,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "certainty": "fact",
         "variants": [
           {
-            "claim": "しながわ観光協会は、区立の公園としての開園を昭和60年（1985年）とする。区の公式サイトの公園の紹介には開園の年が無く、どちらが正しいかは確かめられていない。",
+            "claim": "しながわ観光協会は、区立の公園としての開園を昭和60年（1985年）とする。区の公園の台帳『しながわの公園』は昭和59年4月1日としており、この項目は台帳に合わせた。",
             "ref": "sgw-kanko-ikedayama",
             "locator": "「池田山公園」"
           }
@@ -22349,9 +22420,13 @@ window.SHINAGAWA_DB.rekishiEvents = {
           {
             "ref": "okayama-ikedayama",
             "locator": "「池田山公園 岡山藩下屋敷」"
+          },
+          {
+            "ref": "sgw-koen-daicho-r06",
+            "locator": "17頁 95番「池田山公園」"
           }
         ],
-        "verifiedAt": "2026-12-15"
+        "verifiedAt": "2026-12-16"
       },
       {
         "id": "ev-1900-meguro-shiken-byoho",
@@ -22855,7 +22930,8 @@ window.SHINAGAWA_DB.rekishiEvents = {
           "ev-2000-mekama-chikatetsu-chokutsu",
           "ev-1923-meguro-kamata-line",
           "ev-1954-tetsudo-tairitsu-kosa",
-          "ev-2019-musashikoyama-palm-ekimae"
+          "ev-2019-musashikoyama-palm-ekimae",
+          "ev-2009-meguro-sen-ryokudo"
         ],
         "relatedPeople": [],
         "sources": [
@@ -23646,6 +23722,724 @@ window.SHINAGAWA_DB.rekishiEvents = {
           {
             "ref": "sgw-hyakunenryoku",
             "locator": "2頁「『しながわ百年力』発行にあたって」、3頁「品川区永年継続事業所顕彰事業とは」、4頁「ダイジェスト」"
+          }
+        ],
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "id": "ev-1932-gongenyama-koen",
+        "name": "北品川の権現山公園と八ツ山公園が開設される",
+        "summary": "区の公園の台帳『しながわの公園』（令和6年度）に載る区立公園のうち、開設の日がいちばん古いのは、北品川の権現山公園と八ツ山公園である。どちらも昭和7年10月1日で、品川・大崎・大井の3町が品川区になった日にあたる。",
+        "description": "権現山公園は、江戸時代に桜の名所だった御殿山に連なる高台にある、細長い公園である。八ツ山公園は港区との境の近くにある。区ができる前から公園として使われていたのかどうかは、台帳からは分からない。",
+        "year": 1932,
+        "yearEnd": null,
+        "yearText": "昭和7年（1932年）10月1日",
+        "era": "showa-pre",
+        "areas": ["shinagawa"],
+        "categories": ["life"],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1932-shinagawa-ebara-ku-setchi"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-koen-daicho-r06",
+            "locator": "6頁 1番「権現山公園」、2番「八ツ山公園」"
+          }
+        ],
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "id": "ev-1941-higashishinagawa-koen",
+        "name": "東品川公園と中延公園（いまの荏原南公園）が、戦時中に開設される",
+        "summary": "太平洋戦争が始まって間もない昭和16年12月20日に東品川公園が、昭和18年3月30日に中延公園が開設された。中延公園は、いまの荏原6丁目にある荏原南公園の、もとの名前である。",
+        "description": "令和6年の台帳では、東品川公園は約9,000平方メートルで、弓道場とテニスコートがあり、交通公園の役割も持つ。荏原南公園は約3,300平方メートルある。",
+        "year": 1941,
+        "yearEnd": 1943,
+        "yearText": "昭和16年（1941年）12月20日〜昭和18年（1943年）3月30日",
+        "era": "showa-pre",
+        "areas": [
+          "shinagawa",
+          "ebara"
+        ],
+        "categories": ["life"],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-koen-daicho-r06",
+            "locator": "6頁 6番「東品川公園」、7番「荏原南公園」"
+          }
+        ],
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "id": "ev-1952-oi-suijin-koen",
+        "name": "東海道線沿いに、大井水神公園が開設される",
+        "summary": "昭和27年4月22日、南大井の東海道線沿いに大井水神公園が開設された。細長い公園で、道路によって3つの区域に分かれている。",
+        "description": "令和6年の台帳で、広さは約1万2,900平方メートル。大森駅寄りの区域には、水神にちなんだ龍の形の遊具がある。",
+        "year": 1952,
+        "yearEnd": null,
+        "yearText": "昭和27年（1952年）4月22日",
+        "era": "showa-post",
+        "areas": ["oi"],
+        "categories": ["life"],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-koen-daicho-r06",
+            "locator": "7頁 10番「大井水神公園」"
+          }
+        ],
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "id": "ev-1953-tennozu-koen",
+        "name": "東品川に、天王洲公園が開設される",
+        "summary": "昭和28年10月30日、東品川2丁目に天王洲公園が開設された。",
+        "description": "令和6年の台帳で、広さは約3万平方メートル。野球やサッカーができる人工芝の広場が大部分を占め、再開発された天王洲の端に位置する。",
+        "year": 1953,
+        "yearEnd": null,
+        "yearText": "昭和28年（1953年）10月30日",
+        "era": "showa-post",
+        "areas": ["shinagawa"],
+        "categories": ["life"],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1985-tennozu-kyogikai"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-koen-daicho-r06",
+            "locator": "7頁 11番「天王洲公園」"
+          }
+        ],
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "id": "ev-1955-koyamadai-koen",
+        "name": "小山台に、荏原公園（いまの小山台公園）が開設される",
+        "summary": "昭和30年10月15日、小山台2丁目に荏原公園が開設された。いまの小山台公園である。",
+        "description": "高低差のある3つの部分からなり、令和6年の台帳で、広さは約4,300平方メートル。名前が変わった時期は、台帳に書かれていない。",
+        "year": 1955,
+        "yearEnd": null,
+        "yearText": "昭和30年（1955年）10月15日",
+        "era": "showa-post",
+        "areas": ["ebara"],
+        "categories": ["life"],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-koen-daicho-r06",
+            "locator": "7頁 13番「小山台公園」"
+          }
+        ],
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "id": "ev-1964-samezu-undo-koen",
+        "name": "東大井に、鮫洲運動公園・大井公園・東大井公園が続けて開設される",
+        "summary": "昭和39年10月5日に鮫洲運動公園、昭和40年4月1日に大井公園、昭和41年4月1日に東大井公園が、いずれも東大井に開設された。",
+        "description": "令和6年の台帳で、広さは鮫洲運動公園が約1万4,200平方メートル、大井公園が約9,100平方メートル、東大井公園が約4,700平方メートル。大井公園は、急な坂をはさんで南北に分かれている。",
+        "year": 1964,
+        "yearEnd": 1966,
+        "yearText": "昭和39年（1964年）10月5日〜昭和41年（1966年）4月1日",
+        "era": "showa-post",
+        "areas": ["oi"],
+        "categories": ["life"],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-koen-daicho-r06",
+            "locator": "8頁 17番「鮫洲運動公園」、18番「大井公園」、19番「東大井公園」"
+          }
+        ],
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "id": "ev-1969-koen-6kasho",
+        "name": "区内の6か所で、公園が同じ日に開設される",
+        "summary": "昭和44年3月31日、荏原中央公園、東品川の東海公園、北品川の品海公園と北品川公園、西大井の金子山公園、南大井の鈴ヶ森道路公園が、同じ日に開設された。",
+        "description": "区の台帳には、昭和40年代（昭和40〜49年）に開設された公園が、のちに廃止されたものも含めて45か所載っている。児童遊園は別に数えられている。鈴ヶ森道路公園は、平成7年（1995年）に児童遊園に変わった。金子山公園は、平成10年（1998年）3月まで西大井公園という名前だった。",
+        "year": 1969,
+        "yearEnd": null,
+        "yearText": "昭和44年（1969年）3月31日",
+        "era": "showa-post",
+        "areas": [
+          "shinagawa",
+          "oi",
+          "ebara"
+        ],
+        "categories": ["life"],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-koen-daicho-r06",
+            "locator": "9頁 25番「鈴ヶ森道路公園」〜30番「金子山公園」"
+          },
+          {
+            "ref": "sgw-koen-daicho-r06",
+            "locator": "8〜13頁 18番「大井公園」〜62番「西八丁公園」の開設年月日"
+          }
+        ],
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "id": "ev-1970-kodomo-no-mori",
+        "name": "北品川に、のちに「かいじゅう公園」と呼ばれる子供の森公園が開設される",
+        "summary": "昭和45年3月25日、北品川3丁目に子供の森公園が開設された。",
+        "description": "令和6年の台帳によると、子ども専用の野球場と、恐竜の森をテーマにした遊び場があり、動物の像も含めて8基の恐竜の像が置かれている。通称は「かいじゅう公園」。像がいつ置かれたのかは、台帳に書かれていない。",
+        "year": 1970,
+        "yearEnd": null,
+        "yearText": "昭和45年（1970年）3月25日",
+        "era": "showa-post",
+        "areas": ["shinagawa"],
+        "categories": ["life"],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-koen-daicho-r06",
+            "locator": "9頁 32番「子供の森公園」"
+          }
+        ],
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "id": "ev-1973-tachiaigawa-jido-yuen",
+        "name": "暗渠になった立会川の上に、細長い児童遊園が続けて開設される",
+        "summary": "昭和48年10月19日、大井町駅の西口から立会道路に沿って続く、大井町緑地児童遊園が開設された。翌年の2月から3月には、旗の台の3か所に立会川児童遊園が開設された。どれも立会川の上を使っている。",
+        "description": "旗の台の3か所は、中原街道から大井町線の荏原町駅まで、川の道筋をたどるように並んでいる。池上線と清水橋の間の1か所は、蛙の像があり「カエル公園」とも呼ばれる。",
+        "year": 1973,
+        "yearEnd": 1974,
+        "yearText": "昭和48年（1973年）10月19日〜昭和49年（1974年）3月30日",
+        "era": "showa-post",
+        "areas": [
+          "oi",
+          "ebara"
+        ],
+        "categories": [
+          "life",
+          "water"
+        ],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1969-tachiaigawa-ankyo"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-koen-daicho-r06",
+            "locator": "32頁 44番「大井町緑地児童遊園」、46〜48番「立会川児童遊園」"
+          },
+          {
+            "ref": "tokyo-tachiaigawa-seibi-2015",
+            "locator": "第2章第1節「洪水対策」11頁"
+          }
+        ],
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "id": "ev-1974-shiokaze-koen",
+        "name": "いまの東八潮に、のちの潮風公園となる都立公園が開園する",
+        "summary": "昭和49年6月1日、いまの東八潮に、都立の十三号地公園が開設された。平成5年（1993年）5月の都の告示で、潮風公園という名前になった。",
+        "description": "開設されたころ、この土地はまだ品川区ではなかった。区史の地名辞典によれば、13号埋立地の一部が品川区へ帰属したのは、昭和57年（1982年）10月15日である。令和6年の台帳で、広さは約15万4,500平方メートルある。",
+        "year": 1974,
+        "yearEnd": null,
+        "yearText": "昭和49年（1974年）6月1日",
+        "era": "showa-post",
+        "areas": ["yashio"],
+        "categories": ["life"],
+        "certainty": "fact",
+        "variants": [
+          {
+            "claim": "区の公園の台帳『しながわの公園』は、潮風公園（旧十三号地公園）が、昭和58年（1983年）6月1日付の告示により品川区に所在するとしている。区史の地名辞典が伝える、土地が品川区へ帰属した日（昭和57年10月15日）より後である。帰属とは別の手続きの告示なのかどうかは、確かめられていない。",
+            "ref": "sgw-koen-daicho-r06",
+            "locator": "47頁 1番「潮風公園」"
+          }
+        ],
+        "relatedEvents": ["ev-1982-higashi-yashio-kizoku"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-koen-daicho-r06",
+            "locator": "47頁 1番「潮風公園」"
+          },
+          {
+            "ref": "sgw-kushi-zokushiryo-1",
+            "locator": "大井地区の地名「勝島・八潮地区」〔東八潮〕100頁"
+          }
+        ],
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "id": "ev-1977-bosai-katsudo-hiroba",
+        "name": "西五反田三丁目に、防災活動広場が開設される",
+        "summary": "昭和52年、西五反田3丁目に防災活動広場が開設された。区の台帳で、開設の年がいちばん古い防災活動広場である。昭和54年（1979年）3月には、西五反田5丁目と荏原3丁目にも開設された。",
+        "description": "台帳には、平成4年（1992年）2月までに防災活動広場として開設された19か所が載っている。19か所はどれも、平成5年（1993年）4月1日に特定児童遊園として開設されたことになっている。多くの広場には、ポンプや消火器の格納庫と、防災の資機材の倉庫がある。西五反田3丁目の広場は、平成15年（2003年）に廃止された。",
+        "year": 1977,
+        "yearEnd": null,
+        "yearText": "昭和52年（1977年）",
+        "era": "showa-post",
+        "areas": [
+          "osaki",
+          "ebara"
+        ],
+        "categories": [
+          "life",
+          "admin"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-koen-daicho-r06",
+            "locator": "38〜40頁 「防災広場」1番〜19番"
+          }
+        ],
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "id": "ev-1979-yashio-kita-koen",
+        "name": "八潮1丁目に、都の海上公園として八潮北公園が開園する",
+        "summary": "昭和54年4月1日、東京都の海上公園として八潮北公園が開設された。平成10年（1998年）10月30日に都から区へ移され、11月1日から区立の公園になった。",
+        "description": "令和6年の台帳で、広さは約2万2,200平方メートル。スケートボード場、テニスコート、フットサルコート、野球場がある。",
+        "year": 1979,
+        "yearEnd": null,
+        "yearText": "昭和54年（1979年）4月1日",
+        "era": "showa-post",
+        "areas": ["yashio"],
+        "categories": ["life"],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1975-keihin-unga-ryokudo",
+          "ev-1978-oi-chuo-kaihin-koen"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-koen-daicho-r06",
+            "locator": "21頁 126番「八潮北公園」"
+          },
+          {
+            "ref": "sgw-koen-daicho-r06",
+            "locator": "48頁 8番「八潮北公園」"
+          }
+        ],
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "id": "ev-1980-nishioi-hiroba-koen",
+        "name": "西大井に、西大井広場公園が開設される",
+        "summary": "昭和55年3月31日、西大井1丁目と二葉2丁目に、西大井広場公園が開設された。立会道路をはさんで南北に分かれている。",
+        "description": "南側は大部分が広場で、北側は緑道のように整備されている。昭和61年（1986年）に3,125平方メートルが加わり、令和6年の台帳で、広さは約1万3,500平方メートルある。",
+        "year": 1980,
+        "yearEnd": null,
+        "yearText": "昭和55年（1980年）3月31日",
+        "era": "showa-post",
+        "areas": [
+          "oi",
+          "ebara"
+        ],
+        "categories": ["life"],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-koen-daicho-r06",
+            "locator": "16頁 83番「西大井広場公園」"
+          }
+        ],
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "id": "ev-1984-yashio-koen",
+        "name": "八潮に、八潮公園が開設される",
+        "summary": "昭和59年4月1日、八潮5丁目に八潮公園が開設された。昭和61年（1986年）4月1日には、八潮団地の南の端にしおじ公園が開設された。",
+        "description": "令和6年の台帳で、広さは八潮公園が約2万4,900平方メートル、しおじ公園が約1万200平方メートル。しおじ公園は道路で東西に分かれ、歩道橋で結ばれている。",
+        "year": 1984,
+        "yearEnd": null,
+        "yearText": "昭和59年（1984年）4月1日",
+        "era": "showa-post",
+        "areas": ["yashio"],
+        "categories": ["life"],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1983-yashio-parktown-nyukyo"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-koen-daicho-r06",
+            "locator": "17頁 94番「八潮公園」"
+          },
+          {
+            "ref": "sgw-koen-daicho-r06",
+            "locator": "18頁 98番「しおじ公園」"
+          }
+        ],
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "id": "ev-1984-nishioi-ryokuchi-koen",
+        "name": "伊藤博文の墓所の一部が、西大井緑地公園になる",
+        "summary": "昭和59年3月10日、西大井6丁目に西大井緑地公園が開設された。伊藤博文の墓所の一部を整備した公園である。",
+        "description": "令和6年の台帳で、広さは約600平方メートル。高い木に囲まれている。",
+        "year": 1984,
+        "yearEnd": null,
+        "yearText": "昭和59年（1984年）3月10日",
+        "era": "showa-post",
+        "areas": ["oi"],
+        "categories": [
+          "life",
+          "culture"
+        ],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1909-ito-death"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-koen-daicho-r06",
+            "locator": "17頁 93番「西大井緑地公園」"
+          }
+        ],
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "id": "ev-1990-ikegami-line-ue-koen",
+        "name": "掘割になった池上線にふたをかけ、その上に4つの公園が開設される",
+        "summary": "平成2年11月1日、東急池上線の線路の上に、平塚たけのこ公園、東中はなみずき公園、延山くすのき公園、西中お日さま公園が開設された。地面を掘り下げた線路にふたをかけ、その上を公園にしたものである。",
+        "description": "4つの公園は、平塚1丁目から旗の台駅の北側まで、線路に沿って細長く並ぶ。土地はどれも東急電鉄が持っている（令和6年の台帳による）。「平塚たけのこ公園」の名は、大正のころまでこの地域が筍の産地だったことによる。",
+        "year": 1990,
+        "yearEnd": null,
+        "yearText": "平成2年（1990年）11月1日",
+        "era": "heisei-reiwa",
+        "areas": ["ebara"],
+        "categories": [
+          "life",
+          "transport"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1921-ikegami-line-opens",
+          "ev-1789-mosochiku"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-koen-daicho-r06",
+            "locator": "18〜19頁 103番「平塚たけのこ公園」〜106番「西中お日さま公園」"
+          }
+        ],
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "id": "ev-1994-asahi-koen",
+        "name": "小山に、品川用水のまわりの風景をテーマにしたあさひ公園が開設される",
+        "summary": "平成6年10月28日、小山2丁目にあさひ公園が開設された。昔の品川用水のまわりの風景の再現をテーマにした公園である。",
+        "description": "用水路を模した流れに石の橋をかけ、水車をイメージした像も置かれている。",
+        "year": 1994,
+        "yearEnd": null,
+        "yearText": "平成6年（1994年）10月28日",
+        "era": "heisei-reiwa",
+        "areas": ["ebara"],
+        "categories": [
+          "life",
+          "culture"
+        ],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1667-shinagawa-yosui-kaisetsu"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-koen-daicho-r06",
+            "locator": "20頁 120番「あさひ公園」"
+          }
+        ],
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "id": "ev-1996-higashishinagawa-kaijo-koen",
+        "name": "目黒川の河口に、東品川海上公園が開設される",
+        "summary": "平成8年4月1日、目黒川が天王洲南運河に注ぐ河口に、東品川海上公園が開設された。運河沿いに板張りの遊歩道がある。",
+        "description": "平成9年（1997年）から令和3年（2021年）にかけて何度も区域が広げられた。令和6年の台帳で、広さは約2万2,100平方メートルある。",
+        "year": 1996,
+        "yearEnd": null,
+        "yearText": "平成8年（1996年）4月1日",
+        "era": "heisei-reiwa",
+        "areas": ["shinagawa"],
+        "categories": [
+          "life",
+          "water"
+        ],
+        "certainty": "fact",
+        "relatedEvents": ["ev-2006-higashishinagawa-pump"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-koen-daicho-r06",
+            "locator": "21頁 124番「東品川海上公園」"
+          }
+        ],
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "id": "ev-2009-bunko-no-mori",
+        "name": "国文学研究資料館の跡地に公園が開設され、のちに「文庫の森」と名づけられる",
+        "summary": "平成21年4月24日、豊町1丁目の国文学研究資料館の跡地に、公園が開設された。初めは「国文学研究資料館跡地公園」という仮の名前だったが、平成25年（2013年）2月に区域を広げ、「文庫の森」に改めた。",
+        "description": "令和6年の台帳で、広さは約1万4,700平方メートル。もとからある池や木を生かしている。戸越公園と同じく、熊本藩の下屋敷の跡の一部にあたり、都市計画では戸越公園と一体の公園とされている。",
+        "year": 2009,
+        "yearEnd": null,
+        "yearText": "平成21年（2009年）4月24日",
+        "era": "heisei-reiwa",
+        "areas": ["ebara"],
+        "categories": [
+          "life",
+          "culture"
+        ],
+        "certainty": "fact",
+        "relatedEvents": ["ev-2008-kokubunken-tachikawa"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-koen-daicho-r06",
+            "locator": "23頁 143番「文庫の森」"
+          }
+        ],
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "id": "ev-2009-meguro-sen-ryokudo",
+        "name": "地下に移った目黒線の跡に、不動前緑道・武蔵小山緑道・西小山緑道ができる",
+        "summary": "平成21年5月1日に不動前緑道と武蔵小山緑道が、9月25日に西小山緑道が開設された。東急目黒線が地下に移ったあとの、線路の上の土地を使っている。",
+        "description": "3つを合わせた広さは約1万平方メートルで、台帳では児童遊園として数えられている。武蔵小山緑道には、鉄道の敷地だったことを示す、電車の形を思わせる日よけの棚がある。",
+        "year": 2009,
+        "yearEnd": null,
+        "yearText": "平成21年（2009年）5月1日〜9月25日",
+        "era": "heisei-reiwa",
+        "areas": ["ebara"],
+        "categories": [
+          "life",
+          "transport"
+        ],
+        "certainty": "fact",
+        "relatedEvents": ["ev-2006-meguro-sen-rittai"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-koen-daicho-r06",
+            "locator": "36頁 78番「不動前緑道」〜80番「西小山緑道」"
+          }
+        ],
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "id": "ev-1963-shutoko-haneda-sen",
+        "name": "首都高速1号羽田線が、東品川と鮫洲の海沿いを通る",
+        "summary": "昭和38年、首都高速1号羽田線のうち、長さ1,200メートルの東品川桟橋と、460メートルの鮫洲埋立部が使われ始めた。東品川では海の上に桟橋を、鮫洲では埋立てをして道路を通した。",
+        "description": "東京都の資料によれば、首都高速道路は昭和37年（1962年）に京橋〜芝浦間が開通し、東京オリンピックに向けて、空港と競技場の方面を中心に整備された。平成26年（2014年）の首都高速道路の更新計画は、桟橋を、海面から離れた高架に架け替えるとしている。",
+        "year": 1963,
+        "yearEnd": null,
+        "yearText": "昭和38年（1963年）",
+        "era": "showa-post",
+        "areas": [
+          "shinagawa",
+          "oi"
+        ],
+        "categories": [
+          "transport",
+          "road"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "mlit-shutoko-koshin-2014",
+            "locator": "「1号羽田線（東品川桟橋・鮫洲埋立部）の概要」「更新イメージ」4〜5頁"
+          },
+          {
+            "ref": "tokyo-toshizukuri-ayumi",
+            "locator": "3章04「車社会の到来と地下鉄への移行」「道路整備と首都高速道路」72頁"
+          }
+        ],
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "id": "ev-2015-shutoko-shinagawa-sen",
+        "name": "首都高速中央環状品川線が開通する",
+        "summary": "平成27年3月、八潮3丁目と目黒区青葉台4丁目を結ぶ、長さ9.4キロメートルの首都高速中央環状品川線が開通した。湾岸線と3号渋谷線をつなぐ路線で、これで中央環状線の全線がつながった。",
+        "description": "平成16年度（2004年度）に都市計画が決まり、平成18年度（2006年度）に工事が始まった。初めは平成25年度（2013年度）に開通する計画だったが、トンネルを掘り終えたあとの出入口や換気所の工事で水が出て、1年延びた。",
+        "year": 2015,
+        "yearEnd": null,
+        "yearText": "平成27年（2015年）3月",
+        "era": "heisei-reiwa",
+        "areas": ["yashio"],
+        "categories": [
+          "transport",
+          "road"
+        ],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1972-meguro-gawa-saikaihatsu-plan"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "mlit-shinagawa-sen-hyoka-r1",
+            "locator": "「事業概要」「事業期間」「事業遅延の理由」1頁"
+          },
+          {
+            "ref": "mlit-chuokanjo-koka",
+            "locator": "「中央環状品川線」「H27.3開通」「中央環状線全線開通により」"
+          }
+        ],
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "id": "ev-2016-tokyoko-tunnel-357",
+        "name": "国道357号の東京港トンネルが開通し、八潮と江東区青海が結ばれる",
+        "summary": "平成28年3月26日、江東区青海1丁目と八潮2丁目を結ぶ国道357号の東京港トンネルのうち、海側の西行きが開通した。令和元年（2019年）6月3日には、東行きも開通した。",
+        "description": "長さは約1.9キロメートル。先にあった高速湾岸線の東京港トンネルが混雑していたため、それに並行して、一般の道路として造られた。都市計画は昭和45年（1970年）1月に決まり、事業は平成14年度（2002年度）に始まった。",
+        "year": 2016,
+        "yearEnd": null,
+        "yearText": "平成28年（2016年）3月26日",
+        "era": "heisei-reiwa",
+        "areas": ["yashio"],
+        "categories": [
+          "transport",
+          "road"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "ktr-tokyoko-tunnel",
+            "locator": "「事業の目的」「事業の概要」"
+          }
+        ],
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "id": "ev-1972-hamakawa-pump",
+        "name": "東大井の浜川ポンプ場が動き始める",
+        "summary": "昭和47年度、東大井2丁目の浜川ポンプ場が動き始めた。約30ヘクタールの地域の雨水と汚水をくみ上げ、雨水を勝島運河へ流し、汚水を大田区の処理場（いまの森ケ崎水再生センター）へ送る施設である。",
+        "description": "雨水の行き先を京浜運河に変えて勝島運河の水質をよくするなどの目的で、平成5年（1993年）に勝島ポンプ場が都市計画に加えられた。役目を移し終える見込みになり、令和4年（2022年）3月の区の審議会に、浜川ポンプ場を廃止する都市計画の変更が示された。",
+        "year": 1972,
+        "yearEnd": null,
+        "yearText": "昭和47年度（1972年度）",
+        "era": "showa-post",
+        "areas": ["oi"],
+        "categories": [
+          "water",
+          "life"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1969-tachiaigawa-ankyo",
+          "ev-2012-katsushima-pump"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-tokei-hamakawa-2022",
+            "locator": "「変更の背景・概要」「これまでの経緯と今後の予定」"
+          }
+        ],
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "id": "ev-1998-osaki-saiseisui",
+        "name": "大崎地区で、下水を処理した再生水の利用が始まる",
+        "summary": "平成10年10月、大崎地区で、芝浦処理場から送られる再生水の利用が始まった。再生水は、下水を処理して、もう一度使えるようにした水である。",
+        "description": "再生水の供給は、平成20年（2008年）12月に東品川地区で、平成22年（2010年）9月に八潮地区で始まった。",
+        "year": 1998,
+        "yearEnd": null,
+        "yearText": "平成10年（1998年）10月",
+        "era": "heisei-reiwa",
+        "areas": ["osaki"],
+        "categories": [
+          "water",
+          "life"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "tokyo-gesui-rekishi-h26",
+            "locator": "第8章「東京下水道の歴史」82頁、84頁"
+          }
+        ],
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "id": "ev-2006-higashishinagawa-pump",
+        "name": "東品川ポンプ所が動き始め、翌年、屋上に庭園ができる",
+        "summary": "平成18年4月、東京都下水道局の東品川ポンプ所が動き始めた。平成19年（2007年）3月31日には、その屋上に区の東品川屋上庭園が開設された。",
+        "description": "屋上庭園は約4,700平方メートルで、草花を中心にした洋風の庭と、和風の庭に分かれ、隣の東品川海上公園と一体で使える。",
+        "year": 2006,
+        "yearEnd": null,
+        "yearText": "平成18年（2006年）4月",
+        "era": "heisei-reiwa",
+        "areas": ["shinagawa"],
+        "categories": [
+          "water",
+          "life"
+        ],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1996-higashishinagawa-kaijo-koen"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "tokyo-gesui-rekishi-h26",
+            "locator": "第8章「東京下水道の歴史」84頁"
+          },
+          {
+            "ref": "sgw-koen-daicho-r06",
+            "locator": "36頁 76番「東品川屋上庭園」"
+          }
+        ],
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "id": "ev-2012-katsushima-pump",
+        "name": "勝島ポンプ所の一部が動き始める",
+        "summary": "平成24年4月、東京都下水道局の勝島ポンプ所の一部が動き始めた。平成5年（1993年）に都市計画に加えられた施設で、勝島運河の水質をよくし、流域の浸水を防ぐため、雨水を京浜運河へ流す。",
+        "description": "平成25年（2013年）4月には、東大井1丁目で、下水道局の鮫洲ポンプ所の雨水貯留池の上に、区の鮫洲入江広場が開設された。9月には、勝島ポンプ所のまわりの護岸に、勝島かもめ水辺広場が開設された。",
+        "year": 2012,
+        "yearEnd": null,
+        "yearText": "平成24年（2012年）4月",
+        "era": "heisei-reiwa",
+        "areas": ["oi"],
+        "categories": [
+          "water",
+          "life"
+        ],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1972-hamakawa-pump"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "tokyo-gesui-rekishi-h26",
+            "locator": "第8章「東京下水道の歴史」85頁"
+          },
+          {
+            "ref": "sgw-tokei-hamakawa-2022",
+            "locator": "「変更の背景・概要」「これまでの経緯と今後の予定」"
+          },
+          {
+            "ref": "sgw-koen-daicho-r06",
+            "locator": "24頁 148番「鮫洲入江広場」"
+          },
+          {
+            "ref": "sgw-koen-daicho-r06",
+            "locator": "45頁 9番「勝島かもめ水辺広場」"
           }
         ],
         "verifiedAt": "2026-12-16"
