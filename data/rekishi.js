@@ -736,6 +736,83 @@ window.SHINAGAWA_DB.rekishi = {
       "note": "昭和4年からの年表。区内の本社の項目を使う。"
     },
     {
+      "id": "sgw-hyakunenryoku",
+      "label": "品川区『しながわ百年力 品川区永年継続事業所顕彰事業』（平成30年1月17日、保存版）",
+      "publisher": "品川区地域振興部商業・ものづくり課",
+      "url": "https://web.archive.org/web/20240705092041/https://www.city.shinagawa.tokyo.jp/ct/other000092800/shinagawa100_v2.pdf",
+      "note": "創業100年以上の区内の59の事業所を取材した冊子。創業の年や来歴は各事業所の話による。区の公式サイトの改修でファイルが無くなったため、保存版を指す。locator は冊子に印刷されたページ番号。無断での二次使用を禁じているので、沿革の文章は写さず、年・数・場所の事実だけを自分の言葉で書いている。"
+    },
+    {
+      "id": "takigen-gaiyo",
+      "label": "タキゲン製造「会社概要」",
+      "publisher": "タキゲン製造株式会社",
+      "url": "https://www.takigen.co.jp/corporate/profile",
+      "note": "明治43年の創立からの沿革が載る。区内の店と工場の項目だけを使う。沿革の文章は写さず、年・数・場所の事実だけを自分の言葉で書いている。"
+    },
+    {
+      "id": "osaki-denki-enkaku",
+      "label": "大崎電気工業「沿革」",
+      "publisher": "大崎電気工業株式会社",
+      "url": "https://www.osaki.co.jp/ja/profile/history.html",
+      "note": "大正5年の創業からの年表。創業の場所は「東京都品川区」とだけある。沿革の文章は写さず、年・数・場所の事実だけを自分の言葉で書いている。"
+    },
+    {
+      "id": "tskg-enkaku",
+      "label": "東洋製罐グループホールディングス「沿革」",
+      "publisher": "東洋製罐グループホールディングス株式会社",
+      "url": "https://www.tskg-hd.com/company/history/",
+      "note": "大正6年の創立からの年表。区内の工場と本社の項目だけを使う。沿革の文章は写さず、年・数・場所の事実だけを自分の言葉で書いている。"
+    },
+    {
+      "id": "mitsumura-enkaku",
+      "label": "光村印刷「沿革」",
+      "publisher": "光村印刷株式会社",
+      "url": "https://www.mitsumura.co.jp/about/history/",
+      "note": "明治34年の創業からの年表。大崎への移転と、その前後の項目を使う。沿革の文章は写さず、年・数・場所の事実だけを自分の言葉で書いている。"
+    },
+    {
+      "id": "miura-gakuen-ayumi",
+      "label": "学校法人三浦学園「学園のあゆみ」",
+      "publisher": "学校法人三浦学園",
+      "url": "http://www.miuragakuen.ac.jp/history.html",
+      "note": "明治36年の音楽遊戯協会からの年表。豊町への移転の年は載っていないため、『しながわ百年力』による。沿革の文章は写さず、年・数・場所の事実だけを自分の言葉で書いている。"
+    },
+    {
+      "id": "shinagawa-gakugei-annai",
+      "label": "品川学藝高等学校「学校案内」",
+      "publisher": "品川学藝高等学校",
+      "url": "https://shinagawa.ed.jp/guidance/",
+      "note": "学校の沿革と、旧池田菊苗邸である1号館の歴史が載る。沿革の文章は写さず、年・数・場所の事実だけを自分の言葉で書いている。"
+    },
+    {
+      "id": "seiso-shinagawa-kankyo-2025",
+      "label": "東京二十三区清掃一部事務組合「品川清掃工場環境報告書2025」",
+      "publisher": "東京二十三区清掃一部事務組合",
+      "url": "https://www.union.tokyo23-seisou.lg.jp/kojo/shinagawa/documents/er2025.pdf",
+      "note": "初代の工場が開設した年月を使う。"
+    },
+    {
+      "id": "seiso-shinagawa-gaiyo",
+      "label": "東京二十三区清掃一部事務組合「品川清掃工場 概要」",
+      "publisher": "東京二十三区清掃一部事務組合",
+      "url": "https://www.union.tokyo23-seisou.lg.jp/shinagawa/kanri/kojo/shinagawa/gaiyo.html",
+      "note": "いまの工場の着工としゅん工の年月、規模、建設費を使う。"
+    },
+    {
+      "id": "seiso-ichikumi-jigyogaiyo-r8",
+      "label": "東京二十三区清掃一部事務組合「事業概要（令和8年版）」",
+      "publisher": "東京二十三区清掃一部事務組合",
+      "url": "https://www.union.tokyo23-seisou.lg.jp/kikaku/kikaku/kumiai/shiryo/documents/jigyougaiyou8.pdf",
+      "note": "平成12年からの事業史の年表と、熱の供給の説明を使う。locator のページ番号は資料に印刷されたもの。"
+    },
+    {
+      "id": "tokyo-assess-shinagawa-seiso",
+      "label": "東京都環境局「手続きの進捗状況 品川清掃工場更新事業（旧大井清掃工場更新事業）」",
+      "publisher": "東京都環境局",
+      "url": "https://www.kankyo1.metro.tokyo.lg.jp/archive/assessment/information/projects_list/208dtl.html",
+      "note": "環境影響評価の手続きの記録。工事の完了の日と、名前が変わったことの裏付けに使う。"
+    },
+    {
       "id": "sgw-machizukuri-ayumi",
       "label": "品川区「第2章 品川区の概況と課題」2.1 市街地形成のあゆみ（まちづくりの検討資料）",
       "publisher": "品川区",
