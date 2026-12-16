@@ -11860,6 +11860,13 @@ window.SHINAGAWA_DB.rekishiEvents = {
           "admin"
         ],
         "certainty": "fact",
+        "variants": [
+          {
+            "claim": "区の公園の台帳『しながわの公園』は、潮風公園（旧十三号地公園）が、昭和58年（1983年）6月1日付の告示により品川区に所在するとしている。区史の地名辞典が伝える、土地が品川区へ帰属した日（昭和57年10月15日）より後である。帰属とは別の手続きの告示なのかどうかは、確かめられていない。",
+            "ref": "sgw-koen-daicho-r06",
+            "locator": "47頁 1番「潮風公園」"
+          }
+        ],
         "relatedEvents": [
           "ev-1980-yashio-jukyo-hyoji",
           "ev-1974-shiokaze-koen"
@@ -11871,7 +11878,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
             "locator": "大井地区の地名「勝島・八潮地区」〔東八潮〕100頁"
           }
         ],
-        "verifiedAt": "2026-12-14"
+        "verifiedAt": "2026-12-16"
       },
       {
         "id": "ev-1903-shinagawa-shinbashi-densha",
@@ -23942,7 +23949,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "id": "ev-1974-shiokaze-koen",
         "name": "いまの東八潮に、のちの潮風公園となる都立公園が開園する",
         "summary": "昭和49年6月1日、いまの東八潮に、都立の十三号地公園が開設された。平成5年（1993年）5月の都の告示で、潮風公園という名前になった。",
-        "description": "開設されたころ、この土地はまだ品川区ではなかった。区の台帳は、昭和58年（1983年）6月1日付の告示で、公園の場所が品川区になったと記している。令和6年の台帳で、広さは約15万4,500平方メートルある。",
+        "description": "開設されたころ、この土地はまだ品川区ではなかった。区史の地名辞典によれば、13号埋立地の一部が品川区へ帰属したのは、昭和57年（1982年）10月15日である。令和6年の台帳で、広さは約15万4,500平方メートルある。",
         "year": 1974,
         "yearEnd": null,
         "yearText": "昭和49年（1974年）6月1日",
@@ -23950,12 +23957,23 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "areas": ["yashio"],
         "categories": ["life"],
         "certainty": "fact",
+        "variants": [
+          {
+            "claim": "区の公園の台帳『しながわの公園』は、潮風公園（旧十三号地公園）が、昭和58年（1983年）6月1日付の告示により品川区に所在するとしている。区史の地名辞典が伝える、土地が品川区へ帰属した日（昭和57年10月15日）より後である。帰属とは別の手続きの告示なのかどうかは、確かめられていない。",
+            "ref": "sgw-koen-daicho-r06",
+            "locator": "47頁 1番「潮風公園」"
+          }
+        ],
         "relatedEvents": ["ev-1982-higashi-yashio-kizoku"],
         "relatedPeople": [],
         "sources": [
           {
             "ref": "sgw-koen-daicho-r06",
             "locator": "47頁 1番「潮風公園」"
+          },
+          {
+            "ref": "sgw-kushi-zokushiryo-1",
+            "locator": "大井地区の地名「勝島・八潮地区」〔東八潮〕100頁"
           }
         ],
         "verifiedAt": "2026-12-16"
