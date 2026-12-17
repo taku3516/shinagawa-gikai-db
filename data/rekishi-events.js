@@ -24948,7 +24948,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "categories": ["industry"],
         "certainty": "fact",
         "relatedEvents": ["ev-1887-shinagawa-shirorenga"],
-        "relatedPeople": ["pe-nishimura-katsuzo", "pe-nishimura-katsuzo"],
+        "relatedPeople": ["pe-nishimura-katsuzo"],
         "sources": [
           {
             "ref": "shibusawa-shashi",

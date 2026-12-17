@@ -72,9 +72,11 @@ class PeopleFromEventsTest(unittest.TestCase):
                     "pe-kusaka-genzui", "pe-shiobara-matasaku"):
             self.assertTrue(self.people[pid].get("variants"), pid)
 
-    def test_nishimura_is_linked_from_the_leather_factory(self) -> None:
-        event = next(e for e in self.events if e["id"] == "ev-1894-sakuragumi-kitashinagawa")
-        self.assertIn("pe-nishimura-katsuzo", event.get("relatedPeople", []))
+    def test_no_event_lists_the_same_person_twice(self) -> None:
+        # 画面は配列をそのまま描くので、重複すると人物欄が2つ出る
+        for event in self.events:
+            ids = event.get("relatedPeople", [])
+            self.assertEqual(len(ids), len(set(ids)), event["id"])
 
     def test_rijun_birth_year_discrepancy_is_recorded(self) -> None:
         self.assertTrue(self.people["pe-hiramatsu-rijun"].get("variants"))
