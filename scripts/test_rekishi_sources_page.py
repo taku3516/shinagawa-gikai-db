@@ -6,6 +6,7 @@
 from __future__ import annotations
 
 import json
+import re
 import subprocess
 import unittest
 from pathlib import Path
@@ -52,6 +53,21 @@ class SourcesPageTests(unittest.TestCase):
         for name in DATA_FILES:
             with self.subTest(data=name):
                 self.assertIn(f'src="data/{name}.js"', html)
+
+    def test_small_publishers_are_grouped_as_others(self) -> None:
+        # 出典が少なく、あまり使われていない発行元だけを「その他」にまとめる
+        match = re.search(r"\n    function smallPublishers\(.*?\n    }\n", read(PAGE), re.S)
+        self.assertTrue(match)
+        code = match.group(0) + """
+        const sources = [
+          {id:'a1',publisher:'多い'},{id:'a2',publisher:'多い'},{id:'a3',publisher:'多い'},
+          {id:'b1',publisher:'よく使う'},
+          {id:'c1',publisher:'少ない'},{id:'c2',publisher:'少ない'}];
+        const uses = new Map([['b1',20],['c1',10],['c2',9]]);
+        process.stdout.write(JSON.stringify([...smallPublishers(sources, uses)]));
+        """
+        done = subprocess.run(["node", "-e", code], capture_output=True, text=True, check=True)
+        self.assertEqual(json.loads(done.stdout), ["少ない"])
 
     def test_sources_page_is_in_both_navigations(self) -> None:
         for name in ("site-nav.js", "data/site.js"):

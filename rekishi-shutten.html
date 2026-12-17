@@ -99,17 +99,35 @@
       return uses;
     }
 
+    // 出典が3件未満で、使っている項目も20件未満の発行元。一覧では「その他」にまとめる。
+    // 件数だけで決めると、1件でも多くの項目の根拠になっている資料が埋もれる
+    function smallPublishers(sources, uses) {
+      const stats = new Map();
+      sources.forEach((s) => {
+        const key = s.publisher || "発行元の記載なし";
+        const stat = stats.get(key) || { count: 0, used: 0 };
+        stat.count += 1;
+        stat.used += uses.get(s.id) || 0;
+        stats.set(key, stat);
+      });
+      return new Set([...stats].filter(([, x]) => x.count < 3 && x.used < 20).map(([key]) => key));
+    }
+
     function start() {
       const uses = countUses();
       const sources = META.sources || [];
       const query = document.getElementById("query");
       const publisher = document.getElementById("publisher");
-      const nameOf = (s) => s.publisher || "発行元の記載なし";
+      const OTHERS = "その他";
+      const small = smallPublishers(sources, uses);
+      const publisherOf = (s) => s.publisher || "発行元の記載なし";
+      const nameOf = (s) => small.has(publisherOf(s)) ? OTHERS : publisherOf(s);
 
-      // 発行元は、使われている回数の多い順に並べる
+      // 発行元は、使われている回数の多い順に並べる。「その他」は最後に置く
       const totals = new Map();
       sources.forEach((s) => totals.set(nameOf(s), (totals.get(nameOf(s)) || 0) + (uses.get(s.id) || 0)));
-      const order = [...totals.keys()].sort((a, b) => totals.get(b) - totals.get(a) || a.localeCompare(b, "ja"));
+      const order = [...totals.keys()].sort((a, b) =>
+        (a === OTHERS) - (b === OTHERS) || totals.get(b) - totals.get(a) || a.localeCompare(b, "ja"));
       publisher.innerHTML += order.map((x) => `<option value="${esc(x)}">${esc(x)}</option>`).join("");
 
       function renderSource(source) {
@@ -119,6 +137,7 @@
         const n = uses.get(source.id) || 0;
         return `<article class="name" id="${esc(source.id)}">
           <h3>${name}</h3>
+          ${nameOf(source) === OTHERS ? `<p>発行元：${esc(publisherOf(source))}</p>` : ""}
           ${source.note ? `<p>${esc(source.note)}</p>` : ""}
           ${n ? `<p>${n}件の項目で使用</p>` : ""}
         </article>`;
