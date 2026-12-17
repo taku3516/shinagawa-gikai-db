@@ -1142,6 +1142,132 @@ window.SHINAGAWA_DB.rekishi = {
       "note": "品川歴史館の2ページの解説シート。公式サイトのPDFは令和8年（2026年）10月のリニューアルで404になったため、リンクはインターネットアーカイブの保存版。PDFの文字の層は読み取りの誤りが多いので、年・数は前後の文脈と照らして読んだ。著作権は品川歴史館にあり、本文は転載せず、年月日・場所・数の事実だけを自分の言葉で書いている。locator のページ数はシートの1頁目・2頁目。"
     },
     {
+      "id": "sgw-gyozaisei-iinkai-20170613",
+      "label": "品川区議会 行財政改革特別委員会会議録（平成29年6月13日）",
+      "publisher": "品川区議会",
+      "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=6030#one",
+      "note": "経理課長の答弁（説明）。総合庁舎の構成と竣工の年の確認に使う。本文は収録済みの data/minutes/h29/h29-20170613-14.js で読んだ。会議録検索の個別ページは機械取得が禁止されているため、リンク先の確認はしていない。"
+    },
+    {
+      "id": "sgw-machizukuri-iinkai-20020611",
+      "label": "品川区議会 街づくり特別委員会会議録（平成14年6月11日）",
+      "publisher": "品川区議会",
+      "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=6234#one",
+      "note": "都市開発課長の答弁（説明）。旧国鉄大井工場地区整備構想（大井プレイス）をまとめた年の確認に使う。本文は収録済みの data/minutes/h14/h14-20020611-16.js で読んだ。会議録検索の個別ページは機械取得が禁止されているため、リンク先の確認はしていない。"
+    },
+    {
+      "id": "sgw-kensetsu-iinkai-20030609",
+      "label": "品川区議会 建設委員会会議録（平成15年6月9日）",
+      "publisher": "品川区議会",
+      "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=3752#one",
+      "note": "都市開発課長の答弁（説明）。旧国鉄大井工場地区の整備構想をまとめた年の確認に使う。本文は収録済みの data/minutes/h15/h15-20030609-8.js で読んだ。会議録検索の個別ページは機械取得が禁止されているため、リンク先の確認はしていない。"
+    },
+    {
+      "id": "sgw-machizukuri-iinkai-20011129",
+      "label": "品川区議会 街づくり特別委員会会議録（平成13年11月29日）",
+      "publisher": "品川区議会",
+      "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=6220#one",
+      "note": "建築課長の答弁（説明）。細街路拡幅整備事業を始めた年の確認に使う。本文は収録済みの data/minutes/h13/h13-20011129-16.js で読んだ。会議録検索の個別ページは機械取得が禁止されているため、リンク先の確認はしていない。"
+    },
+    {
+      "id": "sgw-kensetsu-iinkai-20130121",
+      "label": "品川区議会 建設委員会会議録（平成25年1月21日）",
+      "publisher": "品川区議会",
+      "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=4062#one",
+      "note": "建築課長の答弁（説明）。細街路拡幅整備の実績の確認に使う。本文は収録済みの data/minutes/h25/h25-20130121-8.js で読んだ。会議録検索の個別ページは機械取得が禁止されているため、リンク先の確認はしていない。"
+    },
+    {
+      "id": "sgw-somu-iinkai-20060605",
+      "label": "品川区議会 総務委員会会議録（平成18年6月5日）",
+      "publisher": "品川区議会",
+      "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=1720#one",
+      "note": "広報広聴課長の答弁（説明）。区のホームページを開設した年の確認に使う。本文は収録済みの data/minutes/h18/h18-20060605-5.js で読んだ。会議録検索の個別ページは機械取得が禁止されているため、リンク先の確認はしていない。"
+    },
+    {
+      "id": "sgw-somu-iinkai-20140609",
+      "label": "品川区議会 総務委員会会議録（平成26年6月9日）",
+      "publisher": "品川区議会",
+      "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=1984#one",
+      "note": "広報広聴課長の答弁（説明）。区のホームページの開設の年（年度）の確認に使う。本文は収録済みの data/minutes/h26/h26-20140609-5.js で読んだ。会議録検索の個別ページは機械取得が禁止されているため、リンク先の確認はしていない。"
+    },
+    {
+      "id": "sgw-kumin-iinkai-20040604",
+      "label": "品川区議会 区民委員会会議録（平成16年6月4日）",
+      "publisher": "品川区議会",
+      "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=2394#one",
+      "note": "区民課長の答弁（説明）。品川文化振興事業団を開いた年と運営する施設の確認に使う。本文は収録済みの data/minutes/h16/h16-20040604-6.js で読んだ。会議録検索の個別ページは機械取得が禁止されているため、リンク先の確認はしていない。"
+    },
+    {
+      "id": "sgw-kumin-iinkai-20130610",
+      "label": "品川区議会 区民委員会会議録（平成25年6月10日）",
+      "publisher": "品川区議会",
+      "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=2666#one",
+      "note": "文化スポーツ振興課長の答弁（説明）。品川文化振興事業団を設けた年と運営する施設の確認に使う。本文は収録済みの data/minutes/h25/h25-20130610-6.js で読んだ。会議録検索の個別ページは機械取得が禁止されているため、リンク先の確認はしていない。"
+    },
+    {
+      "id": "sgw-kosei-iinkai-20010605",
+      "label": "品川区議会 厚生委員会会議録（平成13年6月5日）",
+      "publisher": "品川区議会",
+      "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=2988#one",
+      "note": "障害者福祉課長の答弁（説明）。心身障害者福祉会館の開設の年の確認に使う。本文は収録済みの data/minutes/h13/h13-20010605-7.js で読んだ。会議録検索の個別ページは機械取得が禁止されているため、リンク先の確認はしていない。"
+    },
+    {
+      "id": "sgw-kosei-iinkai-20140609",
+      "label": "品川区議会 厚生委員会会議録（平成26年6月9日）",
+      "publisher": "品川区議会",
+      "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=3386#one",
+      "note": "障害者福祉課長の答弁（説明）。心身障害者福祉会館の開設の年と事業の確認に使う。本文は収録済みの data/minutes/h26/h26-20140609-7.js で読んだ。会議録検索の個別ページは機械取得が禁止されているため、リンク先の確認はしていない。"
+    },
+    {
+      "id": "sgw-kessan-iinkai-20011009",
+      "label": "品川区議会 決算特別委員会会議録（平成13年10月9日）",
+      "publisher": "品川区議会",
+      "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=1188#one",
+      "note": "道路公園課長の答弁（説明）。みどりの条例を制定した年と緑化の指導の確認に使う。本文は収録済みの data/minutes/h13/h13-20011009-4.js で読んだ。会議録検索の個別ページは機械取得が禁止されているため、リンク先の確認はしていない。"
+    },
+    {
+      "id": "sgw-kensetsu-iinkai-20090120",
+      "label": "品川区議会 建設委員会会議録（平成21年1月20日）",
+      "publisher": "品川区議会",
+      "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=3934#one",
+      "note": "道路公園課長の答弁（説明）。緑の基本構想・みどりの条例・緑化推進計画の年の確認に使う。本文は収録済みの data/minutes/h21/h21-20090120-8.js で読んだ。会議録検索の個別ページは機械取得が禁止されているため、リンク先の確認はしていない。"
+    },
+    {
+      "id": "sgw-kosei-iinkai-20050606",
+      "label": "品川区議会 厚生委員会会議録（平成17年6月6日）",
+      "publisher": "品川区議会",
+      "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=3112#one",
+      "note": "福祉高齢事業部の副参事の答弁（説明）。品川介護福祉専門学校の開校の年と卒業生の数の確認に使う。本文は収録済みの data/minutes/h17/h17-20050606-7.js で読んだ。会議録検索の個別ページは機械取得が禁止されているため、リンク先の確認はしていない。"
+    },
+    {
+      "id": "sgw-kumin-iinkai-20060605",
+      "label": "品川区議会 区民委員会会議録（平成18年6月5日）",
+      "publisher": "品川区議会",
+      "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=2458#one",
+      "note": "産業振興課長の答弁（説明）。中小企業センターを開設した年と入っている学校の確認に使う。本文は収録済みの data/minutes/h18/h18-20060605-6.js で読んだ。会議録検索の個別ページは機械取得が禁止されているため、リンク先の確認はしていない。"
+    },
+    {
+      "id": "sgw-kumin-iinkai-20090601",
+      "label": "品川区議会 区民委員会会議録（平成21年6月1日）",
+      "publisher": "品川区議会",
+      "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=2550#one",
+      "note": "地域活動課長の答弁（説明）。山北町・早川町と協定を結んだ年の確認に使う。本文は収録済みの data/minutes/h21/h21-20090601-6.js で読んだ。会議録検索の個別ページは機械取得が禁止されているため、リンク先の確認はしていない。"
+    },
+    {
+      "id": "sgw-kumin-iinkai-20160222",
+      "label": "品川区議会 区民委員会会議録（平成28年2月22日）",
+      "publisher": "品川区議会",
+      "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=2744#one",
+      "note": "商業・ものづくり課長の答弁（説明）。消費者センターの設置条例をつくった年の確認に使う。本文は収録済みの data/minutes/h28/h28-20160222-6.js で読んだ。会議録検索の個別ページは機械取得が禁止されているため、リンク先の確認はしていない。"
+    },
+    {
+      "id": "sgw-kensetsu-iinkai-20010702",
+      "label": "品川区議会 建設委員会会議録（平成13年7月2日）",
+      "publisher": "品川区議会",
+      "url": "https://kaigiroku.city.shinagawa.tokyo.jp/index.php/100000?Template=document&Id=3692#one",
+      "note": "下水道河川課長の答弁（説明）。鮫洲入江埋立工事に着手した年の確認に使う。本文は収録済みの data/minutes/h13/h13-20010702-8.js で読んだ。会議録検索の個別ページは機械取得が禁止されているため、リンク先の確認はしていない。"
+    },
+    {
       "id": "sgw-machizukuri-ayumi",
       "label": "品川区「第2章 品川区の概況と課題」2.1 市街地形成のあゆみ（まちづくりの検討資料）",
       "publisher": "品川区",
