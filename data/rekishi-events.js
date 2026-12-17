@@ -158,7 +158,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
       "id": "ev-1873-kogyosha",
       "name": "東海寺境内に洋式ガラス工場「興業社」が創設される",
       "summary": "明治6年、太政大臣・三条実美が家臣の村井三四之助らの助言を受け、東海寺境内に洋式ガラス工場の興業社を設けた。",
-      "description": "これが官営品川硝子製造所の前身にあたる。品川区における明治初期の工業発祥の地であり、京浜工業地帯成立の第一歩の地とされている。",
+      "description": "これが官営品川硝子製造所の前身にあたる。品川区における明治初期の工業発祥の地であり、京浜工業地帯成立の第一歩の地とされている。解説シートは、これを日本初の板ガラス製造の模範工場とし、建策したのは家令の丹羽正庸と村井三四之助、場所は東海寺境内の目黒川河畔（いまの北品川4丁目）で、イギリス人技師のトーマス・ウォルトンを雇って機械と技術を英国から入れたと書く。ただし、円筒を吹いて切り開く方法は容易でなく、失敗に終わった。",
       "year": 1873,
       "yearEnd": null,
       "yearText": "明治6年（1873年）",
@@ -166,11 +166,24 @@ window.SHINAGAWA_DB.rekishiEvents = {
       "areas": ["shinagawa"],
       "categories": ["industry"],
       "certainty": "fact",
-      "relatedEvents": ["ev-1876-glass-nationalized", "ev-1885-glass-sold", "ev-1892-glass-dissolved"],
+      "relatedEvents": [
+        "ev-1876-glass-nationalized",
+        "ev-1885-glass-sold",
+        "ev-1892-glass-dissolved"
+      ],
       "relatedPeople": [],
       "relatedPlaces": ["pl-5f8482f680"],
-      "sources": [{ "ref": "sgw-bunkazai", "locator": "品川地区の指定文化財 史跡第8号「官営品川硝子製造所跡」" }],
-      "verifiedAt": "2026-11-19"
+      "sources": [
+        {
+          "ref": "sgw-bunkazai",
+          "locator": "品川地区の指定文化財 史跡第8号「官営品川硝子製造所跡」"
+        },
+        {
+          "ref": "sgw-rekishikan-kaisetsu-16",
+          "locator": "1頁「誕生！日本初の洋式ガラス工場」"
+        }
+      ],
+      "verifiedAt": "2026-12-17"
     },
     {
       "id": "ev-1876-glass-nationalized",
@@ -194,7 +207,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
       "id": "ev-1885-glass-sold",
       "name": "官営品川硝子製造所が払い下げられ、民間工場となる",
       "summary": "明治18年、官営品川硝子製造所は西村勝三らに払い下げられ、民間工場として再出発した。",
-      "description": "官営工場の払い下げは、この時期に各地で進められた政策の一環である。",
+      "description": "官営工場の払い下げは、この時期に各地で進められた政策の一環である。解説シートによれば、政府は大量の在庫と板ガラス製造の失敗で経営不振となり、前年の明治17年に工場を西村勝三に貸し下げ、翌年、西村が磯部栄一とともに工部省から払下げを受けて民営になった。",
       "year": 1885,
       "yearEnd": null,
       "yearText": "明治18年（1885年）",
@@ -202,11 +215,24 @@ window.SHINAGAWA_DB.rekishiEvents = {
       "areas": ["shinagawa"],
       "categories": ["industry"],
       "certainty": "fact",
-      "relatedEvents": ["ev-1876-glass-nationalized", "ev-1892-glass-dissolved"],
+      "relatedEvents": [
+        "ev-1876-glass-nationalized",
+        "ev-1892-glass-dissolved",
+        "ev-1888-shinagawa-glass-kaisha"
+      ],
       "relatedPeople": ["pe-nishimura-katsuzo"],
       "relatedPlaces": ["pl-5f8482f680"],
-      "sources": [{ "ref": "sgw-bunkazai", "locator": "品川地区の指定文化財 史跡第8号「官営品川硝子製造所跡」" }],
-      "verifiedAt": "2026-11-19"
+      "sources": [
+        {
+          "ref": "sgw-bunkazai",
+          "locator": "品川地区の指定文化財 史跡第8号「官営品川硝子製造所跡」"
+        },
+        {
+          "ref": "sgw-rekishikan-kaisetsu-16",
+          "locator": "2頁「西村勝三と品川ガラス」"
+        }
+      ],
+      "verifiedAt": "2026-12-17"
     },
     {
       "id": "ev-1890-shungaku-death",
@@ -230,7 +256,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
       "id": "ev-1892-glass-dissolved",
       "name": "品川硝子製造所が解散する",
       "summary": "明治25年、経営不振により品川硝子製造所は解散した。",
-      "description": "工場のレンガ造りの建物は長く残っていたが、昭和43年に一棟が愛知県犬山市の博物館明治村へ移築された。品川の現地には記念碑が建てられている。",
+      "description": "工場のレンガ造りの建物は長く残っていたが、昭和43年に一棟が愛知県犬山市の博物館明治村へ移築された。品川の現地には記念碑が建てられている。解説シートは、解散を明治25年11月とし、折からの経済恐慌と板ガラス製造の失敗がたたったとする。",
       "year": 1892,
       "yearEnd": null,
       "yearText": "明治25年（1892年）",
@@ -238,11 +264,24 @@ window.SHINAGAWA_DB.rekishiEvents = {
       "areas": ["shinagawa"],
       "categories": ["industry"],
       "certainty": "fact",
-      "relatedEvents": ["ev-1885-glass-sold", "ev-1968-meijimura"],
+      "relatedEvents": [
+        "ev-1885-glass-sold",
+        "ev-1968-meijimura",
+        "ev-1888-shinagawa-glass-kaisha"
+      ],
       "relatedPeople": [],
       "relatedPlaces": ["pl-5f8482f680"],
-      "sources": [{ "ref": "sgw-bunkazai", "locator": "品川地区の指定文化財 史跡第8号「官営品川硝子製造所跡」" }],
-      "verifiedAt": "2026-11-19"
+      "sources": [
+        {
+          "ref": "sgw-bunkazai",
+          "locator": "品川地区の指定文化財 史跡第8号「官営品川硝子製造所跡」"
+        },
+        {
+          "ref": "sgw-rekishikan-kaisetsu-16",
+          "locator": "2頁「西村勝三と品川ガラス」"
+        }
+      ],
+      "verifiedAt": "2026-12-17"
     },
     {
       "id": "ev-1909-ito-death",
@@ -982,7 +1021,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "id": "ev-1722-kachishinshuku",
         "name": "歩行新宿の加宿が認められ、品川三宿となる",
         "summary": "享保7年12月に下付された裁許状により、北品川宿の北側に生まれた新しい町並が加宿として認められ、歩行新宿と名づけられた。",
-        "description": "伝馬の人足を負担していた北品川の法禅寺・善福寺の両門前町屋と新町が、宿内と変わらないとして道中奉行に訴え出たものです。江戸に近い地の利のある新町らに客を取られるとして南北両品川宿は反対しましたが、加宿が認められました。裁許状は歩行新宿の名主・飯田家に伝わり、のちに品川区へ寄贈されています。",
+        "description": "伝馬の人足を負担していた北品川の法禅寺・善福寺の両門前町屋と新町が、宿内と変わらないとして道中奉行に訴え出たものです。江戸に近い地の利のある新町らに客を取られるとして南北両品川宿は反対しましたが、加宿が認められました。裁許状は歩行新宿の名主・飯田家に伝わり、のちに品川区へ寄贈されています。解説シートは、この加宿の追加で品川宿の宿並が、道幅3〜4間（約5〜7m）、南北19町40間（約2,143m）になり、高輪の町境から大井村境まで続いたと書く。",
         "year": 1722,
         "yearEnd": null,
         "yearText": "享保7年（1722年）12月",
@@ -1005,9 +1044,13 @@ window.SHINAGAWA_DB.rekishiEvents = {
           {
             "ref": "sgw-bunkazai",
             "locator": "品川地区の指定文化財 古文書第6号「品川歩行新宿加宿裁許状」"
+          },
+          {
+            "ref": "sgw-rekishikan-kaisetsu-01",
+            "locator": "1頁「品川宿の宿並模型」"
           }
         ],
-        "verifiedAt": "2026-11-20"
+        "verifiedAt": "2026-12-17"
       },
       {
         "id": "ev-1746-togoshi-komainu",
@@ -1152,7 +1195,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "id": "ev-1854-gotenyama",
         "name": "品川台場の築造で御殿山を掘り、中世の板碑などが出土する",
         "summary": "安政元年、品川台場を築くための土取り作業中に、御殿山の土取場から人骨・五輪塔・宝篋印塔とともに多数の板碑が出土した。",
-        "description": "掛役人の大竹昌言は出土した石造物を法禅寺に納め、人骨は寺内に埋葬しました。のちに昌言の子の昌蔵が、一連の経緯を記した「法禅寺遺墳碑」を建てています。板碑116点、宝篋印塔の部材52点、五輪塔の部材104点が区の指定を受けており、中世の御殿山が霊場としての性格を持っていたことを示す資料群です。",
+        "description": "掛役人の大竹昌言は出土した石造物を法禅寺に納め、人骨は寺内に埋葬しました。のちに昌言の子の昌蔵が、一連の経緯を記した「法禅寺遺墳碑」を建てています。板碑116点、宝篋印塔の部材52点、五輪塔の部材104点が区の指定を受けており、中世の御殿山が霊場としての性格を持っていたことを示す資料群です。解説シートは、人骨とともに100基以上の板碑と、宝篋印塔・五輪塔の部材150点以上が出土した記録が『東海寺文書』にあるとし、出土した場所を御殿山東の中腹付近（いまの北品川3・4丁目付近）と推定する。板碑は14世紀初頭から15世紀末までに造られ、中心は14世紀中ごろから15世紀前半とする。",
         "year": 1854,
         "yearEnd": null,
         "yearText": "安政元年（1854年）",
@@ -1165,9 +1208,17 @@ window.SHINAGAWA_DB.rekishiEvents = {
           "war"
         ],
         "certainty": "fact",
+        "variants": [
+          {
+            "claim": "品川歴史館の解説シートは、法禅寺に収蔵されているのは板碑119点、宝篋印塔の部材51点、五輪塔の部材104点とする。この項目は、区の指定を受けた板碑116点、宝篋印塔の部材52点、五輪塔の部材104点としている。数の違いの理由は、どちらの資料にも書かれていない。",
+            "ref": "sgw-rekishikan-kaisetsu-11",
+            "locator": "1頁〜2頁「御殿山石塔群」"
+          }
+        ],
         "relatedEvents": [
           "ev-1308-itabi",
-          "ev-1854-daiba"
+          "ev-1854-daiba",
+          "ev-1661-gotenyama-sakura"
         ],
         "relatedPlaces": [
           "pl-2de8c135d9"
@@ -1176,9 +1227,13 @@ window.SHINAGAWA_DB.rekishiEvents = {
           {
             "ref": "sgw-bunkazai",
             "locator": "品川地区の指定文化財 考古資料「法禅寺板碑・宝篋印塔・五輪塔 附 遺墳碑・萬霊塔・枯骨之墳」"
+          },
+          {
+            "ref": "sgw-rekishikan-kaisetsu-11",
+            "locator": "1頁〜2頁「御殿山石塔群」"
           }
         ],
-        "verifiedAt": "2026-11-20"
+        "verifiedAt": "2026-12-17"
       },
       {
         "id": "ev-1865-tsunami-kuyoto",
@@ -1216,7 +1271,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "id": "ev-1869-fujizuka",
         "name": "品川神社に富士塚が築かれる",
         "summary": "明治2年、北品川宿の北浜の人々を中心に結成された品川丸嘉講社の講中300余人の力で富士塚が築造された。",
-        "description": "富士塚は、富士講の人々が富士山を遥拝する場として、また富士山に登れない人に山肌を触れさせる場として築いた人工の山です。神仏分離政策のなかで一度壊され、明治5年に再築されました。正徳寺所蔵の平松南園日記によれば、明治2年5月29日の築造完成の山開きには、赤坂や青山あたりの近郷各地の富士講の人々が幟旗を持って集まり、盛大な式典が行われたと記されています。大正から昭和初期の第一京浜国道の建設で東側が削られ、現在に至ります。",
+        "description": "富士塚は、富士講の人々が富士山を遥拝する場として、また富士山に登れない人に山肌を触れさせる場として築いた人工の山です。神仏分離政策のなかで一度壊され、明治5年に再築されました。正徳寺所蔵の平松南園日記によれば、明治2年5月29日の築造完成の山開きには、赤坂や青山あたりの近郷各地の富士講の人々が幟旗を持って集まり、盛大な式典が行われたと記されています。大正から昭和初期の第一京浜国道の建設で東側が削られ、現在に至ります。解説シートによれば、築造は品川宿の丸嘉講の講員の手によるが、講の活動そのものは江戸時代から続いていたと考えられる。丸嘉講は山清講とともに、一つの講から分かれた枝講で、最盛期には講員が300人を超えた。品川にはかつて6つの講社があったが、2021年1月の発行時点で活動しているのは丸嘉講だけである。",
         "year": 1869,
         "yearEnd": null,
         "yearText": "明治2年（1869年）5月29日",
@@ -1229,7 +1284,9 @@ window.SHINAGAWA_DB.rekishiEvents = {
           "culture"
         ],
         "certainty": "fact",
-        "relatedEvents": [],
+        "relatedEvents": [
+          "ev-1470-dentosho-fuji-daisan"
+        ],
         "relatedPlaces": [
           "pl-548dab732d"
         ],
@@ -1237,9 +1294,13 @@ window.SHINAGAWA_DB.rekishiEvents = {
           {
             "ref": "sgw-bunkazai",
             "locator": "品川地区の指定文化財 有形民俗「品川神社富士塚（品川富士）」"
+          },
+          {
+            "ref": "sgw-rekishikan-kaisetsu-05",
+            "locator": "1頁「江戸八百八講と富士塚」「品川富士の山開き」"
           }
         ],
-        "verifiedAt": "2026-11-20"
+        "verifiedAt": "2026-12-17"
       },
       {
         "id": "ev-1884-ryoshimachi-fire",
@@ -2263,7 +2324,8 @@ window.SHINAGAWA_DB.rekishiEvents = {
           "ev-1921-sankyo-gosei-shu-jikkenjo",
           "ev-1921-sankyo-chloropicrin",
           "ev-1922-sankyo-vitamin-ad",
-          "ev-1998-sankyo-shinagawa-gosei-end"
+          "ev-1998-sankyo-shinagawa-gosei-end",
+          "ev-1888-shinagawa-glass-kaisha"
         ],
         "relatedPeople": [],
         "sources": [
@@ -3547,7 +3609,11 @@ window.SHINAGAWA_DB.rekishiEvents = {
           "admin"
         ],
         "certainty": "fact",
-        "relatedEvents": ["ev-1860-ijinkan-opposition"],
+        "relatedEvents": [
+          "ev-1860-ijinkan-opposition",
+          "ev-1861-gotenyama-koshikan-kettei",
+          "ev-1661-gotenyama-sakura"
+        ],
         "relatedPeople": [],
         "sources": [
           {
@@ -3561,7 +3627,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "id": "ev-1862-gotenyama-yakiuchi",
         "name": "高杉晋作らが御殿山の英国公使館を焼き打ちする",
         "summary": "文久2年12月、長州藩士ら13名が、ほぼ落成していた御殿山の英国公使館に焼弾を投じて火を放った。",
-        "description": "区史によれば、建物の使用をめぐる交渉の最中、長州藩士の高杉晋作（谷梅助の変名）・久坂玄瑞・井上馨（志道聞多の変名）・伊藤博文（伊藤俊輔）ら同志13名によって英国公使館の焼打事件が起こった。発端は、薩摩藩が生麦で攘夷の実を挙げているのに長州藩は公武合体を説くばかりだという不満で、まず外国公使の襲撃を企てたものの世子の説諭で中止となり、その償いとして御殿山の公使館を焼くことが高杉の発議で決まった。一同は品川の妓楼「土蔵相模」に集まって焼弾を携え、乾濠を渡り柵を越えて本館に入り、火を放った。公使館はほぼ落成していたが外国人はまだ一人も移り住んでいなかった。なお区史の本文はこの事件を12月13日とし、引用する『井上伯伝』は12月12日を期して決行したと記している。",
+        "description": "区史によれば、建物の使用をめぐる交渉の最中、長州藩士の高杉晋作（谷梅助の変名）・久坂玄瑞・井上馨（志道聞多の変名）・伊藤博文（伊藤俊輔）ら同志13名によって英国公使館の焼打事件が起こった。発端は、薩摩藩が生麦で攘夷の実を挙げているのに長州藩は公武合体を説くばかりだという不満で、まず外国公使の襲撃を企てたものの世子の説諭で中止となり、その償いとして御殿山の公使館を焼くことが高杉の発議で決まった。一同は品川の妓楼「土蔵相模」に集まって焼弾を携え、乾濠を渡り柵を越えて本館に入り、火を放った。公使館はほぼ落成していたが外国人はまだ一人も移り住んでいなかった。なお区史の本文はこの事件を12月13日とし、引用する『井上伯伝』は12月12日を期して決行したと記している。解説シートは、実行した13名を吉田松陰の教えを受けた20代前半の長州の若い藩士とし、久坂玄瑞が文久2年8月に長州藩主父子へ呈した献策書『廻瀾条議』の中で、御殿山の外国公使館の取り除きを主張していたと書く。",
         "year": 1862,
         "yearEnd": null,
         "yearText": "文久2年（1862年）12月",
@@ -3572,15 +3638,31 @@ window.SHINAGAWA_DB.rekishiEvents = {
           "lost"
         ],
         "certainty": "fact",
+        "variants": [
+          {
+            "claim": "品川歴史館の解説シートは、焼き討ちを文久2年12月12日の夜のこととし、高杉晋作・久坂玄瑞らが品川宿の食売旅籠屋の相模屋（土蔵相模）に集合して実行したと書く。この項目の本文は、区史が12月13日とすることを記している。",
+            "ref": "sgw-rekishikan-kaisetsu-23",
+            "locator": "2頁「長州藩士の英国公使館焼き討ち」"
+          },
+          {
+            "claim": "品川歴史館の解説シートは、御殿山の公使館の焼き討ちを、久坂玄瑞が文久2年8月の『廻瀾条議』ですでに主張していたことと結びつけて書く。この項目の本文は、区史に従い、高杉晋作の発議で決まったとしている。",
+            "ref": "sgw-rekishikan-kaisetsu-23",
+            "locator": "2頁「長州藩士の英国公使館焼き討ち」"
+          }
+        ],
         "relatedEvents": ["ev-1861-gotenyama-kensetsu"],
         "relatedPeople": ["pe-ito-hirobumi"],
         "sources": [
           {
             "ref": "sgw-kushi-tsushi-jo",
             "locator": "四 近世編（八）幕末の品川「5 英国公使館焼打事件」1165〜1168頁"
+          },
+          {
+            "ref": "sgw-rekishikan-kaisetsu-23",
+            "locator": "2頁「長州藩士の英国公使館焼き討ち」"
           }
         ],
-        "verifiedAt": "2026-11-22"
+        "verifiedAt": "2026-12-17"
       },
       {
         "id": "ev-1866-shinagawa-fire",
@@ -10179,7 +10261,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "id": "ev-1823-toiyaba-taika",
         "name": "品川宿の問屋場が大火のたびに類焼し、建て直される",
         "summary": "文政6年正月12日の品川宿の大火で、南北の問屋場が類焼し、一か所にまとめて翌7年に26坪あまりの本建築を建てた。嘉永5年7月28日の大火で焼け、翌6年に本建築を建てたが、慶応2年2月27日にも焼けて、翌3年に建て直した。",
-        "description": "区史によれば、嘉永5年の大火のあと問屋場は一時歩行新宿に仮建築された。問屋場は、問屋・年寄らの宿役人が交代で勤務し、帳付が日々詰めて人馬供給の事務をとった場所である。",
+        "description": "区史によれば、嘉永5年の大火のあと問屋場は一時歩行新宿に仮建築された。問屋場は、問屋・年寄らの宿役人が交代で勤務し、帳付が日々詰めて人馬供給の事務をとった場所である。解説シートによれば、問屋場は当初、南品川宿と北品川宿に1か所ずつあったが、文政6年の大火で2か所とも焼けてからは、南品川宿の1か所になった。",
         "year": 1823,
         "yearEnd": 1867,
         "yearText": "文政6年（1823年）正月12日〜慶応3年（1867年）",
@@ -10199,9 +10281,13 @@ window.SHINAGAWA_DB.rekishiEvents = {
           {
             "ref": "sgw-kushi-tsushi-jo",
             "locator": "四 近世編（四）宿駅制度「問屋場」609〜614頁"
+          },
+          {
+            "ref": "sgw-rekishikan-kaisetsu-01",
+            "locator": "2頁「宿場の役所―問屋場」"
           }
         ],
-        "verifiedAt": "2026-11-24"
+        "verifiedAt": "2026-12-17"
       },
       {
         "id": "ev-1843-ojobako-otsugisho",
@@ -11178,7 +11264,10 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "areas": ["shinagawa"],
         "categories": ["temple"],
         "certainty": "fact",
-        "relatedEvents": ["ev-1438-myokokuji-kishin"],
+        "relatedEvents": [
+          "ev-1438-myokokuji-kishin",
+          "ev-1470-dentosho-fuji-daisan"
+        ],
         "relatedPeople": ["pe-suzuki-doin"],
         "relatedPlaces": ["pl-11e5d5f153"],
         "sources": [
@@ -13934,7 +14023,9 @@ window.SHINAGAWA_DB.rekishiEvents = {
           "culture"
         ],
         "certainty": "fact",
-        "relatedEvents": [],
+        "relatedEvents": [
+          "ev-1495-kaiganji-gorinto"
+        ],
         "relatedPeople": [],
         "sources": [
           {
@@ -28108,6 +28199,167 @@ window.SHINAGAWA_DB.rekishiEvents = {
           {
             "ref": "sgw-rekishikan-kaisetsu-15",
             "locator": "2頁、図版「古戸越橋」の図注"
+          }
+        ],
+        "verifiedAt": "2026-12-17"
+      },
+      {
+        "id": "ev-1470-dentosho-fuji-daisan",
+        "name": "『伝燈抄』に、妙国寺の檀越・鈴木道胤が毎年6月に富士へ代参を送ったと記される",
+        "summary": "文明2年（1470年）、日蓮宗の僧・日親が記した『伝燈抄』に、南品川の妙国寺の檀越で熊野出身の有徳人・鈴木道胤が、毎年6月に代参を6人ずつ富士へ派遣したとある。",
+        "description": "解説シートは、室町時代には富士に登れば災難から逃れられると信じられ、富士が参詣の対象になっていたと書き、中世の品川と富士信仰を示す例としてこの記事を挙げる。鈴木道胤は品川湊の繁栄を支えた有徳人とされる。",
+        "year": 1470,
+        "yearEnd": null,
+        "yearText": "文明2年（1470年）",
+        "era": "chusei",
+        "areas": ["shinagawa"],
+        "categories": [
+          "temple",
+          "culture"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1444-suzuki-doin-myokokuji",
+          "ev-1869-fujizuka"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-rekishikan-kaisetsu-05",
+            "locator": "1頁「中世の品川と富士信仰」"
+          }
+        ],
+        "verifiedAt": "2026-12-17"
+      },
+      {
+        "id": "ev-1495-kaiganji-gorinto",
+        "name": "海晏寺の五輪塔に、明応4年の年と逆修の供養が刻まれる",
+        "summary": "海晏寺（南品川5丁目）にある4基の五輪塔のうち2基に、明応4年（1495年）の年を示す銘があり、死後の法事を生前にあらかじめ営む「逆修」の供養であることも記されている。",
+        "description": "海晏寺は南品川と大井の境にある禅宗の寺である。解説シートは、海晏寺の五輪塔には地輪に短冊状の意匠を施し、その中に銘文を刻む例もあるとし、これは16世紀後半の北武蔵を中心に見られる例で、品川の周辺では他に認められない特異な例として重要と評価する。",
+        "year": 1495,
+        "yearEnd": null,
+        "yearText": "明応4年（1495年）",
+        "era": "chusei",
+        "areas": ["shinagawa"],
+        "categories": [
+          "temple",
+          "culture"
+        ],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1793-kaiganji-amida-zazo"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-rekishikan-kaisetsu-11",
+            "locator": "2頁「海晏寺五輪塔」"
+          }
+        ],
+        "verifiedAt": "2026-12-17"
+      },
+      {
+        "id": "ev-1888-shinagawa-glass-kaisha",
+        "name": "品川硝子製造所が、資本金15万円の「品川硝子会社」として発足する",
+        "summary": "明治21年（1888年）、品川硝子製造所は業務の拡張に伴い、資本金15万円で新たに「品川硝子会社」として発足した。",
+        "description": "解説シートによれば、この会社は横浜の麒麟麦酒の新発売に伴い、日本で初めてビール壜の大量生産を手がけ、薬壜やプレスガラスの皿などとともに主力商品とした。しかし折からの経済恐慌と、板ガラス製造の失敗がたたり、明治25年11月に解散した。",
+        "year": 1888,
+        "yearEnd": null,
+        "yearText": "明治21年（1888年）",
+        "era": "meiji",
+        "areas": ["shinagawa"],
+        "categories": ["industry"],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1885-glass-sold",
+          "ev-1892-glass-dissolved",
+          "ev-1908-sankyo-shinagawa"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-rekishikan-kaisetsu-16",
+            "locator": "2頁「西村勝三と品川ガラス」"
+          }
+        ],
+        "verifiedAt": "2026-12-17"
+      },
+      {
+        "id": "ev-1661-gotenyama-sakura",
+        "name": "吉野山の桜が御殿山に移し植えられたと伝わる",
+        "summary": "寛文年間（1661年〜1673年）、奈良の吉野山の桜が御殿山に移し植えられたと伝わり、以後、御殿山は桜の名所として花見客でにぎわった。",
+        "description": "解説シートは、江戸時代の品川の四季の一つとして、この御殿山の花見を載せる。別の解説シートも、御殿山は多くの錦絵に描かれたように、江戸中期以降、桜の名所として人びとに親しまれた場所だったと書く。",
+        "year": 1661,
+        "yearEnd": 1673,
+        "yearText": "寛文年間（1661年〜1673年）",
+        "era": "kinsei",
+        "areas": ["shinagawa"],
+        "categories": [
+          "nature",
+          "culture"
+        ],
+        "certainty": "tradition",
+        "relatedEvents": [
+          "ev-1854-gotenyama",
+          "ev-1861-gotenyama-kensetsu"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-rekishikan-kaisetsu-04",
+            "locator": "1頁「江戸名所品川」"
+          },
+          {
+            "ref": "sgw-rekishikan-kaisetsu-23",
+            "locator": "1頁「御殿山に外国公使館を建設」"
+          }
+        ],
+        "verifiedAt": "2026-12-17"
+      },
+      {
+        "id": "ev-1980-tokoname-okame",
+        "name": "北品川の御殿山の土地で、中世の常滑産の大甕が譲り受けられる",
+        "summary": "昭和55年（1980年）、北品川の御殿山の土地で開発計画があり、遺跡の有無を地主と協議する中で、邸内に放置されていた中世の常滑産の大甕が譲り受けられた。",
+        "description": "大甕は愛知県の常滑窯で作られた。口径58.4cm、肩の最大径94.0cm、高さ74.8cmで、ほぼ完全な形が残り、品川歴史館が所蔵している。製作は15世紀とされ、前半にさかのぼるとの見方もある。所有者は戦前からその土地に住んでおり、甕はすでにそこにあったという。解説シートは、品川が関東の入口にあたる主要な港で、中世には各地を結ぶ海の流通が盛んだったことから、この甕と港町品川との関係に注目している。",
+        "year": 1980,
+        "yearEnd": null,
+        "yearText": "昭和55年（1980年）",
+        "era": "showa-post",
+        "areas": ["shinagawa"],
+        "categories": ["culture"],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-rekishikan-kaisetsu-24",
+            "locator": "1頁「常滑の大甕」、2頁「甕の入手経路」「甕はいつつくられたか」"
+          }
+        ],
+        "verifiedAt": "2026-12-17"
+      },
+      {
+        "id": "ev-1861-gotenyama-koshikan-kettei",
+        "name": "幕府が、外国公使館を御殿山に建てることで、諸国の公使と同意する",
+        "summary": "文久元年（1861年）2月、幕府は外国公使館を御殿山に建てることで、諸国の公使と同意した。前月には、公使館用地の候補として深川と御殿山をあげていた。",
+        "description": "品川宿は、御殿山が由緒のある場所で庶民の憩いの場であることを理由に、建設に反対する意見書を出した。御殿山の公使館は、寺院を間借りしていたこれまでのものと違って完全な洋風建築で、周囲に深い空堀と高い柵をめぐらし、跳橋を設けるなど、攘夷派の襲撃に備えた造りだった。建設は幕府作事方大棟梁の辻内近江が請け負い、最初に建てられたのは御殿山東南の英国公使館である。",
+        "year": 1861,
+        "yearEnd": null,
+        "yearText": "文久元年（1861年）2月",
+        "era": "kinsei",
+        "areas": ["shinagawa"],
+        "categories": [
+          "admin",
+          "building"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1861-gotenyama-kensetsu",
+          "ev-1862-gotenyama-yakiuchi"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-rekishikan-kaisetsu-23",
+            "locator": "1頁「御殿山に外国公使館を建設」"
           }
         ],
         "verifiedAt": "2026-12-17"
