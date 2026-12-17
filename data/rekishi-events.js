@@ -11891,7 +11891,10 @@ window.SHINAGAWA_DB.rekishiEvents = {
           "building"
         ],
         "certainty": "fact",
-        "relatedEvents": ["ev-1966-shinagawa-saikaihatsu-kenkyukai"],
+        "relatedEvents": [
+          "ev-1966-shinagawa-saikaihatsu-kenkyukai",
+          "ev-1985-oi-place-kosou"
+        ],
         "relatedPeople": [],
         "sources": [
           {
@@ -15362,7 +15365,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "id": "ev-1968-sogo-chosha-kansei",
         "name": "品川区総合庁舎が完成する",
         "summary": "昭和43年（1968年）、品川区総合庁舎が完成した。",
-        "description": "区勢要覧（2026年版）は、昭和43年の項に「品川区総合庁舎完成」と記す。同じ年には、都営地下鉄1号線（押上〜西馬込間）の開通も載っている。",
+        "description": "区勢要覧（2026年版）は、昭和43年の項に「品川区総合庁舎完成」と記す。同じ年には、都営地下鉄1号線（押上〜西馬込間）の開通も載っている。平成29年（2017年）6月13日の行財政改革特別委員会で、経理課長は、この総合庁舎のうち、第一庁舎・議会棟・第三庁舎が昭和43年に竣工したと説明した。",
         "year": 1968,
         "yearText": "昭和43年（1968年）",
         "era": "showa-post",
@@ -15372,15 +15375,21 @@ window.SHINAGAWA_DB.rekishiEvents = {
           "building"
         ],
         "certainty": "fact",
-        "relatedEvents": [],
+        "relatedEvents": [
+          "ev-1994-bosai-center"
+        ],
         "relatedPeople": [],
         "sources": [
           {
             "ref": "sgw-kusei-youran",
             "locator": "区勢要覧（2026年版）「歴史と区のあゆみ」「昭和時代」"
+          },
+          {
+            "ref": "sgw-gyozaisei-iinkai-20170613",
+            "locator": "行財政改革特別委員会、経理課長の説明「総合庁舎における今後の設備機器等の更新」"
           }
         ],
-        "verifiedAt": "2026-12-14"
+        "verifiedAt": "2026-12-17"
       },
       {
         "id": "ev-1975-hokenjo-ikan",
@@ -15452,7 +15461,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "id": "ev-1980-kinrosha-fukushi-kaikan",
         "name": "勤労者福祉会館が完成する",
         "summary": "昭和55年（1980年）、勤労者福祉会館が完成した。区勢要覧は、これを現在の中小企業センターと注記している。",
-        "description": "区勢要覧（2026年版）は、昭和55年の項に「第二庁舎、勤労者福祉会館（現在の中小企業センター）完成」と記す。「現在」は、この要覧の発行時点（2026年版）の呼び名である。同じ項には、大井ふ頭の新町名を八潮と命名したことも載っている。",
+        "description": "区勢要覧（2026年版）は、昭和55年の項に「第二庁舎、勤労者福祉会館（現在の中小企業センター）完成」と記す。「現在」は、この要覧の発行時点（2026年版）の呼び名である。同じ項には、大井ふ頭の新町名を八潮と命名したことも載っている。平成18年（2006年）6月5日の区民委員会で、産業振興課長は、中小企業センターを、中小企業の振興と勤労者の福利厚生の支援を目的に昭和55年に開設したものと説明した。",
         "year": 1980,
         "yearText": "昭和55年（1980年）",
         "era": "showa-post",
@@ -15462,15 +15471,21 @@ window.SHINAGAWA_DB.rekishiEvents = {
           "life"
         ],
         "certainty": "fact",
-        "relatedEvents": [],
+        "relatedEvents": [
+          "ev-1995-kaigo-fukushi-senmon"
+        ],
         "relatedPeople": [],
         "sources": [
           {
             "ref": "sgw-kusei-youran",
             "locator": "区勢要覧（2026年版）「歴史と区のあゆみ」「昭和時代」"
+          },
+          {
+            "ref": "sgw-kumin-iinkai-20060605",
+            "locator": "区民委員会、産業振興課長の説明「中小企業センター等運営」"
           }
         ],
-        "verifiedAt": "2026-12-14"
+        "verifiedAt": "2026-12-17"
       },
       {
         "id": "ev-1982-kumin-kensho",
@@ -15707,7 +15722,9 @@ window.SHINAGAWA_DB.rekishiEvents = {
           "culture"
         ],
         "certainty": "fact",
-        "relatedEvents": [],
+        "relatedEvents": [
+          "ev-1986-bunka-shinko-jigyodan"
+        ],
         "relatedPeople": [],
         "sources": [
           {
@@ -15802,22 +15819,35 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "id": "ev-1994-bosai-center",
         "name": "防災センターが完成する",
         "summary": "平成6年（1994年）、品川区の防災センターが完成した。",
-        "description": "区勢要覧（2026年版）は、平成6年の項に「防災センター・第二庁舎完成」と記す。第二庁舎は昭和55年（1980年）の項にも完成として載っており、この年表だけでは両者の関係は分からない。",
+        "description": "区勢要覧（2026年版）は、平成6年の項に「防災センター・第二庁舎完成」と記す。第二庁舎は昭和55年（1980年）の項にも完成として載っており、この年表だけでは両者の関係は分からない。平成29年（2017年）6月13日の行財政改革特別委員会で、経理課長は、総合庁舎の第二庁舎と防災センターは平成6年に竣工したと説明した。",
         "year": 1994,
         "yearText": "平成6年（1994年）",
         "era": "heisei-reiwa",
         "areas": ["ward"],
         "categories": ["building"],
         "certainty": "fact",
-        "relatedEvents": [],
+        "variants": [
+          {
+            "claim": "区勢要覧（2026年版）は、第二庁舎を昭和55年の項にも完成として載せる。平成29年6月13日の行財政改革特別委員会で、経理課長は、第二庁舎と防災センターはともに平成6年に竣工したと説明した。両者の食い違いの理由は、どちらにも書かれていない。",
+            "ref": "sgw-gyozaisei-iinkai-20170613",
+            "locator": "行財政改革特別委員会、経理課長の説明「総合庁舎における今後の設備機器等の更新」"
+          }
+        ],
+        "relatedEvents": [
+          "ev-1968-sogo-chosha-kansei"
+        ],
         "relatedPeople": [],
         "sources": [
           {
             "ref": "sgw-kusei-youran",
             "locator": "区勢要覧（2026年版）「歴史と区のあゆみ」「平成」"
+          },
+          {
+            "ref": "sgw-gyozaisei-iinkai-20170613",
+            "locator": "行財政改革特別委員会、経理課長の説明「総合庁舎における今後の設備機器等の更新」"
           }
         ],
-        "verifiedAt": "2026-12-14"
+        "verifiedAt": "2026-12-17"
       },
       {
         "id": "ev-2000-seiso-jigyo-ikan",
@@ -28360,6 +28390,300 @@ window.SHINAGAWA_DB.rekishiEvents = {
           {
             "ref": "sgw-rekishikan-kaisetsu-23",
             "locator": "1頁「御殿山に外国公使館を建設」"
+          }
+        ],
+        "verifiedAt": "2026-12-17"
+      },
+      {
+        "id": "ev-1985-oi-place-kosou",
+        "name": "区が、旧国鉄大井工場地区の開発構想「大井プレイス」をまとめる",
+        "summary": "昭和60年（1985年）、区が、国鉄の大井工場が移転した場合に備えて、旧国鉄大井工場地区の将来の開発の基本構想をまとめた。通称は「大井プレイス」。",
+        "description": "平成14年（2002年）6月11日の街づくり特別委員会で、都市開発課長が説明した。広場を中心にした開発という構想が打ち出されている。",
+        "year": 1985,
+        "yearEnd": null,
+        "yearText": "昭和60年（1985年）",
+        "era": "showa-post",
+        "areas": ["oi"],
+        "categories": [
+          "admin",
+          "building"
+        ],
+        "certainty": "fact",
+        "variants": [
+          {
+            "claim": "平成15年（2003年）6月9日の建設委員会で、都市開発課長は、旧国鉄大井工場地区について、昭和62年（1987年）に整備構想をまとめたと述べた。この項目は、平成14年6月11日の街づくり特別委員会での都市開発課長の答弁に従い、昭和60年としている。",
+            "ref": "sgw-kensetsu-iinkai-20030609",
+            "locator": "建設委員会、都市開発課長の説明「旧国鉄大井工場地区」"
+          }
+        ],
+        "relatedEvents": ["ev-1965-oimachi-kokutetsu-saikaihatsu"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-machizukuri-iinkai-20020611",
+            "locator": "街づくり特別委員会、都市開発課長の説明「旧国鉄大井工場地区整備構想」"
+          }
+        ],
+        "verifiedAt": "2026-12-17"
+      },
+      {
+        "id": "ev-1988-hosogai-kakufuku",
+        "name": "区が細街路拡幅整備事業を始める",
+        "summary": "昭和63年（1988年）、区が細街路拡幅整備事業を始めた。",
+        "description": "平成13年（2001年）11月29日の街づくり特別委員会で、建築課長が、2項道路でのセットバックの話に関連して、この事業は昭和63年に始め、細街路の拡幅整備が4万6,000m以上に達したと述べた。平成25年（2013年）1月21日の建設委員会では、建築課長が、事業開始から延べ86kmの拡幅整備がなされ、整備対象の2項道路延べ274kmのおよそ30%にあたると説明した。",
+        "year": 1988,
+        "yearEnd": null,
+        "yearText": "昭和63年（1988年）",
+        "era": "showa-post",
+        "areas": ["ward"],
+        "categories": [
+          "road",
+          "admin"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-machizukuri-iinkai-20011129",
+            "locator": "街づくり特別委員会、建築課長の答弁（2項道路）"
+          },
+          {
+            "ref": "sgw-kensetsu-iinkai-20130121",
+            "locator": "建設委員会、建築課長の説明（細街路拡幅整備）"
+          }
+        ],
+        "verifiedAt": "2026-12-17"
+      },
+      {
+        "id": "ev-1999-ku-homepage",
+        "name": "品川区が公式のホームページを開設する",
+        "summary": "平成11年（1999年）、品川区が公式のホームページを開設した。",
+        "description": "平成18年（2006年）6月5日の総務委員会で、広報広聴課長が、開設から毎月15万件から20万件のアクセスがあるまでに育ったと説明し、前年と当年にホームページのリニューアルに取り組んだと述べた。",
+        "year": 1999,
+        "yearEnd": null,
+        "yearText": "平成11年（1999年）",
+        "era": "heisei-reiwa",
+        "areas": ["ward"],
+        "categories": ["admin"],
+        "certainty": "fact",
+        "variants": [
+          {
+            "claim": "平成26年（2014年）6月9日の総務委員会で、広報広聴課長は「平成11年度の開設以来」と述べた。年度なら、平成12年3月までの開設になる。この項目は、平成18年6月5日の答弁にある「平成11年に開設」に従っている。",
+            "ref": "sgw-somu-iinkai-20140609",
+            "locator": "総務委員会、広報広聴課長の説明（ホームページ）"
+          }
+        ],
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-somu-iinkai-20060605",
+            "locator": "総務委員会、広報広聴課長の説明「インターネット品川区ホームページ」"
+          }
+        ],
+        "verifiedAt": "2026-12-17"
+      },
+      {
+        "id": "ev-1986-bunka-shinko-jigyodan",
+        "name": "品川文化振興事業団が設けられる",
+        "summary": "昭和61年（1986年）、財団法人品川文化振興事業団が設けられた。区の文化の振興を担う団体で、区が運営費を助成している。",
+        "description": "区民の文化的な要望に応え、文化の振興を通じて地域社会づくりに寄与することを目的とする。平成16年（2004年）6月4日の区民委員会で、区民課長は、運営する施設として西大井メイプルセンター、O美術館、品川区民ギャラリー、きゅりあんの4施設をあげた。平成25年（2013年）6月10日の区民委員会で、文化スポーツ振興課長は、この4施設に、同年4月に開館したスクエア荏原を加えた5施設と説明した。",
+        "year": 1986,
+        "yearEnd": null,
+        "yearText": "昭和61年（1986年）",
+        "era": "showa-post",
+        "areas": ["ward"],
+        "categories": [
+          "culture",
+          "admin"
+        ],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1989-curian"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-kumin-iinkai-20040604",
+            "locator": "区民委員会、区民課長の説明（品川文化振興事業団への助成）"
+          },
+          {
+            "ref": "sgw-kumin-iinkai-20130610",
+            "locator": "区民委員会、文化スポーツ振興課長の説明（品川文化振興事業団への助成）"
+          }
+        ],
+        "verifiedAt": "2026-12-17"
+      },
+      {
+        "id": "ev-1977-shinshin-fukushi-kaikan",
+        "name": "品川区立心身障害者福祉会館が開設される",
+        "summary": "昭和52年（1977年）、品川区立心身障害者福祉会館が開設された。",
+        "description": "平成13年（2001年）6月5日の厚生委員会で、障害者福祉課長が、この年の4月に心身障害者福祉会館が障害者福祉課に統合されたと述べ、障害者の自立と社会参加の拠点としてさまざまな機能を担ってきたと説明した。平成26年（2014年）6月9日の厚生委員会では、自立訓練センターとして機能訓練と生活訓練をそれぞれ定員6人規模で行っていると説明している。",
+        "year": 1977,
+        "yearEnd": null,
+        "yearText": "昭和52年（1977年）",
+        "era": "showa-post",
+        "areas": ["ward"],
+        "categories": [
+          "life",
+          "building"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-kosei-iinkai-20010605",
+            "locator": "厚生委員会、障害者福祉課長の説明（心身障害者福祉会館）"
+          },
+          {
+            "ref": "sgw-kosei-iinkai-20140609",
+            "locator": "厚生委員会、障害者福祉課長の説明「区立の障害者施設」"
+          }
+        ],
+        "verifiedAt": "2026-12-17"
+      },
+      {
+        "id": "ev-1994-midori-jorei",
+        "name": "品川区みどりの条例が制定される",
+        "summary": "平成6年（1994年）、品川区みどりの条例が制定された。",
+        "description": "平成21年（2009年）1月20日の建設委員会で、道路公園課長が、区の緑化施策を、昭和59年の緑の基本構想、平成6年のみどりの条例、平成8年の緑化推進計画の順に説明した。平成13年（2001年）10月9日の決算特別委員会では、道路公園課長が、条例と計画に基づく指導で、民間の建築や開発のときの接道部の緑化が進み、みどりの量が増えたと述べた。",
+        "year": 1994,
+        "yearEnd": null,
+        "yearText": "平成6年（1994年）",
+        "era": "heisei-reiwa",
+        "areas": ["ward"],
+        "categories": [
+          "nature",
+          "admin"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-kessan-iinkai-20011009",
+            "locator": "決算特別委員会、道路公園課長の答弁（みどり）"
+          },
+          {
+            "ref": "sgw-kensetsu-iinkai-20090120",
+            "locator": "建設委員会、道路公園課長の説明（区の緑化施策）"
+          }
+        ],
+        "verifiedAt": "2026-12-17"
+      },
+      {
+        "id": "ev-1995-kaigo-fukushi-senmon",
+        "name": "品川介護福祉専門学校が開校する",
+        "summary": "平成7年（1995年）4月、品川介護福祉専門学校が開校した。区内の福祉人材を養成・育成する拠点である。",
+        "description": "平成17年（2005年）6月6日の厚生委員会で、福祉高齢事業部の副参事が、開校から10年がたち、この3月の卒業生まで357名を出したと説明した。定員は1学年40人で、2学年80人で運営している。平成18年（2006年）6月5日の区民委員会で、産業振興課長は、中小企業センターの5階と6階を専門学校が使っていると述べた。",
+        "year": 1995,
+        "yearEnd": null,
+        "yearText": "平成7年（1995年）4月",
+        "era": "heisei-reiwa",
+        "areas": ["ward"],
+        "categories": ["life"],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1980-kinrosha-fukushi-kaikan"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-kosei-iinkai-20050606",
+            "locator": "厚生委員会、福祉高齢事業部の副参事の説明（品川介護福祉専門学校）"
+          },
+          {
+            "ref": "sgw-kumin-iinkai-20060605",
+            "locator": "区民委員会、産業振興課長の説明（中小企業センター等運営）"
+          }
+        ],
+        "verifiedAt": "2026-12-17"
+      },
+      {
+        "id": "ev-1988-yamakita-kyotei",
+        "name": "区が神奈川県の山北町と協定を結び、交流を始める",
+        "summary": "昭和63年（1988年）、品川区が神奈川県の山北町と協定を結び、市町村の交流を始めた。",
+        "description": "平成21年（2009年）6月1日の区民委員会で、地域活動課長が説明した。山北町との交流事業は、町が主催する事業への派遣や、町で区が主催する事業、区民の利用などで、「ひだまりの里」のふれあい区民農園を使った交流事業もある。",
+        "year": 1988,
+        "yearEnd": null,
+        "yearText": "昭和63年（1988年）",
+        "era": "showa-post",
+        "areas": ["ward"],
+        "categories": ["admin"],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1990-hayakawa-kyotei"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-kumin-iinkai-20090601",
+            "locator": "区民委員会、地域活動課長の説明（市町村交流担当の事業）"
+          }
+        ],
+        "verifiedAt": "2026-12-17"
+      },
+      {
+        "id": "ev-1990-hayakawa-kyotei",
+        "name": "区が山梨県の早川町と協定を結び、交流を始める",
+        "summary": "平成2年（1990年）、品川区が山梨県の早川町と協定を結び、市町村の交流を始めた。",
+        "description": "昭和63年（1988年）に始めた神奈川県の山北町との交流に続く、2か所目の市町村交流である。平成21年（2009年）6月1日の区民委員会で、地域活動課長が説明した。",
+        "year": 1990,
+        "yearEnd": null,
+        "yearText": "平成2年（1990年）",
+        "era": "heisei-reiwa",
+        "areas": ["ward"],
+        "categories": ["admin"],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1988-yamakita-kyotei"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-kumin-iinkai-20090601",
+            "locator": "区民委員会、地域活動課長の説明（市町村交流担当の事業）"
+          }
+        ],
+        "verifiedAt": "2026-12-17"
+      },
+      {
+        "id": "ev-1997-shohisha-center-jorei",
+        "name": "区が、国の法律によらず、消費者センターの設置条例を定める",
+        "summary": "平成9年（1997年）、品川区が、国の法律に基づかず、独自に消費者センターの設置条例を定めた。",
+        "description": "平成28年（2016年）2月22日の区民委員会で、商業・ものづくり課長が、消費者相談センターの条例改正を説明する中で述べた。条例には設置が定められていて、相談員の質の確保などは、条例の下位にある規則で担保していたという。",
+        "year": 1997,
+        "yearEnd": null,
+        "yearText": "平成9年（1997年）",
+        "era": "heisei-reiwa",
+        "areas": ["ward"],
+        "categories": [
+          "admin",
+          "life"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-kumin-iinkai-20160222",
+            "locator": "区民委員会、商業・ものづくり課長の説明（消費者センター条例の改正）"
+          }
+        ],
+        "verifiedAt": "2026-12-17"
+      },
+      {
+        "id": "ev-1999-samezu-irie-umetate",
+        "name": "鮫洲入江の埋立工事に着手する",
+        "summary": "平成11年（1999年）6月、鮫洲入江の埋立工事に着手した。",
+        "description": "平成13年（2001年）7月2日の建設委員会で、下水道河川課長が、（その3）工事の再開を報告する中で説明した。平成12年4月からは、埋立護岸の築造などの（その3）工事を進めていたが、入江には従前から水域を占用している人がいて、すでに完成した護岸へ移ってもらう手続きが必要だった。",
+        "year": 1999,
+        "yearEnd": null,
+        "yearText": "平成11年（1999年）6月",
+        "era": "heisei-reiwa",
+        "areas": ["shinagawa"],
+        "categories": ["water"],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-kensetsu-iinkai-20010702",
+            "locator": "建設委員会、下水道河川課長の報告「鮫洲入江埋立工事（その3）の再開」"
           }
         ],
         "verifiedAt": "2026-12-17"
