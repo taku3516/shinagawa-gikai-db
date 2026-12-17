@@ -2136,7 +2136,10 @@ window.SHINAGAWA_DB.rekishiEvents = {
           "ev-1912-tokyo-denki-oi",
           "ev-2024-nikon-honsha-nishioi",
           "ev-1933-nikon-oi-1gokan",
-          "ev-1943-nikon-shinryojo"
+          "ev-1943-nikon-shinryojo",
+          "ev-1924-nikon-honten-mita",
+          "ev-1933-nikon-honten-oi",
+          "ev-1938-nikon-oi-koin-yoseijo"
         ],
         "relatedPeople": [],
         "sources": [
@@ -2252,7 +2255,11 @@ window.SHINAGAWA_DB.rekishiEvents = {
           "ev-1892-glass-dissolved",
           "ev-1879-kagaku-jikkenjo",
           "ev-1914-sankyo-bakelite",
-          "ev-1937-takamine-kenkyujo"
+          "ev-1937-takamine-kenkyujo",
+          "ev-1921-sankyo-gosei-shu-jikkenjo",
+          "ev-1921-sankyo-chloropicrin",
+          "ev-1922-sankyo-vitamin-ad",
+          "ev-1998-sankyo-shinagawa-gosei-end"
         ],
         "relatedPeople": [],
         "sources": [
@@ -9187,12 +9194,23 @@ window.SHINAGAWA_DB.rekishiEvents = {
           "transport"
         ],
         "certainty": "fact",
-        "relatedEvents": ["ev-1869-shinagawa-ken-setchi"],
+        "relatedEvents": ["ev-1869-shinagawa-ken-setchi", "ev-1957-shinagawa-todai-shoto"],
         "relatedPeople": [],
         "sources": [
           {
             "ref": "sgw-kushi-tsushi-ge",
             "locator": "五 近代編（一）明治前期の品川 7 文明開化と生活風俗の変化「品川燈台」124〜125頁、「港湾としての品川沖」123頁"
+          },
+          {
+            "ref": "tokokai-shinagawa-todai",
+            "locator": "1頁「灯台の大きさ等」の設置年月（明治3年3月5日）"
+          }
+        ],
+        "variants": [
+          {
+            "claim": "日本水産の社史の年表3点（『日本水産百年史』『日本水産の70年』『日本水産50年史』）は、品川灯台の点灯を明治3年3月1日とする。区史は3月5日に完成して点火されたとし、燈光会の資料も設置年月を3月5日とする。",
+            "ref": "shibusawa-shashi",
+            "locator": "『日本水産百年史』『日本水産の70年』『日本水産50年史』の年表 明治3年3月1日の項"
           }
         ],
         "verifiedAt": "2026-11-24"
@@ -23664,7 +23682,9 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "relatedEvents": [
           "ev-1918-nikon-oi",
           "ev-1930-nikon-oi-expand",
-          "ev-2024-nikon-honsha-nishioi"
+          "ev-2024-nikon-honsha-nishioi",
+          "ev-1933-nikon-honten-oi",
+          "ev-1964-nikon-belgium-oh"
         ],
         "relatedPeople": [],
         "sources": [
@@ -25897,7 +25917,10 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "areas": ["shinagawa"],
         "categories": ["industry"],
         "certainty": "fact",
-        "relatedEvents": ["ev-1971-oi-karyoku"],
+        "relatedEvents": [
+          "ev-1971-oi-karyoku",
+          "ev-1969-shinagawa-gas-turbine"
+        ],
         "relatedPeople": [],
         "sources": [
           {
@@ -26421,7 +26444,8 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "certainty": "fact",
         "relatedEvents": [
           "ev-1908-sankyo-shinagawa",
-          "ev-1934-sankyo-rc"
+          "ev-1934-sankyo-rc",
+          "ev-1998-sankyo-shinagawa-gosei-end"
         ],
         "relatedPeople": [],
         "sources": [
@@ -26662,7 +26686,8 @@ window.SHINAGAWA_DB.rekishiEvents = {
           "ev-1945-0524-kushu",
           "ev-1938-maruzen-ebara",
           "ev-1943-nikon-shinryojo",
-          "ev-1964-mitsubishi-enpitsu-honsha"
+          "ev-1964-mitsubishi-enpitsu-honsha",
+          "ev-1945-sankyo-gunju-kojo"
         ],
         "relatedPeople": [],
         "sources": [
@@ -27193,6 +27218,345 @@ window.SHINAGAWA_DB.rekishiEvents = {
           {
             "ref": "meguro-tayori-18",
             "locator": "「目蒲線開業100周年」3頁"
+          }
+        ],
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "id": "ev-1921-sankyo-gosei-shu-jikkenjo",
+        "name": "三共の品川工場に、合成酒の実験所が開かれる",
+        "summary": "大正10年9月、三共が品川工場の構内に、合成酒の実験所を開いた。",
+        "description": "鈴木梅太郎の指導を受けた実験所で、三共の社史は、日本で合成清酒をつくり始めるきっかけになったとする。",
+        "year": 1921,
+        "yearEnd": null,
+        "yearText": "大正10年（1921年）9月",
+        "era": "taisho",
+        "areas": ["shinagawa"],
+        "categories": ["industry"],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1908-sankyo-shinagawa",
+          "ev-1923-sankyo-gosei-seishu"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "shibusawa-shashi",
+            "locator": "『三共六十年史』の年表 大正10年9月の項、『三共九十年史』の年表 大正10年9月の項、『三共百年史』の年表 大正10年9月の項"
+          }
+        ],
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "id": "ev-1921-sankyo-chloropicrin",
+        "name": "三共の品川工場で、燻蒸殺虫剤のクロルピクリンの研究が仕上がる",
+        "summary": "大正10年4月、三共の品川工場で、燻蒸殺虫剤のクロルピクリン（商品名コクゾール）の研究が仕上がった。",
+        "description": "鈴木梅太郎が顧問として研究したもので、製造は向島工場で始まった。三共の社史は、同社の農薬づくりの出発点とする。",
+        "year": 1921,
+        "yearEnd": null,
+        "yearText": "大正10年（1921年）4月",
+        "era": "taisho",
+        "areas": ["shinagawa"],
+        "categories": ["industry"],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1908-sankyo-shinagawa"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "shibusawa-shashi",
+            "locator": "『三共六十年史』の年表 大正10年4月の項"
+          }
+        ],
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "id": "ev-1922-sankyo-vitamin-ad",
+        "name": "三共の品川工場で、鱈の肝油からビタミンADが取り出される",
+        "summary": "大正11年、三共の品川工場で、鱈の肝油からビタミンADを取り出すことに成功した。",
+        "description": "ビタミンをつくる部門は、昭和21年1月に葛飾区の亀有に新しくできた工場へ移された。",
+        "year": 1922,
+        "yearEnd": null,
+        "yearText": "大正11年（1922年）",
+        "era": "taisho",
+        "areas": ["shinagawa"],
+        "categories": ["industry"],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1908-sankyo-shinagawa"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "shibusawa-shashi",
+            "locator": "『三共六十年史』の年表 大正11年の項、『三共八十年史』の年表 昭和21年1月の項、『三共九十年史』の年表 昭和21年1月の項"
+          }
+        ],
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "id": "ev-1923-sankyo-gosei-seishu",
+        "name": "品川工場で合成清酒がつくられ、三共の関係会社の大和醸造ができる",
+        "summary": "大正12年2月、三共の品川工場で合成清酒が完成し、関係会社の大和醸造株式会社が設立された。",
+        "description": "資本金は100万円で、鈴木梅太郎の指導で品川工場がつくった合成清酒を売り出すための会社だった。2年前の大正10年9月に、工場の構内に実験所が開かれていた。",
+        "year": 1923,
+        "yearEnd": null,
+        "yearText": "大正12年（1923年）2月",
+        "era": "taisho",
+        "areas": ["shinagawa"],
+        "categories": ["industry"],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1921-sankyo-gosei-shu-jikkenjo"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "shibusawa-shashi",
+            "locator": "『三共六十年史』の年表 大正12年2月の項"
+          }
+        ],
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "id": "ev-1945-sankyo-gunju-kojo",
+        "name": "三共の品川工場が、軍需工場に指定される",
+        "summary": "昭和20年3月26日、厚生大臣が三共の品川工場を軍需工場に指定した。",
+        "description": "同じ月に、空襲で品川工場の一部が焼け、5月にも再び焼けた。同年12月には、工場の研究部が「品川工場研究部」と呼ばれるようになった。",
+        "year": 1945,
+        "yearEnd": null,
+        "yearText": "昭和20年（1945年）3月26日",
+        "era": "showa-pre",
+        "areas": ["shinagawa"],
+        "categories": [
+          "war",
+          "industry"
+        ],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1945-kojo-kushu-shoshitsu"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "shibusawa-shashi",
+            "locator": "『三共百年史』の年表 昭和20年3月26日・12月1日の項、『三共六十年史』の年表 昭和20年3月・3月26日・5月の項"
+          }
+        ],
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "id": "ev-1998-sankyo-shinagawa-gosei-end",
+        "name": "三共の品川工場で、薬の合成の作業が終わる",
+        "summary": "平成10年3月31日、三共の品川工場で、薬の合成の作業が終わった。",
+        "description": "品川工場は、明治41年に品川硝子会社の跡を買ってつくられた三共の工場だった。",
+        "year": 1998,
+        "yearEnd": null,
+        "yearText": "平成10年（1998年）3月31日",
+        "era": "heisei-reiwa",
+        "areas": ["shinagawa"],
+        "categories": ["industry"],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1908-sankyo-shinagawa",
+          "ev-1937-takamine-kenkyujo"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "shibusawa-shashi",
+            "locator": "『三共百年史』の年表 平成10年3月31日の項"
+          }
+        ],
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "id": "ev-1924-nikon-honten-mita",
+        "name": "日本光学工業が本店を芝区の三田へ移し、大井は「大井工場」になる",
+        "summary": "大正13年5月1日、日本光学工業が本店を芝区三田豊岡町に移した。東京支店をなくし、大井と芝の工場をそれぞれ「大井工場」「芝工場」と呼ぶことにした。",
+        "description": "大井町に本店を置いてから6年めのことだった。本店は、昭和8年に大井へ戻った。",
+        "year": 1924,
+        "yearEnd": null,
+        "yearText": "大正13年（1924年）5月1日",
+        "era": "taisho",
+        "areas": ["oi"],
+        "categories": ["industry"],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1918-nikon-oi",
+          "ev-1933-nikon-honten-oi"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "shibusawa-shashi",
+            "locator": "『50年の歩み』（日本光学工業）の年表 大正13年5月1日の項、『光とミクロと共に ニコン75年史 資料集』の年表 大正13年5月1日の項"
+          }
+        ],
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "id": "ev-1933-nikon-honten-oi",
+        "name": "日本光学工業が、本店を大井森前町へ移す",
+        "summary": "昭和8年5月28日、日本光学工業が本店を大井森前町5447番地に移した。登記は6月15日だった。",
+        "description": "大正13年に本店が芝区の三田へ移ってから、9年がたっていた。この年には、大井の工場に4階建ての1号館も建った。",
+        "year": 1933,
+        "yearEnd": null,
+        "yearText": "昭和8年（1933年）5月28日",
+        "era": "showa-pre",
+        "areas": ["oi"],
+        "categories": ["industry"],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1924-nikon-honten-mita",
+          "ev-1933-nikon-oi-1gokan",
+          "ev-1918-nikon-oi"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "shibusawa-shashi",
+            "locator": "『50年の歩み』（日本光学工業）の年表 昭和8年5月28日の項、『光とミクロと共に ニコン75年史 資料集』の年表 昭和8年5月28日の項"
+          }
+        ],
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "id": "ev-1938-nikon-oi-koin-yoseijo",
+        "name": "日本光学の大井工場に、工員養成所が開かれる",
+        "summary": "昭和13年4月1日、日本光学工業が大井に工員養成所を開き、第1期生73人を迎えた。",
+        "description": "工場で働く人を、会社の中で育てるための施設だった。",
+        "year": 1938,
+        "yearEnd": null,
+        "yearText": "昭和13年（1938年）4月1日",
+        "era": "showa-pre",
+        "areas": ["oi"],
+        "categories": ["life"],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1918-nikon-oi"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "shibusawa-shashi",
+            "locator": "『光とミクロと共に ニコン75年史 資料集』の年表 昭和13年4月1日の項"
+          }
+        ],
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "id": "ev-1964-nikon-belgium-oh",
+        "name": "日本光学の大井製作所を、ベルギー国王ボードワン1世の一行が視察する",
+        "summary": "昭和39年1月22日、ベルギー国王ボードワン1世の一行が、日本光学工業の大井製作所を視察した。",
+        "description": "日本光学の社史の年表に載る。",
+        "year": 1964,
+        "yearEnd": null,
+        "yearText": "昭和39年（1964年）1月22日",
+        "era": "showa-post",
+        "areas": ["oi"],
+        "categories": ["industry"],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1933-nikon-oi-1gokan"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "shibusawa-shashi",
+            "locator": "『50年の歩み』（日本光学工業）の年表 昭和39年1月22日の項"
+          }
+        ],
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "id": "ev-1936-nippon-hodo-shinagawa",
+        "name": "日本鋪道が、品川の埋立地を買って格納所と試験研究所を置く",
+        "summary": "昭和11年6月8日、日本鋪道が、品川の埋立地1,300坪を東京府から買った。",
+        "description": "同じ年の12月に、この土地へ「品川格納所」を開いた。東京の日石有楽ビルの地下にあった試験室も品川へ移し、「試験研究所」と名を改めた。戦後の昭和33年6月には東品川4丁目21に研修所を置き、品川の格納所は8月にモータープールに格上げされた。",
+        "year": 1936,
+        "yearEnd": null,
+        "yearText": "昭和11年（1936年）6月8日",
+        "era": "showa-pre",
+        "areas": ["shinagawa"],
+        "categories": ["industry"],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "shibusawa-shashi",
+            "locator": "『日本鋪道五十年史』の年表 昭和11年6月8日の項、『日本鋪道五十年史』の年表 昭和11年12月の項、『日本鋪道五十年史』の年表 昭和33年6月18日の項、『日本鋪道五十年史』の年表 昭和33年8月1日の項"
+          }
+        ],
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "id": "ev-1957-shinagawa-todai-shoto",
+        "name": "品川灯台の消灯式が開かれる",
+        "summary": "昭和32年3月7日、品川灯台の消灯式が開かれた。",
+        "description": "電話の歴史をまとめた本の年表に載る。品川歴史館の「昭和100年 しながわめぐり」展の資料目録には、昭和32年以前の写真として「品川第二台場と品川灯台」が挙がっている。",
+        "year": 1957,
+        "yearEnd": null,
+        "yearText": "昭和32年（1957年）3月7日",
+        "era": "showa-post",
+        "areas": ["shinagawa"],
+        "categories": ["transport"],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1870-shinagawa-todai"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "shibusawa-shashi",
+            "locator": "『東京の電話 その五十万加入まで 下』の年表 昭和32年3月7日の項"
+          },
+          {
+            "ref": "sgw-rekishikan-showa100-list",
+            "locator": "資料目録 1頁「品川第二台場と品川灯台」"
+          }
+        ],
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "id": "ev-1969-shinagawa-gas-turbine",
+        "name": "東京電力の品川発電所に、ガスタービンの設備ができる",
+        "summary": "昭和44年8月12日、東京電力の品川火力発電所で、ガスタービンが出力2万8,000キロワットで運転を始めた。10月31日には、最終の出力が3万キロワットになった。",
+        "description": "東京電力の社史の年表が、会社の動きとして載せる。四国電力の社史の年表は、これを8月に出力3万キロワットの設備ができたと書いていて、運転開始と最終出力の時点が一つになっている。",
+        "year": 1969,
+        "yearEnd": null,
+        "yearText": "昭和44年（1969年）8月12日",
+        "era": "showa-post",
+        "areas": ["shinagawa"],
+        "categories": ["industry"],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1960-shinagawa-karyoku"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "shibusawa-shashi",
+            "locator": "『東京電力三十年史』の年表 昭和44年8月12日の項"
+          },
+          {
+            "ref": "shibusawa-shashi",
+            "locator": "『四国電力20年のあゆみ』の年表 昭和44年8月の項"
+          }
+        ],
+        "variants": [
+          {
+            "claim": "四国電力の社史の年表は、昭和44年8月に品川発電所で出力3万キロワットのガスタービンの設備ができたとする。東京電力の社史の年表では、8月12日の運転開始は2万8,000キロワット、3万キロワットになったのは10月31日の最終出力とされる。",
+            "ref": "shibusawa-shashi",
+            "locator": "『四国電力20年のあゆみ』の年表 昭和44年8月の項"
+          }
+        ],
+        "verifiedAt": "2026-12-16"
+      },
+      {
+        "id": "ev-1970-tepco-shinagawa-shisha",
+        "name": "東京電力の小山支社が移転し、品川支社になる",
+        "summary": "昭和45年12月14日、東京電力の小山支社が移転して、名前を品川支社に改めた。",
+        "description": "移転先は、年表には書かれていない。",
+        "year": 1970,
+        "yearEnd": null,
+        "yearText": "昭和45年（1970年）12月14日",
+        "era": "showa-post",
+        "areas": ["ebara"],
+        "categories": ["admin"],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "shibusawa-shashi",
+            "locator": "『東京電力三十年史』の年表 昭和45年12月14日の項"
           }
         ],
         "verifiedAt": "2026-12-16"

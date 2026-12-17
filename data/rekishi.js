@@ -1016,6 +1016,20 @@ window.SHINAGAWA_DB.rekishi = {
       "note": "特定街区の制度を使った区内の地区の説明。御殿山ヒルズの場所の確認に使う。本文は収録済みの data/minutes/h16/h16-20040701-16.js で読んだ。"
     },
     {
+      "id": "sgw-rekishikan-showa100-list",
+      "label": "品川歴史館リニューアル1周年記念企画展「昭和100年 しながわめぐり」展示資料リスト",
+      "publisher": "品川区立品川歴史館",
+      "url": "https://web.archive.org/web/20260422072752/https://www.city.shinagawa.tokyo.jp/jigyo/06/historyhp/moyoshi/syouwa100list.pdf",
+      "note": "展覧会の資料目録（4頁）。資料名・年代・所蔵が並ぶだけで、解説は無い。写真の題名と年を、出来事の裏付けの一つとして使う。locator は目録の頁と資料名。文章は写さず、年・数・場所の事実だけを自分の言葉で書いている。"
+    },
+    {
+      "id": "tokokai-shinagawa-todai",
+      "label": "燈光会「ペーパークラフト NO.182 品川燈台（初代）」",
+      "publisher": "公益社団法人燈光会",
+      "url": "https://www.tokokai.org/tkkwp/wp-content/uploads/2018/01/P182_Shinagawa.pdf",
+      "note": "灯台の紙の模型の型紙（2頁）。1頁に、灯台の大きさ・光り方・設置年月が、明治44年3月の航路標識便覧表の数字として載る。社史の日付との食い違いを残すために使う。文章は写さず、年月日だけを書いた。"
+    },
+    {
       "id": "sgw-machizukuri-ayumi",
       "label": "品川区「第2章 品川区の概況と課題」2.1 市街地形成のあゆみ（まちづくりの検討資料）",
       "publisher": "品川区",
