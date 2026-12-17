@@ -12,7 +12,7 @@
 window.SHINAGAWA_DB = window.SHINAGAWA_DB || { site: null, years: {} };
 window.SHINAGAWA_DB.rekishiEvents = {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-19",
+  "updatedAt": "2026-12-17",
   "note": "品川区域の出来事を年代順に並べています。出典を確認できたものだけを掲載しています。",
   "items": [
     {
@@ -9190,7 +9190,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "categories": ["admin"],
         "certainty": "fact",
         "relatedEvents": ["ev-1947-ward-togo-process"],
-        "relatedPeople": [],
+        "relatedPeople": ["pe-taga-eitaro"],
         "sources": [
           {
             "ref": "sgw-kushi-tsushi-ge",
@@ -14870,7 +14870,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
           "ev-1972-kucho-junkosen-jorei",
           "ev-1947-ward-togo-process"
         ],
-        "relatedPeople": [],
+        "relatedPeople": ["pe-taga-eitaro"],
         "sources": [
           {
             "ref": "sgw-shinagawa-no-rekishi",
