@@ -1429,6 +1429,27 @@ window.SHINAGAWA_DB.rekishi = {
       "note": "境内の碑の由来を使う。"
     },
     {
+      "id": "sgw-kanko-ryusuin",
+      "label": "しながわ観光協会「隆崇院」",
+      "publisher": "しながわ観光協会",
+      "url": "https://shinagawa-kanko.or.jp/spot/ryusuin/",
+      "note": "境内に墓がある人物を確かめる。"
+    },
+    {
+      "id": "sgw-kanko-seikoin",
+      "label": "しながわ観光協会「清光院・奥平家墓域」",
+      "publisher": "しながわ観光協会",
+      "url": "https://shinagawa-kanko.or.jp/spot/seikouin/",
+      "note": "庭園の塔の由来を使う。"
+    },
+    {
+      "id": "sgw-kanko-kume-museum",
+      "label": "しながわ観光協会「久米美術館」",
+      "publisher": "しながわ観光協会",
+      "url": "https://shinagawa-kanko.or.jp/spot/kumemuseum/",
+      "note": "美術館の由来となった人物を確かめる。"
+    },
+    {
       "id": "ndl-authorities",
       "label": "国立国会図書館「Web NDL Authorities」",
       "publisher": "国立国会図書館",
