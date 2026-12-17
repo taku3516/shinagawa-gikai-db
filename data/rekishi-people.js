@@ -3940,6 +3940,138 @@ window.SHINAGAWA_DB.rekishiPeople = {
         }
       ],
       "verifiedAt": "2026-12-17"
+    },
+    {
+      "id": "pe-sakamoto-ryoma",
+      "name": "坂本龍馬",
+      "kana": "さかもとりょうま",
+      "summary": "若いころに品川の土佐藩下屋敷の警備についたとされる幕末の志士。",
+      "description": "立会川の河口には土佐藩の下屋敷と浜川砲台があり、若い龍馬もここで守りについたとされる。北浜川児童遊園には20歳ごろの姿の像が立つ。",
+      "birthYear": 1836,
+      "deathYear": 1867,
+      "yearText": "1836年〜慶応3年（1867年）",
+      "era": "kinsei",
+      "areas": [
+        "oi"
+      ],
+      "shinagawaRelation": "土佐藩の浜川砲台の警備についたと伝わる。立会川には像が立つ。",
+      "certainty": "tradition",
+      "sources": [
+        {
+          "ref": "sgw-kanko-ryoma-zo",
+          "locator": "像の解説"
+        },
+        {
+          "ref": "ndl-authorities",
+          "locator": "典拠ID 00282103"
+        }
+      ],
+      "verifiedAt": "2026-12-17"
+    },
+    {
+      "id": "pe-shimakura-chiyoko",
+      "name": "島倉千代子",
+      "kana": "しまくらちよこ",
+      "summary": "北品川出身の歌手。墓は東海寺大山墓地にある。",
+      "description": "北品川の出身の演歌歌手で、墓は北品川の東海寺大山墓地にある。",
+      "birthYear": 1938,
+      "deathYear": 2013,
+      "yearText": "昭和13年（1938年）〜平成25年（2013年）",
+      "era": "showa-post",
+      "areas": [
+        "shinagawa"
+      ],
+      "shinagawaRelation": "北品川の出身で、東海寺大山墓地に墓がある。",
+      "certainty": "fact",
+      "sources": [
+        {
+          "ref": "sgw-kanko-oyama-bochi",
+          "locator": "墓地の解説"
+        },
+        {
+          "ref": "ndl-authorities",
+          "locator": "典拠ID 00337694"
+        }
+      ],
+      "verifiedAt": "2026-12-17"
+    },
+    {
+      "id": "pe-ito-ittosai",
+      "name": "伊藤一刀斎",
+      "kana": "いとういっとうさい",
+      "summary": "南品川の天妙国寺に墓がある剣術家。",
+      "description": "剣の達人として知られる人物で、南品川の天妙国寺の境内に墓がある。",
+      "yearText": "戦国時代〜江戸時代の初め（生没年不詳）",
+      "era": "chusei",
+      "areas": [
+        "shinagawa"
+      ],
+      "shinagawaRelation": "南品川の天妙国寺に墓がある。",
+      "certainty": "fact",
+      "sources": [
+        {
+          "ref": "sgw-kanko-tenmyokokuji",
+          "locator": "墓所の解説"
+        }
+      ],
+      "variants": [
+        {
+          "claim": "生没年は不詳だが、1560年〜1628年とする説がある。",
+          "ref": "sgw-kanko-tenmyokokuji",
+          "locator": "墓所の解説"
+        }
+      ],
+      "verifiedAt": "2026-12-17"
+    },
+    {
+      "id": "pe-rikkansai-soan",
+      "name": "六閑斎宗安",
+      "kana": "りっかんさいそうあん",
+      "summary": "東海寺大山墓地に墓がある裏千家6代の茶人。",
+      "description": "茶道の裏千家の6代で、墓は北品川の東海寺大山墓地にある。",
+      "birthYear": 1694,
+      "deathYear": 1726,
+      "yearText": "元禄7年（1694年）〜享保11年（1726年）",
+      "era": "kinsei",
+      "areas": [
+        "shinagawa"
+      ],
+      "shinagawaRelation": "東海寺大山墓地に墓がある。",
+      "certainty": "fact",
+      "sources": [
+        {
+          "ref": "sgw-kanko-oyama-bochi",
+          "locator": "墓地の解説"
+        }
+      ],
+      "verifiedAt": "2026-12-17"
+    },
+    {
+      "id": "pe-oshima-ryota",
+      "name": "大島蓼太",
+      "kana": "おおしまりょうた",
+      "summary": "東大井の来福寺に句碑がある江戸時代の俳人。号は雪中庵。",
+      "description": "雪中庵を号した俳人で、亡くなってまもなく門人たちが来福寺の境内に句碑を建てたとされる。",
+      "birthYear": 1718,
+      "deathYear": 1787,
+      "yearText": "享保3年（1718年）〜天明7年（1787年）",
+      "era": "kinsei",
+      "areas": [
+        "oi"
+      ],
+      "shinagawaRelation": "東大井の来福寺に句碑がある。",
+      "certainty": "fact",
+      "sources": [
+        {
+          "ref": "sgw-kanko-raifukuji",
+          "locator": "句碑の解説"
+        },
+        {
+          "ref": "ndl-authorities",
+          "locator": "典拠ID 00271417"
+        }
+      ],
+      "verifiedAt": "2026-12-17"
     }
   ]
 };

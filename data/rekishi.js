@@ -1401,6 +1401,34 @@ window.SHINAGAWA_DB.rekishi = {
       "note": "写真雑誌の訃報記事。区立図書館のページには笹本恒子の没年が無いため、没年月日をここで確かめた。事実だけを使っている。"
     },
     {
+      "id": "sgw-kanko-ryoma-zo",
+      "label": "しながわ観光協会「坂本龍馬像」",
+      "publisher": "しながわ観光協会",
+      "url": "https://shinagawa-kanko.or.jp/spot/sakamotoryoumazou/",
+      "note": "立会川の龍馬像と浜川砲台の由来を使う。"
+    },
+    {
+      "id": "sgw-kanko-oyama-bochi",
+      "label": "しながわ観光協会「東海寺大山墓地」",
+      "publisher": "しながわ観光協会",
+      "url": "https://shinagawa-kanko.or.jp/spot/toukaiji-ooyamabochi/",
+      "note": "墓地に眠る人物を確かめる。"
+    },
+    {
+      "id": "sgw-kanko-tenmyokokuji",
+      "label": "しながわ観光協会「天妙国寺」",
+      "publisher": "しながわ観光協会",
+      "url": "https://shinagawa-kanko.or.jp/spot/tenmyoukokuji/",
+      "note": "境内に墓がある人物を確かめる。"
+    },
+    {
+      "id": "sgw-kanko-raifukuji",
+      "label": "しながわ観光協会「来福寺」",
+      "publisher": "しながわ観光協会",
+      "url": "https://shinagawa-kanko.or.jp/spot/raifukuji/",
+      "note": "境内の碑の由来を使う。"
+    },
+    {
       "id": "ndl-authorities",
       "label": "国立国会図書館「Web NDL Authorities」",
       "publisher": "国立国会図書館",
