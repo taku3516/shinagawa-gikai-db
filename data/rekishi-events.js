@@ -747,9 +747,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
           "ev-1648-shinagawa-jinja-torii",
           "ev-1660-tokaiji-ezu"
         ],
-        "relatedPeople": [
-          "pe-takuan-soho"
-        ],
+        "relatedPeople": ["pe-takuan-soho", "pe-tokugawa-iemitsu"],
         "relatedPlaces": [
           "pl-f0dec3262a",
           "pl-548dab732d"
@@ -2026,7 +2024,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "categories": ["industry"],
         "certainty": "fact",
         "relatedEvents": ["ev-1887-shinagawa-shirorenga"],
-        "relatedPeople": [],
+        "relatedPeople": ["pe-shibusawa-eiichi"],
         "sources": [
           {
             "ref": "sgw-kushi-tsushi-ge",
@@ -2327,7 +2325,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
           "ev-1998-sankyo-shinagawa-gosei-end",
           "ev-1888-shinagawa-glass-kaisha"
         ],
-        "relatedPeople": [],
+        "relatedPeople": ["pe-takamine-jokichi", "pe-shiobara-matasaku", "pe-suzuki-umetaro"],
         "sources": [
           {
             "ref": "sgw-kushi-tsushi-ge",
@@ -2930,7 +2928,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         ],
         "certainty": "fact",
         "relatedEvents": ["ev-1877-omori-kaizuka"],
-        "relatedPeople": ["pe-morse"],
+        "relatedPeople": ["pe-morse", "pe-motoyama-hikoichi"],
         "relatedPlaces": ["pl-be2e1fa0fd"],
         "sources": [
           {
@@ -3651,7 +3649,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
           }
         ],
         "relatedEvents": ["ev-1861-gotenyama-kensetsu"],
-        "relatedPeople": ["pe-ito-hirobumi"],
+        "relatedPeople": ["pe-ito-hirobumi", "pe-takasugi-shinsaku", "pe-kusaka-genzui", "pe-inoue-kaoru"],
         "sources": [
           {
             "ref": "sgw-kushi-tsushi-jo",
@@ -5206,7 +5204,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
           "ev-1633-goten-umazoroe",
           "ev-1636-kobori-enshu-kencha"
         ],
-        "relatedPeople": ["pe-takuan-soho"],
+        "relatedPeople": ["pe-takuan-soho", "pe-tokugawa-iemitsu", "pe-mori-hidemoto"],
         "sources": [
           {
             "ref": "sgw-kushi-tsushi-jo",
@@ -13281,7 +13279,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         ],
         "certainty": "fact",
         "relatedEvents": ["ev-1638-tokaiji"],
-        "relatedPeople": [],
+        "relatedPeople": ["pe-tokugawa-iemitsu"],
         "sources": [
           {
             "ref": "sgw-kushi-tsushi-jo",
@@ -17512,7 +17510,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         ],
         "certainty": "fact",
         "relatedEvents": ["ev-1658-sendai-date-shimoyashiki"],
-        "relatedPeople": [],
+        "relatedPeople": ["pe-date-tsunamune"],
         "relatedPlaces": ["pl-5564831d38"],
         "sources": [
           {
@@ -17657,7 +17655,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         ],
         "certainty": "fact",
         "relatedEvents": ["ev-1877-omori-kaizuka"],
-        "relatedPeople": [],
+        "relatedPeople": ["pe-minakata-kumagusu"],
         "relatedPlaces": ["pl-be2e1fa0fd"],
         "sources": [
           {
@@ -23964,7 +23962,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         ],
         "certainty": "fact",
         "relatedEvents": ["ev-1947-nihon-ongaku-gakko"],
-        "relatedPeople": [],
+        "relatedPeople": ["pe-ikeda-kikunae"],
         "sources": [
           {
             "ref": "shinagawa-gakugei-annai",
@@ -25038,7 +25036,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
           }
         ],
         "relatedEvents": [],
-        "relatedPeople": [],
+        "relatedPeople": ["pe-inoue-teijiro"],
         "sources": [
           {
             "ref": "rengo-enkaku",
@@ -25079,7 +25077,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
           }
         ],
         "relatedEvents": [],
-        "relatedPeople": [],
+        "relatedPeople": ["pe-yamada-isaburo"],
         "sources": [
           {
             "ref": "crd-yamada-hikosen",
@@ -25226,7 +25224,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
           "ev-1918-denen-toshi-kaisha",
           "ev-1928-oimachi-line-opens"
         ],
-        "relatedPeople": [],
+        "relatedPeople": ["pe-shibusawa-eiichi"],
         "sources": [
           {
             "ref": "shibusawa-shashi",
@@ -26640,7 +26638,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
           "ev-1934-sankyo-rc",
           "ev-1998-sankyo-shinagawa-gosei-end"
         ],
-        "relatedPeople": [],
+        "relatedPeople": ["pe-takamine-jokichi"],
         "sources": [
           {
             "ref": "shibusawa-shashi",
@@ -27431,7 +27429,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
           "ev-1908-sankyo-shinagawa",
           "ev-1923-sankyo-gosei-seishu"
         ],
-        "relatedPeople": [],
+        "relatedPeople": ["pe-suzuki-umetaro"],
         "sources": [
           {
             "ref": "shibusawa-shashi",
@@ -27453,7 +27451,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "categories": ["industry"],
         "certainty": "fact",
         "relatedEvents": ["ev-1908-sankyo-shinagawa"],
-        "relatedPeople": [],
+        "relatedPeople": ["pe-suzuki-umetaro"],
         "sources": [
           {
             "ref": "shibusawa-shashi",
@@ -27497,7 +27495,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "categories": ["industry"],
         "certainty": "fact",
         "relatedEvents": ["ev-1921-sankyo-gosei-shu-jikkenjo"],
-        "relatedPeople": [],
+        "relatedPeople": ["pe-suzuki-umetaro"],
         "sources": [
           {
             "ref": "shibusawa-shashi",
@@ -27826,7 +27824,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
           "ev-1614-gojunoto-fall",
           "ev-1702-gojunoto-fire"
         ],
-        "relatedPeople": [],
+        "relatedPeople": ["pe-tokugawa-iemitsu"],
         "sources": [
           {
             "ref": "sgw-rekishikan-kaisetsu-29",
@@ -27848,7 +27846,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "categories": ["culture"],
         "certainty": "fact",
         "relatedEvents": ["ev-1640-gotenyama-chakai"],
-        "relatedPeople": [],
+        "relatedPeople": ["pe-kobori-enshu"],
         "sources": [
           {
             "ref": "sgw-rekishikan-kaisetsu-29",

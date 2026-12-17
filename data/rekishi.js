@@ -1401,6 +1401,13 @@ window.SHINAGAWA_DB.rekishi = {
       "note": "写真雑誌の訃報記事。区立図書館のページには笹本恒子の没年が無いため、没年月日をここで確かめた。事実だけを使っている。"
     },
     {
+      "id": "ndl-authorities",
+      "label": "国立国会図書館「Web NDL Authorities」",
+      "publisher": "国立国会図書館",
+      "url": "https://id.ndl.go.jp/auth/ndla",
+      "note": "人物の生没年を確かめるために使う。品川との関わりは、各人物に併記した別の出典による。"
+    },
+    {
       "id": "sgw-meiyo-kumin",
       "label": "品川区「品川区名誉区民」",
       "publisher": "品川区",

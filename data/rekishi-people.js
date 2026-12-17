@@ -2803,6 +2803,492 @@ window.SHINAGAWA_DB.rekishiPeople = {
         }
       ],
       "verifiedAt": "2026-12-17"
+    },
+    {
+      "id": "pe-tokugawa-iemitsu",
+      "name": "徳川家光",
+      "kana": "とくがわいえみつ",
+      "summary": "江戸幕府の三代将軍。沢庵宗彭のために品川に東海寺を建てた。",
+      "description": "寛永11年に南品川の妙国寺（現・天妙国寺）で五重塔を含む伽藍を再建した。寛永14年には沢庵の住まいを品川に建てるよう勧め、翌寛永15年に東海寺を建てた。寛永17年には毛利秀元に命じて御殿山で大規模な茶会を開いた。",
+      "birthYear": 1604,
+      "deathYear": 1651,
+      "yearText": "慶長9年（1604年）〜慶安4年（1651年）",
+      "era": "kinsei",
+      "areas": [
+        "shinagawa"
+      ],
+      "shinagawaRelation": "品川に東海寺を建て、品川御殿のある御殿山をたびたび訪れた。",
+      "certainty": "fact",
+      "sources": [
+        {
+          "ref": "sgw-rekishikan-kaisetsu-29",
+          "locator": "2頁「御殿山の大茶会」（家光の足跡）"
+        },
+        {
+          "ref": "sgw-kushi-tsushi-jo",
+          "locator": "四 近世編（六）生活と文化「東海寺の開創」914〜917頁"
+        },
+        {
+          "ref": "sgw-bunkazai",
+          "locator": "品川地区の指定文化財 建造物第1号「品川神社石造鳥居並水盤」"
+        },
+        {
+          "ref": "sgw-kushi-tsushi-jo",
+          "locator": "四 近世編（一）品川区地域の町と村「御殿山」401〜407頁"
+        },
+        {
+          "ref": "ndl-authorities",
+          "locator": "典拠ID 00625964"
+        }
+      ],
+      "verifiedAt": "2026-12-17"
+    },
+    {
+      "id": "pe-kobori-enshu",
+      "name": "小堀遠州",
+      "kana": "こぼりえんしゅう",
+      "summary": "江戸時代初期の大名・茶人。品川御殿で献茶をした。",
+      "description": "寛永13年5月21日、林に囲まれて整えられた品川御殿で献茶を行った。",
+      "birthYear": 1579,
+      "deathYear": 1647,
+      "yearText": "天正7年（1579年）〜正保4年（1647年）",
+      "era": "kinsei",
+      "areas": [
+        "shinagawa"
+      ],
+      "shinagawaRelation": "寛永13年に品川御殿で献茶をした。",
+      "certainty": "fact",
+      "sources": [
+        {
+          "ref": "sgw-rekishikan-kaisetsu-29",
+          "locator": "2頁「御殿山の大茶会」"
+        },
+        {
+          "ref": "ndl-authorities",
+          "locator": "典拠ID 00270511"
+        }
+      ],
+      "verifiedAt": "2026-12-17"
+    },
+    {
+      "id": "pe-mori-hidemoto",
+      "name": "毛利秀元",
+      "kana": "もうりひでもと",
+      "summary": "寛永17年、将軍家光の命で御殿山の大茶会を開いた大名。",
+      "description": "寛永17年9月16日、三代将軍徳川家光の命を受けて御殿山で大規模な茶会を開いた。御三家や老中らが連なり、茶室などが新しく建てられた。",
+      "birthYear": 1579,
+      "deathYear": 1650,
+      "yearText": "天正7年（1579年）〜慶安3年（1650年）",
+      "era": "kinsei",
+      "areas": [
+        "shinagawa"
+      ],
+      "shinagawaRelation": "御殿山で、家光を迎える大茶会を開いた。",
+      "certainty": "fact",
+      "sources": [
+        {
+          "ref": "sgw-kushi-tsushi-jo",
+          "locator": "四 近世編（一）品川区地域の町と村「御殿山」401〜407頁"
+        },
+        {
+          "ref": "ndl-authorities",
+          "locator": "典拠ID 00626584"
+        }
+      ],
+      "verifiedAt": "2026-12-17"
+    },
+    {
+      "id": "pe-date-tsunamune",
+      "name": "伊達綱宗",
+      "kana": "だてつなむね",
+      "summary": "仙台藩の3代藩主。隠居後は東大井の下屋敷で暮らした。",
+      "description": "万治3年に幕府から隠居を命じられ、正徳元年に没するまで50年以上を東大井の下屋敷で過ごした。屋敷跡の仙台坂遺跡からは、上質な陶器の破片や焼塩壺が比較的多く出土している。",
+      "birthYear": 1640,
+      "deathYear": 1711,
+      "yearText": "寛永17年（1640年）〜正徳元年（1711年）",
+      "era": "kinsei",
+      "areas": [
+        "oi"
+      ],
+      "shinagawaRelation": "隠居後の50年以上を東大井の仙台藩下屋敷で暮らした。",
+      "certainty": "fact",
+      "sources": [
+        {
+          "ref": "sgw-rekishikan-kaisetsu-26",
+          "locator": "品川歴史館解説シートNo.26「発掘された大名屋敷と味噌工場」（2003年11月再版）1〜2頁"
+        },
+        {
+          "ref": "ndl-authorities",
+          "locator": "典拠ID 00621793"
+        }
+      ],
+      "verifiedAt": "2026-12-17"
+    },
+    {
+      "id": "pe-takasugi-shinsaku",
+      "name": "高杉晋作",
+      "kana": "たかすぎしんさく",
+      "summary": "幕末の長州藩士。御殿山の英国公使館焼き討ちを言い出した。",
+      "description": "文久2年12月、同志とともに品川の妓楼「土蔵相模」に集まり、ほぼ落成していた御殿山の英国公使館に火を放った。区史は、公使館を焼くことは高杉の発議で決まったとする。",
+      "birthYear": 1839,
+      "deathYear": 1867,
+      "yearText": "天保10年（1839年）〜慶応3年（1867年）",
+      "era": "kinsei",
+      "areas": [
+        "shinagawa"
+      ],
+      "shinagawaRelation": "品川の土蔵相模に集まり、御殿山の英国公使館を焼き討ちした。",
+      "certainty": "fact",
+      "sources": [
+        {
+          "ref": "sgw-kushi-tsushi-jo",
+          "locator": "四 近世編（八）幕末の品川「5 英国公使館焼打事件」1165〜1168頁"
+        },
+        {
+          "ref": "sgw-rekishikan-kaisetsu-23",
+          "locator": "2頁「長州藩士の英国公使館焼き討ち」"
+        },
+        {
+          "ref": "ndl-authorities",
+          "locator": "典拠ID 00272046"
+        }
+      ],
+      "verifiedAt": "2026-12-17"
+    },
+    {
+      "id": "pe-kusaka-genzui",
+      "name": "久坂玄瑞",
+      "kana": "くさかげんずい",
+      "summary": "幕末の長州藩士。御殿山の英国公使館焼き討ちに加わった。",
+      "description": "文久2年8月に長州藩主父子へ出した献策書で、御殿山の外国公使館を取り除くよう主張した。同年12月、高杉晋作らとともに英国公使館に火を放った。",
+      "birthYear": 1840,
+      "deathYear": 1864,
+      "yearText": "天保11年（1840年）〜元治元年（1864年）",
+      "era": "kinsei",
+      "areas": [
+        "shinagawa"
+      ],
+      "shinagawaRelation": "御殿山の英国公使館の焼き討ちに加わった。",
+      "certainty": "fact",
+      "sources": [
+        {
+          "ref": "sgw-kushi-tsushi-jo",
+          "locator": "四 近世編（八）幕末の品川「5 英国公使館焼打事件」1165〜1168頁"
+        },
+        {
+          "ref": "sgw-rekishikan-kaisetsu-23",
+          "locator": "2頁「長州藩士の英国公使館焼き討ち」"
+        },
+        {
+          "ref": "ndl-authorities",
+          "locator": "典拠ID 00270671"
+        }
+      ],
+      "verifiedAt": "2026-12-17"
+    },
+    {
+      "id": "pe-inoue-kaoru",
+      "name": "井上馨",
+      "kana": "いのうえかおる",
+      "summary": "長州藩出身の政治家。幕末に御殿山の英国公使館焼き討ちに加わった。",
+      "description": "文久2年12月、志道聞多の名で、高杉晋作・久坂玄瑞・伊藤博文らとともに御殿山の英国公使館に火を放った。",
+      "birthYear": 1835,
+      "deathYear": 1915,
+      "yearText": "天保6年（1835年）〜大正4年（1915年）",
+      "era": "kinsei",
+      "areas": [
+        "shinagawa"
+      ],
+      "shinagawaRelation": "御殿山の英国公使館の焼き討ちに加わった。",
+      "certainty": "fact",
+      "sources": [
+        {
+          "ref": "sgw-kushi-tsushi-jo",
+          "locator": "四 近世編（八）幕末の品川「5 英国公使館焼打事件」1165〜1168頁"
+        },
+        {
+          "ref": "sgw-rekishikan-kaisetsu-23",
+          "locator": "2頁「長州藩士の英国公使館焼き討ち」"
+        },
+        {
+          "ref": "ndl-authorities",
+          "locator": "典拠ID 00423610"
+        }
+      ],
+      "verifiedAt": "2026-12-17"
+    },
+    {
+      "id": "pe-minakata-kumagusu",
+      "name": "南方熊楠",
+      "kana": "みなかたくまぐす",
+      "summary": "博物学者。大森貝塚で土器や骨を採取した。",
+      "description": "明治18年、大森貝塚で土器や骨を採取した。モースの発掘から8年後のことだった。",
+      "birthYear": 1867,
+      "deathYear": 1941,
+      "yearText": "慶応3年（1867年）〜昭和16年（1941年）",
+      "era": "meiji",
+      "areas": [
+        "oi"
+      ],
+      "shinagawaRelation": "明治18年に大森貝塚で土器や骨を採取した。",
+      "certainty": "fact",
+      "sources": [
+        {
+          "ref": "sgw-rekishikan-kaisetsu-02",
+          "locator": "品川歴史館解説シート「大森貝塚」（2020年3月）1頁"
+        },
+        {
+          "ref": "ndl-authorities",
+          "locator": "典拠ID 00043492"
+        }
+      ],
+      "verifiedAt": "2026-12-17"
+    },
+    {
+      "id": "pe-shibusawa-eiichi",
+      "name": "渋沢栄一",
+      "kana": "しぶさわえいいち",
+      "summary": "実業家。品川白煉瓦の出資者で、大井町からの鉄道の発起人にもなった。",
+      "description": "明治33年、合資会社になった品川白煉瓦製造所に、第一銀行の立場で出資した。大正7年には、大井町と駒沢停車場付近を結ぶ荏原電気鉄道を発起人として申請した。",
+      "birthYear": 1840,
+      "deathYear": 1931,
+      "yearText": "天保11年（1840年）〜昭和6年（1931年）",
+      "era": "meiji",
+      "areas": [
+        "shinagawa",
+        "oi",
+        "ebara"
+      ],
+      "shinagawaRelation": "品川町の品川白煉瓦に出資し、大井町を起点とする鉄道を申請した。",
+      "certainty": "fact",
+      "sources": [
+        {
+          "ref": "sgw-kushi-tsushi-ge",
+          "locator": "五 近代編（二）明治後期の品川「品川白煉瓦の誕生」251〜255頁"
+        },
+        {
+          "ref": "shibusawa-shashi",
+          "locator": "『東京急行電鉄50年史』の年表 大正7年1月7日・大正9年3月6日・4月10日・5月18日の項、『街づくり五十年』の年表 大正7年1月の項"
+        },
+        {
+          "ref": "ndl-authorities",
+          "locator": "典拠ID 00070454"
+        }
+      ],
+      "verifiedAt": "2026-12-17"
+    },
+    {
+      "id": "pe-takamine-jokichi",
+      "name": "高峰譲吉",
+      "kana": "たかみねじょうきち",
+      "summary": "タカヂアスターゼを見つけた化学者。三共の品川工場の研究所に名が残る。",
+      "description": "高峰が見つけたタカヂアスターゼの輸入販売は、三共の薬業の出発点になった。区史は、品川工場の煉瓦造りの煙突を、工部大学校の学生だった高峰らが築いたという由来を書いている。昭和12年、三共は品川工場の研究部門を高峰記念研究所と名づけた。",
+      "birthYear": 1854,
+      "deathYear": 1922,
+      "yearText": "安政元年（1854年）〜大正11年（1922年）",
+      "era": "meiji",
+      "areas": [
+        "shinagawa"
+      ],
+      "shinagawaRelation": "三共の品川工場の煙突を学生時代に築いたと伝わり、同工場の研究所に名が付けられた。",
+      "certainty": "fact",
+      "sources": [
+        {
+          "ref": "sgw-kushi-tsushi-ge",
+          "locator": "五 近代編（二）明治後期の品川「三共合資会社品川工場の創設」255〜257頁"
+        },
+        {
+          "ref": "shibusawa-shashi",
+          "locator": "『三共六十年史』の年表 昭和12年・昭和21年1月の項、『三共九十年史』の年表 昭和12年12月・昭和20年8月1日・昭和21年1月の項"
+        },
+        {
+          "ref": "ndl-authorities",
+          "locator": "典拠ID 00423938"
+        }
+      ],
+      "verifiedAt": "2026-12-17"
+    },
+    {
+      "id": "pe-shiobara-matasaku",
+      "name": "塩原又策",
+      "kana": "しおばらまたさく",
+      "summary": "三共の創業者。品川硝子会社の跡を買って品川工場にした。",
+      "description": "高峰譲吉が見つけたタカヂアスターゼの輸入販売を機に薬業に専念し、明治40年に三共薬品合資会社を組織した。明治41年、売工場となっていた品川硝子会社の跡を買収して品川工場とした。",
+      "birthYear": 1877,
+      "deathYear": 1955,
+      "yearText": "明治10年（1877年）〜昭和30年（1955年）",
+      "era": "meiji",
+      "areas": [
+        "shinagawa"
+      ],
+      "shinagawaRelation": "品川硝子会社の跡に三共の品川工場を開いた。",
+      "certainty": "fact",
+      "sources": [
+        {
+          "ref": "sgw-kushi-tsushi-ge",
+          "locator": "五 近代編（二）明治後期の品川「三共合資会社品川工場の創設」255〜257頁"
+        },
+        {
+          "ref": "ndl-authorities",
+          "locator": "典拠ID 00413429"
+        }
+      ],
+      "verifiedAt": "2026-12-17"
+    },
+    {
+      "id": "pe-suzuki-umetaro",
+      "name": "鈴木梅太郎",
+      "kana": "すずきうめたろう",
+      "summary": "オリザニンを発見した化学者。三共の品川工場の研究を指導した。",
+      "description": "発見した脚気の薬オリザニンは、明治44年から三共の品川工場で製造販売された。大正10年には品川工場の合成酒の実験所を指導し、顧問として燻蒸殺虫剤クロルピクリンの研究もした。",
+      "birthYear": 1874,
+      "deathYear": 1943,
+      "yearText": "明治7年（1874年）〜昭和18年（1943年）",
+      "era": "taisho",
+      "areas": [
+        "shinagawa"
+      ],
+      "shinagawaRelation": "三共の品川工場で、合成酒や農薬の研究を指導した。",
+      "certainty": "fact",
+      "sources": [
+        {
+          "ref": "sgw-kushi-tsushi-ge",
+          "locator": "五 近代編（二）明治後期の品川「三共合資会社品川工場の創設」255〜257頁"
+        },
+        {
+          "ref": "shibusawa-shashi",
+          "locator": "『三共六十年史』の年表 大正10年9月の項、『三共九十年史』の年表 大正10年9月の項、『三共百年史』の年表 大正10年9月の項"
+        },
+        {
+          "ref": "shibusawa-shashi",
+          "locator": "『三共六十年史』の年表 大正10年4月の項"
+        },
+        {
+          "ref": "shibusawa-shashi",
+          "locator": "『三共六十年史』の年表 大正12年2月の項"
+        },
+        {
+          "ref": "ndl-authorities",
+          "locator": "典拠ID 00076215"
+        }
+      ],
+      "verifiedAt": "2026-12-17"
+    },
+    {
+      "id": "pe-inoue-teijiro",
+      "name": "井上貞治郎",
+      "kana": "いのうえていじろう",
+      "summary": "レンゴーの創業者。品川で段ボールの事業を始めた。",
+      "description": "明治42年8月、品川町北品川宿の本照寺裏の借家を仕事場に三盛舎をおこし、段ボールの事業を始めた。三盛舎はのちに三成社と名を改めた。",
+      "birthYear": 1881,
+      "deathYear": 1963,
+      "yearText": "明治14年（1881年）〜昭和38年（1963年）",
+      "era": "meiji",
+      "areas": [
+        "shinagawa"
+      ],
+      "shinagawaRelation": "北品川で三盛舎（いまのレンゴーの始まり）をおこした。",
+      "certainty": "fact",
+      "sources": [
+        {
+          "ref": "rengo-enkaku",
+          "locator": "「1909年8月」の項"
+        },
+        {
+          "ref": "shibusawa-shashi",
+          "locator": "『レンゴー株式会社八十年史』の年表 明治43年8月16日の項、『三菱製紙百年史 資料編』の年表 明治42年8月16日の項"
+        },
+        {
+          "ref": "ndl-authorities",
+          "locator": "典拠ID 00019806"
+        }
+      ],
+      "verifiedAt": "2026-12-17"
+    },
+    {
+      "id": "pe-yamada-isaburo",
+      "name": "山田猪三郎",
+      "kana": "やまだいさぶろう",
+      "summary": "気球と飛行船の開発者。大崎に工場を建て、国産の飛行船を飛ばした。",
+      "description": "現在の和歌山市に生まれた。明治33年に日本で初めて円筒型の係留気球を発明した。明治40年に大崎に飛行船の工場を建て、明治43年9月8日、山田式1号飛行船を大崎から目黒村駒場まで飛ばした。",
+      "birthYear": 1863,
+      "deathYear": 1913,
+      "yearText": "文久3年（1863年）〜大正2年（1913年）",
+      "era": "meiji",
+      "areas": [
+        "osaki"
+      ],
+      "shinagawaRelation": "大崎に飛行船の工場を建て、そこから山田式飛行船を飛ばした。",
+      "certainty": "fact",
+      "sources": [
+        {
+          "ref": "crd-yamada-hikosen",
+          "locator": "「回答」"
+        },
+        {
+          "ref": "wakayama-yamada-isaburo",
+          "locator": "「山田猪三郎」の本文"
+        }
+      ],
+      "verifiedAt": "2026-12-17"
+    },
+    {
+      "id": "pe-ikeda-kikunae",
+      "name": "池田菊苗",
+      "kana": "いけだきくなえ",
+      "summary": "「うま味」のもとを見つけた化学者。いまの豊町に研究室を兼ねた住まいを建てた。",
+      "description": "東京帝国大学の教授で、明治40年に昆布の煮汁からグルタミン酸ナトリウムを取り出した。大正14年、いまの豊町に鉄筋コンクリートの住まい兼研究室が建てられた。建物は戦災を免れ、いまも学校の校舎として使われている。",
+      "birthYear": 1864,
+      "deathYear": 1936,
+      "yearText": "元治元年（1864年）〜昭和11年（1936年）",
+      "era": "taisho",
+      "areas": [
+        "ebara"
+      ],
+      "shinagawaRelation": "いまの豊町に、住まいを兼ねた研究室を建てた。",
+      "certainty": "fact",
+      "sources": [
+        {
+          "ref": "shinagawa-gakugei-annai",
+          "locator": "「1号館の歴史」"
+        },
+        {
+          "ref": "sgw-hyakunenryoku",
+          "locator": "20頁「学校法人三浦学園」"
+        },
+        {
+          "ref": "ndl-authorities",
+          "locator": "典拠ID 00501109"
+        }
+      ],
+      "verifiedAt": "2026-12-17"
+    },
+    {
+      "id": "pe-motoyama-hikoichi",
+      "name": "本山彦一",
+      "kana": "もとやまひこいち",
+      "summary": "新聞社の社長。大森貝塚の記念碑の発起人となった。",
+      "description": "東京日日新聞の社長だった昭和4年、学者たちの賛成を得て、大森貝塚の記念碑を建てる発起人となった。碑は同年11月4日に除幕された。",
+      "birthYear": 1853,
+      "deathYear": 1932,
+      "yearText": "嘉永6年（1853年）〜昭和7年（1932年）",
+      "era": "showa-pre",
+      "areas": [
+        "oi"
+      ],
+      "shinagawaRelation": "大森貝塚の記念碑を建てる発起人となった。",
+      "certainty": "fact",
+      "sources": [
+        {
+          "ref": "sgw-kushi-tsushi-jo",
+          "locator": "二 原始・古代編（一）原始時代の品川「大森貝塚」138〜145頁"
+        },
+        {
+          "ref": "ndl-authorities",
+          "locator": "典拠ID 00189025"
+        }
+      ],
+      "verifiedAt": "2026-12-17"
     }
   ]
 };

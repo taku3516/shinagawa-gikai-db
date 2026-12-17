@@ -1,0 +1,65 @@
+#!/usr/bin/env python3
+"""年表の本文に名前があるのに人物事典に無かった人物を確かめる。
+
+品川での行動は年表の出典に、生没年は国立国会図書館の典拠データに拠る。
+"""
+
+import sys
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from check_rekishi_data import extract_object
+
+ROOT = Path(__file__).resolve().parent.parent
+REF = "ndl-authorities"
+# 典拠データに記録が無い人は、生没年を確かめた別の出典を指定する
+OTHER_REF = {"pe-yamada-isaburo": "wakayama-yamada-isaburo"}
+
+# id: (生年, 没年, 結びつく出来事)
+PEOPLE = {
+    "pe-tokugawa-iemitsu": (1604, 1651, ["ev-1634-myokokuji-garan-saiken", "ev-1637-tokaiji-yochi-sesshu", "ev-1638-tokaiji", "ev-1640-gotenyama-chakai"]),
+    "pe-kobori-enshu": (1579, 1647, ["ev-1636-kobori-enshu-kencha"]),
+    "pe-mori-hidemoto": (1579, 1650, ["ev-1640-gotenyama-chakai"]),
+    "pe-date-tsunamune": (1640, 1711, ["ev-1660-date-tsunamune-ingyo"]),
+    "pe-takasugi-shinsaku": (1839, 1867, ["ev-1862-gotenyama-yakiuchi"]),
+    "pe-kusaka-genzui": (1840, 1864, ["ev-1862-gotenyama-yakiuchi"]),
+    "pe-inoue-kaoru": (1835, 1915, ["ev-1862-gotenyama-yakiuchi"]),
+    "pe-minakata-kumagusu": (1867, 1941, ["ev-1885-minakata-omori"]),
+    "pe-shibusawa-eiichi": (1840, 1931, ["ev-1900-shirorenga-goshi", "ev-1918-ebara-denki-tetsudo"]),
+    "pe-takamine-jokichi": (1854, 1922, ["ev-1908-sankyo-shinagawa", "ev-1937-takamine-kenkyujo"]),
+    "pe-shiobara-matasaku": (1877, 1955, ["ev-1908-sankyo-shinagawa"]),
+    "pe-suzuki-umetaro": (1874, 1943, ["ev-1908-sankyo-shinagawa", "ev-1921-sankyo-gosei-shu-jikkenjo", "ev-1921-sankyo-chloropicrin", "ev-1923-sankyo-gosei-seishu"]),
+    "pe-inoue-teijiro": (1881, 1963, ["ev-1909-danboru"]),
+    "pe-yamada-isaburo": (1863, 1913, ["ev-1910-yamada-hikosen"]),
+    "pe-ikeda-kikunae": (1864, 1936, ["ev-1925-ikeda-kikunae-tei"]),
+    "pe-motoyama-hikoichi": (1853, 1932, ["ev-1929-omori-hi"]),
+}
+
+
+def load(name: str, key: str) -> dict:
+    source = (ROOT / "data" / name).read_text(encoding="utf-8")
+    return extract_object(source, f"window.SHINAGAWA_DB.{key}")
+
+
+class PeopleFromEventsTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.people = {p["id"]: p for p in load("rekishi-people.js", "rekishiPeople")["items"]}
+        cls.events = load("rekishi-events.js", "rekishiEvents")["items"]
+
+    def test_years_and_authority_source(self) -> None:
+        for pid, (birth, death, _) in PEOPLE.items():
+            person = self.people[pid]
+            self.assertEqual((person["birthYear"], person["deathYear"]), (birth, death), pid)
+            self.assertIn(OTHER_REF.get(pid, REF), {s["ref"] for s in person["sources"]}, pid)
+
+    def test_events_link_to_each_person(self) -> None:
+        for pid, (_, _, expected) in PEOPLE.items():
+            linked = {e["id"] for e in self.events if pid in e.get("relatedPeople", [])}
+            self.assertEqual(linked, set(expected), pid)
+
+
+if __name__ == "__main__":
+    unittest.main()
