@@ -40,6 +40,12 @@ class PeoplePlacesTest(unittest.TestCase):
                 self.assertIn(ref, {s["ref"] for s in person["sources"]})
                 self.assertIn(ref, sources)
 
+    def test_tradition_is_not_shown_as_fact(self) -> None:
+        """龍馬の砲台警備は伝承なので「確認済み」にしない。"""
+        items = load("rekishi-people.js", "rekishiPeople")["items"]
+        ryoma = next(p for p in items if p["id"] == "pe-sakamoto-ryoma")
+        self.assertEqual(ryoma["certainty"], "tradition")
+
 
 if __name__ == "__main__":
     unittest.main()

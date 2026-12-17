@@ -3954,8 +3954,8 @@ window.SHINAGAWA_DB.rekishiPeople = {
       "areas": [
         "oi"
       ],
-      "shinagawaRelation": "土佐藩の浜川砲台の警備についたとされる。",
-      "certainty": "fact",
+      "shinagawaRelation": "土佐藩の浜川砲台の警備についたと伝わる。立会川には像が立つ。",
+      "certainty": "tradition",
       "sources": [
         {
           "ref": "sgw-kanko-ryoma-zo",
