@@ -8,7 +8,7 @@
 window.SHINAGAWA_DB = window.SHINAGAWA_DB || { site: null, years: {} };
 window.SHINAGAWA_DB.rekishiPeople = {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-24",
+  "updatedAt": "2026-12-17",
   "note": "品川区にゆかりのある人物です。出典を確認できたものだけを掲載しています。",
   "items": [
     {
@@ -2592,6 +2592,33 @@ window.SHINAGAWA_DB.rekishiPeople = {
         }
       ],
       "verifiedAt": "2026-11-24"
+    },
+    {
+      "id": "pe-sasamoto-tsuneko",
+      "name": "笹本恒子",
+      "kana": "ささもとつねこ",
+      "summary": "日本の女性報道写真家の先駆け。大崎町の上大崎に生まれた。",
+      "description": "大正3年に荏原郡大崎町の上大崎に生まれた。画家を志して新聞のカットを描いていたところ、昭和15年に財団法人写真協会の誘いで報道写真家に転じた。戦後はフリーとなり、自立して活動する女性などを撮影した。写真の世界から一時離れたのち、昭和60年の写真展「昭和を彩った人たち」を機に再び活動した。日本写真家協会には、その名を冠した「笹本恒子写真賞」がある。令和4年8月15日に107歳で没した。",
+      "birthYear": 1914,
+      "deathYear": 2022,
+      "yearText": "大正3年（1914年）〜令和4年（2022年）8月15日",
+      "era": "showa-post",
+      "areas": [
+        "osaki"
+      ],
+      "shinagawaRelation": "荏原郡大崎町大字上大崎字長者丸（現在の品川区上大崎）に生まれた。",
+      "certainty": "fact",
+      "sources": [
+        {
+          "ref": "sgw-library",
+          "locator": "品川ゆかりの人物"
+        },
+        {
+          "ref": "capa-sasamoto",
+          "locator": "没年月日と経歴"
+        }
+      ],
+      "verifiedAt": "2026-12-17"
     }
   ]
 };
