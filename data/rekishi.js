@@ -1401,6 +1401,13 @@ window.SHINAGAWA_DB.rekishi = {
       "note": "写真雑誌の訃報記事。区立図書館のページには笹本恒子の没年が無いため、没年月日をここで確かめた。事実だけを使っている。"
     },
     {
+      "id": "sgw-meiyo-kumin",
+      "label": "品川区「品川区名誉区民」",
+      "publisher": "品川区",
+      "url": "https://www.city.shinagawa.tokyo.jp/kusei/kuseishiryo/1009630/1005449.html",
+      "note": "名誉区民の贈呈年月日・功績・略歴の一覧（2026年10月1日更新）。住んだ場所は書かれていないため、人物事典では地区を区全域にしている。"
+    },
+    {
       "id": "shinchosha",
       "label": "新潮社 著者紹介",
       "publisher": "新潮社",
