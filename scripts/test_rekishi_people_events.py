@@ -41,6 +41,21 @@ PEOPLE = {
     "pe-otori-keisuke": (1832, 1911, ["ev-1877-kosaku-bunkyoku"]),
     "pe-hatakeyama-issei": (1881, 1971, ["ev-1920-ebara-osaki"]),
     "pe-goto-keita": (1882, 1959, ["ev-1934-megama-ikegami-gappei", "ev-1942-keihin-dentetsu-tokyu-sanka"]),
+    "pe-minamoto-yoritomo": (1147, 1199, ["ev-1184-shinagawa-go"]),
+    "pe-hojo-ujitsuna": (1487, 1541, ["ev-1524-ujitsuna-seisatsu"]),
+    "pe-tokugawa-ieyasu": (1542, 1616, ["ev-1601-tenma"]),
+    "pe-tokugawa-ienari": (1773, 1841, ["ev-1798-kujira"]),
+    "pe-torii-yozo": (1796, 1873, ["ev-1842-kyokoin-ryozen-ento"]),
+    "pe-sanjo-sanetomi": (1837, 1891, ["ev-1873-kogyosha"]),
+    "pe-kato-kanju": (1892, 1978, ["ev-1936-dai19kai-sosenkyo", "ev-1937-dai20kai-sosenkyo"]),
+    "pe-aso-hisashi": (1891, 1940, ["ev-1936-dai19kai-sosenkyo", "ev-1937-dai20kai-sosenkyo"]),
+    "pe-shiba-teikichi": (1869, 1939, ["ev-1936-dai19kai-sosenkyo", "ev-1937-dai20kai-sosenkyo"]),
+    "pe-makino-shizuo": (1875, 1943, ["ev-1936-dai19kai-sosenkyo", "ev-1937-dai20kai-sosenkyo"]),
+    "pe-miwa-juso": (1894, 1956, ["ev-1937-dai20kai-sosenkyo"]),
+    "pe-kato-shidzue": (1897, 2001, ["ev-1946-sengo-hatsu-sosenkyo", "ev-1947-shugiin-sosenkyo-tokyo2"]),
+    "pe-kikuchi-yoshiro": (1890, 1990, ["ev-1947-shugiin-sosenkyo-tokyo2"]),
+    "pe-dan-takuma": (1858, 1932, ["ev-1900-shirorenga-goshi"]),
+    "pe-magoshi-kyohei": (1844, 1933, ["ev-1900-shirorenga-goshi"]),
 }
 
 
@@ -80,6 +95,17 @@ class PeopleFromEventsTest(unittest.TestCase):
 
     def test_rijun_birth_year_discrepancy_is_recorded(self) -> None:
         self.assertTrue(self.people["pe-hiramatsu-rijun"].get("variants"))
+
+    def test_recorded_people_are_linked_to_events(self) -> None:
+        # 登録済みの人物は作り直さず、出来事から結ぶ
+        for pid, event_id in (("pe-matsuoka-komakichi", "ev-1947-shugiin-sosenkyo-tokyo2"),
+                              ("pe-masuda-takashi", "ev-1900-shirorenga-goshi")):
+            event = next(e for e in self.events if e["id"] == event_id)
+            self.assertIn(pid, event.get("relatedPeople", []), event_id)
+
+    def test_no_person_is_recorded_twice(self) -> None:
+        names = [p["name"] for p in load("rekishi-people.js", "rekishiPeople")["items"]]
+        self.assertEqual(sorted({n for n in names if names.count(n) > 1}), [])
 
 
 if __name__ == "__main__":

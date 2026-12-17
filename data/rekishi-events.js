@@ -171,7 +171,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "ev-1885-glass-sold",
         "ev-1892-glass-dissolved"
       ],
-      "relatedPeople": [],
+      "relatedPeople": ["pe-sanjo-sanetomi"],
       "relatedPlaces": ["pl-5f8482f680"],
       "sources": [
         {
@@ -660,6 +660,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "relatedPlaces": [
           "pl-6b12d55eea"
         ],
+        "relatedPeople": ["pe-tokugawa-ieyasu"],
         "sources": [
           {
             "ref": "sgw-bunkazai",
@@ -1146,6 +1147,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "relatedPlaces": [
           "pl-086da1e672"
         ],
+        "relatedPeople": ["pe-tokugawa-ienari"],
         "sources": [
           {
             "ref": "sgw-bunkazai",
@@ -2025,7 +2027,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "categories": ["industry"],
         "certainty": "fact",
         "relatedEvents": ["ev-1887-shinagawa-shirorenga"],
-        "relatedPeople": ["pe-shibusawa-eiichi"],
+        "relatedPeople": ["pe-shibusawa-eiichi", "pe-masuda-takashi", "pe-dan-takuma", "pe-magoshi-kyohei"],
         "sources": [
           {
             "ref": "sgw-kushi-tsushi-ge",
@@ -3184,7 +3186,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         ],
         "certainty": "fact",
         "relatedEvents": [],
-        "relatedPeople": [],
+        "relatedPeople": ["pe-minamoto-yoritomo"],
         "sources": [
           {
             "ref": "sgw-kushi-tsushi-jo",
@@ -3754,7 +3756,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         ],
         "certainty": "fact",
         "relatedEvents": ["ev-1438-myokokuji-kishin"],
-        "relatedPeople": [],
+        "relatedPeople": ["pe-hojo-ujitsuna"],
         "sources": [
           {
             "ref": "sgw-kushi-tsushi-jo",
@@ -12325,7 +12327,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "categories": ["admin"],
         "certainty": "fact",
         "relatedEvents": ["ev-1932-first-kukai-senkyo"],
-        "relatedPeople": [],
+        "relatedPeople": ["pe-kato-kanju", "pe-aso-hisashi", "pe-shiba-teikichi", "pe-makino-shizuo"],
         "sources": [
           {
             "ref": "sgw-kushi-tsushi-ge",
@@ -12375,7 +12377,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
           "ev-1936-dai19kai-sosenkyo",
           "ev-1936-kukai-giin-senkyo"
         ],
-        "relatedPeople": [],
+        "relatedPeople": ["pe-kato-kanju", "pe-aso-hisashi", "pe-shiba-teikichi", "pe-makino-shizuo", "pe-miwa-juso"],
         "sources": [
           {
             "ref": "sgw-kushi-tsushi-ge",
@@ -13668,7 +13670,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         ],
         "certainty": "fact",
         "relatedEvents": ["ev-1781-hamakawa-yakujin-sosetsu"],
-        "relatedPeople": [],
+        "relatedPeople": ["pe-torii-yozo"],
         "sources": [
           {
             "ref": "sgw-kushi-tsushi-jo",
@@ -14779,7 +14781,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "categories": ["admin"],
         "certainty": "fact",
         "relatedEvents": [],
-        "relatedPeople": [],
+        "relatedPeople": ["pe-matsuoka-komakichi", "pe-kato-shidzue"],
         "sources": [
           {
             "ref": "sgw-kushi-tsushi-ge",
@@ -14800,7 +14802,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "categories": ["admin"],
         "certainty": "fact",
         "relatedEvents": ["ev-1947-ward-togo-process"],
-        "relatedPeople": [],
+        "relatedPeople": ["pe-matsuoka-komakichi", "pe-kato-shidzue", "pe-kikuchi-yoshiro"],
         "sources": [
           {
             "ref": "sgw-kushi-tsushi-ge",
