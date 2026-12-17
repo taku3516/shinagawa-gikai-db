@@ -13,6 +13,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from check_rekishi_data import extract_object  # noqa: E402
+from prepare_rekishi_places import TOWN_AREAS  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -37,6 +38,12 @@ class CurrentTownTests(unittest.TestCase):
             with self.subTest(town=town["name"]):
                 self.assertTrue(town.get("kana"))
                 self.assertTrue(town["sources"])
+
+    def test_districts_match_the_places_table(self) -> None:
+        # 地図の地点と地名で、同じ町が別の地区にならないようにする
+        for town in (x for x in items() if x["nameKind"] == "current-town"):
+            with self.subTest(town=town["name"]):
+                self.assertEqual(town["areas"], [TOWN_AREAS[town["name"]]])
 
     def test_old_town_links_follow_the_address_table(self) -> None:
         by_name = {x["name"]: x for x in items() if x["nameKind"] == "current-town"}

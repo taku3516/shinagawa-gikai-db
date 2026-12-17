@@ -1700,7 +1700,7 @@ window.SHINAGAWA_DB.rekishiNames = {
       "origin": null,
       "description": "住居表示の新旧対照表では、現在の広町の住所に、旧「西品川」の住所が対応しています。このほか、ごく一部に別の旧町名の住所もあります。",
       "areas": [
-        "shinagawa"
+        "osaki"
       ],
       "categories": [
         "placename"
@@ -2158,7 +2158,7 @@ window.SHINAGAWA_DB.rekishiNames = {
       "origin": null,
       "description": "住居表示の新旧対照表では、現在の二葉の住所に、旧「二葉町」「東中延」の住所が対応しています。このほか、ごく一部に別の旧町名の住所もあります。",
       "areas": [
-        "ebara"
+        "oi"
       ],
       "categories": [
         "placename"
