@@ -18,6 +18,9 @@ PEOPLE = {
     "pe-ito-ittosai": (None, None, "sgw-kanko-tenmyokokuji"),
     "pe-rikkansai-soan": (1694, 1726, "sgw-kanko-oyama-bochi"),
     "pe-oshima-ryota": (1718, 1787, "sgw-kanko-raifukuji"),
+    "pe-furuya-toyokichi": (1849, 1908, "sgw-kanko-ryusuin"),
+    "pe-kawakami-fuhaku": (1719, 1807, "sgw-kanko-seikoin"),
+    "pe-kume-keiichiro": (1866, 1934, "sgw-kanko-kume-museum"),
 }
 
 

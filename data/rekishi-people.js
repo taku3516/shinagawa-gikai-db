@@ -4072,6 +4072,83 @@ window.SHINAGAWA_DB.rekishiPeople = {
         }
       ],
       "verifiedAt": "2026-12-17"
+    },
+    {
+      "id": "pe-furuya-toyokichi",
+      "name": "古屋豊吉",
+      "kana": "ふるやとよきち",
+      "summary": "椅子を作った職人。上大崎の隆崇院に、墓と「本邦椅子製造元祖」と記した碑がある。",
+      "description": "上大崎の隆崇院に墓があり、日本で椅子を作る仕事の元祖であることを記した碑が立っている。",
+      "birthYear": 1849,
+      "deathYear": 1908,
+      "yearText": "嘉永2年（1849年）〜明治41年（1908年）",
+      "era": "meiji",
+      "areas": [
+        "osaki"
+      ],
+      "shinagawaRelation": "隆崇院に墓と碑がある。",
+      "certainty": "fact",
+      "sources": [
+        {
+          "ref": "sgw-kanko-ryusuin",
+          "locator": "墓と碑の解説"
+        }
+      ],
+      "verifiedAt": "2026-12-17"
+    },
+    {
+      "id": "pe-kawakami-fuhaku",
+      "name": "川上不白",
+      "kana": "かわかみふはく",
+      "summary": "南品川の清光院に千利休の供養の塔を建てた、茶道の江戸千家の祖。",
+      "description": "江戸千家を開いた茶人で、南品川の清光院の墓地に、千利休をしのぶ塔「利休居士石浮図」を建てた。",
+      "birthYear": 1719,
+      "deathYear": 1807,
+      "yearText": "享保4年（1719年）〜文化4年（1807年）",
+      "era": "kinsei",
+      "areas": [
+        "shinagawa"
+      ],
+      "shinagawaRelation": "清光院の墓地に、建てた塔が残る。",
+      "certainty": "fact",
+      "sources": [
+        {
+          "ref": "sgw-kanko-seikoin",
+          "locator": "塔の解説"
+        },
+        {
+          "ref": "ndl-authorities",
+          "locator": "典拠ID 00270355"
+        }
+      ],
+      "verifiedAt": "2026-12-17"
+    },
+    {
+      "id": "pe-kume-keiichiro",
+      "name": "久米桂一郎",
+      "kana": "くめけいいちろう",
+      "summary": "明治の洋画壇を導いた画家。目黒駅前の上大崎にある久米美術館に作品が伝わる。",
+      "description": "フランスで絵を学び、黒田清輝とともに明るい画風を広めた洋画家。父は歴史家の久米邦武で、上大崎の久米美術館は父子を記念して開かれた。",
+      "birthYear": 1866,
+      "deathYear": 1934,
+      "yearText": "慶応2年（1866年）〜昭和9年（1934年）",
+      "era": "meiji",
+      "areas": [
+        "osaki"
+      ],
+      "shinagawaRelation": "ゆかりの地である上大崎に、記念の美術館がある。",
+      "certainty": "fact",
+      "sources": [
+        {
+          "ref": "sgw-kanko-kume-museum",
+          "locator": "美術館の解説"
+        },
+        {
+          "ref": "ndl-authorities",
+          "locator": "典拠ID 00145220"
+        }
+      ],
+      "verifiedAt": "2026-12-17"
     }
   ]
 };
