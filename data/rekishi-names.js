@@ -17,7 +17,7 @@
 window.SHINAGAWA_DB = window.SHINAGAWA_DB || { site: null, years: {} };
 window.SHINAGAWA_DB.rekishiNames = {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-24",
+  "updatedAt": "2026-12-17",
   "note": "品川区の地名について、出典で確認できた由来と、公式資料に現れる旧地名を集めています。由来が確認できていないものは、その旨を明示しています。",
   "scopeNote": "出典は品川区公式「指定文化財」の解説、住居表示新旧対照表、品川区史です。収録しているのは区内の地名の一部にとどまります。",
   "items": [
@@ -46,6 +46,7 @@ window.SHINAGAWA_DB.rekishiNames = {
       ],
       "relatedPlaces": ["pl-3963af8d45"],
       "relatedEvents": ["ev-1213-ryokai-birth"],
+      "relatedNames": ["nm-9022811a", "nm-8fdf19ba", "nm-db024c16", "nm-f2ceb41c", "nm-22d5f5ec", "nm-513b2b1d", "nm-1c9f5015", "nm-dbc67c5e"],
       "sources": [{ "ref": "sgw-bunkazai", "locator": "大井地区の指定文化財 史跡第12号「大井の井」" }],
       "verifiedAt": "2026-11-24"
     },
@@ -1022,7 +1023,7 @@ window.SHINAGAWA_DB.rekishiNames = {
       "id": "nm-ebara",
       "name": "荏原",
       "kana": "えばら",
-      "nameKind": "other",
+      "nameKind": "current-town",
       "summary": "郡名・地区名にもなった地名です。区史は、小山・平塚と並べて、平らな台地の面にもとづく地名と説明しています。",
       "origin": "区史 自然編は、区内の古い地名には地形をよく表すものが多いとして、小山・平塚、それに荏原そのものも、平坦な台地面にもとづいた地名だと説明しています。",
       "description": "区史は同じ箇所で、五反田・百反・辻田（のちの大崎1丁目）を水田が広がる沖積低地を示す地名、桐ヶ谷・幡ヶ谷・池ヶ谷を目黒川右岸の谷の地名、蛇窪を立会川に合流する支谷の地名の例に挙げています。",
@@ -1033,6 +1034,7 @@ window.SHINAGAWA_DB.rekishiNames = {
         "placename"
       ],
       "certainty": "estimate",
+      "relatedNames": ["nm-4e6502a1"],
       "sources": [
         {
           "ref": "sgw-kushi-tsushi-jo",
@@ -1523,7 +1525,7 @@ window.SHINAGAWA_DB.rekishiNames = {
       "id": "nm-osaki",
       "name": "大崎",
       "kana": "おおさき",
-      "nameKind": "other",
+      "nameKind": "current-town",
       "summary": "地名の由来には三つの説がありますが、区史はどれにも問題があるとし、確証はないとしています。",
       "origin": "由来は三説に分かれ、区史はいずれも決め手を欠くとしています。大崎の地形を見ると、台地に多くの谷が入り込んでおり、崎の多い地形から「多い崎」が「大崎」に転じたと考えることもできるが、確証はない、と区史は述べます。",
       "description": "『江戸名所図会』は、昔は海浜だったこの地から東の品川までの間が袖の形に似ているため、袖が崎とも呼んだと記しています。",
@@ -1534,10 +1536,7 @@ window.SHINAGAWA_DB.rekishiNames = {
         "placename"
       ],
       "certainty": "estimate",
-      "relatedNames": [
-        "nm-kamiosaki-mura",
-        "nm-shimoosaki-mura"
-      ],
+      "relatedNames": ["nm-kamiosaki-mura", "nm-shimoosaki-mura", "nm-8faf2e0e", "nm-4e6502a1"],
       "variants": [
         {
           "claim": "秩父山地から続く台地の外れにあたるので尾崎といい、のちに大崎と書き改めたという説（『南浦地名考』）。区史は、台地の外れ（尾）はむしろ海岸に面した高輪の台地や北品川地区で、大崎地区はその内側にあたるため、そのまま受け入れるのは難しいとする。",
@@ -1596,6 +1595,585 @@ window.SHINAGAWA_DB.rekishiNames = {
         { "ref": "sgw-kushi-zokushiryo-1", "locator": "大井地区の地名「勝島・八潮地区」〔東八潮〕100頁" }
       ],
       "verifiedAt": "2026-12-14"
+    },
+    {
+      "id": "nm-town-kita-shinagawa",
+      "name": "北品川",
+      "kana": "きたしながわ",
+      "nameKind": "current-town",
+      "summary": "現在の町名です。住居表示の実施前の「北品川」「南品川」の住所が含まれます。",
+      "origin": null,
+      "description": "住居表示の新旧対照表では、現在の北品川の住所に、旧「北品川」「南品川」の住所が対応しています。",
+      "areas": [
+        "shinagawa"
+      ],
+      "categories": [
+        "placename"
+      ],
+      "certainty": "fact",
+      "sources": [
+        {
+          "ref": "adeac-shinagawa",
+          "locator": "住居表示新旧対照表（平成23年11月時点）現町名「北品川」"
+        }
+      ],
+      "verifiedAt": "2026-12-17"
+    },
+    {
+      "id": "nm-town-higashi-shinagawa",
+      "name": "東品川",
+      "kana": "ひがししながわ",
+      "nameKind": "current-town",
+      "summary": "現在の町名です。住居表示の実施前の「東品川」「天王洲町」の住所が含まれます。",
+      "origin": null,
+      "description": "住居表示の新旧対照表では、現在の東品川の住所に、旧「東品川」「天王洲町」の住所が対応しています。",
+      "areas": [
+        "shinagawa"
+      ],
+      "categories": [
+        "placename"
+      ],
+      "certainty": "fact",
+      "relatedNames": [
+        "nm-3f3c8946"
+      ],
+      "sources": [
+        {
+          "ref": "adeac-shinagawa",
+          "locator": "住居表示新旧対照表（平成23年11月時点）現町名「東品川」"
+        }
+      ],
+      "verifiedAt": "2026-12-17"
+    },
+    {
+      "id": "nm-town-minami-shinagawa",
+      "name": "南品川",
+      "kana": "みなみしながわ",
+      "nameKind": "current-town",
+      "summary": "現在の町名です。住居表示の実施前の「南品川」「北品川」「東品川」の住所が含まれます。",
+      "origin": null,
+      "description": "住居表示の新旧対照表では、現在の南品川の住所に、旧「南品川」「北品川」「東品川」の住所が対応しています。",
+      "areas": [
+        "shinagawa"
+      ],
+      "categories": [
+        "placename"
+      ],
+      "certainty": "fact",
+      "sources": [
+        {
+          "ref": "adeac-shinagawa",
+          "locator": "住居表示新旧対照表（平成23年11月時点）現町名「南品川」"
+        }
+      ],
+      "verifiedAt": "2026-12-17"
+    },
+    {
+      "id": "nm-town-nishi-shinagawa",
+      "name": "西品川",
+      "kana": "にししながわ",
+      "nameKind": "current-town",
+      "summary": "現在の町名です。住居表示の実施前の「西品川」「豊町」「南品川」の住所が含まれます。",
+      "origin": null,
+      "description": "住居表示の新旧対照表では、現在の西品川の住所に、旧「西品川」「豊町」「南品川」の住所が対応しています。",
+      "areas": [
+        "osaki"
+      ],
+      "categories": [
+        "placename"
+      ],
+      "certainty": "fact",
+      "sources": [
+        {
+          "ref": "adeac-shinagawa",
+          "locator": "住居表示新旧対照表（平成23年11月時点）現町名「西品川」"
+        }
+      ],
+      "verifiedAt": "2026-12-17"
+    },
+    {
+      "id": "nm-town-hiromachi",
+      "name": "広町",
+      "kana": "ひろまち",
+      "nameKind": "current-town",
+      "summary": "現在の町名です。住居表示の実施前の「西品川」の住所が含まれます。",
+      "origin": null,
+      "description": "住居表示の新旧対照表では、現在の広町の住所に、旧「西品川」の住所が対応しています。このほか、ごく一部に別の旧町名の住所もあります。",
+      "areas": [
+        "osaki"
+      ],
+      "categories": [
+        "placename"
+      ],
+      "certainty": "fact",
+      "sources": [
+        {
+          "ref": "adeac-shinagawa",
+          "locator": "住居表示新旧対照表（平成23年11月時点）現町名「広町」"
+        }
+      ],
+      "verifiedAt": "2026-12-17"
+    },
+    {
+      "id": "nm-town-kami-osaki",
+      "name": "上大崎",
+      "kana": "かみおおさき",
+      "nameKind": "current-town",
+      "summary": "現在の町名です。住居表示の実施前の「上大崎」「上大崎長者丸」「上大崎中丸」「下大崎」の住所が含まれます。",
+      "origin": null,
+      "description": "住居表示の新旧対照表では、現在の上大崎の住所に、旧「上大崎」「上大崎長者丸」「上大崎中丸」「下大崎」の住所が対応しています。村の名前としての由来は「上大崎村」の項にあります。",
+      "areas": [
+        "osaki"
+      ],
+      "categories": [
+        "placename"
+      ],
+      "certainty": "fact",
+      "relatedNames": [
+        "nm-898acd95",
+        "nm-43f2c04c",
+        "nm-02cd0a44",
+        "nm-kamiosaki-mura"
+      ],
+      "sources": [
+        {
+          "ref": "adeac-shinagawa",
+          "locator": "住居表示新旧対照表（平成23年11月時点）現町名「上大崎」"
+        }
+      ],
+      "verifiedAt": "2026-12-17"
+    },
+    {
+      "id": "nm-town-higashi-gotanda",
+      "name": "東五反田",
+      "kana": "ひがしごたんだ",
+      "nameKind": "current-town",
+      "summary": "現在の町名です。住居表示の実施前の「五反田」「下大崎」「北品川」「上大崎中丸」の住所が含まれます。",
+      "origin": null,
+      "description": "住居表示の新旧対照表では、現在の東五反田の住所に、旧「五反田」「下大崎」「北品川」「上大崎中丸」の住所が対応しています。",
+      "areas": [
+        "osaki"
+      ],
+      "categories": [
+        "placename"
+      ],
+      "certainty": "fact",
+      "relatedNames": [
+        "nm-1e47dee7",
+        "nm-02cd0a44",
+        "nm-43f2c04c"
+      ],
+      "sources": [
+        {
+          "ref": "adeac-shinagawa",
+          "locator": "住居表示新旧対照表（平成23年11月時点）現町名「東五反田」"
+        }
+      ],
+      "verifiedAt": "2026-12-17"
+    },
+    {
+      "id": "nm-town-nishi-gotanda",
+      "name": "西五反田",
+      "kana": "にしごたんだ",
+      "nameKind": "current-town",
+      "summary": "現在の町名です。住居表示の実施前の「西大崎」「五反田」「大崎本町」「上大崎」の住所が含まれます。",
+      "origin": null,
+      "description": "住居表示の新旧対照表では、現在の西五反田の住所に、旧「西大崎」「五反田」「大崎本町」「上大崎」の住所が対応しています。このほか、ごく一部に別の旧町名の住所もあります。",
+      "areas": [
+        "osaki"
+      ],
+      "categories": [
+        "placename"
+      ],
+      "certainty": "fact",
+      "relatedNames": [
+        "nm-4e6502a1",
+        "nm-1e47dee7",
+        "nm-3e20cb0c"
+      ],
+      "sources": [
+        {
+          "ref": "adeac-shinagawa",
+          "locator": "住居表示新旧対照表（平成23年11月時点）現町名「西五反田」"
+        }
+      ],
+      "verifiedAt": "2026-12-17"
+    },
+    {
+      "id": "nm-town-higashi-oi",
+      "name": "東大井",
+      "kana": "ひがしおおい",
+      "nameKind": "current-town",
+      "summary": "現在の町名です。住居表示の実施前の「大井鮫洲町」「大井北浜川町」「大井立会町」「大井元芝町」「大井関ヶ原町」「大井林町」の住所が含まれます。",
+      "origin": null,
+      "description": "住居表示の新旧対照表では、現在の東大井の住所に、旧「大井鮫洲町」「大井北浜川町」「大井立会町」「大井元芝町」「大井関ヶ原町」「大井林町」の住所が対応しています。",
+      "areas": [
+        "oi"
+      ],
+      "categories": [
+        "placename"
+      ],
+      "certainty": "fact",
+      "relatedNames": [
+        "nm-b7d90ffb",
+        "nm-9996f40b",
+        "nm-dadd43ae",
+        "nm-fc7b40c1",
+        "nm-c5706f2b",
+        "nm-d2454e41"
+      ],
+      "sources": [
+        {
+          "ref": "adeac-shinagawa",
+          "locator": "住居表示新旧対照表（平成23年11月時点）現町名「東大井」"
+        }
+      ],
+      "verifiedAt": "2026-12-17"
+    },
+    {
+      "id": "nm-town-minami-oi",
+      "name": "南大井",
+      "kana": "みなみおおい",
+      "nameKind": "current-town",
+      "summary": "現在の町名です。住居表示の実施前の「大井南浜川町」「大井水神町」「大井鈴ヶ森町」「大井海岸町」「大井寺下町」「大井坂下町」「大井関ヶ原町」の住所が含まれます。",
+      "origin": null,
+      "description": "住居表示の新旧対照表では、現在の南大井の住所に、旧「大井南浜川町」「大井水神町」「大井鈴ヶ森町」「大井海岸町」「大井寺下町」「大井坂下町」「大井関ヶ原町」の住所が対応しています。",
+      "areas": [
+        "oi"
+      ],
+      "categories": [
+        "placename"
+      ],
+      "certainty": "fact",
+      "relatedNames": [
+        "nm-ec9c7b31",
+        "nm-52b3fb08",
+        "nm-e6243bbc",
+        "nm-651681f8",
+        "nm-667e9dc3",
+        "nm-d5d7d37b",
+        "nm-c5706f2b"
+      ],
+      "sources": [
+        {
+          "ref": "adeac-shinagawa",
+          "locator": "住居表示新旧対照表（平成23年11月時点）現町名「南大井」"
+        }
+      ],
+      "verifiedAt": "2026-12-17"
+    },
+    {
+      "id": "nm-town-nishi-oi",
+      "name": "西大井",
+      "kana": "にしおおい",
+      "nameKind": "current-town",
+      "summary": "現在の町名です。住居表示の実施前の「大井伊藤町」「大井原町」「大井金子町」「大井出石町」「大井森前町」の住所が含まれます。",
+      "origin": null,
+      "description": "住居表示の新旧対照表では、現在の西大井の住所に、旧「大井伊藤町」「大井原町」「大井金子町」「大井出石町」「大井森前町」の住所が対応しています。このほか、ごく一部に別の旧町名の住所もあります。",
+      "areas": [
+        "oi"
+      ],
+      "categories": [
+        "placename"
+      ],
+      "certainty": "fact",
+      "relatedNames": [
+        "nm-40a0306d",
+        "nm-cefcb28a",
+        "nm-fcab1c33",
+        "nm-957fb5f7",
+        "nm-20630d2c"
+      ],
+      "sources": [
+        {
+          "ref": "adeac-shinagawa",
+          "locator": "住居表示新旧対照表（平成23年11月時点）現町名「西大井」"
+        }
+      ],
+      "verifiedAt": "2026-12-17"
+    },
+    {
+      "id": "nm-town-katsushima",
+      "name": "勝島",
+      "kana": "かつしま",
+      "nameKind": "current-town",
+      "summary": "現在の町名です。住居表示の実施前の「勝島町」の住所が含まれます。",
+      "origin": null,
+      "description": "住居表示の新旧対照表では、現在の勝島の住所に、旧「勝島町」の住所が対応しています。",
+      "areas": [
+        "oi"
+      ],
+      "categories": [
+        "placename"
+      ],
+      "certainty": "fact",
+      "relatedNames": [
+        "nm-41ac8d6b"
+      ],
+      "sources": [
+        {
+          "ref": "adeac-shinagawa",
+          "locator": "住居表示新旧対照表（平成23年11月時点）現町名「勝島」"
+        }
+      ],
+      "verifiedAt": "2026-12-17"
+    },
+    {
+      "id": "nm-town-koyama",
+      "name": "小山",
+      "kana": "こやま",
+      "nameKind": "current-town",
+      "summary": "現在の町名です。住居表示の実施前の「小山」「西大崎」の住所が含まれます。",
+      "origin": null,
+      "description": "住居表示の新旧対照表では、現在の小山の住所に、旧「小山」「西大崎」の住所が対応しています。",
+      "areas": [
+        "ebara"
+      ],
+      "categories": [
+        "placename"
+      ],
+      "certainty": "fact",
+      "relatedNames": [
+        "nm-4e6502a1"
+      ],
+      "sources": [
+        {
+          "ref": "adeac-shinagawa",
+          "locator": "住居表示新旧対照表（平成23年11月時点）現町名「小山」"
+        }
+      ],
+      "verifiedAt": "2026-12-17"
+    },
+    {
+      "id": "nm-town-koyamadai",
+      "name": "小山台",
+      "kana": "こやまだい",
+      "nameKind": "current-town",
+      "summary": "現在の町名です。住居表示の実施前の「小山台」「西大崎」の住所が含まれます。",
+      "origin": null,
+      "description": "住居表示の新旧対照表では、現在の小山台の住所に、旧「小山台」「西大崎」の住所が対応しています。",
+      "areas": [
+        "ebara"
+      ],
+      "categories": [
+        "placename"
+      ],
+      "certainty": "fact",
+      "relatedNames": [
+        "nm-4e6502a1"
+      ],
+      "sources": [
+        {
+          "ref": "adeac-shinagawa",
+          "locator": "住居表示新旧対照表（平成23年11月時点）現町名「小山台」"
+        }
+      ],
+      "verifiedAt": "2026-12-17"
+    },
+    {
+      "id": "nm-town-hiratsuka",
+      "name": "平塚",
+      "kana": "ひらつか",
+      "nameKind": "current-town",
+      "summary": "現在の町名です。住居表示の実施前の「平塚」「西戸越」の住所が含まれます。",
+      "origin": null,
+      "description": "住居表示の新旧対照表では、現在の平塚の住所に、旧「平塚」「西戸越」の住所が対応しています。このほか、ごく一部に別の旧町名の住所もあります。村の名前としての由来は「平塚村」の項にあります。",
+      "areas": [
+        "ebara"
+      ],
+      "categories": [
+        "placename"
+      ],
+      "certainty": "fact",
+      "relatedNames": [
+        "nm-109e6075",
+        "nm-hiratsuka-mura"
+      ],
+      "sources": [
+        {
+          "ref": "adeac-shinagawa",
+          "locator": "住居表示新旧対照表（平成23年11月時点）現町名「平塚」"
+        }
+      ],
+      "verifiedAt": "2026-12-17"
+    },
+    {
+      "id": "nm-town-hatanodai",
+      "name": "旗の台",
+      "kana": "はたのだい",
+      "nameKind": "current-town",
+      "summary": "現在の町名です。住居表示の実施前の「平塚」「西中延」「小山」の住所が含まれます。",
+      "origin": null,
+      "description": "住居表示の新旧対照表では、現在の旗の台の住所に、旧「平塚」「西中延」「小山」の住所が対応しています。",
+      "areas": [
+        "ebara"
+      ],
+      "categories": [
+        "placename"
+      ],
+      "certainty": "fact",
+      "sources": [
+        {
+          "ref": "adeac-shinagawa",
+          "locator": "住居表示新旧対照表（平成23年11月時点）現町名「旗の台」"
+        }
+      ],
+      "verifiedAt": "2026-12-17"
+    },
+    {
+      "id": "nm-town-nakanobu",
+      "name": "中延",
+      "kana": "なかのぶ",
+      "nameKind": "current-town",
+      "summary": "現在の町名です。住居表示の実施前の「中延」「東中延」の住所が含まれます。",
+      "origin": null,
+      "description": "住居表示の新旧対照表では、現在の中延の住所に、旧「中延」「東中延」の住所が対応しています。このほか、ごく一部に別の旧町名の住所もあります。",
+      "areas": [
+        "ebara"
+      ],
+      "categories": [
+        "placename"
+      ],
+      "certainty": "fact",
+      "relatedNames": [
+        "nm-nakanobu-mura"
+      ],
+      "sources": [
+        {
+          "ref": "adeac-shinagawa",
+          "locator": "住居表示新旧対照表（平成23年11月時点）現町名「中延」"
+        }
+      ],
+      "verifiedAt": "2026-12-17"
+    },
+    {
+      "id": "nm-town-nishi-nakanobu",
+      "name": "西中延",
+      "kana": "にしなかのぶ",
+      "nameKind": "current-town",
+      "summary": "現在の町名です。住居表示の実施前の「西中延」「平塚」の住所が含まれます。",
+      "origin": null,
+      "description": "住居表示の新旧対照表では、現在の西中延の住所に、旧「西中延」「平塚」の住所が対応しています。",
+      "areas": [
+        "ebara"
+      ],
+      "categories": [
+        "placename"
+      ],
+      "certainty": "fact",
+      "relatedNames": [
+        "nm-nakanobu-mura"
+      ],
+      "sources": [
+        {
+          "ref": "adeac-shinagawa",
+          "locator": "住居表示新旧対照表（平成23年11月時点）現町名「西中延」"
+        }
+      ],
+      "verifiedAt": "2026-12-17"
+    },
+    {
+      "id": "nm-town-higashi-nakanobu",
+      "name": "東中延",
+      "kana": "ひがしなかのぶ",
+      "nameKind": "current-town",
+      "summary": "現在の町名です。住居表示の実施前も「東中延」という町名でした。",
+      "origin": null,
+      "description": "住居表示の新旧対照表では、現在の東中延の住所に、旧「東中延」の住所が対応しています。",
+      "areas": [
+        "ebara"
+      ],
+      "categories": [
+        "placename"
+      ],
+      "certainty": "fact",
+      "relatedNames": [
+        "nm-nakanobu-mura"
+      ],
+      "sources": [
+        {
+          "ref": "adeac-shinagawa",
+          "locator": "住居表示新旧対照表（平成23年11月時点）現町名「東中延」"
+        }
+      ],
+      "verifiedAt": "2026-12-17"
+    },
+    {
+      "id": "nm-town-togoshi",
+      "name": "戸越",
+      "kana": "とごし",
+      "nameKind": "current-town",
+      "summary": "現在の町名です。住居表示の実施前の「東戸越」「西戸越」「東中延」「西品川」の住所が含まれます。",
+      "origin": null,
+      "description": "住居表示の新旧対照表では、現在の戸越の住所に、旧「東戸越」「西戸越」「東中延」「西品川」の住所が対応しています。村の名前としての由来は「戸越村」の項にあります。",
+      "areas": [
+        "ebara"
+      ],
+      "categories": [
+        "placename"
+      ],
+      "certainty": "fact",
+      "relatedNames": [
+        "nm-a14bed04",
+        "nm-109e6075",
+        "nm-togoshi-mura"
+      ],
+      "sources": [
+        {
+          "ref": "adeac-shinagawa",
+          "locator": "住居表示新旧対照表（平成23年11月時点）現町名「戸越」"
+        }
+      ],
+      "verifiedAt": "2026-12-17"
+    },
+    {
+      "id": "nm-town-yutakacho",
+      "name": "豊町",
+      "kana": "ゆたかちょう",
+      "nameKind": "current-town",
+      "summary": "現在の町名です。住居表示の実施前の「豊町」「東中延」「西品川」の住所が含まれます。",
+      "origin": null,
+      "description": "住居表示の新旧対照表では、現在の豊町の住所に、旧「豊町」「東中延」「西品川」の住所が対応しています。",
+      "areas": [
+        "ebara"
+      ],
+      "categories": [
+        "placename"
+      ],
+      "certainty": "fact",
+      "sources": [
+        {
+          "ref": "adeac-shinagawa",
+          "locator": "住居表示新旧対照表（平成23年11月時点）現町名「豊町」"
+        }
+      ],
+      "verifiedAt": "2026-12-17"
+    },
+    {
+      "id": "nm-town-futaba",
+      "name": "二葉",
+      "kana": "ふたば",
+      "nameKind": "current-town",
+      "summary": "現在の町名です。住居表示の実施前の「二葉町」「東中延」の住所が含まれます。",
+      "origin": null,
+      "description": "住居表示の新旧対照表では、現在の二葉の住所に、旧「二葉町」「東中延」の住所が対応しています。このほか、ごく一部に別の旧町名の住所もあります。",
+      "areas": [
+        "oi"
+      ],
+      "categories": [
+        "placename"
+      ],
+      "certainty": "fact",
+      "relatedNames": [
+        "nm-0419ce22"
+      ],
+      "sources": [
+        {
+          "ref": "adeac-shinagawa",
+          "locator": "住居表示新旧対照表（平成23年11月時点）現町名「二葉」"
+        }
+      ],
+      "verifiedAt": "2026-12-17"
     }
   ]
 };
