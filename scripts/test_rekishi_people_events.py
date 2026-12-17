@@ -35,6 +35,12 @@ PEOPLE = {
     "pe-yamada-isaburo": (1863, 1913, ["ev-1910-yamada-hikosen"]),
     "pe-ikeda-kikunae": (1864, 1936, ["ev-1925-ikeda-kikunae-tei"]),
     "pe-motoyama-hikoichi": (1853, 1932, ["ev-1929-omori-hi"]),
+    "pe-hiramatsu-rijun": (1797, 1881, ["ev-1841-nanen", "ev-1869-fujizuka"]),
+    "pe-hosokawa-mitsunao": (1619, 1649, ["ev-1639-tokaiji-meimei-rinsenin"]),
+    "pe-koide-yoshichika": (1590, 1668, ["ev-1639-tokaiji-meimei-rinsenin"]),
+    "pe-otori-keisuke": (1832, 1911, ["ev-1877-kosaku-bunkyoku"]),
+    "pe-hatakeyama-issei": (1881, 1971, ["ev-1920-ebara-osaki"]),
+    "pe-goto-keita": (1882, 1959, ["ev-1934-megama-ikegami-gappei", "ev-1942-keihin-dentetsu-tokyu-sanka"]),
 }
 
 
@@ -65,6 +71,15 @@ class PeopleFromEventsTest(unittest.TestCase):
         for pid in ("pe-yamada-isaburo", "pe-inoue-teijiro", "pe-takasugi-shinsaku",
                     "pe-kusaka-genzui", "pe-shiobara-matasaku"):
             self.assertTrue(self.people[pid].get("variants"), pid)
+
+    def test_no_event_lists_the_same_person_twice(self) -> None:
+        # 画面は配列をそのまま描くので、重複すると人物欄が2つ出る
+        for event in self.events:
+            ids = event.get("relatedPeople", [])
+            self.assertEqual(len(ids), len(set(ids)), event["id"])
+
+    def test_rijun_birth_year_discrepancy_is_recorded(self) -> None:
+        self.assertTrue(self.people["pe-hiramatsu-rijun"].get("variants"))
 
 
 if __name__ == "__main__":

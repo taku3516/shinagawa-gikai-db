@@ -1288,6 +1288,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "relatedPlaces": [
           "pl-548dab732d"
         ],
+        "relatedPeople": ["pe-hiramatsu-rijun"],
         "sources": [
           {
             "ref": "sgw-bunkazai",
@@ -1770,7 +1771,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "categories": ["industry"],
         "certainty": "fact",
         "relatedEvents": ["ev-1876-glass-nationalized"],
-        "relatedPeople": [],
+        "relatedPeople": ["pe-otori-keisuke"],
         "sources": [
           {
             "ref": "sgw-kushi-tsushi-ge",
@@ -2229,7 +2230,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
           "ev-1913-meidensha-osaki",
           "ev-1917-nsk-osaki"
         ],
-        "relatedPeople": [],
+        "relatedPeople": ["pe-hatakeyama-issei"],
         "sources": [
           {
             "ref": "sgw-kushi-tsushi-ge",
@@ -4351,7 +4352,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         ],
         "certainty": "fact",
         "relatedEvents": ["ev-1808-keizan-nanushi"],
-        "relatedPeople": [],
+        "relatedPeople": ["pe-hiramatsu-rijun"],
         "sources": [
           {
             "ref": "sgw-kushi-tsushi-jo",
@@ -13307,7 +13308,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
           "ev-1638-tokaiji",
           "ev-1637-tokaiji-yochi-sesshu"
         ],
-        "relatedPeople": [],
+        "relatedPeople": ["pe-hosokawa-mitsunao", "pe-koide-yoshichika"],
         "sources": [
           {
             "ref": "sgw-kushi-tsushi-jo",
@@ -15161,7 +15162,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
           "ev-1929-megama-ikegami-bus",
           "ev-1936-ekimei-kaisho"
         ],
-        "relatedPeople": [],
+        "relatedPeople": ["pe-goto-keita"],
         "sources": [
           {
             "ref": "sgw-kushi-tsushi-ge",
@@ -15208,7 +15209,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         ],
         "certainty": "fact",
         "relatedEvents": ["ev-1934-megama-ikegami-gappei"],
-        "relatedPeople": [],
+        "relatedPeople": ["pe-goto-keita"],
         "sources": [
           {
             "ref": "sgw-kushi-tsushi-ge",

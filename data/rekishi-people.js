@@ -3334,6 +3334,183 @@ window.SHINAGAWA_DB.rekishiPeople = {
         }
       ],
       "verifiedAt": "2026-12-17"
+    },
+    {
+      "id": "pe-hiramatsu-rijun",
+      "name": "平松理準",
+      "kana": "ひらまつりじゅん",
+      "summary": "北品川の正徳寺25世の住職で、詩僧。号は小自在庵南園。",
+      "description": "美濃国に生まれ、京都と江戸で宗学や漢詩を学んだのち、北品川宿北馬場町の正徳寺を継いだ。天保12年に京都で勤王派と交わり、以後は自坊を謀議の場所として提供した。明治2年の品川富士の山開きの様子は、その日記に記されている。",
+      "birthYear": 1797,
+      "deathYear": 1881,
+      "yearText": "寛政9年（1797年）〜明治14年（1881年）",
+      "era": "kinsei",
+      "areas": [
+        "shinagawa"
+      ],
+      "shinagawaRelation": "北品川の正徳寺の住職を務め、詩僧として暮らした。",
+      "certainty": "fact",
+      "sources": [
+        {
+          "ref": "sgw-kushi-tsushi-jo",
+          "locator": "四 近世編（六）生活と文化「小自在庵南園」1084〜1086頁"
+        },
+        {
+          "ref": "sgw-bunkazai",
+          "locator": "品川地区の指定文化財 有形民俗「品川神社富士塚（品川富士）」"
+        },
+        {
+          "ref": "sgw-rekishikan-kaisetsu-05",
+          "locator": "1頁「江戸八百八講と富士塚」「品川富士の山開き」"
+        },
+        {
+          "ref": "ndl-authorities",
+          "locator": "典拠ID 00347368"
+        }
+      ],
+      "variants": [
+        {
+          "claim": "国立国会図書館の典拠データは生年を1796年とする。区史は寛政9年（1797年）3月3日とし、この項目は区史に合わせた。",
+          "ref": "ndl-authorities",
+          "locator": "典拠ID 00347368"
+        }
+      ],
+      "verifiedAt": "2026-12-17"
+    },
+    {
+      "id": "pe-hosokawa-mitsunao",
+      "name": "細川光尚",
+      "kana": "ほそかわみつなお",
+      "summary": "東海寺に塔頭の妙解院を建てた大名。",
+      "description": "寛永20年、沢庵が入った東海寺の境内に、塔頭の妙解院を建てた。",
+      "birthYear": 1619,
+      "deathYear": 1649,
+      "yearText": "元和5年（1619年）〜慶安2年（1649年）",
+      "era": "kinsei",
+      "areas": [
+        "shinagawa"
+      ],
+      "shinagawaRelation": "東海寺に塔頭の妙解院を建てた。",
+      "certainty": "fact",
+      "sources": [
+        {
+          "ref": "sgw-kushi-tsushi-jo",
+          "locator": "四 近世編（六）生活と文化「東海寺の開創」914〜917頁"
+        },
+        {
+          "ref": "ndl-authorities",
+          "locator": "典拠ID 00623407"
+        }
+      ],
+      "verifiedAt": "2026-12-17"
+    },
+    {
+      "id": "pe-koide-yoshichika",
+      "name": "小出吉親",
+      "kana": "こいでよしちか",
+      "summary": "東海寺に塔頭の雲竜院を建てた大名。",
+      "description": "寛永年間、東海寺の境内に塔頭の雲竜院を建てた。",
+      "birthYear": 1590,
+      "deathYear": 1668,
+      "yearText": "天正18年（1590年）〜寛文8年（1668年）",
+      "era": "kinsei",
+      "areas": [
+        "shinagawa"
+      ],
+      "shinagawaRelation": "東海寺に塔頭の雲竜院を建てた。",
+      "certainty": "fact",
+      "sources": [
+        {
+          "ref": "sgw-kushi-tsushi-jo",
+          "locator": "四 近世編（六）生活と文化「東海寺の開創」914〜917頁"
+        },
+        {
+          "ref": "ndl-authorities",
+          "locator": "典拠ID 00895086"
+        }
+      ],
+      "verifiedAt": "2026-12-17"
+    },
+    {
+      "id": "pe-otori-keisuke",
+      "name": "大鳥圭介",
+      "kana": "おおとりけいすけ",
+      "summary": "工部省の工作局長として、品川硝子の工場を受け持った。",
+      "description": "明治10年1月の官制改正で工作局長となった。品川硝子製造所は品川工作分局と改められ、その局の下に置かれた。",
+      "birthYear": 1832,
+      "deathYear": 1911,
+      "yearText": "天保3年（1832年）〜明治44年（1911年）",
+      "era": "meiji",
+      "areas": [
+        "shinagawa"
+      ],
+      "shinagawaRelation": "官営の品川硝子の工場を、工作局長として受け持った。",
+      "certainty": "fact",
+      "sources": [
+        {
+          "ref": "sgw-kushi-tsushi-ge",
+          "locator": "五 近代編（一）明治前期の品川「品川硝子製造所から品川工作分局へ」91〜93頁"
+        },
+        {
+          "ref": "ndl-authorities",
+          "locator": "典拠ID 00271453"
+        }
+      ],
+      "verifiedAt": "2026-12-17"
+    },
+    {
+      "id": "pe-hatakeyama-issei",
+      "name": "畠山一清",
+      "kana": "はたけやまいっせい",
+      "summary": "荏原製作所の前身の事務所の所長。大崎に新工場を設けた。",
+      "description": "大正元年、師の井口在屋が理論を完成させた渦巻ポンプを事業にする「ゐのくち式機械事務所」の所長となった。事務所は大正9年5月に株式会社荏原製作所へ改組し、大崎に新工場を構えた。",
+      "birthYear": 1881,
+      "deathYear": 1971,
+      "yearText": "明治14年（1881年）〜昭和46年（1971年）",
+      "era": "taisho",
+      "areas": [
+        "osaki"
+      ],
+      "shinagawaRelation": "率いる荏原製作所が、大崎に工場を構えた。",
+      "certainty": "fact",
+      "sources": [
+        {
+          "ref": "sgw-kushi-tsushi-ge",
+          "locator": "六 大正編 2 近代工業の展開「ゐのくち式ポンプと荏原製作所」318〜321頁"
+        },
+        {
+          "ref": "ndl-authorities",
+          "locator": "典拠ID 00626150"
+        }
+      ],
+      "verifiedAt": "2026-12-17"
+    },
+    {
+      "id": "pe-goto-keita",
+      "name": "五島慶太",
+      "kana": "ごとうけいた",
+      "summary": "目黒蒲田電鉄を率い、いまの区内を走る池上電鉄を合併した。",
+      "description": "昭和8年7月、池上電鉄の大株主から持株を譲り受け、翌年に同社を吸収合併した。区史は、昭和17年に京浜電鉄も傘下に入り、区内の私鉄はすべて東急系になったとする。",
+      "birthYear": 1882,
+      "deathYear": 1959,
+      "yearText": "明治15年（1882年）〜昭和34年（1959年）",
+      "era": "showa-pre",
+      "areas": [
+        "ebara"
+      ],
+      "shinagawaRelation": "区内の池上線などを経営する会社を率いた。",
+      "certainty": "fact",
+      "sources": [
+        {
+          "ref": "sgw-kushi-tsushi-ge",
+          "locator": "五 近代編（四）都市化時代の品川「私鉄電鉄の動向」497〜498頁"
+        },
+        {
+          "ref": "ndl-authorities",
+          "locator": "典拠ID 00006002"
+        }
+      ],
+      "verifiedAt": "2026-12-17"
     }
   ]
 };
