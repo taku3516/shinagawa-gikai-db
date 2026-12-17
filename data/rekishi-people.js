@@ -3511,6 +3511,435 @@ window.SHINAGAWA_DB.rekishiPeople = {
         }
       ],
       "verifiedAt": "2026-12-17"
+    },
+    {
+      "id": "pe-minamoto-yoritomo",
+      "name": "源頼朝",
+      "kana": "みなもとのよりとも",
+      "summary": "鎌倉幕府を開いた武将。品川清実に品川郷の負担を免じた。",
+      "description": "元暦元年8月、品川清実に品川郷の雑公事を免除した。「品川郷」が史料にあらわれる最も古い例となる。",
+      "birthYear": 1147,
+      "deathYear": 1199,
+      "yearText": "久安3年（1147年）〜正治元年（1199年）",
+      "era": "chusei",
+      "areas": [
+        "shinagawa"
+      ],
+      "shinagawaRelation": "品川郷の雑公事を免除した。",
+      "certainty": "fact",
+      "sources": [
+        {
+          "ref": "sgw-kushi-tsushi-jo",
+          "locator": "三 中世編（一）鎌倉時代の品川「十二世紀の品川」199〜203頁"
+        },
+        {
+          "ref": "ndl-authorities",
+          "locator": "典拠ID 00622848"
+        }
+      ],
+      "verifiedAt": "2026-12-17"
+    },
+    {
+      "id": "pe-hojo-ujitsuna",
+      "name": "北条氏綱",
+      "kana": "ほうじょううじつな",
+      "summary": "小田原北条氏の2代当主。品川の妙国寺に制札を建てた。",
+      "description": "大永4年、品川の中心にあった大寺の妙国寺に制札を建てた。",
+      "birthYear": 1487,
+      "deathYear": 1541,
+      "yearText": "長享元年（1487年）〜天文10年（1541年）",
+      "era": "chusei",
+      "areas": [
+        "shinagawa"
+      ],
+      "shinagawaRelation": "品川の妙国寺に制札を建てた。",
+      "certainty": "fact",
+      "sources": [
+        {
+          "ref": "sgw-kushi-tsushi-jo",
+          "locator": "四 近世編（四）宿駅制度「品川宿の設置」593〜595頁"
+        },
+        {
+          "ref": "ndl-authorities",
+          "locator": "典拠ID 001234942"
+        }
+      ],
+      "verifiedAt": "2026-12-17"
+    },
+    {
+      "id": "pe-tokugawa-ieyasu",
+      "name": "徳川家康",
+      "kana": "とくがわいえやす",
+      "summary": "江戸幕府を開いた初代将軍。品川宿を東海道の伝馬宿にした。",
+      "description": "慶長6年正月、東海道に伝馬の制度を定め、北品川と南品川の二宿が伝馬宿となった。",
+      "birthYear": 1542,
+      "deathYear": 1616,
+      "yearText": "天文11年（1542年）〜元和2年（1616年）",
+      "era": "kinsei",
+      "areas": [
+        "shinagawa"
+      ],
+      "shinagawaRelation": "東海道の制度を定め、品川を伝馬宿にした。",
+      "certainty": "fact",
+      "sources": [
+        {
+          "ref": "sgw-bunkazai",
+          "locator": "品川地区の指定文化財 古文書第6号「品川歩行新宿加宿裁許状」"
+        },
+        {
+          "ref": "ndl-authorities",
+          "locator": "典拠ID 00272267"
+        }
+      ],
+      "verifiedAt": "2026-12-17"
+    },
+    {
+      "id": "pe-tokugawa-ienari",
+      "name": "徳川家斉",
+      "kana": "とくがわいえなり",
+      "summary": "江戸幕府の十一代将軍。品川沖で捕れた大鯨を見た。",
+      "description": "寛政10年、品川猟師町の猟師が品川沖で捕らえた大鯨を上覧した。鯨を弔う碑はいまも利田神社にある。",
+      "birthYear": 1773,
+      "deathYear": 1841,
+      "yearText": "安永2年（1773年）〜天保12年（1841年）",
+      "era": "kinsei",
+      "areas": [
+        "shinagawa"
+      ],
+      "shinagawaRelation": "品川の猟師が捕らえた鯨を上覧した。",
+      "certainty": "fact",
+      "sources": [
+        {
+          "ref": "sgw-bunkazai",
+          "locator": "品川地区の指定文化財 史跡「鯨碑」"
+        },
+        {
+          "ref": "ndl-authorities",
+          "locator": "典拠ID 00794500"
+        }
+      ],
+      "verifiedAt": "2026-12-17"
+    },
+    {
+      "id": "pe-torii-yozo",
+      "name": "鳥居耀蔵",
+      "kana": "とりいようぞう",
+      "summary": "江戸の町奉行。浜川町の修験者を遠島にした。",
+      "description": "町奉行だった天保13年、浜川町の修験教光院の了善を嫌い、将軍を呪ったという濡れ衣で遠島の刑とした。天保15年に失脚した。",
+      "birthYear": 1796,
+      "deathYear": 1873,
+      "yearText": "寛政8年（1796年）〜明治6年（1873年）",
+      "era": "kinsei",
+      "areas": [
+        "oi"
+      ],
+      "shinagawaRelation": "浜川町の修験者、了善を遠島にした。",
+      "certainty": "fact",
+      "sources": [
+        {
+          "ref": "sgw-kushi-tsushi-jo",
+          "locator": "四 近世編（六）生活と文化「厄神と教光院」998〜999頁"
+        },
+        {
+          "ref": "ndl-authorities",
+          "locator": "典拠ID 00272305"
+        }
+      ],
+      "verifiedAt": "2026-12-17"
+    },
+    {
+      "id": "pe-sanjo-sanetomi",
+      "name": "三条実美",
+      "kana": "さんじょうさねとみ",
+      "summary": "明治政府の太政大臣。東海寺の境内に洋式ガラス工場をつくった。",
+      "description": "明治6年、家臣の村井三四之助らの助言を受け、東海寺の境内に洋式ガラス工場の興業社を設けた。のちの官営品川硝子製造所の前身である。",
+      "birthYear": 1837,
+      "deathYear": 1891,
+      "yearText": "天保8年（1837年）〜明治24年（1891年）",
+      "era": "meiji",
+      "areas": [
+        "shinagawa"
+      ],
+      "shinagawaRelation": "品川に洋式ガラス工場の興業社を設けた。",
+      "certainty": "fact",
+      "sources": [
+        {
+          "ref": "sgw-bunkazai",
+          "locator": "品川地区の指定文化財 史跡第8号「官営品川硝子製造所跡」"
+        },
+        {
+          "ref": "sgw-rekishikan-kaisetsu-16",
+          "locator": "1頁「誕生！日本初の洋式ガラス工場」"
+        },
+        {
+          "ref": "ndl-authorities",
+          "locator": "典拠ID 00067124"
+        }
+      ],
+      "verifiedAt": "2026-12-17"
+    },
+    {
+      "id": "pe-kato-kanju",
+      "name": "加藤勘十",
+      "kana": "かとうかんじゅう",
+      "summary": "品川区を含む選挙区から選ばれた無産派の衆議院議員。",
+      "description": "昭和11年の総選挙で、品川区と荏原区が属する東京5区から全国最高点で当選した。昭和12年の総選挙でも当選した。",
+      "birthYear": 1892,
+      "deathYear": 1978,
+      "yearText": "明治25年（1892年）〜昭和53年（1978年）",
+      "era": "showa-pre",
+      "areas": [
+        "ward"
+      ],
+      "shinagawaRelation": "東京5区（品川区を含む）の衆議院議員。",
+      "certainty": "fact",
+      "sources": [
+        {
+          "ref": "sgw-kushi-tsushi-ge",
+          "locator": "七 昭和編 6 区行政の戦時体制（2）戦時体制下の選挙の動向「第十九回総選挙の結果と無産派の進出」699〜702頁"
+        },
+        {
+          "ref": "sgw-kushi-tsushi-ge",
+          "locator": "七 昭和編 6 区行政の戦時体制（2）戦時体制下の選挙の動向「二・二六事件後の各種選挙（ハ）昭和十二年の第二〇回総選挙」704〜705頁"
+        },
+        {
+          "ref": "ndl-authorities",
+          "locator": "典拠ID 00027724"
+        }
+      ],
+      "verifiedAt": "2026-12-17"
+    },
+    {
+      "id": "pe-aso-hisashi",
+      "name": "麻生久",
+      "kana": "あそうひさし",
+      "summary": "品川区を含む選挙区から選ばれた社会大衆党の衆議院議員。",
+      "description": "昭和11年と昭和12年の総選挙で、品川区と荏原区が属する東京5区から当選した。",
+      "birthYear": 1891,
+      "deathYear": 1940,
+      "yearText": "明治24年（1891年）〜昭和15年（1940年）",
+      "era": "showa-pre",
+      "areas": [
+        "ward"
+      ],
+      "shinagawaRelation": "東京5区（品川区を含む）の衆議院議員。",
+      "certainty": "fact",
+      "sources": [
+        {
+          "ref": "sgw-kushi-tsushi-ge",
+          "locator": "七 昭和編 6 区行政の戦時体制（2）戦時体制下の選挙の動向「第十九回総選挙の結果と無産派の進出」699〜702頁"
+        },
+        {
+          "ref": "sgw-kushi-tsushi-ge",
+          "locator": "七 昭和編 6 区行政の戦時体制（2）戦時体制下の選挙の動向「二・二六事件後の各種選挙（ハ）昭和十二年の第二〇回総選挙」704〜705頁"
+        },
+        {
+          "ref": "ndl-authorities",
+          "locator": "典拠ID 00003996"
+        }
+      ],
+      "verifiedAt": "2026-12-17"
+    },
+    {
+      "id": "pe-shiba-teikichi",
+      "name": "斯波貞吉",
+      "kana": "しばていきち",
+      "summary": "品川区を含む選挙区から選ばれた民政党の衆議院議員。",
+      "description": "昭和11年と昭和12年の総選挙で、品川区と荏原区が属する東京5区から当選した。",
+      "birthYear": 1869,
+      "deathYear": 1939,
+      "yearText": "明治2年（1869年）〜昭和14年（1939年）",
+      "era": "showa-pre",
+      "areas": [
+        "ward"
+      ],
+      "shinagawaRelation": "東京5区（品川区を含む）の衆議院議員。",
+      "certainty": "fact",
+      "sources": [
+        {
+          "ref": "sgw-kushi-tsushi-ge",
+          "locator": "七 昭和編 6 区行政の戦時体制（2）戦時体制下の選挙の動向「第十九回総選挙の結果と無産派の進出」699〜702頁"
+        },
+        {
+          "ref": "sgw-kushi-tsushi-ge",
+          "locator": "七 昭和編 6 区行政の戦時体制（2）戦時体制下の選挙の動向「二・二六事件後の各種選挙（ハ）昭和十二年の第二〇回総選挙」704〜705頁"
+        },
+        {
+          "ref": "ndl-authorities",
+          "locator": "典拠ID 00409348"
+        }
+      ],
+      "verifiedAt": "2026-12-17"
+    },
+    {
+      "id": "pe-makino-shizuo",
+      "name": "牧野賤男",
+      "kana": "まきのしずお",
+      "summary": "品川区を含む選挙区から選ばれた政友会の衆議院議員。",
+      "description": "昭和11年と昭和12年の総選挙で、品川区と荏原区が属する東京5区から当選した。",
+      "birthYear": 1875,
+      "deathYear": 1943,
+      "yearText": "明治8年（1875年）〜昭和18年（1943年）",
+      "era": "showa-pre",
+      "areas": [
+        "ward"
+      ],
+      "shinagawaRelation": "東京5区（品川区を含む）の衆議院議員。",
+      "certainty": "fact",
+      "sources": [
+        {
+          "ref": "sgw-kushi-tsushi-ge",
+          "locator": "七 昭和編 6 区行政の戦時体制（2）戦時体制下の選挙の動向「第十九回総選挙の結果と無産派の進出」699〜702頁"
+        },
+        {
+          "ref": "sgw-kushi-tsushi-ge",
+          "locator": "七 昭和編 6 区行政の戦時体制（2）戦時体制下の選挙の動向「二・二六事件後の各種選挙（ハ）昭和十二年の第二〇回総選挙」704〜705頁"
+        },
+        {
+          "ref": "ndl-authorities",
+          "locator": "典拠ID 00264267"
+        }
+      ],
+      "verifiedAt": "2026-12-17"
+    },
+    {
+      "id": "pe-miwa-juso",
+      "name": "三輪寿壮",
+      "kana": "みわじゅそう",
+      "summary": "品川区を含む選挙区から選ばれた社会大衆党の衆議院議員。",
+      "description": "昭和12年の総選挙で、品川区と荏原区が属する東京5区から当選した。",
+      "birthYear": 1894,
+      "deathYear": 1956,
+      "yearText": "明治27年（1894年）〜昭和31年（1956年）",
+      "era": "showa-pre",
+      "areas": [
+        "ward"
+      ],
+      "shinagawaRelation": "東京5区（品川区を含む）の衆議院議員。",
+      "certainty": "fact",
+      "sources": [
+        {
+          "ref": "sgw-kushi-tsushi-ge",
+          "locator": "七 昭和編 6 区行政の戦時体制（2）戦時体制下の選挙の動向「二・二六事件後の各種選挙（ハ）昭和十二年の第二〇回総選挙」704〜705頁"
+        },
+        {
+          "ref": "ndl-authorities",
+          "locator": "典拠ID 00044585"
+        }
+      ],
+      "verifiedAt": "2026-12-17"
+    },
+    {
+      "id": "pe-kato-shidzue",
+      "name": "加藤シヅエ",
+      "kana": "かとうしづえ",
+      "summary": "品川区を含む選挙区から選ばれた社会党の衆議院議員。",
+      "description": "婦人参政権が実現した昭和21年の総選挙と、昭和22年の総選挙で、品川を含む東京2区から当選した。",
+      "birthYear": 1897,
+      "deathYear": 2001,
+      "yearText": "明治30年（1897年）〜平成13年（2001年）",
+      "era": "showa-post",
+      "areas": [
+        "ward"
+      ],
+      "shinagawaRelation": "東京2区（品川区を含む）の衆議院議員。",
+      "certainty": "fact",
+      "sources": [
+        {
+          "ref": "sgw-kushi-tsushi-ge",
+          "locator": "八 現代編「戦後選挙の動向」822〜823頁"
+        },
+        {
+          "ref": "sgw-kushi-tsushi-ge",
+          "locator": "八 現代編「戦後選挙の動向」825頁"
+        },
+        {
+          "ref": "ndl-authorities",
+          "locator": "典拠ID 00028015"
+        }
+      ],
+      "verifiedAt": "2026-12-17"
+    },
+    {
+      "id": "pe-kikuchi-yoshiro",
+      "name": "菊池義郎",
+      "kana": "きくちよしろう",
+      "summary": "品川区を含む選挙区から選ばれた自由党の衆議院議員。",
+      "description": "昭和22年の総選挙で、品川区・大田区と島部からなる東京2区から当選した。",
+      "birthYear": 1890,
+      "deathYear": 1990,
+      "yearText": "明治23年（1890年）〜平成2年（1990年）",
+      "era": "showa-post",
+      "areas": [
+        "ward"
+      ],
+      "shinagawaRelation": "東京2区（品川区を含む）の衆議院議員。",
+      "certainty": "fact",
+      "sources": [
+        {
+          "ref": "sgw-kushi-tsushi-ge",
+          "locator": "八 現代編「戦後選挙の動向」825頁"
+        },
+        {
+          "ref": "ndl-authorities",
+          "locator": "典拠ID 00622489"
+        }
+      ],
+      "verifiedAt": "2026-12-17"
+    },
+    {
+      "id": "pe-dan-takuma",
+      "name": "団琢磨",
+      "kana": "だんたくま",
+      "summary": "三井の実業家。品川白煉瓦の出資者。",
+      "description": "明治33年7月、合資会社になった品川白煉瓦製造所の出資者となった。",
+      "birthYear": 1858,
+      "deathYear": 1932,
+      "yearText": "安政5年（1858年）〜昭和7年（1932年）",
+      "era": "meiji",
+      "areas": [
+        "shinagawa"
+      ],
+      "shinagawaRelation": "品川町の品川白煉瓦に出資した。",
+      "certainty": "fact",
+      "sources": [
+        {
+          "ref": "sgw-kushi-tsushi-ge",
+          "locator": "五 近代編（二）明治後期の品川「品川白煉瓦の誕生」251〜255頁"
+        },
+        {
+          "ref": "ndl-authorities",
+          "locator": "典拠ID 00710633"
+        }
+      ],
+      "verifiedAt": "2026-12-17"
+    },
+    {
+      "id": "pe-magoshi-kyohei",
+      "name": "馬越恭平",
+      "kana": "まごしきょうへい",
+      "summary": "日本ビールの実業家。品川白煉瓦の出資者。",
+      "description": "明治33年7月、合資会社になった品川白煉瓦製造所の出資者となった。",
+      "birthYear": 1844,
+      "deathYear": 1933,
+      "yearText": "弘化元年（1844年）〜昭和8年（1933年）",
+      "era": "meiji",
+      "areas": [
+        "shinagawa"
+      ],
+      "shinagawaRelation": "品川町の品川白煉瓦に出資した。",
+      "certainty": "fact",
+      "sources": [
+        {
+          "ref": "sgw-kushi-tsushi-ge",
+          "locator": "五 近代編（二）明治後期の品川「品川白煉瓦の誕生」251〜255頁"
+        },
+        {
+          "ref": "ndl-authorities",
+          "locator": "典拠ID 00626080"
+        }
+      ],
+      "verifiedAt": "2026-12-17"
     }
   ]
 };
