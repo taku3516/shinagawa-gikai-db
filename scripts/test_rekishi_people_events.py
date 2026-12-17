@@ -60,6 +60,12 @@ class PeopleFromEventsTest(unittest.TestCase):
             linked = {e["id"] for e in self.events if pid in e.get("relatedPeople", [])}
             self.assertEqual(linked, set(expected), pid)
 
+    def test_discrepancies_are_recorded_on_the_person(self) -> None:
+        # 人物ページは人物自身の variants しか表示しないので、年表側の注記は引き継がれない
+        for pid in ("pe-yamada-isaburo", "pe-inoue-teijiro", "pe-takasugi-shinsaku",
+                    "pe-kusaka-genzui", "pe-shiobara-matasaku"):
+            self.assertTrue(self.people[pid].get("variants"), pid)
+
 
 if __name__ == "__main__":
     unittest.main()

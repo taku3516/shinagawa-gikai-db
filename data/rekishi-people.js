@@ -2953,6 +2953,13 @@ window.SHINAGAWA_DB.rekishiPeople = {
           "locator": "典拠ID 00272046"
         }
       ],
+      "variants": [
+        {
+          "claim": "品川歴史館の解説シートは、焼き討ちを、久坂玄瑞が文久2年8月の『廻瀾条議』ですでに主張していたことと結びつけて書く。この項目は、区史に従い高杉の発議とした。",
+          "ref": "sgw-rekishikan-kaisetsu-23",
+          "locator": "2頁「長州藩士の英国公使館焼き討ち」"
+        }
+      ],
       "verifiedAt": "2026-12-17"
     },
     {
@@ -2982,6 +2989,13 @@ window.SHINAGAWA_DB.rekishiPeople = {
         {
           "ref": "ndl-authorities",
           "locator": "典拠ID 00270671"
+        }
+      ],
+      "variants": [
+        {
+          "claim": "区史は、御殿山の公使館の焼き討ちが高杉晋作の発議で決まったとする。久坂の献策書との結びつきは、品川歴史館の解説シートによる。",
+          "ref": "sgw-kushi-tsushi-jo",
+          "locator": "四 近世編（八）幕末の品川「5 英国公使館焼打事件」1165〜1168頁"
         }
       ],
       "verifiedAt": "2026-12-17"
@@ -3133,6 +3147,13 @@ window.SHINAGAWA_DB.rekishiPeople = {
           "locator": "典拠ID 00413429"
         }
       ],
+      "variants": [
+        {
+          "claim": "区史は、明治42年8月に三共合資会社としたあと「翌明治四十一年一月」に買収したと書いており、前後が合わない。この項目は本文どおり明治41年とした。",
+          "ref": "sgw-kushi-tsushi-ge",
+          "locator": "五 近代編（二）明治後期の品川「三共合資会社品川工場の創設」255〜257頁"
+        }
+      ],
       "verifiedAt": "2026-12-17"
     },
     {
@@ -3203,6 +3224,18 @@ window.SHINAGAWA_DB.rekishiPeople = {
           "locator": "典拠ID 00019806"
         }
       ],
+      "variants": [
+        {
+          "claim": "『レンゴー株式会社八十年史』の年表では、創業が明治43年（1910年）8月16日の項にある。会社の公式サイトの沿革などに合わせ、この項目は明治42年とした。",
+          "ref": "shibusawa-shashi",
+          "locator": "『レンゴー株式会社八十年史』の年表 明治43年8月16日の項"
+        },
+        {
+          "claim": "王子製紙と北越製紙の社史の年表は、三盛舎が段ボールの事業を始めた月を、明治42年4月とする。",
+          "ref": "shibusawa-shashi",
+          "locator": "『王子製紙社史 本編』の年表 明治42年4月の項、『北越製紙百年史』の年表 明治42年4月の項"
+        }
+      ],
       "verifiedAt": "2026-12-17"
     },
     {
@@ -3228,6 +3261,18 @@ window.SHINAGAWA_DB.rekishiPeople = {
         {
           "ref": "wakayama-yamada-isaburo",
           "locator": "「山田猪三郎」の本文"
+        }
+      ],
+      "variants": [
+        {
+          "claim": "『日本国有鉄道百年史 年表』は、大崎・駒場間の初飛行を明治42年（1909年）9月8日とする。この項目は明治43年に合わせた。",
+          "ref": "shibusawa-shashi",
+          "locator": "『日本国有鉄道百年史 年表』 明治42年9月8日の項"
+        },
+        {
+          "claim": "『日本航空史 明治・大正編』の本文は明治42年9月8日とするが、同じ本の主要事項年表は明治43年9月8日としている。",
+          "ref": "crd-yamada-hikosen",
+          "locator": "「回答」のうち『日本航空史 明治・大正編』の項"
         }
       ],
       "verifiedAt": "2026-12-17"
