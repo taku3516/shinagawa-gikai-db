@@ -1093,6 +1093,55 @@ window.SHINAGAWA_DB.rekishi = {
       "note": "品川歴史館の2ページの解説シート。公式サイトのPDFは令和8年（2026年）10月のリニューアルで404になったため、リンクはインターネットアーカイブの保存版。画像のPDFで文字の層が無く、目で読んだ。著作権は品川歴史館にあり、本文は転載せず、年月日・場所・数の事実だけを自分の言葉で書いている。locator のページ数はシートの1頁目・2頁目。"
     },
     {
+      "id": "sgw-rekishikan-kaisetsu-01",
+      "label": "品川歴史館解説シートNo.1「品川宿の宿並模型 −江戸・品川へのプロローグ−」",
+      "publisher": "品川区立品川歴史館",
+      "url": "https://web.archive.org/web/20220211161431/https://www.city.shinagawa.tokyo.jp/jigyo/06/historyhp/pdf/pub/kaisetsu/cs01l.pdf",
+      "note": "品川歴史館の2ページの解説シート。公式サイトのPDFは令和8年（2026年）10月のリニューアルで404になったため、リンクはインターネットアーカイブの保存版。PDFの文字の層は読み取りの誤りが多いので、年・数は前後の文脈と照らして読んだ。著作権は品川歴史館にあり、本文は転載せず、年月日・場所・数の事実だけを自分の言葉で書いている。locator のページ数はシートの1頁目・2頁目。"
+    },
+    {
+      "id": "sgw-rekishikan-kaisetsu-04",
+      "label": "品川歴史館解説シートNo.4「江戸名所 品川 −品川宿の四季−」",
+      "publisher": "品川区立品川歴史館",
+      "url": "https://web.archive.org/web/20220212013810/https://www.city.shinagawa.tokyo.jp/jigyo/06/historyhp/pdf/pub/kaisetsu/cs04l.pdf",
+      "note": "品川歴史館の2ページの解説シート。公式サイトのPDFは令和8年（2026年）10月のリニューアルで404になったため、リンクはインターネットアーカイブの保存版。PDFの文字の層は読み取りの誤りが多いので、年・数は前後の文脈と照らして読んだ。著作権は品川歴史館にあり、本文は転載せず、年月日・場所・数の事実だけを自分の言葉で書いている。locator のページ数はシートの1頁目・2頁目。"
+    },
+    {
+      "id": "sgw-rekishikan-kaisetsu-05",
+      "label": "品川歴史館解説シートNo.5「品川の富士講」",
+      "publisher": "品川区立品川歴史館",
+      "url": "https://web.archive.org/web/20220211161511/https://www.city.shinagawa.tokyo.jp/jigyo/06/historyhp/pdf/pub/kaisetsu/cs05l.pdf",
+      "note": "品川歴史館の2ページの解説シート。公式サイトのPDFは令和8年（2026年）10月のリニューアルで404になったため、リンクはインターネットアーカイブの保存版。画像のPDFで文字の層が無く、目で読んだ。著作権は品川歴史館にあり、本文は転載せず、年月日・場所・数の事実だけを自分の言葉で書いている。locator のページ数はシートの1頁目・2頁目。"
+    },
+    {
+      "id": "sgw-rekishikan-kaisetsu-11",
+      "label": "品川歴史館解説シートNo.11「中世の石塔 −板碑・宝篋印塔・五輪塔−」",
+      "publisher": "品川区立品川歴史館",
+      "url": "https://web.archive.org/web/20220211161431/https://www.city.shinagawa.tokyo.jp/jigyo/06/historyhp/pdf/pub/kaisetsu/cs11l.pdf",
+      "note": "品川歴史館の2ページの解説シート。公式サイトのPDFは令和8年（2026年）10月のリニューアルで404になったため、リンクはインターネットアーカイブの保存版。画像のPDFで文字の層が無く、目で読んだ。著作権は品川歴史館にあり、本文は転載せず、年月日・場所・数の事実だけを自分の言葉で書いている。locator のページ数はシートの1頁目・2頁目。"
+    },
+    {
+      "id": "sgw-rekishikan-kaisetsu-16",
+      "label": "品川歴史館解説シートNo.16「誕生！日本初の洋式ガラス工場 −近代ガラス工業の発祥と品川−」",
+      "publisher": "品川区立品川歴史館",
+      "url": "https://web.archive.org/web/20210909043948/https://www.city.shinagawa.tokyo.jp/jigyo/06/historyhp/pdf/pub/kaisetsu/cs16l.pdf",
+      "note": "品川歴史館の2ページの解説シート。公式サイトのPDFは令和8年（2026年）10月のリニューアルで404になったため、リンクはインターネットアーカイブの保存版。PDFの文字の層は読み取りの誤りが多いので、年・数は前後の文脈と照らして読んだ。著作権は品川歴史館にあり、本文は転載せず、年月日・場所・数の事実だけを自分の言葉で書いている。locator のページ数はシートの1頁目・2頁目。（2頁目は画像でも確かめた）"
+    },
+    {
+      "id": "sgw-rekishikan-kaisetsu-23",
+      "label": "品川歴史館解説シートNo.23「御殿山外国公使館の建設と焼き討ち事件」",
+      "publisher": "品川区立品川歴史館",
+      "url": "https://web.archive.org/web/20210117054859/https://www.city.shinagawa.tokyo.jp/jigyo/06/historyhp/pdf/pub/kaisetsu/cs23l.pdf",
+      "note": "品川歴史館の2ページの解説シート。公式サイトのPDFは令和8年（2026年）10月のリニューアルで404になったため、リンクはインターネットアーカイブの保存版。PDFの文字の層は読み取りの誤りが多いので、年・数は前後の文脈と照らして読んだ。著作権は品川歴史館にあり、本文は転載せず、年月日・場所・数の事実だけを自分の言葉で書いている。locator のページ数はシートの1頁目・2頁目。"
+    },
+    {
+      "id": "sgw-rekishikan-kaisetsu-24",
+      "label": "品川歴史館解説シートNo.24「常滑の大甕」",
+      "publisher": "品川区立品川歴史館",
+      "url": "https://web.archive.org/web/20220211161508/https://www.city.shinagawa.tokyo.jp/jigyo/06/historyhp/pdf/pub/kaisetsu/cs24l.pdf",
+      "note": "品川歴史館の2ページの解説シート。公式サイトのPDFは令和8年（2026年）10月のリニューアルで404になったため、リンクはインターネットアーカイブの保存版。PDFの文字の層は読み取りの誤りが多いので、年・数は前後の文脈と照らして読んだ。著作権は品川歴史館にあり、本文は転載せず、年月日・場所・数の事実だけを自分の言葉で書いている。locator のページ数はシートの1頁目・2頁目。"
+    },
+    {
       "id": "sgw-machizukuri-ayumi",
       "label": "品川区「第2章 品川区の概況と課題」2.1 市街地形成のあゆみ（まちづくりの検討資料）",
       "publisher": "品川区",
