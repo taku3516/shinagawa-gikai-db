@@ -28222,7 +28222,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
           "ev-1444-suzuki-doin-myokokuji",
           "ev-1869-fujizuka"
         ],
-        "relatedPeople": [],
+        "relatedPeople": ["pe-suzuki-doin"],
         "sources": [
           {
             "ref": "sgw-rekishikan-kaisetsu-05",
