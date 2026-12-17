@@ -15365,7 +15365,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "id": "ev-1968-sogo-chosha-kansei",
         "name": "品川区総合庁舎が完成する",
         "summary": "昭和43年（1968年）、品川区総合庁舎が完成した。",
-        "description": "区勢要覧（2026年版）は、昭和43年の項に「品川区総合庁舎完成」と記す。同じ年には、都営地下鉄1号線（押上〜西馬込間）の開通も載っている。",
+        "description": "区勢要覧（2026年版）は、昭和43年の項に「品川区総合庁舎完成」と記す。同じ年には、都営地下鉄1号線（押上〜西馬込間）の開通も載っている。平成29年（2017年）6月13日の行財政改革特別委員会で、経理課長は、この総合庁舎のうち、第一庁舎・議会棟・第三庁舎が昭和43年に竣工したと説明した。",
         "year": 1968,
         "yearText": "昭和43年（1968年）",
         "era": "showa-post",
@@ -15375,15 +15375,21 @@ window.SHINAGAWA_DB.rekishiEvents = {
           "building"
         ],
         "certainty": "fact",
-        "relatedEvents": [],
+        "relatedEvents": [
+          "ev-1994-bosai-center"
+        ],
         "relatedPeople": [],
         "sources": [
           {
             "ref": "sgw-kusei-youran",
             "locator": "区勢要覧（2026年版）「歴史と区のあゆみ」「昭和時代」"
+          },
+          {
+            "ref": "sgw-gyozaisei-iinkai-20170613",
+            "locator": "行財政改革特別委員会、経理課長の説明「総合庁舎における今後の設備機器等の更新」"
           }
         ],
-        "verifiedAt": "2026-12-14"
+        "verifiedAt": "2026-12-17"
       },
       {
         "id": "ev-1975-hokenjo-ikan",
@@ -15828,7 +15834,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
           }
         ],
         "relatedEvents": [
-          "ev-1968-sogo-chosha-shunko"
+          "ev-1968-sogo-chosha-kansei"
         ],
         "relatedPeople": [],
         "sources": [
@@ -28389,31 +28395,6 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "verifiedAt": "2026-12-17"
       },
       {
-        "id": "ev-1968-sogo-chosha-shunko",
-        "name": "総合庁舎の第一庁舎・議会棟・第三庁舎が竣工する",
-        "summary": "昭和43年（1968年）、品川区の総合庁舎のうち、第一庁舎・議会棟・第三庁舎が竣工した。",
-        "description": "平成29年（2017年）6月13日の行財政改革特別委員会で、経理課長が、庁舎の設備機器を更新する計画の前提として説明した。第二庁舎と防災センターは、平成6年（1994年）の竣工だという。",
-        "year": 1968,
-        "yearEnd": null,
-        "yearText": "昭和43年（1968年）",
-        "era": "showa-post",
-        "areas": ["ward"],
-        "categories": [
-          "building",
-          "admin"
-        ],
-        "certainty": "fact",
-        "relatedEvents": ["ev-1994-bosai-center"],
-        "relatedPeople": [],
-        "sources": [
-          {
-            "ref": "sgw-gyozaisei-iinkai-20170613",
-            "locator": "行財政改革特別委員会、経理課長の説明「総合庁舎における今後の設備機器等の更新」"
-          }
-        ],
-        "verifiedAt": "2026-12-17"
-      },
-      {
         "id": "ev-1985-oi-place-kosou",
         "name": "区が、旧国鉄大井工場地区の開発構想「大井プレイス」をまとめる",
         "summary": "昭和60年（1985年）、区が、国鉄の大井工場が移転した場合に備えて、旧国鉄大井工場地区の将来の開発の基本構想をまとめた。通称は「大井プレイス」。",
@@ -28507,7 +28488,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "id": "ev-1986-bunka-shinko-jigyodan",
         "name": "品川文化振興事業団が設けられる",
         "summary": "昭和61年（1986年）、財団法人品川文化振興事業団が設けられた。区の文化の振興を担う団体で、区が運営費を助成している。",
-        "description": "区民の文化的な要望に応え、文化の振興を通じて地域社会づくりに寄与することを目的とする。平成25年（2013年）6月10日の区民委員会で、文化スポーツ振興課長は、運営する施設を西大井メイプルセンター、O美術館、品川区民ギャラリー、きゅりあんの4施設と説明した。平成16年（2004年）6月4日の区民委員会でも、区民課長が同じ4施設をあげている。",
+        "description": "区民の文化的な要望に応え、文化の振興を通じて地域社会づくりに寄与することを目的とする。平成16年（2004年）6月4日の区民委員会で、区民課長は、運営する施設として西大井メイプルセンター、O美術館、品川区民ギャラリー、きゅりあんの4施設をあげた。平成25年（2013年）6月10日の区民委員会で、文化スポーツ振興課長は、この4施設に、同年4月に開館したスクエア荏原を加えた5施設と説明した。",
         "year": 1986,
         "yearEnd": null,
         "yearText": "昭和61年（1986年）",
