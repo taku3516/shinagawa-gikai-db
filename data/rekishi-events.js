@@ -9194,12 +9194,23 @@ window.SHINAGAWA_DB.rekishiEvents = {
           "transport"
         ],
         "certainty": "fact",
-        "relatedEvents": ["ev-1869-shinagawa-ken-setchi"],
+        "relatedEvents": ["ev-1869-shinagawa-ken-setchi", "ev-1957-shinagawa-todai-shoto"],
         "relatedPeople": [],
         "sources": [
           {
             "ref": "sgw-kushi-tsushi-ge",
             "locator": "五 近代編（一）明治前期の品川 7 文明開化と生活風俗の変化「品川燈台」124〜125頁、「港湾としての品川沖」123頁"
+          },
+          {
+            "ref": "tokokai-shinagawa-todai",
+            "locator": "1頁「灯台の大きさ等」の設置年月（明治3年3月5日）"
+          }
+        ],
+        "variants": [
+          {
+            "claim": "日本水産の社史の年表3点（『日本水産百年史』『日本水産の70年』『日本水産50年史』）は、品川灯台の点灯を明治3年3月1日とする。区史は3月5日に完成して点火されたとし、燈光会の資料も設置年月を3月5日とする。",
+            "ref": "shibusawa-shashi",
+            "locator": "『日本水産百年史』『日本水産の70年』『日本水産50年史』の年表 明治3年3月1日の項"
           }
         ],
         "verifiedAt": "2026-11-24"
@@ -27470,39 +27481,6 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "verifiedAt": "2026-12-16"
       },
       {
-        "id": "ev-1870-shinagawa-todai-tento",
-        "name": "品川灯台が点灯する",
-        "summary": "明治3年3月1日、品川灯台が点灯した。",
-        "description": "日本水産の社史の年表が載せる。品川灯台は、昭和32年に消灯式が開かれた。",
-        "year": 1870,
-        "yearEnd": null,
-        "yearText": "明治3年（1870年）3月1日",
-        "era": "meiji",
-        "areas": ["shinagawa"],
-        "categories": ["transport"],
-        "certainty": "fact",
-        "variants": [
-          {
-            "claim": "燈光会の紙の模型の資料（航路標識便覧表の数字を引く）は、品川燈台の「設置年月」を明治3年（1870年）3月5日とする。社史の3月1日は「点灯」、こちらは「設置」と書かれていて、同じ出来事の日付かどうかは分からない。",
-            "ref": "tokokai-shinagawa-todai",
-            "locator": "1頁「灯台の大きさ等」の設置年月"
-          }
-        ],
-        "relatedEvents": ["ev-1957-shinagawa-todai-shoto"],
-        "relatedPeople": [],
-        "sources": [
-          {
-            "ref": "shibusawa-shashi",
-            "locator": "『日本水産百年史』の年表 明治3年3月1日の項、『日本水産の70年』の年表 明治3年3月1日の項、『日本水産50年史』の年表 明治3年3月1日の項"
-          },
-          {
-            "ref": "tokokai-shinagawa-todai",
-            "locator": "1頁「灯台の大きさ等」の設置年月（明治3年3月5日）"
-          }
-        ],
-        "verifiedAt": "2026-12-16"
-      },
-      {
         "id": "ev-1957-shinagawa-todai-shoto",
         "name": "品川灯台の消灯式が開かれる",
         "summary": "昭和32年3月7日、品川灯台の消灯式が開かれた。",
@@ -27514,7 +27492,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "areas": ["shinagawa"],
         "categories": ["transport"],
         "certainty": "fact",
-        "relatedEvents": ["ev-1870-shinagawa-todai-tento"],
+        "relatedEvents": ["ev-1870-shinagawa-todai"],
         "relatedPeople": [],
         "sources": [
           {
