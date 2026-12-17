@@ -74,7 +74,8 @@
         { label: "地域別", url: "rekishi-chiiki.html" },
         { label: "人物事典", url: "rekishi-jinbutsu.html" },
         { label: "地名の由来", url: "rekishi-chimei.html" },
-        { label: "古地図・今昔", url: "rekishi-kochizu.html" }
+        { label: "古地図・今昔", url: "rekishi-kochizu.html" },
+        { label: "出典", url: "rekishi-shutten.html" }
       ]
     },
     {

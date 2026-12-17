@@ -90,6 +90,39 @@ window.SHINAGAWA_DB.rekishi = {
   ],
 
   // 出典台帳。各レコードは ref でここを参照する。
+  // 歴史トップに出す、根幹となる出典。全件は rekishi-shutten.html に載せる
+  "coreSources": [
+    {
+      "label": "品川区史",
+      "publisher": "品川区",
+      "url": "https://adeac.jp/shinagawa-city/top/",
+      "note": "通史編と資料編。年表や地名の多くは、ここを根拠にしている。しながわデジタルアーカイブで読める。"
+    },
+    {
+      "label": "品川区「指定文化財」",
+      "publisher": "品川区",
+      "url": "https://www.city.shinagawa.tokyo.jp/bunka/bunkazaikanko/1003758/index.html",
+      "note": "区内の指定文化財の一覧と、項目ごとの解説。"
+    },
+    {
+      "label": "品川区立品川歴史館",
+      "publisher": "品川区",
+      "url": "https://www.city.shinagawa.tokyo.jp/historyhp/index.html",
+      "note": "品川の歴史を扱う区の施設。解説シートや展示資料リストを使っている。"
+    },
+    {
+      "label": "しながわデジタルアーカイブ",
+      "publisher": "品川区立図書館",
+      "url": "https://adeac.jp/shinagawa-city/top/",
+      "note": "区史、古文書、古地図などを公開している。"
+    },
+    {
+      "label": "国立国会図書館「Web NDL Authorities」",
+      "publisher": "国立国会図書館",
+      "url": "https://id.ndl.go.jp/auth/ndla",
+      "note": "人物の生没年を確かめるために使う。"
+    }
+  ],
   "sources": [
     {
       "id": "sgw-bunkazai",

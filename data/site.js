@@ -162,6 +162,10 @@ window.SHINAGAWA_DB.site = {
         {
           "label": "古地図・今昔",
           "url": "rekishi-kochizu.html"
+        },
+        {
+          "label": "出典",
+          "url": "rekishi-shutten.html"
         }
       ]
     },

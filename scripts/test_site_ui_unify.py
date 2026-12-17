@@ -110,11 +110,18 @@ class SharedPartsTests(unittest.TestCase):
         # 人物の項目の中の「出典」などは、人物名（H3）の下のラベルにする
         self.assertNotRegex((ROOT / 'rekishi-jinbutsu.html').read_text(encoding='utf-8'), r'class="block"><h3>')
 
+    def test_rekishi_top_has_no_recent_section(self) -> None:
+        # 並びの基準が追加日ではなく確認日で、見出しと中身が合わないため置かない
+        html = (ROOT / 'rekishi.html').read_text(encoding='utf-8')
+        self.assertNotIn('最近追加した項目', html)
+        self.assertNotIn('renderRecent', html)
+
     def test_rekishi_lists_are_flat_rows_not_cards(self) -> None:
         # 年表・人物・地名・地域は、1件ずつ「枠＋左の青線＋背景＋角丸」で囲むと
         # 何百件も並んで重く、AIが作った画面に見える。上に細い罫線だけの行にそろえる。
         # 見た目の定義は4ページで重複させず、rekishi.css にだけ置く
-        pages = ['rekishi-nenpyo.html', 'rekishi-jinbutsu.html', 'rekishi-chimei.html', 'rekishi-chiiki.html']
+        pages = ['rekishi-nenpyo.html', 'rekishi-jinbutsu.html', 'rekishi-chimei.html', 'rekishi-chiiki.html',
+                 'rekishi-shutten.html']
         css = (ROOT / 'rekishi.css').read_text(encoding='utf-8')
         accent_bar = r'border-(left|top|inline-start|block-start):\s*[3-9]px'
         self.assertNotRegex(css, accent_bar)
@@ -235,7 +242,7 @@ class SharedPartsTests(unittest.TestCase):
             'shitsumon-sonogo.html': ['promise', 'method'],
             'kaigi.html': ['session-progress', 'meeting-head', 'block', 'timeline-item',
                            'card', 'questioner', 'qa'],
-            'rekishi.html': ['card', 'entry'],
+            'rekishi.html': ['card'],
             'gyosei.html': ['criterion'],
         }
         def check(text, cls, page):
