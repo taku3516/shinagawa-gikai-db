@@ -647,7 +647,8 @@ window.SHINAGAWA_DB.rekishiEvents = {
         ],
         "certainty": "fact",
         "relatedEvents": [
-          "ev-1702-gojunoto-fire"
+          "ev-1702-gojunoto-fire",
+          "ev-1634-myokokuji-garan-saiken"
         ],
         "relatedPlaces": [
           "pl-11e5d5f153"
@@ -704,7 +705,8 @@ window.SHINAGAWA_DB.rekishiEvents = {
         ],
         "certainty": "fact",
         "relatedEvents": [
-          "ev-1648-shinagawa-jinja-torii"
+          "ev-1648-shinagawa-jinja-torii",
+          "ev-1660-tokaiji-ezu"
         ],
         "relatedPeople": [
           "pe-takuan-soho"
@@ -741,7 +743,8 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "relatedEvents": [
           "ev-1695-ryoshimachi-kenchi",
           "ev-1722-osakana-resumed",
-          "ev-1884-ryoshimachi-fire"
+          "ev-1884-ryoshimachi-fire",
+          "ev-1948-edo-gyogyo-konpon-hi"
         ],
         "relatedPlaces": [
           "pl-6b12d55eea"
@@ -871,7 +874,8 @@ window.SHINAGAWA_DB.rekishiEvents = {
         ],
         "certainty": "fact",
         "relatedEvents": [
-          "ev-1614-gojunoto-fall"
+          "ev-1614-gojunoto-fall",
+          "ev-1634-myokokuji-garan-saiken"
         ],
         "relatedPlaces": [
           "pl-11e5d5f153"
@@ -3046,7 +3050,10 @@ window.SHINAGAWA_DB.rekishiEvents = {
           "road"
         ],
         "certainty": "estimate",
-        "relatedEvents": ["ev-kodai-ebara-gun"],
+        "relatedEvents": [
+          "ev-kodai-ebara-gun",
+          "ev-1983-oikashima-hakken"
+        ],
         "relatedPeople": [],
         "sources": [
           {
@@ -3255,7 +3262,12 @@ window.SHINAGAWA_DB.rekishiEvents = {
           "lost"
         ],
         "certainty": "fact",
-        "relatedEvents": ["ev-1702-gojunoto-fire"],
+        "relatedEvents": [
+          "ev-1702-gojunoto-fire",
+          "ev-1633-goten-umazoroe",
+          "ev-1685-goten-shuzen",
+          "ev-1845-goten-ato-meisaicho"
+        ],
         "relatedPeople": [],
         "relatedPlaces": ["pl-11e5d5f153"],
         "sources": [
@@ -3770,7 +3782,8 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "relatedEvents": [
           "ev-1635-honjin",
           "ev-1772-gyoninzaka-fire",
-          "ev-1722-kachishinshuku"
+          "ev-1722-kachishinshuku",
+          "ev-1843-shukueki-chosa"
         ],
         "relatedPeople": [],
         "sources": [
@@ -3846,7 +3859,10 @@ window.SHINAGAWA_DB.rekishiEvents = {
           "admin"
         ],
         "certainty": "fact",
-        "relatedEvents": ["ev-1722-kachishinshuku"],
+        "relatedEvents": [
+          "ev-1722-kachishinshuku",
+          "ev-1843-meshimori-hatago-92"
+        ],
         "relatedPeople": [],
         "sources": [
           {
@@ -5104,7 +5120,10 @@ window.SHINAGAWA_DB.rekishiEvents = {
           "admin"
         ],
         "certainty": "fact",
-        "relatedEvents": [],
+        "relatedEvents": [
+          "ev-1633-goten-umazoroe",
+          "ev-1636-kobori-enshu-kencha"
+        ],
         "relatedPeople": ["pe-takuan-soho"],
         "sources": [
           {
@@ -5889,7 +5908,9 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "relatedEvents": [
           "ev-1695-ishibashi",
           "ev-1658-shimo-hebikubo-kosuu",
-          "ev-1994-asahi-koen"
+          "ev-1994-asahi-koen",
+          "ev-1932-yosui-keitaku-hi",
+          "ev-2016-kodogoe-bashi-iten"
         ],
         "relatedPeople": [],
         "sources": [
@@ -6027,15 +6048,26 @@ window.SHINAGAWA_DB.rekishiEvents = {
           "life"
         ],
         "certainty": "fact",
+        "variants": [
+          {
+            "claim": "品川歴史館の解説シートは、大井御林浦ができた年を万治2年（1659）とする。同じ元治元年の書上を引きながら、この項目の区史は万治元年としている。",
+            "ref": "sgw-rekishikan-kaisetsu-17",
+            "locator": "2頁「大井御林浦」"
+          }
+        ],
         "relatedEvents": [],
         "relatedPeople": [],
         "sources": [
           {
             "ref": "sgw-kushi-tsushi-jo",
             "locator": "四 近世編（五）産業「御林浦の成立」831〜833頁"
+          },
+          {
+            "ref": "sgw-rekishikan-kaisetsu-17",
+            "locator": "2頁「大井御林浦」"
           }
         ],
-        "verifiedAt": "2026-11-23"
+        "verifiedAt": "2026-12-17"
       },
       {
         "id": "ev-1378-shinagawa-minato-hobetsusen",
@@ -6052,7 +6084,9 @@ window.SHINAGAWA_DB.rekishiEvents = {
           "transport"
         ],
         "certainty": "fact",
-        "relatedEvents": [],
+        "relatedEvents": [
+          "ev-1392-minatobune-cho"
+        ],
         "relatedPeople": [],
         "sources": [
           {
@@ -10922,6 +10956,9 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "areas": ["oi"],
         "categories": ["site"],
         "certainty": "fact",
+        "relatedEvents": [
+          "ev-1983-oikashima-hakken"
+        ],
         "relatedPeople": [],
         "relatedPlaces": ["pl-9faa86944e"],
         "sources": [
@@ -11184,15 +11221,26 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "areas": ["shinagawa"],
         "categories": ["lost"],
         "certainty": "tradition",
+        "variants": [
+          {
+            "claim": "品川歴史館の解説シートは、のちに北品川宿の名主を世襲した宇田川家が、長禄元年（1457）に、太田道灌の江戸城築城に伴って日比谷から品川に移り、館を構えたとする。この項目の人物略伝は、品川郷に移されて三木村に城を築いたと伝える。",
+            "ref": "sgw-rekishikan-kaisetsu-13",
+            "locator": "2頁「品川宿の名主」"
+          }
+        ],
         "relatedEvents": ["ev-1457-ota-dokan-shinagawaji"],
         "relatedPeople": ["pe-udagawa-nagakiyo"],
         "sources": [
           {
             "ref": "sgw-kushi-shiryo",
             "locator": "人物略伝「宇田川長清」6頁"
+          },
+          {
+            "ref": "sgw-rekishikan-kaisetsu-13",
+            "locator": "2頁「品川宿の名主」"
           }
         ],
-        "verifiedAt": "2026-11-24"
+        "verifiedAt": "2026-12-17"
       },
       {
         "id": "ev-1829-osakien-no-ki",
@@ -19436,7 +19484,10 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "areas": ["ebara"],
         "categories": ["site"],
         "certainty": "fact",
-        "relatedEvents": ["ev-1758-togoshi-shimoyashiki-henjo"],
+        "relatedEvents": [
+          "ev-1758-togoshi-shimoyashiki-henjo",
+          "ev-1671-togoshi-ezu"
+        ],
         "relatedPeople": [],
         "sources": [
           {
@@ -19450,7 +19501,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "id": "ev-1758-togoshi-shimoyashiki-henjo",
         "name": "戸越下屋敷の南側3729.5坪が幕府に返上される",
         "summary": "宝暦8年、戸越下屋敷は南側の3729.5坪（約1万2307平方メートル）を幕府に返上した。",
-        "description": "それでも残った2万9579.5坪（約9万7613平方メートル）の屋敷は、北は現在の「文庫の森」から南は旧荏原第四中学校までが入る広さがあった。",
+        "description": "それでも残った2万9579.5坪（約9万7613平方メートル）の屋敷は、北は現在の「文庫の森」から南は旧荏原第四中学校までが入る広さがあった。　品川歴史館の解説シートは、このとき預り地が返されたのに伴い、屋敷の西南の一部が、奥高家の畠山国祐の下屋敷と預り地になったとする。のちにその土地は、姫路藩主の酒井忠以、大番頭の岡部長貴の手に渡った。",
         "year": 1758,
         "yearEnd": null,
         "yearText": "宝暦8年（1758年）",
@@ -19460,22 +19511,27 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "certainty": "fact",
         "relatedEvents": [
           "ev-1662-togoshi-shimoyashiki-hairyo",
-          "ev-1806-togoshi-kumamoto-han-tebanasu"
+          "ev-1806-togoshi-kumamoto-han-tebanasu",
+          "ev-1700-togoshi-aitaigae"
         ],
         "relatedPeople": [],
         "sources": [
           {
             "ref": "sgw-koho-20140801",
             "locator": "広報しながわ2014年8月1日号（品川区史特集号）2頁（『品川区史 2014』350〜351頁の掲載見本）"
+          },
+          {
+            "ref": "sgw-rekishikan-kaisetsu-18",
+            "locator": "2頁「熊本藩戸越屋敷図」"
           }
         ],
-        "verifiedAt": "2026-12-15"
+        "verifiedAt": "2026-12-17"
       },
       {
         "id": "ev-1806-togoshi-kumamoto-han-tebanasu",
         "name": "熊本藩が戸越の下屋敷を手放す",
         "summary": "文化3年、熊本藩が戸越の下屋敷を手放した。",
-        "description": "広報が載せる『品川区史 2014』の一節によれば、この屋敷は幕末には伊予国松山藩の下屋敷になっていた。",
+        "description": "広報が載せる『品川区史 2014』の一節によれば、この屋敷は幕末には伊予国松山藩の下屋敷になっていた。　品川歴史館の解説シートは、同じ年に、残る下屋敷が相対替で石見国浜田藩主の松平康定のものになり、細川家の手を離れたとし、西南の一部は旗本の西郷斎宮の屋敷になったとする。",
         "year": 1806,
         "yearEnd": null,
         "yearText": "文化3年（1806年）",
@@ -19489,9 +19545,13 @@ window.SHINAGAWA_DB.rekishiEvents = {
           {
             "ref": "sgw-koho-20140801",
             "locator": "広報しながわ2014年8月1日号（品川区史特集号）2頁（『品川区史 2014』350〜351頁の掲載見本）"
+          },
+          {
+            "ref": "sgw-rekishikan-kaisetsu-18",
+            "locator": "2頁「熊本藩戸越屋敷図」"
           }
         ],
-        "verifiedAt": "2026-12-15"
+        "verifiedAt": "2026-12-17"
       },
       {
         "id": "ev-1893-mitsui-togoshi-noen",
@@ -19508,18 +19568,30 @@ window.SHINAGAWA_DB.rekishiEvents = {
           "industry"
         ],
         "certainty": "fact",
+        "variants": [
+          {
+            "claim": "品川歴史館の解説シートは、戸越屋敷の跡が、明治23年（1890）に三井家の所有になったとする。この項目は、農園が設けられた明治26年ごろとしている。",
+            "ref": "sgw-rekishikan-kaisetsu-18",
+            "locator": "2頁「熊本藩戸越屋敷図」"
+          }
+        ],
         "relatedEvents": [
           "ev-1918-mitsui-bunko-kaisetsu",
-          "ev-1914-mitsui-engei-shikenjo"
+          "ev-1914-mitsui-engei-shikenjo",
+          "ev-1806-togoshi-kumamoto-han-tebanasu"
         ],
         "relatedPeople": [],
         "sources": [
           {
             "ref": "sgw-koho-20140801",
             "locator": "広報しながわ2014年8月1日号（品川区史特集号）2頁（『品川区史 2014』350〜351頁の掲載見本）"
+          },
+          {
+            "ref": "sgw-rekishikan-kaisetsu-18",
+            "locator": "2頁「熊本藩戸越屋敷図」（明治23年に三井家の所有）"
           }
         ],
-        "verifiedAt": "2026-12-15"
+        "verifiedAt": "2026-12-17"
       },
       {
         "id": "ev-1918-mitsui-bunko-kaisetsu",
@@ -27560,6 +27632,485 @@ window.SHINAGAWA_DB.rekishiEvents = {
           }
         ],
         "verifiedAt": "2026-12-16"
+      },
+      {
+        "id": "ev-1392-minatobune-cho",
+        "name": "「湊船帳」に、品川に着いた船の名と船主・問が書き上げられる",
+        "summary": "明徳3年（1392年）の「湊船帳」に、品川に着いた船の船名・船主・問（廻船業者）が書き上げられた。",
+        "description": "称名寺に伝わり、神奈川県立金沢文庫が保管する帳面で、正月から8月までの分が残る。解説シートは、南北朝時代の品川湊のにぎわいを伝える史料の一つとして載せる。",
+        "year": 1392,
+        "yearEnd": null,
+        "yearText": "明徳3年（1392年）",
+        "era": "chusei",
+        "areas": ["shinagawa"],
+        "categories": [
+          "transport",
+          "industry"
+        ],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1378-shinagawa-minato-hobetsusen"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-rekishikan-kaisetsu-28",
+            "locator": "1頁「太平洋海運と品川」、湊船帳の図版と図注"
+          }
+        ],
+        "verifiedAt": "2026-12-17"
+      },
+      {
+        "id": "ev-1633-goten-umazoroe",
+        "name": "品川御殿で、将軍家光の馬揃えが行われる",
+        "summary": "寛永10年（1633年）8月、品川御殿で馬揃え（閲兵式）が行われた。このときの御殿は、仮のものだった。",
+        "description": "解説シートは、歴代の将軍のなかで最も品川を訪れたのは三代家光で、品川への御成は18年間で200回近くになるとする。茶会や鷹狩のほか、馬揃えのような幕府の重要な行事にも、品川御殿が使われた。",
+        "year": 1633,
+        "yearEnd": null,
+        "yearText": "寛永10年（1633年）8月",
+        "era": "kinsei",
+        "areas": ["shinagawa"],
+        "categories": [
+          "culture",
+          "admin"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1640-gotenyama-chakai",
+          "ev-1702-goten-fire"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-rekishikan-kaisetsu-29",
+            "locator": "1頁「徳川家光の品川御成」、2頁「御殿山の大茶会」"
+          }
+        ],
+        "verifiedAt": "2026-12-17"
+      },
+      {
+        "id": "ev-1634-myokokuji-garan-saiken",
+        "name": "家光が、妙国寺の五重塔を含む伽藍を再建する",
+        "summary": "寛永11年（1634年）、徳川家光が南品川の妙国寺（現・天妙国寺）で、五重塔を含む伽藍を再建した。",
+        "description": "解説シートによれば、家光は東海寺を建てる前には、妙国寺へ多くの寄進をしていた。この五重塔は、元禄15年に焼けた。",
+        "year": 1634,
+        "yearEnd": null,
+        "yearText": "寛永11年（1634年）",
+        "era": "kinsei",
+        "areas": ["shinagawa"],
+        "categories": [
+          "temple",
+          "building"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1614-gojunoto-fall",
+          "ev-1702-gojunoto-fire"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-rekishikan-kaisetsu-29",
+            "locator": "2頁「御殿山の大茶会」（家光の足跡）"
+          }
+        ],
+        "verifiedAt": "2026-12-17"
+      },
+      {
+        "id": "ev-1636-kobori-enshu-kencha",
+        "name": "品川御殿で、小堀遠州による献茶が行われる",
+        "summary": "寛永13年（1636年）5月21日、小堀遠州による献茶が、品川御殿で行われた。このときまでに、林に囲まれた御殿が整えられていた。",
+        "description": "解説シートは、家光の在世中に品川で開かれた茶会を、自ら亭主になったものを含めて22回と数える。寛永17年9月の毛利秀元の茶会は、そのなかで最大の規模だった。",
+        "year": 1636,
+        "yearEnd": null,
+        "yearText": "寛永13年（1636年）5月21日",
+        "era": "kinsei",
+        "areas": ["shinagawa"],
+        "categories": ["culture"],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1640-gotenyama-chakai"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-rekishikan-kaisetsu-29",
+            "locator": "2頁「御殿山の大茶会」"
+          }
+        ],
+        "verifiedAt": "2026-12-17"
+      },
+      {
+        "id": "ev-1638-irukibashi-nanka",
+        "name": "居木橋南瓜の栽培が始まったと伝わる",
+        "summary": "寛永15年（1638年）、上方から取り寄せた種を、居木橋村の名主に栽培させたのが、居木橋南瓜の始まりと伝わる。",
+        "description": "解説シートによれば、禅僧の沢庵が、家光に東海寺の開山を命じられた年の話という。皮が多くの突起でおおわれた縮緬南瓜で、荏原郡と近くの村々に広まり、昭和の初めまで関東地方で広く栽培された。",
+        "year": 1638,
+        "yearEnd": null,
+        "yearText": "寛永15年（1638年）",
+        "era": "kinsei",
+        "areas": ["osaki"],
+        "categories": [
+          "life",
+          "industry"
+        ],
+        "certainty": "tradition",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-rekishikan-kaisetsu-14",
+            "locator": "1頁「品川産の江戸野菜」"
+          }
+        ],
+        "verifiedAt": "2026-12-17"
+      },
+      {
+        "id": "ev-1660-tokaiji-ezu",
+        "name": "東海寺の想絵図が描かれる",
+        "summary": "万治3年（1660年）に描かれた東海寺の想絵図は、東海寺に残る最も古い境内絵図とされる。",
+        "description": "絵図には、本坊・開山塔と、長松院・妙解院・臨川院・雲了院・春雨庵などの塔頭が描かれる。解説シートは、東海寺を、朱印領500石、47,666坪の広大な寺域で、最盛期に17の塔頭があった大寺とする。東海寺の所蔵で、品川歴史館に寄託されている。",
+        "year": 1660,
+        "yearEnd": null,
+        "yearText": "万治3年（1660年）",
+        "era": "kinsei",
+        "areas": ["shinagawa"],
+        "categories": ["temple"],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1638-tokaiji"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-rekishikan-kaisetsu-27",
+            "locator": "2頁「東海寺の境内」、図注「東海寺想絵図」"
+          }
+        ],
+        "verifiedAt": "2026-12-17"
+      },
+      {
+        "id": "ev-1671-togoshi-ezu",
+        "name": "熊本藩戸越屋敷の全体を描いた「戸越御屋敷惣御絵図」ができる",
+        "summary": "寛文11年（1671年）、熊本藩戸越屋敷の全体を描いた「戸越御屋敷惣御絵図」ができた。",
+        "description": "屋敷は、中央を南北に走る馬場で東西に分かれ、東側の庭園には御殿の群れと築山・園池があった。西側の庭園は東の2倍以上の広さで、琵琶湖に見立てた大きな泉水があった。東側は、いまの戸越公園の敷地とほぼ重なる。絵図は永青文庫が所蔵する。",
+        "year": 1671,
+        "yearEnd": null,
+        "yearText": "寛文11年（1671年）",
+        "era": "kinsei",
+        "areas": [
+          "ebara"
+        ],
+        "categories": [
+          "site"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1662-togoshi-shimoyashiki-hairyo",
+          "ev-1678-togoshi-yashiki-shoshitsu"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-rekishikan-kaisetsu-18",
+            "locator": "1頁図版、2頁「熊本藩戸越屋敷図」"
+          }
+        ],
+        "verifiedAt": "2026-12-17"
+      },
+      {
+        "id": "ev-1678-togoshi-yashiki-shoshitsu",
+        "name": "熊本藩の戸越屋敷が、御茶屋からの出火で焼ける",
+        "summary": "延宝6年（1678年）、熊本藩の戸越屋敷が、御茶屋からの出火で焼けた。",
+        "description": "解説シートが、戸越屋敷のその後の歩みの一つとして書く。出火の原因や焼けた範囲は、書かれていない。",
+        "year": 1678,
+        "yearEnd": null,
+        "yearText": "延宝6年（1678年）",
+        "era": "kinsei",
+        "areas": [
+          "ebara"
+        ],
+        "categories": [
+          "war",
+          "lost"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1671-togoshi-ezu",
+          "ev-1700-togoshi-aitaigae"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-rekishikan-kaisetsu-18",
+            "locator": "2頁「熊本藩戸越屋敷図」"
+          }
+        ],
+        "verifiedAt": "2026-12-17"
+      },
+      {
+        "id": "ev-1685-goten-shuzen",
+        "name": "品川御殿が、角田川御殿とともに修繕される",
+        "summary": "貞享2年（1685年）8月、品川御殿が角田川御殿とともに修繕された。",
+        "description": "17年後の元禄15年2月、品川御殿は麻布御殿とともに焼け、再建されなかった。",
+        "year": 1685,
+        "yearEnd": null,
+        "yearText": "貞享2年（1685年）8月",
+        "era": "kinsei",
+        "areas": ["shinagawa"],
+        "categories": ["building"],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1702-goten-fire"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-rekishikan-kaisetsu-29",
+            "locator": "2頁「元禄15年の焼失とその後」"
+          }
+        ],
+        "verifiedAt": "2026-12-17"
+      },
+      {
+        "id": "ev-1700-togoshi-aitaigae",
+        "name": "戸越屋敷の拝領地の一部が、相対替で幕府の預り地になる",
+        "summary": "元禄13年（1700年）、戸越屋敷の拝領地の一部が、他家と屋敷を取り替える相対替のため、幕府の預り地になった。",
+        "description": "預り地になった部分も、宝暦8年（1758）までは、細川家が管理していた。",
+        "year": 1700,
+        "yearEnd": null,
+        "yearText": "元禄13年（1700年）",
+        "era": "kinsei",
+        "areas": [
+          "ebara"
+        ],
+        "categories": [
+          "site"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1678-togoshi-yashiki-shoshitsu",
+          "ev-1758-togoshi-shimoyashiki-henjo"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-rekishikan-kaisetsu-18",
+            "locator": "2頁「熊本藩戸越屋敷図」"
+          }
+        ],
+        "verifiedAt": "2026-12-17"
+      },
+      {
+        "id": "ev-1804-seikei-zusetsu-shinagawa-kabu",
+        "name": "『成形図説』に、品川蕪が載る",
+        "summary": "文化元年（1804年）に、薩摩藩が編んだ『成形図説』の菜蔬部に、品川蕪が紹介された。",
+        "description": "薩摩藩主の島津重豪が進めた編纂で、品川の蕪は幕府に納められたと書かれる。根がやや長い長蕪で、漬け物の材料として重んじられた。解説シートは、京浜急行の駅名に残る青物横丁を、品川宿に接した青物市場があった場所とする。",
+        "year": 1804,
+        "yearEnd": null,
+        "yearText": "文化元年（1804年）",
+        "era": "kinsei",
+        "areas": ["shinagawa"],
+        "categories": ["industry"],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-rekishikan-kaisetsu-14",
+            "locator": "2頁「品川産の江戸野菜」"
+          }
+        ],
+        "verifiedAt": "2026-12-17"
+      },
+      {
+        "id": "ev-1843-shukueki-chosa",
+        "name": "幕府の宿駅調査で、品川宿の本陣と脇本陣の数が記録される",
+        "summary": "天保14年（1843年）、幕府の道中奉行が五街道の宿駅を調べ、品川宿には、北品川宿に本陣1軒、南品川宿と歩行新宿に脇本陣1軒ずつがあると記録された。",
+        "description": "解説シートは、本陣を勅使・公家・大名・幕府の役人などが泊まる宿、脇本陣を本陣が満室のときに使う宿とし、庶民は本陣を使えなかったとする。",
+        "year": 1843,
+        "yearEnd": null,
+        "yearText": "天保14年（1843年）",
+        "era": "kinsei",
+        "areas": ["shinagawa"],
+        "categories": [
+          "admin",
+          "road"
+        ],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1771-honjin-fire"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-rekishikan-kaisetsu-13",
+            "locator": "2頁「宿泊施設」"
+          }
+        ],
+        "verifiedAt": "2026-12-17"
+      },
+      {
+        "id": "ev-1843-meshimori-hatago-92",
+        "name": "品川宿に、食売旅籠屋が92軒あると記録される",
+        "summary": "天保14年（1843年）3月の品川宿の記録に、食売女を置いた旅籠屋（食売旅籠屋）が92軒あると書かれた。",
+        "description": "『宿方明細書上帳』という、品川宿の公式の記録による。解説シートは、品川宿を、昼夜を問わずにぎわった宿場とする。",
+        "year": 1843,
+        "yearEnd": null,
+        "yearText": "天保14年（1843年）3月",
+        "era": "kinsei",
+        "areas": ["shinagawa"],
+        "categories": [
+          "life",
+          "industry"
+        ],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1764-meshimori-500"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-rekishikan-kaisetsu-13",
+            "locator": "1頁「東海道の首駅」"
+          }
+        ],
+        "verifiedAt": "2026-12-17"
+      },
+      {
+        "id": "ev-1845-goten-ato-meisaicho",
+        "name": "品川宿の明細帳に、御殿の跡地の礎石が残ると記される",
+        "summary": "弘化2年（1845年）9月の品川宿の明細帳に、御殿山の北に、御殿の跡地として礎石が残っていると記された。",
+        "description": "跡地は、8間に6間（約14.4メートル×10.8メートル）の規模だった。起立の年は分からないが、焼けてから約150年たっても、品川御殿の存在が確かめられたと、解説シートはいう。所在地は、いまの北品川4丁目の東京マリオットホテルの付近と推定されている。",
+        "year": 1845,
+        "yearEnd": null,
+        "yearText": "弘化2年（1845年）9月",
+        "era": "kinsei",
+        "areas": ["shinagawa"],
+        "categories": [
+          "site",
+          "lost"
+        ],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1702-goten-fire"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-rekishikan-kaisetsu-29",
+            "locator": "2頁「品川御殿の跡地」"
+          }
+        ],
+        "verifiedAt": "2026-12-17"
+      },
+      {
+        "id": "ev-1932-yosui-keitaku-hi",
+        "name": "品川用水の歴史を刻んだ「惠澤潤洽」の碑が建てられる",
+        "summary": "昭和7年（1932年）、大井の鹿嶋神社の境内に、品川用水の歴史を刻んだ「惠澤潤洽」の石碑が建てられた。",
+        "description": "品川用水は、寛文9年（1669）に開通した用水で、碑は、その歴史を刻む。",
+        "year": 1932,
+        "yearEnd": null,
+        "yearText": "昭和7年（1932年）",
+        "era": "showa-pre",
+        "areas": ["oi"],
+        "categories": [
+          "water",
+          "culture"
+        ],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1667-shinagawa-yosui-kaisetsu"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-rekishikan-kaisetsu-15",
+            "locator": "1頁図版「品川用水「惠澤潤洽」の碑」"
+          }
+        ],
+        "verifiedAt": "2026-12-17"
+      },
+      {
+        "id": "ev-1948-edo-gyogyo-konpon-hi",
+        "name": "寄木神社に「江戸漁業根元之碑」が建てられる",
+        "summary": "昭和23年（1948年）、寄木神社の境内に、「江戸漁業根元之碑」が建てられた。",
+        "description": "撰文は本山荻舟。神社の創建の由来と、御菜肴八ヶ浦の歴史、海苔養殖の本場として栄えた品川浦の歴史が刻まれている。",
+        "year": 1948,
+        "yearEnd": null,
+        "yearText": "昭和23年（1948年）",
+        "era": "showa-post",
+        "areas": ["shinagawa"],
+        "categories": ["culture"],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1655-ryoshimachi"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-rekishikan-kaisetsu-17",
+            "locator": "1頁「品川浦」"
+          }
+        ],
+        "verifiedAt": "2026-12-17"
+      },
+      {
+        "id": "ev-1954-yosui-ankyo",
+        "name": "品川用水の暗渠化工事が行われる",
+        "summary": "昭和29年（1954年）、品川用水の暗渠化工事が行われた。",
+        "description": "解説シートは、品川用水が近代以降の市街地化に伴って排水路になり、暗渠にされたとし、昭和29年の工事の前後の写真を載せる。写真の場所は、書かれていない。",
+        "year": 1954,
+        "yearEnd": null,
+        "yearText": "昭和29年（1954年）",
+        "era": "showa-post",
+        "areas": ["ward"],
+        "categories": [
+          "water",
+          "road"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-rekishikan-kaisetsu-15",
+            "locator": "2頁「品川用水の影響」、図版の図注"
+          }
+        ],
+        "verifiedAt": "2026-12-17"
+      },
+      {
+        "id": "ev-1983-oikashima-hakken",
+        "name": "品川歴史館の建設工事中に、大井鹿島遺跡が見つかる",
+        "summary": "昭和58年（1983年）、品川歴史館（大井6丁目）の建設工事中に、大井鹿島遺跡が見つかった。",
+        "description": "約1,500平方メートルから、26軒の竪穴式住居跡と、土器・紡錘車・砥石が出た。区内で古代の遺跡が調べられたのは、これが初めてだった。平成21年（2009）までに9次の調査があり、住居跡は合計45軒になった。解説シートは、古代東海道の「大井駅」の推定地の一つに挙げる。",
+        "year": 1983,
+        "yearEnd": null,
+        "yearText": "昭和58年（1983年）",
+        "era": "showa-post",
+        "areas": ["oi"],
+        "categories": ["site"],
+        "certainty": "fact",
+        "relatedEvents": [
+          "ev-1992-oikashima-chosa",
+          "ev-kodai-oi-umaya"
+        ],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-rekishikan-kaisetsu-21",
+            "locator": "1頁「大井鹿島遺跡の概要」"
+          }
+        ],
+        "verifiedAt": "2026-12-17"
+      },
+      {
+        "id": "ev-2016-kodogoe-bashi-iten",
+        "name": "品川用水の古戸越橋が、しながわ中央公園に移される",
+        "summary": "平成28年（2016年）、品川用水の古戸越橋が、旧所在地の西品川1丁目28番から、しながわ中央公園の中に移された。",
+        "description": "解説シートが、品川用水に関連する場所の一つとして、古戸越橋の写真を載せる。",
+        "year": 2016,
+        "yearEnd": null,
+        "yearText": "平成28年（2016年）",
+        "era": "heisei-reiwa",
+        "areas": ["osaki"],
+        "categories": [
+          "water",
+          "lost"
+        ],
+        "certainty": "fact",
+        "relatedEvents": ["ev-1667-shinagawa-yosui-kaisetsu"],
+        "relatedPeople": [],
+        "sources": [
+          {
+            "ref": "sgw-rekishikan-kaisetsu-15",
+            "locator": "2頁、図版「古戸越橋」の図注"
+          }
+        ],
+        "verifiedAt": "2026-12-17"
       }
   ]
 };
