@@ -1440,7 +1440,7 @@ window.SHINAGAWA_DB.rekishi = {
       "label": "しながわ観光協会「清光院・奥平家墓域」",
       "publisher": "しながわ観光協会",
       "url": "https://shinagawa-kanko.or.jp/spot/seikouin/",
-      "note": "墓地内の塔の由来を使う。"
+      "note": "庭園の塔の由来を使う。"
     },
     {
       "id": "sgw-kanko-kume-museum",

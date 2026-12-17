@@ -4101,7 +4101,7 @@ window.SHINAGAWA_DB.rekishiPeople = {
       "name": "川上不白",
       "kana": "かわかみふはく",
       "summary": "南品川の清光院に千利休の供養の塔を建てた、茶道の江戸千家の祖。",
-      "description": "江戸千家を開いた茶人で、南品川の清光院の墓地に、千利休をしのぶ塔「利休居士石浮図」を建てた。",
+      "description": "江戸千家を開いた茶人。南品川の清光院の庭園には、不白が建てた千利休をしのぶ塔「利休居士石浮図」がある。",
       "birthYear": 1719,
       "deathYear": 1807,
       "yearText": "享保4年（1719年）〜文化4年（1807年）",
@@ -4109,7 +4109,7 @@ window.SHINAGAWA_DB.rekishiPeople = {
       "areas": [
         "shinagawa"
       ],
-      "shinagawaRelation": "清光院の墓地に、建てた塔が残る。",
+      "shinagawaRelation": "清光院の庭園に、建てた塔がある。",
       "certainty": "fact",
       "sources": [
         {

@@ -49,6 +49,14 @@ class PeoplePlacesTest(unittest.TestCase):
         ryoma = next(p for p in items if p["id"] == "pe-sakamoto-ryoma")
         self.assertEqual(ryoma["certainty"], "tradition")
 
+    def test_fuhaku_tower_is_in_the_garden(self) -> None:
+        """不白の塔は、出典では墓地ではなく庭園にある。"""
+        items = load("rekishi-people.js", "rekishiPeople")["items"]
+        fuhaku = next(p for p in items if p["id"] == "pe-kawakami-fuhaku")
+        for field in ("description", "shinagawaRelation"):
+            self.assertIn("庭園", fuhaku[field])
+            self.assertNotIn("墓地", fuhaku[field])
+
 
 if __name__ == "__main__":
     unittest.main()
