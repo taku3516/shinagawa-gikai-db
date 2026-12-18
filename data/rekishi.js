@@ -198,7 +198,7 @@ window.SHINAGAWA_DB.rekishi = {
       "id": "sgw-hikari-mizube",
       "label": "品川区「ヒカリの水辺プロジェクト」",
       "publisher": "品川区",
-      "url": "https://www.city.shinagawa.tokyo.jp/PC/kankyo/kankyo-mizube/hpg000024873.html",
+      "url": "https://www.city.shinagawa.tokyo.jp/kankyo/mizubegesuido/1009592/1004075.html",
       "note": "目黒川・京浜運河・天王洲南運河のライトアップ橋13橋について、橋の名・河川・住所を使う。"
     },
     {
