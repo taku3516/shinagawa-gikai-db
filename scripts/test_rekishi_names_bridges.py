@@ -46,12 +46,15 @@ NEW: dict[str, tuple[str, list[str], int]] = {
 }
 
 # 名の付け方が資料に書かれていない橋
-UNKNOWN_ORIGIN = {"nm-yojin-bashi", "nm-osaki-bashi"}
+UNKNOWN_ORIGIN = {
+    "nm-yojin-bashi", "nm-osaki-bashi", "nm-fureai-k-bashi", "nm-gotanda-ohashi",
+}
 
 # 説や別称を variants に並べた数
 VARIANTS = {
     "nm-yayama-bashi": 1,
     "nm-onari-bashi": 1,
+    "nm-ichiba-bashi": 1,
     "nm-shinagawa-bashi": 3,
 }
 
@@ -122,6 +125,23 @@ class BridgeNamesTest(unittest.TestCase):
         self.assertIn("交通待機所", item["description"])
         refs = {s["ref"] for s in item["sources"]}
         self.assertTrue({"sgw-kushi-tsushi-ge", "bunka-online", REF} <= refs)
+
+    def test_ichiba_bashi_uses_primary_sources_for_the_move(self) -> None:
+        # 荏原市場の大田市場への移転は平成元年。しながわ百科の平成16年は食い違いとして残す
+        item = self.names["nm-ichiba-bashi"]
+        self.assertIn("平成元年", item["description"])
+        self.assertNotIn("平成16年に大田市場", item["description"])
+        self.assertIn("平成16年", item["variants"][0]["claim"])
+        refs = {s["ref"] for s in item["sources"]}
+        self.assertTrue({"tokyo-shijo-rekishi", "tokyo-ebara-seika-enkaku"} <= refs)
+        for ref in ("tokyo-shijo-rekishi", "tokyo-ebara-seika-enkaku"):
+            self.assertIn(ref, self.ledger)
+
+    def test_unconfirmed_names_are_not_asserted(self) -> None:
+        # 出典が命名理由を述べていない橋は、概要でも理由を断定しない
+        for name_id in ("nm-fureai-k-bashi", "nm-gotanda-ohashi"):
+            self.assertIsNone(self.names[name_id]["origin"])
+            self.assertIn("由来", self.names[name_id]["summary"])
 
     def test_hearsay_is_tradition(self) -> None:
         # 「と言われる」と伝わる由来は確認済みにしない

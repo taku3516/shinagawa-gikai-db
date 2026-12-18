@@ -153,6 +153,20 @@ window.SHINAGAWA_DB.rekishi = {
       "note": "品川区教育委員会『品川区の橋と坂』などを引いて、橋ごとに場所と名称の由来を載せる。目黒川の橋の由来を、資源番号ごとの項目で確かめるのに使った。"
     },
     {
+      "id": "tokyo-shijo-rekishi",
+      "label": "東京都中央卸売市場「市場の歴史」",
+      "publisher": "東京都中央卸売市場",
+      "url": "https://www.shijou.metro.tokyo.lg.jp/about/history",
+      "note": "東京の中央卸売市場の年表。荏原分場の開業（昭和11年）と、大田市場の開場に伴う荏原市場の廃止（平成元年）の年を確かめるのに使った。"
+    },
+    {
+      "id": "tokyo-ebara-seika-enkaku",
+      "label": "東京荏原青果株式会社「沿革」",
+      "publisher": "東京荏原青果株式会社",
+      "url": "https://www.ebara-seika.co.jp/company/history",
+      "note": "荏原市場の青果卸売会社の沿革。昭和10年の荏原分場の開始と、平成元年（1989年）の大田市場への入場を確かめるのに使った。"
+    },
+    {
       "id": "sgw-saka",
       "label": "品川区「品川の坂」（平成31年2月28日更新、保存版）",
       "publisher": "品川区",
