@@ -4042,16 +4042,16 @@ window.SHINAGAWA_DB.rekishiNames = {
       "name": "月見橋",
       "kana": "つきみばし",
       "nameKind": "water",
-      "summary": "立会川に架かる橋の名です。名の由来は資料に書かれていません。",
-      "origin": null,
-      "description": "昭和44年から昭和47年にかけて、立会川は月見橋より上流が暗渠になり、下水道の幹線（立会川幹線）として整備されました。",
+      "summary": "立会川の橋で、もとは下立会橋と呼ばれたと考えられます。月見の名は一帯の呼び名だった月見台にちなむようです。",
+      "origin": "もとは下立会橋と呼ばれた橋で、改名のとき、一帯の呼び名だったらしい「月見台」の名を使ったものと考えられる。",
+      "description": "江戸時代の古地図には、大井町駅の付近から河口にかけて、上立会橋・中立会橋・下立会橋・浜川橋の4橋が描かれています。中世からの街道に架かっていた下立会橋が、いまの月見橋にあたるといいます。昭和9年の品川区の交通機関一覧図には、乗合自動車の停留所に「月見台」の名があり、このあたりがそう呼ばれていたとみられます。昭和44年から昭和47年にかけて、立会川は月見橋より上流が暗渠になり、下水道の幹線（立会川幹線）として整備されました。いまは橋から上流が暗渠、下流が開渠で、総武線のトンネルの湧水を流す最後の地点にもなっています。",
       "areas": [
         "oi"
       ],
       "categories": [
         "placename"
       ],
-      "certainty": "fact",
+      "certainty": "estimate",
       "relatedNames": [
         "nm-tachiai-gawa"
       ],
@@ -4063,6 +4063,10 @@ window.SHINAGAWA_DB.rekishiNames = {
         {
           "ref": "tokyo-tachiaigawa-seibi-2015",
           "locator": "第1章「流域及び河川の概要」1頁"
+        },
+        {
+          "ref": "shinagawa-hanakaido",
+          "locator": "「27.立会川と立会川にかかる橋群」月見橋"
         }
       ],
       "verifiedAt": "2026-12-18"
@@ -4597,6 +4601,101 @@ window.SHINAGAWA_DB.rekishiNames = {
         {
           "ref": "shinagawa-hyakka",
           "locator": "「御成橋（おなりばし）」（資源No.914）"
+        }
+      ],
+      "verifiedAt": "2026-12-18"
+    },
+    {
+      "id": "nm-hamakawa-bashi",
+      "name": "浜川橋",
+      "kana": "はまかわばし",
+      "nameKind": "water",
+      "summary": "立会川の一番下流に架かる橋で、河口付近の浜川という呼び名にちなみます。通称は涙橋です。",
+      "origin": "立会川の河口付近を、海の浜辺に注ぐ川として「浜川」と呼んだことによる。橋の名もこの呼び名から付いた。",
+      "description": "旧東海道が、鈴ヶ森刑場へ向かう道との間で立会川を渡る橋で、川に架かる橋のなかでは最も下流にあります。最初に架けられたのは、徳川家康が江戸に入った後の1600年ごろといわれ、いまのコンクリート橋は昭和9年12月の築造です。村松友視の小説『泪橋』の舞台になり、昭和58年（1983年）に映画化されました。平成19年3月末には、かつて橋にあった街灯が復元されています。",
+      "areas": [
+        "oi"
+      ],
+      "categories": [
+        "placename"
+      ],
+      "certainty": "fact",
+      "relatedNames": [
+        "nm-hamakawa-cho",
+        "nm-tachiai-gawa",
+        "nm-tsukimi-bashi"
+      ],
+      "variants": [
+        {
+          "claim": "通称の「涙橋」（泪橋とも書く）には、鈴ヶ森刑場へ送られる罪人を見送った親族が、この橋の上で最後の別れを涙で交わしたことによる、という言い伝えがある。",
+          "ref": "shinagawa-hyakka",
+          "locator": "「涙橋（浜川橋）」（資源No.816）"
+        }
+      ],
+      "sources": [
+        {
+          "ref": "sgw-kushi-zokushiryo-1",
+          "locator": "大井地区の地名「浜川町」79〜80頁"
+        },
+        {
+          "ref": "shinagawa-hanakaido",
+          "locator": "「27.立会川と立会川にかかる橋群」浜川橋（泪橋）"
+        },
+        {
+          "ref": "shinagawa-hyakka",
+          "locator": "「涙橋（浜川橋）」（資源No.816）"
+        }
+      ],
+      "verifiedAt": "2026-12-18"
+    },
+    {
+      "id": "nm-benten-bashi",
+      "name": "弁天橋",
+      "kana": "べんてんばし",
+      "nameKind": "water",
+      "summary": "旧天祖神社の池の丘にあった弁財天にちなむ、と思われる橋の名です。",
+      "origin": "旧天祖神社には小さな池があり、その丘に弁財天を祀る厳島社があった。旧諏訪神社と旧天祖神社の裏手を行き来する橋だったので、この名で呼ばれたものと思われる。",
+      "description": "立会川に架かり、東大井の2丁目と1丁目の間にあたる橋です。いまの天祖諏訪神社は、立会川をはさんで北にあった諏訪神社と南にあった天祖神社を合祀して、昭和40年（1965年）に天祖神社の境内に建て直されました。",
+      "areas": [
+        "oi"
+      ],
+      "categories": [
+        "placename"
+      ],
+      "certainty": "estimate",
+      "relatedNames": [
+        "nm-tachiai-gawa"
+      ],
+      "sources": [
+        {
+          "ref": "shinagawa-hanakaido",
+          "locator": "「27.立会川と立会川にかかる橋群」弁天橋"
+        }
+      ],
+      "verifiedAt": "2026-12-18"
+    },
+    {
+      "id": "nm-sakura-bashi",
+      "name": "桜橋",
+      "kana": "さくらばし",
+      "nameKind": "water",
+      "summary": "桜新道にちなむと考えられる橋の名です。",
+      "origin": "大正期に、東大井側の見晴通りと南大井側の桜新道が整備されたとき架けられた橋で、桜新道にちなむ名と考えられる。",
+      "description": "立会川に架かり、東大井3丁目・6丁目と南大井4丁目・5丁目を結ぶ橋です。",
+      "areas": [
+        "oi"
+      ],
+      "categories": [
+        "placename"
+      ],
+      "certainty": "estimate",
+      "relatedNames": [
+        "nm-tachiai-gawa"
+      ],
+      "sources": [
+        {
+          "ref": "shinagawa-hanakaido",
+          "locator": "「27.立会川と立会川にかかる橋群」桜橋"
         }
       ],
       "verifiedAt": "2026-12-18"
