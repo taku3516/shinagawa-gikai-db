@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import "../kochizu-state.js";
 
-const { readView, shareUrl, historical, photos, terrains, clip, townStem, rangeLabel } = globalThis.KochizuState;
+const { readView, shareUrl, historical, photos, terrains, clip, townStem, rangeLabel, partsTag } = globalThis.KochizuState;
 test("共有リンクを別端末で開いても位置と比較条件を復元する", () => {
   const state = { lat:35.615, lng:139.74, zoom:16, era:"meiji", base:"std", mode:"split",
     opacity:45, split:35, area:"oi", places:true, terrain:"swale", admin:"kokudo-20230101", towns:true };
@@ -59,4 +59,9 @@ test("町丁名から丁目を除くと、地名の由来の現町名と同じ�
 test("期間の表示は、同じ日なら1日だけ、続くなら始まりと終わりを並べる", () => {
   assert.equal(rangeLabel("1950-10-01", "1950-10-01"), "1950年10月1日");
   assert.equal(rangeLabel("1932-12-31", "1942-12-31"), "1932年12月31日〜1942年12月31日");
+});
+test("選択肢の末尾の目印は、品川区だけなら無く、荏原区が付けば並べ、町村なら「旧町村」", () => {
+  assert.equal(partsTag(["品川区"]), "");
+  assert.equal(partsTag(["品川区", "荏原区"]), "（品川区・荏原区）");
+  assert.equal(partsTag(["品川町", "大井町", "大崎町", "平塚村"]), "（旧町村）");
 });
