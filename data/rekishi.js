@@ -195,6 +195,20 @@ window.SHINAGAWA_DB.rekishi = {
       "note": "古戸越川の流れと、古戸越橋の銘板（昭和8年2月成）・移設の事情を使う。古戸越川の流路の説明は、案内役の暗渠研究家の話として書かれている。"
     },
     {
+      "id": "sgw-hikari-mizube",
+      "label": "品川区「ヒカリの水辺プロジェクト」",
+      "publisher": "品川区",
+      "url": "https://www.city.shinagawa.tokyo.jp/PC/kankyo/kankyo-mizube/hpg000024873.html",
+      "note": "目黒川・京浜運河・天王洲南運河のライトアップ橋13橋について、橋の名・河川・住所を使う。"
+    },
+    {
+      "id": "sgw-kanko-lightup-bridges",
+      "label": "しながわ観光協会「しながわの水辺を彩るライトアップ」",
+      "publisher": "しながわ観光協会",
+      "url": "https://shinagawa-kanko.or.jp/featured/lightupbridges2021/",
+      "note": "ライトアップされている橋ごとの短い紹介。橋の位置と形、鈴懸歩道橋の名の付け方、森永橋が架けられた事情を使う。"
+    },
+    {
       "id": "sgw-saka",
       "label": "品川区「品川の坂」（平成31年2月28日更新、保存版）",
       "publisher": "品川区",

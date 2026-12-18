@@ -4329,7 +4329,7 @@ window.SHINAGAWA_DB.rekishiNames = {
       "nameKind": "water",
       "summary": "大正期に近くにあった森永製菓の工場にちなむ橋の名です。",
       "origin": "大正期に近くに森永製菓の工場があったことによる。名がいつ付いたかは分かっていない。",
-      "description": "大崎1丁目と北品川5丁目を結ぶ橋です。森永製菓の第二工場は大正時代に最盛期を迎え、のちに閉鎖して移りました。『品川区史』下巻に、この工場の様子が詳しく載っています。",
+      "description": "大崎1丁目と北品川5丁目を結ぶ橋です。大正時代に近くに森永製菓の工場が建てられたとき、従業員が通勤するために架けられました。工場が移った今も、名前だけが残っています。森永製菓の第二工場は大正時代に最盛期を迎え、のちに閉鎖して移りました。『品川区史』下巻に、この工場の様子が詳しく載っています。",
       "areas": [
         "shinagawa",
         "osaki"
@@ -4346,6 +4346,10 @@ window.SHINAGAWA_DB.rekishiNames = {
         {
           "ref": "shinagawa-hyakka",
           "locator": "「森永橋」（資源No.1018）"
+        },
+        {
+          "ref": "sgw-kanko-lightup-bridges",
+          "locator": "「森永橋」"
         }
       ],
       "verifiedAt": "2026-12-18"
@@ -4735,6 +4739,144 @@ window.SHINAGAWA_DB.rekishiNames = {
         {
           "ref": "shinagawa-hanakaido",
           "locator": "「27.立会川と立会川にかかる橋群」桜橋"
+        }
+      ],
+      "verifiedAt": "2026-12-18"
+    },
+    {
+      "id": "nm-suzukake-hodokyo",
+      "name": "鈴懸歩道橋",
+      "kana": "すずかけほどうきょう",
+      "nameKind": "water",
+      "summary": "近くに植えられているプラタナスの和名にちなむ、橋の名です。",
+      "origin": "橋の近くに植えられているプラタナスの和名が「鈴懸の木」であることから、鈴懸の名が付いた。",
+      "description": "目黒川に架かる、歩行者専用の青いアーチの橋です。区の一覧では、北品川5丁目と大崎1丁目のあいだに置かれています。",
+      "areas": [
+        "shinagawa",
+        "osaki"
+      ],
+      "categories": [
+        "placename"
+      ],
+      "certainty": "fact",
+      "relatedNames": [
+        "nm-meguro-gawa"
+      ],
+      "sources": [
+        {
+          "ref": "sgw-kanko-lightup-bridges",
+          "locator": "「鈴懸歩道橋」"
+        },
+        {
+          "ref": "sgw-hikari-mizube",
+          "locator": "ライトアップ実施箇所一覧（13橋の橋梁名・河川・住所）"
+        }
+      ],
+      "verifiedAt": "2026-12-18"
+    },
+    {
+      "id": "nm-kamome-bashi",
+      "name": "かもめ橋",
+      "kana": "かもめばし",
+      "nameKind": "water",
+      "summary": "京浜運河に架かる、人が渡る橋です。橋名の由来は資料に書かれていません。",
+      "origin": null,
+      "description": "京浜運河に架かり、勝島1丁目と八潮5丁目を結ぶ橋です。八潮団地へつながる3本の橋のうち、人道専用なのはこの橋だけといいます。長さ168.5メートル、幅4.2メートルで、ドラマなどの撮影にもたびたび使われています。",
+      "areas": [
+        "oi",
+        "yashio"
+      ],
+      "categories": [
+        "placename"
+      ],
+      "certainty": "fact",
+      "relatedNames": [
+        "nm-keihin-unga",
+        "nm-yashio",
+        "nm-town-katsushima"
+      ],
+      "variants": [
+        {
+          "claim": "橋の形式を、しながわ百科は斜張橋と書き、しながわ観光協会は吊り橋と書いている。",
+          "ref": "sgw-kanko-lightup-bridges",
+          "locator": "「かもめ橋」"
+        }
+      ],
+      "sources": [
+        {
+          "ref": "shinagawa-hyakka",
+          "locator": "「かもめ橋と京浜運河」（資源No.739）"
+        },
+        {
+          "ref": "sgw-kanko-lightup-bridges",
+          "locator": "「かもめ橋」"
+        },
+        {
+          "ref": "sgw-hikari-mizube",
+          "locator": "ライトアップ実施箇所一覧（13橋の橋梁名・河川・住所）"
+        }
+      ],
+      "verifiedAt": "2026-12-18"
+    },
+    {
+      "id": "nm-katsushima-bashi",
+      "name": "勝島橋",
+      "kana": "かつしまばし",
+      "nameKind": "water",
+      "summary": "京浜運河に架かる橋です。橋名の由来は資料に書かれていません。",
+      "origin": null,
+      "description": "京浜運河に架かり、勝島1丁目と八潮4丁目を結ぶ橋です。しながわ観光協会は、勝島と大井ふ頭を結ぶ100メートルほどの橋で、上を東京モノレールが通ると紹介しています。",
+      "areas": [
+        "oi",
+        "yashio"
+      ],
+      "categories": [
+        "placename"
+      ],
+      "certainty": "fact",
+      "relatedNames": [
+        "nm-keihin-unga",
+        "nm-town-katsushima",
+        "nm-yashio"
+      ],
+      "sources": [
+        {
+          "ref": "sgw-kanko-lightup-bridges",
+          "locator": "「勝島橋」"
+        },
+        {
+          "ref": "sgw-hikari-mizube",
+          "locator": "ライトアップ実施箇所一覧（13橋の橋梁名・河川・住所）"
+        }
+      ],
+      "verifiedAt": "2026-12-18"
+    },
+    {
+      "id": "nm-aile-bashi",
+      "name": "アイル橋",
+      "kana": "あいるばし",
+      "nameKind": "water",
+      "summary": "天王洲アイルの近くにある、歩行者専用の橋です。橋名の由来は資料に書かれていません。",
+      "origin": null,
+      "description": "天王洲南運河に架かり、東品川2丁目と東品川3丁目を結ぶ、歩行者専用のアーチの橋です。しながわ観光協会は、天王洲公園と東品川海上公園をつなぐ橋と紹介しています。",
+      "areas": [
+        "shinagawa"
+      ],
+      "categories": [
+        "placename"
+      ],
+      "certainty": "fact",
+      "relatedNames": [
+        "nm-tennozu"
+      ],
+      "sources": [
+        {
+          "ref": "sgw-kanko-lightup-bridges",
+          "locator": "「アイル橋」"
+        },
+        {
+          "ref": "sgw-hikari-mizube",
+          "locator": "ライトアップ実施箇所一覧（13橋の橋梁名・河川・住所）"
         }
       ],
       "verifiedAt": "2026-12-18"
