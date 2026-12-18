@@ -3756,6 +3756,319 @@ window.SHINAGAWA_DB.rekishiNames = {
         }
       ],
       "verifiedAt": "2026-12-18"
+    },
+    {
+      "id": "nm-meguro-gawa",
+      "name": "目黒川",
+      "kana": "めぐろがわ",
+      "nameKind": "water",
+      "summary": "区の北部を流れて東京湾に注ぐ川の名です。名の由来は資料に書かれていませんが、古くは河口付近の流れが「品川」と呼ばれたとされ、古名の説が三つあります。",
+      "origin": null,
+      "description": "縄文時代前期には、東京湾の海が目黒川の谷まで入りこんでいました。大正15年には河口から大橋（目黒区）までの7,036メートルで護岸の改修と河床の掘削が始まり、昭和14年まで続きました。昭和41年からは、二つの流れに分かれていた河口部で北側の流路が埋め立てられました。昭和47年に新聞で報じられた「目黒川再開発プラン」は、上流に桜並木の歩行者専用道、下流に釣りや潮干狩りの場を設ける構想でした。平成14年には、西五反田三丁目の荏原市場の跡地に、増水時に水をためる荏原調節池（容量20万立方メートル）ができています。",
+      "areas": [
+        "shinagawa",
+        "osaki"
+      ],
+      "categories": [
+        "placename"
+      ],
+      "certainty": "estimate",
+      "relatedNames": [
+        "nm-shinagawa",
+        "nm-ebara-gawa"
+      ],
+      "variants": [
+        {
+          "claim": "古くは目黒川の流れを「品川」と呼び、それが地名「品川」の起こりになったという説。『新編武蔵風土記稿』は、地名の起こりとして最も穏当な説としています。",
+          "ref": "sgw-kushi-zokushiryo-1",
+          "locator": "品川の地名「三 品川の地名の由来」5〜6頁"
+        },
+        {
+          "claim": "昔は「荏原川」と呼ばれたと、『南浦地名考』が推測する説。",
+          "ref": "sgw-kushi-zokushiryo-1",
+          "locator": "品川の地名「三 品川の地名の由来」5〜6頁"
+        },
+        {
+          "claim": "神奈川の上無川に対する下無川で、それが品川に変わったという説。『新編武蔵風土記稿』は、こじつけにすぎないとしています。",
+          "ref": "sgw-kushi-zokushiryo-1",
+          "locator": "品川の地名「三 品川の地名の由来」5〜6頁"
+        }
+      ],
+      "sources": [
+        {
+          "ref": "sgw-kushi-zokushiryo-1",
+          "locator": "品川の地名「三 品川の地名の由来」5〜6頁"
+        },
+        {
+          "ref": "sgw-kushi-tsushi-jo",
+          "locator": "二 原始・古代編（一）原始時代の品川「上大崎と御殿山の貝塚」135〜136頁"
+        },
+        {
+          "ref": "tokyo-megurogawa-seibi-2024",
+          "locator": "第2章第1節 表2-2「目黒川の改修工事の経緯」13頁"
+        },
+        {
+          "ref": "tokyo-megurogawa-seibi-2024",
+          "locator": "第1章「歴史・文化」9頁"
+        },
+        {
+          "ref": "tokyo-megurogawa-seibi-2024",
+          "locator": "第2章第1節「調節池の整備状況」12頁"
+        },
+        {
+          "ref": "sgw-kushi-tsushi-ge",
+          "locator": "八 現代編「進行する再開発」1063〜1066頁"
+        }
+      ],
+      "verifiedAt": "2026-12-18"
+    },
+    {
+      "id": "nm-ebara-gawa",
+      "name": "荏原川",
+      "kana": "えばらがわ",
+      "nameKind": "water",
+      "summary": "目黒川の古い呼び名ではないかと推測された名です。名の由来は資料に書かれていません。",
+      "origin": null,
+      "description": "『南浦地名考』は、目黒川の項で、『新編武蔵風土記稿』に出てくる荏原川はこの川筋だろうと述べ、昔は荏原川と呼んだと推測しています。この呼び名は、明治11年の「東京府村誌」でも、大崎地区の村々で使われています。",
+      "areas": [
+        "shinagawa",
+        "osaki"
+      ],
+      "categories": [
+        "placename"
+      ],
+      "certainty": "estimate",
+      "relatedNames": [
+        "nm-meguro-gawa"
+      ],
+      "sources": [
+        {
+          "ref": "sgw-kushi-zokushiryo-1",
+          "locator": "品川の地名「三 品川の地名の由来」5〜6頁"
+        }
+      ],
+      "verifiedAt": "2026-12-18"
+    },
+    {
+      "id": "nm-shinagawa-yosui",
+      "name": "品川用水",
+      "kana": "しながわようすい",
+      "nameKind": "water",
+      "summary": "品川領の村々の田をうるおした用水の名です。村々が使う用水だったことによるものと考えられます。",
+      "origin": "品川領の九か村などが専用に使った用水だったことによる名と考えられます。",
+      "description": "寛文7年（1667年）、旱害に苦しむ品川領の村々の要望で、細川家の屋敷の泉池用だった水路が灌漑用水に転用されました。寛文9年には幕府の費用で拡張されています。玉川上水の水を引いていたため、上水が足りなくなると取入口を絞られ、村々は水が届かないと訴え続けました。明治13年には品川小学校で「品川養（用）水組合町村聯合会議」が開かれ、費用の分担や管理の決まりが整いました。昭和7年には、大井の鹿嶋神社の境内に用水の歴史を刻んだ碑が建ち、昭和29年に暗渠化の工事が行われました。",
+      "areas": [
+        "shinagawa",
+        "oi",
+        "ebara"
+      ],
+      "categories": [
+        "placename"
+      ],
+      "certainty": "estimate",
+      "relatedNames": [
+        "nm-mita-yosui"
+      ],
+      "sources": [
+        {
+          "ref": "sgw-kushi-tsushi-jo",
+          "locator": "四 近世編（五）産業「品川用水の開設」811〜815頁"
+        },
+        {
+          "ref": "sgw-kushi-tsushi-jo",
+          "locator": "四 近世編（五）産業「用水量の制限」822〜823頁"
+        },
+        {
+          "ref": "sgw-kushi-tsushi-ge",
+          "locator": "五 近代編（一）明治前期の品川 4 明治前期の農業「品川用水」88〜89頁"
+        },
+        {
+          "ref": "sgw-rekishikan-kaisetsu-15",
+          "locator": "1頁図版「品川用水「惠澤潤洽」の碑」"
+        },
+        {
+          "ref": "sgw-rekishikan-kaisetsu-15",
+          "locator": "2頁「品川用水の影響」、図版の図注"
+        }
+      ],
+      "verifiedAt": "2026-12-18"
+    },
+    {
+      "id": "nm-mita-yosui",
+      "name": "三田用水",
+      "kana": "みたようすい",
+      "nameKind": "water",
+      "summary": "もとは三田上水という水道だったものが、灌漑用水に生まれ変わった用水の名です。",
+      "origin": "廃止された三田上水の水路を引き継いだ用水であることによる名と考えられます。",
+      "description": "享保7年（1722年）10月、芝・金杉のあたりの水道だった三田上水が廃止されました。その残り水で田を作っていた14か村の願いにより、旧上水は灌漑用水になりました。目黒川の南岸にあった下大崎村は、この三田用水の恩恵を受けられなかったと区史は記しています。",
+      "areas": [
+        "shinagawa",
+        "osaki"
+      ],
+      "categories": [
+        "placename"
+      ],
+      "certainty": "estimate",
+      "relatedNames": [
+        "nm-shinagawa-yosui"
+      ],
+      "sources": [
+        {
+          "ref": "sgw-kushi-tsushi-jo",
+          "locator": "四 近世編（五）産業「三田用水」826〜828頁"
+        },
+        {
+          "ref": "sgw-kushi-tsushi-ge",
+          "locator": "五 近代編（一）明治前期の品川 4 明治前期の農業「品川用水」88〜89頁"
+        }
+      ],
+      "verifiedAt": "2026-12-18"
+    },
+    {
+      "id": "nm-keihin-unga",
+      "name": "京浜運河",
+      "kana": "けいひんうんが",
+      "nameKind": "water",
+      "summary": "東京と横浜の間の海岸に計画された運河の名です。名の由来は資料に書かれていません。",
+      "origin": null,
+      "description": "昭和3年6月22日、大森の海苔漁業者が開さくを止めようと天皇に直訴しました。背後には、品川・大井・大森・羽田・大師などの漁業者と海苔業者あわせて約2万世帯・10万人の反対運動がありました。昭和13年4月28日には、品川猟師町・大井町・南品川の3漁業組合が埋立ての同意書を東京府に出し、工事区域の漁業権は消えました。工事は昭和14年4月1日に始まりましたが、戦争で労働力や資材が足りなくなり、昭和18年3月末に打ち切られました。進み具合は、第一期工事の半分にも届きませんでした。昭和50年12月1日には、いまの八潮1丁目・5丁目に京浜運河緑道公園が開園しています。",
+      "areas": [
+        "shinagawa",
+        "oi",
+        "yashio"
+      ],
+      "categories": [
+        "placename"
+      ],
+      "certainty": "fact",
+      "sources": [
+        {
+          "ref": "sgw-kushi-tsushi-ge",
+          "locator": "八 現代編「京浜運河その他の補償問題」982〜985頁"
+        },
+        {
+          "ref": "tokyo-kaijo-koen-shokai",
+          "locator": "「京浜運河緑道公園」の頁"
+        }
+      ],
+      "verifiedAt": "2026-12-18"
+    },
+    {
+      "id": "nm-shinagawa-bashi",
+      "name": "品川橋",
+      "kana": "しながわばし",
+      "nameKind": "water",
+      "summary": "品川宿の橋の名です。名の由来は資料に書かれていません。",
+      "origin": null,
+      "description": "明治6年2月の末、品川橋の北西のたもとにあった品川宿の高札場から、キリスト教を禁じる高札が取り除かれました。昭和4年には南品川一丁目に木造平屋の「品川橋交通待機所」が建てられ、令和5年に国の登録有形文化財になりました。",
+      "areas": [
+        "shinagawa"
+      ],
+      "categories": [
+        "placename"
+      ],
+      "certainty": "fact",
+      "relatedNames": [
+        "nm-shinagawa"
+      ],
+      "sources": [
+        {
+          "ref": "sgw-kushi-tsushi-ge",
+          "locator": "五 近代編（一）明治前期の品川 8 新しい宗教事情「教会形成への胎動」144〜145頁"
+        },
+        {
+          "ref": "bunka-online",
+          "locator": "「旧品川警察署品川橋交通待機所」（560735）"
+        }
+      ],
+      "verifiedAt": "2026-12-18"
+    },
+    {
+      "id": "nm-yatsuyama-bashi",
+      "name": "八ッ山橋",
+      "kana": "やつやまばし",
+      "nameKind": "water",
+      "summary": "品川の北の入口にあたる橋の名です。名の由来は資料に書かれていません。",
+      "origin": null,
+      "description": "明治37年5月8日、京浜電気鉄道の目黒川・八ッ山橋間が開通しました。品川駅前まで延びたのは大正14年3月11日です。昭和38年5月には、区内で指折りの渋滞地点だった八ッ山橋陸橋の約100メートル南に、幅20メートルの新八ッ山橋ができました。",
+      "areas": [
+        "shinagawa"
+      ],
+      "categories": [
+        "placename"
+      ],
+      "certainty": "fact",
+      "relatedNames": [
+        "nm-yatsuyama",
+        "nm-saka-yatsuyama"
+      ],
+      "sources": [
+        {
+          "ref": "sgw-kushi-tsushi-ge",
+          "locator": "五 近代編（二）明治後期の品川 4 交通機関の発達「市街電車の開通といわゆる「省線電車」の運転開始」231〜236頁"
+        },
+        {
+          "ref": "sgw-kushi-tsushi-ge",
+          "locator": "八 現代編「一般道路の拡充とモータリゼーション」967〜969頁"
+        }
+      ],
+      "verifiedAt": "2026-12-18"
+    },
+    {
+      "id": "nm-tsukimi-bashi",
+      "name": "月見橋",
+      "kana": "つきみばし",
+      "nameKind": "water",
+      "summary": "立会川に架かる橋の名です。名の由来は資料に書かれていません。",
+      "origin": null,
+      "description": "昭和44年から昭和47年にかけて、立会川は月見橋より上流が暗渠になり、下水道の幹線（立会川幹線）として整備されました。",
+      "areas": [
+        "oi"
+      ],
+      "categories": [
+        "placename"
+      ],
+      "certainty": "fact",
+      "relatedNames": [
+        "nm-tachiai-gawa"
+      ],
+      "sources": [
+        {
+          "ref": "tokyo-tachiaigawa-seibi-2015",
+          "locator": "第2章第1節「洪水対策」11頁"
+        },
+        {
+          "ref": "tokyo-tachiaigawa-seibi-2015",
+          "locator": "第1章「流域及び河川の概要」1頁"
+        }
+      ],
+      "verifiedAt": "2026-12-18"
+    },
+    {
+      "id": "nm-kodogoe-bashi",
+      "name": "古戸越橋",
+      "kana": "ふるどごえばし",
+      "nameKind": "water",
+      "summary": "品川用水に架かっていた橋の名です。名の由来は資料に書かれていません。",
+      "origin": null,
+      "description": "平成28年（2016年）、品川用水の古戸越橋は、旧所在地の西品川1丁目28番から、しながわ中央公園の中に移されました。",
+      "areas": [
+        "osaki"
+      ],
+      "categories": [
+        "placename"
+      ],
+      "certainty": "fact",
+      "relatedNames": [
+        "nm-shinagawa-yosui"
+      ],
+      "sources": [
+        {
+          "ref": "sgw-rekishikan-kaisetsu-15",
+          "locator": "2頁、図版「古戸越橋」の図注"
+        }
+      ],
+      "verifiedAt": "2026-12-18"
     }
   ]
 };
