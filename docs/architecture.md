@@ -103,6 +103,7 @@
 - `data/rekishi-people.js` — 人物です。
 - `data/rekishi-areas.js` — 5地区の解説です。各地区に属するできごと・地点・人物の一覧は持たせず、画面側で数え上げます。
 - `data/rekishi-names.js` — 地名の由来です。由来が確認できたものだけ `origin` に書き、確認できていないものは `null` のままにします。画面では「この資料では確認できていません」と明示します。地名の種類（現町名・旧村名・旧宿名・古道など）は `nameKind` で区別します。
+- `data/rekishi-boundaries.js` — 古地図ページ（`rekishi-kochizu.html`）に重ねる、品川区の区域の変遷と町丁の境界です。`scripts/prepare_geoshape_boundaries.py` が Geoshapeリポジトリ（CODH、CC BY 4.0）から自動生成します。`data/rekishi.js` の `files` には入れず（検査の対象は年表・地点などの項目の集まり）、古地図ページだけが地図の表示後に読み込みます。クレジットは `sources` に持たせて画面に出します。
 - `data/rekishi-places.js` — 地図に載せる地点です。`scripts/prepare_rekishi_places.py` が品川区公式「指定文化財」から自動生成します。史跡・旧跡・建造物・天然記念物は1件を1地点にし、絵画・古文書などの動産は置かれている住所ごとにまとめて、その地点の `heritage` に並べます（1つの寺社に何本もピンが立たないようにするため）。
 
 守っている約束は4つです。
