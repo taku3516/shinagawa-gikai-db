@@ -4880,6 +4880,68 @@ window.SHINAGAWA_DB.rekishiNames = {
         }
       ],
       "verifiedAt": "2026-12-18"
+    },
+    {
+      "id": "nm-yashio-bashi",
+      "name": "八潮橋",
+      "kana": "やしおばし",
+      "nameKind": "water",
+      "summary": "八潮団地と東品川を結ぶ、運河の橋です。橋名の由来は資料に書かれていません。",
+      "origin": null,
+      "description": "八潮団地と東品川を結ぶ、パープルブルーの橋です。しながわ百景（No.091）のひとつで、全長は414メートル。逆S字のなめらかな曲線が、運河の上に描かれます。しながわ百科は、場所を八潮5丁目と勝島1丁目のあいだとしています。",
+      "areas": [
+        "oi",
+        "yashio"
+      ],
+      "categories": [
+        "placename"
+      ],
+      "certainty": "fact",
+      "relatedNames": [
+        "nm-yashio",
+        "nm-keihin-unga"
+      ],
+      "sources": [
+        {
+          "ref": "shinagawa-hyakka",
+          "locator": "「八潮橋」（資源No.741）"
+        }
+      ],
+      "verifiedAt": "2026-12-18"
+    },
+    {
+      "id": "nm-hiratsuka-bashi",
+      "name": "平塚橋",
+      "kana": "ひらつかばし",
+      "nameKind": "water",
+      "summary": "品川用水に架かっていた橋で、いまは解説板だけが残ります。橋名の由来は資料に書かれていません。",
+      "origin": null,
+      "description": "品川用水の水路と旧中原街道が交わるあたりに架かっていた橋です。平成13年（2001年）10月に、品川郷土の会や地域の方々の手で、この遺構の解説板が建てられました。場所は平塚3丁目です。",
+      "areas": [
+        "ebara"
+      ],
+      "categories": [
+        "placename"
+      ],
+      "certainty": "fact",
+      "relatedNames": [
+        "nm-shinagawa-yosui",
+        "nm-town-hiratsuka"
+      ],
+      "variants": [
+        {
+          "claim": "しながわ百科は、品川用水の完成を「寛政九年（1669年）」と書いている。1669年は寛文9年にあたるので、年号か西暦のどちらかが誤りとみられる。この項では完成年を採らない。",
+          "ref": "shinagawa-hyakka",
+          "locator": "「品川用水 平塚橋の碑」（資源No.782）"
+        }
+      ],
+      "sources": [
+        {
+          "ref": "shinagawa-hyakka",
+          "locator": "「品川用水 平塚橋の碑」（資源No.782）"
+        }
+      ],
+      "verifiedAt": "2026-12-18"
     }
   ]
 };
