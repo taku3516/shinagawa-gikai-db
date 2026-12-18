@@ -3958,9 +3958,9 @@ window.SHINAGAWA_DB.rekishiNames = {
       "name": "品川橋",
       "kana": "しながわばし",
       "nameKind": "water",
-      "summary": "品川宿の橋の名です。名の由来は資料に書かれていません。",
-      "origin": null,
-      "description": "明治6年2月の末、品川橋の北西のたもとにあった品川宿の高札場から、キリスト教を禁じる高札が取り除かれました。昭和4年には南品川一丁目に木造平屋の「品川橋交通待機所」が建てられ、令和5年に国の登録有形文化財になりました。",
+      "summary": "品川宿の真ん中にある橋で、そのことから品川橋と呼ばれるようになりました。南北品川の境にあたり、境橋・行合橋・中の橋とも呼ばれました。",
+      "origin": "品川宿の中央にある橋だったことから、品川橋と呼ばれるようになった。",
+      "description": "旧東海道が、北品川宿と南品川宿の境で目黒川を渡る橋です。江戸時代は木橋で、明治15年（1882年）に東京府が石橋に架け替え、同35年には長さ約20メートル・幅約10メートルの橋になりました。目黒川の改修で川筋が南へ移ると、橋も移っています。いまの橋は平成3年（1991年）の竣工で、橋の上に庭園や東屋がある、全国でも珍しい橋です。明治6年2月の末、品川橋の北西のたもとにあった品川宿の高札場から、キリスト教を禁じる高札が取り除かれました。昭和4年には南品川一丁目に木造平屋の「品川橋交通待機所」が建てられ、令和5年に国の登録有形文化財になりました。",
       "areas": [
         "shinagawa"
       ],
@@ -3969,7 +3969,26 @@ window.SHINAGAWA_DB.rekishiNames = {
       ],
       "certainty": "fact",
       "relatedNames": [
-        "nm-shinagawa"
+        "nm-shinagawa",
+        "nm-shin-shinagawa-bashi",
+        "nm-meguro-gawa"
+      ],
+      "variants": [
+        {
+          "claim": "南北品川の境にあることから、境橋とも呼ばれた。",
+          "ref": "shinagawa-hyakka",
+          "locator": "「品川橋」（資源No.777）"
+        },
+        {
+          "claim": "北の天王祭（品川神社）と南の天王祭（荏原神社）の祭礼が同じ日に行われ、両社の神輿が境の橋で行き合ったことから、行合橋とも言われた。",
+          "ref": "shinagawa-hyakka",
+          "locator": "「品川橋」（資源No.777）"
+        },
+        {
+          "claim": "中の橋とも呼ばれた。",
+          "ref": "shinagawa-hyakka",
+          "locator": "「品川橋」（資源No.777）"
+        }
       ],
       "sources": [
         {
@@ -3979,6 +3998,10 @@ window.SHINAGAWA_DB.rekishiNames = {
         {
           "ref": "bunka-online",
           "locator": "「旧品川警察署品川橋交通待機所」（560735）"
+        },
+        {
+          "ref": "shinagawa-hyakka",
+          "locator": "「品川橋」（資源No.777）"
         }
       ],
       "verifiedAt": "2026-12-18"
@@ -4066,6 +4089,499 @@ window.SHINAGAWA_DB.rekishiNames = {
         {
           "ref": "sgw-rekishikan-kaisetsu-15",
           "locator": "2頁、図版「古戸越橋」の図注"
+        }
+      ],
+      "verifiedAt": "2026-12-18"
+    },
+    {
+      "id": "nm-showa-bashi",
+      "name": "昭和橋",
+      "kana": "しょうわばし",
+      "nameKind": "water",
+      "summary": "昭和5年にできたことから付いた橋の名です。",
+      "origin": "昭和5年に竣工したことから、昭和橋と名付けられた。",
+      "description": "天王洲（東品川1丁目）と真浦（東品川3丁目）を結ぶ橋です。新しい目黒川を掘ったとき、その河口だった場所に架けられました。その後は埋立てが進み、河口はさらに東へ移っています。いまの橋は昭和38年8月の架け替えです。",
+      "areas": [
+        "shinagawa"
+      ],
+      "categories": [
+        "placename"
+      ],
+      "certainty": "fact",
+      "relatedNames": [
+        "nm-meguro-gawa"
+      ],
+      "sources": [
+        {
+          "ref": "shinagawa-hyakka",
+          "locator": "「昭和橋」（資源No.1011）"
+        }
+      ],
+      "verifiedAt": "2026-12-18"
+    },
+    {
+      "id": "nm-shin-shinagawa-bashi",
+      "name": "新品川橋",
+      "kana": "しんしながわばし",
+      "nameKind": "water",
+      "summary": "品川橋のすぐ下流に架けられたので付いた名と思われます。",
+      "origin": "旧東海道の品川橋に続いて、その下流側に架けられたため、この名が付いたものと思われる。",
+      "description": "目黒川の旧川筋が埋め立てられて道路になったとき、南品川一丁目側の道へ入るために架けられた橋で、昭和47年3月に品川区が架橋しました。南岸付近には、江戸時代に品川浦の浦高札場が置かれていました。",
+      "areas": [
+        "shinagawa"
+      ],
+      "categories": [
+        "placename"
+      ],
+      "certainty": "estimate",
+      "relatedNames": [
+        "nm-shinagawa-bashi"
+      ],
+      "sources": [
+        {
+          "ref": "shinagawa-hyakka",
+          "locator": "「新品川橋」（資源No.1012）"
+        }
+      ],
+      "verifiedAt": "2026-12-18"
+    },
+    {
+      "id": "nm-suzaki-bashi",
+      "name": "洲崎橋",
+      "kana": "すさきばし",
+      "nameKind": "water",
+      "summary": "洲崎の地名を取った橋の名です。",
+      "origin": "洲崎の地名を取った。洲崎は、目黒川が運んだ砂でできた砂地に開けた漁師町の呼び名である。",
+      "description": "川筋の変更で新しい目黒川を掘ったとき、洲崎の漁師町と南品川1丁目が分断されました。両地区を結ぶ橋として、昭和3年に着工し、同年12月に完成しています。北岸には旧漁師町の家並みが残ります。",
+      "areas": [
+        "shinagawa"
+      ],
+      "categories": [
+        "placename"
+      ],
+      "certainty": "fact",
+      "relatedNames": [
+        "nm-suzaki",
+        "nm-meguro-gawa"
+      ],
+      "sources": [
+        {
+          "ref": "shinagawa-hyakka",
+          "locator": "「洲崎橋」（資源No.1013）"
+        }
+      ],
+      "verifiedAt": "2026-12-18"
+    },
+    {
+      "id": "nm-tokai-bashi",
+      "name": "東海橋",
+      "kana": "とうかいばし",
+      "nameKind": "water",
+      "summary": "近くの東海寺か東海道の名を取ったものと言われる橋の名です。",
+      "origin": "近くにある東海寺の名を取ったか、東海道の名を取ったか、どちらかによるものと言われる。",
+      "description": "第一京浜国道が目黒川を渡る橋です。大正14年9月に着工して翌15年9月に完成し、平成9年3月に架け替えられました。鉄筋コンクリート造で、長さ25メートル・幅22メートルと、区内では大きな橋のひとつです。橋際に防災桟橋があります。",
+      "areas": [
+        "shinagawa"
+      ],
+      "categories": [
+        "placename"
+      ],
+      "certainty": "estimate",
+      "relatedNames": [
+        "nm-meguro-gawa"
+      ],
+      "sources": [
+        {
+          "ref": "shinagawa-hyakka",
+          "locator": "「東海橋」（資源No.1014）"
+        }
+      ],
+      "verifiedAt": "2026-12-18"
+    },
+    {
+      "id": "nm-egawa-bashi",
+      "name": "荏川橋",
+      "kana": "えがわばし",
+      "nameKind": "water",
+      "summary": "一帯がかつて元荏川町と呼ばれたことによる橋の名です。",
+      "origin": "このあたり一帯を元荏川町と呼んだことによる。荏川は、荏原郡を流れる川を指す荏原川の別名にあたる。",
+      "description": "北品川2丁目（品川図書館の裏）から南品川1丁目へ、目黒川の新しい川筋に架かる橋です。旧川筋にも荏川橋がありましたが、川筋の変更で旧川が埋め立てられ、昭和3年に取り壊されました。いまの橋は昭和2年8月に着工し、同年12月に完成しています。",
+      "areas": [
+        "shinagawa"
+      ],
+      "categories": [
+        "placename"
+      ],
+      "certainty": "fact",
+      "relatedNames": [
+        "nm-egawa-cho",
+        "nm-ebara-gawa",
+        "nm-meguro-gawa"
+      ],
+      "sources": [
+        {
+          "ref": "shinagawa-hyakka",
+          "locator": "「荏川橋」（資源No.1015）"
+        }
+      ],
+      "verifiedAt": "2026-12-18"
+    },
+    {
+      "id": "nm-yojin-bashi",
+      "name": "要津橋",
+      "kana": "ようじんばし",
+      "nameKind": "water",
+      "summary": "東海寺の境内を流れていた目黒川の橋です。名の由来は資料に書かれていません。",
+      "origin": null,
+      "description": "はじめは長さ18メートル・幅約3.6メートルの木橋でした。江戸時代は幕府の費用で架け替えられましたが、明治6年（1873年）の道路等級の改正で、住民の負担に変わっています。明治10年に橋が壊れたときは、住民だけでは無理だと東京府に願い出て、7割の補助を受けて修繕しました。大正5年に架け替えられ、昭和4年の目黒川の改修で川幅が広がると、長さ25メートル・幅約4.5メートルの鉄筋コンクリート橋になりました。いまの橋は昭和41年9月に品川区が架け替えたものです。",
+      "areas": [
+        "shinagawa"
+      ],
+      "categories": [
+        "placename"
+      ],
+      "certainty": "fact",
+      "relatedNames": [
+        "nm-meguro-gawa"
+      ],
+      "sources": [
+        {
+          "ref": "shinagawa-hyakka",
+          "locator": "「要津橋（ようじんはし）」（資源No.1016）"
+        }
+      ],
+      "verifiedAt": "2026-12-18"
+    },
+    {
+      "id": "nm-mitake-bashi",
+      "name": "三岳橋",
+      "kana": "みたけばし",
+      "nameKind": "water",
+      "summary": "かつての三岳という地名を取った橋の名です。",
+      "origin": "昔このあたりに御嶽権現を祀った社があり、一帯を「三岳」「三竹」と呼んだ。その地名を橋の名にした。",
+      "description": "北品川4丁目と広町1丁目の間、三共製薬の正門前に架かる橋です。架け替え前の橋のたもとには、竹取物語の竹を割った飾りがあり、いまもその一部が脇に残っています。「三嶽橋」とも書きます。",
+      "areas": [
+        "shinagawa",
+        "osaki"
+      ],
+      "categories": [
+        "placename"
+      ],
+      "certainty": "fact",
+      "relatedNames": [
+        "nm-meguro-gawa"
+      ],
+      "sources": [
+        {
+          "ref": "shinagawa-hyakka",
+          "locator": "「三岳橋（三嶽橋）」（資源No.1017）"
+        }
+      ],
+      "verifiedAt": "2026-12-18"
+    },
+    {
+      "id": "nm-morinaga-bashi",
+      "name": "森永橋",
+      "kana": "もりながばし",
+      "nameKind": "water",
+      "summary": "大正期に近くにあった森永製菓の工場にちなむ橋の名です。",
+      "origin": "大正期に近くに森永製菓の工場があったことによる。名がいつ付いたかは分かっていない。",
+      "description": "大崎1丁目と北品川5丁目を結ぶ橋です。森永製菓の第二工場は大正時代に最盛期を迎え、のちに閉鎖して移りました。『品川区史』下巻に、この工場の様子が詳しく載っています。",
+      "areas": [
+        "shinagawa",
+        "osaki"
+      ],
+      "categories": [
+        "placename"
+      ],
+      "certainty": "fact",
+      "relatedNames": [
+        "nm-meguro-gawa",
+        "nm-irugi-bashi"
+      ],
+      "sources": [
+        {
+          "ref": "shinagawa-hyakka",
+          "locator": "「森永橋」（資源No.1018）"
+        }
+      ],
+      "verifiedAt": "2026-12-18"
+    },
+    {
+      "id": "nm-yamamoto-bashi",
+      "name": "山本橋",
+      "kana": "やまもとばし",
+      "nameKind": "water",
+      "summary": "昭和初期の山本鉄工所にちなむ橋の名です。",
+      "origin": "昭和初期、大崎5丁目の山手線沿いに山本鉄工所があったことによる。",
+      "description": "大崎5丁目と東五反田1丁目を結ぶ橋です。はじめは山本鉄工所専用の橋だったといわれます。大崎駅東口の再開発で周辺は高層ビル群になり、橋際に光と滝公園があります。",
+      "areas": [
+        "osaki"
+      ],
+      "categories": [
+        "placename"
+      ],
+      "certainty": "fact",
+      "relatedNames": [
+        "nm-meguro-gawa"
+      ],
+      "sources": [
+        {
+          "ref": "shinagawa-hyakka",
+          "locator": "「山本橋」（資源No.1019）"
+        }
+      ],
+      "verifiedAt": "2026-12-18"
+    },
+    {
+      "id": "nm-osaki-bashi",
+      "name": "大崎橋",
+      "kana": "おおさきばし",
+      "nameKind": "water",
+      "summary": "旧中原街道の橋です。橋名が付いた時期も由来も、資料ははっきり書いていません。",
+      "origin": null,
+      "description": "西五反田1丁目の旧中原街道にあります。江戸時代は幕府の費用（御入用・御普請）で、明治以降は地方税の補助で維持されました。『新編武蔵風土記稿』は、長さ六間・幅二間と記します。目黒川の改修や、区画整理による道路の拡幅で何度も改築され、大きく丈夫な橋になりました。橋際に大崎橋公園があり、毎年12月に周辺の商店街が「肉まつり」を開いています。",
+      "areas": [
+        "osaki"
+      ],
+      "categories": [
+        "placename"
+      ],
+      "certainty": "fact",
+      "relatedNames": [
+        "nm-meguro-gawa"
+      ],
+      "sources": [
+        {
+          "ref": "shinagawa-hyakka",
+          "locator": "「大崎橋」（資源No.1021）"
+        }
+      ],
+      "verifiedAt": "2026-12-18"
+    },
+    {
+      "id": "nm-fureai-k-bashi",
+      "name": "ふれあいK字橋",
+      "kana": "ふれあいケーじばし",
+      "nameKind": "water",
+      "summary": "上から見るとK字形をしている歩行者用の橋です。",
+      "origin": "上から見るとK字の形をしていることによる名と考えられる。",
+      "description": "大崎5丁目と東五反田2丁目を結ぶ人道橋です。",
+      "areas": [
+        "osaki"
+      ],
+      "categories": [
+        "placename"
+      ],
+      "certainty": "estimate",
+      "relatedNames": [
+        "nm-meguro-gawa"
+      ],
+      "sources": [
+        {
+          "ref": "shinagawa-hyakka",
+          "locator": "「ふれあいＫ字橋」（資源No.1022）"
+        }
+      ],
+      "verifiedAt": "2026-12-18"
+    },
+    {
+      "id": "nm-gotanda-ohashi",
+      "name": "五反田大橋",
+      "kana": "ごたんだおおはし",
+      "nameKind": "water",
+      "summary": "五反田の地名を取った橋の名です。五反田の地名の由来ははっきりしていません。",
+      "origin": "五反田の地名を取った橋名と考えられる。五反田の地名の由来ははっきりしない。",
+      "description": "西五反田1・2丁目に架かる橋で、中原街道を通じて日本橋や桜田門につながります。昭和33年3月に、道路の拡幅に伴って新設されました。地名の「五反田」は、寛文11年（1671年）の上大崎の検地水帳に「五たんだ」、元禄10年（1697年）の下大崎の水帳に「五反田耕地」と記されています。",
+      "areas": [
+        "osaki"
+      ],
+      "categories": [
+        "placename"
+      ],
+      "certainty": "estimate",
+      "relatedNames": [
+        "nm-town-nishi-gotanda",
+        "nm-meguro-gawa"
+      ],
+      "sources": [
+        {
+          "ref": "shinagawa-hyakka",
+          "locator": "「五反田大橋」（資源No.1023）"
+        }
+      ],
+      "verifiedAt": "2026-12-18"
+    },
+    {
+      "id": "nm-motomura-bashi",
+      "name": "本村橋",
+      "kana": "もとむらばし",
+      "nameKind": "water",
+      "summary": "このあたりの昔の地名にちなむ橋の名です。",
+      "origin": "このあたり一帯が、昔「本村」などと呼ばれていたことによる。",
+      "description": "五反田大橋と谷山橋の間にある橋です。",
+      "areas": [
+        "osaki"
+      ],
+      "categories": [
+        "placename"
+      ],
+      "certainty": "fact",
+      "relatedNames": [
+        "nm-meguro-gawa",
+        "nm-yayama-bashi"
+      ],
+      "sources": [
+        {
+          "ref": "shinagawa-hyakka",
+          "locator": "「本村橋（もとむらはし）」（資源No.1024）"
+        }
+      ],
+      "verifiedAt": "2026-12-18"
+    },
+    {
+      "id": "nm-yayama-bashi",
+      "name": "谷山橋",
+      "kana": "ややまばし",
+      "nameKind": "water",
+      "summary": "谷山村にちなむ橋の名で、もとは庚申橋と呼ばれました。",
+      "origin": "地租改正のとき、橋が谷山村に属することになったため、谷山橋と改称したという説がある。",
+      "description": "上大崎から戸越・桐ヶ谷方面へ通じる古い道の橋です。『新編武蔵風土記稿』は、近くに庚申塔があることから「谷山村庚申橋」と呼び、長さ六間・幅二間の御普請所と記します。上大崎村と谷山村の境の橋でもありました。橋の南にあった庚申塔5基は、戦後に徳蔵寺の境内へ移され、品川区の認定文化財になっています。上を首都高速2号目黒線が通っています。",
+      "areas": [
+        "osaki"
+      ],
+      "categories": [
+        "placename"
+      ],
+      "certainty": "estimate",
+      "relatedNames": [
+        "nm-yatsuyama-mura",
+        "nm-meguro-gawa"
+      ],
+      "variants": [
+        {
+          "claim": "『新編武蔵風土記稿』は「谷山村庚申橋」と記しており、もとは庚申橋と呼ばれていた。",
+          "ref": "shinagawa-hyakka",
+          "locator": "「谷山橋（ややまはし）」（資源No.1025）"
+        }
+      ],
+      "sources": [
+        {
+          "ref": "shinagawa-hyakka",
+          "locator": "「谷山橋（ややまはし）」（資源No.1025）"
+        }
+      ],
+      "verifiedAt": "2026-12-18"
+    },
+    {
+      "id": "nm-ichiba-bashi",
+      "name": "市場橋",
+      "kana": "いちばばし",
+      "nameKind": "water",
+      "summary": "中央卸売市場荏原分場の入口に架けられたことによる橋の名です。",
+      "origin": "中央卸売市場荏原分場の入口に架けられたことによる。",
+      "description": "荏原分場（青果）は昭和11年に開設され、東京市の中央卸売市場の第二次四分場計画（荏原・淀橋・豊島・足立）のうち、最初にできました。平成16年に大田市場へ移り、跡地に在宅介護センターや区民住宅、地域センターなどができました。欄干に荷車の意匠があり、左岸には増水に備える荏原調節池があります。",
+      "areas": [
+        "osaki"
+      ],
+      "categories": [
+        "placename"
+      ],
+      "certainty": "fact",
+      "relatedNames": [
+        "nm-meguro-gawa"
+      ],
+      "sources": [
+        {
+          "ref": "shinagawa-hyakka",
+          "locator": "「市場橋」（資源No.1026）"
+        }
+      ],
+      "verifiedAt": "2026-12-18"
+    },
+    {
+      "id": "nm-kamenoko-bashi",
+      "name": "亀の甲橋",
+      "kana": "かめのこうばし",
+      "nameKind": "water",
+      "summary": "かつてあった亀の甲島にちなむ橋の名です。",
+      "origin": "『大崎町総覧』によると、鎌倉山の南西の目黒川に面して、亀の甲の形をした出洲があり「亀の甲島」と呼ばれた。一帯の田が埋め立てられて消えたため、その名を付近の橋に付けた。",
+      "description": "西五反田3丁目の目黒川に架かる橋で、亀の甲島があったことを今に伝えます。欄干には亀の意匠があります。",
+      "areas": [
+        "osaki"
+      ],
+      "categories": [
+        "placename"
+      ],
+      "certainty": "fact",
+      "relatedNames": [
+        "nm-meguro-gawa"
+      ],
+      "sources": [
+        {
+          "ref": "shinagawa-hyakka",
+          "locator": "「亀の甲橋」（資源No.1027）"
+        }
+      ],
+      "verifiedAt": "2026-12-18"
+    },
+    {
+      "id": "nm-irugi-bashi",
+      "name": "居木橋",
+      "kana": "いるぎばし",
+      "nameKind": "water",
+      "summary": "風に揺れる松「ゆるぎの松」が名のもとと言われる橋です。",
+      "origin": "目黒川の川辺に、風が吹くと揺れる一本の松があり、人々が「ゆるぎの松」と呼んだ。これが「いるぎ（居木）の松」に変わり、橋の名になったと言われる。",
+      "description": "いまの環状6号線にあたる、品川から多摩方面へ抜ける古い主要街道が目黒川を渡る所に架かり、品川宿から約1キロです。松は安政年間の暴風雨で倒れ、場所は分かりませんが、いまの森永橋の付近にあったと伝わります。",
+      "areas": [
+        "osaki"
+      ],
+      "categories": [
+        "placename"
+      ],
+      "certainty": "tradition",
+      "relatedNames": [
+        "nm-irugibashi-mura",
+        "nm-meguro-gawa"
+      ],
+      "sources": [
+        {
+          "ref": "shinagawa-hyakka",
+          "locator": "「居木橋」（資源No.890）"
+        }
+      ],
+      "verifiedAt": "2026-12-18"
+    },
+    {
+      "id": "nm-onari-bashi",
+      "name": "御成橋",
+      "kana": "おなりばし",
+      "nameKind": "water",
+      "summary": "将軍が鷹狩りに御成りになったことにちなむと言われる橋で、もとは御鷹野橋と呼ばれました。",
+      "origin": "江戸時代、将軍（主に徳川家光）が鷹狩りに御成りになったとき、居木橋村の名主がここまで出迎えに来たことによると言われる。はじめは御鷹野橋と名付けられた。",
+      "description": "東五反田2丁目と大崎1丁目の間にある橋です。『大崎町郷土資料』によると、居木橋松の木と下大崎字袖ヶ崎下の間に架かり、享保6年の地図に載っています。のちに御成橋と改称されましたが、時期ははっきりしません。維新後に朽ちて、大正7年に新しく架け直されました。2004年11月には、橋の下から目黒川へ再生水を放水する仕掛けに改装されています。",
+      "areas": [
+        "osaki"
+      ],
+      "categories": [
+        "placename"
+      ],
+      "certainty": "tradition",
+      "relatedNames": [
+        "nm-irugibashi-mura",
+        "nm-meguro-gawa"
+      ],
+      "variants": [
+        {
+          "claim": "将軍が鷹狩りに御成りになるたびに橋を架けたことが、橋の名になったともいわれる。",
+          "ref": "shinagawa-hyakka",
+          "locator": "「御成橋（おなりばし）」（資源No.914）"
+        }
+      ],
+      "sources": [
+        {
+          "ref": "shinagawa-hyakka",
+          "locator": "「御成橋（おなりばし）」（資源No.914）"
         }
       ],
       "verifiedAt": "2026-12-18"

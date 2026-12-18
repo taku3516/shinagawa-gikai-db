@@ -34,7 +34,7 @@ NEW: dict[str, tuple[str, list[str]]] = {
 
 # 名の由来が出典に書かれていないもの（origin を空にする）
 UNKNOWN_ORIGIN = {
-    "nm-meguro-gawa", "nm-ebara-gawa", "nm-keihin-unga", "nm-shinagawa-bashi",
+    "nm-meguro-gawa", "nm-ebara-gawa", "nm-keihin-unga",
     "nm-yatsuyama-bashi", "nm-tsukimi-bashi", "nm-kodogoe-bashi",
 }
 
@@ -45,7 +45,7 @@ VARIANTS = {"nm-meguro-gawa": 3}
 ALLOWED_REFS = {
     "sgw-kushi-zokushiryo-1", "sgw-kushi-tsushi-jo", "sgw-kushi-tsushi-ge",
     "tokyo-megurogawa-seibi-2024", "tokyo-tachiaigawa-seibi-2015",
-    "sgw-rekishikan-kaisetsu-15", "bunka-online", "tokyo-kaijo-koen-shokai",
+    "sgw-rekishikan-kaisetsu-15", "bunka-online", "tokyo-kaijo-koen-shokai", "shinagawa-hyakka",
 }
 
 

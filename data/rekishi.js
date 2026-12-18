@@ -146,6 +146,13 @@ window.SHINAGAWA_DB.rekishi = {
       "note": "区を品川・大崎・大井・荏原・八潮の5地区に分ける区分の根拠。"
     },
     {
+      "id": "shinagawa-hyakka",
+      "label": "しながわ百科（はぐれぐも）「橋の項目」",
+      "publisher": "はぐれぐも",
+      "url": "https://hagure.jp/skanko/",
+      "note": "品川区教育委員会『品川区の橋と坂』などを引いて、橋ごとに場所と名称の由来を載せる。目黒川の橋の由来を、資源番号ごとの項目で確かめるのに使った。"
+    },
+    {
       "id": "sgw-saka",
       "label": "品川区「品川の坂」（平成31年2月28日更新、保存版）",
       "publisher": "品川区",
