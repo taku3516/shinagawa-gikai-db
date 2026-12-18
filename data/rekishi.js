@@ -11,7 +11,7 @@
 window.SHINAGAWA_DB = window.SHINAGAWA_DB || { site: null, years: {} };
 window.SHINAGAWA_DB.rekishi = {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-19",
+  "updatedAt": "2026-12-18",
   "note": "品川区の地域史を、出来事・場所・人物・地名から横断してたどれるようにしたものです。出典を確認できた情報だけを掲載しています。",
   "disclaimer": "これは品川区が運営しているものではありません。正確な内容は各項目の出典をご確認ください。",
 
@@ -144,6 +144,13 @@ window.SHINAGAWA_DB.rekishi = {
       "publisher": "品川区",
       "url": "https://www.city.shinagawa.tokyo.jp/kusei/kugaiyo/1004820/index.html",
       "note": "区を品川・大崎・大井・荏原・八潮の5地区に分ける区分の根拠。"
+    },
+    {
+      "id": "sgw-saka",
+      "label": "品川区「品川の坂」（平成31年2月28日更新、保存版）",
+      "publisher": "品川区",
+      "url": "https://web.archive.org/web/20250717002452/https://www.city.shinagawa.tokyo.jp/PC/kankyo/kankyo-doro/shinagawasaka.html",
+      "note": "区内の主な坂26か所の一覧と、坂ごとのページ（場所・名称の由来・管理者）。区の公式サイトの改修でページが無くなったため、保存版を指す。"
     },
     {
       "id": "sgw-80th",

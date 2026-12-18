@@ -3051,6 +3051,711 @@ window.SHINAGAWA_DB.rekishiNames = {
         }
       ],
       "verifiedAt": "2026-12-18"
+    },
+    {
+      "id": "nm-saka-yatsuyama",
+      "name": "八ツ山の坂",
+      "kana": "やつやまのさか",
+      "nameKind": "slope",
+      "summary": "品川宿のはずれにあった丘「八ツ山」の名をとった坂です。丘の名の由来は三つの説があり、定説はありません。",
+      "origin": "品川宿の外れ、芝高輪との境にあった丘の呼び名「八ツ山」が、そのまま坂の名になった。丘の名の起こりは諸説あり、確かなことは分かっていない。",
+      "description": "北品川の坂で、管理は東京都。丘そのものは江戸時代に、道の整備や目黒川の洪水後の復旧、護岸工事のための土として削られ、平地になった。",
+      "areas": [
+        "shinagawa"
+      ],
+      "categories": [
+        "placename"
+      ],
+      "certainty": "tradition",
+      "relatedNames": [
+        "nm-yatsuyama",
+        "nm-dainichiyama"
+      ],
+      "variants": [
+        {
+          "claim": "丘に岬が八つあったことによる、とする説。",
+          "ref": "sgw-saka",
+          "locator": "「八ツ山の坂」"
+        },
+        {
+          "claim": "八家の大名・諸侯の屋敷が並んだことによる、とする説。",
+          "ref": "sgw-saka",
+          "locator": "「八ツ山の坂」"
+        },
+        {
+          "claim": "一帯が谷山（やつやま）村に属していたため、谷山が八ツ山に変わったとする説。",
+          "ref": "sgw-saka",
+          "locator": "「八ツ山の坂」"
+        },
+        {
+          "claim": "区の一覧は場所を北品川六丁目付近（八ツ山通り）とするが、個別ページは北品川4-7付近とする。",
+          "ref": "sgw-saka",
+          "locator": "「八ツ山の坂」"
+        }
+      ],
+      "sources": [
+        {
+          "ref": "sgw-saka",
+          "locator": "「八ツ山の坂」"
+        }
+      ],
+      "verifiedAt": "2026-12-18"
+    },
+    {
+      "id": "nm-saka-gotenyama",
+      "name": "御殿山の坂",
+      "kana": "ごてんやまのさか",
+      "nameKind": "slope",
+      "summary": "ミャンマー大使館の前から小関へ下る坂です。当時このあたりが御殿山と呼ばれていたので、この名になりました。",
+      "origin": "一帯がかつて御殿山と呼ばれており、その地名を取って坂に付けた。",
+      "description": "ミャンマー大使館の前から小関へ下る。昔はいまより急で、戦前から戦後にかけて道を直して傾きをなだらかにした。北品川4-10付近、品川区が管理する。",
+      "areas": [
+        "shinagawa"
+      ],
+      "categories": [
+        "placename"
+      ],
+      "certainty": "fact",
+      "relatedNames": [
+        "nm-gotenyama"
+      ],
+      "sources": [
+        {
+          "ref": "sgw-saka",
+          "locator": "「御殿山の坂」"
+        }
+      ],
+      "verifiedAt": "2026-12-18"
+    },
+    {
+      "id": "nm-saka-james",
+      "name": "ゼームス坂",
+      "kana": "ぜーむすざか",
+      "nameKind": "slope",
+      "summary": "もとは浅間坂（せんげんざか）と呼ばれた急な坂でした。明治に英国人のゼームスが私財で改修し、その名で呼ばれます。",
+      "origin": "急だった旧「浅間坂」を、明治期に近くへ住んだ英国人J．M．ゼームスが自費で緩やかに造り直した。これを機に、坂は彼の名で呼ばれるようになった。",
+      "description": "大井町駅方面から第一京浜（国道15号）へ出る道筋にある。管理は品川区。",
+      "areas": [
+        "shinagawa"
+      ],
+      "categories": [
+        "placename"
+      ],
+      "certainty": "fact",
+      "variants": [
+        {
+          "claim": "区の一覧は南品川五丁目付近（ゼームス坂通り）、個別ページは南品川6-19付近とし、場所の記載が一致しない。",
+          "ref": "sgw-saka",
+          "locator": "「ゼームス坂（旧浅間坂）」"
+        }
+      ],
+      "sources": [
+        {
+          "ref": "sgw-saka",
+          "locator": "「ゼームス坂（旧浅間坂）」"
+        }
+      ],
+      "verifiedAt": "2026-12-18"
+    },
+    {
+      "id": "nm-saka-yurei",
+      "name": "ゆうれい坂",
+      "kana": "ゆうれいざか",
+      "nameKind": "slope",
+      "summary": "道幅が狭く、昼も人通りが少なかったことから付いた名といわれます。",
+      "origin": "細い道が途中で曲がり、昔は大木が両側を覆って昼も人影が少なく、夜はとりわけ寂しかったことから付いた名と伝わる。",
+      "description": "南品川5-10付近。管理は品川区。",
+      "areas": [
+        "shinagawa"
+      ],
+      "categories": [
+        "placename"
+      ],
+      "certainty": "tradition",
+      "sources": [
+        {
+          "ref": "sgw-saka",
+          "locator": "「ゆうれい坂」"
+        }
+      ],
+      "verifiedAt": "2026-12-18"
+    },
+    {
+      "id": "nm-saka-sendai",
+      "name": "仙台坂",
+      "kana": "せんだいざか",
+      "nameKind": "slope",
+      "summary": "仙台藩伊達家の下屋敷などにちなむ坂名です。もとは別の坂の名で、のちにこの坂へ移りました。",
+      "origin": "坂の中ほどから上に仙台藩伊達家の下屋敷があったこと、また坂上に仙台味噌の工場があったことが名の由来と伝わる。",
+      "description": "青物横丁で第一京浜から分かれ、大井町駅へ向かう道にあり、南品川5-11付近。管理は東京都。仙台坂の名は元来、南の海晏寺と泊船寺の間の坂のものだった。こちらの道が広く交通量も増えたため、名が移った。元の坂は「旧仙台坂」「くらやみ坂」と呼ばれる。",
+      "areas": [
+        "shinagawa"
+      ],
+      "categories": [
+        "placename"
+      ],
+      "certainty": "tradition",
+      "sources": [
+        {
+          "ref": "sgw-saka",
+          "locator": "「仙台坂」"
+        }
+      ],
+      "verifiedAt": "2026-12-18"
+    },
+    {
+      "id": "nm-saka-konome",
+      "name": "木の芽坂",
+      "kana": "このめざか",
+      "nameKind": "slope",
+      "summary": "若葉のころが美しかったので付いた名と思われる坂です。",
+      "origin": "新緑の季節の景色が美しかったことから付いたものと思われる。",
+      "description": "東大井3-1付近で立会小学校の南にあたり、管理は品川区。昔は間部下総守の下屋敷に沿う通りで、片側の崖の奥に泉があった。近くの大井公園一帯は仙台藩の下屋敷の跡で、小学校の敷地には山内容堂の墓所がある。",
+      "areas": [
+        "oi"
+      ],
+      "categories": [
+        "placename"
+      ],
+      "certainty": "estimate",
+      "sources": [
+        {
+          "ref": "sgw-saka",
+          "locator": "「木の芽坂（このめさか）」"
+        }
+      ],
+      "verifiedAt": "2026-12-18"
+    },
+    {
+      "id": "nm-saka-inu",
+      "name": "犬坂",
+      "kana": "いぬざか",
+      "nameKind": "slope",
+      "summary": "公式は、犬坂の名の由来は不明としています。俗称は「へびだんだん」です。",
+      "origin": null,
+      "description": "東大井3-8付近。上のほうは勾配がきつく、階段とスロープが付く。下は曲がりくねった道で、俗称「へびだんだん」はその形による。管理は品川区。",
+      "areas": [
+        "oi"
+      ],
+      "categories": [
+        "placename"
+      ],
+      "certainty": "fact",
+      "sources": [
+        {
+          "ref": "sgw-saka",
+          "locator": "「犬坂」"
+        }
+      ],
+      "verifiedAt": "2026-12-18"
+    },
+    {
+      "id": "nm-saka-hermann",
+      "name": "ヘルマン坂",
+      "kana": "へるまんざか",
+      "nameKind": "slope",
+      "summary": "ドイツ人のヘルマンさんが住んでいたことから、いつの間にか呼ばれるようになった坂です。",
+      "origin": "戦前、ドイツ人のヘルマン・スプリット・ゲルベルトが坂の途中（東大井六丁目側）に暮らしていたため、自然とその名で呼ばれるようになった。",
+      "description": "立会川の月見橋近く、東大井の住宅地を南北に通る見晴らし通りにある。東大井6-13付近、管理は品川区。",
+      "areas": [
+        "oi"
+      ],
+      "categories": [
+        "placename"
+      ],
+      "certainty": "fact",
+      "sources": [
+        {
+          "ref": "sgw-saka",
+          "locator": "「ヘルマン坂」"
+        }
+      ],
+      "verifiedAt": "2026-12-18"
+    },
+    {
+      "id": "nm-saka-gonnosuke",
+      "name": "権之助坂",
+      "kana": "ごんのすけざか",
+      "nameKind": "slope",
+      "summary": "村のために訴え出て死罪になった名主・菅沼権之助をしのぶ名といわれます。",
+      "origin": "江戸中期、中目黒・田道の名主だった菅沼権之助が、村人の年貢の軽減を願い出て罪に問われ、死罪になった。当時「新坂」と呼ばれたこの坂の上で家を振り返りながら刑場へ向かったとされ、村に尽くしたことをしのんで権之助坂の名が付いたと云われる。",
+      "description": "目黒通りにあり、上大崎2-13付近。管理は東京都。",
+      "areas": [
+        "osaki"
+      ],
+      "categories": [
+        "placename"
+      ],
+      "certainty": "tradition",
+      "variants": [
+        {
+          "claim": "別の説では、行人坂が険しく往来が難儀だったため、権之助が私財で新しい坂を切り開いた。ところが江戸城防備の観点から無断の道普請は禁じられており、許可を得なかった咎で死罪になったという。",
+          "ref": "sgw-saka",
+          "locator": "「権之助坂」"
+        }
+      ],
+      "sources": [
+        {
+          "ref": "sgw-saka",
+          "locator": "「権之助坂」"
+        }
+      ],
+      "verifiedAt": "2026-12-18"
+    },
+    {
+      "id": "nm-saka-gyonin",
+      "name": "行人坂",
+      "kana": "ぎょうにんざか",
+      "nameKind": "slope",
+      "summary": "寛永のころ、湯殿山の行人・大海法印がこの坂を切り開き、大円寺を建てたことによります。",
+      "origin": "寛永年間（1624年ごろ）、出羽の黒湯殿山の行人・大海法印がこの坂を開き、途中に大円寺を建立した。大円寺が修験行人派の本山になったことが、坂の名の元である。",
+      "description": "上大崎4-4付近。管理は品川区と目黒区。",
+      "areas": [
+        "osaki"
+      ],
+      "categories": [
+        "placename"
+      ],
+      "certainty": "fact",
+      "sources": [
+        {
+          "ref": "sgw-saka",
+          "locator": "「行人坂」"
+        }
+      ],
+      "verifiedAt": "2026-12-18"
+    },
+    {
+      "id": "nm-saka-ishiko",
+      "name": "石古坂",
+      "kana": "いしこざか",
+      "nameKind": "slope",
+      "summary": "石ころの多い坂だったので「石ころ」が転じたという説が有力ですが、ほかにも説があります。",
+      "origin": "石ころの多い坂だったため「石ころ」が縮まって石古になった、という説が最も有力とされる。",
+      "description": "西五反田4-19付近。管理は品川区と目黒区。名の由来は一つに定まっていない。",
+      "areas": [
+        "osaki"
+      ],
+      "categories": [
+        "placename"
+      ],
+      "certainty": "estimate",
+      "variants": [
+        {
+          "claim": "付近に「石河（いしこ）」という家の屋敷があったことによる、とする説。",
+          "ref": "sgw-saka",
+          "locator": "「石古坂」"
+        },
+        {
+          "claim": "飲み水に向く清流を「石川（河）」と呼び、近くを流れた羅漢寺川がそれにあたったことによる、とする説。",
+          "ref": "sgw-saka",
+          "locator": "「石古坂」"
+        }
+      ],
+      "sources": [
+        {
+          "ref": "sgw-saka",
+          "locator": "「石古坂」"
+        }
+      ],
+      "verifiedAt": "2026-12-18"
+    },
+    {
+      "id": "nm-saka-kamuro",
+      "name": "かむろ坂",
+      "kana": "かむろざか",
+      "nameKind": "slope",
+      "summary": "白井権八と小紫の伝説にからむ名です。小紫に仕えた禿が近くの池に身を投げたことによるといいます。",
+      "origin": "白井権八と小紫の伝説に結びつく名で、遊女小紫に仕えた禿（かむろ）が近くの池に身を投げたという話に由来する。やがて土地の人々が通りの呼び名として使うようになった。",
+      "description": "管理は品川区。字「禿山」の由来にも同じ伝説が出てくる。",
+      "areas": [
+        "osaki",
+        "ebara"
+      ],
+      "categories": [
+        "placename"
+      ],
+      "certainty": "tradition",
+      "relatedNames": [
+        "nm-kamuro-yama"
+      ],
+      "variants": [
+        {
+          "claim": "区の一覧は西五反田四丁目付近、個別ページは小山台1-30付近とし、場所の記載が一致しない。",
+          "ref": "sgw-saka",
+          "locator": "「かむろ坂」"
+        }
+      ],
+      "sources": [
+        {
+          "ref": "sgw-saka",
+          "locator": "「かむろ坂」"
+        }
+      ],
+      "verifiedAt": "2026-12-18"
+    },
+    {
+      "id": "nm-saka-aioi",
+      "name": "相生坂",
+      "kana": "あいおいざか",
+      "nameKind": "slope",
+      "summary": "二つの道が雉子神社の手前で合流していたことから付いた名と言われます。",
+      "origin": "江戸時代から相生坂と呼ばれ、御殿山のほうから寶塔寺の前を通る道が、この坂のあった中原街道と雉子神社の手前で一つになっていたことによる、と言われる。",
+      "description": "東五反田4-10付近の桜田通りにあり、管理は国。当時の中原街道は江戸城の虎之門と中原（平塚市）を結ぶ東海道の脇道で、品川付近の道幅は三間（約5.4m）。白金台から雉子神社付近まで両側に町屋が続き、寶塔寺の前には門前町ができていた。",
+      "areas": [
+        "osaki"
+      ],
+      "categories": [
+        "placename"
+      ],
+      "certainty": "tradition",
+      "relatedNames": [
+        "nm-kijinomiya"
+      ],
+      "sources": [
+        {
+          "ref": "sgw-saka",
+          "locator": "「相生坂」"
+        }
+      ],
+      "verifiedAt": "2026-12-18"
+    },
+    {
+      "id": "nm-saka-kirigaya",
+      "name": "桐ヶ谷坂",
+      "kana": "きりがやざか",
+      "nameKind": "slope",
+      "summary": "昔このあたりを「桐ヶ谷村」といったことからきています。",
+      "origin": "このあたりがかつて「桐ヶ谷村」と呼ばれた、その村名を取った。",
+      "description": "旧中原街道の坂で、西五反田6・7丁目付近から平塚方面へ南西に上った。区画整理で新しい中原街道が造られ、坂の名もそちらへ移った。坂下で第二京浜国道と分かれる。荏原1-16付近、管理は東京都。",
+      "areas": [
+        "osaki",
+        "ebara"
+      ],
+      "categories": [
+        "placename"
+      ],
+      "certainty": "fact",
+      "relatedNames": [
+        "nm-kirigaya-mura"
+      ],
+      "sources": [
+        {
+          "ref": "sgw-saka",
+          "locator": "「桐ヶ谷坂」"
+        }
+      ],
+      "verifiedAt": "2026-12-18"
+    },
+    {
+      "id": "nm-saka-minehara",
+      "name": "峰原坂",
+      "kana": "みねはらざか",
+      "nameKind": "slope",
+      "summary": "江戸時代以前からこの一帯の地名だった「峰原」をとった坂名です。",
+      "origin": "江戸時代以前の谷山村のころから、この一帯（いまの大崎三・四丁目あたり）を「峰原」と呼んでおり、その地名が坂の名になった。",
+      "description": "大崎三丁目と四丁目の境の道で、立正大学の東側に沿う。大崎4-2付近、管理は品川区。",
+      "areas": [
+        "osaki"
+      ],
+      "categories": [
+        "placename"
+      ],
+      "certainty": "fact",
+      "variants": [
+        {
+          "claim": "区の一覧は大崎三丁目付近、個別ページは大崎4-2付近とし、場所の記載が一致しない。",
+          "ref": "sgw-saka",
+          "locator": "「峰原坂」"
+        }
+      ],
+      "sources": [
+        {
+          "ref": "sgw-saka",
+          "locator": "「峰原坂」"
+        }
+      ],
+      "verifiedAt": "2026-12-18"
+    },
+    {
+      "id": "nm-saka-hyakutan",
+      "name": "百反坂",
+      "kana": "ひゃくたんざか",
+      "nameKind": "slope",
+      "summary": "昔は階段で「百段」と呼ばれたのが、路面が平らになって「百反」だけが残ったといわれます。",
+      "origin": "もとは石段の坂で「百段」と呼ばれたが、のちに路面がならされ、名前だけが「百反」と変わって残ったといわれる。",
+      "description": "「ひゃくたん」と読むのが一般的だが、古くからの住民は「ひゃくだん」と言う。大崎2-7付近、管理は品川区。坂下にはJR線を渡る踏切があり、昭和43年ごろ百反隧道と百反歩道橋ができて閉じられた。",
+      "areas": [
+        "osaki"
+      ],
+      "categories": [
+        "placename"
+      ],
+      "certainty": "tradition",
+      "sources": [
+        {
+          "ref": "sgw-saka",
+          "locator": "「百反坂」"
+        }
+      ],
+      "verifiedAt": "2026-12-18"
+    },
+    {
+      "id": "nm-saka-edomi",
+      "name": "江戸見坂",
+      "kana": "えどみざか",
+      "nameKind": "slope",
+      "summary": "かつて坂の上から江戸市中が見渡せたことから付いた名と言われます。",
+      "origin": "昔は坂の上から江戸の市街地が見渡せたことが名の元と言われる。大井・大森の海や富士山も望めたという。",
+      "description": "小山6-24付近。管理は品川区。",
+      "areas": [
+        "ebara"
+      ],
+      "categories": [
+        "placename"
+      ],
+      "certainty": "tradition",
+      "sources": [
+        {
+          "ref": "sgw-saka",
+          "locator": "「江戸見坂・八幡坂」"
+        }
+      ],
+      "verifiedAt": "2026-12-18"
+    },
+    {
+      "id": "nm-saka-hachiman-koyama",
+      "name": "八幡坂（小山）",
+      "kana": "はちまんざか",
+      "nameKind": "slope",
+      "summary": "名の由来は定かではありませんが、小山八幡神社の近くにあるからではないかと言われています。",
+      "origin": "由来ははっきりしない。小山八幡神社が近いので、その名を取ったのではないかと言われる。",
+      "description": "小山7-1付近。管理は品川区。戸越にも同名の八幡坂がある。",
+      "areas": [
+        "ebara"
+      ],
+      "categories": [
+        "placename"
+      ],
+      "certainty": "estimate",
+      "relatedNames": [
+        "nm-saka-hachiman-togoshi"
+      ],
+      "variants": [
+        {
+          "claim": "区の一覧は小山六丁目付近、個別ページは小山7-1付近とし、場所の記載が一致しない。",
+          "ref": "sgw-saka",
+          "locator": "「江戸見坂・八幡坂」"
+        }
+      ],
+      "sources": [
+        {
+          "ref": "sgw-saka",
+          "locator": "「江戸見坂・八幡坂」"
+        }
+      ],
+      "verifiedAt": "2026-12-18"
+    },
+    {
+      "id": "nm-saka-kaburagi",
+      "name": "鏑木坂",
+      "kana": "かぶらぎざか",
+      "nameKind": "slope",
+      "summary": "旧天領の名主・鏑木家の屋敷があったことから付いた名です。",
+      "origin": "立会川のほとりから坂の上にかけて、幕府直轄地（天領）の名主だった鏑木家の屋敷があったことによる。",
+      "description": "昭和大学と附属病院にはさまれた坂で、旗の台6-7付近。管理は品川区。",
+      "areas": [
+        "ebara"
+      ],
+      "categories": [
+        "placename"
+      ],
+      "certainty": "fact",
+      "sources": [
+        {
+          "ref": "sgw-saka",
+          "locator": "「鏑木坂」"
+        }
+      ],
+      "verifiedAt": "2026-12-18"
+    },
+    {
+      "id": "nm-saka-saikachi",
+      "name": "さいかち坂",
+      "kana": "さいかちざか",
+      "nameKind": "slope",
+      "summary": "坂の右手に「さいかち原」があったという説と、両側にさいかちの木があったという説が伝わります。",
+      "origin": "坂の右手に「さいかち原」があったためとも、坂の両側にさいかちの木が生えていたためとも伝わる。",
+      "description": "荏原新橋付近で立会川と交わる中原街道を、大井町線のガードまで上る坂。大正時代までは、清水山と亀の子島（山）の崖にはさまれ、木や草が茂って昼も暗かったという。近年まで登り口にさいかちの木が残っていた。旗の台6-22付近、管理は東京都。",
+      "areas": [
+        "ebara"
+      ],
+      "categories": [
+        "placename"
+      ],
+      "certainty": "tradition",
+      "variants": [
+        {
+          "claim": "両側にさいかちの木が並んでいたことによる、とする説。",
+          "ref": "sgw-saka",
+          "locator": "「さいかち坂」"
+        }
+      ],
+      "sources": [
+        {
+          "ref": "sgw-saka",
+          "locator": "「さいかち坂」"
+        }
+      ],
+      "verifiedAt": "2026-12-18"
+    },
+    {
+      "id": "nm-saka-kanariya",
+      "name": "カナリヤ坂",
+      "kana": "かなりやざか",
+      "nameKind": "slope",
+      "summary": "昭和30年ごろ、中学校の校長先生と坂の途中の鳥獣店の主人が相談して付けた名です。",
+      "origin": "昭和30年ごろ、荏原第五中学校の校長と、坂の途中にあった鳥獣店の主人が話し合い、人気があって響きのよい「カナリヤ」を坂の名にした。",
+      "description": "旗の台5-8付近。管理は品川区。",
+      "areas": [
+        "ebara"
+      ],
+      "categories": [
+        "placename"
+      ],
+      "certainty": "fact",
+      "sources": [
+        {
+          "ref": "sgw-saka",
+          "locator": "「カナリヤ坂」"
+        }
+      ],
+      "verifiedAt": "2026-12-18"
+    },
+    {
+      "id": "nm-saka-heiwa",
+      "name": "平和坂",
+      "kana": "へいわざか",
+      "nameKind": "slope",
+      "summary": "昭和23年に「平和坂通り商店会」ができたとき、この名が付きました。",
+      "origin": "昭和23年に「平和坂通り商店会」ができ、そのとき坂にも平和坂の名が付いた。",
+      "description": "大正期には、一帯は荏原郡品川町大字北品川の三ツ木耕地にあたり、坂から上の道は有隣社通りとも呼ばれた。西品川2-9付近、管理は品川区。",
+      "areas": [
+        "osaki"
+      ],
+      "categories": [
+        "placename"
+      ],
+      "certainty": "fact",
+      "sources": [
+        {
+          "ref": "sgw-saka",
+          "locator": "「平和坂」"
+        }
+      ],
+      "verifiedAt": "2026-12-18"
+    },
+    {
+      "id": "nm-saka-mitsui",
+      "name": "三井坂",
+      "kana": "みついざか",
+      "nameKind": "slope",
+      "summary": "この一帯にかつて三井農園・三井文庫があったことによる名です。",
+      "origin": "戸越公園、戸越小学校、文庫の森（国文学研究資料館の跡地）のあたりは、かつて三井農園と三井文庫が置かれた土地で、坂の名はそれにちなむ。",
+      "description": "戸越銀座通りから戸越小学校へ向かう坂。途中の民家の塀に、昭和2年11月建立の「三井坂」の小さな石標が残る。戸越2-7付近、管理は品川区。",
+      "areas": [
+        "ebara"
+      ],
+      "categories": [
+        "placename"
+      ],
+      "certainty": "fact",
+      "variants": [
+        {
+          "claim": "区の一覧は豊町一丁目付近、個別ページは戸越2-7付近とし、場所の記載が一致しない。",
+          "ref": "sgw-saka",
+          "locator": "「三井坂」"
+        }
+      ],
+      "sources": [
+        {
+          "ref": "sgw-saka",
+          "locator": "「三井坂」"
+        }
+      ],
+      "verifiedAt": "2026-12-18"
+    },
+    {
+      "id": "nm-saka-hachiman-togoshi",
+      "name": "八幡坂（戸越）",
+      "kana": "はちまんざか",
+      "nameKind": "slope",
+      "summary": "戸越八幡神社の脇を抜ける坂です。公式ページに由来は明記されていません。",
+      "origin": null,
+      "description": "戸越銀座通りから戸越八幡神社の脇を抜ける坂。戸越二丁目内、管理は品川区。小山にも同名の八幡坂がある。",
+      "areas": [
+        "ebara"
+      ],
+      "categories": [
+        "placename"
+      ],
+      "certainty": "fact",
+      "relatedNames": [
+        "nm-saka-hachiman-koyama"
+      ],
+      "sources": [
+        {
+          "ref": "sgw-saka",
+          "locator": "「八幡坂」"
+        }
+      ],
+      "verifiedAt": "2026-12-18"
+    },
+    {
+      "id": "nm-saka-miyamae",
+      "name": "宮前坂",
+      "kana": "みやまえざか",
+      "nameKind": "slope",
+      "summary": "近くに行慶寺と戸越八幡神社があるため、「宮前通り」と呼ばれ、その名が坂に付きました。",
+      "origin": "戸越銀座通りと戸越公園駅を結ぶこの通りは、行慶寺と戸越八幡神社が近いため「宮前通り」と呼ばれ、坂の名もこれによる。",
+      "description": "戸越2-5付近。管理は品川区。",
+      "areas": [
+        "ebara"
+      ],
+      "categories": [
+        "placename"
+      ],
+      "certainty": "fact",
+      "sources": [
+        {
+          "ref": "sgw-saka",
+          "locator": "「宮前坂」"
+        }
+      ],
+      "verifiedAt": "2026-12-18"
+    },
+    {
+      "id": "nm-saka-shimizu",
+      "name": "清水坂",
+      "kana": "しみずざか",
+      "nameKind": "slope",
+      "summary": "公式は、清水坂の名の由来は不明としています。",
+      "origin": null,
+      "description": "戸越3-2付近。管理は品川区。",
+      "areas": [
+        "ebara"
+      ],
+      "categories": [
+        "placename"
+      ],
+      "certainty": "fact",
+      "sources": [
+        {
+          "ref": "sgw-saka",
+          "locator": "「清水坂」"
+        }
+      ],
+      "verifiedAt": "2026-12-18"
     }
   ]
 };
