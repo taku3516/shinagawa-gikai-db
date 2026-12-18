@@ -1,6 +1,6 @@
 // 自動生成ファイル。scripts/collect_events.py で更新する。
 window.SHINAGAWA_EVENTS = {
-  "generatedAt": "2026-12-18T11:35:32.151348Z",
+  "generatedAt": "2026-12-18T21:18:22.852250Z",
   "events": [
     {
       "id": "8c8e2e66944f32bfab29",
@@ -1721,29 +1721,6 @@ window.SHINAGAWA_EVENTS = {
       "endDate": "2026-10-14"
     },
     {
-      "id": "0fdf4a53173e91f6b621",
-      "title": "大井町イルミネーション 2026",
-      "summary": "2026年10月31日(土)~2027年1月11日(月・祝) 17:00~23:00 開催場所 大井町駅前中央通り 交通アクセス JR・りんかい線・東急大井町線 大井町駅 徒歩1分 マップ イベントカレンダー一覧に戻る 周辺スポット スポット The TAILOR YARD MAIN DINING 2026年9月9日",
-      "url": "https://shinagawa-kanko.or.jp/event/ooiillumi2026/",
-      "sourceId": "kanko",
-      "source": "しながわ観光協会",
-      "category": "文化・観光・スポーツ",
-      "dates": [
-        "2026-09-09",
-        "2026-10-31",
-        "2027-01-11"
-      ],
-      "startTime": "17:00",
-      "endTime": "23:00",
-      "timeText": "2026年10月31日(土)~2027年1月11日(月・祝) 17:00~23:00 開催場所 大井町駅前中央通り 交通アクセス JR・りんかい線・東急大井町線",
-      "place": "",
-      "application": "",
-      "deadline": "",
-      "confidence": "published",
-      "startDate": "2026-09-09",
-      "endDate": "2027-01-11"
-    },
-    {
       "id": "204c4123b9566b851ade",
       "title": "難病療養支援教室のご案内（大井保健センター）",
       "summary": "各保健センターにて、難病で在宅療養をされている方向けにリハビリ教室や音楽療法、交流会を開催しております。リハビリ教室ではパーキンソン病や脊髄小脳変性症などの神経難病の患者さんとそのご家族が参加できます。音楽療法やつどいでは難病患者さんやそのご家族が参加できます。療養生活における情報交換や悩みなどを話し合い、生きがいや楽しみを見つける場として開催しています。お気軽にご参加ください。事業内容やお申し込みなどについては、各保健センターへお問い合わせください。",
@@ -2958,26 +2935,26 @@ window.SHINAGAWA_EVENTS = {
       "endDate": "2026-10-31"
     },
     {
-      "id": "39d7a5ef70e419ed4e36",
-      "title": "大井競馬場再整備で最後の「東京メガイルミ」 近隣在住、在勤学者に特典も",
-      "summary": "イルミネーションイベント「東京メガイルミ2026-2027」が10月31日、東京シティ競馬（大井競馬場、品川区勝島2）で始まった。 #品川経済新聞",
-      "url": "https://shinagawa.keizai.biz/headline/5109",
-      "sourceId": "news",
-      "source": "品川経済新聞",
-      "category": "地域イベント",
+      "id": "0fdf4a53173e91f6b621",
+      "title": "大井町イルミネーション 2026",
+      "summary": "2026年10月31日(土)~2027年1月11日(月・祝) 17:00~23:00 開催場所 大井町駅前中央通り 交通アクセス JR・りんかい線・東急大井町線 大井町駅 徒歩1分 マップ イベントカレンダー一覧に戻る 周辺スポット スポット とんかつ 丸八本店 2018年3月9日 昭和30年創業 人気の秘密はひと手",
+      "url": "https://shinagawa-kanko.or.jp/event/ooiillumi2026/",
+      "sourceId": "kanko",
+      "source": "しながわ観光協会",
+      "category": "文化・観光・スポーツ",
       "dates": [
-        "2026-10-31"
+        "2026-10-31",
+        "2027-01-11"
       ],
-      "startTime": "",
-      "endTime": "",
-      "timeText": "",
-      "place": "大井 勝島 大井競馬場",
+      "startTime": "17:00",
+      "endTime": "23:00",
+      "timeText": "2026年10月31日(土)~2027年1月11日(月・祝) 17:00~23:00 開催場所 大井町駅前中央通り 交通アクセス JR・りんかい線・東急大井町線",
+      "place": "",
       "application": "",
       "deadline": "",
-      "confidence": "estimated",
-      "newsId": "bfc485834043723ff476",
+      "confidence": "published",
       "startDate": "2026-10-31",
-      "endDate": "2026-10-31"
+      "endDate": "2027-01-11"
     },
     {
       "id": "3177c625493863c33884",
@@ -3070,28 +3047,6 @@ window.SHINAGAWA_EVENTS = {
       "confidence": "official",
       "startDate": "2026-11-03",
       "endDate": "2027-02-11"
-    },
-    {
-      "id": "c7e573f42179b30a75ff",
-      "title": "【速報】戸越銀座商店街で火事 中華料理店から出火 現在も延焼中（2026年11月4日掲載）",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBtOU1jMGxocFF4MUJNZGFIeG5CT3ZtNEowOWZaYmRrbjBJNE02aTNyZ2RYNlhfRFVFMDd6MzNMRGNKM3FEVkxieXpiWWQ0SEdUVmdpSFMyaE1rYThxU0hpa09qUXVqRGQ4emZiTTA1WFhFXzFrRTZDMDgwQlI?oc=5",
-      "sourceId": "news",
-      "source": "Googleニュース（戸越・中延・旗の台・武蔵小山）",
-      "category": "地域イベント",
-      "dates": [
-        "2026-11-04"
-      ],
-      "startTime": "",
-      "endTime": "",
-      "timeText": "",
-      "place": "戸越 戸越銀座商店街",
-      "application": "",
-      "deadline": "",
-      "confidence": "estimated",
-      "newsId": "3411aaa2bae9d5ed6fc5",
-      "startDate": "2026-11-04",
-      "endDate": "2026-11-04"
     },
     {
       "id": "9a4021e99d048bb1b84c",
@@ -3611,7 +3566,7 @@ window.SHINAGAWA_EVENTS = {
     {
       "id": "02cb779466e040ca1e46",
       "title": "【終了】立会川龍馬通り繁栄会「龍馬祭」",
-      "summary": "2026年11月14日(土) 11:00~16:00 開催場所 立会川駅周辺 交通アクセス 京急線 立会川駅 徒歩1分 URL マップ イベントカレンダー一覧に戻る 周辺スポット スポット Yummy Bakery(ヤミーベーカリー) 2",
+      "summary": "2026年11月14日(土) 11:00~16:00 開催場所 立会川駅周辺 交通アクセス 京急線 立会川駅 徒歩1分 URL マップ イベントカレンダー一覧に戻る 周辺スポット スポット 天祖・諏訪神社 2018年3月12日 漁師町の気",
       "url": "https://shinagawa-kanko.or.jp/event/ryoumasai2026/",
       "sourceId": "kanko",
       "source": "しながわ観光協会",
@@ -4246,7 +4201,7 @@ window.SHINAGAWA_EVENTS = {
     {
       "id": "3bdf0afa6cf4dad8469c",
       "title": "【終了】小山八幡神社 「新嘗祭」・「ご飯に合うおかずフェス」",
-      "summary": "2026年11月22日(日) 開催場所 小山八幡神社 東京都品川区荏原7-5-14 交通アクセス 東急目黒線 西小山駅 徒歩7分 URL 備考 ※状況により内容が変更される場合があります。 マップ イベントカレンダー一覧に戻る 周辺スポット スポット 【移転】Pas",
+      "summary": "2026年11月22日(日) 開催場所 小山八幡神社 東京都品川区荏原7-5-14 交通アクセス 東急目黒線 西小山駅 徒歩7分 URL 備考 ※状況により内容が変更される場合があります。 マップ イベントカレンダー一覧に戻る 周辺スポット スポット つたや一粋庵",
       "url": "https://shinagawa-kanko.or.jp/event/koyama-niname2026/",
       "sourceId": "kanko",
       "source": "しながわ観光協会",
@@ -4544,7 +4499,7 @@ window.SHINAGAWA_EVENTS = {
     {
       "id": "01f012ce60bdd775f861",
       "title": "【終了】第10回 大井蔵王権現神社「ごんげん市」",
-      "summary": "2026年11月29日(日) 12:00~18:00 開催場所 大井蔵王権現神社前 東京都品川区大井1-14-8 交通アクセス JR・東急大井町線・りんかい線 大井町駅西口 徒歩5分 マップ イベントカレンダー一覧に戻る 周辺スポット スポット しながわ防災体験館 2019年3月14日 区役所で最新技術を使った本格的",
+      "summary": "2026年11月29日(日) 12:00~18:00 開催場所 大井蔵王権現神社前 東京都品川区大井1-14-8 交通アクセス JR・東急大井町線・りんかい線 大井町駅西口 徒歩5分 マップ イベントカレンダー一覧に戻る 周辺スポット スポット ステーキハウスB&M(ビーエム)大井本店 2018年3月9日 「手間」と",
       "url": "https://shinagawa-kanko.or.jp/event/gongenichi10/",
       "sourceId": "kanko",
       "source": "しながわ観光協会",
@@ -5996,25 +5951,24 @@ window.SHINAGAWA_EVENTS = {
       "endDate": "2027-01-10"
     },
     {
-      "id": "4137203525bc083326bc",
+      "id": "77358b8c16939e350f0b",
       "title": "【12月19日開催】しながわスポーツフェスタ",
-      "summary": "しながわスポーツフェスタは、品川区にある4つの地域スポーツクラブ（スポクラ・しながわ、荏原B地域スポーツクラブ、地域クラブebaraA、大井八潮地域スポーツクラブTOYS）が、合同で開催するスポーツ体験イベントです。ご家族でぜひ遊びに来て、いろんなスポーツを体験してください。",
+      "summary": "しながわスポーツフェスタは、品川区にある4つの地域スポーツクラブ（スポクラ・しながわ、荏原B地域スポーツクラブ、地域クラブebaraA、大井八潮地域スポーツクラブTOYS）が、合同で開催するスポーツ体験イベントです。ご家族でぜひ遊びに来て、いろんなスポーツを体験してください。 しながわスポーツフェスタは、品川区にある4つの地域スポーツクラブ（スポクラ・しながわ、荏原B地域スポーツクラブ、地域クラブebaraA、大井八潮地域スポーツクラブTOYS）が、合同で開催するスポーツ体…",
       "url": "https://www.city.shinagawa.tokyo.jp/bunka/sports/1009525/1012494.html",
-      "sourceId": "city-calendar",
-      "source": "品川区 イベントカレンダー",
-      "category": "文化・観光・スポーツ",
+      "sourceId": "news",
+      "source": "品川区 新着情報",
+      "category": "地域イベント",
       "dates": [
         "2026-12-19"
       ],
-      "startTime": "13:30",
-      "endTime": "16:45",
-      "timeText": "午後1時30分から午後4時45分まで ※受付時間は13時15分から16時15分まで",
-      "place": "総合体育館（住所：東五反田2-11-2）",
-      "application": "不要",
+      "startTime": "",
+      "endTime": "",
+      "timeText": "",
+      "place": "荏原 八潮 大井",
+      "application": "",
       "deadline": "",
-      "periods": [],
-      "confidence": "official",
-      "alsoSeenIn": [],
+      "confidence": "estimated",
+      "newsId": "e3d8ec9bc2fdf2961755",
       "startDate": "2026-12-19",
       "endDate": "2026-12-19"
     },
@@ -6199,7 +6153,7 @@ window.SHINAGAWA_EVENTS = {
     {
       "id": "f8bd6966893040d9a2d7",
       "title": "第13回 品川蕪品評会",
-      "summary": "2026年12月20日(日) 10:00~13:00 開催場所 聖蹟公園 品川区北品川2-7-21 交通アクセス 京急新馬場駅 徒歩4分 料金 観覧無料 備考 ※イベント内容は、都合により変更となる場合があります。 ※荒天候の場合のみ中止。 マップ イベントカレンダー一覧に戻る 周辺スポット スポット 八ツ山橋 20",
+      "summary": "2026年12月20日(日) 10:00~13:00 開催場所 聖蹟公園 品川区北品川2-7-21 交通アクセス 京急新馬場駅 徒歩4分 料金 観覧無料 備考 ※イベント内容は、都合により変更となる場合があります。 ※荒天候の場合のみ中止。 マップ イベントカレンダー一覧に戻る 周辺スポット スポット せんべい処 あ",
       "url": "https://shinagawa-kanko.or.jp/event/shinagawakabu13/",
       "sourceId": "kanko",
       "source": "しながわ観光協会",
@@ -6253,6 +6207,28 @@ window.SHINAGAWA_EVENTS = {
       ],
       "startDate": "2026-12-20",
       "endDate": "2026-12-20"
+    },
+    {
+      "id": "b046a3eccacc024a15de",
+      "title": "【能登地震から3年】能登発の防災スタートアップが、12月21日（月）東京都内で事業報告会を開催。災害時／平時に力を発揮する人材の育成・評価事業を開始",
+      "summary": "[株式会社Mutubi] 能登発の防災スタートアップ、株式会社Mutubi（本社：石川県金沢市、代表取締役：加藤愛梨）は、2026年12月21日（月）、東京・天王洲のCreation Camp TENNOZにて事業報告会を開催し、報道関係者の取材を受け付け...",
+      "url": "https://prtimes.jp/main/html/rd/p/000000006.000148016.html",
+      "sourceId": "news",
+      "source": "PR TIMES",
+      "category": "地域イベント",
+      "dates": [
+        "2026-12-21"
+      ],
+      "startTime": "",
+      "endTime": "",
+      "timeText": "",
+      "place": "天王洲",
+      "application": "",
+      "deadline": "",
+      "confidence": "estimated",
+      "newsId": "711fc5d5caea2c0ada7b",
+      "startDate": "2026-12-21",
+      "endDate": "2026-12-21"
     },
     {
       "id": "c502a56bdf511cff2e32",
@@ -7493,7 +7469,7 @@ window.SHINAGAWA_EVENTS = {
       "sourceId": "city-calendar",
       "source": "品川区 イベントカレンダー",
       "status": "ok",
-      "accepted": 99
+      "accepted": 98
     },
     {
       "sourceId": "gikai-committee",
@@ -7513,7 +7489,7 @@ window.SHINAGAWA_EVENTS = {
       "sourceId": "news",
       "source": "区のニュース",
       "status": "ok",
-      "accepted": 82
+      "accepted": 81
     }
   ]
 };
