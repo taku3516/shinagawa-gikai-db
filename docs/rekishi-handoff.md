@@ -76,6 +76,7 @@ AGENTS.md と docs/rekishi-plan.md を読んでから始めてください。
 | `scripts/merge_rekishi_events.py` | 下書きJSONを `data/rekishi-events.js` に追記 |
 | `scripts/check_rekishi_data.py` | データの検査（和暦の検算を含む） |
 | `scripts/prepare_rekishi_places.py` | 地点データの生成（`rekishi-places.js` は生成物） |
+| `scripts/prepare_geoshape_boundaries.py` | 古地図に重ねる区域の変遷・町丁の境界の生成（`rekishi-boundaries.js` は生成物。`--source-dir` で取得済みのファイルからも作れる） |
 
 使い方は `AGENTS.md` の「出典を増やすときの手順」にある。
 

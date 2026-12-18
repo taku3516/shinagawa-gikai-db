@@ -49,8 +49,8 @@
   ].map((layer) => ({ ...layer, maxNativeZoom: 16, credit: GSI_CREDIT,
     url: `${GSI}/${layer.id}/{z}/{x}/{y}.png` }));
 
-  /** @param {string} search @param {string[]} eras @param {string[]} bases @param {string[]} areas */
-  function readView(search, eras, bases, areas) {
+  /** @param {string} search @param {string[]} eras @param {string[]} bases @param {string[]} areas @param {string[]} boundaries 重ねられる区域の変遷の ID */
+  function readView(search, eras, bases, areas, boundaries = []) {
     const params = new URLSearchParams(search);
     /** @param {string} key @param {number} min @param {number} max @param {number} fallback @param {number} step */
     function number(key, min, max, fallback, step = 0) {
@@ -70,7 +70,8 @@
       base: choice("base", bases, "pale"), mode: choice("mode", ["split", "fade"], "fade"),
       opacity: number("opacity", 0, 100, 70, 5), split: number("split", 0, 100, 50, 1),
       area: choice("area", areas, ""), places: params.get("places") === "1",
-      terrain: choice("terrain", terrains.map((x) => x.id), "")
+      terrain: choice("terrain", terrains.map((x) => x.id), ""),
+      admin: choice("admin", boundaries, ""), towns: params.get("towns") === "1"
     };
   }
 
@@ -78,7 +79,7 @@
   function shareUrl(location, state) {
     const url = new URL(location);
     if (url.protocol === "file:") url.href = "https://taku3516.github.io/shinagawa-gikai-db/rekishi-kochizu.html";
-    url.search = new URLSearchParams({ ...state, places: state.places ? "1" : "0" }).toString();
+    url.search = new URLSearchParams({ ...state, places: state.places ? "1" : "0", towns: state.towns ? "1" : "0" }).toString();
     url.hash = "";
     return url.href;
   }
@@ -91,5 +92,24 @@
     return `polygon(${x}px ${y}px, ${right}px ${y}px, ${right}px ${bottom}px, ${x}px ${bottom}px)`;
   }
 
-  globalThis.KochizuState = { historical, photos, terrains, GSI_CREDIT, readView, shareUrl, clip };
+  /** 町丁名から「○丁目」を除く。地名の由来の現町名（大井、東五反田など）と同じ形になる。 */
+  /** @param {string} name @returns {string} */
+  function townStem(name) {
+    return name.replace(/[一二三四五六七八九十]+丁目$/, "");
+  }
+
+  /** 基準日（YYYY-MM-DD）を「1950年10月1日」の形にする。 */
+  /** @param {string} day @returns {string} */
+  function dayText(day) {
+    const [year, month, date] = day.split("-").map(Number);
+    return `${year}年${month}月${date}日`;
+  }
+
+  /** 同じ形が続いた期間の表示。1日だけなら、その日だけ。 */
+  /** @param {string} from @param {string} to @returns {string} */
+  function rangeLabel(from, to) {
+    return from === to ? dayText(from) : `${dayText(from)}〜${dayText(to)}`;
+  }
+
+  globalThis.KochizuState = { historical, photos, terrains, GSI_CREDIT, readView, shareUrl, clip, townStem, dayText, rangeLabel };
 })();

@@ -43,6 +43,9 @@
     .fade input[type="range"] { width:100%; min-height:44px; }
     .fade-ends { display:flex; justify-content:space-between; color:var(--c-ink-soft); font-size:calc(12px * var(--fs)); }
 
+    /* 区域・町丁の線は自前のペーンに描く。サイト共通の svg { max-width:100% } が効くと、
+       幅0のペーンの中で線の幅が0に潰れて何も見えなくなる（Leaflet 標準の打ち消しは overlay-pane だけ）。 */
+    .leaflet-ward-pane svg, .leaflet-town-pane svg { max-width:none !important; max-height:none !important; }
     .overlay-toggle { display:inline-flex; align-items:center; gap:8px; min-height:44px; font-size:calc(13px * var(--fs)); font-weight:700; }
     /* チェックボックス自体も押せる大きさにする。囲みのラベル全体が
        押せるようにはしてあるが、四角だけを狙う人もいるため。 */
@@ -160,6 +163,25 @@
         </div>
         <p class="locate-status" id="locate-status" role="status">現在地は、押したときだけこの端末の中で使い、どこにも送りません。</p>
 
+        <div class="control-row">
+          <div class="control-field">
+            <label for="admin">品川区の区域の変遷を重ねる</label>
+            <select id="admin"><option value="">重ねない</option></select>
+          </div>
+          <div class="control-field">
+            <span class="chips-label">いまの町丁</span>
+            <label class="overlay-toggle">
+              <input type="checkbox" id="show-towns" />
+              町丁の境界を重ねる（令和2年国勢調査）
+            </label>
+          </div>
+          <div class="control-field">
+            <label for="town-jump">町丁へ移動</label>
+            <select id="town-jump" disabled><option value="">選んでください</option></select>
+          </div>
+        </div>
+        <p class="locate-status" id="boundary-status" role="status"></p>
+
         <label class="overlay-toggle">
           <input type="checkbox" id="show-places" />
           史跡・寺社の位置を重ねる（選んだ地域だけ）
@@ -267,6 +289,10 @@
       const spotSelect = document.getElementById("spot");
       const locateButton = document.getElementById("locate");
       const locateStatus = document.getElementById("locate-status");
+      const adminSelect = document.getElementById("admin");
+      const showTowns = document.getElementById("show-towns");
+      const boundaryStatus = document.getElementById("boundary-status");
+      const townJump = document.getElementById("town-jump");
 
       eraSelect.innerHTML = ERAS.map((x, index) =>
         `<option value="${esc(x.id)}"${index === 0 ? " selected" : ""}>${esc(x.label)}</option>`).join("");
@@ -317,6 +343,11 @@
       let eraLayer = null;
       let terrainLayer = null;
       let hereLayer = null;
+      let adminLayer = null;
+      let townLayer = null;
+      // 境界データは約650KBあるので、重ねると選んだときに初めて読み込む
+      let boundaryData = null;
+      let boundaryRequest = null;
       const placeLayer = L.layerGroup();
 
       function tileUrl(id, ext) {
@@ -339,6 +370,7 @@
       mode.value = initial.mode;
       split.value = initial.split;
       terrainSelect.value = initial.terrain;
+      showTowns.checked = initial.towns;
 
       /** @param {object} source @param {string} pane */
       function layer(source, pane) {
@@ -353,7 +385,8 @@
         share.href = KochizuState.shareUrl(location.href, {
           lat:center.lat.toFixed(6), lng:center.lng.toFixed(6), zoom:map.getZoom(),
           era:eraSelect.value, base:baseSelect.value, area:areaSelect.value, places:showPlaces.checked,
-          mode:mode.value, split:split.value, opacity:opacityInput.value, terrain:terrainSelect.value
+          mode:mode.value, split:split.value, opacity:opacityInput.value, terrain:terrainSelect.value,
+          admin:adminSelect.value, towns:showTowns.checked
         });
         status.textContent = "";
       }
@@ -394,7 +427,127 @@
         const lower = sources.find((x) => x.id === baseSelect.value);
         const terrain = TERRAINS.find((x) => x.id === terrainSelect.value);
         captionBox.innerHTML = `左・上：${esc(upper.label)}（${upper.credit || GSI_CREDIT}）　右・下：${esc(lower.label)}（${lower.credit || GSI_CREDIT}）`
-          + (terrain ? `　重ねている地形：${esc(terrain.label)}（${terrain.credit}）。${esc(terrain.note)}` : "");
+          + (terrain ? `　重ねている地形：${esc(terrain.label)}（${terrain.credit}）。${esc(terrain.note)}` : "")
+          + boundaryCredit();
+      }
+
+      // ---- 境界の重ね合わせ（Geoshape・CODH） ----
+      // 区域の変遷は、行政界変遷DB（点線）と国土数値情報（実線）で線の種類を変える。
+      // 色だけで区別しないのは、色の見分けがつきにくい人や白黒印刷でも読めるようにするため。
+      const WARD_STYLE = {
+        hensen: { color:"#b32d00", weight:3, dashArray:"8 6", fillColor:"#b32d00", fillOpacity:0.05, interactive:false },
+        kokudo: { color:"#b32d00", weight:3, fillColor:"#b32d00", fillOpacity:0.05, interactive:false }
+      };
+      const TOWN_STYLE = { color:"#0017c1", weight:1.5, fill:true, fillOpacity:0 };
+      const BOUNDARY_CAUTION = "区域の形は配信元データの精度の限界で、当時の行政区域を正確に表しているとは限りません。正確な位置が必要なときは、古地図などの資料で確かめてください。";
+
+      // 地名の由来の「現町名」と、町丁名から丁目を除いたものを結ぶ
+      const currentTownNames = new Map((DB.rekishiNames?.items || [])
+        .filter((item) => item.nameKind === "current-town").map((item) => [item.name, item]));
+      const townLayers = new Map();
+
+      function currentSnapshot() {
+        return boundaryData?.snapshots.find((x) => x.id === adminSelect.value) || null;
+      }
+
+      /** 画面下の出典文のうち、境界の分。重ねているものだけ並べる。 */
+      function boundaryCredit() {
+        if (!boundaryData) return "";
+        const snapshot = currentSnapshot();
+        return (snapshot ? `　重ねている区域：${esc(KochizuState.rangeLabel(snapshot.from, snapshot.to))}（${esc(boundaryData.sources[snapshot.source].credit)}）` : "")
+          + (showTowns.checked ? `　重ねている町丁：${esc(boundaryData.sources.town.credit)}` : "");
+      }
+
+      function loadBoundaries() {
+        boundaryRequest = boundaryRequest || new Promise((resolve, reject) => {
+          const script = document.createElement("script");
+          script.src = "data/rekishi-boundaries.js";
+          script.onload = () => {
+            const data = window.SHINAGAWA_DB?.rekishiBoundaries;
+            if (data && data.snapshots?.length) resolve(data);
+            else reject(new Error("境界データが空でした"));
+          };
+          script.onerror = () => reject(new Error("境界データのファイルを取得できませんでした"));
+          document.head.appendChild(script);
+        });
+        return boundaryRequest;
+      }
+
+      function describeSnapshot() {
+        const snapshot = currentSnapshot();
+        if (!snapshot) {
+          boundaryStatus.textContent = "";
+          return;
+        }
+        const source = boundaryData.sources[snapshot.source];
+        const line = snapshot.source === "hensen" ? "点線" : "実線";
+        boundaryStatus.textContent = `赤い${line}が、${KochizuState.rangeLabel(snapshot.from, snapshot.to)}の品川区の区域です（${source.label}）。`
+          + (snapshot.count > 1 ? `この期間の基準日 ${snapshot.count} 時点は、ほぼ同じ形でした。` : "")
+          + (snapshot.note ? snapshot.note : "") + BOUNDARY_CAUTION;
+      }
+
+      function drawAdmin() {
+        if (adminLayer) map.removeLayer(adminLayer);
+        adminLayer = null;
+        const snapshot = currentSnapshot();
+        if (snapshot) {
+          adminLayer = L.geoJSON({ type:"Feature", properties:{}, geometry:snapshot.geometry },
+            { pane:"ward", style: WARD_STYLE[snapshot.source] }).addTo(map);
+        }
+        describeSnapshot();
+        updateCaption();
+        updateShare();
+      }
+
+      /** 町丁の吹き出し。現町名の由来があれば、地名のページへつなぐ。 */
+      function townPopup(town) {
+        const origin = currentTownNames.get(KochizuState.townStem(town.name));
+        const people = [town.population != null ? `人口 ${town.population.toLocaleString("ja-JP")}人` : "",
+          town.households != null ? `世帯数 ${town.households.toLocaleString("ja-JP")}` : ""].filter(Boolean).join("・");
+        return `<h2>${esc(town.name)}</h2>
+          ${people ? `<p>令和2年国勢調査　${esc(people)}</p>` : ""}
+          ${origin ? `<p><a href="rekishi-chimei.html#${encodeURIComponent(origin.id)}">「${esc(origin.name)}」の地名の由来を読む</a></p>` : ""}`;
+      }
+
+      function drawTowns() {
+        if (townLayer) map.removeLayer(townLayer);
+        townLayer = null;
+        townLayers.clear();
+        if (boundaryData && showTowns.checked) {
+          townLayer = L.geoJSON(boundaryData.towns.map((town) => ({ type:"Feature", properties:{ code:town.code }, geometry:town.geometry })),
+            { pane:"town", style:TOWN_STYLE, onEachFeature: (feature, polygon) => {
+              const town = boundaryData.towns.find((x) => x.code === feature.properties.code);
+              polygon.bindPopup(townPopup(town), { maxWidth: 300 });
+              townLayers.set(town.code, polygon);
+            } }).addTo(map);
+        }
+        updateCaption();
+        updateShare();
+      }
+
+      function onBoundariesLoaded(data) {
+        boundaryData = data;
+        const group = (source) => `<optgroup label="${esc(data.sources[source].label)}">${data.snapshots.filter((x) => x.source === source)
+          .map((x) => `<option value="${esc(x.id)}">${esc(KochizuState.rangeLabel(x.from, x.to))}</option>`).join("")}</optgroup>`;
+        adminSelect.innerHTML = '<option value="">重ねない</option>' + group("hensen") + group("kokudo");
+        townJump.innerHTML = '<option value="">選んでください</option>' + data.towns
+          .map((town) => `<option value="${esc(town.code)}">${esc(town.name)}</option>`).join("");
+        townJump.disabled = false;
+        // 共有リンクに入っていた区域は、選択肢ができてから復元する
+        adminSelect.value = KochizuState.readView(location.search, ERAS.map((x) => x.id), sources.map((x) => x.id), [],
+          data.snapshots.map((x) => x.id)).admin;
+        adminSelect.disabled = false;
+        boundaryStatus.textContent = "";
+        drawAdmin();
+        drawTowns();
+      }
+
+      function onBoundariesFailed(error) {
+        boundaryStatus.textContent = `区域の変遷と町丁の境界を読み込めませんでした（${error && error.message ? error.message : error}）。ページを再読み込みしてください。`;
+      }
+
+      function startBoundaries() {
+        loadBoundaries().then(onBoundariesLoaded, onBoundariesFailed);
       }
 
       function setTerrain() {
@@ -473,9 +626,18 @@
         map.createPane("historical").style.zIndex = 250;
         // 地形は分割表示の切り取りの影響を受けず、地図全体に重ねる
         map.createPane("terrain").style.zIndex = 350;
+        // 区域の線と町丁の線は、地形より上、ピンより下
+        map.createPane("ward").style.zIndex = 380;
+        map.createPane("town").style.zIndex = 385;
         setLayers();
         setTerrain();
         drawPlaces();
+        // 境界データは大きいので、地図が出てから読み込む（選択肢はそれまで選べない）
+        adminSelect.innerHTML = '<option value="">読み込み中…</option>';
+        adminSelect.disabled = true;
+        boundaryStatus.textContent = "区域の変遷と町丁の境界データを読み込んでいます…";
+        if (document.readyState === "complete") setTimeout(startBoundaries, 0);
+        else window.addEventListener("load", () => setTimeout(startBoundaries, 0), { once: true });
         map.on("move zoom resize", updateClip);
         map.on("moveend", updateShare);
       } catch (error) {
@@ -486,6 +648,22 @@
       eraSelect.addEventListener("change", setLayers);
       baseSelect.addEventListener("change", setLayers);
       terrainSelect.addEventListener("change", setTerrain);
+      adminSelect.addEventListener("change", drawAdmin);
+      showTowns.addEventListener("change", drawTowns);
+      townJump.addEventListener("change", () => {
+        const polygon = townLayers.get(townJump.value);
+        if (!polygon) {
+          // 町丁の境界を重ねていないときは、先に重ねてから寄せる
+          if (townJump.value && !showTowns.checked) {
+            showTowns.checked = true;
+            drawTowns();
+            townJump.dispatchEvent(new Event("change"));
+          }
+          return;
+        }
+        map.fitBounds(polygon.getBounds(), { padding: [40, 40], maxZoom: 17 });
+        polygon.openPopup();
+      });
       spotSelect.addEventListener("change", () => {
         const place = placeById.get(spotSelect.value);
         if (!place) return;
