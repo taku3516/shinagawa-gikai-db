@@ -48,6 +48,8 @@ ALLOWED_REFS = {
     "sgw-rekishikan-kaisetsu-15", "bunka-online", "tokyo-kaijo-koen-shokai", "shinagawa-hyakka",
     "shinagawa-hanakaido", "sgw-kanko-yatsuyama-bashi", "shinagawa-shukuhyakka",
     "aktio-kotogoegawa",
+    "sgw-hikari-mizube",
+    "sgw-kanko-lightup-bridges",
 }
 
 
