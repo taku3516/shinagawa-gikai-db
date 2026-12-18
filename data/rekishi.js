@@ -174,6 +174,20 @@ window.SHINAGAWA_DB.rekishi = {
       "note": "『新編武蔵風土記稿』などを引いて、立会川に架かる橋の位置と名の由来を書く。浜川橋・弁天橋・桜橋・月見橋の由来を確かめるのに使った。名の由来の一部は書き手の推測として書かれている。"
     },
     {
+      "id": "sgw-kanko-yatsuyama-bashi",
+      "label": "しながわ観光協会「八ツ山橋」",
+      "publisher": "しながわ観光協会",
+      "url": "https://shinagawa-kanko.or.jp/spot/yatsuyamabashi/",
+      "note": "八ッ山橋の架橋の年と架け替えの年、八ッ山の地名の由来（岬が八つあったこと）を使う。"
+    },
+    {
+      "id": "shinagawa-shukuhyakka",
+      "label": "品川宿百科（はぐれぐも）「八ッ山橋」",
+      "publisher": "はぐれぐも",
+      "url": "https://hagure.jp/sina/",
+      "note": "八ッ山橋の項（資源No.137、しながわ百景No.017）。架橋の事情、歴代の橋の形と年、八ッ山の地名の由来（洲が八つあったこと）を使う。"
+    },
+    {
       "id": "sgw-saka",
       "label": "品川区「品川の坂」（平成31年2月28日更新、保存版）",
       "publisher": "品川区",
