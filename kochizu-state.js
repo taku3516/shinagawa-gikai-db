@@ -111,5 +111,12 @@
     return from === to ? dayText(from) : `${dayText(from)}〜${dayText(to)}`;
   }
 
-  globalThis.KochizuState = { historical, photos, terrains, GSI_CREDIT, readView, shareUrl, clip, townStem, dayText, rangeLabel };
+  /** 区域の選択肢に添える目印。品川区だけなら不要、2つなら並べ、3つ以上（1932年より前の町村）は「旧町村」。 */
+  /** @param {string[]} names @returns {string} */
+  function partsTag(names) {
+    if (names.length === 1 && names[0] === "品川区") return "";
+    return names.length > 2 ? "（旧町村）" : `（${names.join("・")}）`;
+  }
+
+  globalThis.KochizuState = { historical, photos, terrains, GSI_CREDIT, readView, shareUrl, clip, townStem, dayText, rangeLabel, partsTag };
 })();

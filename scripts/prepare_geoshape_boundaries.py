@@ -144,9 +144,14 @@ def group_snapshots(snapshots: list[tuple[str, str, dict[str, Any]]]) -> list[di
             })
     groups.sort(key=lambda g: (g["from"], g["source"]))
     for group in groups:
-        group["companions"] = []
         group["note"] = ""
     return groups
+
+
+def as_parts(groups: list[dict[str, Any]], name: str) -> None:
+    """1つの区域の形を、名前を付けた区域（parts）の並びにする。"""
+    for group in groups:
+        group["parts"] = [{"name": name, "geometry": group.pop("geometry")}]
 
 
 def attach_companions(groups: list[dict[str, Any]], name: str, companions: list[dict[str, Any]]) -> None:
@@ -157,8 +162,45 @@ def attach_companions(groups: list[dict[str, Any]], name: str, companions: list[
         found = next((c for c in companions if c["from"] <= group["from"] <= c["to"]), None)
         if found is None:
             raise BoundaryError(f"{name}の形がありません（{group['from']} の時点）")
-        group["companions"] = [{"name": name, "geometry": found["geometry"]}]
+        group["parts"].append({"name": name, "geometry": found["geometry"]})
         group["note"] = EBARA_NOTE
+
+
+# 1932年10月に品川区・荏原区ができる前の、現在の品川区に重なる町村（荏原郡）。
+# 配信元の荏原郡の町村のうち、現在の区域に重なる割合を測って選んだ（5%以上）。
+# 大井町 約16%、大崎町 約14%、品川町 約12〜19%、平塚村 約24%（1927年から荏原町 約24%）。
+# 残りの町村（大森町・入新井町・馬込村・碑衾村・目黒村など）は0.3%以下で、境界線のずれにすぎない。
+OLD_TOWNS: list[tuple[str, str]] = [
+    ("品川町", "13B0020015"),
+    ("大井町", "13B0020007"),
+    ("大崎町", "13B0020008"),
+    ("平塚村", "13B0020016"),
+    ("荏原町", "13C0030001"),
+]
+OLD_NOTE = ("1932年10月に品川区・荏原区ができる前の町村です。現在の品川区の区域の一部"
+            "（海側の埋立地など）は、これらの町村の区域に含まれていません。")
+
+
+def combine_periods(towns: list[tuple[str, list[dict[str, Any]]]], dates: list[str]) -> list[dict[str, Any]]:
+    """町村ごとの形を、同じ基準日に並べる。どれかの町村の形が変わるたびに、新しい時点にする。"""
+    periods: list[dict[str, Any]] = []
+    previous: tuple[str | None, ...] | None = None
+    for day in sorted(dates):
+        found = [(name, next((g for g in groups if g["from"] <= day <= g["to"]), None)) for name, groups in towns]
+        key = tuple(g["id"] if g else None for _, g in found)
+        parts = [{"name": name, "geometry": g["geometry"]} for name, g in found if g]
+        if not parts:
+            continue
+        if key == previous:
+            periods[-1]["to"] = day
+            periods[-1]["count"] += 1
+            continue
+        previous = key
+        periods.append({"id": f"kokudo-{day.replace('-', '')}", "source": "kokudo", "from": day, "to": day,
+                        "count": 1, "parts": parts, "note": OLD_NOTE})
+    if not periods:
+        raise BoundaryError("町村の形が1つもありません")
+    return periods
 
 
 def decode_topojson(topology: dict[str, Any], object_name: str) -> list[dict[str, Any]]:
@@ -289,10 +331,11 @@ def iso(day: str) -> str:
     return f"{day[:4]}-{day[4:6]}-{day[6:]}"
 
 
-def collect_city(source_dir: Path | None, city_id: str, page_name: str, prefix: str) -> list[dict[str, Any]]:
+def collect_city(source_dir: Path | None, city_id: str, page_name: str, prefix: str) -> tuple[list[dict[str, Any]], list[str]]:
     page = load_source(source_dir, page_name, f"{BASE_URL}/city/resource/{city_id}.html").decode("utf-8")
     snapshots: list[tuple[str, str, dict[str, Any]]] = []
-    for day in snapshot_dates(page):
+    days = snapshot_dates(page)
+    for day in days:
         url = f"{BASE_URL}/city/geojson/{day}/13/{city_id}.geojson"
         data = json.loads(load_source(source_dir, f"{prefix}{day}.geojson", url))
         features = data.get("features") or []
@@ -300,12 +343,20 @@ def collect_city(source_dir: Path | None, city_id: str, page_name: str, prefix: 
             raise BoundaryError(f"{day} の地物が1件ではありません（{len(features)}件）")
         feature = features[0]
         snapshots.append((iso(day), source_kind(feature.get("properties") or {}), feature["geometry"]))
-    return group_snapshots(snapshots)
+    return group_snapshots(snapshots), [iso(day) for day in days]
 
 
 def collect(source_dir: Path | None) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
-    groups = collect_city(source_dir, CITY_ID, "city.html", "g")
-    attach_companions(groups, "荏原区", collect_city(source_dir, EBARA_ID, "ebara.html", "e"))
+    groups, _ = collect_city(source_dir, CITY_ID, "city.html", "g")
+    as_parts(groups, "品川区")
+    attach_companions(groups, "荏原区", collect_city(source_dir, EBARA_ID, "ebara.html", "e")[0])
+    old_towns: list[tuple[str, list[dict[str, Any]]]] = []
+    old_dates: set[str] = set()
+    for name, city_id in OLD_TOWNS:
+        town_groups, days = collect_city(source_dir, city_id, f"{city_id}.html", f"{city_id}-")
+        old_towns.append((name, town_groups))
+        old_dates.update(days)
+    groups = combine_periods(old_towns, sorted(old_dates)) + groups
     topology = json.loads(load_source(source_dir, "ka2020.topojson", TOWN_TOPOJSON))
     towns = [town_record(f) for f in decode_topojson(topology, "town") if not is_water_area(f)]
     towns.sort(key=lambda t: t["code"])

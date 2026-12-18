@@ -481,7 +481,7 @@
         }
         const source = boundaryData.sources[snapshot.source];
         const line = snapshot.source === "hensen" ? "点線" : "実線";
-        const wards = ["品川区", ...(snapshot.companions || []).map((x) => x.name)].join("と");
+        const wards = snapshot.parts.map((x) => x.name).join("・");
         boundaryStatus.textContent = `赤い${line}が、${KochizuState.rangeLabel(snapshot.from, snapshot.to)}の${wards}の区域です（${source.label}）。`
           + (snapshot.count > 1 ? `この期間の基準日 ${snapshot.count} 時点は、ほぼ同じ形でした。` : "")
           + (snapshot.note ? snapshot.note : "") + BOUNDARY_CAUTION;
@@ -492,9 +492,8 @@
         adminLayer = null;
         const snapshot = currentSnapshot();
         if (snapshot) {
-          // 合併前の時点は、別の区（荏原区）の形も同じ線で添える
-          const shapes = [snapshot, ...(snapshot.companions || [])];
-          adminLayer = L.geoJSON(shapes.map((x) => ({ type:"Feature", properties:{}, geometry:x.geometry })),
+          // 1932年より前は町村ごと、合併前は品川区と荏原区の形を、同じ線で並べて描く
+          adminLayer = L.geoJSON(snapshot.parts.map((x) => ({ type:"Feature", properties:{}, geometry:x.geometry })),
             { pane:"ward", style: WARD_STYLE[snapshot.source] }).addTo(map);
         }
         describeSnapshot();
@@ -531,7 +530,7 @@
       function onBoundariesLoaded(data) {
         boundaryData = data;
         const group = (source) => `<optgroup label="${esc(data.sources[source].label)}">${data.snapshots.filter((x) => x.source === source)
-          .map((x) => `<option value="${esc(x.id)}">${esc(KochizuState.rangeLabel(x.from, x.to))}</option>`).join("")}</optgroup>`;
+          .map((x) => `<option value="${esc(x.id)}">${esc(KochizuState.rangeLabel(x.from, x.to) + KochizuState.partsTag(x.parts.map((part) => part.name)))}</option>`).join("")}</optgroup>`;
         adminSelect.innerHTML = '<option value="">重ねない</option>' + group("hensen") + group("kokudo");
         townJump.innerHTML = '<option value="">選んでください</option>' + data.towns
           .map((town) => `<option value="${esc(town.code)}">${esc(town.name)}</option>`).join("");
