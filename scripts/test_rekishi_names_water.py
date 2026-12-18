@@ -46,7 +46,7 @@ ALLOWED_REFS = {
     "sgw-kushi-zokushiryo-1", "sgw-kushi-tsushi-jo", "sgw-kushi-tsushi-ge",
     "tokyo-megurogawa-seibi-2024", "tokyo-tachiaigawa-seibi-2015",
     "sgw-rekishikan-kaisetsu-15", "bunka-online", "tokyo-kaijo-koen-shokai", "shinagawa-hyakka",
-    "shinagawa-hanakaido",
+    "shinagawa-hanakaido", "sgw-kanko-yatsuyama-bashi", "shinagawa-shukuhyakka",
 }
 
 
