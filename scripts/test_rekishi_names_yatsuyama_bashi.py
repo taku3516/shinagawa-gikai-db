@@ -39,12 +39,13 @@ class YatsuyamaBashiTest(unittest.TestCase):
         self.assertIn("shinagawa-kanko.or.jp", self.ledger[KANKO]["url"])
         self.assertIn("hagure.jp/sina", self.ledger[HYAKKA]["url"])
 
-    def test_origin_points_to_the_place_name(self) -> None:
-        self.assertTrue(self.item["origin"])
-        self.assertIn("八ッ山", self.item["origin"])
-        self.assertNotIn("書かれていません", self.item["summary"])
-        # 八ッ山の地名の由来は伝えにとどまるので、確認済みにしない
-        self.assertEqual(self.item["certainty"], "tradition")
+    def test_origin_stays_empty_but_place_name_is_explained(self) -> None:
+        # 出典は八ッ山の地名の由来を述べるだけで、橋名との関係は述べていない
+        self.assertIsNone(self.item["origin"])
+        self.assertIn("由来", self.item["summary"])
+        self.assertEqual(self.item["certainty"], "fact")
+        # 確認できた八ッ山の由来は、橋の説明として載せる
+        self.assertIn("八つ", self.item["description"])
 
     def test_disagreements_are_kept_as_variants(self) -> None:
         claims = "".join(v["claim"] for v in self.item["variants"])

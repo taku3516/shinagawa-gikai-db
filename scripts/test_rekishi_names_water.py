@@ -35,7 +35,7 @@ NEW: dict[str, tuple[str, list[str]]] = {
 # 名の由来が出典に書かれていないもの（origin を空にする）
 UNKNOWN_ORIGIN = {
     "nm-meguro-gawa", "nm-ebara-gawa", "nm-keihin-unga",
-    "nm-kodogoe-bashi",
+    "nm-yatsuyama-bashi", "nm-kodogoe-bashi",
 }
 
 # 説が分かれるものの variants の数
