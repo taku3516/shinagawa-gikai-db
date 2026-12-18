@@ -53,6 +53,55 @@ class CurrentTownTests(unittest.TestCase):
         self.assertIn("大井北浜川町", linked)
         self.assertIn("戸越村", {by_id[i] for i in by_name["戸越"]["relatedNames"]})
 
+# 続資料編（一）が名の起こりを説明している町（町名 → 確からしさ）
+WITH_ORIGIN = {
+    "北品川": "estimate", "南品川": "estimate", "上大崎": "estimate",
+    "東五反田": "estimate", "西五反田": "estimate", "広町": "fact",
+    "勝島": "fact", "小山": "estimate", "平塚": "estimate",
+    "旗の台": "tradition", "中延": "estimate", "戸越": "estimate",
+}
+# 元の町名に方角などが付いた町（町名 → 由来を読む項目のID）
+DERIVED = {
+    "東品川": "nm-shinagawa", "西品川": "nm-shinagawa", "西大井": "nm-oi",
+    "東大井": "nm-oi", "南大井": "nm-oi",
+    "小山台": "nm-town-koyama", "西中延": "nm-town-nakanobu",
+    "東中延": "nm-town-nakanobu",
+}
+REF = "sgw-kushi-zokushiryo-1"
+
+
+def towns_by_name() -> dict[str, dict]:
+    return {x["name"]: x for x in items() if x["nameKind"] == "current-town"}
+
+
+class TownOriginTests(unittest.TestCase):
+    def test_origins_are_cited_with_page(self) -> None:
+        towns = towns_by_name()
+        for name, certainty in WITH_ORIGIN.items():
+            with self.subTest(town=name):
+                self.assertTrue(towns[name].get("origin"))
+                self.assertEqual(towns[name]["certainty"], certainty)
+                cited = [s for s in towns[name]["sources"] if s["ref"] == REF]
+                self.assertTrue(cited)
+                for source in cited:
+                    self.assertRegex(source["locator"], r"\d+(〜\d+)?頁")
+
+    def test_derived_towns_point_to_the_parent_name(self) -> None:
+        towns = towns_by_name()
+        for name, parent in DERIVED.items():
+            with self.subTest(town=name):
+                self.assertIsNone(towns[name]["origin"])
+                self.assertIn(parent, towns[name]["relatedNames"])
+
+    def test_unexplained_towns_stay_unknown(self) -> None:
+        # 昭和16年に生まれた町名だが、辞典に名の起こりは書かれていない
+        for name in ("豊町", "二葉"):
+            with self.subTest(town=name):
+                town = towns_by_name()[name]
+                self.assertIsNone(town["origin"])
+                self.assertIn("昭和16年", town["description"])
+                self.assertIn(REF, [s["ref"] for s in town["sources"]])
+
 
 if __name__ == "__main__":
     unittest.main()

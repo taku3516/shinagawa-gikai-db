@@ -1602,7 +1602,7 @@ window.SHINAGAWA_DB.rekishiNames = {
       "kana": "きたしながわ",
       "nameKind": "current-town",
       "summary": "現在の町名です。住居表示の実施前の「北品川」「南品川」の住所が含まれます。",
-      "origin": null,
+      "origin": "品川は、室町時代の「妙国寺文書」に「南品川」の名が見えることから、早くに南北に分かれていたと推定されています。正式に分かれた時期は分かっていません。北品川は、目黒川より北側の地区の名を受けついでいます。",
       "description": "住居表示の新旧対照表では、現在の北品川の住所に、旧「北品川」「南品川」の住所が対応しています。",
       "areas": [
         "shinagawa"
@@ -1610,14 +1610,21 @@ window.SHINAGAWA_DB.rekishiNames = {
       "categories": [
         "placename"
       ],
-      "certainty": "fact",
+      "certainty": "estimate",
       "sources": [
         {
           "ref": "adeac-shinagawa",
           "locator": "住居表示新旧対照表（平成23年11月時点）現町名「北品川」"
+        },
+        {
+          "ref": "sgw-kushi-zokushiryo-1",
+          "locator": "品川の地名「品川地区の地名」「北品川宿」21頁"
         }
       ],
-      "verifiedAt": "2026-12-17"
+      "verifiedAt": "2026-12-17",
+      "relatedNames": [
+        "nm-shinagawa"
+      ]
     },
     {
       "id": "nm-town-higashi-shinagawa",
@@ -1626,7 +1633,7 @@ window.SHINAGAWA_DB.rekishiNames = {
       "nameKind": "current-town",
       "summary": "現在の町名です。住居表示の実施前の「東品川」「天王洲町」の住所が含まれます。",
       "origin": null,
-      "description": "住居表示の新旧対照表では、現在の東品川の住所に、旧「東品川」「天王洲町」の住所が対応しています。",
+      "description": "住居表示の新旧対照表では、現在の東品川の住所に、旧「東品川」「天王洲町」の住所が対応しています。「品川」の名の由来は「品川」の項にあります。",
       "areas": [
         "shinagawa"
       ],
@@ -1635,7 +1642,8 @@ window.SHINAGAWA_DB.rekishiNames = {
       ],
       "certainty": "fact",
       "relatedNames": [
-        "nm-3f3c8946"
+        "nm-3f3c8946",
+        "nm-shinagawa"
       ],
       "sources": [
         {
@@ -1651,7 +1659,7 @@ window.SHINAGAWA_DB.rekishiNames = {
       "kana": "みなみしながわ",
       "nameKind": "current-town",
       "summary": "現在の町名です。住居表示の実施前の「南品川」「北品川」「東品川」の住所が含まれます。",
-      "origin": null,
+      "origin": "品川は、室町時代の「妙国寺文書」に「南品川」の名が見えることから、早くに南北に分かれていたと推定されています。正式に分かれた時期は分かっていません。南品川は、目黒川より南側の地区の名を受けついでいます。",
       "description": "住居表示の新旧対照表では、現在の南品川の住所に、旧「南品川」「北品川」「東品川」の住所が対応しています。",
       "areas": [
         "shinagawa"
@@ -1659,14 +1667,25 @@ window.SHINAGAWA_DB.rekishiNames = {
       "categories": [
         "placename"
       ],
-      "certainty": "fact",
+      "certainty": "estimate",
       "sources": [
         {
           "ref": "adeac-shinagawa",
           "locator": "住居表示新旧対照表（平成23年11月時点）現町名「南品川」"
+        },
+        {
+          "ref": "sgw-kushi-zokushiryo-1",
+          "locator": "品川の地名「品川地区の地名」「北品川宿」21頁"
+        },
+        {
+          "ref": "sgw-kushi-zokushiryo-1",
+          "locator": "品川の地名「品川地区の地名」「南品川宿」30頁"
         }
       ],
-      "verifiedAt": "2026-12-17"
+      "verifiedAt": "2026-12-17",
+      "relatedNames": [
+        "nm-shinagawa"
+      ]
     },
     {
       "id": "nm-town-nishi-shinagawa",
@@ -1675,7 +1694,7 @@ window.SHINAGAWA_DB.rekishiNames = {
       "nameKind": "current-town",
       "summary": "現在の町名です。住居表示の実施前の「西品川」「豊町」「南品川」の住所が含まれます。",
       "origin": null,
-      "description": "住居表示の新旧対照表では、現在の西品川の住所に、旧「西品川」「豊町」「南品川」の住所が対応しています。",
+      "description": "住居表示の新旧対照表では、現在の西品川の住所に、旧「西品川」「豊町」「南品川」の住所が対応しています。「品川」の名の由来は「品川」の項にあります。",
       "areas": [
         "osaki"
       ],
@@ -1689,7 +1708,10 @@ window.SHINAGAWA_DB.rekishiNames = {
           "locator": "住居表示新旧対照表（平成23年11月時点）現町名「西品川」"
         }
       ],
-      "verifiedAt": "2026-12-17"
+      "verifiedAt": "2026-12-17",
+      "relatedNames": [
+        "nm-shinagawa"
+      ]
     },
     {
       "id": "nm-town-hiromachi",
@@ -1697,7 +1719,7 @@ window.SHINAGAWA_DB.rekishiNames = {
       "kana": "ひろまち",
       "nameKind": "current-town",
       "summary": "現在の町名です。住居表示の実施前の「西品川」の住所が含まれます。",
-      "origin": null,
+      "origin": "平らに開けた耕地だったという地形から付いた字名「広町耕地」がもとです。元禄10年（1697年）の検地帳に名があります。",
       "description": "住居表示の新旧対照表では、現在の広町の住所に、旧「西品川」の住所が対応しています。このほか、ごく一部に別の旧町名の住所もあります。",
       "areas": [
         "osaki"
@@ -1710,6 +1732,10 @@ window.SHINAGAWA_DB.rekishiNames = {
         {
           "ref": "adeac-shinagawa",
           "locator": "住居表示新旧対照表（平成23年11月時点）現町名「広町」"
+        },
+        {
+          "ref": "sgw-kushi-zokushiryo-1",
+          "locator": "品川の地名「品川地区の地名」「広町耕地」33頁"
         }
       ],
       "verifiedAt": "2026-12-17"
@@ -1720,7 +1746,7 @@ window.SHINAGAWA_DB.rekishiNames = {
       "kana": "かみおおさき",
       "nameKind": "current-town",
       "summary": "現在の町名です。住居表示の実施前の「上大崎」「上大崎長者丸」「上大崎中丸」「下大崎」の住所が含まれます。",
-      "origin": null,
+      "origin": "もとは一つだった大崎村が、元禄の検地のころに上大崎村と下大崎村に分かれたといわれています。上大崎はその村の名を受けついでいます。",
       "description": "住居表示の新旧対照表では、現在の上大崎の住所に、旧「上大崎」「上大崎長者丸」「上大崎中丸」「下大崎」の住所が対応しています。村の名前としての由来は「上大崎村」の項にあります。",
       "areas": [
         "osaki"
@@ -1728,17 +1754,22 @@ window.SHINAGAWA_DB.rekishiNames = {
       "categories": [
         "placename"
       ],
-      "certainty": "fact",
+      "certainty": "estimate",
       "relatedNames": [
         "nm-898acd95",
         "nm-43f2c04c",
         "nm-02cd0a44",
-        "nm-kamiosaki-mura"
+        "nm-kamiosaki-mura",
+        "nm-osaki"
       ],
       "sources": [
         {
           "ref": "adeac-shinagawa",
           "locator": "住居表示新旧対照表（平成23年11月時点）現町名「上大崎」"
+        },
+        {
+          "ref": "sgw-kushi-zokushiryo-1",
+          "locator": "品川の地名「大崎地区の地名」「上大崎村」54頁"
         }
       ],
       "verifiedAt": "2026-12-17"
@@ -1749,7 +1780,7 @@ window.SHINAGAWA_DB.rekishiNames = {
       "kana": "ひがしごたんだ",
       "nameKind": "current-town",
       "summary": "現在の町名です。住居表示の実施前の「五反田」「下大崎」「北品川」「上大崎中丸」の住所が含まれます。",
-      "origin": null,
+      "origin": "「五反田」は、五反（約1500坪）を一区画とする田があったことによる字名と考えられています。江戸時代の検地帳にも「五反田」の名があります。",
       "description": "住居表示の新旧対照表では、現在の東五反田の住所に、旧「五反田」「下大崎」「北品川」「上大崎中丸」の住所が対応しています。",
       "areas": [
         "osaki"
@@ -1757,7 +1788,7 @@ window.SHINAGAWA_DB.rekishiNames = {
       "categories": [
         "placename"
       ],
-      "certainty": "fact",
+      "certainty": "estimate",
       "relatedNames": [
         "nm-1e47dee7",
         "nm-02cd0a44",
@@ -1767,6 +1798,10 @@ window.SHINAGAWA_DB.rekishiNames = {
         {
           "ref": "adeac-shinagawa",
           "locator": "住居表示新旧対照表（平成23年11月時点）現町名「東五反田」"
+        },
+        {
+          "ref": "sgw-kushi-zokushiryo-1",
+          "locator": "品川の地名「大崎地区の地名」「五反田」66頁"
         }
       ],
       "verifiedAt": "2026-12-17"
@@ -1777,7 +1812,7 @@ window.SHINAGAWA_DB.rekishiNames = {
       "kana": "にしごたんだ",
       "nameKind": "current-town",
       "summary": "現在の町名です。住居表示の実施前の「西大崎」「五反田」「大崎本町」「上大崎」の住所が含まれます。",
-      "origin": null,
+      "origin": "「五反田」は、五反（約1500坪）を一区画とする田があったことによる字名と考えられています。江戸時代の検地帳にも「五反田」の名があります。",
       "description": "住居表示の新旧対照表では、現在の西五反田の住所に、旧「西大崎」「五反田」「大崎本町」「上大崎」の住所が対応しています。このほか、ごく一部に別の旧町名の住所もあります。",
       "areas": [
         "osaki"
@@ -1785,7 +1820,7 @@ window.SHINAGAWA_DB.rekishiNames = {
       "categories": [
         "placename"
       ],
-      "certainty": "fact",
+      "certainty": "estimate",
       "relatedNames": [
         "nm-4e6502a1",
         "nm-1e47dee7",
@@ -1795,6 +1830,10 @@ window.SHINAGAWA_DB.rekishiNames = {
         {
           "ref": "adeac-shinagawa",
           "locator": "住居表示新旧対照表（平成23年11月時点）現町名「西五反田」"
+        },
+        {
+          "ref": "sgw-kushi-zokushiryo-1",
+          "locator": "品川の地名「大崎地区の地名」「五反田」66頁"
         }
       ],
       "verifiedAt": "2026-12-17"
@@ -1806,7 +1845,7 @@ window.SHINAGAWA_DB.rekishiNames = {
       "nameKind": "current-town",
       "summary": "現在の町名です。住居表示の実施前の「大井鮫洲町」「大井北浜川町」「大井立会町」「大井元芝町」「大井関ヶ原町」「大井林町」の住所が含まれます。",
       "origin": null,
-      "description": "住居表示の新旧対照表では、現在の東大井の住所に、旧「大井鮫洲町」「大井北浜川町」「大井立会町」「大井元芝町」「大井関ヶ原町」「大井林町」の住所が対応しています。",
+      "description": "住居表示の新旧対照表では、現在の東大井の住所に、旧「大井鮫洲町」「大井北浜川町」「大井立会町」「大井元芝町」「大井関ヶ原町」「大井林町」の住所が対応しています。「大井」の名の由来は「大井」の項にあります。",
       "areas": [
         "oi"
       ],
@@ -1820,7 +1859,8 @@ window.SHINAGAWA_DB.rekishiNames = {
         "nm-dadd43ae",
         "nm-fc7b40c1",
         "nm-c5706f2b",
-        "nm-d2454e41"
+        "nm-d2454e41",
+        "nm-oi"
       ],
       "sources": [
         {
@@ -1837,7 +1877,7 @@ window.SHINAGAWA_DB.rekishiNames = {
       "nameKind": "current-town",
       "summary": "現在の町名です。住居表示の実施前の「大井南浜川町」「大井水神町」「大井鈴ヶ森町」「大井海岸町」「大井寺下町」「大井坂下町」「大井関ヶ原町」の住所が含まれます。",
       "origin": null,
-      "description": "住居表示の新旧対照表では、現在の南大井の住所に、旧「大井南浜川町」「大井水神町」「大井鈴ヶ森町」「大井海岸町」「大井寺下町」「大井坂下町」「大井関ヶ原町」の住所が対応しています。",
+      "description": "住居表示の新旧対照表では、現在の南大井の住所に、旧「大井南浜川町」「大井水神町」「大井鈴ヶ森町」「大井海岸町」「大井寺下町」「大井坂下町」「大井関ヶ原町」の住所が対応しています。「大井」の名の由来は「大井」の項にあります。",
       "areas": [
         "oi"
       ],
@@ -1852,7 +1892,8 @@ window.SHINAGAWA_DB.rekishiNames = {
         "nm-651681f8",
         "nm-667e9dc3",
         "nm-d5d7d37b",
-        "nm-c5706f2b"
+        "nm-c5706f2b",
+        "nm-oi"
       ],
       "sources": [
         {
@@ -1869,7 +1910,7 @@ window.SHINAGAWA_DB.rekishiNames = {
       "nameKind": "current-town",
       "summary": "現在の町名です。住居表示の実施前の「大井伊藤町」「大井原町」「大井金子町」「大井出石町」「大井森前町」の住所が含まれます。",
       "origin": null,
-      "description": "住居表示の新旧対照表では、現在の西大井の住所に、旧「大井伊藤町」「大井原町」「大井金子町」「大井出石町」「大井森前町」の住所が対応しています。このほか、ごく一部に別の旧町名の住所もあります。",
+      "description": "住居表示の新旧対照表では、現在の西大井の住所に、旧「大井伊藤町」「大井原町」「大井金子町」「大井出石町」「大井森前町」の住所が対応しています。このほか、ごく一部に別の旧町名の住所もあります。「大井」の名の由来は「大井」の項にあります。",
       "areas": [
         "oi"
       ],
@@ -1882,7 +1923,8 @@ window.SHINAGAWA_DB.rekishiNames = {
         "nm-cefcb28a",
         "nm-fcab1c33",
         "nm-957fb5f7",
-        "nm-20630d2c"
+        "nm-20630d2c",
+        "nm-oi"
       ],
       "sources": [
         {
@@ -1898,7 +1940,7 @@ window.SHINAGAWA_DB.rekishiNames = {
       "kana": "かつしま",
       "nameKind": "current-town",
       "summary": "現在の町名です。住居表示の実施前の「勝島町」の住所が含まれます。",
-      "origin": null,
+      "origin": "昭和18年（1943年）に海軍省が浜川の海辺を埋め立てた土地で、太平洋戦争の最中だったため、戦争に勝つという意味をこめて「勝島」と名づけられました。",
       "description": "住居表示の新旧対照表では、現在の勝島の住所に、旧「勝島町」の住所が対応しています。",
       "areas": [
         "oi"
@@ -1914,6 +1956,10 @@ window.SHINAGAWA_DB.rekishiNames = {
         {
           "ref": "adeac-shinagawa",
           "locator": "住居表示新旧対照表（平成23年11月時点）現町名「勝島」"
+        },
+        {
+          "ref": "sgw-kushi-zokushiryo-1",
+          "locator": "大井地区の地名「勝島・八潮地区」〔勝島〕100頁"
         }
       ],
       "verifiedAt": "2026-12-17"
@@ -1924,7 +1970,7 @@ window.SHINAGAWA_DB.rekishiNames = {
       "kana": "こやま",
       "nameKind": "current-town",
       "summary": "現在の町名です。住居表示の実施前の「小山」「西大崎」の住所が含まれます。",
-      "origin": null,
+      "origin": "小山八幡神社のある台地（小さな丘）から名づけられた、ともいわれています。",
       "description": "住居表示の新旧対照表では、現在の小山の住所に、旧「小山」「西大崎」の住所が対応しています。",
       "areas": [
         "ebara"
@@ -1932,14 +1978,25 @@ window.SHINAGAWA_DB.rekishiNames = {
       "categories": [
         "placename"
       ],
-      "certainty": "fact",
+      "certainty": "estimate",
       "relatedNames": [
         "nm-4e6502a1"
+      ],
+      "variants": [
+        {
+          "claim": "「おやま」とも呼ばれ、台地の外れにあることから「尾山」だった可能性も否定できないと、区史は述べています。",
+          "ref": "sgw-kushi-zokushiryo-1",
+          "locator": "品川の地名「荏原地区の地名」「小山村」111頁"
+        }
       ],
       "sources": [
         {
           "ref": "adeac-shinagawa",
           "locator": "住居表示新旧対照表（平成23年11月時点）現町名「小山」"
+        },
+        {
+          "ref": "sgw-kushi-zokushiryo-1",
+          "locator": "品川の地名「荏原地区の地名」「小山村」111頁"
         }
       ],
       "verifiedAt": "2026-12-17"
@@ -1951,7 +2008,7 @@ window.SHINAGAWA_DB.rekishiNames = {
       "nameKind": "current-town",
       "summary": "現在の町名です。住居表示の実施前の「小山台」「西大崎」の住所が含まれます。",
       "origin": null,
-      "description": "住居表示の新旧対照表では、現在の小山台の住所に、旧「小山台」「西大崎」の住所が対応しています。",
+      "description": "住居表示の新旧対照表では、現在の小山台の住所に、旧「小山台」「西大崎」の住所が対応しています。町名は昭和16年（1941年）の町の区域と町名の変更で生まれました。「小山」の名の由来は「小山」の項にあります。",
       "areas": [
         "ebara"
       ],
@@ -1960,12 +2017,17 @@ window.SHINAGAWA_DB.rekishiNames = {
       ],
       "certainty": "fact",
       "relatedNames": [
-        "nm-4e6502a1"
+        "nm-4e6502a1",
+        "nm-town-koyama"
       ],
       "sources": [
         {
           "ref": "adeac-shinagawa",
           "locator": "住居表示新旧対照表（平成23年11月時点）現町名「小山台」"
+        },
+        {
+          "ref": "sgw-kushi-zokushiryo-1",
+          "locator": "荏原地区の地名「一 荏原地区の沿革」14〜15頁"
         }
       ],
       "verifiedAt": "2026-12-17"
@@ -1976,7 +2038,7 @@ window.SHINAGAWA_DB.rekishiNames = {
       "kana": "ひらつか",
       "nameKind": "current-town",
       "summary": "現在の町名です。住居表示の実施前の「平塚」「西戸越」の住所が含まれます。",
-      "origin": null,
+      "origin": "中原街道沿いにあった「平塚」という塚に由来する字名で、周りの村々で使われていました。",
       "description": "住居表示の新旧対照表では、現在の平塚の住所に、旧「平塚」「西戸越」の住所が対応しています。このほか、ごく一部に別の旧町名の住所もあります。村の名前としての由来は「平塚村」の項にあります。",
       "areas": [
         "ebara"
@@ -1984,7 +2046,7 @@ window.SHINAGAWA_DB.rekishiNames = {
       "categories": [
         "placename"
       ],
-      "certainty": "fact",
+      "certainty": "estimate",
       "relatedNames": [
         "nm-109e6075",
         "nm-hiratsuka-mura"
@@ -1993,6 +2055,10 @@ window.SHINAGAWA_DB.rekishiNames = {
         {
           "ref": "adeac-shinagawa",
           "locator": "住居表示新旧対照表（平成23年11月時点）現町名「平塚」"
+        },
+        {
+          "ref": "sgw-kushi-zokushiryo-1",
+          "locator": "品川の地名「荏原地区の地名」「平塚」111〜112頁"
         }
       ],
       "verifiedAt": "2026-12-17"
@@ -2003,7 +2069,7 @@ window.SHINAGAWA_DB.rekishiNames = {
       "kana": "はたのだい",
       "nameKind": "current-town",
       "summary": "現在の町名です。住居表示の実施前の「平塚」「西中延」「小山」の住所が含まれます。",
-      "origin": null,
+      "origin": "源頼信が平忠常の乱をしずめに向かうとき、この丘に陣を張って源氏の旗を立て、戦勝を祈ったという伝えから「旗が岡」と呼ばれ、「岡」が「台」になったとされています。",
       "description": "住居表示の新旧対照表では、現在の旗の台の住所に、旧「平塚」「西中延」「小山」の住所が対応しています。",
       "areas": [
         "ebara"
@@ -2011,11 +2077,15 @@ window.SHINAGAWA_DB.rekishiNames = {
       "categories": [
         "placename"
       ],
-      "certainty": "fact",
+      "certainty": "tradition",
       "sources": [
         {
           "ref": "adeac-shinagawa",
           "locator": "住居表示新旧対照表（平成23年11月時点）現町名「旗の台」"
+        },
+        {
+          "ref": "sgw-kushi-zokushiryo-1",
+          "locator": "品川の地名「荏原地区の地名」「旗之台」119〜120頁"
         }
       ],
       "verifiedAt": "2026-12-17"
@@ -2026,7 +2096,7 @@ window.SHINAGAWA_DB.rekishiNames = {
       "kana": "なかのぶ",
       "nameKind": "current-town",
       "summary": "現在の町名です。住居表示の実施前の「中延」「東中延」の住所が含まれます。",
-      "origin": null,
+      "origin": "「中央にある平らな台地」という意味で名づけられたと考えられていますが、確証はありません。戦国時代の文書にも「中延」の名があります。",
       "description": "住居表示の新旧対照表では、現在の中延の住所に、旧「中延」「東中延」の住所が対応しています。このほか、ごく一部に別の旧町名の住所もあります。",
       "areas": [
         "ebara"
@@ -2034,14 +2104,25 @@ window.SHINAGAWA_DB.rekishiNames = {
       "categories": [
         "placename"
       ],
-      "certainty": "fact",
+      "certainty": "estimate",
       "relatedNames": [
         "nm-nakanobu-mura"
+      ],
+      "variants": [
+        {
+          "claim": "読みを「なかのめ」と考えると、間にはさまれたあたり、という意味などになるという見方もあります。",
+          "ref": "sgw-kushi-zokushiryo-1",
+          "locator": "品川の地名「荏原地区の地名」「中延村」114〜115頁"
+        }
       ],
       "sources": [
         {
           "ref": "adeac-shinagawa",
           "locator": "住居表示新旧対照表（平成23年11月時点）現町名「中延」"
+        },
+        {
+          "ref": "sgw-kushi-zokushiryo-1",
+          "locator": "品川の地名「荏原地区の地名」「中延村」114〜115頁"
         }
       ],
       "verifiedAt": "2026-12-17"
@@ -2053,7 +2134,7 @@ window.SHINAGAWA_DB.rekishiNames = {
       "nameKind": "current-town",
       "summary": "現在の町名です。住居表示の実施前の「西中延」「平塚」の住所が含まれます。",
       "origin": null,
-      "description": "住居表示の新旧対照表では、現在の西中延の住所に、旧「西中延」「平塚」の住所が対応しています。",
+      "description": "住居表示の新旧対照表では、現在の西中延の住所に、旧「西中延」「平塚」の住所が対応しています。町名は昭和16年（1941年）の町の区域と町名の変更で生まれました。「中延」の名の由来は「中延」の項にあります。",
       "areas": [
         "ebara"
       ],
@@ -2062,12 +2143,17 @@ window.SHINAGAWA_DB.rekishiNames = {
       ],
       "certainty": "fact",
       "relatedNames": [
-        "nm-nakanobu-mura"
+        "nm-nakanobu-mura",
+        "nm-town-nakanobu"
       ],
       "sources": [
         {
           "ref": "adeac-shinagawa",
           "locator": "住居表示新旧対照表（平成23年11月時点）現町名「西中延」"
+        },
+        {
+          "ref": "sgw-kushi-zokushiryo-1",
+          "locator": "荏原地区の地名「一 荏原地区の沿革」14〜15頁"
         }
       ],
       "verifiedAt": "2026-12-17"
@@ -2079,7 +2165,7 @@ window.SHINAGAWA_DB.rekishiNames = {
       "nameKind": "current-town",
       "summary": "現在の町名です。住居表示の実施前も「東中延」という町名でした。",
       "origin": null,
-      "description": "住居表示の新旧対照表では、現在の東中延の住所に、旧「東中延」の住所が対応しています。",
+      "description": "住居表示の新旧対照表では、現在の東中延の住所に、旧「東中延」の住所が対応しています。町名は昭和16年（1941年）の町の区域と町名の変更で生まれました。「中延」の名の由来は「中延」の項にあります。",
       "areas": [
         "ebara"
       ],
@@ -2088,12 +2174,17 @@ window.SHINAGAWA_DB.rekishiNames = {
       ],
       "certainty": "fact",
       "relatedNames": [
-        "nm-nakanobu-mura"
+        "nm-nakanobu-mura",
+        "nm-town-nakanobu"
       ],
       "sources": [
         {
           "ref": "adeac-shinagawa",
           "locator": "住居表示新旧対照表（平成23年11月時点）現町名「東中延」"
+        },
+        {
+          "ref": "sgw-kushi-zokushiryo-1",
+          "locator": "荏原地区の地名「一 荏原地区の沿革」14〜15頁"
         }
       ],
       "verifiedAt": "2026-12-17"
@@ -2104,7 +2195,7 @@ window.SHINAGAWA_DB.rekishiNames = {
       "kana": "とごし",
       "nameKind": "current-town",
       "summary": "現在の町名です。住居表示の実施前の「東戸越」「西戸越」「東中延」「西品川」の住所が含まれます。",
-      "origin": null,
+      "origin": "谷戸（谷）を越えた先に村の鎮守があるという地形から、「谷戸越（やとごえ）」が語源ではないかといわれています。",
       "description": "住居表示の新旧対照表では、現在の戸越の住所に、旧「東戸越」「西戸越」「東中延」「西品川」の住所が対応しています。村の名前としての由来は「戸越村」の項にあります。",
       "areas": [
         "ebara"
@@ -2112,16 +2203,27 @@ window.SHINAGAWA_DB.rekishiNames = {
       "categories": [
         "placename"
       ],
-      "certainty": "fact",
+      "certainty": "estimate",
       "relatedNames": [
         "nm-a14bed04",
         "nm-109e6075",
         "nm-togoshi-mura"
       ],
+      "variants": [
+        {
+          "claim": "「江戸越えて」で始まる古い歌の「江戸越（えどごえ）」から出た名だという説もあります。区史は、これも「谷戸越」がなまったものだろうといわれる、としています。",
+          "ref": "sgw-kushi-zokushiryo-1",
+          "locator": "品川の地名「荏原地区の地名」「戸越村」107頁"
+        }
+      ],
       "sources": [
         {
           "ref": "adeac-shinagawa",
           "locator": "住居表示新旧対照表（平成23年11月時点）現町名「戸越」"
+        },
+        {
+          "ref": "sgw-kushi-zokushiryo-1",
+          "locator": "品川の地名「荏原地区の地名」「戸越村」107頁"
         }
       ],
       "verifiedAt": "2026-12-17"
@@ -2133,7 +2235,7 @@ window.SHINAGAWA_DB.rekishiNames = {
       "nameKind": "current-town",
       "summary": "現在の町名です。住居表示の実施前の「豊町」「東中延」「西品川」の住所が含まれます。",
       "origin": null,
-      "description": "住居表示の新旧対照表では、現在の豊町の住所に、旧「豊町」「東中延」「西品川」の住所が対応しています。",
+      "description": "住居表示の新旧対照表では、現在の豊町の住所に、旧「豊町」「東中延」「西品川」の住所が対応しています。町名は昭和16年（1941年）の町の区域と町名の変更で生まれました。",
       "areas": [
         "ebara"
       ],
@@ -2145,6 +2247,10 @@ window.SHINAGAWA_DB.rekishiNames = {
         {
           "ref": "adeac-shinagawa",
           "locator": "住居表示新旧対照表（平成23年11月時点）現町名「豊町」"
+        },
+        {
+          "ref": "sgw-kushi-zokushiryo-1",
+          "locator": "荏原地区の地名「一 荏原地区の沿革」14〜15頁"
         }
       ],
       "verifiedAt": "2026-12-17"
@@ -2156,7 +2262,7 @@ window.SHINAGAWA_DB.rekishiNames = {
       "nameKind": "current-town",
       "summary": "現在の町名です。住居表示の実施前の「二葉町」「東中延」の住所が含まれます。",
       "origin": null,
-      "description": "住居表示の新旧対照表では、現在の二葉の住所に、旧「二葉町」「東中延」の住所が対応しています。このほか、ごく一部に別の旧町名の住所もあります。",
+      "description": "住居表示の新旧対照表では、現在の二葉の住所に、旧「二葉町」「東中延」の住所が対応しています。このほか、ごく一部に別の旧町名の住所もあります。もとの「二葉町」は昭和16年（1941年）の町の区域と町名の変更で生まれました。",
       "areas": [
         "oi"
       ],
@@ -2171,6 +2277,10 @@ window.SHINAGAWA_DB.rekishiNames = {
         {
           "ref": "adeac-shinagawa",
           "locator": "住居表示新旧対照表（平成23年11月時点）現町名「二葉」"
+        },
+        {
+          "ref": "sgw-kushi-zokushiryo-1",
+          "locator": "荏原地区の地名「一 荏原地区の沿革」14〜15頁"
         }
       ],
       "verifiedAt": "2026-12-17"
