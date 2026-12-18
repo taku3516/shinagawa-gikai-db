@@ -100,6 +100,9 @@
 .control-field,
 .field {
   display: grid;
+  /* 列の幅を欄の幅で止める。auto のままだと、選択肢の一番長い文字に合わせて
+     select が広がり、隣の欄に重なる（区域の変遷の選択肢で起きた）。 */
+  grid-template-columns: minmax(0, 1fr);
   gap: 4px;
   min-width: 0;
 }
