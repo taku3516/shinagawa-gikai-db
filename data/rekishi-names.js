@@ -4907,7 +4907,7 @@ window.SHINAGAWA_DB.rekishiNames = {
           "locator": "「八潮橋」（資源No.741）"
         }
       ],
-      "verifiedAt": "2026-12-19"
+      "verifiedAt": "2026-12-18"
     },
     {
       "id": "nm-hiratsuka-bashi",
@@ -4941,7 +4941,7 @@ window.SHINAGAWA_DB.rekishiNames = {
           "locator": "「品川用水 平塚橋の碑」（資源No.782）"
         }
       ],
-      "verifiedAt": "2026-12-19"
+      "verifiedAt": "2026-12-18"
     }
   ]
 };
