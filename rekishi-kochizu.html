@@ -481,7 +481,8 @@
         }
         const source = boundaryData.sources[snapshot.source];
         const line = snapshot.source === "hensen" ? "点線" : "実線";
-        boundaryStatus.textContent = `赤い${line}が、${KochizuState.rangeLabel(snapshot.from, snapshot.to)}の品川区の区域です（${source.label}）。`
+        const wards = ["品川区", ...(snapshot.companions || []).map((x) => x.name)].join("と");
+        boundaryStatus.textContent = `赤い${line}が、${KochizuState.rangeLabel(snapshot.from, snapshot.to)}の${wards}の区域です（${source.label}）。`
           + (snapshot.count > 1 ? `この期間の基準日 ${snapshot.count} 時点は、ほぼ同じ形でした。` : "")
           + (snapshot.note ? snapshot.note : "") + BOUNDARY_CAUTION;
       }
@@ -491,7 +492,9 @@
         adminLayer = null;
         const snapshot = currentSnapshot();
         if (snapshot) {
-          adminLayer = L.geoJSON({ type:"Feature", properties:{}, geometry:snapshot.geometry },
+          // 合併前の時点は、別の区（荏原区）の形も同じ線で添える
+          const shapes = [snapshot, ...(snapshot.companions || [])];
+          adminLayer = L.geoJSON(shapes.map((x) => ({ type:"Feature", properties:{}, geometry:x.geometry })),
             { pane:"ward", style: WARD_STYLE[snapshot.source] }).addTo(map);
         }
         describeSnapshot();

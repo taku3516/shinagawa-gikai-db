@@ -85,18 +85,37 @@ class GroupSnapshotsTest(unittest.TestCase):
         self.assertEqual(groups[0]["geometry"]["coordinates"][0][0][0], [139.7305, 35.60907])
 
 
-class SnapshotNoteTest(unittest.TestCase):
-    def test_before_the_merger_the_note_says_ebara_ward_is_not_included(self) -> None:
-        # 荏原区は1932年に品川区と別に置かれ、1947年3月に合併した。それ以前の形に荏原区の区域は入っていない
-        a = square(139.70, 35.60)
-        groups = pg.group_snapshots([("1932-12-31", "hensen", a), ("1946-12-31", "hensen", square(139.70, 35.60, 0.02))])
-        for group in groups:
-            self.assertIn("荏原区", group["note"])
+class CompanionTest(unittest.TestCase):
+    """合併前の荏原区を、同じ時点の品川区に添える。"""
 
-    def test_after_the_merger_there_is_no_ebara_note(self) -> None:
-        groups = pg.group_snapshots([("1947-12-31", "hensen", square(139.70, 35.60)),
-                                     ("2023-01-01", "kokudo", square(139.70, 35.60, 0.02))])
-        self.assertEqual([g["note"] for g in groups], ["", ""])
+    def groups(self, ward_dates: list[str], ebara_dates: list[str]):
+        # 日付ごとに形を変える（同じ形が続くと1つにまとまり、時点の違いを試せない）
+        ward = pg.group_snapshots([(d, "hensen", square(139.70, 35.60, 0.01 * (i + 1))) for i, d in enumerate(ward_dates)])
+        ebara = pg.group_snapshots([(d, "hensen", square(139.68, 35.60, 0.01 * (i + 1))) for i, d in enumerate(ebara_dates)])
+        return ward, ebara
+
+    def test_ebara_is_attached_to_each_snapshot_before_the_merger(self) -> None:
+        ward, ebara = self.groups(["1932-12-31", "1946-12-31"], ["1932-12-31", "1946-12-31"])
+        pg.attach_companions(ward, "荏原区", ebara)
+        self.assertEqual([c["name"] for c in ward[0]["companions"]], ["荏原区"])
+        self.assertEqual(ward[0]["companions"][0]["geometry"]["coordinates"][0][0][0], [139.68, 35.6])
+        self.assertIn("荏原区", ward[0]["note"])
+
+    def test_snapshots_after_the_merger_get_nothing(self) -> None:
+        ward, ebara = self.groups(["1947-12-31"], ["1946-12-31"])
+        pg.attach_companions(ward, "荏原区", ebara)
+        self.assertEqual((ward[0]["companions"], ward[0]["note"]), ([], ""))
+
+    def test_a_missing_companion_for_a_date_is_an_error(self) -> None:
+        # 荏原区の形が無い時点があるのに、黙って品川区だけ描かない
+        ward, ebara = self.groups(["1932-12-31", "1946-12-31"], ["1932-12-31"])
+        with self.assertRaises(pg.BoundaryError):
+            pg.attach_companions(ward, "荏原区", ebara)
+
+    def test_kokudo_snapshots_are_not_touched(self) -> None:
+        ward = pg.group_snapshots([("1950-10-01", "kokudo", square(139.70, 35.60))])
+        pg.attach_companions(ward, "荏原区", [])
+        self.assertEqual(ward[0]["companions"], [])
 
 
 class TopojsonTest(unittest.TestCase):

@@ -108,16 +108,10 @@ def round_geometry(geometry: dict[str, Any], digits: int) -> dict[str, Any]:
 
 
 # 荏原区は1932年に品川区と別に置かれ、1947年3月15日に品川区へ合併した。
-# 行政界変遷DBのこの時期の形は、品川区だけの区域で、荏原区の区域は入っていない。
+# 行政界変遷DBのこの時期の品川区の形は品川区だけの区域なので、荏原区の形を添えて描く。
+EBARA_ID = "13C0010001"
 EBARA_MERGER = "1947-03-15"
-EBARA_NOTE = "当時は別の区だった荏原区の区域（1947年3月に品川区へ合併）は含まれていません。"
-
-
-def snapshot_note(group: dict[str, Any]) -> str:
-    """その時点の形を読むときの但し書き。要らなければ空。"""
-    if group["source"] == "hensen" and group["to"] < EBARA_MERGER:
-        return EBARA_NOTE
-    return ""
+EBARA_NOTE = "当時は別の区だった荏原区（1947年3月に品川区へ合併）の区域も、あわせて描いています。"
 
 
 def group_snapshots(snapshots: list[tuple[str, str, dict[str, Any]]]) -> list[dict[str, Any]]:
@@ -150,8 +144,21 @@ def group_snapshots(snapshots: list[tuple[str, str, dict[str, Any]]]) -> list[di
             })
     groups.sort(key=lambda g: (g["from"], g["source"]))
     for group in groups:
-        group["note"] = snapshot_note(group)
+        group["companions"] = []
+        group["note"] = ""
     return groups
+
+
+def attach_companions(groups: list[dict[str, Any]], name: str, companions: list[dict[str, Any]]) -> None:
+    """合併前の時点の形に、別の区の形を添える。同じ時点の形が無ければ止める。"""
+    for group in groups:
+        if group["source"] != "hensen" or group["to"] >= EBARA_MERGER:
+            continue
+        found = next((c for c in companions if c["from"] <= group["from"] <= c["to"]), None)
+        if found is None:
+            raise BoundaryError(f"{name}の形がありません（{group['from']} の時点）")
+        group["companions"] = [{"name": name, "geometry": found["geometry"]}]
+        group["note"] = EBARA_NOTE
 
 
 def decode_topojson(topology: dict[str, Any], object_name: str) -> list[dict[str, Any]]:
@@ -282,21 +289,27 @@ def iso(day: str) -> str:
     return f"{day[:4]}-{day[4:6]}-{day[6:]}"
 
 
-def collect(source_dir: Path | None) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
-    page = load_source(source_dir, "city.html", CITY_PAGE).decode("utf-8")
+def collect_city(source_dir: Path | None, city_id: str, page_name: str, prefix: str) -> list[dict[str, Any]]:
+    page = load_source(source_dir, page_name, f"{BASE_URL}/city/resource/{city_id}.html").decode("utf-8")
     snapshots: list[tuple[str, str, dict[str, Any]]] = []
     for day in snapshot_dates(page):
-        url = f"{BASE_URL}/city/geojson/{day}/13/{CITY_ID}.geojson"
-        data = json.loads(load_source(source_dir, f"g{day}.geojson", url))
+        url = f"{BASE_URL}/city/geojson/{day}/13/{city_id}.geojson"
+        data = json.loads(load_source(source_dir, f"{prefix}{day}.geojson", url))
         features = data.get("features") or []
         if len(features) != 1:
             raise BoundaryError(f"{day} の地物が1件ではありません（{len(features)}件）")
         feature = features[0]
         snapshots.append((iso(day), source_kind(feature.get("properties") or {}), feature["geometry"]))
+    return group_snapshots(snapshots)
+
+
+def collect(source_dir: Path | None) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    groups = collect_city(source_dir, CITY_ID, "city.html", "g")
+    attach_companions(groups, "荏原区", collect_city(source_dir, EBARA_ID, "ebara.html", "e"))
     topology = json.loads(load_source(source_dir, "ka2020.topojson", TOWN_TOPOJSON))
     towns = [town_record(f) for f in decode_topojson(topology, "town") if not is_water_area(f)]
     towns.sort(key=lambda t: t["code"])
-    return group_snapshots(snapshots), towns
+    return groups, towns
 
 
 def main(argv: list[str] | None = None) -> int:
