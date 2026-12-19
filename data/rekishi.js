@@ -1637,6 +1637,13 @@ window.SHINAGAWA_DB.rekishi = {
       "note": "選挙管理委員会事務局が開票結果のPDFを並べた一覧（2026年12月9日更新）。区長選は平成30年以降の結果を読める。PDFは文字情報が無いものがあり、画像で読んだ。本文は転載せず、得票などの事実だけを使う。"
     },
     {
+      "id": "tendai-gansan-daishi",
+      "label": "天台宗 法話集 No.13「元三大師さま」",
+      "publisher": "天台宗宗務庁",
+      "url": "https://www.tendai.or.jp/houwashuu/kiji.php?nid=14",
+      "note": "元三大師の呼び名を、正月三日の命日にちなむと説く法話。宗派の法話であり、学術的な伝記ではない。本文は転載せず事実だけを使う。"
+    },
+    {
       "id": "ehime-art-oki-kangaku",
       "label": "愛媛県美術館 企画展「生誕200年 沖冠岳と江戸絵画展」（2018年）",
       "publisher": "愛媛県美術館",

@@ -44,7 +44,8 @@ class HozenjiPeopleTest(unittest.TestCase):
                 self.assertEqual((p.get("birthYear"), p.get("deathYear")), (born, died))
                 self.assertEqual(p["certainty"], certainty)
                 self.assertIn(place, p["relatedPlaces"])
-                self.assertEqual({s["ref"] for s in p["sources"]}, {"sgw-bunkazai"})
+                expected = {"sgw-bunkazai", "tendai-gansan-daishi"} if pid == "pe-ryogen" else {"sgw-bunkazai"}
+                self.assertEqual({s["ref"] for s in p["sources"]}, expected)
 
     def test_events_link_people(self) -> None:
         for pid, (*_head, event) in PEOPLE.items():
@@ -60,6 +61,16 @@ class HozenjiPeopleTest(unittest.TestCase):
         p = self.people["pe-honen"]
         self.assertIn("伝わる", p["shinagawaRelation"])
         self.assertNotIn("法然が彫", p["description"])
+
+    def test_ryogen_gansan_origin_is_death_day_and_conflict_recorded(self) -> None:
+        """元三大師の「元三」は正月三日の命日に由来する。詳細ページの「誕生」は誤りなので variants に残す。"""
+        p = self.people["pe-ryogen"]
+        self.assertNotIn("生まれた", p["description"])
+        self.assertIn("亡くなった", p["description"])
+        self.assertTrue(p.get("variants"))
+        claim = " ".join(v["claim"] for v in p["variants"])
+        self.assertIn("生まれた", claim)
+        self.assertIn("亡くなった", claim)
 
     def test_no_duplicate_names(self) -> None:
         names = [p["name"] for p in self.people.values()]
