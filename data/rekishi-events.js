@@ -19106,8 +19106,8 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "areas": ["ward"],
         "categories": ["admin"],
         "certainty": "fact",
-        "relatedEvents": [],
-        "relatedPeople": [],
+        "relatedEvents": ["ev-1987-takahashi-kucho-shonin"],
+        "relatedPeople": ["pe-takahashi-kyuji", "pe-hamano-ken"],
         "sources": [
           {
             "ref": "sgw-koho-20160901",
@@ -29766,6 +29766,83 @@ window.SHINAGAWA_DB.rekishiEvents = {
           {
             "ref": "kunishitei",
             "locator": "国指定文化財等データベース 302/44（重要無形民俗文化財）。保持者に間宮社中（品川区東大井）を含む"
+          }
+        ],
+        "verifiedAt": "2026-12-19"
+      },
+      {
+        "id": "ev-1987-takahashi-kucho-shonin",
+        "name": "髙橋久二が区長に就任し、以後5期19年務める",
+        "summary": "昭和62年、多賀榮太郎の区長在任が終わったあと、髙橋久二が区長になった。平成18年に急逝するまで、5期19年にわたって務めた。",
+        "description": "区の名誉区民の略歴では、多賀榮太郎の区長在任は昭和62年4月まで。広報は髙橋久二を5期19年の区長と紹介し、平成18年に急逝したと伝える。この2つから、髙橋の就任は昭和62年と読める。本サイトの選挙アーカイブには同年4月26日の区長選で初当選と記録されているが、昭和の区長選は一次資料との突き合わせを済ませていない。",
+        "year": 1987,
+        "yearEnd": null,
+        "yearText": "昭和62年（1987年）",
+        "era": "showa-post",
+        "areas": ["ward"],
+        "categories": ["admin"],
+        "certainty": "fact",
+        "relatedEvents": ["ev-2006-hamano-kucho-shunin"],
+        "relatedPeople": [
+          "pe-takahashi-kyuji",
+          "pe-taga-eitaro"
+        ],
+        "sources": [
+          {
+            "ref": "sgw-meiyo-kumin",
+            "locator": "「多賀榮太郎」の項（区長在任は昭和47年12月〜昭和62年4月）"
+          },
+          {
+            "ref": "sgw-koho-20160901",
+            "locator": "広報しながわ（2016年9月1日号・区制70周年特集号）5頁"
+          }
+        ],
+        "verifiedAt": "2026-12-19"
+      },
+      {
+        "id": "ev-2022-kucho-saisenkyo",
+        "name": "区長選挙で当選人が出ず、12月の再選挙で森沢きょうこが当選する",
+        "summary": "令和4年10月2日の区長選挙は、どの候補者も法定得票数に届かず当選人が出なかった。12月4日の再選挙で、森沢きょうこが40,695票を得て当選した。",
+        "description": "任期満了に伴う区長選挙には6人が立候補し、最多は森沢の27,759票だった。当選に要る法定得票数は有効投票総数の4分の1（28,348.75票）で、全員が届かなかった。選挙の効力と当選の効力に異議の申出がなかったため、公職選挙法の規定で再選挙が行われた。再選挙も6人で、投票率は32.44%。10月の選挙で現職の区議会議員が立候補して自動失職し、欠員が2人生じたため、区議会議員の補欠選挙が12月4日に併せて行われた。",
+        "year": 2022,
+        "yearEnd": null,
+        "yearText": "令和4年（2022年）10月2日、12月4日",
+        "era": "heisei-reiwa",
+        "areas": ["ward"],
+        "categories": ["admin"],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": ["pe-morisawa-kyoko"],
+        "sources": [
+          {
+            "ref": "sgw-senkyo-kako",
+            "locator": "令和4年10月2日執行 品川区長選挙・品川区議会議員補欠選挙の結果（PDF）"
+          },
+          {
+            "ref": "sgw-senkyo-kako",
+            "locator": "令和4年12月4日執行 品川区長・品川区議会議員補欠選挙結果（PDF）「1 再選挙の実施について」「2 品川区長選挙」"
+          }
+        ],
+        "verifiedAt": "2026-12-19"
+      },
+      {
+        "id": "ev-2026-kucho-senkyo-morisawa",
+        "name": "区長選挙が行われ、森沢きょうこが再び当選する",
+        "summary": "令和8年11月15日の区長選挙は2人の争いとなり、森沢きょうこが103,407票を得て当選した。投票率は34.39%だった。",
+        "description": "当日の有権者数は340,423人。得票は森沢が103,407票、もう1人の候補者は12,560票だった。森沢は令和4年12月の再選挙でも当選している。",
+        "year": 2026,
+        "yearEnd": null,
+        "yearText": "令和8年（2026年）11月15日",
+        "era": "heisei-reiwa",
+        "areas": ["ward"],
+        "categories": ["admin"],
+        "certainty": "fact",
+        "relatedEvents": ["ev-2022-kucho-saisenkyo"],
+        "relatedPeople": ["pe-morisawa-kyoko"],
+        "sources": [
+          {
+            "ref": "sgw-senkyo-kako",
+            "locator": "令和8年11月15日執行 品川区長選挙の結果について（PDF）"
           }
         ],
         "verifiedAt": "2026-12-19"

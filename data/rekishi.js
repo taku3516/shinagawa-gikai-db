@@ -11,7 +11,7 @@
 window.SHINAGAWA_DB = window.SHINAGAWA_DB || { site: null, years: {} };
 window.SHINAGAWA_DB.rekishi = {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-18",
+  "updatedAt": "2026-12-19",
   "note": "品川区の地域史を、出来事・場所・人物・地名から横断してたどれるようにしたものです。出典を確認できた情報だけを掲載しています。",
   "disclaimer": "これは品川区が運営しているものではありません。正確な内容は各項目の出典をご確認ください。",
 
@@ -1628,6 +1628,13 @@ window.SHINAGAWA_DB.rekishi = {
       "publisher": "品川区",
       "url": "https://www.city.shinagawa.tokyo.jp/kusei/kuseishiryo/1009630/1005449.html",
       "note": "名誉区民の贈呈年月日・功績・略歴の一覧（2026年10月1日更新）。住んだ場所は書かれていないため、人物事典では地区を区全域にしている。"
+    },
+    {
+      "id": "sgw-senkyo-kako",
+      "label": "品川区「過去の選挙結果」",
+      "publisher": "品川区",
+      "url": "https://www.city.shinagawa.tokyo.jp/kusei/senkyo/1010843/1010763.html",
+      "note": "選挙管理委員会事務局が開票結果のPDFを並べた一覧（2026年12月9日更新）。区長選は平成30年以降の結果を読める。PDFは文字情報が無いものがあり、画像で読んだ。本文は転載せず、得票などの事実だけを使う。"
     },
     {
       "id": "shinchosha",
