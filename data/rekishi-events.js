@@ -64,7 +64,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
       "certainty": "fact",
       "relatedEvents": ["ev-1978-first-designation"],
       "relatedPeople": [],
-      "relatedPlaces": ["pl-4c9cb3c9e5"],
+      "relatedPlaces": ["pl-4c9cb3c9e5", "pl-548dab732d"],
       "sources": [{ "ref": "sgw-bunkazai", "locator": "品川地区の指定文化財 建造物第1号・第2号" }],
       "verifiedAt": "2026-11-19"
     },
@@ -172,7 +172,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "ev-1892-glass-dissolved"
       ],
       "relatedPeople": ["pe-sanjo-sanetomi"],
-      "relatedPlaces": ["pl-5f8482f680"],
+      "relatedPlaces": ["pl-5f8482f680", "pl-f0dec3262a"],
       "sources": [
         {
           "ref": "sgw-bunkazai",
@@ -719,7 +719,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         ],
         "certainty": "fact",
         "relatedEvents": [],
-        "relatedPlaces": [],
+        "relatedPlaces": ["pl-77e6b7ccf6"],
         "sources": [
           {
             "ref": "sgw-bunkazai",
@@ -853,9 +853,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "relatedEvents": [
           "ev-1865-tsunami-kuyoto"
         ],
-        "relatedPlaces": [
-          "pl-f1068fbcbb"
-        ],
+        "relatedPlaces": ["pl-f1068fbcbb", "pl-d482d53825"],
         "sources": [
           {
             "ref": "sgw-bunkazai",
@@ -976,9 +974,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "relatedEvents": [
           "ev-1691-tamerou"
         ],
-        "relatedPlaces": [
-          "pl-f1068fbcbb"
-        ],
+        "relatedPlaces": ["pl-f1068fbcbb", "pl-d482d53825"],
         "sources": [
           {
             "ref": "sgw-bunkazai",
@@ -1256,9 +1252,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
           "ev-1691-tamerou",
           "ev-1915-jiko-kuyoto"
         ],
-        "relatedPlaces": [
-          "pl-f1068fbcbb"
-        ],
+        "relatedPlaces": ["pl-f1068fbcbb", "pl-d482d53825"],
         "sources": [
           {
             "ref": "sgw-bunkazai",
@@ -1417,7 +1411,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "relatedPeople": [
           "pe-tenkai"
         ],
-        "relatedPlaces": [],
+        "relatedPlaces": ["pl-84abe86d27"],
         "sources": [
           {
             "ref": "sgw-bunkazai",
@@ -1591,7 +1585,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "certainty": "fact",
         "relatedEvents": [],
         "relatedPeople": ["pe-takuan-soho", "pe-kamo-mabuchi"],
-        "relatedPlaces": ["pl-ef0990e965", "pl-1a93e184b8"],
+        "relatedPlaces": ["pl-ef0990e965", "pl-1a93e184b8", "pl-f0dec3262a"],
         "sources": [{ "ref": "bunka-online", "locator": "「沢庵墓」（138014）、「加茂真淵墓」（171745）" }, { "ref": "sgw-bunkazai", "locator": "区内にある都および国の指定文化財" }],
         "verifiedAt": "2026-11-21"
       },
@@ -12407,6 +12401,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         ],
         "relatedEvents": ["ev-1889-shinagawa-basha-kaisha"],
         "relatedPeople": [],
+        "relatedPlaces": ["pl-2de8c135d9"],
         "sources": [
           {
             "ref": "sgw-kushi-tsushi-ge",
@@ -13283,6 +13278,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "certainty": "fact",
         "relatedEvents": ["ev-1638-tokaiji"],
         "relatedPeople": ["pe-tokugawa-iemitsu"],
+        "relatedPlaces": ["pl-f0dec3262a", "pl-76fe732985"],
         "sources": [
           {
             "ref": "sgw-kushi-tsushi-jo",
@@ -13311,6 +13307,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
           "ev-1637-tokaiji-yochi-sesshu"
         ],
         "relatedPeople": ["pe-hosokawa-mitsunao", "pe-koide-yoshichika"],
+        "relatedPlaces": ["pl-f0dec3262a"],
         "sources": [
           {
             "ref": "sgw-kushi-tsushi-jo",
@@ -13346,6 +13343,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
           "ev-1639-tokaiji-meimei-rinsenin"
         ],
         "relatedPeople": [],
+        "relatedPlaces": ["pl-f0dec3262a"],
         "sources": [
           {
             "ref": "sgw-kushi-tsushi-jo",
@@ -13471,6 +13469,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "certainty": "fact",
         "relatedEvents": [],
         "relatedPeople": [],
+        "relatedPlaces": ["pl-26ec6dd1d6"],
         "sources": [
           {
             "ref": "sgw-kushi-tsushi-jo",
@@ -13546,6 +13545,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "certainty": "fact",
         "relatedEvents": [],
         "relatedPeople": [],
+        "relatedPlaces": ["pl-77e6b7ccf6"],
         "sources": [
           {
             "ref": "sgw-kushi-tsushi-jo",
@@ -13571,6 +13571,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "certainty": "fact",
         "relatedEvents": [],
         "relatedPeople": [],
+        "relatedPlaces": ["pl-d2ec933e85"],
         "sources": [
           {
             "ref": "sgw-kushi-tsushi-jo",
@@ -13596,6 +13597,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "certainty": "fact",
         "relatedEvents": [],
         "relatedPeople": [],
+        "relatedPlaces": ["pl-7ee2886587"],
         "sources": [
           {
             "ref": "sgw-kushi-tsushi-jo",
@@ -13721,6 +13723,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "certainty": "fact",
         "relatedEvents": ["ev-1868-shinagawa-jinja-shinbutsu-bunri"],
         "relatedPeople": [],
+        "relatedPlaces": ["pl-548dab732d"],
         "sources": [
           {
             "ref": "sgw-kushi-tsushi-jo",
@@ -13813,6 +13816,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
             "locator": "四 近世編（六）生活と文化「庚申塔」1035〜1042頁"
           }
         ],
+        "relatedPlaces": ["pl-5771f69832"],
         "sources": [
           {
             "ref": "sgw-kushi-tsushi-jo",
@@ -13838,6 +13842,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "certainty": "fact",
         "relatedEvents": [],
         "relatedPeople": [],
+        "relatedPlaces": ["pl-ff5af64894"],
         "sources": [
           {
             "ref": "sgw-kushi-tsushi-jo",
@@ -13875,6 +13880,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         ],
         "relatedEvents": ["ev-1658-zenpukuji-nenbutsu-kuyoto"],
         "relatedPeople": [],
+        "relatedPlaces": ["pl-1571b5feff"],
         "sources": [
           {
             "ref": "sgw-kushi-tsushi-jo",
@@ -13900,6 +13906,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "certainty": "fact",
         "relatedEvents": ["ev-1656-raikoin-nenbutsu-kuyoto-meireki"],
         "relatedPeople": [],
+        "relatedPlaces": ["pl-1571b5feff"],
         "sources": [
           {
             "ref": "sgw-kushi-tsushi-jo",
@@ -13925,6 +13932,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "certainty": "fact",
         "relatedEvents": ["ev-1667-oimura-nenbutsuko-todo"],
         "relatedPeople": [],
+        "relatedPlaces": ["pl-6840966074"],
         "sources": [
           {
             "ref": "sgw-kushi-tsushi-jo",
@@ -13950,6 +13958,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "certainty": "fact",
         "relatedEvents": [],
         "relatedPeople": [],
+        "relatedPlaces": ["pl-2de8c135d9"],
         "sources": [
           {
             "ref": "sgw-kushi-tsushi-jo",
@@ -14031,6 +14040,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
           "ev-1495-kaiganji-gorinto"
         ],
         "relatedPeople": [],
+        "relatedPlaces": ["pl-0eb88578f1"],
         "sources": [
           {
             "ref": "sgw-kushi-tsushi-jo",
@@ -14962,6 +14972,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "certainty": "fact",
         "relatedEvents": [],
         "relatedPeople": [],
+        "relatedPlaces": ["pl-6b12d55eea"],
         "sources": [
           {
             "ref": "sgw-koho",
@@ -15010,6 +15021,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "certainty": "fact",
         "relatedEvents": [],
         "relatedPeople": [],
+        "relatedPlaces": ["pl-6b12d55eea"],
         "sources": [
           {
             "ref": "sgw-koho",
@@ -17958,6 +17970,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "certainty": "fact",
         "relatedEvents": ["ev-1876-samehama-gakko"],
         "relatedPeople": [],
+        "relatedPlaces": ["pl-77e6b7ccf6"],
         "sources": [
           {
             "ref": "sgw-rekishikan-kaisetsu-09",
@@ -24894,6 +24907,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "certainty": "fact",
         "relatedEvents": [],
         "relatedPeople": [],
+        "relatedPlaces": ["pl-114fca2745"],
         "sources": [
           {
             "ref": "shibusawa-shashi",
@@ -27828,6 +27842,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
           "ev-1702-gojunoto-fire"
         ],
         "relatedPeople": ["pe-tokugawa-iemitsu"],
+        "relatedPlaces": ["pl-11e5d5f153"],
         "sources": [
           {
             "ref": "sgw-rekishikan-kaisetsu-29",
@@ -27897,6 +27912,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "certainty": "fact",
         "relatedEvents": ["ev-1638-tokaiji"],
         "relatedPeople": [],
+        "relatedPlaces": ["pl-f0dec3262a"],
         "sources": [
           {
             "ref": "sgw-rekishikan-kaisetsu-27",
@@ -28151,6 +28167,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "certainty": "fact",
         "relatedEvents": ["ev-1655-ryoshimachi"],
         "relatedPeople": [],
+        "relatedPlaces": ["pl-bdeb7c9ebc"],
         "sources": [
           {
             "ref": "sgw-rekishikan-kaisetsu-17",
@@ -28201,6 +28218,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
           "ev-kodai-oi-umaya"
         ],
         "relatedPeople": [],
+        "relatedPlaces": ["pl-9faa86944e"],
         "sources": [
           {
             "ref": "sgw-rekishikan-kaisetsu-21",
@@ -28279,6 +28297,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "certainty": "fact",
         "relatedEvents": ["ev-1793-kaiganji-amida-zazo"],
         "relatedPeople": [],
+        "relatedPlaces": ["pl-0eb88578f1"],
         "sources": [
           {
             "ref": "sgw-rekishikan-kaisetsu-11",
