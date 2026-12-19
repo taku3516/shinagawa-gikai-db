@@ -8739,7 +8739,7 @@ window.SHINAGAWA_DB.rekishiNames = {
       "description": "安産の守り神として信仰されていると紹介されています。この説明は、観光協会の紹介記事（2018年12月公開、2024年12月更新）によるもので、他の資料では確かめていません。境内には「重箱稲荷」があります。",
       "areas": ["osaki"],
       "categories": ["placename", "temple"],
-      "certainty": "fact",
+      "certainty": "tradition",
       "relatedNames": ["nm-town-kami-osaki", "nm-shrine-jubako-inari"],
       "sources": [{ "ref": "shinagawa-kanko-hatsumoude", "locator": "誕生八幡神社の項" }],
       "verifiedAt": "2026-12-19"
@@ -8753,7 +8753,7 @@ window.SHINAGAWA_DB.rekishiNames = {
       "description": "家光が来た年は、紹介記事（2018年12月公開、2024年12月更新）には書かれていません。同じ境内には、区の天然記念物のイチョウがあります。",
       "areas": ["osaki"],
       "categories": ["placename", "temple"],
-      "certainty": "fact",
+      "certainty": "tradition",
       "relatedNames": ["nm-shrine-tanjo-hachiman"],
       "sources": [{ "ref": "shinagawa-kanko-hatsumoude", "locator": "誕生八幡神社の項" }],
       "verifiedAt": "2026-12-19"
@@ -8797,7 +8797,7 @@ window.SHINAGAWA_DB.rekishiNames = {
       "categories": ["placename", "temple"],
       "certainty": "fact",
       "relatedNames": ["nm-kamihebikubo-mura"],
-      "sources": [{ "ref": "shinagawa-kanko-gosyuin2", "locator": "蛇窪神社の項" }],
+      "sources": [{ "ref": "shinagawa-kanko-gosyuin2", "locator": "蛇窪神社の項" }, { "ref": "shinagawa-kanko-hatsumoude", "locator": "蛇窪神社の項" }],
       "verifiedAt": "2026-12-19"
     },
     {

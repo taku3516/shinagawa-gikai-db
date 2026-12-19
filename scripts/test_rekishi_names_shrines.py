@@ -24,8 +24,8 @@ HOURENJI = "shinagawa-kanko-hourenji"
 
 # 名前 → (origin を持つか, 確かさ, 出典ref, 本文に入る語, 結ぶ項目名)
 TARGETS = {
-    "誕生八幡神社": (True, "fact", HATSUMOUDE, "太田道灌", "上大崎"),
-    "重箱稲荷": (True, "fact", HATSUMOUDE, "家光", "誕生八幡神社"),
+    "誕生八幡神社": (True, "tradition", HATSUMOUDE, "太田道灌", "上大崎"),
+    "重箱稲荷": (True, "tradition", HATSUMOUDE, "家光", "誕生八幡神社"),
     "妙見八幡": (True, "fact", GOSYUIN2, "妙見菩薩", "小山"),
     "桐ケ谷氷川神社": (True, "tradition", GOSYUIN2, "桐ケ谷村", "桐ヶ谷村"),
     "蛇窪神社": (False, "fact", GOSYUIN2, "令和元年（2019年）5月", "上蛇窪村"),
@@ -92,6 +92,16 @@ class ShrinesTest(unittest.TestCase):
         # 家光が鷹狩りに来た年は、ページに書かれていないので年を創作しない
         it = self.item("重箱稲荷")
         self.assertNotRegex(it["origin"], r"\d{4}年")
+
+    def test_hebikubo_cites_both_pages(self) -> None:
+        # 創建の地と時期は初詣特集に、通称の変更は御朱印特集にある。本文が頼る出典を両方持つ
+        refs = {s["ref"] for s in self.item("蛇窪神社")["sources"]}
+        self.assertEqual(refs, {GOSYUIN2, HATSUMOUDE})
+
+    def test_legends_are_tradition(self) -> None:
+        # 道灌・家光の逸話は、既存の雉子ノ宮と同じく史料の裏付けが無い伝承として扱う
+        for name in ("誕生八幡神社", "重箱稲荷"):
+            self.assertEqual(self.item(name)["certainty"], "tradition", name)
 
     def test_tanjo_hachiman_dates(self) -> None:
         it = self.item("誕生八幡神社")
