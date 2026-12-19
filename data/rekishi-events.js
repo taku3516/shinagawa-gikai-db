@@ -427,7 +427,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
       "categories": ["culture", "admin"],
       "certainty": "fact",
       "relatedEvents": ["ev-1648-shinagawa-jinja-torii"],
-      "relatedPeople": ["pe-shiina-ryokan", "pe-tenrin-soku", "pe-oki-kangaku"],
+      "relatedPeople": ["pe-shiina-ryokan", "pe-tenrin-soku", "pe-oki-kangaku", "pe-hotta-masamori", "pe-goto-mitsutoshi", "pe-kameoka-masashige", "pe-ryokai"],
       "sources": [{ "ref": "sgw-bunkazai", "locator": "各地区の指定文化財一覧（指定年月日 昭和53年2月14日・同年11月22日）" }],
       "verifiedAt": "2026-11-19"
     },
@@ -28783,7 +28783,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         ],
         "certainty": "fact",
         "relatedEvents": [],
-        "relatedPeople": ["pe-kanda-sotei-sadanobu", "pe-honen", "pe-ryogen", "pe-gonyo", "pe-obe-busshi"],
+        "relatedPeople": ["pe-kanda-sotei-sadanobu", "pe-honen", "pe-ryogen", "pe-gonyo", "pe-obe-busshi", "pe-kano-undo-masunobu"],
         "relatedPlaces": [
           "pl-2de8c135d9",
           "pl-6b12d55eea",
