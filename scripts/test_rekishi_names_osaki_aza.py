@@ -70,7 +70,7 @@ TARGETS: dict[str, tuple[bool, str, str]] = {
     "第六天": (True, "fact", "第六天社"),
     "谷之中": (True, "estimate", "谷間"),
     "宮之上": (True, "fact", "氷川神社"),
-    "宮之下": (True, "fact", "氷川神社"),
+    "宮之下": (True, "estimate", "氷川神社"),
     "亀之甲": (True, "fact", "亀の子島"),
     "根加良美": (False, "fact", "搦"),
     "小平": (True, "estimate", "傾斜地"),
@@ -150,7 +150,7 @@ class OsakiAzaTest(unittest.TestCase):
         self.assertFalse(self.item("谷之中").get("kana"))
 
     def test_variants_are_cited(self) -> None:
-        for name in ("三嶋下", "亀之甲", "道場谷", "鳥居土", "霞ヶ崎", "花ヶ谷"):
+        for name in ("三嶋下", "亀之甲", "道場谷", "鳥居土", "霞ヶ崎", "花ヶ谷", "下耕地"):
             it = self.item(name) if name in self.by_name else None
             if it is None:
                 continue

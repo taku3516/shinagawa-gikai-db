@@ -7145,11 +7145,18 @@ window.SHINAGAWA_DB.rekishiNames = {
       "kana": "しもこうち",
       "nameKind": "other",
       "summary": "島津山の下の水田地帯の字名です。堀家の屋敷下の耕地の意とも考えられますが、確証はありません。",
-      "origin": "池田山一帯が元禄8年（1695年）に堀式部の拝領地となったことから、堀家の屋敷下の耕地の意味で名付けられたとも考えられますが、確証はありません。",
+      "origin": "区史が「池田山一帯」と記す土地が元禄8年（1695年）に堀式部の拝領地となったことから、堀家の屋敷下の耕地の意味で名付けられたとも考えられますが、確証はありません。",
       "description": "元禄10年（1697年）の検地帳にある地名です。「北品川宿・大崎村絵図」によると、島津山の下（その後袖ヶ崎下と呼ばれた場所）の水田地帯に「字下耕地」の記載があります。この地はその後、宝永5年（1708年）に間部越前守（鯖江藩）に、さらに寛保3年（1743年）に松平陸奥守（仙台藩伊達家）に譲渡されました。",
       "areas": ["osaki"],
       "categories": ["placename"],
       "certainty": "estimate",
+      "variants": [
+        {
+          "claim": "区史は下耕地の場所を「島津山の下（その後袖ヶ崎下と呼ばれた場所）」と記す一方、堀式部の拝領地を「池田山一帯」と記しています。池田山と島津山は別の台地で、区史の記述は対象地の呼び方がそろっていません。",
+          "ref": "sgw-kushi-zokushiryo-1",
+          "locator": "品川の地名「大崎地区の地名」「下耕地」67頁"
+        }
+      ],
       "relatedNames": ["nm-e6c79bbd", "nm-sodegasaki"],
       "sources": [{ "ref": "sgw-kushi-zokushiryo-1", "locator": "品川の地名「大崎地区の地名」「下耕地」67頁" }],
       "verifiedAt": "2026-12-19"
@@ -7350,7 +7357,7 @@ window.SHINAGAWA_DB.rekishiNames = {
       "description": "明治9年（1876年）の地租改正に伴う字名です。現在の西五反田3丁目8番と西五反田5丁目3番付近と推定されます。",
       "areas": ["osaki"],
       "categories": ["placename"],
-      "certainty": "fact",
+      "certainty": "estimate",
       "relatedNames": ["nm-32f9501f"],
       "sources": [{ "ref": "sgw-kushi-zokushiryo-1", "locator": "品川の地名「大崎地区の地名」「宮之下」71頁" }],
       "verifiedAt": "2026-12-19"
