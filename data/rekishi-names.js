@@ -8701,6 +8701,34 @@ window.SHINAGAWA_DB.rekishiNames = {
       "relatedNames": ["nm-togoshi-mura", "nm-town-yutakacho"],
       "sources": [{ "ref": "shinagawa-kanko-togoshi-park", "locator": "戸越公園の紹介ページ" }],
       "verifiedAt": "2026-12-19"
+    },
+    {
+      "id": "nm-shotengai-togoshiginza",
+      "name": "戸越銀座商店街",
+      "nameKind": "other",
+      "summary": "戸越の商店街。関東大震災のあと、銀座のレンガを譲り受けて道に敷いたことから「戸越銀座」と名乗るようになりました。",
+      "origin": "関東大震災で瓦礫となった銀座通りのレンガを譲り受け、水はけの悪かった商店街の道に敷き詰めたことから、「戸越銀座」と命名されたと、しながわ観光協会は紹介しています。",
+      "description": "ほかの記事は、銀座のにぎわいにあやかりたいという思いもあって名乗り始めたと述べています。観光協会のページは、「〇〇銀座」と名のつく商店街の元祖とも紹介しています（この点は紹介どまりで、他の資料で確かめていません）。商店街の成立の年は、どちらのページにも書かれていません。ページは、スポット記事が2024年5月更新、特集記事が2025年9月時点の内容です。",
+      "areas": ["ebara"],
+      "categories": ["placename", "life"],
+      "certainty": "fact",
+      "relatedNames": ["nm-togoshi-mura", "nm-park-togoshi"],
+      "sources": [{ "ref": "shinagawa-kanko-togoshiginza", "locator": "戸越銀座商店街の紹介ページ" }, { "ref": "shinagawa-kanko-shotengai", "locator": "戸越銀座の項" }],
+      "verifiedAt": "2026-12-19"
+    },
+    {
+      "id": "nm-shotengai-kita-shinagawa",
+      "name": "北品川商店街",
+      "nameKind": "other",
+      "summary": "北品川の商店街。1959年ごろ、夜道を照らす街灯を付けたい商店が集まって街灯会を作ったのが発足のきっかけです。",
+      "origin": "夜の道を照らす街灯を設置したいという商店が集まって「街灯会」を結成したことが、1959年ごろの発足のきっかけだと、しながわ観光協会は紹介しています。",
+      "description": "この記述は商店街の発足のきっかけであり、「北品川」という町名の意味を述べたものではありません。町名の由来は「北品川」の項を参照してください。記事は2025年9月時点の内容とされています。",
+      "areas": ["shinagawa"],
+      "categories": ["placename", "life"],
+      "certainty": "fact",
+      "relatedNames": ["nm-town-kita-shinagawa"],
+      "sources": [{ "ref": "shinagawa-kanko-shotengai", "locator": "北品川商店街の項" }],
+      "verifiedAt": "2026-12-19"
     }
   ]
 };

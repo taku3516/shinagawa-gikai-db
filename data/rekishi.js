@@ -188,6 +188,20 @@ window.SHINAGAWA_DB.rekishi = {
       "note": "戸越公園の紹介ページ。細川家下屋敷の庭園跡であること、昭和10年の開園と昭和25年の区への移管を確かめるのに使った。公園の名の由来は書かれていない。"
     },
     {
+      "id": "shinagawa-kanko-shotengai",
+      "label": "しながわ観光協会「品川区内の個性豊かな商店街」（2025年8月21日公開、2026年3月27日更新）",
+      "publisher": "しながわ観光協会",
+      "url": "https://shinagawa-kanko.or.jp/featured/shotengai/",
+      "note": "区内の商店街の紹介記事。戸越銀座の名の由来と、北品川商店街の発足のきっかけ（街灯会）を確かめるのに使った。本文は2025年9月時点の内容とされている。"
+    },
+    {
+      "id": "shinagawa-kanko-togoshiginza",
+      "label": "しながわ観光協会「戸越銀座商店街」（2018年3月9日公開、2024年5月27日更新）",
+      "publisher": "しながわ観光協会",
+      "url": "https://shinagawa-kanko.or.jp/spot/togoshiginza/",
+      "note": "戸越銀座商店街の紹介ページ。関東大震災後に銀座のレンガを譲り受けて敷いたことが名の由来とされる。商店街の成立年は書かれていない。"
+    },
+    {
       "id": "shinagawa-hanakaido",
       "label": "NPO法人しながわ花海道「名のある橋と坂（27～28）」",
       "publisher": "NPO法人しながわ花海道",
