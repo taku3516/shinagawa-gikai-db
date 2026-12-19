@@ -4381,6 +4381,135 @@ window.SHINAGAWA_DB.rekishiPeople = {
         }
       ],
       "verifiedAt": "2026-12-19"
+    },
+    {
+      "id": "pe-nisshu",
+      "name": "日什",
+      "summary": "顕本法華宗の開祖。筆の曼荼羅と、弟子の追善で読んだ諷誦文の写しが、南品川の天妙国寺に伝わる。",
+      "description": "区の指定文化財の解説によると、至徳2年（1385年）に弟子の玄恵坊へ曼荼羅を授けた。嘉慶2年（1388年）には弟子の日妙の一周忌に諷誦文を読み上げており、著作の遺っていない日什の教説を知る唯一の資料として重んじられている。曼荼羅は、慶長14年（1609年）に日経が日什の真筆と証明している。",
+      "birthYear": null,
+      "deathYear": null,
+      "yearText": "生没年はこの資料では確認できていません",
+      "era": "chusei",
+      "areas": [
+        "shinagawa"
+      ],
+      "shinagawaRelation": "筆の曼荼羅と、諷誦文・置文の写本が南品川の天妙国寺に伝わる（区指定文化財）。本人が品川に住んだかは出典に無い。",
+      "certainty": "fact",
+      "relatedPlaces": [
+        "pl-11e5d5f153"
+      ],
+      "sources": [
+        {
+          "ref": "sgw-bunkazai",
+          "locator": "品川地区の指定文化財 書跡第1号「日什筆曼荼羅」"
+        },
+        {
+          "ref": "sgw-bunkazai",
+          "locator": "品川地区の指定文化財 書跡第3号「日什諷誦文及び置文写」"
+        }
+      ],
+      "verifiedAt": "2026-12-19"
+    },
+    {
+      "id": "pe-shiina-ryokan",
+      "name": "椎名良寛",
+      "summary": "幕府の御用鋳物師。元禄5年に鋳造した梵鐘が、北品川の東海寺に伝わる。",
+      "description": "区の指定文化財の解説によると、延宝9年（1681年）から元禄13年（1700年）にかけて、大田区鵜の木の光明寺の梵鐘をはじめ多数の梵鐘を鋳造した。ほかに上野の厳有院（四代将軍家綱）廟の宝塔、護国寺本堂前の灯台、久能山東照宮の灯籠なども鋳造している。東海寺の梵鐘は元禄5年（1692年）3月の作。",
+      "birthYear": null,
+      "deathYear": null,
+      "yearText": "生没年は確認できていません。延宝9年（1681年）から元禄13年（1700年）にかけて梵鐘などを鋳造",
+      "era": "kinsei",
+      "areas": [
+        "shinagawa"
+      ],
+      "shinagawaRelation": "鋳造した梵鐘が北品川の東海寺に伝わる（区指定文化財）。本人が品川に住んだかは出典に無い。",
+      "certainty": "fact",
+      "relatedPlaces": [
+        "pl-f0dec3262a"
+      ],
+      "sources": [
+        {
+          "ref": "sgw-bunkazai",
+          "locator": "品川地区の指定文化財 工芸第1号「東海寺梵鐘」"
+        }
+      ],
+      "verifiedAt": "2026-12-19"
+    },
+    {
+      "id": "pe-tenrin-soku",
+      "name": "天倫宗忽",
+      "summary": "東海寺の住持。元禄5年の梵鐘の銘文を撰した。",
+      "description": "区の指定文化財の解説によると、東海寺の梵鐘の銘文は住持の天倫宗忽（1626〜97）が撰した。銘文には、匿名の施主が徳川家光の追善のために寄進したとあるが、撰を宗忽に頼んだのが桂昌院の異父弟にあたる本庄因幡守宗資であることなどから、施主は桂昌院とされている。",
+      "birthYear": 1626,
+      "deathYear": 1697,
+      "yearText": "1626年〜1697年",
+      "era": "kinsei",
+      "areas": [
+        "shinagawa"
+      ],
+      "shinagawaRelation": "住持を務めた東海寺に、銘文を撰した梵鐘が伝わる（区指定文化財）。",
+      "certainty": "fact",
+      "relatedPlaces": [
+        "pl-f0dec3262a"
+      ],
+      "sources": [
+        {
+          "ref": "sgw-bunkazai",
+          "locator": "品川地区の指定文化財 工芸第1号「東海寺梵鐘」"
+        }
+      ],
+      "verifiedAt": "2026-12-19"
+    },
+    {
+      "id": "pe-kanda-sotei-sadanobu",
+      "name": "神田宗庭貞信",
+      "summary": "江戸上野の寛永寺の絵所を勤めた神田家の七世。法禅寺の「釈尊誕生変相図」の絵師。",
+      "description": "区の指定文化財の解説によると、画面の右下に「御絵所　神田宗庭貞信画」の墨書がある。神田家は初代の宗信（1590〜1662）以来、幕末まで江戸上野の寛永寺の絵画の役を勤めた絵所で、代々宗庭を名乗った。貞信はその七世。ほぼ同様の変相図は、都内では国分寺市の鳳林院に所蔵されるものが知られる。",
+      "birthYear": 1765,
+      "deathYear": 1800,
+      "yearText": "1765年〜1800年",
+      "era": "kinsei",
+      "areas": [
+        "shinagawa"
+      ],
+      "shinagawaRelation": "描いた「紙本着色釈尊誕生変相図」が北品川の法禅寺に伝わる（区指定文化財）。本人が品川に住んだかは出典に無い。",
+      "certainty": "fact",
+      "relatedPlaces": [
+        "pl-2de8c135d9"
+      ],
+      "sources": [
+        {
+          "ref": "sgw-bunkazai",
+          "locator": "品川地区の指定文化財 絵画第2号「紙本着色釈尊誕生変相図」"
+        }
+      ],
+      "verifiedAt": "2026-12-19"
+    },
+    {
+      "id": "pe-oki-kangaku",
+      "name": "沖冠岳",
+      "summary": "土佐出身で江戸に住んだ著名な画家。元治元年に描いた大絵馬が、旗の台の旗岡八幡神社に伝わる。",
+      "description": "区の指定文化財の解説によると、絵馬の落款「冠岳沖庸」から、土佐（今の高知県）出身で江戸に住んだ画家の沖冠岳（明治9年没）の作と分かる。駒止め猿の図を板に彩色で描き、元治元年（1864年）に中延村の竹屋（本姓・野村）吉治郎が奉納した。",
+      "birthYear": null,
+      "deathYear": 1876,
+      "yearText": "明治9年（1876年）に没",
+      "era": "kinsei",
+      "areas": [
+        "ebara"
+      ],
+      "shinagawaRelation": "描いた大絵馬が旗の台の旗岡八幡神社に伝わる（区指定文化財）。本人が品川に住んだかは出典に無い。",
+      "certainty": "fact",
+      "relatedPlaces": [
+        "pl-aea9363b40"
+      ],
+      "sources": [
+        {
+          "ref": "sgw-bunkazai",
+          "locator": "荏原地区の指定文化財 絵画第1号「旗岡八幡神社大絵馬」"
+        }
+      ],
+      "verifiedAt": "2026-12-19"
     }
   ]
 };
