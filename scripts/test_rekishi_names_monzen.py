@@ -124,6 +124,16 @@ class MonzenTest(unittest.TestCase):
         self.assertIn("50〜51頁", pages)
         self.assertIn("51〜52頁", pages)
 
+    def test_joggyoji_new_gate_contradiction_is_recorded_not_asserted(self) -> None:
+        # 区史は新門前の成立（明和5年）より前の年（延享3年）に町奉行支配となったと書く。
+        # 食い違う年を事実として並べず、variants に原文の記述を残す。
+        it = self.item("常行寺門前")
+        self.assertNotIn("1768年）に成立し、延享3年", it["description"])
+        claims = " ".join(v["claim"] for v in it.get("variants", []))
+        self.assertIn("食い違い", claims)
+        self.assertIn("明和5年", claims)
+        self.assertIn("延享3年", claims)
+
     def test_related_names_exist(self) -> None:
         ids = {i["id"] for i in self.items}
         for name in TARGETS:
