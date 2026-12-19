@@ -24,8 +24,6 @@ EVENT_LINKS: dict[str, list[str]] = {
     "ev-1691-tamerou": ["pl-d482d53825"],
     "ev-1708-zutsuka": ["pl-d482d53825"],
     "ev-1865-tsunami-kuyoto": ["pl-d482d53825"],
-    "ev-1873-kogyosha": ["pl-f0dec3262a"],
-    "ev-1639-tokaiji-meimei-rinsenin": ["pl-f0dec3262a"],
     "ev-1660-tokaiji-ezu": ["pl-f0dec3262a"],
     "ev-1694-tokaiji-doyu-seibi": ["pl-f0dec3262a"],
     "ev-1637-tokaiji-yochi-sesshu": ["pl-f0dec3262a", "pl-76fe732985"],
@@ -56,15 +54,13 @@ EVENT_LINKS: dict[str, list[str]] = {
 # 人物 id -> 地点 id のリスト（墓・墓所・寺での事績）
 # 東海寺大山墓地（北品川4丁目）は東海寺本体（北品川3丁目）と別の場所なので、
 # 大山墓地に墓がある人物・出来事は東海寺に結ばない。
+# 同じ理由で、旧境内にあった塔頭（妙解院・雲竜院・臨川院・春雨寺）や興業社の工場
+# （北品川4丁目）も、今の東海寺の座標には結ばない。
 PERSON_LINKS: dict[str, list[str]] = {
     "pe-sakurai-kashichi": ["pl-2de8c135d9"],
     "pe-morita-setsu": ["pl-2de8c135d9"],
     "pe-sakurai-otaro": ["pl-2de8c135d9"],
     "pe-sugiura-tetsugoro": ["pl-114fca2745"],
-    "pe-ito-koan": ["pl-f0dec3262a"],
-    "pe-hosokawa-mitsunao": ["pl-f0dec3262a"],
-    "pe-koide-yoshichika": ["pl-f0dec3262a"],
-    "pe-sanjo-sanetomi": ["pl-f0dec3262a"],
     "pe-ito-ittosai": ["pl-11e5d5f153"],
     "pe-ohashi-seitaro": ["pl-cd976dd9ea"],
     "pe-murata-kakuko": ["pl-d2ec933e85"],

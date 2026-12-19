@@ -44,9 +44,11 @@ class DataLinksTest(unittest.TestCase):
         """大山墓地（北品川4丁目）は東海寺（3丁目）と別の場所。墓所の関係は東海寺に結ばない。"""
         events = {e["id"]: e for e in load("rekishi-events.js", "rekishiEvents")["items"]}
         people = {p["id"]: p for p in load("rekishi-people.js", "rekishiPeople")["items"]}
-        for pid in ("pe-inoue-masaru", "pe-shimakura-chiyoko", "pe-rikkansai-soan"):
+        for pid in ("pe-inoue-masaru", "pe-shimakura-chiyoko", "pe-rikkansai-soan",
+                    "pe-sanjo-sanetomi", "pe-hosokawa-mitsunao", "pe-koide-yoshichika", "pe-ito-koan"):
             self.assertNotIn("pl-f0dec3262a", people[pid].get("relatedPlaces", []))
-        self.assertNotIn("pl-f0dec3262a", events["ev-1926-takuan-mabuchi-shiseki"]["relatedPlaces"])
+        for eid in ("ev-1926-takuan-mabuchi-shiseki", "ev-1873-kogyosha", "ev-1639-tokaiji-meimei-rinsenin"):
+            self.assertNotIn("pl-f0dec3262a", events[eid]["relatedPlaces"])
 
 
 if __name__ == "__main__":

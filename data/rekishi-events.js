@@ -172,7 +172,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "ev-1892-glass-dissolved"
       ],
       "relatedPeople": ["pe-sanjo-sanetomi"],
-      "relatedPlaces": ["pl-5f8482f680", "pl-f0dec3262a"],
+      "relatedPlaces": ["pl-5f8482f680"],
       "sources": [
         {
           "ref": "sgw-bunkazai",
@@ -13307,7 +13307,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
           "ev-1637-tokaiji-yochi-sesshu"
         ],
         "relatedPeople": ["pe-hosokawa-mitsunao", "pe-koide-yoshichika"],
-        "relatedPlaces": ["pl-f0dec3262a"],
+        "relatedPlaces": [],
         "sources": [
           {
             "ref": "sgw-kushi-tsushi-jo",

@@ -2451,7 +2451,6 @@ window.SHINAGAWA_DB.rekishiPeople = {
       ],
       "shinagawaRelation": "北品川の春雨寺の住職で、沢庵の研究書を著した。",
       "certainty": "fact",
-      "relatedPlaces": ["pl-f0dec3262a"],
       "sources": [
         {
           "ref": "sgw-kushi-shiryo",
@@ -3398,7 +3397,6 @@ window.SHINAGAWA_DB.rekishiPeople = {
       ],
       "shinagawaRelation": "東海寺に塔頭の妙解院を建てた。",
       "certainty": "fact",
-      "relatedPlaces": ["pl-f0dec3262a"],
       "sources": [
         {
           "ref": "sgw-kushi-tsushi-jo",
@@ -3426,7 +3424,6 @@ window.SHINAGAWA_DB.rekishiPeople = {
       ],
       "shinagawaRelation": "東海寺に塔頭の雲竜院を建てた。",
       "certainty": "fact",
-      "relatedPlaces": ["pl-f0dec3262a"],
       "sources": [
         {
           "ref": "sgw-kushi-tsushi-jo",
@@ -3670,7 +3667,6 @@ window.SHINAGAWA_DB.rekishiPeople = {
       ],
       "shinagawaRelation": "品川に洋式ガラス工場の興業社を設けた。",
       "certainty": "fact",
-      "relatedPlaces": ["pl-f0dec3262a"],
       "sources": [
         {
           "ref": "sgw-bunkazai",
