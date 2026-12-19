@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 # id: (名前, 生年, 没年, 地点, 結ぶ出来事)
 PEOPLE = {
-    "pe-erin-shoki": ("慧林性機", None, None, "pl-9751f82c34", "ev-1703-dairyuji-obaku"),
+    "pe-erin-shoki": ("慧林性機", 1609, 1681, "pl-9751f82c34", "ev-1703-dairyuji-obaku"),
     "pe-dokutan-shoei": ("独湛性瑩", 1628, 1706, "pl-9751f82c34", "ev-designation-19850314"),
     "pe-tani-buncho": ("谷文晁", None, None, "pl-9751f82c34", "ev-designation-19850314"),
     "pe-sengai-gibon": ("仙がい義梵", 1751, 1837, "pl-9751f82c34", "ev-designation-19850314"),
@@ -46,7 +46,8 @@ class DairyujiPeopleTest(unittest.TestCase):
                 self.assertEqual(p["certainty"], "fact")
                 self.assertIn(place, p["relatedPlaces"])
                 refs = {s["ref"] for s in p["sources"]}
-                self.assertEqual(refs, {"sgw-bunkazai"})
+                expected = {"sgw-bunkazai", "liu-erin-2019"} if pid == "pe-erin-shoki" else {"sgw-bunkazai"}
+                self.assertEqual(refs, expected)
                 self.assertTrue(refs <= self.ledger)
 
     def test_relation_does_not_claim_residence(self) -> None:
@@ -54,6 +55,15 @@ class DairyujiPeopleTest(unittest.TestCase):
         for pid in ("pe-dokutan-shoei", "pe-tani-buncho", "pe-sengai-gibon"):
             with self.subTest(pid):
                 self.assertIn("伝わる", self.people[pid]["shinagawaRelation"])
+
+    def test_erin_conversion_is_not_his_own_act(self) -> None:
+        """慧林性機は元禄16年（1703年）より前の天和元年（1681年）に没している。
+        改宗を本人の活動として書かず、食い違いを variants に残す。"""
+        p = self.people["pe-erin-shoki"]
+        self.assertLess(p["deathYear"], 1703)
+        self.assertTrue(any("1681" in v["claim"] for v in p["variants"]))
+        self.assertNotIn("寺を黄檗宗に改めた", p["summary"])
+        self.assertTrue(any("1681" in v["claim"] for v in self.events["ev-1703-dairyuji-obaku"]["variants"]))
 
     def test_events_link_people(self) -> None:
         for pid, (_n, _b, _d, _p, event) in PEOPLE.items():
