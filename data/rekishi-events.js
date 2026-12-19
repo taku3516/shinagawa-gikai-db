@@ -28783,7 +28783,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         ],
         "certainty": "fact",
         "relatedEvents": [],
-        "relatedPeople": ["pe-kanda-sotei-sadanobu"],
+        "relatedPeople": ["pe-kanda-sotei-sadanobu", "pe-honen", "pe-ryogen", "pe-gonyo", "pe-obe-busshi"],
         "relatedPlaces": [
           "pl-2de8c135d9",
           "pl-6b12d55eea",
@@ -28853,7 +28853,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         ],
         "certainty": "fact",
         "relatedEvents": [],
-        "relatedPeople": ["pe-nisshu"],
+        "relatedPeople": ["pe-nisshu", "pe-otake-masatoki"],
         "relatedPlaces": [
           "pl-2de8c135d9",
           "pl-11e5d5f153",
