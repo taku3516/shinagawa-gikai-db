@@ -1585,7 +1585,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "certainty": "fact",
         "relatedEvents": [],
         "relatedPeople": ["pe-takuan-soho", "pe-kamo-mabuchi"],
-        "relatedPlaces": ["pl-ef0990e965", "pl-1a93e184b8", "pl-f0dec3262a"],
+        "relatedPlaces": ["pl-ef0990e965", "pl-1a93e184b8"],
         "sources": [{ "ref": "bunka-online", "locator": "「沢庵墓」（138014）、「加茂真淵墓」（171745）" }, { "ref": "sgw-bunkazai", "locator": "区内にある都および国の指定文化財" }],
         "verifiedAt": "2026-11-21"
       },

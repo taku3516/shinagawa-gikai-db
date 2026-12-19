@@ -40,6 +40,14 @@ class DataLinksTest(unittest.TestCase):
                         self.assertIn(place_id, places)
                         self.assertIn(place_id, table[item_id].get("relatedPlaces", []))
 
+    def test_oyama_graves_are_not_on_tokaiji_itself(self) -> None:
+        """大山墓地（北品川4丁目）は東海寺（3丁目）と別の場所。墓所の関係は東海寺に結ばない。"""
+        events = {e["id"]: e for e in load("rekishi-events.js", "rekishiEvents")["items"]}
+        people = {p["id"]: p for p in load("rekishi-people.js", "rekishiPeople")["items"]}
+        for pid in ("pe-inoue-masaru", "pe-shimakura-chiyoko", "pe-rikkansai-soan"):
+            self.assertNotIn("pl-f0dec3262a", people[pid].get("relatedPlaces", []))
+        self.assertNotIn("pl-f0dec3262a", events["ev-1926-takuan-mabuchi-shiseki"]["relatedPlaces"])
+
 
 if __name__ == "__main__":
     unittest.main()

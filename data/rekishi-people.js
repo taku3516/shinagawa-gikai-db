@@ -496,7 +496,6 @@ window.SHINAGAWA_DB.rekishiPeople = {
         "areas": ["shinagawa"],
         "shinagawaRelation": "墓が北品川の東海寺大山墓地にあり、東海道線と山手線に挟まれた場所にある。",
         "certainty": "fact",
-        "relatedPlaces": ["pl-f0dec3262a"],
         "sources": [{ "ref": "sgw-library", "locator": "品川ゆかりの人物" }],
         "verifiedAt": "2026-11-21"
       },
@@ -3993,7 +3992,6 @@ window.SHINAGAWA_DB.rekishiPeople = {
       ],
       "shinagawaRelation": "北品川の出身で、東海寺大山墓地に墓がある。",
       "certainty": "fact",
-      "relatedPlaces": ["pl-f0dec3262a"],
       "sources": [
         {
           "ref": "sgw-kanko-oyama-bochi",
@@ -4050,7 +4048,6 @@ window.SHINAGAWA_DB.rekishiPeople = {
       ],
       "shinagawaRelation": "東海寺大山墓地に墓がある。",
       "certainty": "fact",
-      "relatedPlaces": ["pl-f0dec3262a"],
       "sources": [
         {
           "ref": "sgw-kanko-oyama-bochi",
