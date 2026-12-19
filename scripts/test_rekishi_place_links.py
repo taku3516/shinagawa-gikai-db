@@ -47,6 +47,7 @@ class DataLinksTest(unittest.TestCase):
         for pid in ("pe-inoue-masaru", "pe-shimakura-chiyoko", "pe-rikkansai-soan",
                     "pe-sanjo-sanetomi", "pe-hosokawa-mitsunao", "pe-koide-yoshichika", "pe-ito-koan"):
             self.assertNotIn("pl-f0dec3262a", people[pid].get("relatedPlaces", []))
+        self.assertEqual(events["ev-1637-tokaiji-yochi-sesshu"]["relatedPlaces"], [])
         for eid in ("ev-1926-takuan-mabuchi-shiseki", "ev-1873-kogyosha", "ev-1639-tokaiji-meimei-rinsenin"):
             self.assertNotIn("pl-f0dec3262a", events[eid]["relatedPlaces"])
 

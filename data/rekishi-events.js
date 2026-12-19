@@ -13278,7 +13278,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "certainty": "fact",
         "relatedEvents": ["ev-1638-tokaiji"],
         "relatedPeople": ["pe-tokugawa-iemitsu"],
-        "relatedPlaces": ["pl-f0dec3262a", "pl-76fe732985"],
+        "relatedPlaces": [],
         "sources": [
           {
             "ref": "sgw-kushi-tsushi-jo",

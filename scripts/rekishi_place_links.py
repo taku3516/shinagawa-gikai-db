@@ -26,7 +26,6 @@ EVENT_LINKS: dict[str, list[str]] = {
     "ev-1865-tsunami-kuyoto": ["pl-d482d53825"],
     "ev-1660-tokaiji-ezu": ["pl-f0dec3262a"],
     "ev-1694-tokaiji-doyu-seibi": ["pl-f0dec3262a"],
-    "ev-1637-tokaiji-yochi-sesshu": ["pl-f0dec3262a", "pl-76fe732985"],
     "ev-1948-edo-gyogyo-konpon-hi": ["pl-bdeb7c9ebc"],
     "ev-1648-shinagawa-jinja-torii": ["pl-548dab732d"],
     "ev-1869-shinagawa-jinja-nenju-gyoji-hokoku": ["pl-548dab732d"],
@@ -56,6 +55,7 @@ EVENT_LINKS: dict[str, list[str]] = {
 # 大山墓地に墓がある人物・出来事は東海寺に結ばない。
 # 同じ理由で、旧境内にあった塔頭（妙解院・雲竜院・臨川院・春雨寺）や興業社の工場
 # （北品川4丁目）も、今の東海寺の座標には結ばない。
+# 東海寺の用地として接収された旧境内（長徳寺の移転前の境内を含む）も、今の東海寺・長徳寺には結ばない。
 PERSON_LINKS: dict[str, list[str]] = {
     "pe-sakurai-kashichi": ["pl-2de8c135d9"],
     "pe-morita-setsu": ["pl-2de8c135d9"],
