@@ -940,9 +940,17 @@ window.SHINAGAWA_DB.rekishiEvents = {
           "temple"
         ],
         "certainty": "fact",
+        "variants": [
+          {
+            "claim": "区の解説は慧林性機を開山として改宗したと書くが、研究論文の抄録は慧林の没年を天和元年（1681年）とする。慧林本人が元禄16年に改宗を行ったのではなく、没後に開山とされたとみられる。",
+            "ref": "liu-erin-2019",
+            "locator": "抄録（「黃檗宗第三祖慧林性機(1609-1681)」）"
+          }
+        ],
         "relatedEvents": [
           "ev-1463-dairyuji"
         ],
+        "relatedPeople": ["pe-erin-shoki"],
         "relatedPlaces": [
           "pl-9751f82c34"
         ],
@@ -28904,7 +28912,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         ],
         "certainty": "fact",
         "relatedEvents": [],
-        "relatedPeople": [],
+        "relatedPeople": ["pe-dokutan-shoei", "pe-tani-buncho", "pe-sengai-gibon"],
         "relatedPlaces": [
           "pl-9751f82c34",
           "pl-1b47f5332c",
@@ -29107,7 +29115,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         ],
         "certainty": "fact",
         "relatedEvents": [],
-        "relatedPeople": [],
+        "relatedPeople": ["pe-nenkai"],
         "relatedPlaces": [
           "pl-6b12d55eea",
           "pl-84abe86d27",
