@@ -8813,6 +8813,48 @@ window.SHINAGAWA_DB.rekishiNames = {
       "relatedNames": ["nm-town-hatanodai"],
       "sources": [{ "ref": "shinagawa-kanko-hourenji", "locator": "法蓮寺の紹介ページ" }],
       "verifiedAt": "2026-12-19"
+    },
+    {
+      "id": "nm-simazuyama",
+      "name": "島津山",
+      "nameKind": "other",
+      "summary": "東五反田にある台地の通称。仙台藩伊達家の下屋敷があり、のちに島津侯爵邸ができたことによります。",
+      "origin": "仙台藩伊達家の下屋敷があり、のちにその地に島津侯爵邸ができたことによる通称です。",
+      "description": "区立図書館のレファレンス事例集は、『品川区史料（十三）品川の地名』（品川区教育委員会、2000年）によると、島津山はいずれも正式な地名ではなく通称だと答えています（2007年6月29日時点の回答）。島津邸の跡は、同じ回答によれば、清泉女子大学として使われています。",
+      "areas": ["osaki"],
+      "categories": ["placename"],
+      "certainty": "fact",
+      "relatedNames": ["nm-town-higashi-gotanda", "nm-ikedayama"],
+      "sources": [{ "ref": "sgw-library-reference", "locator": "「島津山、池田山に関する資料」の回答" }],
+      "verifiedAt": "2026-12-19"
+    },
+    {
+      "id": "nm-ikedayama",
+      "name": "池田山",
+      "nameKind": "other",
+      "summary": "東五反田にある台地の通称。岡山藩池田家の下屋敷があったことによります。",
+      "origin": "岡山藩池田家の下屋敷があったことによる通称です。",
+      "description": "区立図書館のレファレンス事例集は、『品川区史料（十三）品川の地名』（品川区教育委員会、2000年）によると、池田山は正式な地名ではなく通称だと答えています（2007年6月29日時点の回答）。下屋敷については、『しながわの大名下屋敷』（品川区教育委員会、2003年）などに記述があると案内しています。",
+      "areas": ["osaki"],
+      "categories": ["placename"],
+      "certainty": "fact",
+      "relatedNames": ["nm-town-higashi-gotanda", "nm-simazuyama"],
+      "sources": [{ "ref": "sgw-library-reference", "locator": "「島津山、池田山に関する資料」の回答" }],
+      "verifiedAt": "2026-12-19"
+    },
+    {
+      "id": "nm-hanabusayama",
+      "name": "花房山",
+      "nameKind": "other",
+      "summary": "上大崎にある台地の通称。花房子爵の邸があったことによります。",
+      "origin": "花房子爵の邸があったことによる通称です。",
+      "description": "区立図書館のレファレンス事例集は、『品川区史料（十三）品川の地名』（品川区教育委員会、2000年）と『品川区政50周年記念誌』（品川区、1997年）の地名の由来に、花房子爵の邸によるとあると答えています（2000年6月20日時点の回答）。あわせて、『華族大観』により、花房子爵が上大崎3丁目291に住んでいたことを確かめ、昭和33年の「品川区詳細図」でも花房邸を確かめられるとしています。",
+      "areas": ["osaki"],
+      "categories": ["placename"],
+      "certainty": "fact",
+      "relatedNames": ["nm-town-kami-osaki"],
+      "sources": [{ "ref": "sgw-library-reference", "locator": "「花房山の地名の由来」の回答" }],
+      "verifiedAt": "2026-12-19"
     }
   ]
 };
