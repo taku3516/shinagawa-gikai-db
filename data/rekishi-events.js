@@ -17760,6 +17760,10 @@ window.SHINAGAWA_DB.rekishiEvents = {
           {
             "ref": "sgw-rekishikan-kaisetsu-02",
             "locator": "品川歴史館解説シート「大森貝塚」（2020年3月）1〜2頁"
+          },
+          {
+            "ref": "kunishitei",
+            "locator": "国指定文化財等データベース 401/721（指定年月日 昭和30年3月24日）。所在地「大田区山王一丁目、品川区大井六丁目」"
           }
         ],
         "verifiedAt": "2026-12-15"
@@ -28709,84 +28713,6 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "verifiedAt": "2026-12-17"
       },
       {
-        "id": "ev-designation-19490412",
-        "name": "旧白金御料地が国または都の指定文化財（天然記念物および史跡）となる",
-        "summary": "昭和24年（1949年）4月12日、旧白金御料地が国または都の指定文化財（天然記念物および史跡）に指定された。",
-        "description": "指定されたのは、旧白金御料地。区の「指定文化財」一覧の指定年月日による。",
-        "year": 1949,
-        "yearEnd": null,
-        "yearText": "昭和24年（1949年）4月12日",
-        "era": "showa-post",
-        "areas": ["osaki"],
-        "categories": ["culture"],
-        "certainty": "fact",
-        "relatedEvents": [],
-        "relatedPeople": [],
-        "relatedPlaces": ["pl-8d56e0f633"],
-        "sources": [
-          {
-            "ref": "sgw-bunkazai",
-            "locator": "各地区の指定文化財一覧（指定年月日 昭和24年4月12日）"
-          }
-        ],
-        "verifiedAt": "2026-12-19"
-      },
-      {
-        "id": "ev-designation-19530829",
-        "name": "宝篋印塔（１）ほか1件が国の指定文化財となる",
-        "summary": "昭和28年（1953年）8月29日、2件（建造物2件）が国の指定文化財に指定された。",
-        "description": "指定されたのは、宝篋印塔（１）、宝篋印塔（２）。区の「指定文化財」一覧の指定年月日による。",
-        "year": 1953,
-        "yearEnd": null,
-        "yearText": "昭和28年（1953年）8月29日",
-        "era": "showa-post",
-        "areas": ["osaki"],
-        "categories": [
-          "culture",
-          "temple"
-        ],
-        "certainty": "fact",
-        "relatedEvents": [],
-        "relatedPeople": [],
-        "relatedPlaces": [
-          "pl-f11e74239c",
-          "pl-c75991a87f"
-        ],
-        "sources": [
-          {
-            "ref": "sgw-bunkazai",
-            "locator": "各地区の指定文化財一覧（指定年月日 昭和28年8月29日）"
-          }
-        ],
-        "verifiedAt": "2026-12-19"
-      },
-      {
-        "id": "ev-designation-19760605",
-        "name": "西光寺の金小札色々威胴丸が国または都の指定文化財（工芸品）となる",
-        "summary": "昭和51年（1976年）6月5日、西光寺の金小札色々威胴丸が国または都の指定文化財（工芸品）に指定された。",
-        "description": "指定されたのは、西光寺の金小札色々威胴丸。区の「指定文化財」一覧の指定年月日による。",
-        "year": 1976,
-        "yearEnd": null,
-        "yearText": "昭和51年（1976年）6月5日",
-        "era": "showa-post",
-        "areas": ["oi"],
-        "categories": [
-          "culture",
-          "temple"
-        ],
-        "certainty": "fact",
-        "relatedEvents": [],
-        "relatedPeople": [],
-        "relatedPlaces": ["pl-6840966074"],
-        "sources": [
-          {
-            "ref": "sgw-bunkazai",
-            "locator": "各地区の指定文化財一覧（指定年月日 昭和51年6月5日）"
-          }
-        ],
-        "verifiedAt": "2026-12-19"
-      },
-      {
         "id": "ev-designation-19800311",
         "name": "区が本覚寺石造庚申供養塔ほか10件を指定文化財に指定する",
         "summary": "昭和55年（1980年）3月11日、11件（有形民俗6件・史跡5件）が区の指定文化財に指定された。",
@@ -29221,32 +29147,6 @@ window.SHINAGAWA_DB.rekishiEvents = {
           {
             "ref": "sgw-bunkazai",
             "locator": "各地区の指定文化財一覧（指定年月日 平成4年3月10日）"
-          }
-        ],
-        "verifiedAt": "2026-12-19"
-      },
-      {
-        "id": "ev-designation-19941213",
-        "name": "江戸の里神楽（品川神社）が国または都の指定文化財（重要無形民俗文化財）となる",
-        "summary": "平成6年（1994年）12月13日、江戸の里神楽（品川神社）が国または都の指定文化財（重要無形民俗文化財）に指定された。",
-        "description": "指定されたのは、江戸の里神楽（品川神社）。区の「指定文化財」一覧の指定年月日による。",
-        "year": 1994,
-        "yearEnd": null,
-        "yearText": "平成6年（1994年）12月13日",
-        "era": "heisei-reiwa",
-        "areas": ["shinagawa"],
-        "categories": [
-          "culture",
-          "temple"
-        ],
-        "certainty": "fact",
-        "relatedEvents": [],
-        "relatedPeople": [],
-        "relatedPlaces": ["pl-548dab732d"],
-        "sources": [
-          {
-            "ref": "sgw-bunkazai",
-            "locator": "各地区の指定文化財一覧（指定年月日 平成6年12月13日）"
           }
         ],
         "verifiedAt": "2026-12-19"
@@ -29758,6 +29658,114 @@ window.SHINAGAWA_DB.rekishiEvents = {
           {
             "ref": "sgw-bunkazai",
             "locator": "各地区の指定文化財一覧（指定年月日 平成31年3月28日）"
+          }
+        ],
+        "verifiedAt": "2026-12-19"
+      },
+      {
+        "id": "ev-designation-19490412",
+        "name": "旧白金御料地が国または都の指定文化財（天然記念物および史跡）となる",
+        "summary": "昭和24年（1949年）4月12日、旧白金御料地が国または都の指定文化財（天然記念物および史跡）に指定された。",
+        "description": "指定されたのは、旧白金御料地。指定年月日は、区の一覧に欄が無いため、国指定文化財等データベースまたは文化遺産オンラインで確かめた。",
+        "year": 1949,
+        "yearEnd": null,
+        "yearText": "昭和24年（1949年）4月12日",
+        "era": "showa-post",
+        "areas": ["osaki"],
+        "categories": ["culture"],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "relatedPlaces": ["pl-8d56e0f633"],
+        "sources": [
+          {
+            "ref": "kunishitei",
+            "locator": "国指定文化財等データベース 401/713。所在地「品川区上大崎二丁目」"
+          }
+        ],
+        "verifiedAt": "2026-12-19"
+      },
+      {
+        "id": "ev-designation-19530829",
+        "name": "宝篋印塔（１）ほか1件が国の指定文化財となる",
+        "summary": "昭和28年（1953年）8月29日、2件（建造物2件）が国の指定文化財に指定された。",
+        "description": "指定されたのは、宝篋印塔（１）、宝篋印塔（２）。指定年月日は、区の一覧に欄が無いため、国指定文化財等データベースまたは文化遺産オンラインで確かめた。",
+        "year": 1953,
+        "yearEnd": null,
+        "yearText": "昭和28年（1953年）8月29日",
+        "era": "showa-post",
+        "areas": ["osaki"],
+        "categories": [
+          "culture",
+          "temple"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "relatedPlaces": [
+          "pl-f11e74239c",
+          "pl-c75991a87f"
+        ],
+        "sources": [
+          {
+            "ref": "bunka-online",
+            "locator": "文化遺産オンライン「宝篋印塔（１）」"
+          },
+          {
+            "ref": "bunka-online",
+            "locator": "文化遺産オンライン「宝篋印塔（２）」"
+          }
+        ],
+        "verifiedAt": "2026-12-19"
+      },
+      {
+        "id": "ev-designation-19760605",
+        "name": "西光寺の金小札色々威胴丸が国または都の指定文化財（工芸品）となる",
+        "summary": "昭和51年（1976年）6月5日、西光寺の金小札色々威胴丸が国または都の指定文化財（工芸品）に指定された。",
+        "description": "指定されたのは、西光寺の金小札色々威胴丸。指定年月日は、区の一覧に欄が無いため、国指定文化財等データベースまたは文化遺産オンラインで確かめた。",
+        "year": 1976,
+        "yearEnd": null,
+        "yearText": "昭和51年（1976年）6月5日",
+        "era": "showa-post",
+        "areas": ["oi"],
+        "categories": [
+          "culture",
+          "temple"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "relatedPlaces": ["pl-6840966074"],
+        "sources": [
+          {
+            "ref": "kunishitei",
+            "locator": "国指定文化財等データベース 201/7142。所有者「西光寺」"
+          }
+        ],
+        "verifiedAt": "2026-12-19"
+      },
+      {
+        "id": "ev-designation-19941213",
+        "name": "江戸の里神楽（品川神社）が国または都の指定文化財（重要無形民俗文化財）となる",
+        "summary": "平成6年（1994年）12月13日、江戸の里神楽（品川神社）が国または都の指定文化財（重要無形民俗文化財）に指定された。",
+        "description": "指定されたのは、江戸の里神楽（品川神社）。指定年月日は、区の一覧に欄が無いため、国指定文化財等データベースまたは文化遺産オンラインで確かめた。",
+        "year": 1994,
+        "yearEnd": null,
+        "yearText": "平成6年（1994年）12月13日",
+        "era": "heisei-reiwa",
+        "areas": ["shinagawa"],
+        "categories": [
+          "culture",
+          "temple"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "relatedPlaces": ["pl-548dab732d"],
+        "sources": [
+          {
+            "ref": "kunishitei",
+            "locator": "国指定文化財等データベース 302/44（重要無形民俗文化財）。保持者に間宮社中（品川区東大井）を含む"
           }
         ],
         "verifiedAt": "2026-12-19"

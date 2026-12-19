@@ -27,6 +27,7 @@ from typing import Any
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from check_rekishi_data import extract_object
+from prepare_rekishi_places import KUNI_DESIGNATED
 
 ROOT = Path(__file__).resolve().parents[1]
 VERIFIED_AT = "2026-12-19"
@@ -65,6 +66,39 @@ def label(place_name: str, item_name: str) -> str:
     if place_name in item_name or place_name.endswith(MANAGER_SUFFIX) or place_name in ("町会管理", "土地所有者管理"):
         return item_name
     return f"{place_name}の{item_name}"
+
+
+def kuni_source(name: str, owner: str | None) -> str | None:
+    """区の一覧に指定日の欄が無い国指定分の、日付の確認元（手で確かめた記録）。"""
+    found = KUNI_DESIGNATED.get((name.strip(), (owner or "").strip())) or KUNI_DESIGNATED.get((name.strip(), None))
+    return found["source"] if found else None
+
+
+def sources_of(rows: list[tuple[dict[str, Any], dict[str, Any]]], when: str) -> tuple[list[dict[str, str]], str]:
+    """指定日を確かめた実際の出典と、説明の末尾の一文を返す。
+
+    区の指定は区の一覧そのものが日付の出典。国・都の指定は一覧に日付の欄が無く、
+    国指定文化財等データベースか文化遺産オンラインで確かめた日付なので、そちらを出典にする。
+    """
+    short = when.split("（")[0] + when.split("）")[1]
+    if all(h["designator"] == "区" for _, h in rows):
+        return ([{"ref": "sgw-bunkazai", "locator": f"各地区の指定文化財一覧（指定年月日 {short}）"}],
+                "指定年月日は区の「指定文化財」一覧による。")
+    out: list[dict[str, str]] = []
+    for p, h in rows:
+        if h["designator"] == "区":
+            ref = {"ref": "sgw-bunkazai", "locator": f"各地区の指定文化財一覧（指定年月日 {short}）"}
+        elif any(s["ref"] == "bunka-online" for s in p.get("sources", [])):
+            loc = next(s["locator"] for s in p["sources"] if s["ref"] == "bunka-online")
+            ref = {"ref": "bunka-online", "locator": loc}
+        else:
+            detail = kuni_source(h["name"], h.get("owner"))
+            if detail is None:
+                raise SystemExit(f"国・都の指定日の確認元が見つかりません: {h['name']}")
+            ref = {"ref": "kunishitei", "locator": detail}
+        if ref not in out:
+            out.append(ref)
+    return out, "指定年月日は、区の一覧に欄が無いため、国指定文化財等データベースまたは文化遺産オンラインで確かめた。"
 
 
 def covered_dates(events: list[dict[str, Any]]) -> set[str]:
@@ -106,7 +140,8 @@ def build() -> list[dict[str, Any]]:
             ev_name = (f"区が{names[0]}ほか{rest}件を指定文化財に指定する" if dz == "区の"
                        else f"{names[0]}ほか{rest}件が{dz}指定文化財となる")
             summary = f"{when}、{len(rows)}件（{kind_text}）が{dz}指定文化財に指定された。"
-        description = "指定されたのは、" + "、".join(names) + "。区の「指定文化財」一覧の指定年月日による。"
+        srcs, tail = sources_of(rows, when)
+        description = "指定されたのは、" + "、".join(names) + "。" + tail
         pids = list(dict.fromkeys(p["id"] for p, _ in rows))
         areas = sorted({a for p, _ in rows for a in p.get("areas", [])})
         cats = ["culture"]
@@ -123,8 +158,7 @@ def build() -> list[dict[str, Any]]:
             "era": "showa-post" if date < "1989-01-08" else "heisei-reiwa",
             "areas": areas, "categories": cats, "certainty": "fact",
             "relatedEvents": [], "relatedPeople": [], "relatedPlaces": pids,
-            "sources": [{"ref": "sgw-bunkazai",
-                         "locator": f"各地区の指定文化財一覧（指定年月日 {when.split('（')[0] + when.split('）')[1]}）"}],
+            "sources": srcs,
             "verifiedAt": VERIFIED_AT,
         })
     return drafts

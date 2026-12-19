@@ -192,7 +192,7 @@ ADEAC全体が ASP.NET の `__doPostBack`（POST＋viewstate）で動いてお�
 - 地点の `heritage.designatedOn` を日ごとにまとめ、1日1件（`scripts/draft_designation_events.py`。下書きは `merge_rekishi_events.py` で足す）。昭和53年の2日は既存の `ev-1978-first-designation` が受け持つので作らない。
 - `scripts/test_rekishi_designation_events.py` が、地点にある指定日がすべて年表にあることを守る。
 - 大森貝塚の既存の出来事（`ev-1955-omori-kuni-shiseki`）に、一覧の指定日（3月24日）を足した。
-- 国・都の区分は、区の一覧が「国・都」としか書かない項目は「国または都の指定」と書いた。どちらかは確かめていない。
+- 国・都の指定日は区の一覧に欄が無いので、出典は国指定文化財等データベース（`kunishitei`）か文化遺産オンライン（`bunka-online`）にした（Codexの指摘）。国・都の区分は、区の一覧が「国・都」としか書かない項目は「国または都の指定」と書いた。どちらかは確かめていない。
 - 品川歴史館の所蔵品（古文書など）は、歴史館の地点に結んだ。指定の対象物がそこにあるため。
 
 #### 次にあたる候補

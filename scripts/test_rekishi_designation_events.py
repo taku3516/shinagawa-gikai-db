@@ -45,7 +45,12 @@ class DesignationEventsTest(unittest.TestCase):
                 with self.subTest(e["id"]):
                     self.assertTrue(e["relatedPlaces"], "指定の出来事は地点に結ぶ")
                     self.assertTrue(set(e["relatedPlaces"]) <= places)
-                    self.assertEqual(e["sources"][0]["ref"], "sgw-bunkazai")
+                    self.assertTrue(e["sources"])
+                    for source in e["sources"]:
+                        self.assertIn(source["ref"], {"sgw-bunkazai", "kunishitei", "bunka-online"})
+                    if re.search(r"(国または都の|国の)指定文化財", e["summary"]):
+                        self.assertNotEqual([s["ref"] for s in e["sources"]], ["sgw-bunkazai"],
+                                            "国・都の指定日は区の一覧に欄が無いので、確認元を出典にする")
 
 
 if __name__ == "__main__":
