@@ -1013,6 +1013,7 @@ window.SHINAGAWA_DB.rekishiPeople = {
           "locator": "人物略伝「海老沢啓三郎」27頁"
         }
       ],
+      "relatedPlaces": ["pl-9aaa87e538"],
       "sources": [
         {
           "ref": "sgw-kushi-tsushi-ge",
@@ -1043,6 +1044,7 @@ window.SHINAGAWA_DB.rekishiPeople = {
           "locator": "人物略伝「高橋勝蔵」28頁"
         }
       ],
+      "relatedPlaces": ["pl-7d7cbe40c4"],
       "sources": [
         {
           "ref": "sgw-kushi-tsushi-ge",
@@ -1492,9 +1494,7 @@ window.SHINAGAWA_DB.rekishiPeople = {
       ],
       "shinagawaRelation": "鮫洲に松原庵を開いた。海晏寺に葬られた。",
       "certainty": "fact",
-      "relatedPlaces": [
-        "pl-0eb88578f1"
-      ],
+      "relatedPlaces": ["pl-0eb88578f1", "pl-fdbb23509c"],
       "sources": [
         {
           "ref": "sgw-kushi-shiryo",
@@ -1517,9 +1517,7 @@ window.SHINAGAWA_DB.rekishiPeople = {
       ],
       "shinagawaRelation": "墓が海晏寺の境内にある。",
       "certainty": "fact",
-      "relatedPlaces": [
-        "pl-0eb88578f1"
-      ],
+      "relatedPlaces": ["pl-0eb88578f1", "pl-8a95cef577"],
       "sources": [
         {
           "ref": "sgw-kushi-shiryo",
@@ -1613,6 +1611,7 @@ window.SHINAGAWA_DB.rekishiPeople = {
       ],
       "shinagawaRelation": "墓が戸越に改葬された。",
       "certainty": "fact",
+      "relatedPlaces": ["pl-dafea215f8"],
       "sources": [
         {
           "ref": "sgw-kushi-shiryo",
@@ -1659,9 +1658,7 @@ window.SHINAGAWA_DB.rekishiPeople = {
       ],
       "shinagawaRelation": "墓が海晏寺の墓地にある。",
       "certainty": "fact",
-      "relatedPlaces": [
-        "pl-0eb88578f1"
-      ],
+      "relatedPlaces": ["pl-0eb88578f1", "pl-daac383d0f"],
       "sources": [
         {
           "ref": "sgw-kushi-shiryo",
@@ -2002,6 +1999,7 @@ window.SHINAGAWA_DB.rekishiPeople = {
       ],
       "shinagawaRelation": "大井鹿島神社の境内に剣道場の鹿島館を創立した。",
       "certainty": "fact",
+      "relatedPlaces": ["pl-2de8c135d9"],
       "sources": [
         {
           "ref": "sgw-kushi-shiryo",
@@ -2024,6 +2022,7 @@ window.SHINAGAWA_DB.rekishiPeople = {
       ],
       "shinagawaRelation": "品川町会議員、府会議員を務め、墓が北品川の法禅寺にある。",
       "certainty": "fact",
+      "relatedPlaces": ["pl-2de8c135d9"],
       "sources": [
         {
           "ref": "sgw-kushi-shiryo",
@@ -2123,6 +2122,7 @@ window.SHINAGAWA_DB.rekishiPeople = {
       ],
       "shinagawaRelation": "荏原郡会議員を務めた。",
       "certainty": "fact",
+      "relatedPlaces": ["pl-114fca2745"],
       "sources": [
         {
           "ref": "sgw-kushi-shiryo",
@@ -2194,6 +2194,7 @@ window.SHINAGAWA_DB.rekishiPeople = {
       ],
       "shinagawaRelation": "大井町長を務めた。",
       "certainty": "fact",
+      "relatedPlaces": ["pl-2de8c135d9"],
       "sources": [
         {
           "ref": "sgw-kushi-shiryo",
@@ -2291,6 +2292,7 @@ window.SHINAGAWA_DB.rekishiPeople = {
       ],
       "shinagawaRelation": "西五反田の行元寺の住職で、墓が安養院にある。",
       "certainty": "fact",
+      "relatedPlaces": ["pl-ffc3a17a80"],
       "sources": [
         {
           "ref": "sgw-kushi-shiryo",
@@ -2335,6 +2337,7 @@ window.SHINAGAWA_DB.rekishiPeople = {
       ],
       "shinagawaRelation": "北品川の行在所跡の記念公園（聖蹟公園）の完成に尽力した。",
       "certainty": "fact",
+      "relatedPlaces": ["pl-cd976dd9ea"],
       "sources": [
         {
           "ref": "sgw-kushi-shiryo",
@@ -2381,6 +2384,7 @@ window.SHINAGAWA_DB.rekishiPeople = {
       ],
       "shinagawaRelation": "品川の生まれで、墓が大井の来福寺にある。",
       "certainty": "fact",
+      "relatedPlaces": ["pl-b6be9a0b55"],
       "sources": [
         {
           "ref": "sgw-kushi-shiryo",
@@ -2492,6 +2496,7 @@ window.SHINAGAWA_DB.rekishiPeople = {
       ],
       "shinagawaRelation": "品川の生まれで、墓が南品川の願行寺にある。",
       "certainty": "fact",
+      "relatedPlaces": ["pl-d2ec933e85"],
       "sources": [
         {
           "ref": "sgw-kushi-shiryo",
@@ -4008,6 +4013,7 @@ window.SHINAGAWA_DB.rekishiPeople = {
       ],
       "shinagawaRelation": "南品川の天妙国寺に墓がある。",
       "certainty": "fact",
+      "relatedPlaces": ["pl-11e5d5f153"],
       "sources": [
         {
           "ref": "sgw-kanko-tenmyokokuji",
@@ -4061,6 +4067,7 @@ window.SHINAGAWA_DB.rekishiPeople = {
       ],
       "shinagawaRelation": "東大井の来福寺に句碑がある。",
       "certainty": "fact",
+      "relatedPlaces": ["pl-b6be9a0b55"],
       "sources": [
         {
           "ref": "sgw-kanko-raifukuji",

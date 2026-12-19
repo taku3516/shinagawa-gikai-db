@@ -12,7 +12,7 @@
 window.SHINAGAWA_DB = window.SHINAGAWA_DB || { site: null, years: {} };
 window.SHINAGAWA_DB.rekishiEvents = {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-17",
+  "updatedAt": "2026-12-19",
   "note": "品川区域の出来事を年代順に並べています。出典を確認できたものだけを掲載しています。",
   "items": [
     {
@@ -64,7 +64,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
       "certainty": "fact",
       "relatedEvents": ["ev-1978-first-designation"],
       "relatedPeople": [],
-      "relatedPlaces": ["pl-4c9cb3c9e5"],
+      "relatedPlaces": ["pl-4c9cb3c9e5", "pl-548dab732d"],
       "sources": [{ "ref": "sgw-bunkazai", "locator": "品川地区の指定文化財 建造物第1号・第2号" }],
       "verifiedAt": "2026-11-19"
     },
@@ -719,7 +719,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         ],
         "certainty": "fact",
         "relatedEvents": [],
-        "relatedPlaces": [],
+        "relatedPlaces": ["pl-77e6b7ccf6"],
         "sources": [
           {
             "ref": "sgw-bunkazai",
@@ -853,9 +853,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "relatedEvents": [
           "ev-1865-tsunami-kuyoto"
         ],
-        "relatedPlaces": [
-          "pl-f1068fbcbb"
-        ],
+        "relatedPlaces": ["pl-f1068fbcbb", "pl-d482d53825"],
         "sources": [
           {
             "ref": "sgw-bunkazai",
@@ -976,9 +974,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "relatedEvents": [
           "ev-1691-tamerou"
         ],
-        "relatedPlaces": [
-          "pl-f1068fbcbb"
-        ],
+        "relatedPlaces": ["pl-f1068fbcbb", "pl-d482d53825"],
         "sources": [
           {
             "ref": "sgw-bunkazai",
@@ -1256,9 +1252,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
           "ev-1691-tamerou",
           "ev-1915-jiko-kuyoto"
         ],
-        "relatedPlaces": [
-          "pl-f1068fbcbb"
-        ],
+        "relatedPlaces": ["pl-f1068fbcbb", "pl-d482d53825"],
         "sources": [
           {
             "ref": "sgw-bunkazai",
@@ -1417,7 +1411,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "relatedPeople": [
           "pe-tenkai"
         ],
-        "relatedPlaces": [],
+        "relatedPlaces": ["pl-84abe86d27"],
         "sources": [
           {
             "ref": "sgw-bunkazai",
@@ -12407,6 +12401,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         ],
         "relatedEvents": ["ev-1889-shinagawa-basha-kaisha"],
         "relatedPeople": [],
+        "relatedPlaces": ["pl-2de8c135d9"],
         "sources": [
           {
             "ref": "sgw-kushi-tsushi-ge",
@@ -13283,6 +13278,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "certainty": "fact",
         "relatedEvents": ["ev-1638-tokaiji"],
         "relatedPeople": ["pe-tokugawa-iemitsu"],
+        "relatedPlaces": [],
         "sources": [
           {
             "ref": "sgw-kushi-tsushi-jo",
@@ -13311,6 +13307,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
           "ev-1637-tokaiji-yochi-sesshu"
         ],
         "relatedPeople": ["pe-hosokawa-mitsunao", "pe-koide-yoshichika"],
+        "relatedPlaces": [],
         "sources": [
           {
             "ref": "sgw-kushi-tsushi-jo",
@@ -13346,6 +13343,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
           "ev-1639-tokaiji-meimei-rinsenin"
         ],
         "relatedPeople": [],
+        "relatedPlaces": ["pl-f0dec3262a"],
         "sources": [
           {
             "ref": "sgw-kushi-tsushi-jo",
@@ -13471,6 +13469,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "certainty": "fact",
         "relatedEvents": [],
         "relatedPeople": [],
+        "relatedPlaces": ["pl-26ec6dd1d6"],
         "sources": [
           {
             "ref": "sgw-kushi-tsushi-jo",
@@ -13546,6 +13545,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "certainty": "fact",
         "relatedEvents": [],
         "relatedPeople": [],
+        "relatedPlaces": ["pl-77e6b7ccf6"],
         "sources": [
           {
             "ref": "sgw-kushi-tsushi-jo",
@@ -13571,6 +13571,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "certainty": "fact",
         "relatedEvents": [],
         "relatedPeople": [],
+        "relatedPlaces": ["pl-d2ec933e85"],
         "sources": [
           {
             "ref": "sgw-kushi-tsushi-jo",
@@ -13596,6 +13597,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "certainty": "fact",
         "relatedEvents": [],
         "relatedPeople": [],
+        "relatedPlaces": ["pl-7ee2886587"],
         "sources": [
           {
             "ref": "sgw-kushi-tsushi-jo",
@@ -13721,6 +13723,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "certainty": "fact",
         "relatedEvents": ["ev-1868-shinagawa-jinja-shinbutsu-bunri"],
         "relatedPeople": [],
+        "relatedPlaces": ["pl-548dab732d"],
         "sources": [
           {
             "ref": "sgw-kushi-tsushi-jo",
@@ -13813,6 +13816,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
             "locator": "四 近世編（六）生活と文化「庚申塔」1035〜1042頁"
           }
         ],
+        "relatedPlaces": ["pl-5771f69832"],
         "sources": [
           {
             "ref": "sgw-kushi-tsushi-jo",
@@ -13838,6 +13842,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "certainty": "fact",
         "relatedEvents": [],
         "relatedPeople": [],
+        "relatedPlaces": ["pl-ff5af64894"],
         "sources": [
           {
             "ref": "sgw-kushi-tsushi-jo",
@@ -13875,6 +13880,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         ],
         "relatedEvents": ["ev-1658-zenpukuji-nenbutsu-kuyoto"],
         "relatedPeople": [],
+        "relatedPlaces": ["pl-1571b5feff"],
         "sources": [
           {
             "ref": "sgw-kushi-tsushi-jo",
@@ -13900,6 +13906,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "certainty": "fact",
         "relatedEvents": ["ev-1656-raikoin-nenbutsu-kuyoto-meireki"],
         "relatedPeople": [],
+        "relatedPlaces": ["pl-1571b5feff"],
         "sources": [
           {
             "ref": "sgw-kushi-tsushi-jo",
@@ -13925,6 +13932,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "certainty": "fact",
         "relatedEvents": ["ev-1667-oimura-nenbutsuko-todo"],
         "relatedPeople": [],
+        "relatedPlaces": ["pl-6840966074"],
         "sources": [
           {
             "ref": "sgw-kushi-tsushi-jo",
@@ -13950,6 +13958,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "certainty": "fact",
         "relatedEvents": [],
         "relatedPeople": [],
+        "relatedPlaces": ["pl-2de8c135d9"],
         "sources": [
           {
             "ref": "sgw-kushi-tsushi-jo",
@@ -14031,6 +14040,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
           "ev-1495-kaiganji-gorinto"
         ],
         "relatedPeople": [],
+        "relatedPlaces": ["pl-0eb88578f1"],
         "sources": [
           {
             "ref": "sgw-kushi-tsushi-jo",
@@ -14962,6 +14972,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "certainty": "fact",
         "relatedEvents": [],
         "relatedPeople": [],
+        "relatedPlaces": ["pl-6b12d55eea"],
         "sources": [
           {
             "ref": "sgw-koho",
@@ -15010,6 +15021,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "certainty": "fact",
         "relatedEvents": [],
         "relatedPeople": [],
+        "relatedPlaces": ["pl-6b12d55eea"],
         "sources": [
           {
             "ref": "sgw-koho",
@@ -17730,7 +17742,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "description": "指定の後、昭和40〜50年代には立ち入れない時期が続いて次第に荒れた。これを心配した地元の有志が大森貝塚保存会をつくり、保存の動きが高まっていった。",
         "year": 1955,
         "yearEnd": null,
-        "yearText": "昭和30年（1955年）",
+        "yearText": "昭和30年（1955年）3月24日",
         "era": "showa-post",
         "areas": ["oi"],
         "categories": [
@@ -17748,6 +17760,10 @@ window.SHINAGAWA_DB.rekishiEvents = {
           {
             "ref": "sgw-rekishikan-kaisetsu-02",
             "locator": "品川歴史館解説シート「大森貝塚」（2020年3月）1〜2頁"
+          },
+          {
+            "ref": "kunishitei",
+            "locator": "国指定文化財等データベース 401/721（指定年月日 昭和30年3月24日）。所在地「大田区山王一丁目、品川区大井六丁目」"
           }
         ],
         "verifiedAt": "2026-12-15"
@@ -17958,6 +17974,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "certainty": "fact",
         "relatedEvents": ["ev-1876-samehama-gakko"],
         "relatedPeople": [],
+        "relatedPlaces": ["pl-77e6b7ccf6"],
         "sources": [
           {
             "ref": "sgw-rekishikan-kaisetsu-09",
@@ -24894,6 +24911,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "certainty": "fact",
         "relatedEvents": [],
         "relatedPeople": [],
+        "relatedPlaces": ["pl-114fca2745"],
         "sources": [
           {
             "ref": "shibusawa-shashi",
@@ -27828,6 +27846,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
           "ev-1702-gojunoto-fire"
         ],
         "relatedPeople": ["pe-tokugawa-iemitsu"],
+        "relatedPlaces": ["pl-11e5d5f153"],
         "sources": [
           {
             "ref": "sgw-rekishikan-kaisetsu-29",
@@ -27897,6 +27916,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "certainty": "fact",
         "relatedEvents": ["ev-1638-tokaiji"],
         "relatedPeople": [],
+        "relatedPlaces": ["pl-f0dec3262a"],
         "sources": [
           {
             "ref": "sgw-rekishikan-kaisetsu-27",
@@ -28151,6 +28171,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "certainty": "fact",
         "relatedEvents": ["ev-1655-ryoshimachi"],
         "relatedPeople": [],
+        "relatedPlaces": ["pl-bdeb7c9ebc"],
         "sources": [
           {
             "ref": "sgw-rekishikan-kaisetsu-17",
@@ -28201,6 +28222,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
           "ev-kodai-oi-umaya"
         ],
         "relatedPeople": [],
+        "relatedPlaces": ["pl-9faa86944e"],
         "sources": [
           {
             "ref": "sgw-rekishikan-kaisetsu-21",
@@ -28279,6 +28301,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "certainty": "fact",
         "relatedEvents": ["ev-1793-kaiganji-amida-zazo"],
         "relatedPeople": [],
+        "relatedPlaces": ["pl-0eb88578f1"],
         "sources": [
           {
             "ref": "sgw-rekishikan-kaisetsu-11",
@@ -28688,6 +28711,1064 @@ window.SHINAGAWA_DB.rekishiEvents = {
           }
         ],
         "verifiedAt": "2026-12-17"
+      },
+      {
+        "id": "ev-designation-19800311",
+        "name": "区が本覚寺石造庚申供養塔ほか10件を指定文化財に指定する",
+        "summary": "昭和55年（1980年）3月11日、11件（有形民俗6件・史跡5件）が区の指定文化財に指定された。",
+        "description": "指定されたのは、本覚寺石造庚申供養塔、宝塔寺石造庚申供養塔、徳蔵寺石造庚申供養塔群、徳蔵寺の日本諸国社号等標石群、安楽寺供養塔群、安養院石造念仏供養塔、元禄八年銘道標、伊藤博文墓、天保二年銘道標、柳亭種彦墓、孟宗筍栽培記念碑。区の「指定文化財」一覧の指定年月日による。",
+        "year": 1980,
+        "yearEnd": null,
+        "yearText": "昭和55年（1980年）3月11日",
+        "era": "showa-post",
+        "areas": [
+          "ebara",
+          "oi",
+          "osaki",
+          "shinagawa"
+        ],
+        "categories": [
+          "culture",
+          "temple",
+          "site"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "relatedPlaces": [
+          "pl-5771f69832",
+          "pl-90816b720e",
+          "pl-77e6b7ccf6",
+          "pl-ff5af64894",
+          "pl-ffc3a17a80",
+          "pl-27e6dd0bca",
+          "pl-45b14d4676",
+          "pl-e825833784",
+          "pl-dafea215f8",
+          "pl-bf6495f367"
+        ],
+        "sources": [
+          {
+            "ref": "sgw-bunkazai",
+            "locator": "各地区の指定文化財一覧（指定年月日 昭和55年3月11日）"
+          }
+        ],
+        "verifiedAt": "2026-12-19"
+      },
+      {
+        "id": "ev-designation-19810212",
+        "name": "区が法禅寺の紙本着色釈尊誕生変相図ほか8件を指定文化財に指定する",
+        "summary": "昭和56年（1981年）2月12日、9件（絵画3件・彫刻3件・有形民俗2件・古文書1件）が区の指定文化財に指定された。",
+        "description": "指定されたのは、法禅寺の紙本着色釈尊誕生変相図、法禅寺の阿弥陀如来坐像、法禅寺の法然上人坐像 附 円光大師御真作月の輪御影略縁起、法禅寺の紙本着色地獄変相図、品川歴史館の宮川家文書、海徳寺板木、宝塔寺の紙本着色元三大師像、宝塔寺の紙本着色不動明王両童子像、宝塔寺の木造聖観世音菩薩立像。区の「指定文化財」一覧の指定年月日による。",
+        "year": 1981,
+        "yearEnd": null,
+        "yearText": "昭和56年（1981年）2月12日",
+        "era": "showa-post",
+        "areas": [
+          "oi",
+          "osaki",
+          "shinagawa"
+        ],
+        "categories": [
+          "culture",
+          "temple"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "relatedPlaces": [
+          "pl-2de8c135d9",
+          "pl-6b12d55eea",
+          "pl-154677e281",
+          "pl-90816b720e"
+        ],
+        "sources": [
+          {
+            "ref": "sgw-bunkazai",
+            "locator": "各地区の指定文化財一覧（指定年月日 昭和56年2月12日）"
+          }
+        ],
+        "verifiedAt": "2026-12-19"
+      },
+      {
+        "id": "ev-designation-19820210",
+        "name": "区が寄木神社の鏝絵天鈿女命功績図ほか7件を指定文化財に指定する",
+        "summary": "昭和57年（1982年）2月10日、8件（工芸品1件・有形民俗1件・絵画1件・彫刻4件・史跡1件）が区の指定文化財に指定された。",
+        "description": "指定されたのは、寄木神社の鏝絵天鈿女命功績図、宝塔寺板木、養玉院の絹本着色阿弥陀三尊来迎図、養玉院の木造釈迦如来及両脇侍像、養玉院の木造阿弥陀如来立像、養玉院の木造天海僧正坐像、養玉院の木造五智如来坐像、大井・原の水神池。区の「指定文化財」一覧の指定年月日による。",
+        "year": 1982,
+        "yearEnd": null,
+        "yearText": "昭和57年（1982年）2月10日",
+        "era": "showa-post",
+        "areas": [
+          "oi",
+          "osaki",
+          "shinagawa"
+        ],
+        "categories": [
+          "culture",
+          "temple",
+          "site"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "relatedPlaces": [
+          "pl-bdeb7c9ebc",
+          "pl-90816b720e",
+          "pl-84abe86d27",
+          "pl-0c31382c1b"
+        ],
+        "sources": [
+          {
+            "ref": "sgw-bunkazai",
+            "locator": "各地区の指定文化財一覧（指定年月日 昭和57年2月10日）"
+          }
+        ],
+        "verifiedAt": "2026-12-19"
+      },
+      {
+        "id": "ev-designation-19830312",
+        "name": "区が法禅寺板碑・宝篋印塔・五輪塔 附 遺墳碑・萬霊塔・枯骨之墳ほか4件を指定文化財に指定する",
+        "summary": "昭和58年（1983年）3月12日、5件（考古資料1件・書跡3件・有形民俗1件）が区の指定文化財に指定された。",
+        "description": "指定されたのは、法禅寺板碑・宝篋印塔・五輪塔 附 遺墳碑・萬霊塔・枯骨之墳、天妙国寺の日什筆曼荼羅、天妙国寺の日蓮消息文（上野女房御返事）、天妙国寺の日什諷誦文及び置文写、戸越八幡神社奉納絵馬。区の「指定文化財」一覧の指定年月日による。",
+        "year": 1983,
+        "yearEnd": null,
+        "yearText": "昭和58年（1983年）3月12日",
+        "era": "showa-post",
+        "areas": [
+          "ebara",
+          "shinagawa"
+        ],
+        "categories": [
+          "culture",
+          "temple"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "relatedPlaces": [
+          "pl-2de8c135d9",
+          "pl-11e5d5f153",
+          "pl-9f3cab87af"
+        ],
+        "sources": [
+          {
+            "ref": "sgw-bunkazai",
+            "locator": "各地区の指定文化財一覧（指定年月日 昭和58年3月12日）"
+          }
+        ],
+        "verifiedAt": "2026-12-19"
+      },
+      {
+        "id": "ev-designation-19840216",
+        "name": "区が大龍寺の木造釈迦如来及両脇侍像ほか1件を指定文化財に指定する",
+        "summary": "昭和59年（1984年）2月16日、2件（彫刻2件）が区の指定文化財に指定された。",
+        "description": "指定されたのは、大龍寺の木造釈迦如来及両脇侍像、大龍寺の伽藍神倚像。区の「指定文化財」一覧の指定年月日による。",
+        "year": 1984,
+        "yearEnd": null,
+        "yearText": "昭和59年（1984年）2月16日",
+        "era": "showa-post",
+        "areas": ["shinagawa"],
+        "categories": [
+          "culture",
+          "temple"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "relatedPlaces": ["pl-9751f82c34"],
+        "sources": [
+          {
+            "ref": "sgw-bunkazai",
+            "locator": "各地区の指定文化財一覧（指定年月日 昭和59年2月16日）"
+          }
+        ],
+        "verifiedAt": "2026-12-19"
+      },
+      {
+        "id": "ev-designation-19850314",
+        "name": "区が大龍寺の紙本墨画淡彩蘆葉達磨図ほか8件を指定文化財に指定する",
+        "summary": "昭和60年（1985年）3月14日、9件（絵画3件・有形民俗1件・彫刻4件・民俗芸能1件）が区の指定文化財に指定された。",
+        "description": "指定されたのは、大龍寺の紙本墨画淡彩蘆葉達磨図、大龍寺の絹本着色羅漢図（龍虎羅漢図）、大龍寺の紙本墨画文殊騎獅図、海雲寺千躰荒神堂奉納扁額、泊船寺の木造白牛禅師坐像、泊船寺の木造松尾芭蕉坐像 附 芭蕉旅姿版木、泊船寺の木造服部嵐雪坐像、泊船寺の木造宝井其角坐像、大井囃子保存会の大井囃子。区の「指定文化財」一覧の指定年月日による。",
+        "year": 1985,
+        "yearEnd": null,
+        "yearText": "昭和60年（1985年）3月14日",
+        "era": "showa-post",
+        "areas": [
+          "oi",
+          "shinagawa"
+        ],
+        "categories": [
+          "culture",
+          "temple"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "relatedPlaces": [
+          "pl-9751f82c34",
+          "pl-1b47f5332c",
+          "pl-9250914617",
+          "pl-f8d25878c7"
+        ],
+        "sources": [
+          {
+            "ref": "sgw-bunkazai",
+            "locator": "各地区の指定文化財一覧（指定年月日 昭和60年3月14日）"
+          }
+        ],
+        "verifiedAt": "2026-12-19"
+      },
+      {
+        "id": "ev-designation-19860314",
+        "name": "区が品川神社富士塚山開き行事ほか5件を指定文化財に指定する",
+        "summary": "昭和61年（1986年）3月14日、6件（風俗慣習1件・史跡3件・彫刻1件・有形民俗1件）が区の指定文化財に指定された。",
+        "description": "指定されたのは、品川神社富士塚山開き行事、流民叢塚碑 附 南無阿彌陀佛碑萬霊納骨堂碑、摩耶寺の木造摩耶夫人立像、旗の台一丁目石造庚申供養塔、天明三年銘石造道標、寛政元年銘石造道標。区の「指定文化財」一覧の指定年月日による。",
+        "year": 1986,
+        "yearEnd": null,
+        "yearText": "昭和61年（1986年）3月14日",
+        "era": "showa-post",
+        "areas": [
+          "ebara",
+          "shinagawa"
+        ],
+        "categories": [
+          "culture",
+          "temple",
+          "site"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "relatedPlaces": [
+          "pl-548dab732d",
+          "pl-2aa05f97a0",
+          "pl-7d7cbe40c4",
+          "pl-e0aa5f7237",
+          "pl-09be9d336d",
+          "pl-df2421f3bb"
+        ],
+        "sources": [
+          {
+            "ref": "sgw-bunkazai",
+            "locator": "各地区の指定文化財一覧（指定年月日 昭和61年3月14日）"
+          }
+        ],
+        "verifiedAt": "2026-12-19"
+      },
+      {
+        "id": "ev-designation-19870324",
+        "name": "区が品川拍子(品川神社中心の地域)ほか2件を指定文化財に指定する",
+        "summary": "昭和62年（1987年）3月24日、3件（風俗慣習2件・有形民俗1件）が区の指定文化財に指定された。",
+        "description": "指定されたのは、品川拍子(品川神社中心の地域)、品川拍子（荏原神社中心の地域）、徳蔵寺双盤念仏用具。区の「指定文化財」一覧の指定年月日による。",
+        "year": 1987,
+        "yearEnd": null,
+        "yearText": "昭和62年（1987年）3月24日",
+        "era": "showa-post",
+        "areas": [
+          "osaki",
+          "shinagawa"
+        ],
+        "categories": [
+          "culture",
+          "temple"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "relatedPlaces": [
+          "pl-548dab732d",
+          "pl-4c2e4bd0c7",
+          "pl-77e6b7ccf6"
+        ],
+        "sources": [
+          {
+            "ref": "sgw-bunkazai",
+            "locator": "各地区の指定文化財一覧（指定年月日 昭和62年3月24日）"
+          }
+        ],
+        "verifiedAt": "2026-12-19"
+      },
+      {
+        "id": "ev-designation-19880322",
+        "name": "区が旧中原街道供養塔群（一）ほか1件を指定文化財に指定する",
+        "summary": "昭和63年（1988年）3月22日、2件（有形民俗2件）が区の指定文化財に指定された。",
+        "description": "指定されたのは、旧中原街道供養塔群（一）、旧中原街道供養塔群（二）。区の「指定文化財」一覧の指定年月日による。",
+        "year": 1988,
+        "yearEnd": null,
+        "yearText": "昭和63年（1988年）3月22日",
+        "era": "showa-post",
+        "areas": ["ebara"],
+        "categories": ["culture"],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "relatedPlaces": [
+          "pl-8dae3a7ff7",
+          "pl-55483e2b2a"
+        ],
+        "sources": [
+          {
+            "ref": "sgw-bunkazai",
+            "locator": "各地区の指定文化財一覧（指定年月日 昭和63年3月22日）"
+          }
+        ],
+        "verifiedAt": "2026-12-19"
+      },
+      {
+        "id": "ev-designation-19890314",
+        "name": "区が養願寺の銅造阿弥陀如来立像ほか6件を指定文化財に指定する",
+        "summary": "平成元年（1989年）3月14日、7件（彫刻2件・歴史資料2件・工芸品1件・有形民俗2件）が区の指定文化財に指定された。",
+        "description": "指定されたのは、養願寺の銅造阿弥陀如来立像、養願寺の木造不動三尊像、寄木神社の添浦高札（1）、品川神社の神輿、品川歴史館の添浦高札（2）、品川歴史館の文亀三年銘一石五輪塔、小山台一丁目石造庚申供養塔。区の「指定文化財」一覧の指定年月日による。",
+        "year": 1989,
+        "yearEnd": null,
+        "yearText": "平成元年（1989年）3月14日",
+        "era": "heisei-reiwa",
+        "areas": [
+          "ebara",
+          "oi",
+          "shinagawa"
+        ],
+        "categories": [
+          "culture",
+          "temple"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "relatedPlaces": [
+          "pl-895966c0f5",
+          "pl-bdeb7c9ebc",
+          "pl-548dab732d",
+          "pl-6b12d55eea",
+          "pl-dfb6fe403c"
+        ],
+        "sources": [
+          {
+            "ref": "sgw-bunkazai",
+            "locator": "各地区の指定文化財一覧（指定年月日 平成元年3月14日）"
+          }
+        ],
+        "verifiedAt": "2026-12-19"
+      },
+      {
+        "id": "ev-designation-19900313",
+        "name": "区が品川歴史館の長徳寺文書ほか6件を指定文化財に指定する",
+        "summary": "平成2年（1990年）3月13日、7件（古文書3件・典籍1件・有形民俗3件）が区の指定文化財に指定された。",
+        "description": "指定されたのは、品川歴史館の長徳寺文書、品川歴史館の典籍「南浦地名考」、清徳寺文書、雉子神社文書、雉子神社祭礼幟、天保九年銘題目供養塔、大原不動堂内石造供養塔群。区の「指定文化財」一覧の指定年月日による。",
+        "year": 1990,
+        "yearEnd": null,
+        "yearText": "平成2年（1990年）3月13日",
+        "era": "heisei-reiwa",
+        "areas": [
+          "ebara",
+          "oi",
+          "osaki",
+          "shinagawa"
+        ],
+        "categories": [
+          "culture",
+          "temple"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "relatedPlaces": [
+          "pl-6b12d55eea",
+          "pl-cd976dd9ea",
+          "pl-9aaa87e538",
+          "pl-a9efe8f17c",
+          "pl-48292015f6"
+        ],
+        "sources": [
+          {
+            "ref": "sgw-bunkazai",
+            "locator": "各地区の指定文化財一覧（指定年月日 平成2年3月13日）"
+          }
+        ],
+        "verifiedAt": "2026-12-19"
+      },
+      {
+        "id": "ev-designation-19910326",
+        "name": "区が品川歴史館の品川海苔生産用具ほか4件を指定文化財に指定する",
+        "summary": "平成3年（1991年）3月26日、5件（有形民俗1件・彫刻4件）が区の指定文化財に指定された。",
+        "description": "指定されたのは、品川歴史館の品川海苔生産用具、養玉院の木造念海和尚像、養玉院の石造線刻地蔵菩薩坐像、行慶寺の木造阿弥陀如来坐像、専修寺の木造阿弥陀三尊像。区の「指定文化財」一覧の指定年月日による。",
+        "year": 1991,
+        "yearEnd": null,
+        "yearText": "平成3年（1991年）3月26日",
+        "era": "heisei-reiwa",
+        "areas": [
+          "ebara",
+          "oi"
+        ],
+        "categories": [
+          "culture",
+          "temple"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "relatedPlaces": [
+          "pl-6b12d55eea",
+          "pl-84abe86d27",
+          "pl-b4e737cf21",
+          "pl-95b1e17688"
+        ],
+        "sources": [
+          {
+            "ref": "sgw-bunkazai",
+            "locator": "各地区の指定文化財一覧（指定年月日 平成3年3月26日）"
+          }
+        ],
+        "verifiedAt": "2026-12-19"
+      },
+      {
+        "id": "ev-designation-19920310",
+        "name": "区が心海寺の木造阿弥陀如来立像ほか2件を指定文化財に指定する",
+        "summary": "平成4年（1992年）3月10日、3件（彫刻1件・古文書1件・典籍1件）が区の指定文化財に指定された。",
+        "description": "指定されたのは、心海寺の木造阿弥陀如来立像、心海寺文書、妙蓮寺典籍。区の「指定文化財」一覧の指定年月日による。",
+        "year": 1992,
+        "yearEnd": null,
+        "yearText": "平成4年（1992年）3月10日",
+        "era": "heisei-reiwa",
+        "areas": ["shinagawa"],
+        "categories": [
+          "culture",
+          "temple"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "relatedPlaces": [
+          "pl-114fca2745",
+          "pl-20728da0c5"
+        ],
+        "sources": [
+          {
+            "ref": "sgw-bunkazai",
+            "locator": "各地区の指定文化財一覧（指定年月日 平成4年3月10日）"
+          }
+        ],
+        "verifiedAt": "2026-12-19"
+      },
+      {
+        "id": "ev-designation-19970410",
+        "name": "区が品川歴史館の品川歩行新宿加宿裁許状ほか1件を指定文化財に指定する",
+        "summary": "平成9年（1997年）4月10日、2件（古文書1件・考古資料1件）が区の指定文化財に指定された。",
+        "description": "指定されたのは、品川歴史館の品川歩行新宿加宿裁許状、品川歴史館の品川区出土玦状耳飾。区の「指定文化財」一覧の指定年月日による。",
+        "year": 1997,
+        "yearEnd": null,
+        "yearText": "平成9年（1997年）4月10日",
+        "era": "heisei-reiwa",
+        "areas": ["oi"],
+        "categories": ["culture"],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "relatedPlaces": ["pl-6b12d55eea"],
+        "sources": [
+          {
+            "ref": "sgw-bunkazai",
+            "locator": "各地区の指定文化財一覧（指定年月日 平成9年4月10日）"
+          }
+        ],
+        "verifiedAt": "2026-12-19"
+      },
+      {
+        "id": "ev-designation-19990223",
+        "name": "区が品川神社文書ほか1件を指定文化財に指定する",
+        "summary": "平成11年（1999年）2月23日、2件（古文書2件）が区の指定文化財に指定された。",
+        "description": "指定されたのは、品川神社文書、品川歴史館の宇田川家文書。区の「指定文化財」一覧の指定年月日による。",
+        "year": 1999,
+        "yearEnd": null,
+        "yearText": "平成11年（1999年）2月23日",
+        "era": "heisei-reiwa",
+        "areas": [
+          "oi",
+          "shinagawa"
+        ],
+        "categories": [
+          "culture",
+          "temple"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "relatedPlaces": [
+          "pl-548dab732d",
+          "pl-6b12d55eea"
+        ],
+        "sources": [
+          {
+            "ref": "sgw-bunkazai",
+            "locator": "各地区の指定文化財一覧（指定年月日 平成11年2月23日）"
+          }
+        ],
+        "verifiedAt": "2026-12-19"
+      },
+      {
+        "id": "ev-designation-20000303",
+        "name": "品川歴史館の金赤色被桜文ガラス花瓶が区の指定文化財（工芸品）となる",
+        "summary": "平成12年（2000年）3月3日、品川歴史館の金赤色被桜文ガラス花瓶が区の指定文化財（工芸品）に指定された。",
+        "description": "指定されたのは、品川歴史館の金赤色被桜文ガラス花瓶。区の「指定文化財」一覧の指定年月日による。",
+        "year": 2000,
+        "yearEnd": null,
+        "yearText": "平成12年（2000年）3月3日",
+        "era": "heisei-reiwa",
+        "areas": ["oi"],
+        "categories": ["culture"],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "relatedPlaces": ["pl-6b12d55eea"],
+        "sources": [
+          {
+            "ref": "sgw-bunkazai",
+            "locator": "各地区の指定文化財一覧（指定年月日 平成12年3月3日）"
+          }
+        ],
+        "verifiedAt": "2026-12-19"
+      },
+      {
+        "id": "ev-designation-20010319",
+        "name": "品川歴史館の大島家文書が区の指定文化財（古文書）となる",
+        "summary": "平成13年（2001年）3月19日、品川歴史館の大島家文書が区の指定文化財（古文書）に指定された。",
+        "description": "指定されたのは、品川歴史館の大島家文書。区の「指定文化財」一覧の指定年月日による。",
+        "year": 2001,
+        "yearEnd": null,
+        "yearText": "平成13年（2001年）3月19日",
+        "era": "heisei-reiwa",
+        "areas": ["oi"],
+        "categories": ["culture"],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "relatedPlaces": ["pl-6b12d55eea"],
+        "sources": [
+          {
+            "ref": "sgw-bunkazai",
+            "locator": "各地区の指定文化財一覧（指定年月日 平成13年3月19日）"
+          }
+        ],
+        "verifiedAt": "2026-12-19"
+      },
+      {
+        "id": "ev-designation-20020226",
+        "name": "品川歴史館の浜川神社文書が区の指定文化財（古文書）となる",
+        "summary": "平成14年（2002年）2月26日、品川歴史館の浜川神社文書が区の指定文化財（古文書）に指定された。",
+        "description": "指定されたのは、品川歴史館の浜川神社文書。区の「指定文化財」一覧の指定年月日による。",
+        "year": 2002,
+        "yearEnd": null,
+        "yearText": "平成14年（2002年）2月26日",
+        "era": "heisei-reiwa",
+        "areas": ["oi"],
+        "categories": ["culture"],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "relatedPlaces": ["pl-6b12d55eea"],
+        "sources": [
+          {
+            "ref": "sgw-bunkazai",
+            "locator": "各地区の指定文化財一覧（指定年月日 平成14年2月26日）"
+          }
+        ],
+        "verifiedAt": "2026-12-19"
+      },
+      {
+        "id": "ev-designation-20020725",
+        "name": "長徳寺の紙本着色六道絵が区の指定文化財（有形民俗）となる",
+        "summary": "平成14年（2002年）7月25日、長徳寺の紙本着色六道絵が区の指定文化財（有形民俗）に指定された。",
+        "description": "指定されたのは、長徳寺の紙本着色六道絵。区の「指定文化財」一覧の指定年月日による。",
+        "year": 2002,
+        "yearEnd": null,
+        "yearText": "平成14年（2002年）7月25日",
+        "era": "heisei-reiwa",
+        "areas": ["shinagawa"],
+        "categories": [
+          "culture",
+          "temple"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "relatedPlaces": ["pl-76fe732985"],
+        "sources": [
+          {
+            "ref": "sgw-bunkazai",
+            "locator": "各地区の指定文化財一覧（指定年月日 平成14年7月25日）"
+          }
+        ],
+        "verifiedAt": "2026-12-19"
+      },
+      {
+        "id": "ev-designation-20021016",
+        "name": "品川拍子（利田神社中心の地域）が区の指定文化財（風俗慣習）となる",
+        "summary": "平成14年（2002年）10月16日、品川拍子（利田神社中心の地域）が区の指定文化財（風俗慣習）に指定された。",
+        "description": "指定されたのは、品川拍子（利田神社中心の地域）。区の「指定文化財」一覧の指定年月日による。",
+        "year": 2002,
+        "yearEnd": null,
+        "yearText": "平成14年（2002年）10月16日",
+        "era": "heisei-reiwa",
+        "areas": ["shinagawa"],
+        "categories": [
+          "culture",
+          "temple"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "relatedPlaces": ["pl-086da1e672"],
+        "sources": [
+          {
+            "ref": "sgw-bunkazai",
+            "locator": "各地区の指定文化財一覧（指定年月日 平成14年10月16日）"
+          }
+        ],
+        "verifiedAt": "2026-12-19"
+      },
+      {
+        "id": "ev-designation-20040323",
+        "name": "文政十一年銘道標（2）が区の指定文化財（歴史資料）となる",
+        "summary": "平成16年（2004年）3月23日、文政十一年銘道標（2）が区の指定文化財（歴史資料）に指定された。",
+        "description": "指定されたのは、文政十一年銘道標（2）。区の「指定文化財」一覧の指定年月日による。",
+        "year": 2004,
+        "yearEnd": null,
+        "yearText": "平成16年（2004年）3月23日",
+        "era": "heisei-reiwa",
+        "areas": ["osaki"],
+        "categories": ["culture"],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "relatedPlaces": ["pl-8c7bfa8312"],
+        "sources": [
+          {
+            "ref": "sgw-bunkazai",
+            "locator": "各地区の指定文化財一覧（指定年月日 平成16年3月23日）"
+          }
+        ],
+        "verifiedAt": "2026-12-19"
+      },
+      {
+        "id": "ev-designation-20040824",
+        "name": "区が願行寺文書ほか1件を指定文化財に指定する",
+        "summary": "平成16年（2004年）8月24日、2件（古文書1件・建造物1件）が区の指定文化財に指定された。",
+        "description": "指定されたのは、願行寺文書、居木神社末社厳島神社。区の「指定文化財」一覧の指定年月日による。",
+        "year": 2004,
+        "yearEnd": null,
+        "yearText": "平成16年（2004年）8月24日",
+        "era": "heisei-reiwa",
+        "areas": [
+          "osaki",
+          "shinagawa"
+        ],
+        "categories": [
+          "culture",
+          "temple"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "relatedPlaces": [
+          "pl-d2ec933e85",
+          "pl-8862991aef"
+        ],
+        "sources": [
+          {
+            "ref": "sgw-bunkazai",
+            "locator": "各地区の指定文化財一覧（指定年月日 平成16年8月24日）"
+          }
+        ],
+        "verifiedAt": "2026-12-19"
+      },
+      {
+        "id": "ev-designation-20050426",
+        "name": "西品川三丁目石造庚申供養塔が区の指定文化財（有形民俗）となる",
+        "summary": "平成17年（2005年）4月26日、西品川三丁目石造庚申供養塔が区の指定文化財（有形民俗）に指定された。",
+        "description": "指定されたのは、西品川三丁目石造庚申供養塔。区の「指定文化財」一覧の指定年月日による。",
+        "year": 2005,
+        "yearEnd": null,
+        "yearText": "平成17年（2005年）4月26日",
+        "era": "heisei-reiwa",
+        "areas": ["osaki"],
+        "categories": ["culture"],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "relatedPlaces": ["pl-699b788dc6"],
+        "sources": [
+          {
+            "ref": "sgw-bunkazai",
+            "locator": "各地区の指定文化財一覧（指定年月日 平成17年4月26日）"
+          }
+        ],
+        "verifiedAt": "2026-12-19"
+      },
+      {
+        "id": "ev-designation-20060425",
+        "name": "区が本光寺の木造日蓮聖人坐像 附 像内納入造像願文 像内納入法華経ほか1件を指定文化財に指定する",
+        "summary": "平成18年（2006年）4月25日、2件（彫刻1件・古文書1件）が区の指定文化財に指定された。",
+        "description": "指定されたのは、本光寺の木造日蓮聖人坐像 附 像内納入造像願文 像内納入法華経、品川歴史館の松原家文書。区の「指定文化財」一覧の指定年月日による。",
+        "year": 2006,
+        "yearEnd": null,
+        "yearText": "平成18年（2006年）4月25日",
+        "era": "heisei-reiwa",
+        "areas": [
+          "oi",
+          "shinagawa"
+        ],
+        "categories": [
+          "culture",
+          "temple"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "relatedPlaces": [
+          "pl-699c7ad510",
+          "pl-6b12d55eea"
+        ],
+        "sources": [
+          {
+            "ref": "sgw-bunkazai",
+            "locator": "各地区の指定文化財一覧（指定年月日 平成18年4月25日）"
+          }
+        ],
+        "verifiedAt": "2026-12-19"
+      },
+      {
+        "id": "ev-designation-20061128",
+        "name": "利田神社の鯨碑が区の指定文化財（歴史資料）となる",
+        "summary": "平成18年（2006年）11月28日、利田神社の鯨碑が区の指定文化財（歴史資料）に指定された。",
+        "description": "指定されたのは、利田神社の鯨碑。区の「指定文化財」一覧の指定年月日による。",
+        "year": 2006,
+        "yearEnd": null,
+        "yearText": "平成18年（2006年）11月28日",
+        "era": "heisei-reiwa",
+        "areas": ["shinagawa"],
+        "categories": [
+          "culture",
+          "temple"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "relatedPlaces": ["pl-086da1e672"],
+        "sources": [
+          {
+            "ref": "sgw-bunkazai",
+            "locator": "各地区の指定文化財一覧（指定年月日 平成18年11月28日）"
+          }
+        ],
+        "verifiedAt": "2026-12-19"
+      },
+      {
+        "id": "ev-designation-20080722",
+        "name": "法禅寺板木・銅版が区の指定文化財（有形民俗）となる",
+        "summary": "平成20年（2008年）7月22日、法禅寺板木・銅版が区の指定文化財（有形民俗）に指定された。",
+        "description": "指定されたのは、法禅寺板木・銅版。区の「指定文化財」一覧の指定年月日による。",
+        "year": 2008,
+        "yearEnd": null,
+        "yearText": "平成20年（2008年）7月22日",
+        "era": "heisei-reiwa",
+        "areas": ["shinagawa"],
+        "categories": [
+          "culture",
+          "temple"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "relatedPlaces": ["pl-2de8c135d9"],
+        "sources": [
+          {
+            "ref": "sgw-bunkazai",
+            "locator": "各地区の指定文化財一覧（指定年月日 平成20年7月22日）"
+          }
+        ],
+        "verifiedAt": "2026-12-19"
+      },
+      {
+        "id": "ev-designation-20090714",
+        "name": "来迎院文書 附 来迎院棟札が区の指定文化財（古文書）となる",
+        "summary": "平成21年（2009年）7月14日、来迎院文書 附 来迎院棟札が区の指定文化財（古文書）に指定された。",
+        "description": "指定されたのは、来迎院文書 附 来迎院棟札。区の「指定文化財」一覧の指定年月日による。",
+        "year": 2009,
+        "yearEnd": null,
+        "yearText": "平成21年（2009年）7月14日",
+        "era": "heisei-reiwa",
+        "areas": ["oi"],
+        "categories": [
+          "culture",
+          "temple"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "relatedPlaces": ["pl-1571b5feff"],
+        "sources": [
+          {
+            "ref": "sgw-bunkazai",
+            "locator": "各地区の指定文化財一覧（指定年月日 平成21年7月14日）"
+          }
+        ],
+        "verifiedAt": "2026-12-19"
+      },
+      {
+        "id": "ev-designation-20091125",
+        "name": "天妙国寺五重塔礎石が区の指定文化財（歴史資料）となる",
+        "summary": "平成21年（2009年）11月25日、天妙国寺五重塔礎石が区の指定文化財（歴史資料）に指定された。",
+        "description": "指定されたのは、天妙国寺五重塔礎石。区の「指定文化財」一覧の指定年月日による。",
+        "year": 2009,
+        "yearEnd": null,
+        "yearText": "平成21年（2009年）11月25日",
+        "era": "heisei-reiwa",
+        "areas": ["shinagawa"],
+        "categories": [
+          "culture",
+          "temple"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "relatedPlaces": ["pl-11e5d5f153"],
+        "sources": [
+          {
+            "ref": "sgw-bunkazai",
+            "locator": "各地区の指定文化財一覧（指定年月日 平成21年11月25日）"
+          }
+        ],
+        "verifiedAt": "2026-12-19"
+      },
+      {
+        "id": "ev-designation-20100713",
+        "name": "来福寺の阿波藍商人墓標群が区の指定文化財（歴史資料）となる",
+        "summary": "平成22年（2010年）7月13日、来福寺の阿波藍商人墓標群が区の指定文化財（歴史資料）に指定された。",
+        "description": "指定されたのは、来福寺の阿波藍商人墓標群。区の「指定文化財」一覧の指定年月日による。",
+        "year": 2010,
+        "yearEnd": null,
+        "yearText": "平成22年（2010年）7月13日",
+        "era": "heisei-reiwa",
+        "areas": ["oi"],
+        "categories": [
+          "culture",
+          "temple"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "relatedPlaces": ["pl-b6be9a0b55"],
+        "sources": [
+          {
+            "ref": "sgw-bunkazai",
+            "locator": "各地区の指定文化財一覧（指定年月日 平成22年7月13日）"
+          }
+        ],
+        "verifiedAt": "2026-12-19"
+      },
+      {
+        "id": "ev-designation-20130328",
+        "name": "品川歴史館の三岳神社文書が区の指定文化財（古文書）となる",
+        "summary": "平成25年（2013年）3月28日、品川歴史館の三岳神社文書が区の指定文化財（古文書）に指定された。",
+        "description": "指定されたのは、品川歴史館の三岳神社文書。区の「指定文化財」一覧の指定年月日による。",
+        "year": 2013,
+        "yearEnd": null,
+        "yearText": "平成25年（2013年）3月28日",
+        "era": "heisei-reiwa",
+        "areas": ["oi"],
+        "categories": ["culture"],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "relatedPlaces": ["pl-6b12d55eea"],
+        "sources": [
+          {
+            "ref": "sgw-bunkazai",
+            "locator": "各地区の指定文化財一覧（指定年月日 平成25年3月28日）"
+          }
+        ],
+        "verifiedAt": "2026-12-19"
+      },
+      {
+        "id": "ev-designation-20140325",
+        "name": "品川歴史館の下大崎村名主島田家文書 附、写真及びガラス乾板が区の指定文化財（古文書）となる",
+        "summary": "平成26年（2014年）3月25日、品川歴史館の下大崎村名主島田家文書 附、写真及びガラス乾板が区の指定文化財（古文書）に指定された。",
+        "description": "指定されたのは、品川歴史館の下大崎村名主島田家文書 附、写真及びガラス乾板。区の「指定文化財」一覧の指定年月日による。",
+        "year": 2014,
+        "yearEnd": null,
+        "yearText": "平成26年（2014年）3月25日",
+        "era": "heisei-reiwa",
+        "areas": ["oi"],
+        "categories": ["culture"],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "relatedPlaces": ["pl-6b12d55eea"],
+        "sources": [
+          {
+            "ref": "sgw-bunkazai",
+            "locator": "各地区の指定文化財一覧（指定年月日 平成26年3月25日）"
+          }
+        ],
+        "verifiedAt": "2026-12-19"
+      },
+      {
+        "id": "ev-designation-20160329",
+        "name": "品川歴史館の上大崎村名主竹内家文書が区の指定文化財（古文書）となる",
+        "summary": "平成28年（2016年）3月29日、品川歴史館の上大崎村名主竹内家文書が区の指定文化財（古文書）に指定された。",
+        "description": "指定されたのは、品川歴史館の上大崎村名主竹内家文書。区の「指定文化財」一覧の指定年月日による。",
+        "year": 2016,
+        "yearEnd": null,
+        "yearText": "平成28年（2016年）3月29日",
+        "era": "heisei-reiwa",
+        "areas": ["oi"],
+        "categories": ["culture"],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "relatedPlaces": ["pl-6b12d55eea"],
+        "sources": [
+          {
+            "ref": "sgw-bunkazai",
+            "locator": "各地区の指定文化財一覧（指定年月日 平成28年3月29日）"
+          }
+        ],
+        "verifiedAt": "2026-12-19"
+      },
+      {
+        "id": "ev-designation-20190328",
+        "name": "海蔵寺の木造菩薩形坐像が区の指定文化財（彫刻）となる",
+        "summary": "平成31年（2019年）3月28日、海蔵寺の木造菩薩形坐像が区の指定文化財（彫刻）に指定された。",
+        "description": "指定されたのは、海蔵寺の木造菩薩形坐像。区の「指定文化財」一覧の指定年月日による。",
+        "year": 2019,
+        "yearEnd": null,
+        "yearText": "平成31年（2019年）3月28日",
+        "era": "heisei-reiwa",
+        "areas": ["shinagawa"],
+        "categories": [
+          "culture",
+          "temple"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "relatedPlaces": ["pl-d482d53825"],
+        "sources": [
+          {
+            "ref": "sgw-bunkazai",
+            "locator": "各地区の指定文化財一覧（指定年月日 平成31年3月28日）"
+          }
+        ],
+        "verifiedAt": "2026-12-19"
+      },
+      {
+        "id": "ev-designation-19490412",
+        "name": "旧白金御料地が国または都の指定文化財（天然記念物および史跡）となる",
+        "summary": "昭和24年（1949年）4月12日、旧白金御料地が国または都の指定文化財（天然記念物および史跡）に指定された。",
+        "description": "指定されたのは、旧白金御料地。指定年月日は、区の一覧に欄が無いため、国指定文化財等データベースまたは文化遺産オンラインで確かめた。",
+        "year": 1949,
+        "yearEnd": null,
+        "yearText": "昭和24年（1949年）4月12日",
+        "era": "showa-post",
+        "areas": ["osaki"],
+        "categories": ["culture"],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "relatedPlaces": ["pl-8d56e0f633"],
+        "sources": [
+          {
+            "ref": "kunishitei",
+            "locator": "国指定文化財等データベース 401/713。所在地「品川区上大崎二丁目」"
+          }
+        ],
+        "verifiedAt": "2026-12-19"
+      },
+      {
+        "id": "ev-designation-19530829",
+        "name": "宝篋印塔（１）ほか1件が国の指定文化財となる",
+        "summary": "昭和28年（1953年）8月29日、2件（建造物2件）が国の指定文化財に指定された。",
+        "description": "指定されたのは、宝篋印塔（１）、宝篋印塔（２）。指定年月日は、区の一覧に欄が無いため、国指定文化財等データベースまたは文化遺産オンラインで確かめた。",
+        "year": 1953,
+        "yearEnd": null,
+        "yearText": "昭和28年（1953年）8月29日",
+        "era": "showa-post",
+        "areas": ["osaki"],
+        "categories": [
+          "culture",
+          "temple"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "relatedPlaces": [
+          "pl-f11e74239c",
+          "pl-c75991a87f"
+        ],
+        "sources": [
+          {
+            "ref": "bunka-online",
+            "locator": "文化遺産オンライン「宝篋印塔（１）」"
+          },
+          {
+            "ref": "bunka-online",
+            "locator": "文化遺産オンライン「宝篋印塔（２）」"
+          }
+        ],
+        "verifiedAt": "2026-12-19"
+      },
+      {
+        "id": "ev-designation-19760605",
+        "name": "西光寺の金小札色々威胴丸が国または都の指定文化財（工芸品）となる",
+        "summary": "昭和51年（1976年）6月5日、西光寺の金小札色々威胴丸が国または都の指定文化財（工芸品）に指定された。",
+        "description": "指定されたのは、西光寺の金小札色々威胴丸。指定年月日は、区の一覧に欄が無いため、国指定文化財等データベースまたは文化遺産オンラインで確かめた。",
+        "year": 1976,
+        "yearEnd": null,
+        "yearText": "昭和51年（1976年）6月5日",
+        "era": "showa-post",
+        "areas": ["oi"],
+        "categories": [
+          "culture",
+          "temple"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "relatedPlaces": ["pl-6840966074"],
+        "sources": [
+          {
+            "ref": "kunishitei",
+            "locator": "国指定文化財等データベース 201/7142。所有者「西光寺」"
+          }
+        ],
+        "verifiedAt": "2026-12-19"
+      },
+      {
+        "id": "ev-designation-19941213",
+        "name": "江戸の里神楽（品川神社）が国または都の指定文化財（重要無形民俗文化財）となる",
+        "summary": "平成6年（1994年）12月13日、江戸の里神楽（品川神社）が国または都の指定文化財（重要無形民俗文化財）に指定された。",
+        "description": "指定されたのは、江戸の里神楽（品川神社）。指定年月日は、区の一覧に欄が無いため、国指定文化財等データベースまたは文化遺産オンラインで確かめた。",
+        "year": 1994,
+        "yearEnd": null,
+        "yearText": "平成6年（1994年）12月13日",
+        "era": "heisei-reiwa",
+        "areas": ["shinagawa"],
+        "categories": [
+          "culture",
+          "temple"
+        ],
+        "certainty": "fact",
+        "relatedEvents": [],
+        "relatedPeople": [],
+        "relatedPlaces": ["pl-548dab732d"],
+        "sources": [
+          {
+            "ref": "kunishitei",
+            "locator": "国指定文化財等データベース 302/44（重要無形民俗文化財）。保持者に間宮社中（品川区東大井）を含む"
+          }
+        ],
+        "verifiedAt": "2026-12-19"
       }
   ]
 };
