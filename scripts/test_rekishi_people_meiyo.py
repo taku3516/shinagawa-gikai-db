@@ -51,7 +51,11 @@ class HonoraryCitizensTest(unittest.TestCase):
 
     def test_taga_is_linked_from_the_mayoral_election_events(self) -> None:
         linked = [e for e in self.events if "pe-taga-eitaro" in e.get("relatedPeople", [])]
-        self.assertEqual(len(linked), 2)
+        # 準公選・公選復活の2件に、後任の髙橋久二の就任（多賀の在任の終わり）を加えた3件。
+        self.assertEqual(
+            sorted(e["id"] for e in linked),
+            ["ev-1972-kucho-junkosen-jorei", "ev-1975-kucho-koosen-fukkatsu", "ev-1987-takahashi-kucho-shonin"],
+        )
 
 
 if __name__ == "__main__":

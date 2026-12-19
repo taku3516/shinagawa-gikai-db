@@ -8,7 +8,7 @@
 window.SHINAGAWA_DB = window.SHINAGAWA_DB || { site: null, years: {} };
 window.SHINAGAWA_DB.rekishiPeople = {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-17",
+  "updatedAt": "2026-12-19",
   "note": "品川区にゆかりのある人物です。出典を確認できたものだけを掲載しています。",
   "items": [
     {
@@ -4156,6 +4156,95 @@ window.SHINAGAWA_DB.rekishiPeople = {
         }
       ],
       "verifiedAt": "2026-12-17"
+    },
+    {
+      "id": "pe-takahashi-kyuji",
+      "name": "髙橋久二",
+      "summary": "5期19年にわたって品川区長を務め、平成18年に在任中に急逝した。",
+      "description": "区の広報は、卓越した行政手腕を発揮した区長として紹介している。多賀榮太郎の区長在任が昭和62年4月までであることと、5期19年という在任の長さから、区長になったのは昭和62年と推定できるが、就任年を直接記した出典は確認できていない。平成18年に急逝し、濱野健が後を受けた。",
+      "birthYear": null,
+      "deathYear": 2006,
+      "yearText": "生年は確認できていません。平成18年（2006年）に急逝",
+      "era": "heisei-reiwa",
+      "areas": [
+        "ward"
+      ],
+      "shinagawaRelation": "平成18年まで品川区長（5期19年）。就任は昭和62年と推定。",
+      "certainty": "fact",
+      "sources": [
+        {
+          "ref": "sgw-koho-20160901",
+          "locator": "広報しながわ（2016年9月1日号・区制70周年特集号）5頁"
+        },
+        {
+          "ref": "sgw-meiyo-kumin",
+          "locator": "「多賀榮太郎」の項（区長在任は昭和62年4月まで）"
+        }
+      ],
+      "verifiedAt": "2026-12-19"
+    },
+    {
+      "id": "pe-hamano-ken",
+      "name": "濱野健",
+      "summary": "平成18年に髙橋久二の後を受けて品川区長に就任した。",
+      "description": "初登庁は平成18年。平成30年9月30日の区長選挙では3人のうち最多の49,965票を得た。令和4年10月の区長選挙は任期満了に伴うもので、候補者の中に濱野の名は無い。在任の終わりの日付は出典で確かめていない。",
+      "birthYear": null,
+      "deathYear": null,
+      "yearText": "生没年は確認できていません",
+      "variants": [
+        {
+          "claim": "区の選挙結果は候補者名を「はまの　健」と平仮名まじりで書き、広報の「濱野健」とは表記が異なる。",
+          "ref": "sgw-senkyo-kako",
+          "locator": "平成30年9月30日執行 品川区長・品川区議会議員補欠選挙結果「1 品川区長選挙」の開票結果"
+        }
+      ],
+      "era": "heisei-reiwa",
+      "areas": [
+        "ward"
+      ],
+      "shinagawaRelation": "平成18年から品川区長。",
+      "certainty": "fact",
+      "sources": [
+        {
+          "ref": "sgw-koho-20160901",
+          "locator": "広報しながわ（2016年9月1日号・区制70周年特集号）5頁"
+        },
+        {
+          "ref": "sgw-senkyo-kako",
+          "locator": "平成30年9月30日執行 品川区長・品川区議会議員補欠選挙結果「1 品川区長選挙」"
+        },
+        {
+          "ref": "sgw-senkyo-kako",
+          "locator": "令和4年10月2日執行 品川区長選挙・品川区議会議員補欠選挙の結果（PDF）"
+        }
+      ],
+      "verifiedAt": "2026-12-19"
+    },
+    {
+      "id": "pe-morisawa-kyoko",
+      "name": "森沢きょうこ",
+      "summary": "令和4年12月の再選挙で当選して品川区長になり、令和8年11月の区長選挙でも当選した。",
+      "description": "令和4年10月の区長選挙は当選人が出ず、12月4日の再選挙で40,695票を得て当選した。令和8年11月15日の区長選挙は2人の争いで、103,407票を得て当選している。区の選挙結果は候補者名を「森沢　きょうこ」と平仮名まじりで書く。",
+      "birthYear": null,
+      "deathYear": null,
+      "yearText": "生没年は確認できていません",
+      "era": "heisei-reiwa",
+      "areas": [
+        "ward"
+      ],
+      "shinagawaRelation": "令和4年12月の再選挙で当選し、品川区長を務める。",
+      "certainty": "fact",
+      "sources": [
+        {
+          "ref": "sgw-senkyo-kako",
+          "locator": "令和4年12月4日執行 品川区長・品川区議会議員補欠選挙結果「2 品川区長選挙」"
+        },
+        {
+          "ref": "sgw-senkyo-kako",
+          "locator": "令和8年11月15日執行 品川区長選挙の結果について（PDF）"
+        }
+      ],
+      "verifiedAt": "2026-12-19"
     }
   ]
 };
