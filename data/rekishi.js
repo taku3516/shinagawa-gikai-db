@@ -174,6 +174,20 @@ window.SHINAGAWA_DB.rekishi = {
       "note": "京急本線の各駅の紹介ページ。北品川・新馬場・青物横丁・鮫洲・立会川の開業年月日と、駅名の由来・改称・移設の経緯を確かめるのに使った。駅名の由来は「らしい」「伝えられている」と書かれたものがある。"
     },
     {
+      "id": "shinagawa-kanko-parks",
+      "label": "しながわ観光協会「自然たっぷり！品川区の公園を散策しよう」（2023年5月20日掲載）",
+      "publisher": "しながわ観光協会",
+      "url": "https://shinagawa-kanko.or.jp/featured/parks/",
+      "note": "区内の公園の紹介記事。「文庫の森」の名が三井文庫にちなむことを確かめるのに使った。"
+    },
+    {
+      "id": "shinagawa-kanko-togoshi-park",
+      "label": "しながわ観光協会「戸越公園」（2025年6月10日更新）",
+      "publisher": "しながわ観光協会",
+      "url": "https://shinagawa-kanko.or.jp/spot/togoshipark/",
+      "note": "戸越公園の紹介ページ。細川家下屋敷の庭園跡であること、昭和10年の開園と昭和25年の区への移管を確かめるのに使った。公園の名の由来は書かれていない。"
+    },
+    {
       "id": "shinagawa-hanakaido",
       "label": "NPO法人しながわ花海道「名のある橋と坂（27～28）」",
       "publisher": "NPO法人しながわ花海道",
