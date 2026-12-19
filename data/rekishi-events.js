@@ -943,6 +943,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         "relatedEvents": [
           "ev-1463-dairyuji"
         ],
+        "relatedPeople": ["pe-erin-shoki"],
         "relatedPlaces": [
           "pl-9751f82c34"
         ],
@@ -28904,7 +28905,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         ],
         "certainty": "fact",
         "relatedEvents": [],
-        "relatedPeople": [],
+        "relatedPeople": ["pe-dokutan-shoei", "pe-tani-buncho", "pe-sengai-gibon"],
         "relatedPlaces": [
           "pl-9751f82c34",
           "pl-1b47f5332c",
@@ -29107,7 +29108,7 @@ window.SHINAGAWA_DB.rekishiEvents = {
         ],
         "certainty": "fact",
         "relatedEvents": [],
-        "relatedPeople": [],
+        "relatedPeople": ["pe-nenkai"],
         "relatedPlaces": [
           "pl-6b12d55eea",
           "pl-84abe86d27",
