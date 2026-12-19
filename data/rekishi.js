@@ -202,6 +202,27 @@ window.SHINAGAWA_DB.rekishi = {
       "note": "戸越銀座商店街の紹介ページ。関東大震災後に銀座のレンガを譲り受けて敷いたことが名の由来とされる。商店街の成立年は書かれていない。"
     },
     {
+      "id": "shinagawa-kanko-hatsumoude",
+      "label": "しながわ観光協会「品川区の神社に、初詣に行こう！」（2018年12月12日公開、2024年12月30日更新）",
+      "publisher": "しながわ観光協会",
+      "url": "https://shinagawa-kanko.or.jp/featured/hatsumoude/",
+      "note": "区内の神社の紹介記事。誕生八幡神社の名の起こりと、重箱稲荷の名の由来、蛇窪神社の創建の地を確かめるのに使った。"
+    },
+    {
+      "id": "shinagawa-kanko-gosyuin2",
+      "label": "しながわ観光協会「品川区内の御朱印・お守り特集～大崎・荏原エリア～」（2020年2月1日公開）",
+      "publisher": "しながわ観光協会",
+      "url": "https://shinagawa-kanko.or.jp/featured/gosyuin2/",
+      "note": "大崎・荏原エリアの神社の御朱印の紹介記事。妙見八幡の通称、桐ケ谷氷川神社の呼び名、蛇窪神社の通称の変更を確かめるのに使った。掲載情報は2020年2月1日公開時のもの。"
+    },
+    {
+      "id": "shinagawa-kanko-hourenji",
+      "label": "しながわ観光協会「法蓮寺」（2018年3月12日公開）",
+      "publisher": "しながわ観光協会",
+      "url": "https://shinagawa-kanko.or.jp/spot/hourenji/",
+      "note": "法蓮寺の紹介ページ。山号「八幡山」の由来を確かめるのに使った。"
+    },
+    {
       "id": "shinagawa-hanakaido",
       "label": "NPO法人しながわ花海道「名のある橋と坂（27～28）」",
       "publisher": "NPO法人しながわ花海道",
