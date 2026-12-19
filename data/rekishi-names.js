@@ -8671,6 +8671,36 @@ window.SHINAGAWA_DB.rekishiNames = {
       "relatedNames": ["nm-tachiai-gawa"],
       "sources": [{ "ref": "keikyu-kakueki", "locator": "立会川駅の紹介（KK06）" }],
       "verifiedAt": "2026-12-19"
+    },
+    {
+      "id": "nm-park-bunko-no-mori",
+      "name": "文庫の森",
+      "kana": null,
+      "nameKind": "other",
+      "summary": "豊町1丁目の区立公園。名は、かつて三井財閥が資料保管のために発足させた三井文庫にちなんで付けられました。",
+      "origin": "かつて三井財閥が資料保管のため1918年に発足した三井文庫にちなんで名付けられたと、しながわ観光協会は紹介しています。",
+      "description": "紹介記事（2023年5月20日掲載）によると、園内には鉄筋コンクリートで造られた「旧三井文庫第二書庫」があり、登録有形文化財になっています。この書庫は1923年の関東大震災でもほとんど被害を受けなかったといい、記事の掲載時点では防災備蓄倉庫として使われ、通常は中に入れないとされています。戸越公園から徒歩2分ほどの場所にあります。",
+      "areas": ["ebara"],
+      "categories": ["placename"],
+      "certainty": "fact",
+      "relatedNames": ["nm-town-yutakacho", "nm-park-togoshi"],
+      "sources": [{ "ref": "shinagawa-kanko-parks", "locator": "文庫の森（戸越公園の紹介の項）" }],
+      "verifiedAt": "2026-12-19"
+    },
+    {
+      "id": "nm-park-togoshi",
+      "name": "戸越公園",
+      "kana": "とごしこうえん",
+      "nameKind": "other",
+      "summary": "豊町2丁目の区立公園。肥後熊本藩の細川家の下屋敷の庭園跡を利用して造られました。公園名の由来は、紹介ページには書かれていません。",
+      "origin": null,
+      "description": "紹介ページによると、肥後国の藩主・細川家の下屋敷の庭園跡を利用して造られた区立公園で、昭和10年（1935年）に東京市立の公園として開園し、昭和25年（1950年）に品川区に移管されました。公園名の由来はこのページには述べられていないため、ここでは記しません。地名「戸越」の由来は、戸越村の項を参照してください。",
+      "areas": ["ebara"],
+      "categories": ["placename"],
+      "certainty": "fact",
+      "relatedNames": ["nm-togoshi-mura", "nm-town-yutakacho"],
+      "sources": [{ "ref": "shinagawa-kanko-togoshi-park", "locator": "戸越公園の紹介ページ" }],
+      "verifiedAt": "2026-12-19"
     }
   ]
 };
