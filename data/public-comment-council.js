@@ -1,6 +1,14 @@
 /* scripts/public-comment-council.mjs が委員会データから生成。手で編集しない。 */
 window.SHINAGAWA_PUBLIC_COMMENT_COUNCIL = {
  "items": {
+  "2026-008": [
+   {
+    "date": "2026-06-30",
+    "committee": "文教委員会",
+    "title": "「品川区特別支援教育推進計画」の策定",
+    "url": "kaigiroku.html#committee-r08-20260630-9-v0088"
+   }
+  ],
   "2026-007": [
    {
     "date": "2026-11-04",

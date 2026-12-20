@@ -4,8 +4,67 @@ window.SHINAGAWA_PUBLIC_COMMENTS = {
   "label": "品川区 パブリックコメント（意見公募手続）",
   "url": "https://www.city.shinagawa.tokyo.jp/kusei/kohokocho/1006648/1006650/index.html"
  },
- "fetchedAt": "2026-12-07",
+ "fetchedAt": "2026-12-20",
  "items": [
+  {
+   "id": "2026-009",
+   "fiscalYear": 2026,
+   "title": "第二期品川区SDGs未来都市計画（素案）",
+   "status": "open",
+   "url": "https://www.city.shinagawa.tokyo.jp/kusei/kohokocho/1006648/1006650/1006651/1006652/1012639.html",
+   "start": "2026-12-15",
+   "end": "2027-01-13",
+   "applicants": null,
+   "opinions": null,
+   "resultPlanned": "令和9年4月頃",
+   "department": "企画課 SDGs担当",
+   "updatedAt": "2026-12-15",
+   "documents": [
+    {
+     "label": "第一期品川区SDGs未来都市計画からの改定内容",
+     "url": "https://www.city.shinagawa.tokyo.jp/_res/projects/default_project/_page_/001/012/639/publiccomment-2026-009-5.pdf",
+     "kind": "PDF"
+    },
+    {
+     "label": "第二期品川区SDGs未来都市計画（素案）",
+     "url": "https://www.city.shinagawa.tokyo.jp/_res/projects/default_project/_page_/001/012/639/publiccomment-2026-009-1.pdf",
+     "kind": "PDF"
+    },
+    {
+     "label": "第二期品川区SDGs未来都市計画（素案）概要版",
+     "url": "https://www.city.shinagawa.tokyo.jp/_res/projects/default_project/_page_/001/012/639/publiccomment-2026-009-3.pdf",
+     "kind": "PDF"
+    }
+   ],
+   "resultSeenAt": null
+  },
+  {
+   "id": "2026-008",
+   "fiscalYear": 2026,
+   "title": "品川区特別支援教育推進計画（素案）",
+   "status": "open",
+   "url": "https://www.city.shinagawa.tokyo.jp/kusei/kohokocho/1006648/1006650/1006651/1006652/1012666.html",
+   "start": "2026-12-15",
+   "end": "2027-01-13",
+   "applicants": null,
+   "opinions": null,
+   "resultPlanned": null,
+   "department": "教育委員会事務局 教育総合支援センター 特別支援教育担当",
+   "updatedAt": "2026-12-15",
+   "documents": [
+    {
+     "label": "品川区特別支援教育推進計画（素案）",
+     "url": "https://www.city.shinagawa.tokyo.jp/_res/projects/default_project/_page_/001/012/666/publiccomment-2026-008-1.pdf",
+     "kind": "PDF"
+    },
+    {
+     "label": "品川区特別支援教育推進計画（素案）概要版",
+     "url": "https://www.city.shinagawa.tokyo.jp/_res/projects/default_project/_page_/001/012/666/publiccomment-2026-008-3.pdf",
+     "kind": "PDF"
+    }
+   ],
+   "resultSeenAt": null
+  },
   {
    "id": "2026-007",
    "fiscalYear": 2026,
@@ -75,33 +134,33 @@ window.SHINAGAWA_PUBLIC_COMMENTS = {
    "fiscalYear": 2026,
    "title": "品川区福祉オンブズマン制度(素案)",
    "status": "open",
-   "url": "https://www.city.shinagawa.tokyo.jp/kusei/kohokocho/1006648/1006650/1006651/1006652/1012243.html",
+   "url": "https://www.city.shinagawa.tokyo.jp/kusei/kohokocho/1006648/1006650/1006651/1006653/1012722.html",
    "start": "2026-11-15",
    "end": "2026-12-15",
    "applicants": null,
    "opinions": null,
    "resultPlanned": "令和9年3月中旬頃",
    "department": "福祉計画課 施設担当",
-   "updatedAt": "2026-11-15",
+   "updatedAt": "2026-12-16",
    "documents": [
     {
      "label": "品川区福祉オンブズマン制度（素案）",
-     "url": "https://www.city.shinagawa.tokyo.jp/_res/projects/default_project/_page_/001/012/243/publiccommet-2026-005-1.pdf",
+     "url": "https://www.city.shinagawa.tokyo.jp/_res/projects/default_project/_page_/001/012/722/publiccommet-2026-005-1.pdf",
      "kind": "PDF"
     },
     {
      "label": "【読み上げ原稿】品川区福祉オンブズマン制度（素案）",
-     "url": "https://www.city.shinagawa.tokyo.jp/_res/projects/default_project/_page_/001/012/243/publiccommet-2026-005-2.docx",
+     "url": "https://www.city.shinagawa.tokyo.jp/_res/projects/default_project/_page_/001/012/722/publiccommet-2026-005-2.docx",
      "kind": "Word"
     },
     {
      "label": "品川区福祉オンブズマン制度（素案） 概要版",
-     "url": "https://www.city.shinagawa.tokyo.jp/_res/projects/default_project/_page_/001/012/243/publiccommet-2026-005-3.pdf",
+     "url": "https://www.city.shinagawa.tokyo.jp/_res/projects/default_project/_page_/001/012/722/publiccommet-2026-005-3.pdf",
      "kind": "PDF"
     },
     {
      "label": "【読み上げ原稿】品川区福祉オンブズマン制度（素案） 概要版",
-     "url": "https://www.city.shinagawa.tokyo.jp/_res/projects/default_project/_page_/001/012/243/publiccommet-2026-005-4.docx",
+     "url": "https://www.city.shinagawa.tokyo.jp/_res/projects/default_project/_page_/001/012/722/publiccommet-2026-005-4.docx",
      "kind": "Word"
     }
    ],
@@ -110,24 +169,29 @@ window.SHINAGAWA_PUBLIC_COMMENTS = {
   {
    "id": "2026-004",
    "fiscalYear": 2026,
-   "title": "第12次品川区交通安全計画（素案）",
-   "status": "open",
-   "url": "https://www.city.shinagawa.tokyo.jp/kusei/kohokocho/1006648/1006650/1006651/1006653/1009856.html",
+   "title": "第12次品川区交通安全計画",
+   "status": "result",
+   "url": "https://www.city.shinagawa.tokyo.jp/kusei/kohokocho/1006648/1006650/1006651/1006653/1012672.html",
    "start": "2026-08-01",
    "end": "2026-08-31",
-   "applicants": null,
-   "opinions": null,
-   "resultPlanned": "令和8年12月頃",
-   "department": null,
-   "updatedAt": "2026-10-16",
+   "applicants": 14,
+   "opinions": 16,
+   "resultPlanned": null,
+   "department": "地域交通政策課 交通安全係",
+   "updatedAt": "2026-12-15",
    "documents": [
     {
-     "label": "第12次品川区交通安全計画（素案）",
-     "url": "https://www.city.shinagawa.tokyo.jp/_res/projects/default_project/_page_/001/009/856/20260727122823_1.pdf",
+     "label": "ご意見と区の考え方",
+     "url": "https://www.city.shinagawa.tokyo.jp/_res/projects/default_project/_page_/001/012/672/publiccomment-2026-004-1.pdf",
+     "kind": "PDF"
+    },
+    {
+     "label": "第12次品川区交通安全計画",
+     "url": "https://www.city.shinagawa.tokyo.jp/_res/projects/default_project/_page_/001/012/672/publiccomment-2026-004-2.pdf",
      "kind": "PDF"
     }
    ],
-   "resultSeenAt": null
+   "resultSeenAt": "2026-12-21"
   },
   {
    "id": "2026-003",
