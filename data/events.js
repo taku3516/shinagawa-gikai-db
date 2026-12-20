@@ -1,6 +1,6 @@
 // 自動生成ファイル。scripts/collect_events.py で更新する。
 window.SHINAGAWA_EVENTS = {
-  "generatedAt": "2026-12-20T11:06:51.265088Z",
+  "generatedAt": "2026-12-20T20:43:11.638454Z",
   "events": [
     {
       "id": "8c8e2e66944f32bfab29",
@@ -2846,6 +2846,27 @@ window.SHINAGAWA_EVENTS = {
       "endDate": "2026-12-13"
     },
     {
+      "id": "8c5bf8db70c49f3f7996",
+      "title": "【終了】品川区 文化財一般公開 2026",
+      "summary": "2026年10月31日(土)~11月3日(火・祝) 10:00~16:00 ※旧品川警察署品川橋交通待機所は17:00まで 開催場所 品川区内 電話番号 03-5742-6839(品川区教育委員会庶務課文化財係) URL",
+      "url": "https://shinagawa-kanko.or.jp/event/bunkazaikoukai2026/",
+      "sourceId": "kanko",
+      "source": "しながわ観光協会",
+      "category": "文化・観光・スポーツ",
+      "dates": [
+        "2026-10-31"
+      ],
+      "startTime": "10:00",
+      "endTime": "16:00",
+      "timeText": "2026年10月31日(土)~11月3日(火・祝) 10:00~16:00 ※旧品川警察署品川橋交通待機所は17:00まで 開催場所 品川区内 電話番号 03-",
+      "place": "",
+      "application": "",
+      "deadline": "",
+      "confidence": "published",
+      "startDate": "2026-10-31",
+      "endDate": "2026-10-31"
+    },
+    {
       "id": "8fd41b1cc4621c3d74e9",
       "title": "しながわ盆フェス2026開催",
       "summary": "大井競馬場「東京メガイルミ」で、盆踊りを中心としたイベント「しながわ盆フェス2026」を開催します。連携自治体などによるマルシェやステージイベントも行います。ぜひご来場ください。",
@@ -2937,7 +2958,7 @@ window.SHINAGAWA_EVENTS = {
     {
       "id": "0fdf4a53173e91f6b621",
       "title": "大井町イルミネーション 2026",
-      "summary": "2026年10月31日(土)~2027年1月11日(月・祝) 17:00~23:00 開催場所 大井町駅前中央通り 交通アクセス JR・りんかい線・東急大井町線 大井町駅 徒歩1分 マップ イベントカレンダー一覧に戻る 周辺スポット スポット wine stand SAMI(サミ) 2023年12月1日 大井町で気軽",
+      "summary": "2026年10月31日(土)~2027年1月11日(月・祝) 17:00~23:00 開催場所 大井町駅前中央通り 交通アクセス JR・りんかい線・東急大井町線 大井町駅 徒歩1分 マップ イベントカレンダー一覧に戻る 周辺スポット スポット 料理屋 幸森 2023年12月1日 豊洲から仕入れる旬の鮮魚と日本酒の店",
       "url": "https://shinagawa-kanko.or.jp/event/ooiillumi2026/",
       "sourceId": "kanko",
       "source": "しながわ観光協会",
@@ -3262,29 +3283,6 @@ window.SHINAGAWA_EVENTS = {
       "endDate": "2026-11-06"
     },
     {
-      "id": "b5016017f741496bd833",
-      "title": "ミガロホールディングス[5535]：DXYZとTIEROが戸越銀座商店街で顔認証決済「FreeiD Pay」での 「顔ダケで、買い物。」とAIによるまち歩き提案の実証事業を11月21日から3日間実施 2026年11月6日(適時開示) ：日経会社情報DIGITAL",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBJN3E3MGFSbnN4eGpfRGN4RDhYVGZWZUNGc2premQ3OUpSUWdfMzRIc0k0czR4Rmo3WUxfSWh6UnVGMWpCU1FiUmd6b3hLNWRiaUk5NGlLSFM5NWZfLWo0R21vYlFqNWZhR3c?oc=5",
-      "sourceId": "news",
-      "source": "Googleニュース（戸越・中延・旗の台・武蔵小山）",
-      "category": "地域イベント",
-      "dates": [
-        "2026-11-06",
-        "2026-11-21"
-      ],
-      "startTime": "",
-      "endTime": "",
-      "timeText": "",
-      "place": "戸越 戸越銀座商店街",
-      "application": "",
-      "deadline": "",
-      "confidence": "estimated",
-      "newsId": "c9b88c50d6f8562598be",
-      "startDate": "2026-11-06",
-      "endDate": "2026-11-21"
-    },
-    {
       "id": "d1bd332cb5fe7ecfd814",
       "title": "令和8年度「歯の健康ポスター展」",
       "summary": "品川区立の小・中・義務教育学校や保育園・幼稚園から寄せられた、歯・口の健康に関する図画・ポスターコンクール応募作品から選ばれた作品を展示します。子どもたちの感性豊かな力作をぜひご覧ください。",
@@ -3423,6 +3421,27 @@ window.SHINAGAWA_EVENTS = {
       "endDate": "2027-02-12"
     },
     {
+      "id": "7fa1c23a6e1845a37603",
+      "title": "第8回 品川国際映画祭 2026",
+      "summary": "2026年11月9日(月)~14日(土) 開催場所 品川インターシティ 東京都港区港南2-15-2 交通アクセス JR 品川駅 港南口 徒歩5分 料金 入場無料 URL マップ イベントカレンダー一覧に戻る 周辺スポット スポット SHINAGAWA",
+      "url": "https://shinagawa-kanko.or.jp/event/international-cinema-fes2026/",
+      "sourceId": "kanko",
+      "source": "しながわ観光協会",
+      "category": "文化・観光・スポーツ",
+      "dates": [
+        "2026-11-09"
+      ],
+      "startTime": "",
+      "endTime": "",
+      "timeText": "2026年11月9日(月)~14日(土) 開催場所 品川インターシティ 東京都港区港南2-15-2 交通アクセス JR 品川駅 港南口 徒歩5分 料金 入場無料",
+      "place": "",
+      "application": "",
+      "deadline": "",
+      "confidence": "published",
+      "startDate": "2026-11-09",
+      "endDate": "2026-11-09"
+    },
+    {
       "id": "5d5ae1e12d3f62e57a92",
       "title": "議会運営委員会",
       "summary": "○議員提出議案について ○品川区議会個人情報の保護に関する条例の一部改正について ○ＩＣＴ推進会議からの報告事項について ○その他",
@@ -3544,7 +3563,7 @@ window.SHINAGAWA_EVENTS = {
     {
       "id": "02cb779466e040ca1e46",
       "title": "【終了】立会川龍馬通り繁栄会「龍馬祭」",
-      "summary": "2026年11月14日(土) 11:00~16:00 開催場所 立会川駅周辺 交通アクセス 京急線 立会川駅 徒歩1分 URL マップ イベントカレンダー一覧に戻る 周辺スポット スポット 天祖・諏訪神社 2018年3月12日 漁師町の気",
+      "summary": "2026年11月14日(土) 11:00~16:00 開催場所 立会川駅周辺 交通アクセス 京急線 立会川駅 徒歩1分 URL マップ イベントカレンダー一覧に戻る 周辺スポット スポット 鈴ヶ森刑場跡・題目供養塔 2018年3月9日 八",
       "url": "https://shinagawa-kanko.or.jp/event/ryoumasai2026/",
       "sourceId": "kanko",
       "source": "しながわ観光協会",
@@ -3822,27 +3841,6 @@ window.SHINAGAWA_EVENTS = {
       "alsoSeenIn": [],
       "startDate": "2026-11-18",
       "endDate": "2026-12-04"
-    },
-    {
-      "id": "ed0b3c8d7a2ddcc436a9",
-      "title": "品川宿交流館「第三回 品川宿場寄席」",
-      "summary": "2026年11月18日(水)、19日(木)、20日(金) 18:30開演(18:00開場) 開催場所 品川宿交流館 品川区北品川2-28-19 交通アクセス 京急線 新馬場駅 徒歩5分 料金 木戸銭: 当日 2,500円 予約 2,000円 通し券 5,000円 子ども 500円(未成年の方は、子ども料金でご覧いただ",
-      "url": "https://shinagawa-kanko.or.jp/event/shukubayose3/",
-      "sourceId": "kanko",
-      "source": "しながわ観光協会",
-      "category": "文化・観光・スポーツ",
-      "dates": [
-        "2026-11-18"
-      ],
-      "startTime": "18:30",
-      "endTime": "",
-      "timeText": "2026年11月18日(水)、19日(木)、20日(金) 18:30開演(18:00開場) 開催場所 品川宿交流館 品川区北品川2-28-19 交通アクセス 京",
-      "place": "",
-      "application": "",
-      "deadline": "",
-      "confidence": "published",
-      "startDate": "2026-11-18",
-      "endDate": "2026-11-18"
     },
     {
       "id": "db8e99f26e972acb614c",
@@ -4155,31 +4153,9 @@ window.SHINAGAWA_EVENTS = {
       "endDate": "2026-11-21"
     },
     {
-      "id": "2fd65263cfc9c69a55bb",
-      "title": "戸越銀座商店街で「顔ダケで、買い物。」顔認証IDプラットフォーム「FreeiD」の顔認証決済と、AIによるまち歩き提案の実証を11月21日から3日間実施",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5xckpLeFBuekdxV0xqOEhyUmUySlpndU5PdC05dmFCOFl2WkJXNFJEMGlmTlBPZ1lXLXdPRmlYMHJob0xWVW5CMGJKR1B2dGZCYlRoRmVsUjNTandScDdiZV8tOEJTVm5sREhz?oc=5",
-      "sourceId": "news",
-      "source": "Googleニュース（戸越・中延・旗の台・武蔵小山）",
-      "category": "地域イベント",
-      "dates": [
-        "2026-11-21"
-      ],
-      "startTime": "",
-      "endTime": "",
-      "timeText": "",
-      "place": "戸越 戸越銀座商店街",
-      "application": "",
-      "deadline": "",
-      "confidence": "estimated",
-      "newsId": "56d34e00e8b0a47a9333",
-      "startDate": "2026-11-21",
-      "endDate": "2026-11-21"
-    },
-    {
       "id": "3bdf0afa6cf4dad8469c",
       "title": "【終了】小山八幡神社 「新嘗祭」・「ご飯に合うおかずフェス」",
-      "summary": "2026年11月22日(日) 開催場所 小山八幡神社 東京都品川区荏原7-5-14 交通アクセス 東急目黒線 西小山駅 徒歩7分 URL 備考 ※状況により内容が変更される場合があります。 マップ イベントカレンダー一覧に戻る 周辺スポット スポット 摩耶寺 201",
+      "summary": "2026年11月22日(日) 開催場所 小山八幡神社 東京都品川区荏原7-5-14 交通アクセス 東急目黒線 西小山駅 徒歩7分 URL 備考 ※状況により内容が変更される場合があります。 マップ イベントカレンダー一覧に戻る 周辺スポット スポット つたや一粋庵",
       "url": "https://shinagawa-kanko.or.jp/event/koyama-niname2026/",
       "sourceId": "kanko",
       "source": "しながわ観光協会",
@@ -4477,7 +4453,7 @@ window.SHINAGAWA_EVENTS = {
     {
       "id": "01f012ce60bdd775f861",
       "title": "【終了】第10回 大井蔵王権現神社「ごんげん市」",
-      "summary": "2026年11月29日(日) 12:00~18:00 開催場所 大井蔵王権現神社前 東京都品川区大井1-14-8 交通アクセス JR・東急大井町線・りんかい線 大井町駅西口 徒歩5分 マップ イベントカレンダー一覧に戻る 周辺スポット スポット 品川歴史館 2024年4月16日 2024年4月リニューアルオープン 観",
+      "summary": "2026年11月29日(日) 12:00~18:00 開催場所 大井蔵王権現神社前 東京都品川区大井1-14-8 交通アクセス JR・東急大井町線・りんかい線 大井町駅西口 徒歩5分 マップ イベントカレンダー一覧に戻る 周辺スポット スポット 西品川温泉 宮城湯 2018年3月18日 露天風呂から新幹線が見える天然",
       "url": "https://shinagawa-kanko.or.jp/event/gongenichi10/",
       "sourceId": "kanko",
       "source": "しながわ観光協会",
@@ -6078,38 +6054,31 @@ window.SHINAGAWA_EVENTS = {
       "endDate": "2026-12-20"
     },
     {
-      "id": "ce7290416ceca139bc07",
+      "id": "0a07e94b010747ecbf32",
       "title": "品川女子学院×CAFE & HALL ours「お菓子の袋を使ったアップサイクルポーチ作りワークショップ」",
-      "summary": ":2026年12月20日(日)13:00〜16:00 場所:CAFE&HALL ours (東京都品川区北品川5丁目7-2) 参加費:各100円(全3種類) ※事前予約不要・材料がなくなり次第、終了となります。 ※制作個数に制限はありません。 ※制作時にハサミを使用するため、小さなお子様は保護者も一緒にご参加ください。",
-      "url": "https://shinagawa-kanko.or.jp/event/ours20261220/",
-      "sourceId": "kanko",
+      "summary": "2026年12月20日（日）、 CAFE & HALL ours にて、品川女子学院 3年A組の皆さんによる 「お菓子の袋を使ったアップサイクルポーチ作りワークショップ」が開催されます。 普段なら食べ終わったあとに捨ててしまうお菓子の袋が、かわいいポーチに生まれ変わる今回のワークショップ。お子さまから大人まで、どなたでもご参加いただけます。",
+      "url": "https://shinagawa-kanko.or.jp/event/ours20261220",
+      "sourceId": "news",
       "source": "しながわ観光協会",
-      "category": "文化・観光・スポーツ",
+      "category": "地域イベント",
       "dates": [
         "2026-12-20"
       ],
-      "startTime": "13:00",
+      "startTime": "",
       "endTime": "",
-      "timeText": ":2026年12月20日(日)13:00〜16:00 場所:CAFE&HALL ours (東京都品川区北品川5丁目7-2) 参加費:各100円(全3種類) ※",
+      "timeText": "",
       "place": "",
       "application": "",
       "deadline": "",
-      "confidence": "published",
-      "alsoSeenIn": [
-        {
-          "sourceId": "news",
-          "source": "しながわ観光協会",
-          "url": "https://shinagawa-kanko.or.jp/event/ours20261220",
-          "title": "品川女子学院×CAFE & HALL ours「お菓子の袋を使ったアップサイクルポーチ作りワークショップ」"
-        }
-      ],
+      "confidence": "estimated",
+      "newsId": "274a8021ae31ab79915c",
       "startDate": "2026-12-20",
       "endDate": "2026-12-20"
     },
     {
       "id": "f8bd6966893040d9a2d7",
       "title": "第13回 品川蕪品評会",
-      "summary": "2026年12月20日(日) 10:00~13:00 開催場所 聖蹟公園 品川区北品川2-7-21 交通アクセス 京急新馬場駅 徒歩4分 料金 観覧無料 備考 ※イベント内容は、都合により変更となる場合があります。 ※荒天候の場合のみ中止。 マップ イベントカレンダー一覧に戻る 周辺スポット スポット 味の素食の文化",
+      "summary": "2026年12月20日(日) 10:00~13:00 開催場所 聖蹟公園 品川区北品川2-7-21 交通アクセス 京急新馬場駅 徒歩4分 料金 観覧無料 備考 ※イベント内容は、都合により変更となる場合があります。 ※荒天候の場合のみ中止。 マップ イベントカレンダー一覧に戻る 周辺スポット スポット Mista C",
       "url": "https://shinagawa-kanko.or.jp/event/shinagawakabu13/",
       "sourceId": "kanko",
       "source": "しながわ観光協会",
@@ -6540,6 +6509,29 @@ window.SHINAGAWA_EVENTS = {
       "confidence": "official",
       "startDate": "2027-01-15",
       "endDate": "2027-01-15"
+    },
+    {
+      "id": "e6b1bd5392abe34dcf1d",
+      "title": "品川区主催 空き家バンク相談会",
+      "summary": "",
+      "url": "https://www.city.shinagawa.tokyo.jp/kurashi/sumai/1009378/1011996.html",
+      "sourceId": "city-calendar",
+      "source": "品川区 イベントカレンダー",
+      "category": "くらし",
+      "dates": [
+        "2027-01-16",
+        "2027-02-05"
+      ],
+      "startTime": "13:15",
+      "endTime": "16:00",
+      "timeText": "午後1時15分から午後4時00分まで 相談時間（枠） （1）午後1時15分～ （2）午後2時15分～ （3）午後3時15分～",
+      "place": "荏原文化センター レクリエーションホール",
+      "application": "一部必要",
+      "deadline": "",
+      "periods": [],
+      "confidence": "official",
+      "startDate": "2027-01-16",
+      "endDate": "2027-02-05"
     },
     {
       "id": "4377eefda585406efe4f",
@@ -7417,7 +7409,7 @@ window.SHINAGAWA_EVENTS = {
       "sourceId": "city-calendar",
       "source": "品川区 イベントカレンダー",
       "status": "ok",
-      "accepted": 97
+      "accepted": 98
     },
     {
       "sourceId": "gikai-committee",
@@ -7437,7 +7429,7 @@ window.SHINAGAWA_EVENTS = {
       "sourceId": "news",
       "source": "区のニュース",
       "status": "ok",
-      "accepted": 79
+      "accepted": 77
     }
   ]
 };
