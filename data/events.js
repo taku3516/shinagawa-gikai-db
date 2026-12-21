@@ -1,6 +1,6 @@
 // 自動生成ファイル。scripts/collect_events.py で更新する。
 window.SHINAGAWA_EVENTS = {
-  "generatedAt": "2026-12-20T20:43:11.638454Z",
+  "generatedAt": "2026-12-21T13:29:30.015617Z",
   "events": [
     {
       "id": "8c8e2e66944f32bfab29",
@@ -2958,7 +2958,7 @@ window.SHINAGAWA_EVENTS = {
     {
       "id": "0fdf4a53173e91f6b621",
       "title": "大井町イルミネーション 2026",
-      "summary": "2026年10月31日(土)~2027年1月11日(月・祝) 17:00~23:00 開催場所 大井町駅前中央通り 交通アクセス JR・りんかい線・東急大井町線 大井町駅 徒歩1分 マップ イベントカレンダー一覧に戻る 周辺スポット スポット 料理屋 幸森 2023年12月1日 豊洲から仕入れる旬の鮮魚と日本酒の店",
+      "summary": "2026年10月31日(土)~2027年1月11日(月・祝) 17:00~23:00 開催場所 大井町駅前中央通り 交通アクセス JR・りんかい線・東急大井町線 大井町駅 徒歩1分 マップ イベントカレンダー一覧に戻る 周辺スポット スポット 西品川温泉 宮城湯 2018年3月18日 露天風呂から新幹線が見える天然温",
       "url": "https://shinagawa-kanko.or.jp/event/ooiillumi2026/",
       "sourceId": "kanko",
       "source": "しながわ観光協会",
@@ -3239,28 +3239,6 @@ window.SHINAGAWA_EVENTS = {
       "endDate": "2026-11-05"
     },
     {
-      "id": "01fc1e1968f6550b0765",
-      "title": "11月6日開催の委員会の結果を掲載。",
-      "summary": "11月6日開催の委員会の結果を掲載。 は 品川区議会 で公開された投稿です。",
-      "url": "https://gikai.city.shinagawa.tokyo.jp/info/20967.html",
-      "sourceId": "news",
-      "source": "品川区議会",
-      "category": "地域イベント",
-      "dates": [
-        "2026-11-06"
-      ],
-      "startTime": "",
-      "endTime": "",
-      "timeText": "",
-      "place": "品川区議会",
-      "application": "",
-      "deadline": "",
-      "confidence": "estimated",
-      "newsId": "eb6fda9acc0fe8286a96",
-      "startDate": "2026-11-06",
-      "endDate": "2026-11-06"
-    },
-    {
       "id": "5c471076055bc69bd355",
       "title": "DYMグループ主催の経営者コミュニティ「Salon de CEO」、初の親睦ゴルフコンペを開催",
       "summary": "[DYM] WEB事業、人材事業、海外医療事業などを中心に、M&A事業やスポーツ事業など多角的に事業を展開する株式会社DYM（読み：ディーワイエム、本社：東京都品川区、代表取締役社長：水谷佑毅）は、2026年11月6日（...",
@@ -3423,7 +3401,7 @@ window.SHINAGAWA_EVENTS = {
     {
       "id": "7fa1c23a6e1845a37603",
       "title": "第8回 品川国際映画祭 2026",
-      "summary": "2026年11月9日(月)~14日(土) 開催場所 品川インターシティ 東京都港区港南2-15-2 交通アクセス JR 品川駅 港南口 徒歩5分 料金 入場無料 URL マップ イベントカレンダー一覧に戻る 周辺スポット スポット SHINAGAWA",
+      "summary": "2026年11月9日(月)~14日(土) 開催場所 品川インターシティ 東京都港区港南2-15-2 交通アクセス JR 品川駅 港南口 徒歩5分 料金 入場無料 URL マップ イベントカレンダー一覧に戻る 周辺スポット スポット HALAL SAK",
       "url": "https://shinagawa-kanko.or.jp/event/international-cinema-fes2026/",
       "sourceId": "kanko",
       "source": "しながわ観光協会",
@@ -3563,7 +3541,7 @@ window.SHINAGAWA_EVENTS = {
     {
       "id": "02cb779466e040ca1e46",
       "title": "【終了】立会川龍馬通り繁栄会「龍馬祭」",
-      "summary": "2026年11月14日(土) 11:00~16:00 開催場所 立会川駅周辺 交通アクセス 京急線 立会川駅 徒歩1分 URL マップ イベントカレンダー一覧に戻る 周辺スポット スポット 鈴ヶ森刑場跡・題目供養塔 2018年3月9日 八",
+      "summary": "2026年11月14日(土) 11:00~16:00 開催場所 立会川駅周辺 交通アクセス 京急線 立会川駅 徒歩1分 URL マップ イベントカレンダー一覧に戻る 周辺スポット スポット Yummy Bakery(ヤミーベーカリー) 2",
       "url": "https://shinagawa-kanko.or.jp/event/ryoumasai2026/",
       "sourceId": "kanko",
       "source": "しながわ観光協会",
@@ -3771,28 +3749,6 @@ window.SHINAGAWA_EVENTS = {
       "deadline": "",
       "confidence": "estimated",
       "newsId": "6507fb037695edbba280",
-      "startDate": "2026-11-15",
-      "endDate": "2026-11-15"
-    },
-    {
-      "id": "6b314ab20d32f94582f0",
-      "title": "アレルギーおしゃべり会（11月）大崎ゆうゆうプラザで開催",
-      "summary": "PAE(小児アレルギーエデュケーター)としても活躍されている看護師さんと一緒におしゃべりしませんか？アレルギーおしゃべり会は、お子様の食物アレルギー・ぜん息・アトピー性皮膚炎・花粉症などアレルギーで気になることを何でもおしゃべりしています。保育スタッフが同じお部屋にいて、お子様と遊んでくれます。おしゃべり会は、参加も同室保育も『予約不要・無料』です。参加状況によりご参加をお待ちいただく場合がございますことをご了承ください。当日の参加状況はインスタグラムにて随時お知らせします…",
-      "url": "https://www.city.shinagawa.tokyo.jp/kodomo/kosodate/1001928/1011692.html",
-      "sourceId": "city-calendar",
-      "source": "品川区 イベントカレンダー",
-      "category": "子ども・教育",
-      "dates": [
-        "2026-11-15"
-      ],
-      "startTime": "10:00",
-      "endTime": "15:00",
-      "timeText": "午前10時00分から午後3時00分まで",
-      "place": "大崎ゆうゆうプラザ 2階 コミュニティ室",
-      "application": "",
-      "deadline": "",
-      "periods": [],
-      "confidence": "official",
       "startDate": "2026-11-15",
       "endDate": "2026-11-15"
     },
@@ -4155,7 +4111,7 @@ window.SHINAGAWA_EVENTS = {
     {
       "id": "3bdf0afa6cf4dad8469c",
       "title": "【終了】小山八幡神社 「新嘗祭」・「ご飯に合うおかずフェス」",
-      "summary": "2026年11月22日(日) 開催場所 小山八幡神社 東京都品川区荏原7-5-14 交通アクセス 東急目黒線 西小山駅 徒歩7分 URL 備考 ※状況により内容が変更される場合があります。 マップ イベントカレンダー一覧に戻る 周辺スポット スポット つたや一粋庵",
+      "summary": "2026年11月22日(日) 開催場所 小山八幡神社 東京都品川区荏原7-5-14 交通アクセス 東急目黒線 西小山駅 徒歩7分 URL 備考 ※状況により内容が変更される場合があります。 マップ イベントカレンダー一覧に戻る 周辺スポット スポット Hand To",
       "url": "https://shinagawa-kanko.or.jp/event/koyama-niname2026/",
       "sourceId": "kanko",
       "source": "しながわ観光協会",
@@ -4453,7 +4409,7 @@ window.SHINAGAWA_EVENTS = {
     {
       "id": "01f012ce60bdd775f861",
       "title": "【終了】第10回 大井蔵王権現神社「ごんげん市」",
-      "summary": "2026年11月29日(日) 12:00~18:00 開催場所 大井蔵王権現神社前 東京都品川区大井1-14-8 交通アクセス JR・東急大井町線・りんかい線 大井町駅西口 徒歩5分 マップ イベントカレンダー一覧に戻る 周辺スポット スポット 西品川温泉 宮城湯 2018年3月18日 露天風呂から新幹線が見える天然",
+      "summary": "2026年11月29日(日) 12:00~18:00 開催場所 大井蔵王権現神社前 東京都品川区大井1-14-8 交通アクセス JR・東急大井町線・りんかい線 大井町駅西口 徒歩5分 マップ イベントカレンダー一覧に戻る 周辺スポット スポット 金井寿司 2025年7月1日 大井町で1950年創業、街に愛されるお寿司",
       "url": "https://shinagawa-kanko.or.jp/event/gongenichi10/",
       "sourceId": "kanko",
       "source": "しながわ観光協会",
@@ -5719,8 +5675,8 @@ window.SHINAGAWA_EVENTS = {
       "endDate": "2026-12-12"
     },
     {
-      "id": "c784ea1096fba0d47507",
-      "title": "ご近所交流会「おとなりんく」",
+      "id": "d4d2df59a51b2c793b0a",
+      "title": "ご近所交流会「おとなりんく」 ※令和8年度は終了しました。",
       "summary": "",
       "url": "https://www.city.shinagawa.tokyo.jp/kurashi/community/1004740/1004744.html",
       "sourceId": "city-calendar",
@@ -6078,7 +6034,7 @@ window.SHINAGAWA_EVENTS = {
     {
       "id": "f8bd6966893040d9a2d7",
       "title": "第13回 品川蕪品評会",
-      "summary": "2026年12月20日(日) 10:00~13:00 開催場所 聖蹟公園 品川区北品川2-7-21 交通アクセス 京急新馬場駅 徒歩4分 料金 観覧無料 備考 ※イベント内容は、都合により変更となる場合があります。 ※荒天候の場合のみ中止。 マップ イベントカレンダー一覧に戻る 周辺スポット スポット Mista C",
+      "summary": "2026年12月20日(日) 10:00~13:00 開催場所 聖蹟公園 品川区北品川2-7-21 交通アクセス 京急新馬場駅 徒歩4分 料金 観覧無料 備考 ※イベント内容は、都合により変更となる場合があります。 ※荒天候の場合のみ中止。 マップ イベントカレンダー一覧に戻る 周辺スポット スポット 割烹 牧野 2",
       "url": "https://shinagawa-kanko.or.jp/event/shinagawakabu13/",
       "sourceId": "kanko",
       "source": "しながわ観光協会",
@@ -6388,8 +6344,8 @@ window.SHINAGAWA_EVENTS = {
       "endDate": "2027-01-08"
     },
     {
-      "id": "f689c975b0e20cb27f29",
-      "title": "ガイドしながわ 新春企画「ガイドと歩く 東海七福神」",
+      "id": "f625e621f6976ceb611c",
+      "title": "【受付終了】ガイドしながわ 新春企画「ガイドと歩く 東海七福神」",
       "summary": "2027年1月9日(土) 9:30~12:00頃(終了・解散予定) ※受付開始 9:15 開催場所 集合:京急新馬場駅「北口」(階段下) 解散:磐井神社(大田区大森北2-20-8 最寄り 京浜急行 大森海岸駅) 料金 500円 ※お支払いは当日現地にて(現金のみ) URL",
       "url": "https://shinagawa-kanko.or.jp/event/guide-tokai7/",
       "sourceId": "kanko",
@@ -7025,6 +6981,28 @@ window.SHINAGAWA_EVENTS = {
       "endDate": "2027-02-06"
     },
     {
+      "id": "bf645969d59c68e43764",
+      "title": "令和8年度 荏原第二地区「かけっこ教室」参加者募集のお知らせ",
+      "summary": "例年大好評の「かけっこ教室」を開催します。リレーのバトンを使った「棒取りダッシュ」などのゲーム形式の練習から、タオルを使ったフォーム練習などの本格的な練習まで、プロのコーチによる指導のもと“楽しく”“速く”走るコツを学びます。",
+      "url": "https://www.city.shinagawa.tokyo.jp/kurashi/community/1008160/1008036/1008050/1012746.html",
+      "sourceId": "city-calendar",
+      "source": "品川区 イベントカレンダー",
+      "category": "くらし",
+      "dates": [
+        "2027-02-21"
+      ],
+      "startTime": "09:00",
+      "endTime": "",
+      "timeText": "午前9時00分から正午まで",
+      "place": "品川区立第二延山小学校 校庭（雨天時は体育館）品川区旗の台1丁目6番1号",
+      "application": "必要",
+      "deadline": "2027-01-07",
+      "periods": [],
+      "confidence": "official",
+      "startDate": "2027-02-21",
+      "endDate": "2027-02-21"
+    },
+    {
       "id": "ac934cb526bd9935bcdc",
       "title": "品川区制80周年記念セレモニー～しながわ80年のハーモニー～（募集締切：1月31日）",
       "summary": "",
@@ -7429,7 +7407,7 @@ window.SHINAGAWA_EVENTS = {
       "sourceId": "news",
       "source": "区のニュース",
       "status": "ok",
-      "accepted": 77
+      "accepted": 76
     }
   ]
 };
