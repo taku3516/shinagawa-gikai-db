@@ -1,6 +1,6 @@
 // 自動生成ファイル。scripts/collect_events.py で更新する。
 window.SHINAGAWA_EVENTS = {
-  "generatedAt": "2026-12-22T22:25:01.613902Z",
+  "generatedAt": "2026-12-23T12:39:21.695683Z",
   "events": [
     {
       "id": "8c8e2e66944f32bfab29",
@@ -2937,7 +2937,7 @@ window.SHINAGAWA_EVENTS = {
     {
       "id": "0fdf4a53173e91f6b621",
       "title": "大井町イルミネーション 2026",
-      "summary": "2026年10月31日(土)~2027年1月11日(月・祝) 17:00~23:00 開催場所 大井町駅前中央通り 交通アクセス JR・りんかい線・東急大井町線 大井町駅 徒歩1分 マップ イベントカレンダー一覧に戻る 周辺スポット スポット GROVE Cafe&Green 2022年5月25日 住宅街に佇む人気カ",
+      "summary": "2026年10月31日(土)~2027年1月11日(月・祝) 17:00~23:00 開催場所 大井町駅前中央通り 交通アクセス JR・りんかい線・東急大井町線 大井町駅 徒歩1分 マップ イベントカレンダー一覧に戻る 周辺スポット スポット 鶏料理 水炊き シリウス 2018年12月2日 バーのようなおしゃれな店内",
       "url": "https://shinagawa-kanko.or.jp/event/ooiillumi2026/",
       "sourceId": "kanko",
       "source": "しながわ観光協会",
@@ -3356,27 +3356,6 @@ window.SHINAGAWA_EVENTS = {
       "endDate": "2027-02-12"
     },
     {
-      "id": "7fa1c23a6e1845a37603",
-      "title": "第8回 品川国際映画祭 2026",
-      "summary": "2026年11月9日(月)~14日(土) 開催場所 品川インターシティ 東京都港区港南2-15-2 交通アクセス JR 品川駅 港南口 徒歩5分 料金 入場無料 URL マップ イベントカレンダー一覧に戻る 周辺スポット スポット 御殿山庭園 202",
-      "url": "https://shinagawa-kanko.or.jp/event/international-cinema-fes2026/",
-      "sourceId": "kanko",
-      "source": "しながわ観光協会",
-      "category": "文化・観光・スポーツ",
-      "dates": [
-        "2026-11-09"
-      ],
-      "startTime": "",
-      "endTime": "",
-      "timeText": "2026年11月9日(月)~14日(土) 開催場所 品川インターシティ 東京都港区港南2-15-2 交通アクセス JR 品川駅 港南口 徒歩5分 料金 入場無料",
-      "place": "",
-      "application": "",
-      "deadline": "",
-      "confidence": "published",
-      "startDate": "2026-11-09",
-      "endDate": "2026-11-09"
-    },
-    {
       "id": "5d5ae1e12d3f62e57a92",
       "title": "議会運営委員会",
       "summary": "○議員提出議案について ○品川区議会個人情報の保護に関する条例の一部改正について ○ＩＣＴ推進会議からの報告事項について ○その他",
@@ -3476,7 +3455,7 @@ window.SHINAGAWA_EVENTS = {
     {
       "id": "02cb779466e040ca1e46",
       "title": "【終了】立会川龍馬通り繁栄会「龍馬祭」",
-      "summary": "2026年11月14日(土) 11:00~16:00 開催場所 立会川駅周辺 交通アクセス 京急線 立会川駅 徒歩1分 URL マップ イベントカレンダー一覧に戻る 周辺スポット スポット 大井競馬場(東京シティ競馬・TCK) 2018年",
+      "summary": "2026年11月14日(土) 11:00~16:00 開催場所 立会川駅周辺 交通アクセス 京急線 立会川駅 徒歩1分 URL マップ イベントカレンダー一覧に戻る 周辺スポット スポット そば会席 立会川 吉田家 2018年3月9日 旧",
       "url": "https://shinagawa-kanko.or.jp/event/ryoumasai2026/",
       "sourceId": "kanko",
       "source": "しながわ観光協会",
@@ -3654,28 +3633,6 @@ window.SHINAGAWA_EVENTS = {
       "deadline": "",
       "confidence": "estimated",
       "newsId": "3c83635b73c4c07bc1e6",
-      "startDate": "2026-11-15",
-      "endDate": "2026-11-15"
-    },
-    {
-      "id": "75b1770b3655f59c148e",
-      "title": "【品川区】大崎ニューシティに区内の人気パン・スイーツ店が集まる「第5回 パン＆スイーツマルシェ」が11/15・16に開催",
-      "summary": "2026年11月15日（日）・16日（月）の2日間、大崎ニューシティ5号館1階のイベント広場で「第5回 パン＆スイーツマルシェ」が開かれます。品川区内の人気店が大崎ニューシティに集まり、パンやスイーツを販売するそうです。 […]",
-      "url": "https://shinagawa.goguynet.jp/2026/11/12/osaki-bread-marche",
-      "sourceId": "news",
-      "source": "号外NET 品川区",
-      "category": "地域イベント",
-      "dates": [
-        "2026-11-15"
-      ],
-      "startTime": "",
-      "endTime": "",
-      "timeText": "",
-      "place": "大崎 大崎ニューシティ",
-      "application": "",
-      "deadline": "",
-      "confidence": "estimated",
-      "newsId": "6507fb037695edbba280",
       "startDate": "2026-11-15",
       "endDate": "2026-11-15"
     },
@@ -3979,14 +3936,6 @@ window.SHINAGAWA_EVENTS = {
       "application": "",
       "deadline": "",
       "confidence": "published",
-      "alsoSeenIn": [
-        {
-          "sourceId": "news",
-          "source": "しながわ観光協会",
-          "url": "https://shinagawa-kanko.or.jp/event/dsmatsuri2026",
-          "title": "大商業まつり2026"
-        }
-      ],
       "startDate": "2026-11-21",
       "endDate": "2026-11-21"
     },
@@ -4015,7 +3964,7 @@ window.SHINAGAWA_EVENTS = {
     {
       "id": "3bdf0afa6cf4dad8469c",
       "title": "【終了】小山八幡神社 「新嘗祭」・「ご飯に合うおかずフェス」",
-      "summary": "2026年11月22日(日) 開催場所 小山八幡神社 東京都品川区荏原7-5-14 交通アクセス 東急目黒線 西小山駅 徒歩7分 URL 備考 ※状況により内容が変更される場合があります。 マップ イベントカレンダー一覧に戻る 周辺スポット スポット つくば鶏 銀や",
+      "summary": "2026年11月22日(日) 開催場所 小山八幡神社 東京都品川区荏原7-5-14 交通アクセス 東急目黒線 西小山駅 徒歩7分 URL 備考 ※状況により内容が変更される場合があります。 マップ イベントカレンダー一覧に戻る 周辺スポット スポット CHIISAK",
       "url": "https://shinagawa-kanko.or.jp/event/koyama-niname2026/",
       "sourceId": "kanko",
       "source": "しながわ観光協会",
@@ -4305,7 +4254,7 @@ window.SHINAGAWA_EVENTS = {
     {
       "id": "01f012ce60bdd775f861",
       "title": "【終了】第10回 大井蔵王権現神社「ごんげん市」",
-      "summary": "2026年11月29日(日) 12:00~18:00 開催場所 大井蔵王権現神社前 東京都品川区大井1-14-8 交通アクセス JR・東急大井町線・りんかい線 大井町駅西口 徒歩5分 マップ イベントカレンダー一覧に戻る 周辺スポット スポット Piccolo Dotti(ピッコロドォッティ) 2023年12月23日",
+      "summary": "2026年11月29日(日) 12:00~18:00 開催場所 大井蔵王権現神社前 東京都品川区大井1-14-8 交通アクセス JR・東急大井町線・りんかい線 大井町駅西口 徒歩5分 マップ イベントカレンダー一覧に戻る 周辺スポット スポット wine stand SAMI(サミ) 2023年12月1日 大井町で気",
       "url": "https://shinagawa-kanko.or.jp/event/gongenichi10/",
       "sourceId": "kanko",
       "source": "しながわ観光協会",
@@ -5319,14 +5268,6 @@ window.SHINAGAWA_EVENTS = {
       "application": "",
       "deadline": "",
       "confidence": "published",
-      "alsoSeenIn": [
-        {
-          "sourceId": "news",
-          "source": "しながわ観光協会",
-          "url": "https://shinagawa-kanko.or.jp/event/toctokunoichi202611",
-          "title": "五反田 TOC「徳の市」"
-        }
-      ],
       "startDate": "2026-12-11",
       "endDate": "2026-12-11"
     },
@@ -6314,6 +6255,35 @@ window.SHINAGAWA_EVENTS = {
       "confidence": "published",
       "startDate": "2027-01-09",
       "endDate": "2027-01-09"
+    },
+    {
+      "id": "c63ba1b143b9812e54d5",
+      "title": "ガイドしながわ「ガイドと歩く 東海四福神めぐり」",
+      "summary": "2027年1月11日(月祝) 両日とも 受付10:00~11:00 随時出発 開催場所 集合:北品川本宿観光案内所 品川区北品川2ー4ー17 (北品川商店街事務所) 交通アクセス 京急線 新馬場駅より徒歩約5分 京急線 北品川駅より徒歩約7分 料金 無料 URL",
+      "url": "https://shinagawa-kanko.or.jp/event/4/",
+      "sourceId": "kanko",
+      "source": "しながわ観光協会",
+      "category": "文化・観光・スポーツ",
+      "dates": [
+        "2027-01-11"
+      ],
+      "startTime": "10:00",
+      "endTime": "11:00",
+      "timeText": "2027年1月11日(月祝) 両日とも 受付10:00~11:00 随時出発 開催場所 集合:北品川本宿観光案内所 品川区北品川2ー4ー17 (北品川商店街事務",
+      "place": "",
+      "application": "",
+      "deadline": "",
+      "confidence": "published",
+      "alsoSeenIn": [
+        {
+          "sourceId": "news",
+          "source": "しながわ観光協会",
+          "url": "https://shinagawa-kanko.or.jp/event/4",
+          "title": "ガイドしながわ「ガイドと歩く 東海四福神めぐり」"
+        }
+      ],
+      "startDate": "2027-01-11",
+      "endDate": "2027-01-11"
     },
     {
       "id": "abb07a4a955983afcdd3",
@@ -7325,7 +7295,7 @@ window.SHINAGAWA_EVENTS = {
       "sourceId": "news",
       "source": "区のニュース",
       "status": "ok",
-      "accepted": 72
+      "accepted": 70
     }
   ]
 };
