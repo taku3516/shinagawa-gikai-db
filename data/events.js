@@ -1,6 +1,6 @@
 // 自動生成ファイル。scripts/collect_events.py で更新する。
 window.SHINAGAWA_EVENTS = {
-  "generatedAt": "2026-12-25T12:34:40.509442Z",
+  "generatedAt": "2026-12-25T22:10:27.370886Z",
   "events": [
     {
       "id": "8c8e2e66944f32bfab29",
@@ -1101,27 +1101,6 @@ window.SHINAGAWA_EVENTS = {
       "confidence": "official",
       "startDate": "2026-07-21",
       "endDate": "2026-10-16"
-    },
-    {
-      "id": "d72464cd1f31d1804dd8",
-      "title": "しながわ水族館「エリック・カールと いのちの色ー同じ世界で、ちがう色ー」",
-      "summary": "2026年7月25日(土)~12月25日(金) 開催場所 しながわ水族館 東京都品川区勝島3-2-1(しながわ区民公園内) 交通アクセス 京浜急行 大森海岸駅下車 徒歩約8分 JR京浜東北線 大森駅下車 北口徒歩約15分 料金 入館料金:大人(高校生以上)1,350円、こども(小・中学生)600円、幼児(4才以上)3",
-      "url": "https://shinagawa-kanko.or.jp/event/shinasuillc2026/",
-      "sourceId": "kanko",
-      "source": "しながわ観光協会",
-      "category": "文化・観光・スポーツ",
-      "dates": [
-        "2026-07-25"
-      ],
-      "startTime": "",
-      "endTime": "",
-      "timeText": "2026年7月25日(土)~12月25日(金) 開催場所 しながわ水族館 東京都品川区勝島3-2-1(しながわ区民公園内) 交通アクセス 京浜急行 大森海岸駅下",
-      "place": "",
-      "application": "",
-      "deadline": "",
-      "confidence": "published",
-      "startDate": "2026-07-25",
-      "endDate": "2026-07-25"
     },
     {
       "id": "cb3eb8e28161df38f804",
@@ -2911,6 +2890,28 @@ window.SHINAGAWA_EVENTS = {
       "endDate": "2026-10-31"
     },
     {
+      "id": "0fdf4a53173e91f6b621",
+      "title": "大井町イルミネーション 2026",
+      "summary": "2026年10月31日(土)~2027年1月11日(月・祝) 17:00~23:00 開催場所 大井町駅前中央通り 交通アクセス JR・りんかい線・東急大井町線 大井町駅 徒歩1分 マップ イベントカレンダー一覧に戻る 周辺スポット スポット o-i STUDIO(オーイ スタジオ) 2025年3月1日 三菱鉛筆初の",
+      "url": "https://shinagawa-kanko.or.jp/event/ooiillumi2026/",
+      "sourceId": "kanko",
+      "source": "しながわ観光協会",
+      "category": "文化・観光・スポーツ",
+      "dates": [
+        "2026-10-31",
+        "2027-01-11"
+      ],
+      "startTime": "17:00",
+      "endTime": "23:00",
+      "timeText": "2026年10月31日(土)~2027年1月11日(月・祝) 17:00~23:00 開催場所 大井町駅前中央通り 交通アクセス JR・りんかい線・東急大井町線",
+      "place": "",
+      "application": "",
+      "deadline": "",
+      "confidence": "published",
+      "startDate": "2026-10-31",
+      "endDate": "2027-01-11"
+    },
+    {
       "id": "3177c625493863c33884",
       "title": "杉野学園パートナーシップ講座「ファッションの未来 日本のテキスタイル産地を歩いて」（10月31日実施）",
       "summary": "あらゆる世代に多彩な生涯学習講座を提供する「しながわ学びの杜」品川区内および近隣区の学校と連携して、各学校の特色や強みをいかした講座です。様々な分野における、専門的でより深い学習の機会を創出します。令和8年度杉野学園パートナーシップ講座（秋期）は、「ファッションの未来 日本のテキスタイル産地を歩いて」をテーマに実施します。",
@@ -3354,32 +3355,25 @@ window.SHINAGAWA_EVENTS = {
       "endDate": "2026-11-18"
     },
     {
-      "id": "8167e4e23022ee2bda88",
+      "id": "5ca38be83bf65727b715",
       "title": "マクセル アクアパーク品川「LittleTwinStars AQUARIUM」",
-      "summary": "2026年11月13日(金)~12月25日(金) 10:00~20:00(最終入場19:00) ※12月24日(木)、25日(金)は、19:30に閉館 開催場所 マクセル アクアパーク品川 東京都港区高輪4-10-30 品川プリンスホテル内 交通アクセス JR・京急線 品川駅(高輪口) 徒歩約2分 料金 おとな(高校",
-      "url": "https://shinagawa-kanko.or.jp/event/aquapark_lts/",
-      "sourceId": "kanko",
+      "summary": "2026年11月13日（金）～12月25日（金）、 マクセル アクアパーク品川 にて「LittleTwinStars AQUARIUM」が開催されます。 マクセル アクアパーク品川を舞台に、『リトルツインスターズ（キキ&ララ）』とコラボレーションした体験型アートイベント。",
+      "url": "https://shinagawa-kanko.or.jp/event/aquapark_lts",
+      "sourceId": "news",
       "source": "しながわ観光協会",
-      "category": "文化・観光・スポーツ",
+      "category": "地域イベント",
       "dates": [
         "2026-11-13",
         "2026-12-25"
       ],
-      "startTime": "10:00",
-      "endTime": "20:00",
-      "timeText": "2026年11月13日(金)~12月25日(金) 10:00~20:00(最終入場19:00) ※12月24日(木)、25日(金)は、19:30に閉館 開催場所",
+      "startTime": "",
+      "endTime": "",
+      "timeText": "",
       "place": "",
       "application": "",
       "deadline": "",
-      "confidence": "published",
-      "alsoSeenIn": [
-        {
-          "sourceId": "news",
-          "source": "しながわ観光協会",
-          "url": "https://shinagawa-kanko.or.jp/event/aquapark_lts",
-          "title": "マクセル アクアパーク品川「LittleTwinStars AQUARIUM」"
-        }
-      ],
+      "confidence": "estimated",
+      "newsId": "bbd9483bd1563b5b941c",
       "startDate": "2026-11-13",
       "endDate": "2026-12-25"
     },
@@ -3409,7 +3403,7 @@ window.SHINAGAWA_EVENTS = {
     {
       "id": "02cb779466e040ca1e46",
       "title": "【終了】立会川龍馬通り繁栄会「龍馬祭」",
-      "summary": "2026年11月14日(土) 11:00~16:00 開催場所 立会川駅周辺 交通アクセス 京急線 立会川駅 徒歩1分 URL マップ イベントカレンダー一覧に戻る 周辺スポット スポット 大井の水神社 2018年4月14日 大井の村人た",
+      "summary": "2026年11月14日(土) 11:00~16:00 開催場所 立会川駅周辺 交通アクセス 京急線 立会川駅 徒歩1分 URL マップ イベントカレンダー一覧に戻る 周辺スポット スポット ヤマキいとう 2018年3月9日 坂本龍馬ゆかり",
       "url": "https://shinagawa-kanko.or.jp/event/ryoumasai2026/",
       "sourceId": "kanko",
       "source": "しながわ観光協会",
@@ -3806,7 +3800,7 @@ window.SHINAGAWA_EVENTS = {
     {
       "id": "3bdf0afa6cf4dad8469c",
       "title": "【終了】小山八幡神社 「新嘗祭」・「ご飯に合うおかずフェス」",
-      "summary": "2026年11月22日(日) 開催場所 小山八幡神社 東京都品川区荏原7-5-14 交通アクセス 東急目黒線 西小山駅 徒歩7分 URL 備考 ※状況により内容が変更される場合があります。 マップ イベントカレンダー一覧に戻る 周辺スポット スポット 抹茶カフェ&茶",
+      "summary": "2026年11月22日(日) 開催場所 小山八幡神社 東京都品川区荏原7-5-14 交通アクセス 東急目黒線 西小山駅 徒歩7分 URL 備考 ※状況により内容が変更される場合があります。 マップ イベントカレンダー一覧に戻る 周辺スポット スポット 【移転】Pas",
       "url": "https://shinagawa-kanko.or.jp/event/koyama-niname2026/",
       "sourceId": "kanko",
       "source": "しながわ観光協会",
@@ -4118,7 +4112,7 @@ window.SHINAGAWA_EVENTS = {
     {
       "id": "01f012ce60bdd775f861",
       "title": "【終了】第10回 大井蔵王権現神社「ごんげん市」",
-      "summary": "2026年11月29日(日) 12:00~18:00 開催場所 大井蔵王権現神社前 東京都品川区大井1-14-8 交通アクセス JR・東急大井町線・りんかい線 大井町駅西口 徒歩5分 マップ イベントカレンダー一覧に戻る 周辺スポット スポット アンクル Jr. 2024年7月12日 変わらない味が思い出になる、欧風",
+      "summary": "2026年11月29日(日) 12:00~18:00 開催場所 大井蔵王権現神社前 東京都品川区大井1-14-8 交通アクセス JR・東急大井町線・りんかい線 大井町駅西口 徒歩5分 マップ イベントカレンダー一覧に戻る 周辺スポット スポット 高倉町珈琲 大井町店 2018年8月17日 ディナーも楽しめるカフェレス",
       "url": "https://shinagawa-kanko.or.jp/event/gongenichi10/",
       "sourceId": "kanko",
       "source": "しながわ観光協会",
@@ -5704,7 +5698,7 @@ window.SHINAGAWA_EVENTS = {
     {
       "id": "f8bd6966893040d9a2d7",
       "title": "第13回 品川蕪品評会",
-      "summary": "2026年12月20日(日) 10:00~13:00 開催場所 聖蹟公園 品川区北品川2-7-21 交通アクセス 京急新馬場駅 徒歩4分 料金 観覧無料 備考 ※イベント内容は、都合により変更となる場合があります。 ※荒天候の場合のみ中止。 マップ イベントカレンダー一覧に戻る 周辺スポット スポット 八ツ山橋 20",
+      "summary": "2026年12月20日(日) 10:00~13:00 開催場所 聖蹟公園 品川区北品川2-7-21 交通アクセス 京急新馬場駅 徒歩4分 料金 観覧無料 備考 ※イベント内容は、都合により変更となる場合があります。 ※荒天候の場合のみ中止。 マップ イベントカレンダー一覧に戻る 周辺スポット スポット 聖蹟公園(品川",
       "url": "https://shinagawa-kanko.or.jp/event/shinagawakabu13/",
       "sourceId": "kanko",
       "source": "しながわ観光協会",
@@ -6663,28 +6657,6 @@ window.SHINAGAWA_EVENTS = {
       "endDate": "2027-01-30"
     },
     {
-      "id": "b5801e2378d46f50a8d1",
-      "title": "しながわ学びの杜 しなカレント講座第6回「子供のスポーツ傷害と中高年の関節の痛みを考える」（1月31日開催）",
-      "summary": "本講演では成長期の子供のスポーツ傷害から、中高年の方の様々な関節の痛みについて学んでいきます。スポーツ動作や日常生活の中で発する痛みについて解剖学・運動学を分かりやすく解説しながら痛みの原因や対処法について考えていきたいと思います。」",
-      "url": "https://www.city.shinagawa.tokyo.jp/bunka/shogaigakushu/1003706/1011815.html",
-      "sourceId": "city-calendar",
-      "source": "品川区 イベントカレンダー",
-      "category": "文化・観光・スポーツ",
-      "dates": [
-        "2027-01-31"
-      ],
-      "startTime": "14:30",
-      "endTime": "16:00",
-      "timeText": "午後2時30分から午後4時00分まで",
-      "place": "きゅりあん 大会議室",
-      "application": "必要",
-      "deadline": "2026-12-25",
-      "periods": [],
-      "confidence": "official",
-      "startDate": "2027-01-31",
-      "endDate": "2027-01-31"
-    },
-    {
       "id": "aec88a42c3b58d6613ca",
       "title": "認知症勉強会",
       "summary": "認知症に伴うBPSD（行動・心理症状）はなぜ起こるのか 具体的な事例から考える、行動の背景と本人の気持ち 認知症の方との信頼関係を築くための関わり方",
@@ -7203,7 +7175,7 @@ window.SHINAGAWA_EVENTS = {
       "sourceId": "city-calendar",
       "source": "品川区 イベントカレンダー",
       "status": "ok",
-      "accepted": 96
+      "accepted": 95
     },
     {
       "sourceId": "gikai-committee",
@@ -7216,8 +7188,8 @@ window.SHINAGAWA_EVENTS = {
       "sourceId": "kanko",
       "source": "しながわ観光協会",
       "status": "ok",
-      "accepted": 35,
-      "scanned": 39
+      "accepted": 34,
+      "scanned": 38
     },
     {
       "sourceId": "news",
