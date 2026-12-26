@@ -1,7 +1,54 @@
 // 自動生成ファイル。scripts/collect_news.py で更新する。
 window.SHINAGAWA_NEWS = {
-  "generatedAt": "2026-12-25T18:54:26.658002Z",
+  "generatedAt": "2026-12-26T01:27:02.385263Z",
   "items": [
+    {
+      "id": "7d6a1b27a996d07040c3",
+      "title": "孤独のグルメSeason3 ＃１２「東京都品川区大井町のいわしユッケといわし蒲焼」",
+      "summary": "",
+      "source": "Googleニュース（西大井・大井町・二葉・豊町）",
+      "sourceId": "google-area-oi",
+      "sourceType": "rss",
+      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNM2VWcWdkYmdVSlVRNUZnNWJsLTA3My1zWWNwRUJqRzZMOUdvSXRqcS1uSkpSU1NXOTc0VHRXbmYwQ3JCUnRqWWduM2stMGpBNGg4M2oxMTNKRUhuaTdwcjV5cWhBZ2VHTlBzNFFodHdTbExUVWhVYnZ0d3haUWp3c2JnMjVzcEhuczFJVVFDcTJzUQ?oc=5",
+      "publishedAt": "2026-12-25T20:13:26Z",
+      "dateKind": "published",
+      "collectedAt": "2026-12-19T17:13:28.186331Z",
+      "tags": [
+        "その他"
+      ],
+      "locations": [
+        "大井",
+        "大井町"
+      ],
+      "relevanceScore": 12,
+      "sourcePriority": 10,
+      "viaAggregator": "Googleニュース",
+      "outlet": "テレビ東京",
+      "outletUrl": "https://www.tv-tokyo.co.jp"
+    },
+    {
+      "id": "f2483de4beab2a01d969",
+      "title": "東京都品川区北品川一棟マンション（小島ハイツ）",
+      "summary": "",
+      "source": "Googleニュース（品川区）",
+      "sourceId": "google-shinagawa",
+      "sourceType": "rss",
+      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOWlZhRlVRS25YeFZRV3FEQzE0b3FvakgtRTlUUjVKTmM2V1E4ZUdleWxYX0xYeDFDcldKRHA5cU1XVFhLdUJOWDhNX1dfb2xHejlsWXpFTm1FbU9FWlFhaG1jRzEzQVZ1NWpFczFIQkljdmJvdThzbFcxcjI1SUtoTlJR?oc=5",
+      "publishedAt": "2026-12-25T09:53:44Z",
+      "dateKind": "published",
+      "collectedAt": "2026-12-26T01:26:53.573831Z",
+      "tags": [
+        "都市開発"
+      ],
+      "locations": [
+        "北品川"
+      ],
+      "relevanceScore": 14,
+      "sourcePriority": 10,
+      "viaAggregator": "Googleニュース",
+      "outlet": "rakumachi.jp",
+      "outletUrl": "https://www.rakumachi.jp"
+    },
     {
       "id": "79f79e0918c3d46bf8bf",
       "title": "【楽待】東京都品川区 1棟マンション | 収益物件数No.1不動産投資サイト",
@@ -821,8 +868,8 @@ window.SHINAGAWA_NEWS = {
       "id": "d8705721638540a1861d",
       "title": "ベーシックサービス推進地方議員連盟の研修会：品川区・森澤区長",
       "summary": "",
-      "source": "Googleニュース（議会・区政・区長）",
-      "sourceId": "google-kusei",
+      "source": "Googleニュース（福祉・保育・学校・教育）",
+      "sourceId": "google-kurashi",
       "sourceType": "rss",
       "url": "https://news.google.com/rss/articles/CBMi-AJBVV95cUxNTF9POV9HNVp2MWphVXZDOEVOdUpjSllQek5tdWV2c2E2YXVadlhOSmMzQkk2aU5hTnJab1NWb1dEWlBENHdXUHFHdlJtM3pOTE1nMFVvTFFJaTNoQmtjal9vZ2VsMHJPWHl1dFlyeEVpSDhvN3dRVVhEMXY5X0xyMmJPSDI2b0NwU3R5WWcyWWJhNmpXZGxSa1dNck8zTFBFeDJrNUtTcEFYNTBvaWlRaFNCd1RRaUEzdkw3YmhyWm5HNl9LdDF4VDVvbGtWWU4zY1B5MWt6XzlHX2xyUnI1WnhncHFDSFktUzNFSXk3TVZsWVdwdzdHTVBVbVNyeUZ6MUQ5bmV6V2JPVDEyNVM0WkFJXzlGbHhOemVFYldDSjY5NGtGNkpBRjZQRnNuLVNJVGk4R21hSVZaYVhST3BwLTUycTFsN3draERtOWhJTjJ4bmhGZGxXMWxIVG0ydDlqd0xBdzh0bFBEdU0taVctYVM1cXI3ZUJt?oc=5",
       "publishedAt": "2026-12-22T17:06:29Z",
@@ -1528,30 +1575,6 @@ window.SHINAGAWA_NEWS = {
       "viaAggregator": "Googleニュース",
       "outlet": "選挙ドットコム",
       "outletUrl": "https://go2senkyo.com"
-    },
-    {
-      "id": "7d6a1b27a996d07040c3",
-      "title": "孤独のグルメSeason3 ＃１２「東京都品川区大井町のいわしユッケといわし蒲焼」 - www.tv-tokyo.co.jp",
-      "summary": "",
-      "source": "Googleニュース（西大井・大井町・二葉・豊町）",
-      "sourceId": "google-area-oi",
-      "sourceType": "rss",
-      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNM2VWcWdkYmdVSlVRNUZnNWJsLTA3My1zWWNwRUJqRzZMOUdvSXRqcS1uSkpSU1NXOTc0VHRXbmYwQ3JCUnRqWWduM2stMGpBNGg4M2oxMTNKRUhuaTdwcjV5cWhBZ2VHTlBzNFFodHdTbExUVWhVYnZ0d3haUWp3c2JnMjVzcEhuczFJVVFDcTJzUQ?oc=5",
-      "publishedAt": "2026-12-19T17:05:15Z",
-      "dateKind": "published",
-      "collectedAt": "2026-12-19T17:13:28.186331Z",
-      "tags": [
-        "その他"
-      ],
-      "locations": [
-        "大井",
-        "大井町"
-      ],
-      "relevanceScore": 12,
-      "sourcePriority": 10,
-      "viaAggregator": "Googleニュース",
-      "outlet": "www.tv-tokyo.co.jp",
-      "outletUrl": "https://www.tv-tokyo.co.jp"
     },
     {
       "id": "2c98fab294d2e0096be4",
@@ -2971,29 +2994,6 @@ window.SHINAGAWA_NEWS = {
       "sourcePriority": 50
     },
     {
-      "id": "9c473bcb5f8aeb0d6c5c",
-      "title": "東京・品川区 防災行政無線で誤報 「立会川が警戒水位を超えました」区が公式Xでお詫び (ABEMA TIMES)",
-      "summary": "",
-      "source": "Googleニュース（防災・浸水・交通・事故）",
-      "sourceId": "google-bosai",
-      "sourceType": "rss",
-      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQNGdqU09naTQxOFMxQ0VaRFZYd1RPQ2VPYXFXWjhjdUtTTjZRWkRlRF81QUp5YWlPejZZZGJzV21pZHpNTXJKdE9qMExDTGgwN0JuMzZweDIxWWFUaF9QY2hIZVJlY3RvdVdMLTZGQkpjR20tXzFLeVpFdHRwMW9NTFJFeFAyTTNmZ0lzNlZB?oc=5",
-      "publishedAt": "2026-12-14T10:27:15Z",
-      "dateKind": "published",
-      "collectedAt": "2026-12-14T19:48:05.924459Z",
-      "tags": [
-        "行政"
-      ],
-      "locations": [
-        "立会川"
-      ],
-      "relevanceScore": 20,
-      "sourcePriority": 10,
-      "viaAggregator": "Googleニュース",
-      "outlet": "Yahoo!ニュース",
-      "outletUrl": "https://news.yahoo.co.jp"
-    },
-    {
       "id": "aeb6fc25a09451f4afc3",
       "title": "家族懇談会（1月）",
       "summary": "不登校・ひきこもりなどの生きづらさを抱えた本人、家族、関係者、テーマに関心のある方20人 生きづらさを振り返り、自分らしく生きるヒントをみつけてみる懇談会です。",
@@ -3031,6 +3031,29 @@ window.SHINAGAWA_NEWS = {
       "viaAggregator": "Googleニュース",
       "outlet": "www.rakumachi.jp",
       "outletUrl": "https://www.rakumachi.jp"
+    },
+    {
+      "id": "9c473bcb5f8aeb0d6c5c",
+      "title": "東京・品川区 防災行政無線で誤報 「立会川が警戒水位を超えました」区が公式Xでお詫び (ABEMA TIMES)",
+      "summary": "",
+      "source": "Googleニュース（防災・浸水・交通・事故）",
+      "sourceId": "google-bosai",
+      "sourceType": "rss",
+      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQNGdqU09naTQxOFMxQ0VaRFZYd1RPQ2VPYXFXWjhjdUtTTjZRWkRlRF81QUp5YWlPejZZZGJzV21pZHpNTXJKdE9qMExDTGgwN0JuMzZweDIxWWFUaF9QY2hIZVJlY3RvdVdMLTZGQkpjR20tXzFLeVpFdHRwMW9NTFJFeFAyTTNmZ0lzNlZB?oc=5",
+      "publishedAt": "2026-12-14T08:00:00Z",
+      "dateKind": "published",
+      "collectedAt": "2026-12-14T19:48:05.924459Z",
+      "tags": [
+        "行政"
+      ],
+      "locations": [
+        "立会川"
+      ],
+      "relevanceScore": 20,
+      "sourcePriority": 10,
+      "viaAggregator": "Googleニュース",
+      "outlet": "Yahoo!ニュース",
+      "outletUrl": "https://news.yahoo.co.jp"
     },
     {
       "id": "d6209ade980fa2c19c2b",
@@ -21817,8 +21840,8 @@ window.SHINAGAWA_NEWS = {
     {
       "source": "品川区 新着情報",
       "sourceId": "shinagawa-city-new",
-      "fetchedAt": "2026-12-25T18:54:19.296493Z",
-      "durationMs": 629,
+      "fetchedAt": "2026-12-26T01:26:53.573831Z",
+      "durationMs": 690,
       "status": "ok",
       "scanned": 60,
       "accepted": 60,
@@ -21827,8 +21850,8 @@ window.SHINAGAWA_NEWS = {
     {
       "source": "品川区議会",
       "sourceId": "shinagawa-council",
-      "fetchedAt": "2026-12-25T18:54:19.296493Z",
-      "durationMs": 1022,
+      "fetchedAt": "2026-12-26T01:26:53.573831Z",
+      "durationMs": 1363,
       "status": "ok",
       "scanned": 10,
       "accepted": 10,
@@ -21837,8 +21860,8 @@ window.SHINAGAWA_NEWS = {
     {
       "source": "品川経済新聞",
       "sourceId": "shinagawa-keizai",
-      "fetchedAt": "2026-12-25T18:54:19.296493Z",
-      "durationMs": 337,
+      "fetchedAt": "2026-12-26T01:26:53.573831Z",
+      "durationMs": 483,
       "status": "ok",
       "scanned": 10,
       "accepted": 10,
@@ -21847,8 +21870,8 @@ window.SHINAGAWA_NEWS = {
     {
       "source": "警視庁",
       "sourceId": "keishicho",
-      "fetchedAt": "2026-12-25T18:54:19.296493Z",
-      "durationMs": 1276,
+      "fetchedAt": "2026-12-26T01:26:53.573831Z",
+      "durationMs": 1329,
       "status": "ok",
       "scanned": 9,
       "accepted": 0,
@@ -21857,8 +21880,8 @@ window.SHINAGAWA_NEWS = {
     {
       "source": "東京消防庁",
       "sourceId": "tokyo-fire",
-      "fetchedAt": "2026-12-25T18:54:19.296493Z",
-      "durationMs": 1060,
+      "fetchedAt": "2026-12-26T01:26:53.573831Z",
+      "durationMs": 1510,
       "status": "ok",
       "scanned": 142,
       "accepted": 0,
@@ -21867,8 +21890,8 @@ window.SHINAGAWA_NEWS = {
     {
       "source": "NHK NEWS",
       "sourceId": "nhk",
-      "fetchedAt": "2026-12-25T18:54:19.296493Z",
-      "durationMs": 228,
+      "fetchedAt": "2026-12-26T01:26:53.573831Z",
+      "durationMs": 371,
       "status": "ok",
       "scanned": 7,
       "accepted": 0,
@@ -21877,8 +21900,8 @@ window.SHINAGAWA_NEWS = {
     {
       "source": "日テレNEWS NNN",
       "sourceId": "ntv-news",
-      "fetchedAt": "2026-12-25T18:54:19.296493Z",
-      "durationMs": 891,
+      "fetchedAt": "2026-12-26T01:26:53.573831Z",
+      "durationMs": 1424,
       "status": "ok",
       "scanned": 200,
       "accepted": 0,
@@ -21887,8 +21910,8 @@ window.SHINAGAWA_NEWS = {
     {
       "source": "朝日新聞",
       "sourceId": "asahi-news",
-      "fetchedAt": "2026-12-25T18:54:19.296493Z",
-      "durationMs": 168,
+      "fetchedAt": "2026-12-26T01:26:53.573831Z",
+      "durationMs": 383,
       "status": "ok",
       "scanned": 40,
       "accepted": 0,
@@ -21897,8 +21920,8 @@ window.SHINAGAWA_NEWS = {
     {
       "source": "FNNプライムオンライン",
       "sourceId": "fnn-news",
-      "fetchedAt": "2026-12-25T18:54:19.296493Z",
-      "durationMs": 804,
+      "fetchedAt": "2026-12-26T01:26:53.573831Z",
+      "durationMs": 1063,
       "status": "ok",
       "scanned": 50,
       "accepted": 0,
@@ -21907,8 +21930,8 @@ window.SHINAGAWA_NEWS = {
     {
       "source": "時事ドットコム アクセスランキング",
       "sourceId": "jiji-ranking",
-      "fetchedAt": "2026-12-25T18:54:19.296493Z",
-      "durationMs": 270,
+      "fetchedAt": "2026-12-26T01:26:53.573831Z",
+      "durationMs": 512,
       "status": "ok",
       "scanned": 10,
       "accepted": 0,
@@ -21917,8 +21940,8 @@ window.SHINAGAWA_NEWS = {
     {
       "source": "PR TIMES",
       "sourceId": "pr-times",
-      "fetchedAt": "2026-12-25T18:54:19.296493Z",
-      "durationMs": 197,
+      "fetchedAt": "2026-12-26T01:26:53.573831Z",
+      "durationMs": 383,
       "status": "ok",
       "scanned": 200,
       "accepted": 0,
@@ -21927,8 +21950,8 @@ window.SHINAGAWA_NEWS = {
     {
       "source": "東急ニュースリリース",
       "sourceId": "tokyu-news",
-      "fetchedAt": "2026-12-25T18:54:19.296493Z",
-      "durationMs": 416,
+      "fetchedAt": "2026-12-26T01:26:53.573831Z",
+      "durationMs": 393,
       "status": "ok",
       "scanned": 10,
       "accepted": 0,
@@ -21937,8 +21960,8 @@ window.SHINAGAWA_NEWS = {
     {
       "source": "東急からのお知らせ",
       "sourceId": "tokyu-information",
-      "fetchedAt": "2026-12-25T18:54:19.296493Z",
-      "durationMs": 351,
+      "fetchedAt": "2026-12-26T01:26:53.573831Z",
+      "durationMs": 629,
       "status": "ok",
       "scanned": 10,
       "accepted": 0,
@@ -21947,8 +21970,8 @@ window.SHINAGAWA_NEWS = {
     {
       "source": "東京都下水道局 報道発表",
       "sourceId": "gesui-press",
-      "fetchedAt": "2026-12-25T18:54:19.296493Z",
-      "durationMs": 1445,
+      "fetchedAt": "2026-12-26T01:26:53.573831Z",
+      "durationMs": 1996,
       "status": "ok",
       "scanned": 12,
       "accepted": 0,
@@ -21957,8 +21980,8 @@ window.SHINAGAWA_NEWS = {
     {
       "source": "東京都下水道局 トピックス",
       "sourceId": "gesui-topics",
-      "fetchedAt": "2026-12-25T18:54:19.296493Z",
-      "durationMs": 1975,
+      "fetchedAt": "2026-12-26T01:26:53.573831Z",
+      "durationMs": 2062,
       "status": "ok",
       "scanned": 50,
       "accepted": 0,
@@ -21967,8 +21990,8 @@ window.SHINAGAWA_NEWS = {
     {
       "source": "東京都下水道局 イベント",
       "sourceId": "gesui-events",
-      "fetchedAt": "2026-12-25T18:54:19.296493Z",
-      "durationMs": 506,
+      "fetchedAt": "2026-12-26T01:26:53.573831Z",
+      "durationMs": 475,
       "status": "ok",
       "scanned": 2,
       "accepted": 0,
@@ -21983,8 +22006,8 @@ window.SHINAGAWA_NEWS = {
     {
       "source": "号外NET 品川区",
       "sourceId": "shinagawa-goguynet",
-      "fetchedAt": "2026-12-25T18:54:19.296493Z",
-      "durationMs": 879,
+      "fetchedAt": "2026-12-26T01:26:53.573831Z",
+      "durationMs": 1438,
       "status": "ok",
       "scanned": 10,
       "accepted": 10,
@@ -22005,28 +22028,28 @@ window.SHINAGAWA_NEWS = {
     {
       "source": "Googleニュース（品川区）",
       "sourceId": "google-shinagawa",
-      "fetchedAt": "2026-12-25T18:54:19.296493Z",
-      "durationMs": 403,
+      "fetchedAt": "2026-12-26T01:26:53.573831Z",
+      "durationMs": 739,
       "status": "ok",
       "scanned": 40,
-      "accepted": 6,
+      "accepted": 7,
       "duplicates": 6
     },
     {
       "source": "Googleニュース（議会・区政・区長）",
       "sourceId": "google-kusei",
-      "fetchedAt": "2026-12-25T18:54:19.296493Z",
-      "durationMs": 390,
+      "fetchedAt": "2026-12-26T01:26:53.573831Z",
+      "durationMs": 499,
       "status": "ok",
       "scanned": 40,
-      "accepted": 7,
-      "duplicates": 1
+      "accepted": 9,
+      "duplicates": 0
     },
     {
       "source": "Googleニュース（再開発・都市計画・道路）",
       "sourceId": "google-machi",
-      "fetchedAt": "2026-12-25T18:54:19.296493Z",
-      "durationMs": 395,
+      "fetchedAt": "2026-12-26T01:26:53.573831Z",
+      "durationMs": 538,
       "status": "ok",
       "scanned": 40,
       "accepted": 3,
@@ -22035,28 +22058,28 @@ window.SHINAGAWA_NEWS = {
     {
       "source": "Googleニュース（福祉・保育・学校・教育）",
       "sourceId": "google-kurashi",
-      "fetchedAt": "2026-12-25T18:54:19.296493Z",
-      "durationMs": 410,
+      "fetchedAt": "2026-12-26T01:26:53.573831Z",
+      "durationMs": 513,
       "status": "ok",
       "scanned": 40,
-      "accepted": 0,
+      "accepted": 2,
       "duplicates": 0
     },
     {
       "source": "Googleニュース（防災・浸水・交通・事故）",
       "sourceId": "google-bosai",
-      "fetchedAt": "2026-12-25T18:54:19.296493Z",
-      "durationMs": 396,
+      "fetchedAt": "2026-12-26T01:26:53.573831Z",
+      "durationMs": 607,
       "status": "ok",
       "scanned": 40,
-      "accepted": 0,
+      "accepted": 1,
       "duplicates": 0
     },
     {
       "source": "Googleニュース（商店街・祭り・イベント）",
       "sourceId": "google-chiiki",
-      "fetchedAt": "2026-12-25T18:54:19.296493Z",
-      "durationMs": 438,
+      "fetchedAt": "2026-12-26T01:26:53.573831Z",
+      "durationMs": 540,
       "status": "ok",
       "scanned": 40,
       "accepted": 3,
@@ -22065,28 +22088,28 @@ window.SHINAGAWA_NEWS = {
     {
       "source": "Googleニュース（西大井・大井町・二葉・豊町）",
       "sourceId": "google-area-oi",
-      "fetchedAt": "2026-12-25T18:54:19.296493Z",
-      "durationMs": 489,
+      "fetchedAt": "2026-12-26T01:26:53.573831Z",
+      "durationMs": 512,
       "status": "ok",
       "scanned": 40,
       "accepted": 6,
-      "duplicates": 1
+      "duplicates": 2
     },
     {
       "source": "Googleニュース（戸越・中延・旗の台・武蔵小山）",
       "sourceId": "google-area-togoshi",
-      "fetchedAt": "2026-12-25T18:54:19.296493Z",
-      "durationMs": 476,
+      "fetchedAt": "2026-12-26T01:26:53.573831Z",
+      "durationMs": 489,
       "status": "ok",
       "scanned": 40,
-      "accepted": 12,
-      "duplicates": 1
+      "accepted": 10,
+      "duplicates": 3
     },
     {
       "source": "品川区 地域センター新着情報",
       "sourceId": "shinagawa-city-community",
-      "fetchedAt": "2026-12-25T18:54:19.296493Z",
-      "durationMs": 668,
+      "fetchedAt": "2026-12-26T01:26:53.573831Z",
+      "durationMs": 717,
       "status": "ok",
       "scanned": 30,
       "accepted": 30,
@@ -22095,8 +22118,8 @@ window.SHINAGAWA_NEWS = {
     {
       "source": "品川区社会福祉協議会",
       "sourceId": "shinagawa-shakyo",
-      "fetchedAt": "2026-12-25T18:54:19.296493Z",
-      "durationMs": 3327,
+      "fetchedAt": "2026-12-26T01:26:53.573831Z",
+      "durationMs": 3629,
       "status": "ok",
       "scanned": 30,
       "accepted": 30,
@@ -22105,8 +22128,8 @@ window.SHINAGAWA_NEWS = {
     {
       "source": "しながわ観光協会",
       "sourceId": "shinagawa-tourism",
-      "fetchedAt": "2026-12-25T18:54:19.296493Z",
-      "durationMs": 1781,
+      "fetchedAt": "2026-12-26T01:26:53.573831Z",
+      "durationMs": 2102,
       "status": "ok",
       "scanned": 13,
       "accepted": 13,
@@ -22117,7 +22140,7 @@ window.SHINAGAWA_NEWS = {
       "sourceId": "_dedupe",
       "status": "ok",
       "accepted": 0,
-      "duplicates": 11
+      "duplicates": 13
     }
   ]
 };
