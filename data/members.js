@@ -123,7 +123,7 @@ window.SHINAGAWA_DB.membersData = {
       "affiliated": "文化財保護審議会委員",
       "elections": "7回",
       "email": "ishida.hideo.91@gmail.com",
-      "websiteUrl": "https://ishida-hideo.studio.site/",
+      "websiteUrl": "https://hideo-ishida.com/",
       "occupation": "会社役員",
       "career": "品川区議会議長、総務委員会(委員長)、厚生委員会(委員長)、議会運営委員会(委員長)、自治制度特別委員会(委員長)、品川区議会自民党(幹事長)、監査委員",
       "hobby": "野球、ゴルフ、スポーツ観戦、神輿、太鼓、纏",
@@ -311,6 +311,10 @@ window.SHINAGAWA_DB.membersData = {
       "hobby": "ゴルフ",
       "sns": [
         {
+          "label": "X",
+          "url": "https://twitter.com/kimura_kengo"
+        },
+        {
           "label": "Facebook",
           "url": "https://www.facebook.com/kengo.kimura.33"
         }
@@ -429,7 +433,12 @@ window.SHINAGAWA_DB.membersData = {
       "occupation": "医療法人理事",
       "career": "一般企業勤務、医療法人理事、総務委員会、建設委員会、行財政改革特別委員会（副委員長）",
       "hobby": "お菓子作り、食べ歩き、猫を愛でる",
-      "sns": [],
+      "sns": [
+        {
+          "label": "X",
+          "url": "https://twitter.com/emiko_sawada"
+        }
+      ],
       "fundReports": [
         {
           "label": "沢田えみこ後援会（2024年分）",
@@ -534,6 +543,10 @@ window.SHINAGAWA_DB.membersData = {
         {
           "label": "Facebook",
           "url": "https://www.facebook.com/seomari.shinagawa"
+        },
+        {
+          "label": "YouTube",
+          "url": "https://www.youtube.com/channel/UChpSneegeBaHP-rLwPEm5CQ"
         }
       ],
       "fundReports": [],
@@ -750,6 +763,10 @@ window.SHINAGAWA_DB.membersData = {
       "hobby": "読書、映画鑑賞、サッカー・相撲・ボクシング観戦",
       "sns": [
         {
+          "label": "X",
+          "url": "https://twitter.com/tsuka_yoshi"
+        },
+        {
           "label": "Facebook",
           "url": "https://www.facebook.com/yoshihiro.tsukamoto.56"
         }
@@ -842,6 +859,10 @@ window.SHINAGAWA_DB.membersData = {
         {
           "label": "X",
           "url": "https://twitter.com/t_shinichiro"
+        },
+        {
+          "label": "Instagram",
+          "url": "https://www.instagram.com/shinichirotsuru/"
         },
         {
           "label": "Facebook",
@@ -1336,6 +1357,10 @@ window.SHINAGAWA_DB.membersData = {
         {
           "label": "X",
           "url": "https://twitter.com/Yukita_Masaharu"
+        },
+        {
+          "label": "Instagram",
+          "url": "https://www.instagram.com/yukitamasaharu/"
         }
       ],
       "fundReports": [],
@@ -1366,7 +1391,24 @@ window.SHINAGAWA_DB.membersData = {
       "occupation": "品川区議会議員",
       "career": "監査委員、総務委員会、区民委員会、厚生委員会、建設委員会、文教委員会、行財政改革特別委員会、議会運営委員会",
       "hobby": "自主制作映画、ピラティス、ヨガ、英会話、スポーツ観戦、フラワーアレンジメント等",
-      "sns": [],
+      "sns": [
+        {
+          "label": "X",
+          "url": "https://twitter.com/yokoyamayukari_"
+        },
+        {
+          "label": "Instagram",
+          "url": "https://www.instagram.com/yukariyokoyama142/"
+        },
+        {
+          "label": "Facebook",
+          "url": "https://www.facebook.com/yukari.k.yokoyama"
+        },
+        {
+          "label": "TikTok",
+          "url": "https://www.tiktok.com/@yukari_y_official"
+        }
+      ],
       "fundReports": [
         {
           "label": "横山ゆかり政策研究会（2024年分）",

@@ -15,6 +15,7 @@ const PLATFORMS = [
   ["Facebook", ["www.facebook.com"]],
   ["YouTube", ["www.youtube.com"]],
   ["LINE", ["lin.ee"]],
+  ["TikTok", ["www.tiktok.com"]],
 ];
 const ORDER = PLATFORMS.map(([label]) => label);
 
@@ -30,7 +31,7 @@ test("SNSのリンクはラベルとホストが一致するhttpsのURLである
       assert.equal(parsed.protocol, "https:", `${member.name}: ${url}`);
       assert.ok(hosts.includes(parsed.host), `${member.name}: ${label} なのに ${url}`);
       // 投稿や動画ではなく、アカウントそのものを指す
-      assert.doesNotMatch(url, /\/(p|reel|status)\/(?![^/]*%)|\/watch\?/, `${member.name}: ${url}`);
+      assert.doesNotMatch(url, /\/(p|reel|status)\/(?![^/]*%)|\/watch\?|\/video\//, `${member.name}: ${url}`);
       assert.doesNotMatch(url, NOT_PERSONAL, `${member.name}: ${url}`);
     }
   }
