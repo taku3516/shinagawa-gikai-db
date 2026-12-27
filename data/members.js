@@ -21,7 +21,7 @@ window.SHINAGAWA_DB.membersData = {
       "affiliated": "都市計画審議会委員、土地開発公社評議員",
       "elections": "4回",
       "email": "h.akutsu@shinagawa-komei.org",
-      "websiteUrl": "/profile/jump?gid=200",
+      "websiteUrl": "https://www.komei.or.jp/km/shinagawa-akutsu-hiroo/",
       "occupation": "品川区議会議員、特定行政書士、マンション管理士、宅地建物取引士、賃貸不動産経営管理士",
       "career": "民間企業（発電設備）、国会議員秘書（衆・参）を経て平成２３年、品川区議会議員に初当選、現在４期目。区議会公明党　筆頭副幹事長・政調会長、区議会副議長、監査委員、各委員長（建設・文教・行財政改革特別・決算特別）、副委員長（総務、厚生、予算特別）等を歴任。",
       "hobby": "読書、映画鑑賞、等",
@@ -60,7 +60,7 @@ window.SHINAGAWA_DB.membersData = {
       "affiliated": "都市計画審議会委員、スポーツ協会評議員",
       "elections": "5回",
       "email": "taisakuando19740217@gmail.com",
-      "websiteUrl": "/profile/jump?gid=208",
+      "websiteUrl": "https://www.jcp-shinagawa.com/",
       "occupation": "区議会議員",
       "career": "文教委員、区民委員、厚生委員会（副委員長）、災害・環境対策特別委員会（委員長）",
       "hobby": "少年ジャンプを読むこと、レトロゲーム、まち歩き",
@@ -94,7 +94,7 @@ window.SHINAGAWA_DB.membersData = {
       "affiliated": "廃棄物減量等推進審議会委員",
       "elections": "4回",
       "email": "chihiro@jcp-shinagawa.com",
-      "websiteUrl": "/profile/jump?gid=190",
+      "websiteUrl": "https://www.jcp-shinagawa.com/personal/isida/news/index.shtml",
       "occupation": "品川区議会議員、元歯科衛生士",
       "career": "オリンピック・パラリンピック推進特別委員会(委員長）、厚生委員会（副委員長）、区民委員会、文教委員会、行財政改革特別委員会、建設委員会、オリンピック・パラリンピック推進特別委員会、国民健康保険事業の運営に関する協議会委員",
       "hobby": "スノーボード、音楽鑑賞",
@@ -123,7 +123,7 @@ window.SHINAGAWA_DB.membersData = {
       "affiliated": "文化財保護審議会委員",
       "elections": "7回",
       "email": "ishida.hideo.91@gmail.com",
-      "websiteUrl": "/profile/jump?gid=15881",
+      "websiteUrl": "https://ishida-hideo.studio.site/",
       "occupation": "会社役員",
       "career": "品川区議会議長、総務委員会(委員長)、厚生委員会(委員長)、議会運営委員会(委員長)、自治制度特別委員会(委員長)、品川区議会自民党(幹事長)、監査委員",
       "hobby": "野球、ゴルフ、スポーツ観戦、神輿、太鼓、纏",
@@ -161,7 +161,7 @@ window.SHINAGAWA_DB.membersData = {
       "affiliated": "国民健康保険事業の運営に関する協議会委員",
       "elections": "2回",
       "email": "enoshita.masato@gmail.com",
-      "websiteUrl": "/profile/jump?gid=15108",
+      "websiteUrl": "https://enoshita.com/",
       "occupation": "会社役員",
       "career": "荏原三丁目町会町会長、三谷八幡神社総代会副会長、武蔵小山パルム商店街理事、品川区校区教育協働委員会委員、品川区保護司会保護司、品川区立荏原平塚学園元PTA会長、都立大森高等学校元PTA会長、エバヒラおやじの会親父魂元会長",
       "hobby": "お祭り(武蔵小山パルム神輿會元会長）、ランニング（フルマラソン3時間49分10秒）、野球（品川区軟式野球連盟）、音楽鑑賞、読書",
@@ -169,6 +169,10 @@ window.SHINAGAWA_DB.membersData = {
         {
           "label": "X",
           "url": "https://twitter.com/enoshita635"
+        },
+        {
+          "label": "Instagram",
+          "url": "https://www.instagram.com/635_prosperity"
         }
       ],
       "fundReports": [
@@ -204,14 +208,22 @@ window.SHINAGAWA_DB.membersData = {
       "affiliated": "青少年問題協議会委員、品川文化振興事業団評議員",
       "elections": "4回",
       "email": "info@okuratakahiro.jp",
-      "websiteUrl": "/profile/jump?gid=182",
+      "websiteUrl": "https://okuratakahiro.jp/",
       "occupation": "品川区議会議員",
       "career": "監査委員、決算特別委員会（委員長・副委員長）、行財政改革特別委員会(委員長）、建設委員会（副委員長）、オリンピック・パラリンピック推進特別委員会、震災対策特別委員会、総務委員会、区民委員会、厚生委員会、文教委員会",
       "hobby": "剣道、野球、サッカー、お祭り",
       "sns": [
         {
+          "label": "X",
+          "url": "https://twitter.com/okura_takahiro"
+        },
+        {
           "label": "Facebook",
           "url": "https://www.facebook.com/okuratakahiro"
+        },
+        {
+          "label": "YouTube",
+          "url": "https://www.youtube.com/channel/UCwLjO4aO056_G4N95ZoLvDg"
         }
       ],
       "fundReports": [
@@ -247,7 +259,7 @@ window.SHINAGAWA_DB.membersData = {
       "affiliated": "消防団運営委員会委員、土地開発公社評議員",
       "elections": "1回",
       "email": "ayaka330jp@gmail.com",
-      "websiteUrl": "/profile/jump?gid=15883",
+      "websiteUrl": "https://ogino-ayaka.jp/",
       "occupation": "薬剤師",
       "career": "厚生委員会委員、区民委員会委員、予算特別委員会（副委員長）、議会運営委員会委員、自衛官募集相談員",
       "hobby": "旅行、読書、街歩き",
@@ -259,6 +271,10 @@ window.SHINAGAWA_DB.membersData = {
         {
           "label": "Instagram",
           "url": "https://www.instagram.com/ogino.ayaka"
+        },
+        {
+          "label": "Facebook",
+          "url": "https://www.facebook.com/p/%E3%81%8A%E3%81%8E%E3%81%AE%E3%81%82%E3%82%84%E3%81%8B%E5%93%81%E5%B7%9D%E5%8C%BA-100089382468421/"
         }
       ],
       "fundReports": [],
@@ -323,7 +339,7 @@ window.SHINAGAWA_DB.membersData = {
       "affiliated": "都市計画審議会委員、品川文化振興事業団評議員",
       "elections": "2回",
       "email": "koshiba11.25@gmail.com",
-      "websiteUrl": "/profile/jump?gid=10003",
+      "websiteUrl": "https://koshiba-arata.com/",
       "occupation": "区議会議員",
       "career": "国会議員公設秘書、大井滝王子町会副会長、大井消防団第４分団班長、品川区保護司、自衛隊募集相談員、日台友好品川区議会議員連盟会長",
       "hobby": "登山、卓球、読書、映画鑑賞、旅行",
@@ -370,7 +386,7 @@ window.SHINAGAWA_DB.membersData = {
       "affiliated": "国民健康保険事業の運営に関する協議会委員",
       "elections": "5回",
       "email": "t.konno@shinagawa-komei.org",
-      "websiteUrl": "/profile/jump?gid=223",
+      "websiteUrl": "https://www.komei.or.jp/km/shinagawa-konno-takako",
       "occupation": "品川区議会議員",
       "career": "副議長、品川区監査委員、総務委員会（副委員長）、区民委員会（副委員長）、建設委員会（委員長・副委員長）、文教委員会（委員長）、行財政改革特別委員会（委員長）、SDGｓ推進・行財政改革特別委員会（副委員長）、予算特別委員会（副委員長）、決算特別委員会（委員長）、品川区議会公明党（副幹事長、政調会長）",
       "hobby": "音楽鑑賞、写真鑑賞",
@@ -409,7 +425,7 @@ window.SHINAGAWA_DB.membersData = {
       "affiliated": "民生委員推薦会委員、土地開発公社評議員",
       "elections": "2回",
       "email": "ecuariritai@gmail.com",
-      "websiteUrl": "/profile/jump?gid=15377",
+      "websiteUrl": "",
       "occupation": "医療法人理事",
       "career": "一般企業勤務、医療法人理事、総務委員会、建設委員会、行財政改革特別委員会（副委員長）",
       "hobby": "お菓子作り、食べ歩き、猫を愛でる",
@@ -443,7 +459,7 @@ window.SHINAGAWA_DB.membersData = {
       "affiliated": "奨学金運営委員会委員",
       "elections": "6回",
       "email": "y-sugai@pj9.so-net.ne.jp",
-      "websiteUrl": "/profile/jump?gid=229",
+      "websiteUrl": "https://www.sugaiyukihiro.jp/",
       "occupation": "金属プレス加工業",
       "career": "品川区立小山小学校、平塚中学校、慶應義塾高等学校、慶應義塾大学法学部政治学科卒業、現在は（有）須貝無線製作所代表取締役、荏原5丁目町会相談役、同町会の幸寿会副会長、少年サッカー小山クラブ代表、わかたけ会副幹事長",
       "hobby": "サッカー、テニス、陸上",
@@ -477,7 +493,7 @@ window.SHINAGAWA_DB.membersData = {
       "affiliated": "国民健康保険事業の運営に関する協議会委員",
       "elections": "7回",
       "email": "nakanobuhiroko@gmail.com",
-      "websiteUrl": "/profile/jump?gid=233",
+      "websiteUrl": "https://www.jcp-shinagawa.com/personal/suzuki/news/index.shtml",
       "occupation": "品川区議会議員、元看護師",
       "career": "震災対策特別委員会（委員長）、行財政改革特別委員会（委員長）、厚生委員会（副委員長）、総務委員会、建設委員会、オリンピック・パラリンピック推進特別委員会（委員長）",
       "hobby": "山登り",
@@ -506,11 +522,20 @@ window.SHINAGAWA_DB.membersData = {
       "affiliated": "青少年問題協議会委員、給付型大学奨学金運営委員会委員",
       "elections": "2回",
       "email": "mari.seo.0709@gmail.com",
-      "websiteUrl": "/profile/jump?gid=10004",
+      "websiteUrl": "https://seomari0709.amebaownd.com",
       "occupation": "区議会議員",
       "career": "看護師、品川区議会自民党・無所属の会（副幹事長）、行財政改革特別委員会（副委員長）、議会運営委員会、文教委員会、厚生委員会、区民委員会",
       "hobby": "野球観戦",
-      "sns": [],
+      "sns": [
+        {
+          "label": "Instagram",
+          "url": "https://www.instagram.com/seomari.shinagawa"
+        },
+        {
+          "label": "Facebook",
+          "url": "https://www.facebook.com/seomari.shinagawa"
+        }
+      ],
       "fundReports": [],
       "activityExpenses": [
         {
@@ -535,7 +560,7 @@ window.SHINAGAWA_DB.membersData = {
       "affiliated": "消防団運営委員会委員、土地開発公社評議員",
       "elections": "2回",
       "email": "mao.seraku00@gmail.com",
-      "websiteUrl": "/profile/jump?gid=15110",
+      "websiteUrl": "https://mao-seraku.jp/",
       "occupation": "品川区議会議員",
       "career": "Webエンジニア",
       "hobby": "アウトドア、料理、散歩",
@@ -549,8 +574,16 @@ window.SHINAGAWA_DB.membersData = {
           "url": "https://www.instagram.com/mao.seraku"
         },
         {
+          "label": "Facebook",
+          "url": "https://www.facebook.com/%E3%81%9B%E3%82%89%E3%81%8F%E7%9C%9F%E5%A4%AE-104832195702781/"
+        },
+        {
           "label": "YouTube",
           "url": "https://www.youtube.com/@serakumao"
+        },
+        {
+          "label": "LINE",
+          "url": "https://lin.ee/EDLXePQ"
         }
       ],
       "fundReports": [],
@@ -577,7 +610,7 @@ window.SHINAGAWA_DB.membersData = {
       "affiliated": "青少年問題協議会委員",
       "elections": "5回",
       "email": "takahashi-shinji@spa.nifty.com",
-      "websiteUrl": "/profile/jump?gid=227",
+      "websiteUrl": "https://takahashi-shinji.net/",
       "occupation": "品川区議会議員",
       "career": "東大研究員、教師（早実高,都立日比谷高・青山高・大森高ほか）、厚生委員会、建設委員会、区民委員会、文教委員会、行財政改革特別委員会、環境対策特別委員会、震災対策特別委員会、廃棄物減量等推進審議会、表彰審査会委員、消防団運営委員会委員、民生委員推薦会委員",
       "hobby": "野球、読書、スポーツ観戦",
@@ -611,11 +644,20 @@ window.SHINAGAWA_DB.membersData = {
       "affiliated": "都市計画審議会委員、国際友好協会評議員",
       "elections": "3回",
       "email": "info@nobu-takahashi.com",
-      "websiteUrl": "/profile/jump?gid=183",
+      "websiteUrl": "https://nobu-takahashi.com/",
       "occupation": "区議会議員",
       "career": "",
       "hobby": "スポーツ全般　特にサーフィン、読書、音楽鑑賞、ドライブ",
-      "sns": [],
+      "sns": [
+        {
+          "label": "X",
+          "url": "https://twitter.com/bg93dQj5eiybufD"
+        },
+        {
+          "label": "Facebook",
+          "url": "https://www.facebook.com/%E5%93%81%E5%B7%9D%E5%8C%BA%E8%AD%B0%E4%BC%9A%E8%AD%B0%E5%93%A1-%E9%AB%98%E6%A9%8B%E3%81%AE%E3%81%B6%E3%81%82%E3%81%8D-101743338899213"
+        }
+      ],
       "fundReports": [
         {
           "label": "自由民主党東京都品川区第二十八支部（2024年分）",
@@ -649,7 +691,7 @@ window.SHINAGAWA_DB.membersData = {
       "affiliated": "都市計画審議会委員",
       "elections": "3回",
       "email": "tanakatakeshi1@yahoo.co.jp",
-      "websiteUrl": "/profile/jump?gid=15885",
+      "websiteUrl": "https://ameblo.jp/tanaka-takeshi/",
       "occupation": "品川区議会議員",
       "career": "東京都議会議員（３期）、警察消防委員長（都議会）、公営企業委員長（都議会）、各会計決算特別委員長（都議会）、厚生委員長（区議会）。区議・都議時代は「田中 豪」名義（平成11年・平成15年に区議、平成17年から都議3期）。",
       "hobby": "スポーツ観戦、鉄道、ゴルフ、読書",
@@ -665,6 +707,10 @@ window.SHINAGAWA_DB.membersData = {
         {
           "label": "Facebook",
           "url": "https://www.facebook.com/tanaka.takeshi.page"
+        },
+        {
+          "label": "YouTube",
+          "url": "https://www.youtube.com/channel/UC1kgUNY3eN8CMi5dDKPWIaw"
         }
       ],
       "fundReports": [],
@@ -698,7 +744,7 @@ window.SHINAGAWA_DB.membersData = {
       "affiliated": "消防団運営委員会委員、国際友好協会評議員",
       "elections": "4回",
       "email": "y.tsukamoto@shinagawa-komei.org",
-      "websiteUrl": "/profile/jump?gid=225",
+      "websiteUrl": "https://www.komei.or.jp/km/shinagawa-tsukamoto-yoshihiro/",
       "occupation": "品川区議会議員",
       "career": "区議会副議長、建設委員会（委員長）、文教委員会（委員長）、総務委員会（副委員長）、区民委員会（副委員長）、予算特別委員会（副委員長）、決算特別委員会（委員長、副委員長）、オリンピック・パラリンピック推進特別委員会（副委員長）、行財政改革特別委員会（副委員長）、監査委員、区議会公明党（副幹事長、政調会長）",
       "hobby": "読書、映画鑑賞、サッカー・相撲・ボクシング観戦",
@@ -737,7 +783,7 @@ window.SHINAGAWA_DB.membersData = {
       "affiliated": "表彰審査会委員、廃棄物減量等推進審議会委員",
       "elections": "3回",
       "email": "yosuke.221tv@gmail.com",
-      "websiteUrl": "/profile/jump?gid=15887",
+      "websiteUrl": "https://tsutsui-yosuke.jp",
       "occupation": "品川区議会議員",
       "career": "建設委員会、文教委員会（副委員長）、決算特別委員会（副委員長）、オリンピック・パラリンピック推進特別委員会、行財政改革特別委員会、しながわシティラン実行委員",
       "hobby": "ダイビング、HIPHOPダンス、ビートメイク、サッカー、ゴルフ、格闘技、食べ歩き、カラオケ",
@@ -747,12 +793,16 @@ window.SHINAGAWA_DB.membersData = {
           "url": "https://twitter.com/tsutsuiyousuke"
         },
         {
+          "label": "Instagram",
+          "url": "https://www.instagram.com/yousuketsutsui"
+        },
+        {
           "label": "Facebook",
           "url": "https://www.facebook.com/yousuke.tsutsui.tokyo"
         },
         {
-          "label": "Instagram",
-          "url": "https://www.instagram.com/yousuketsutsui"
+          "label": "YouTube",
+          "url": "https://www.youtube.com/channel/UCTHMEXo-pZIWZWGbTNA7sUg"
         }
       ],
       "fundReports": [
@@ -784,7 +834,7 @@ window.SHINAGAWA_DB.membersData = {
       "affiliated": "奨学金運営委員会委員",
       "elections": "4回",
       "email": "s.tsuru@shinagawa-komei.org",
-      "websiteUrl": "/profile/jump?gid=204",
+      "websiteUrl": "https://ameblo.jp/tsuru-shinichiro/",
       "occupation": "品川区議会議員",
       "career": "文教委員会（委員長）、総務委員会（副委員長）、区民委員会（副委員長）、行財政改革特別委員会（委員長）、予算特別委員会（委員長）、議会運営委員会、区議会公明党（政調会長・副幹事長）、監査委員",
       "hobby": "読書、テニス",
@@ -856,7 +906,7 @@ window.SHINAGAWA_DB.membersData = {
       "affiliated": "青少年問題協議会委員、品川文化振興事業団評議員",
       "elections": "3回",
       "email": "s.niizuma@shinagawa-komei.org",
-      "websiteUrl": "/profile/jump?gid=188",
+      "websiteUrl": "https://www.komei.or.jp/km/orenngi-niizuma/",
       "occupation": "品川区議会議員",
       "career": "建設委員会・文教委員会（委員長）、総務委員会・区民委員会（副委員長）、決算特別委員会（委員長）、予算・決算特別委員会（副委員長）、品川区議会公明党（副幹事長・政調会長）",
       "hobby": "音楽鑑賞、コーラス",
@@ -898,7 +948,7 @@ window.SHINAGAWA_DB.membersData = {
       "affiliated": "廃棄物減量等推進審議会委員、土地開発公社評議員",
       "elections": "2回",
       "email": "naoko.nishimura@outlook.com",
-      "websiteUrl": "/profile/jump?gid=10005",
+      "websiteUrl": "https://nishimuranaoko.com/",
       "occupation": "女性の転職コンサルタント",
       "career": "元リクルート、チャイルドファミリーコンサルタント、自衛隊募集相談員、区民委員会（委員長）、予算特別委員会（委員長）",
       "hobby": "アロマ、犬、ヨガ、旅行",
@@ -908,12 +958,12 @@ window.SHINAGAWA_DB.membersData = {
           "url": "https://twitter.com/NNaoko_official"
         },
         {
-          "label": "Facebook",
-          "url": "https://www.facebook.com/nishimuranaoko77official"
-        },
-        {
           "label": "Instagram",
           "url": "https://www.instagram.com/nishimura_naoko_official"
+        },
+        {
+          "label": "Facebook",
+          "url": "https://www.facebook.com/nishimuranaoko77official"
         }
       ],
       "fundReports": [],
@@ -940,7 +990,7 @@ window.SHINAGAWA_DB.membersData = {
       "affiliated": "都市計画審議会委員、土地開発公社評議員",
       "elections": "6回",
       "email": "ta-ko_ns@d6.dion.ne.jp",
-      "websiteUrl": "/profile/jump?gid=15889",
+      "websiteUrl": "https://www.nishimototakako.com",
       "occupation": "区議会議員、保護司",
       "career": "区民委員会（委員長）、総務委員会、建設委員会、文教委員会、厚生委員会、議会運営委員会、行財政改革特別委員会、街づくり特別委員会（副委員長）、環境対策特別委員会（副委員長）",
       "hobby": "観劇",
@@ -952,6 +1002,10 @@ window.SHINAGAWA_DB.membersData = {
         {
           "label": "Facebook",
           "url": "https://www.facebook.com/takako.nishimoto2525"
+        },
+        {
+          "label": "YouTube",
+          "url": "https://www.youtube.com/channel/UCboFs0YqrMXpf4TrDYs25GQ"
         }
       ],
       "fundReports": [
@@ -987,7 +1041,7 @@ window.SHINAGAWA_DB.membersData = {
       "affiliated": "表彰審査会委員、土地開発公社評議員",
       "elections": "3回",
       "email": "nodate@jcp-shinagawa.com",
-      "websiteUrl": "/profile/jump?gid=192",
+      "websiteUrl": "https://www.jcp-shinagawa.com/",
       "occupation": "品川区議会議員",
       "career": "建設委員会（副委員長）、厚生委員会、文教委員会、区民委員会、まちづくり・公共交通推進特別委員会（委員長）、災害・環境対策特別委員会（副委員長）、行財政改革特別委員会（副委員長）、青少年問題協議会委員、都市計画審議会委員",
       "hobby": "バドミントン、テニス、映画鑑賞",
@@ -1055,14 +1109,22 @@ window.SHINAGAWA_DB.membersData = {
       "affiliated": "消防団運営委員会委員",
       "elections": "2回",
       "email": "kazumasa.matsuzawa@gmail.com",
-      "websiteUrl": "/profile/jump?gid=10007",
+      "websiteUrl": "https://matsuzawa.tokyo/",
       "occupation": "品川区議会議員",
       "career": "議会運営委員会（委員長・3期）、予算特別委員会（委員長）、品川区議会自民党・無所属の会（幹事長・3期）",
       "hobby": "神輿、銭湯巡り、野球、ラグビー",
       "sns": [
         {
+          "label": "X",
+          "url": "https://twitter.com/matsuzawa_5555"
+        },
+        {
           "label": "Instagram",
           "url": "https://www.instagram.com/kazumasa1054"
+        },
+        {
+          "label": "Facebook",
+          "url": "https://www.facebook.com/yumeshinagawa/"
         }
       ],
       "fundReports": [
@@ -1098,11 +1160,15 @@ window.SHINAGAWA_DB.membersData = {
       "affiliated": "消防団運営委員会委員、土地開発公社評議員",
       "elections": "4回",
       "email": "yarutaisd041015@yahoo.co.jp",
-      "websiteUrl": "/profile/jump?gid=15111",
+      "websiteUrl": "https://matsunagayoshihiro.jp/",
       "occupation": "品川区議会議員",
       "career": "厚生委員会（委員長）、SDGｓ推進・行財政改革特別委員会（委員長）、建設委員会（副委員長）、決算特別委員会（副委員長）、予算特別委員会（副委員長）、総務委員会、区民委員会、文教委員会、オリンピック・パラリンピック特別委員会、行財政改革特別委員会、消防団運営委員会委員、青少年問題協議会委員、国際友好協会評議員",
       "hobby": "囲碁、釣り、茶道（表千家）、ソフトテニス、ソフトボール",
       "sns": [
+        {
+          "label": "X",
+          "url": "https://twitter.com/Matsunaga_1127"
+        },
         {
           "label": "Facebook",
           "url": "https://www.facebook.com/matsunaga.mj"
@@ -1132,7 +1198,7 @@ window.SHINAGAWA_DB.membersData = {
       "affiliated": "都市計画審議会委員、国際友好協会評議員",
       "elections": "2回",
       "email": "info@matsumototokihiro.com",
-      "websiteUrl": "/profile/jump?gid=10008",
+      "websiteUrl": "https://www.matsumototokihiro.com",
       "occupation": "品川区議会議員、弁護士",
       "career": "武蔵小山法律事務所代表弁護士、参議院議員政策担当秘書",
       "hobby": "旅行、漫画・アニメ視聴、散歩",
@@ -1140,6 +1206,14 @@ window.SHINAGAWA_DB.membersData = {
         {
           "label": "X",
           "url": "https://twitter.com/matsumoto_toki"
+        },
+        {
+          "label": "Facebook",
+          "url": "https://www.facebook.com/matsumoto.toki"
+        },
+        {
+          "label": "YouTube",
+          "url": "https://www.youtube.com/channel/UCdY_JWRyXr5lRnLv4o0Hu1g"
         }
       ],
       "fundReports": [],
@@ -1166,7 +1240,7 @@ window.SHINAGAWA_DB.membersData = {
       "affiliated": "国民健康保険事業の運営に関する協議会委員",
       "elections": "1回",
       "email": "reiwa3104yanagi@gmail.com",
-      "websiteUrl": "/profile/jump?gid=15893",
+      "websiteUrl": "https://reiwayanagisawa.com/",
       "occupation": "介護職員",
       "career": "あけぼの幼稚園、立会小学校、浜川中学校、都立城南高等学校、立正大学、トレーディア、厚生委員会（令和5年～）",
       "hobby": "野球(元立会キングス）、音楽鑑賞（ザ・ブルーハーツ）、ジョギング、アニメ鑑賞",
@@ -1208,7 +1282,7 @@ window.SHINAGAWA_DB.membersData = {
       "affiliated": "民生委員推薦会委員、給付型大学奨学金運営委員会委員、スポーツ協会評議員",
       "elections": "1回",
       "email": "info@yamamoto-yasuyuki.net",
-      "websiteUrl": "/profile/jump?gid=15895",
+      "websiteUrl": "https://yamamoto-yasuyuki.net/",
       "occupation": "品川区議会議員",
       "career": "三菱UFJ銀行（21年間勤務）、議会運営委員会（副委員長）、予算特別委員会（副委員長）、文教委員会（副委員長）、総務委員会、区民委員会、行財政改革特別委員会、SDGｓ推進・行財政改革特別委員会、議会改革推進会議（副座長）、区民と議会の交流会議（サブリーダー）、都市計画審議会、スポーツ協会（評議員）、しながわ未来（幹事長・政調会長）",
       "hobby": "バスケットボール、卓球、アウトドア",
@@ -1220,6 +1294,14 @@ window.SHINAGAWA_DB.membersData = {
         {
           "label": "Instagram",
           "url": "https://www.instagram.com/yamamoto_sngw"
+        },
+        {
+          "label": "Facebook",
+          "url": "https://www.facebook.com/100085635094017"
+        },
+        {
+          "label": "YouTube",
+          "url": "https://www.youtube.com/channel/UCcRQ4PTlQM5EorqfF4Op5Xw"
         }
       ],
       "fundReports": [],
@@ -1246,7 +1328,7 @@ window.SHINAGAWA_DB.membersData = {
       "affiliated": "消防団運営委員会委員、土地開発公社評議員",
       "elections": "1回",
       "email": "m.yukita@shinagawa-komei.org",
-      "websiteUrl": "/profile/jump?gid=15897",
+      "websiteUrl": "https://www.komei.or.jp/km/shinagawa-yukita-masaharu/",
       "occupation": "品川区議会議員",
       "career": "元東京消防庁消防官、災害・環境対策特別委員会（副委員長）",
       "hobby": "アメリカンフットボール、ランニング",
@@ -1280,7 +1362,7 @@ window.SHINAGAWA_DB.membersData = {
       "affiliated": "青少年問題協議会委員",
       "elections": "4回",
       "email": "yukari-yokoyama@kfa.biglobe.ne.jp",
-      "websiteUrl": "/profile/jump?gid=196",
+      "websiteUrl": "https://yukariyokoyama.com/",
       "occupation": "品川区議会議員",
       "career": "監査委員、総務委員会、区民委員会、厚生委員会、建設委員会、文教委員会、行財政改革特別委員会、議会運営委員会",
       "hobby": "自主制作映画、ピラティス、ヨガ、英会話、スポーツ観戦、フラワーアレンジメント等",
@@ -1314,7 +1396,7 @@ window.SHINAGAWA_DB.membersData = {
       "affiliated": "廃棄物減量等推進審議会委員",
       "elections": "3回",
       "email": "shinagawa@seikatsusha.net",
-      "websiteUrl": "/profile/jump?gid=186",
+      "websiteUrl": "https://yoshidayumiko.seikatsusha.me/",
       "occupation": "区議会議員",
       "career": "生活クラブ東京理事長、総務委員会、建設委員会、文教委員会、オリンピック・パラリンピック推進特別委員会、災害・環境対策特別委員会",
       "hobby": "読書、ウォーキング、植物を育てること",
@@ -1343,7 +1425,7 @@ window.SHINAGAWA_DB.membersData = {
       "affiliated": "表彰審査会委員",
       "elections": "6回",
       "email": "h.wakabayashi@shinagawa-komei.org",
-      "websiteUrl": "/profile/jump?gid=251",
+      "websiteUrl": "https://ameblo.jp/wakabayashi-hiroki/",
       "occupation": "品川区議会議員",
       "career": "区議会副議長、建設・文教委員会（委員長）、予算特別委員会（委員長）",
       "hobby": "落語",
@@ -1386,7 +1468,7 @@ window.SHINAGAWA_DB.membersData = {
       "affiliated": "土地開発公社評議員",
       "elections": "5回",
       "email": "togoshi0424@yahoo.co.jp",
-      "websiteUrl": "/profile/jump?gid=219",
+      "websiteUrl": "https://watanabe-yuichi.com/",
       "occupation": "品川区議会議員",
       "career": "区議会議長、区民委員会（委員長）、厚生委員会（委員長）、予算特別委員会（委員長）、文教委員会（副委員長）、厚生委員会委員、オリンピック・パラリンピック推進特別委員会（委員長）、議会運営委員会委員（委員長） 、品川区議会自民党（幹事長、政調会長）",
       "hobby": "サッカー（少年指導・観戦・イベント運営）、ダンス(観戦・イベント運営)",
