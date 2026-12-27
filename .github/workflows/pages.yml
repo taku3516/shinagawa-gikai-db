@@ -67,6 +67,8 @@ jobs:
         run: |
           python3 -m unittest scripts.test_build_offline_manifest
           node --test scripts/offline-sw.test.mjs scripts/offline-page.test.mjs
+      - name: 議員のSNSリンクを検査
+        run: node --test scripts/member-sns.test.mjs
       - name: 新着RSSと収録件数を生成
         run: node scripts/build_civic_feeds.mjs _site
       - name: オフライン用の保存一覧を生成
