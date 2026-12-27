@@ -29,6 +29,10 @@ window.SHINAGAWA_DB.membersData = {
         {
           "label": "X",
           "url": "https://twitter.com/a_hiroo"
+        },
+        {
+          "label": "YouTube",
+          "url": "https://www.youtube.com/@hiroo.akutsu"
         }
       ],
       "fundReports": [
@@ -98,7 +102,12 @@ window.SHINAGAWA_DB.membersData = {
       "occupation": "品川区議会議員、元歯科衛生士",
       "career": "オリンピック・パラリンピック推進特別委員会(委員長）、厚生委員会（副委員長）、区民委員会、文教委員会、行財政改革特別委員会、建設委員会、オリンピック・パラリンピック推進特別委員会、国民健康保険事業の運営に関する協議会委員",
       "hobby": "スノーボード、音楽鑑賞",
-      "sns": [],
+      "sns": [
+        {
+          "label": "X",
+          "url": "https://twitter.com/chihiro_jcp"
+        }
+      ],
       "fundReports": [],
       "activityExpenses": [
         {
@@ -127,7 +136,20 @@ window.SHINAGAWA_DB.membersData = {
       "occupation": "会社役員",
       "career": "品川区議会議長、総務委員会(委員長)、厚生委員会(委員長)、議会運営委員会(委員長)、自治制度特別委員会(委員長)、品川区議会自民党(幹事長)、監査委員",
       "hobby": "野球、ゴルフ、スポーツ観戦、神輿、太鼓、纏",
-      "sns": [],
+      "sns": [
+        {
+          "label": "X",
+          "url": "https://twitter.com/ishida_hideo"
+        },
+        {
+          "label": "Instagram",
+          "url": "https://www.instagram.com/hideo.ishida.54/"
+        },
+        {
+          "label": "YouTube",
+          "url": "https://www.youtube.com/@ishida_hideo"
+        }
+      ],
       "fundReports": [
         {
           "label": "自由民主党東京都品川区第十七支部（2024年分）",
@@ -317,6 +339,10 @@ window.SHINAGAWA_DB.membersData = {
         {
           "label": "Facebook",
           "url": "https://www.facebook.com/kengo.kimura.33"
+        },
+        {
+          "label": "YouTube",
+          "url": "https://www.youtube.com/@%E6%9C%A8%E6%9D%91%E5%81%A5%E6%82%9F%E3%81%AE%E7%A8%B2%E5%A6%BB%E3%83%81%E3%83%A3%E3%83%B3%E3%83%8D%E3%83%AB"
         }
       ],
       "fundReports": [],
@@ -353,8 +379,16 @@ window.SHINAGAWA_DB.membersData = {
           "url": "https://twitter.com/koshiba_arata"
         },
         {
+          "label": "Instagram",
+          "url": "https://www.instagram.com/arata.koshiba/"
+        },
+        {
           "label": "Facebook",
           "url": "https://www.facebook.com/arata.koshiba"
+        },
+        {
+          "label": "YouTube",
+          "url": "https://www.youtube.com/@%E5%93%81%E5%B7%9D%E5%8C%BA%E8%AD%B0%E4%BC%9A%E8%AD%B0%E5%93%A1%E3%81%93%E3%81%97%E3%81%B0%E6%96%B0%E3%83%81"
         }
       ],
       "fundReports": [
@@ -398,6 +432,10 @@ window.SHINAGAWA_DB.membersData = {
         {
           "label": "X",
           "url": "https://twitter.com/konno_takako"
+        },
+        {
+          "label": "Instagram",
+          "url": "https://www.instagram.com/takako.konno/"
         }
       ],
       "fundReports": [
@@ -437,6 +475,14 @@ window.SHINAGAWA_DB.membersData = {
         {
           "label": "X",
           "url": "https://twitter.com/emiko_sawada"
+        },
+        {
+          "label": "Instagram",
+          "url": "https://www.instagram.com/emikosawada_shinagawa/"
+        },
+        {
+          "label": "Facebook",
+          "url": "https://www.facebook.com/profile.php?id=100088054560379"
         }
       ],
       "fundReports": [
@@ -506,7 +552,12 @@ window.SHINAGAWA_DB.membersData = {
       "occupation": "品川区議会議員、元看護師",
       "career": "震災対策特別委員会（委員長）、行財政改革特別委員会（委員長）、厚生委員会（副委員長）、総務委員会、建設委員会、オリンピック・パラリンピック推進特別委員会（委員長）",
       "hobby": "山登り",
-      "sns": [],
+      "sns": [
+        {
+          "label": "X",
+          "url": "https://twitter.com/suzukihirokojcp"
+        }
+      ],
       "fundReports": [],
       "activityExpenses": [
         {
@@ -767,8 +818,16 @@ window.SHINAGAWA_DB.membersData = {
           "url": "https://twitter.com/tsuka_yoshi"
         },
         {
+          "label": "Instagram",
+          "url": "https://www.instagram.com/tsukapon3936/"
+        },
+        {
           "label": "Facebook",
           "url": "https://www.facebook.com/yoshihiro.tsukamoto.56"
+        },
+        {
+          "label": "YouTube",
+          "url": "https://www.youtube.com/@shinagawa-tsukamoto"
         }
       ],
       "fundReports": [
@@ -867,6 +926,10 @@ window.SHINAGAWA_DB.membersData = {
         {
           "label": "Facebook",
           "url": "https://www.facebook.com/shinichiro.tsuru.3"
+        },
+        {
+          "label": "YouTube",
+          "url": "https://www.youtube.com/@%E5%85%AC%E5%BC%8F%E3%81%A4%E3%82%8B%E4%BC%B8%E4%B8%80%E9%83%8E%E5%93%81%E5%B7%9D%E5%8C%BA%E8%AD%B0"
         }
       ],
       "fundReports": [
@@ -985,6 +1048,10 @@ window.SHINAGAWA_DB.membersData = {
         {
           "label": "Facebook",
           "url": "https://www.facebook.com/nishimuranaoko77official"
+        },
+        {
+          "label": "YouTube",
+          "url": "https://www.youtube.com/@nishimuranaoko_shinagawa"
         }
       ],
       "fundReports": [],
@@ -1019,6 +1086,10 @@ window.SHINAGAWA_DB.membersData = {
         {
           "label": "X",
           "url": "https://twitter.com/NTakako1124"
+        },
+        {
+          "label": "Instagram",
+          "url": "https://www.instagram.com/takak_24/"
         },
         {
           "label": "Facebook",
@@ -1070,6 +1141,14 @@ window.SHINAGAWA_DB.membersData = {
         {
           "label": "X",
           "url": "https://twitter.com/nodate_jcp"
+        },
+        {
+          "label": "Instagram",
+          "url": "https://www.instagram.com/t.nodate_jcp/"
+        },
+        {
+          "label": "LINE",
+          "url": "https://lin.ee/vqIabIf"
         }
       ],
       "fundReports": [],
@@ -1146,6 +1225,10 @@ window.SHINAGAWA_DB.membersData = {
         {
           "label": "Facebook",
           "url": "https://www.facebook.com/yumeshinagawa/"
+        },
+        {
+          "label": "YouTube",
+          "url": "https://www.youtube.com/@%E5%A4%A2%E5%93%81%E5%B7%9D"
         }
       ],
       "fundReports": [
@@ -1191,8 +1274,16 @@ window.SHINAGAWA_DB.membersData = {
           "url": "https://twitter.com/Matsunaga_1127"
         },
         {
+          "label": "Instagram",
+          "url": "https://www.instagram.com/matsunagayoshihiro1127/"
+        },
+        {
           "label": "Facebook",
           "url": "https://www.facebook.com/matsunaga.mj"
+        },
+        {
+          "label": "YouTube",
+          "url": "https://www.youtube.com/@y_y1126"
         }
       ],
       "fundReports": [],
@@ -1269,6 +1360,10 @@ window.SHINAGAWA_DB.membersData = {
         {
           "label": "X",
           "url": "https://x.com/reiwayanagisawa"
+        },
+        {
+          "label": "Facebook",
+          "url": "https://www.facebook.com/profile.php?id=61575468813132"
         },
         {
           "label": "YouTube",
@@ -1405,6 +1500,10 @@ window.SHINAGAWA_DB.membersData = {
           "url": "https://www.facebook.com/yukari.k.yokoyama"
         },
         {
+          "label": "YouTube",
+          "url": "https://www.youtube.com/@%E6%A8%AA%E5%B1%B1%E3%82%86%E3%81%8B%E3%82%8A%E5%93%81%E5%B7%9D%E5%8C%BA%E8%AD%B0%E4%BC%9A%E8%AD%B0"
+        },
+        {
           "label": "TikTok",
           "url": "https://www.tiktok.com/@yukari_y_official"
         }
@@ -1518,6 +1617,10 @@ window.SHINAGAWA_DB.membersData = {
         {
           "label": "X",
           "url": "https://twitter.com/y_watanabe0424"
+        },
+        {
+          "label": "Instagram",
+          "url": "https://www.instagram.com/y.watanabe1054/"
         }
       ],
       "fundReports": [],
