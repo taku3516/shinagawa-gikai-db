@@ -40,6 +40,15 @@ on:
       - .firebaserc
       - scripts/build_news_app.py
       - .github/workflows/firebase-hosting.yml
+  # 自動収集のpushは GITHUB_TOKEN で行うため、上の push では起動しない（GitHubの仕様）。
+  # 上の paths のファイルを書き換える収集だけを、完了を受けて公開する
+  # （scripts/test_publish_workflows.py が食い違いを止める）。
+  workflow_run:
+    workflows:
+      - 品川区ニュースを収集
+      - 品川区のイベントを収集
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -51,6 +60,8 @@ concurrency:
 
 jobs:
   deploy:
+    # 途中で失敗した収集のあとには公開しない
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
       - name: リポジトリを取得
