@@ -6,7 +6,8 @@
 
 | ワークフロー | ファイル | 実行条件 | 役割 |
 |---|---|---|---|
-| GitHub Pagesへ公開 | `.github/workflows/pages.yml` | `main`へのpush、手動 | 静的サイトをGitHub Pagesへ公開 |
+| GitHub Pagesへ公開 | `.github/workflows/pages.yml` | `main`へのpush、自動収集・再生成の完了、手動 | 静的サイトをGitHub Pagesへ公開 |
+| Firebase Hostingへ公開 | `.github/workflows/firebase-hosting.yml` | 関連ファイルの`main`へのpush、ニュース・イベント収集の完了、手動 | ニュースページとイベントカレンダーをFirebase Hostingへ公開 |
 | 公開設定の秘密情報チェック | `.github/workflows/check-public-config.yml` | push、pull request | 公開ファイルへ秘密情報が混入していないか検査 |
 | 質問・答弁要約を検査 | `.github/workflows/check-qa-summaries.yml` | 関連ファイルのpush、pull request、手動 | 要約の欠落や機械的な品質問題、会議録全文との整合、発言者と議員の名寄せを検査 |
 | 本会議の会議録全文を作る | `.github/workflows/rebuild-plenary-fulltext.yml` | 手動 | 指定した年の本会議の全文と、質問者から原文への入口を作成 |
@@ -65,6 +66,14 @@ GitHub Actionsの混雑を避けるため、ニュースは毎時00分からず�
 ## 更新の保存
 
 生成に時間がかかる間に`main`が進んでも成果を失わないよう、自動更新の保存は`scripts/commit_data_update.sh`へ集約しています。pushが拒否された場合は最新の`main`を取り直し、生成物を積み直してから再度保存します。
+
+### 保存したあとの公開
+
+自動収集は`GITHUB_TOKEN`でpushします。GitHubの仕様で、このpushはほかのワークフローを起動しません。そのため`pages.yml`と`firebase-hosting.yml`は、`workflow_run`で収集・再生成の完了を受け取って公開します。収集が失敗したときと、`main`以外のブランチで動かしたときは公開しません。
+
+`workflow_run`は相手をワークフローの`name`で指します。`main`へ保存するワークフローを足したり名前を変えたりしたら、`pages.yml`の一覧も直してください。Firebaseから配るファイルを書き換えるものは`firebase-hosting.yml`にも足します。食い違いは`scripts/test_publish_workflows.py`がPRの段階で止めます。
+
+### 保存したデータの検査
 
 データや要約スクリプトを変更すると、`.github/workflows/check-qa-summaries.yml`が要約を検査します。文の途中で切れている、答弁が古い文言のまま、といった機械的に直せる問題がある場合は失敗します。会議録からの再取得が必要な項目は件数を表示し、再生成を進めながら減らします。
 

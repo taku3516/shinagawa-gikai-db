@@ -3,6 +3,22 @@ name: GitHub Pagesへ公開
 on:
   push:
     branches: [main]
+  # 自動収集のpushは GITHUB_TOKEN で行うため、上の push では起動しない（GitHubの仕様）。
+  # 収集の完了を受けて公開する。名前で指すので、収集を足したり名前を変えたりしたら
+  # ここも直す（scripts/test_publish_workflows.py が食い違いを止める）。
+  workflow_run:
+    workflows:
+      - 品川区ニュースを収集
+      - 品川区のイベントを収集
+      - 請願・陳情を収集
+      - 区の意見募集・結果を収集
+      - 歴史の地点を収集
+      - 町会・自治会区域データを更新
+      - 委員会質疑を会議録から作り直す
+      - 本会議の質問・答弁を会議録から作り直す
+      - 本会議の会議録全文を作る
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -16,6 +32,8 @@ concurrency:
 
 jobs:
   build:
+    # 途中で失敗した収集のあとには公開しない
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
       - name: リポジトリを取得
