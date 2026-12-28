@@ -72,6 +72,7 @@
   <script src="data/rekishi-people.js"></script>
   <script src="data/rekishi-places.js"></script>
   <script src="data/rekishi-areas.js"></script>
+  <script src="rekishi-map-links.js"></script>
   <script>
     "use strict";
 
@@ -99,6 +100,9 @@
     }
 
     function start() {
+      // この地区で絞った状態の一覧へ飛ぶ。条件の書き方は地図・年表と同じ。
+      const areaHref = (page, areaId) => page + (window.RekishiMapLinks?.filterSearch({ area: areaId }) || "");
+
       const sourceById = new Map((META.sources || []).map((x) => [x.id, x]));
 
       function sourceHtml(entries) {
@@ -125,7 +129,7 @@
         return items.filter((item) => (item.areas || []).includes(areaId));
       }
 
-      function renderPlaces(places) {
+      function renderPlaces(places, areaId) {
         if (!places.length) {
           return '<div class="block"><h3>主な地点</h3><p class="none">この地区の地点はまだ収録していません。</p></div>';
         }
@@ -137,12 +141,12 @@
           return `<li><a href="rekishi-map.html?place=${encodeURIComponent(place.id)}">${esc(place.name)}</a>（${esc(place.address)}${count ? `／指定文化財${count}件` : ""}）</li>`;
         }).join("");
         const more = places.length > top.length
-          ? `<p class="more"><a href="rekishi-map.html">地図でこの地区の${places.length}件すべてを見る</a></p>`
+          ? `<p class="more"><a href="${esc(areaHref("rekishi-map.html", areaId))}">地図でこの地区の${places.length}件すべてを見る</a></p>`
           : "";
         return `<div class="block"><h3>主な地点（${places.length}件中）</h3><ul>${rows}</ul>${more}</div>`;
       }
 
-      function renderEvents(events) {
+      function renderEvents(events, areaId) {
         if (!events.length) {
           return '<div class="block"><h3>この地区のできごと</h3><p class="none">この地区のできごとはまだ収録していません。</p></div>';
         }
@@ -151,7 +155,7 @@
           `<li><a href="rekishi-nenpyo.html#${esc(event.id)}">${esc(event.name)}</a>${event.yearText ? `（${esc(event.yearText)}）` : ""}</li>`
         ).join("");
         const more = ordered.length > 6
-          ? `<p class="more"><a href="rekishi-nenpyo.html">年表でこの地区の${ordered.length}件すべてを見る</a></p>`
+          ? `<p class="more"><a href="${esc(areaHref("rekishi-nenpyo.html", areaId))}">年表でこの地区の${ordered.length}件すべてを見る</a></p>`
           : "";
         return `<div class="block"><h3>この地区のできごと（${ordered.length}件）</h3><ul>${rows}</ul>${more}</div>`;
       }
@@ -184,8 +188,8 @@
           <p class="summary">${esc(area.summary)}</p>
           ${area.description ? `<p class="description">${esc(area.description)}</p>` : ""}
           <p class="counts">${counts}</p>
-          ${renderPlaces(places)}
-          ${renderEvents(events)}
+          ${renderPlaces(places, areaId)}
+          ${renderEvents(events, areaId)}
           ${renderPeople(people)}
           ${source ? `<div class="block"><h3>出典</h3><p>${source}</p></div>` : ""}
         </article>`;
