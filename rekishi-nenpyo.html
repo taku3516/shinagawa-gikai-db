@@ -303,6 +303,7 @@
       // 表示中の時代ごとのできごと。閉じた時代は開くまで描かないので、ここに控えておく。
       let shownGroups = new Map();
 
+      /** @returns {{q:string, area:string, category:string, era:string, certainty:string}} 入力欄の今の条件 */
       function currentFilters() {
         return {
           q: query.value.trim(), area: areaSelect.value, category: categorySelect.value,
@@ -310,12 +311,14 @@
         };
       }
 
+      /** @returns {boolean} */
       function hasActiveFilter() {
         return state.isFiltering(currentFilters());
       }
 
       // 条件をURLに残す。利用者が条件を変えたときはハッシュを外す。
       // 残したままだと、絞り込みで隠れた項目を出そうとして条件が勝手に解除される。
+      /** @param {boolean} keepHash URLの #ev-… を残すか @returns {void} */
       function syncUrl(keepHash) {
         const url = location.pathname + state.filterSearch(currentFilters()) + (keepHash ? location.hash : "");
         try {
@@ -325,11 +328,13 @@
         }
       }
 
+      /** @returns {void} */
       function applyFilters() {
         syncUrl(false);
         render();
       }
 
+      /** @param {HTMLDetailsElement} details data-era を持つ時代の折りたたみ @returns {void} */
       function fillEra(details) {
         const body = details.querySelector(".era-body");
         if (!body.childElementCount) {

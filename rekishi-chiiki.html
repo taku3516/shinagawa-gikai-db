@@ -101,6 +101,7 @@
 
     function start() {
       // この地区で絞った状態の一覧へ飛ぶ。条件の書き方は地図・年表と同じ。
+      /** @param {string} page @param {string} areaId @returns {string} */
       const areaHref = (page, areaId) => page + (window.RekishiMapLinks?.filterSearch({ area: areaId }) || "");
 
       const sourceById = new Map((META.sources || []).map((x) => [x.id, x]));
@@ -129,6 +130,7 @@
         return items.filter((item) => (item.areas || []).includes(areaId));
       }
 
+      /** @param {object[]} places @param {string} areaId @returns {string} */
       function renderPlaces(places, areaId) {
         if (!places.length) {
           return '<div class="block"><h3>主な地点</h3><p class="none">この地区の地点はまだ収録していません。</p></div>';
@@ -146,6 +148,7 @@
         return `<div class="block"><h3>主な地点（${places.length}件中）</h3><ul>${rows}</ul>${more}</div>`;
       }
 
+      /** @param {object[]} events @param {string} areaId @returns {string} */
       function renderEvents(events, areaId) {
         if (!events.length) {
           return '<div class="block"><h3>この地区のできごと</h3><p class="none">この地区のできごとはまだ収録していません。</p></div>';
