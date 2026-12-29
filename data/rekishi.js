@@ -11,7 +11,7 @@
 window.SHINAGAWA_DB = window.SHINAGAWA_DB || { site: null, years: {} };
 window.SHINAGAWA_DB.rekishi = {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-19",
+  "updatedAt": "2026-12-29",
   "note": "品川区の地域史を、出来事・場所・人物・地名から横断してたどれるようにしたものです。出典を確認できた情報だけを掲載しています。",
   "disclaimer": "これは品川区が運営しているものではありません。正確な内容は各項目の出典をご確認ください。",
 
@@ -270,6 +270,20 @@ window.SHINAGAWA_DB.rekishi = {
       "publisher": "品川区",
       "url": "https://web.archive.org/web/20250717002452/https://www.city.shinagawa.tokyo.jp/PC/kankyo/kankyo-doro/shinagawasaka.html",
       "note": "区内の主な坂26か所の一覧と、坂ごとのページ（場所・名称の由来・管理者）。区の公式サイトの改修でページが無くなったため、保存版を指す。"
+    },
+    {
+      "id": "sgikai-tayori-259",
+      "label": "品川区議会「区議会だより」No.259（平成29年1月1日）",
+      "publisher": "品川区議会",
+      "url": "https://gikai.city.shinagawa.tokyo.jp/wp-content/themes/shinagawakugikai/pdf/tayori/259/259-01.pdf",
+      "note": "議長の新年のあいさつ。区制70年と、第1回・第2回の区議会議員選挙の投票率を確かめるのに使った。"
+    },
+    {
+      "id": "sgw-ku-no-enkaku",
+      "label": "品川区「区の沿革」",
+      "publisher": "品川区",
+      "url": "https://www.city.shinagawa.tokyo.jp/_res/projects/default_project/_page_/001/005/517/12-01ennkaku.pdf",
+      "note": "区の成り立ちをまとめた文書（昭和48年ごろの記述）。区議会の定数の変化を確かめるのに使った。"
     },
     {
       "id": "sgw-80th",
