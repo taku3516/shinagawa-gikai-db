@@ -1,6 +1,6 @@
 // 自動生成ファイル。scripts/collect_events.py で更新する。
 window.SHINAGAWA_EVENTS = {
-  "generatedAt": "2026-12-29T01:15:26.929305Z",
+  "generatedAt": "2026-12-29T13:55:23.364664Z",
   "events": [
     {
       "id": "8c8e2e66944f32bfab29",
@@ -3304,27 +3304,6 @@ window.SHINAGAWA_EVENTS = {
       "endDate": "2026-12-25"
     },
     {
-      "id": "02cb779466e040ca1e46",
-      "title": "【終了】立会川龍馬通り繁栄会「龍馬祭」",
-      "summary": "2026年11月14日(土) 11:00~16:00 開催場所 立会川駅周辺 交通アクセス 京急線 立会川駅 徒歩1分 URL マップ イベントカレンダー一覧に戻る 周辺スポット スポット 大井の水神社 2018年4月14日 大井の村人た",
-      "url": "https://shinagawa-kanko.or.jp/event/ryoumasai2026/",
-      "sourceId": "kanko",
-      "source": "しながわ観光協会",
-      "category": "文化・観光・スポーツ",
-      "dates": [
-        "2026-11-14"
-      ],
-      "startTime": "11:00",
-      "endTime": "16:00",
-      "timeText": "2026年11月14日(土) 11:00~16:00 開催場所 立会川駅周辺 交通アクセス 京急線 立会川駅 徒歩1分 URL https://tachiaig",
-      "place": "",
-      "application": "",
-      "deadline": "",
-      "confidence": "published",
-      "startDate": "2026-11-14",
-      "endDate": "2026-11-14"
-    },
-    {
       "id": "ad208785d867a9c09a20",
       "title": "しながわ水族館特別展「エリック・カールと いのちの色ー同じ世界で、ちがう色ー」COLORFUL CHRISTMAS",
       "summary": "イベントカテゴリ： 子ども・教育 文化・観光・スポーツ 2026年11月14日（土曜日）から2026年12月25日（金曜日）まで",
@@ -3418,30 +3397,6 @@ window.SHINAGAWA_EVENTS = {
       "confidence": "official",
       "startDate": "2026-11-14",
       "endDate": "2027-03-06"
-    },
-    {
-      "id": "8b21e07023442da40a5c",
-      "title": "【12月4日開催】障害者グループホームセミナー",
-      "summary": "個別相談会への参加をきっかけに、実際の開設につながったグループホームを運営する特定非営利活動法人MOTHER12様を講師にお招きし、開設までの経緯や開設時の実例、現在の運営についてお話しいただきます。",
-      "url": "https://www.city.shinagawa.tokyo.jp/jigyosha/kenkofukushi/1002987/1002990.html",
-      "sourceId": "city-calendar",
-      "source": "品川区 イベントカレンダー",
-      "category": "健康・福祉",
-      "dates": [
-        "2026-11-18",
-        "2026-12-04"
-      ],
-      "startTime": "14:00",
-      "endTime": "15:30",
-      "timeText": "午後2時00分から午後3時30分まで",
-      "place": "品川区役所第二庁舎6階 262会議室",
-      "application": "必要",
-      "deadline": "2026-11-30",
-      "periods": [],
-      "confidence": "official",
-      "alsoSeenIn": [],
-      "startDate": "2026-11-18",
-      "endDate": "2026-12-04"
     },
     {
       "id": "82039165f3e79f5a9236",
@@ -3681,7 +3636,7 @@ window.SHINAGAWA_EVENTS = {
     {
       "id": "3bdf0afa6cf4dad8469c",
       "title": "【終了】小山八幡神社 「新嘗祭」・「ご飯に合うおかずフェス」",
-      "summary": "2026年11月22日(日) 開催場所 小山八幡神社 東京都品川区荏原7-5-14 交通アクセス 東急目黒線 西小山駅 徒歩7分 URL 備考 ※状況により内容が変更される場合があります。 マップ イベントカレンダー一覧に戻る 周辺スポット スポット 摩耶寺 201",
+      "summary": "2026年11月22日(日) 開催場所 小山八幡神社 東京都品川区荏原7-5-14 交通アクセス 東急目黒線 西小山駅 徒歩7分 URL 備考 ※状況により内容が変更される場合があります。 マップ イベントカレンダー一覧に戻る 周辺スポット スポット cuisson",
       "url": "https://shinagawa-kanko.or.jp/event/koyama-niname2026/",
       "sourceId": "kanko",
       "source": "しながわ観光協会",
@@ -3851,28 +3806,6 @@ window.SHINAGAWA_EVENTS = {
       "endDate": "2026-11-28"
     },
     {
-      "id": "e990d316d3f0f9c57f9b",
-      "title": "令和8年11月28日（土曜日）開催「輪の品マルシェ」JR目黒駅中央改札外イベントスペース（みどりの窓口隣）",
-      "summary": "まごころとこだわりのつまった手作り製品を中心に販売する「輪の品マルシェ」を開催します。 区内障害者就労関係事業所がセレクトした製品を販売しますので、お気に入りのアイテムを探しに来てください。 ※全ての商品は手作りであるため、数に限りがあります。 売り切れの際は、ご容赦ください。 お支払いは現金と交通系ICカードです。 品川区障害者就労体験事業実施施設 Kitara 電話：03-6433-2579",
-      "url": "https://www.city.shinagawa.tokyo.jp/kenko/shogai/1002766/1002781/1009482/1012462.html",
-      "sourceId": "news",
-      "source": "品川区 新着情報",
-      "category": "地域イベント",
-      "dates": [
-        "2026-11-28"
-      ],
-      "startTime": "",
-      "endTime": "",
-      "timeText": "",
-      "place": "目黒駅",
-      "application": "",
-      "deadline": "",
-      "confidence": "estimated",
-      "newsId": "160ad718de9a7faebe01",
-      "startDate": "2026-11-28",
-      "endDate": "2026-11-28"
-    },
-    {
       "id": "87c5f6c2d8bc901d8cdf",
       "title": "第37回子どもの主張発表大会を実施（大井第一地区）",
       "summary": "令和8年11月28日（土曜日）、「第37回 子どもの主張発表大会」が南大井文化センターにて開催されました。この事業は、「明日への一歩～私の夢・希望～」をテーマに自分の考えを正しく相手に伝える能力を養うことを目的として、青少年対策大井第一地区委員会主催、品川区教育委員会後援で行われています。 令和8年度は、大井第一地区管内の小・中学校6校の児童・生徒85人から応募があり、その中から小学生8人、中学生4人が発表者として選ばれました。選出された皆さんは、将来の夢や希望、目標や生き…",
@@ -3941,7 +3874,7 @@ window.SHINAGAWA_EVENTS = {
     {
       "id": "01f012ce60bdd775f861",
       "title": "【終了】第10回 大井蔵王権現神社「ごんげん市」",
-      "summary": "2026年11月29日(日) 12:00~18:00 開催場所 大井蔵王権現神社前 東京都品川区大井1-14-8 交通アクセス JR・東急大井町線・りんかい線 大井町駅西口 徒歩5分 マップ イベントカレンダー一覧に戻る 周辺スポット スポット 大井蔵王権現神社 2018年3月12日 巨大天狗神輿を化粧をした男衆がか",
+      "summary": "2026年11月29日(日) 12:00~18:00 開催場所 大井蔵王権現神社前 東京都品川区大井1-14-8 交通アクセス JR・東急大井町線・りんかい線 大井町駅西口 徒歩5分 マップ イベントカレンダー一覧に戻る 周辺スポット スポット 西品川温泉 宮城湯 2018年3月18日 露天風呂から新幹線が見える天然",
       "url": "https://shinagawa-kanko.or.jp/event/gongenichi10/",
       "sourceId": "kanko",
       "source": "しながわ観光協会",
@@ -4120,6 +4053,28 @@ window.SHINAGAWA_EVENTS = {
       "endDate": "2026-12-04"
     },
     {
+      "id": "8b21e07023442da40a5c",
+      "title": "【12月4日開催】障害者グループホームセミナー",
+      "summary": "個別相談会への参加をきっかけに、実際の開設につながったグループホームを運営する特定非営利活動法人MOTHER12様を講師にお招きし、開設までの経緯や開設時の実例、現在の運営についてお話しいただきます。",
+      "url": "https://www.city.shinagawa.tokyo.jp/jigyosha/kenkofukushi/1002987/1002990.html",
+      "sourceId": "city-calendar",
+      "source": "品川区 イベントカレンダー",
+      "category": "健康・福祉",
+      "dates": [
+        "2026-12-04"
+      ],
+      "startTime": "14:00",
+      "endTime": "15:30",
+      "timeText": "午後2時00分から午後3時30分まで",
+      "place": "品川区役所第二庁舎6階 262会議室",
+      "application": "必要",
+      "deadline": "2026-11-30",
+      "periods": [],
+      "confidence": "official",
+      "startDate": "2026-12-04",
+      "endDate": "2026-12-04"
+    },
+    {
       "id": "4f7129635012b2a062f0",
       "title": "品川区居住支援セミナーの開催",
       "summary": "（1）基調講演 「住宅確保要配慮者の受け入れにおける退去後の対応の事前準備と課題について」 残置物処理や家財整理の実態、準備方法等をご紹介します。 講師：一般社団法人家財整理相談窓口 代表理事 大邑 政勝 氏 事務局 大和田 昭治 氏 （2）情報提供 品川区の居住支援施策について（品川区 都市環境部 住宅課）",
@@ -4166,12 +4121,6 @@ window.SHINAGAWA_EVENTS = {
           "source": "しながわ観光協会",
           "url": "https://shinagawa-kanko.or.jp/event/minna-no-illumi2026",
           "title": "目黒川みんなのイルミネーション 2026"
-        },
-        {
-          "sourceId": "news",
-          "source": "号外NET 品川区",
-          "url": "https://shinagawa.goguynet.jp/2026/11/18/megurogawa-minna-illumi",
-          "title": "【品川区】大崎〜五反田の目黒川沿いを約41万球で照らす「目黒川みんなのイルミネーション2026」が12/4から"
         }
       ],
       "startDate": "2026-12-04",
@@ -5451,7 +5400,7 @@ window.SHINAGAWA_EVENTS = {
     {
       "id": "f8bd6966893040d9a2d7",
       "title": "第13回 品川蕪品評会",
-      "summary": "2026年12月20日(日) 10:00~13:00 開催場所 聖蹟公園 品川区北品川2-7-21 交通アクセス 京急新馬場駅 徒歩4分 料金 観覧無料 備考 ※イベント内容は、都合により変更となる場合があります。 ※荒天候の場合のみ中止。 マップ イベントカレンダー一覧に戻る 周辺スポット スポット 味丸 2019",
+      "summary": "2026年12月20日(日) 10:00~13:00 開催場所 聖蹟公園 品川区北品川2-7-21 交通アクセス 京急新馬場駅 徒歩4分 料金 観覧無料 備考 ※イベント内容は、都合により変更となる場合があります。 ※荒天候の場合のみ中止。 マップ イベントカレンダー一覧に戻る 周辺スポット スポット 東品川海上公園",
       "url": "https://shinagawa-kanko.or.jp/event/shinagawakabu13/",
       "sourceId": "kanko",
       "source": "しながわ観光協会",
@@ -5564,6 +5513,35 @@ window.SHINAGAWA_EVENTS = {
       "newsId": "2ee0bece5b4c7c6feec9",
       "startDate": "2026-12-29",
       "endDate": "2027-01-03"
+    },
+    {
+      "id": "d1e4d9dcdf7e4cf39b55",
+      "title": "大崎コミックシェルター2026冬",
+      "summary": "2026年12月29日(火)、30日(水)、31日(木) 12:00~18:00(予定) 開催場所 JR・りんかい線 大崎駅 南改札出口「特設テント」他 交通アクセス JR 大崎駅 徒歩1分 URL 備考 ※イベントの内容は予告なく変更となる場合があります。 マップ イベン",
+      "url": "https://shinagawa-kanko.or.jp/event/osakicomic2026fuyu/",
+      "sourceId": "kanko",
+      "source": "しながわ観光協会",
+      "category": "文化・観光・スポーツ",
+      "dates": [
+        "2026-12-29"
+      ],
+      "startTime": "12:00",
+      "endTime": "18:00",
+      "timeText": "2026年12月29日(火)、30日(水)、31日(木) 12:00~18:00(予定) 開催場所 JR・りんかい線 大崎駅 南改札出口「特設テント」他 交通ア",
+      "place": "",
+      "application": "",
+      "deadline": "",
+      "confidence": "published",
+      "alsoSeenIn": [
+        {
+          "sourceId": "news",
+          "source": "しながわ観光協会",
+          "url": "https://shinagawa-kanko.or.jp/event/osakicomic2026fuyu",
+          "title": "大崎コミックシェルター2026冬"
+        }
+      ],
+      "startDate": "2026-12-29",
+      "endDate": "2026-12-29"
     },
     {
       "id": "fd99ef941b5983fd646e",
@@ -6976,7 +6954,7 @@ window.SHINAGAWA_EVENTS = {
       "sourceId": "news",
       "source": "区のニュース",
       "status": "ok",
-      "accepted": 62
+      "accepted": 60
     }
   ]
 };
