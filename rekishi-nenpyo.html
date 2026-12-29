@@ -111,6 +111,8 @@
   <script src="data/rekishi-events.js"></script>
   <script src="data/rekishi-people.js"></script>
   <script src="data/rekishi-places.js"></script>
+  <script src="rekishi-map-links.js"></script>
+  <script src="rekishi-nenpyo-state.js"></script>
   <script>
     "use strict";
 
@@ -133,6 +135,8 @@
 
     if (!META || !EVENTS.length) {
       showError(!META ? "data/rekishi.js が読み込まれていません" : "data/rekishi-events.js にできごとがありません");
+    } else if (!window.RekishiMapLinks || !window.RekishiNenpyo) {
+      showError("絞り込みの機能を読み込めませんでした。ページを再読み込みしてください。");
     } else {
       start();
     }
@@ -294,9 +298,48 @@
       let reopening = false;
       let noticeFor = "";
 
+      const state = window.RekishiNenpyo;
+      const list = document.getElementById("list");
+      // 表示中の時代ごとのできごと。閉じた時代は開くまで描かないので、ここに控えておく。
+      let shownGroups = new Map();
+
+      /** @returns {{q:string, area:string, category:string, era:string, certainty:string}} 入力欄の今の条件 */
+      function currentFilters() {
+        return {
+          q: query.value.trim(), area: areaSelect.value, category: categorySelect.value,
+          era: eraSelect.value, certainty: certaintyFilter
+        };
+      }
+
+      /** @returns {boolean} */
       function hasActiveFilter() {
-        return Boolean(query.value || eraSelect.value || areaSelect.value
-          || categorySelect.value || certaintyFilter);
+        return state.isFiltering(currentFilters());
+      }
+
+      // 条件をURLに残す。利用者が条件を変えたときはハッシュを外す。
+      // 残したままだと、絞り込みで隠れた項目を出そうとして条件が勝手に解除される。
+      /** @param {boolean} keepHash URLの #ev-… を残すか @returns {void} */
+      function syncUrl(keepHash) {
+        const url = location.pathname + state.filterSearch(currentFilters()) + (keepHash ? location.hash : "");
+        try {
+          history.replaceState(null, "", url);
+        } catch (error) {
+          console.warn("絞り込み条件をURLに残せませんでした。", error);
+        }
+      }
+
+      /** @returns {void} */
+      function applyFilters() {
+        syncUrl(false);
+        render();
+      }
+
+      /** @param {HTMLDetailsElement} details data-era を持つ時代の折りたたみ @returns {void} */
+      function fillEra(details) {
+        const body = details.querySelector(".era-body");
+        if (!body.childElementCount) {
+          body.innerHTML = (shownGroups.get(details.dataset.era) || []).map(renderEvent).join("");
+        }
       }
 
       function clearFilters() {
@@ -320,22 +363,26 @@
           if (!groups.has(item.era)) groups.set(item.era, []);
           groups.get(item.era).push(item);
         });
+        shownGroups = groups;
+        const openIds = state.openEraIds(
+          eras.filter((era) => groups.has(era.id)).map((era) => era.id), hasActiveFilter());
 
         const html = eras.filter((era) => groups.has(era.id)).map((era) => {
           const group = groups.get(era.id);
           const note = era.note ? `<span class="era-note">${esc(era.note)}</span>` : "";
-          return `<details class="era" open>
+          return `<details class="era" data-era="${esc(era.id)}"${openIds.has(era.id) ? " open" : ""}>
             <summary>
               <h2 class="era-title">${esc(era.label)}${note}</h2>
               <span class="count">${group.length}件</span>
               <span class="toggle" aria-hidden="true"></span>
             </summary>
-            <div class="era-body">${group.map(renderEvent).join("")}</div>
+            <div class="era-body"></div>
           </details>`;
         }).join("");
 
-        document.getElementById("list").innerHTML = html ||
+        list.innerHTML = html ||
           '<div class="empty">条件に一致するできごとはありません。条件をリセットしてお試しください。</div>';
+        list.querySelectorAll("details.era[open]").forEach(fillEra);
         openHash();
       }
 
@@ -343,40 +390,60 @@
       function openHash() {
         if (!location.hash) return;
         const id = decodeURIComponent(location.hash.slice(1));
-        const target = document.getElementById(id);
-        if (!target) {
-          if (!reopening && eventById.has(id) && hasActiveFilter()) {
+        const item = eventById.get(id);
+        if (!item) return;
+        if (!(shownGroups.get(item.era) || []).includes(item)) {
+          if (!reopening && hasActiveFilter()) {
             reopening = true;
             clearFilters();
-            noticeFor = eventById.get(id).name;
+            syncUrl(true);
+            noticeFor = item.name;
             render();
             reopening = false;
           }
           return;
         }
-        const parent = target.closest("details");
-        if (parent) parent.open = true;
+        const details = list.querySelector(`details.era[data-era="${item.era}"]`);
+        details.open = true;
+        fillEra(details);
+        // 移動は次の描画まで遅れるので、要素は今つかんでおく。待つ間に描き直されると引けなくなる。
+        const target = document.getElementById(id);
         requestAnimationFrame(() => target.scrollIntoView({ block: "start" }));
       }
 
       let timer;
       query.addEventListener("input", () => {
         clearTimeout(timer);
-        timer = setTimeout(render, 150);
+        timer = setTimeout(applyFilters, 150);
       });
       [eraSelect, areaSelect, categorySelect].forEach((element) =>
-        element.addEventListener("change", render));
+        element.addEventListener("change", applyFilters));
       certaintyBox.addEventListener("click", (event) => {
         const button = event.target.closest("button[data-certainty]");
         if (!button) return;
         certaintyFilter = button.getAttribute("data-certainty") || "";
-        render();
+        applyFilters();
       });
       document.getElementById("filters").addEventListener("reset", () => {
         certaintyFilter = "";
-        setTimeout(render, 0);
+        setTimeout(applyFilters, 0);
       });
       window.addEventListener("hashchange", openHash);
+      // toggle は親に伝わらないので、捕捉の段階で受ける。
+      list.addEventListener("toggle", (event) => {
+        if (event.target.matches("details.era") && event.target.open) fillEra(event.target);
+      }, true);
+
+      // 共有されたURLの条件を、入力欄に戻してから描く。
+      const initial = state.readFilters(location.search, {
+        areas: [...usedAreas], categories: [...usedCategories], eras: [...usedEras],
+        certainties: certainties.map((x) => x.id)
+      });
+      query.value = initial.q;
+      areaSelect.value = initial.area;
+      categorySelect.value = initial.category;
+      eraSelect.value = initial.era;
+      certaintyFilter = initial.certainty;
 
       render();
     }
