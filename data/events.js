@@ -1,6 +1,6 @@
 // 自動生成ファイル。scripts/collect_events.py で更新する。
 window.SHINAGAWA_EVENTS = {
-  "generatedAt": "2026-12-31T13:27:32.573713Z",
+  "generatedAt": "2026-12-31T22:50:27.742491Z",
   "events": [
     {
       "id": "8c8e2e66944f32bfab29",
@@ -1597,28 +1597,6 @@ window.SHINAGAWA_EVENTS = {
       "endDate": "2027-03-25"
     },
     {
-      "id": "807471616fc44a61b7d5",
-      "title": "令和8年度第1回障害者差別解消支援地域協議会（令和8年9月4日開催）",
-      "summary": "当日の配付資料および議事要旨は、以下のとおりです。 ※参考資料2「障害者差別解消法ハンドブック改訂案」については、現在検討中の資料であり、 掲載内容等が今後変更となる可能性があるほか、使用素材の権利関係について調整中であるため、 ホームページへの掲載は行いません。",
-      "url": "https://www.city.shinagawa.tokyo.jp/kenko/shogai/1002946/1011519.html",
-      "sourceId": "news",
-      "source": "品川区 新着情報",
-      "category": "地域イベント",
-      "dates": [
-        "2026-09-04"
-      ],
-      "startTime": "",
-      "endTime": "",
-      "timeText": "",
-      "place": "",
-      "application": "",
-      "deadline": "",
-      "confidence": "estimated",
-      "newsId": "5a17a4ab6f50ef3bae25",
-      "startDate": "2026-09-04",
-      "endDate": "2026-09-04"
-    },
-    {
       "id": "87182225335734b13e64",
       "title": "令和8年度小山台教育財団公開文化講座【5月8日～12月3日実施】",
       "summary": "",
@@ -1698,36 +1676,6 @@ window.SHINAGAWA_EVENTS = {
       "confidence": "official",
       "startDate": "2026-09-08",
       "endDate": "2026-10-14"
-    },
-    {
-      "id": "01f012ce60bdd775f861",
-      "title": "【終了】第10回 大井蔵王権現神社「ごんげん市」",
-      "summary": "2026年11月29日(日) 12:00~18:00 開催場所 大井蔵王権現神社前 東京都品川区大井1-14-8 交通アクセス JR・東急大井町線・りんかい線 大井町駅西口 徒歩5分 マップ イベントカレンダー一覧に戻る 周辺スポット スポット そば道 OIMACHI TRACKS店 2026年9月9日 北海道産そば",
-      "url": "https://shinagawa-kanko.or.jp/event/gongenichi10/",
-      "sourceId": "kanko",
-      "source": "しながわ観光協会",
-      "category": "文化・観光・スポーツ",
-      "dates": [
-        "2026-09-09",
-        "2026-11-29"
-      ],
-      "startTime": "12:00",
-      "endTime": "18:00",
-      "timeText": "2026年11月29日(日) 12:00~18:00 開催場所 大井蔵王権現神社前 東京都品川区大井1-14-8 交通アクセス JR・東急大井町線・りんかい線 ",
-      "place": "",
-      "application": "",
-      "deadline": "",
-      "confidence": "published",
-      "alsoSeenIn": [
-        {
-          "sourceId": "news",
-          "source": "しながわ観光協会",
-          "url": "https://shinagawa-kanko.or.jp/event/gongenichi10",
-          "title": "【終了】第10回 大井蔵王権現神社「ごんげん市」"
-        }
-      ],
-      "startDate": "2026-09-09",
-      "endDate": "2026-11-29"
     },
     {
       "id": "204c4123b9566b851ade",
@@ -3525,8 +3473,7 @@ window.SHINAGAWA_EVENTS = {
       "source": "しながわ観光協会",
       "category": "文化・観光・スポーツ",
       "dates": [
-        "2026-11-21",
-        "2026-11-29"
+        "2026-11-21"
       ],
       "startTime": "17:30",
       "endTime": "",
@@ -3535,16 +3482,8 @@ window.SHINAGAWA_EVENTS = {
       "application": "",
       "deadline": "",
       "confidence": "published",
-      "alsoSeenIn": [
-        {
-          "sourceId": "news",
-          "source": "しながわ観光協会",
-          "url": "https://shinagawa-kanko.or.jp/event/ikedayamalightup2026",
-          "title": "池田山公園ライトアップイベント「紅葉の燈明（みあかし）」"
-        }
-      ],
       "startDate": "2026-11-21",
-      "endDate": "2026-11-29"
+      "endDate": "2026-11-21"
     },
     {
       "id": "1090343b9828c4cb650e",
@@ -3636,7 +3575,7 @@ window.SHINAGAWA_EVENTS = {
     {
       "id": "3bdf0afa6cf4dad8469c",
       "title": "【終了】小山八幡神社 「新嘗祭」・「ご飯に合うおかずフェス」",
-      "summary": "2026年11月22日(日) 開催場所 小山八幡神社 東京都品川区荏原7-5-14 交通アクセス 東急目黒線 西小山駅 徒歩7分 URL 備考 ※状況により内容が変更される場合があります。 マップ イベントカレンダー一覧に戻る 周辺スポット スポット バルピパル 2",
+      "summary": "2026年11月22日(日) 開催場所 小山八幡神社 東京都品川区荏原7-5-14 交通アクセス 東急目黒線 西小山駅 徒歩7分 URL 備考 ※状況により内容が変更される場合があります。 マップ イベントカレンダー一覧に戻る 周辺スポット スポット CHIISAK",
       "url": "https://shinagawa-kanko.or.jp/event/koyama-niname2026/",
       "sourceId": "kanko",
       "source": "しながわ観光協会",
@@ -3868,6 +3807,35 @@ window.SHINAGAWA_EVENTS = {
       "deadline": "",
       "confidence": "estimated",
       "newsId": "b664dde9f1863dda018c",
+      "startDate": "2026-11-29",
+      "endDate": "2026-11-29"
+    },
+    {
+      "id": "01f012ce60bdd775f861",
+      "title": "【終了】第10回 大井蔵王権現神社「ごんげん市」",
+      "summary": "2026年11月29日(日) 12:00~18:00 開催場所 大井蔵王権現神社前 東京都品川区大井1-14-8 交通アクセス JR・東急大井町線・りんかい線 大井町駅西口 徒歩5分 マップ イベントカレンダー一覧に戻る 周辺スポット スポット 大衆酒場 こいさご 大井町本店 2024年7月12日 昼飲み・夜飲み、ひ",
+      "url": "https://shinagawa-kanko.or.jp/event/gongenichi10/",
+      "sourceId": "kanko",
+      "source": "しながわ観光協会",
+      "category": "文化・観光・スポーツ",
+      "dates": [
+        "2026-11-29"
+      ],
+      "startTime": "12:00",
+      "endTime": "18:00",
+      "timeText": "2026年11月29日(日) 12:00~18:00 開催場所 大井蔵王権現神社前 東京都品川区大井1-14-8 交通アクセス JR・東急大井町線・りんかい線 ",
+      "place": "",
+      "application": "",
+      "deadline": "",
+      "confidence": "published",
+      "alsoSeenIn": [
+        {
+          "sourceId": "news",
+          "source": "しながわ観光協会",
+          "url": "https://shinagawa-kanko.or.jp/event/gongenichi10",
+          "title": "【終了】第10回 大井蔵王権現神社「ごんげん市」"
+        }
+      ],
       "startDate": "2026-11-29",
       "endDate": "2026-11-29"
     },
@@ -5005,28 +4973,6 @@ window.SHINAGAWA_EVENTS = {
       "endDate": "2026-12-12"
     },
     {
-      "id": "1cc3655627f3c9c4f993",
-      "title": "物流博物館 クリスマス・サンタクロース映画会（お子様向け）",
-      "summary": "2026年12月12日（土）、物流博物館にて、 「クリスマス・サンタクロースえいがかい」が開催されます。 上映作品は、ウォルト・ディズニー作品『サンタのおくりもの SANTA’S TOYS』（1933年・約8分）と、レイモンド・ブリッグズ原作『ファーザー・クリスマス』（1991年・約30分）。",
-      "url": "https://shinagawa-kanko.or.jp/event/lmuse-christmas",
-      "sourceId": "news",
-      "source": "しながわ観光協会",
-      "category": "地域イベント",
-      "dates": [
-        "2026-12-12"
-      ],
-      "startTime": "",
-      "endTime": "",
-      "timeText": "",
-      "place": "",
-      "application": "",
-      "deadline": "",
-      "confidence": "estimated",
-      "newsId": "7963c536915e27e3f623",
-      "startDate": "2026-12-12",
-      "endDate": "2026-12-12"
-    },
-    {
       "id": "d4d2df59a51b2c793b0a",
       "title": "ご近所交流会「おとなりんく」 ※令和8年度は終了しました。",
       "summary": "",
@@ -5363,7 +5309,7 @@ window.SHINAGAWA_EVENTS = {
     {
       "id": "f8bd6966893040d9a2d7",
       "title": "第13回 品川蕪品評会",
-      "summary": "2026年12月20日(日) 10:00~13:00 開催場所 聖蹟公園 品川区北品川2-7-21 交通アクセス 京急新馬場駅 徒歩4分 料金 観覧無料 備考 ※イベント内容は、都合により変更となる場合があります。 ※荒天候の場合のみ中止。 マップ イベントカレンダー一覧に戻る 周辺スポット スポット 【閉店】王将せ",
+      "summary": "2026年12月20日(日) 10:00~13:00 開催場所 聖蹟公園 品川区北品川2-7-21 交通アクセス 京急新馬場駅 徒歩4分 料金 観覧無料 備考 ※イベント内容は、都合により変更となる場合があります。 ※荒天候の場合のみ中止。 マップ イベントカレンダー一覧に戻る 周辺スポット スポット 手打ちそば し",
       "url": "https://shinagawa-kanko.or.jp/event/shinagawakabu13/",
       "sourceId": "kanko",
       "source": "しながわ観光協会",
@@ -6917,7 +6863,7 @@ window.SHINAGAWA_EVENTS = {
       "sourceId": "news",
       "source": "区のニュース",
       "status": "ok",
-      "accepted": 57
+      "accepted": 54
     }
   ]
 };
