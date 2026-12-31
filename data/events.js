@@ -1,6 +1,6 @@
 // 自動生成ファイル。scripts/collect_events.py で更新する。
 window.SHINAGAWA_EVENTS = {
-  "generatedAt": "2026-12-30T22:56:07.475622Z",
+  "generatedAt": "2026-12-31T13:27:32.573713Z",
   "events": [
     {
       "id": "8c8e2e66944f32bfab29",
@@ -1700,6 +1700,36 @@ window.SHINAGAWA_EVENTS = {
       "endDate": "2026-10-14"
     },
     {
+      "id": "01f012ce60bdd775f861",
+      "title": "【終了】第10回 大井蔵王権現神社「ごんげん市」",
+      "summary": "2026年11月29日(日) 12:00~18:00 開催場所 大井蔵王権現神社前 東京都品川区大井1-14-8 交通アクセス JR・東急大井町線・りんかい線 大井町駅西口 徒歩5分 マップ イベントカレンダー一覧に戻る 周辺スポット スポット そば道 OIMACHI TRACKS店 2026年9月9日 北海道産そば",
+      "url": "https://shinagawa-kanko.or.jp/event/gongenichi10/",
+      "sourceId": "kanko",
+      "source": "しながわ観光協会",
+      "category": "文化・観光・スポーツ",
+      "dates": [
+        "2026-09-09",
+        "2026-11-29"
+      ],
+      "startTime": "12:00",
+      "endTime": "18:00",
+      "timeText": "2026年11月29日(日) 12:00~18:00 開催場所 大井蔵王権現神社前 東京都品川区大井1-14-8 交通アクセス JR・東急大井町線・りんかい線 ",
+      "place": "",
+      "application": "",
+      "deadline": "",
+      "confidence": "published",
+      "alsoSeenIn": [
+        {
+          "sourceId": "news",
+          "source": "しながわ観光協会",
+          "url": "https://shinagawa-kanko.or.jp/event/gongenichi10",
+          "title": "【終了】第10回 大井蔵王権現神社「ごんげん市」"
+        }
+      ],
+      "startDate": "2026-09-09",
+      "endDate": "2026-11-29"
+    },
+    {
       "id": "204c4123b9566b851ade",
       "title": "難病療養支援教室のご案内（大井保健センター）",
       "summary": "各保健センターにて、難病で在宅療養をされている方向けにリハビリ教室や音楽療法、交流会を開催しております。リハビリ教室ではパーキンソン病や脊髄小脳変性症などの神経難病の患者さんとそのご家族が参加できます。音楽療法やつどいでは難病患者さんやそのご家族が参加できます。療養生活における情報交換や悩みなどを話し合い、生きがいや楽しみを見つける場として開催しています。お気軽にご参加ください。事業内容やお申し込みなどについては、各保健センターへお問い合わせください。",
@@ -3078,28 +3108,6 @@ window.SHINAGAWA_EVENTS = {
       "endDate": "2026-11-05"
     },
     {
-      "id": "6399060f0b1055f84d1c",
-      "title": "【イベントレポート】 「縁線図鑑」開設２周年「１１月５日(木) いいご縁の日 縁線図鑑の奢りデー」 学芸大学駅、武蔵小山駅、三軒茶屋駅など東急線沿線の２６店舗で開催！ ～「縁線図鑑の奢りで」のひと声から生まれた、新たな“ご縁”～",
-      "summary": "",
-      "url": "https://www.tokyu.co.jp/company/information/detail/62556.html",
-      "sourceId": "news",
-      "source": "東急からのお知らせ",
-      "category": "地域イベント",
-      "dates": [
-        "2026-11-05"
-      ],
-      "startTime": "",
-      "endTime": "",
-      "timeText": "",
-      "place": "小山 武蔵小山駅",
-      "application": "",
-      "deadline": "",
-      "confidence": "estimated",
-      "newsId": "efe27d75f3ee41715376",
-      "startDate": "2026-11-05",
-      "endDate": "2026-11-05"
-    },
-    {
       "id": "0bd9054381f5db33a04b",
       "title": "共生社会推進特別委員会",
       "summary": "○若者に関すること ○南下浦コミュニティセンター等施設",
@@ -3628,7 +3636,7 @@ window.SHINAGAWA_EVENTS = {
     {
       "id": "3bdf0afa6cf4dad8469c",
       "title": "【終了】小山八幡神社 「新嘗祭」・「ご飯に合うおかずフェス」",
-      "summary": "2026年11月22日(日) 開催場所 小山八幡神社 東京都品川区荏原7-5-14 交通アクセス 東急目黒線 西小山駅 徒歩7分 URL 備考 ※状況により内容が変更される場合があります。 マップ イベントカレンダー一覧に戻る 周辺スポット スポット 抹茶カフェ&茶",
+      "summary": "2026年11月22日(日) 開催場所 小山八幡神社 東京都品川区荏原7-5-14 交通アクセス 東急目黒線 西小山駅 徒歩7分 URL 備考 ※状況により内容が変更される場合があります。 マップ イベントカレンダー一覧に戻る 周辺スポット スポット バルピパル 2",
       "url": "https://shinagawa-kanko.or.jp/event/koyama-niname2026/",
       "sourceId": "kanko",
       "source": "しながわ観光協会",
@@ -3860,35 +3868,6 @@ window.SHINAGAWA_EVENTS = {
       "deadline": "",
       "confidence": "estimated",
       "newsId": "b664dde9f1863dda018c",
-      "startDate": "2026-11-29",
-      "endDate": "2026-11-29"
-    },
-    {
-      "id": "01f012ce60bdd775f861",
-      "title": "【終了】第10回 大井蔵王権現神社「ごんげん市」",
-      "summary": "2026年11月29日(日) 12:00~18:00 開催場所 大井蔵王権現神社前 東京都品川区大井1-14-8 交通アクセス JR・東急大井町線・りんかい線 大井町駅西口 徒歩5分 マップ イベントカレンダー一覧に戻る 周辺スポット スポット 仙台味噌醸造所 2018年5月18日 寛永2年からの歴史を受け継ぐ 老舗",
-      "url": "https://shinagawa-kanko.or.jp/event/gongenichi10/",
-      "sourceId": "kanko",
-      "source": "しながわ観光協会",
-      "category": "文化・観光・スポーツ",
-      "dates": [
-        "2026-11-29"
-      ],
-      "startTime": "12:00",
-      "endTime": "18:00",
-      "timeText": "2026年11月29日(日) 12:00~18:00 開催場所 大井蔵王権現神社前 東京都品川区大井1-14-8 交通アクセス JR・東急大井町線・りんかい線 ",
-      "place": "",
-      "application": "",
-      "deadline": "",
-      "confidence": "published",
-      "alsoSeenIn": [
-        {
-          "sourceId": "news",
-          "source": "しながわ観光協会",
-          "url": "https://shinagawa-kanko.or.jp/event/gongenichi10",
-          "title": "【終了】第10回 大井蔵王権現神社「ごんげん市」"
-        }
-      ],
       "startDate": "2026-11-29",
       "endDate": "2026-11-29"
     },
@@ -5384,7 +5363,7 @@ window.SHINAGAWA_EVENTS = {
     {
       "id": "f8bd6966893040d9a2d7",
       "title": "第13回 品川蕪品評会",
-      "summary": "2026年12月20日(日) 10:00~13:00 開催場所 聖蹟公園 品川区北品川2-7-21 交通アクセス 京急新馬場駅 徒歩4分 料金 観覧無料 備考 ※イベント内容は、都合により変更となる場合があります。 ※荒天候の場合のみ中止。 マップ イベントカレンダー一覧に戻る 周辺スポット スポット 肉汁らーめん",
+      "summary": "2026年12月20日(日) 10:00~13:00 開催場所 聖蹟公園 品川区北品川2-7-21 交通アクセス 京急新馬場駅 徒歩4分 料金 観覧無料 備考 ※イベント内容は、都合により変更となる場合があります。 ※荒天候の場合のみ中止。 マップ イベントカレンダー一覧に戻る 周辺スポット スポット 【閉店】王将せ",
       "url": "https://shinagawa-kanko.or.jp/event/shinagawakabu13/",
       "sourceId": "kanko",
       "source": "しながわ観光協会",
@@ -6938,7 +6917,7 @@ window.SHINAGAWA_EVENTS = {
       "sourceId": "news",
       "source": "区のニュース",
       "status": "ok",
-      "accepted": 58
+      "accepted": 57
     }
   ]
 };
