@@ -1,6 +1,6 @@
 // 自動生成ファイル。scripts/collect_events.py で更新する。
 window.SHINAGAWA_EVENTS = {
-  "generatedAt": "2027-01-01T22:52:33.885619Z",
+  "generatedAt": "2027-01-02T12:36:26.567418Z",
   "events": [
     {
       "id": "8c8e2e66944f32bfab29",
@@ -3553,7 +3553,7 @@ window.SHINAGAWA_EVENTS = {
     {
       "id": "3bdf0afa6cf4dad8469c",
       "title": "【終了】小山八幡神社 「新嘗祭」・「ご飯に合うおかずフェス」",
-      "summary": "2026年11月22日(日) 開催場所 小山八幡神社 東京都品川区荏原7-5-14 交通アクセス 東急目黒線 西小山駅 徒歩7分 URL 備考 ※状況により内容が変更される場合があります。 マップ イベントカレンダー一覧に戻る 周辺スポット スポット 小山八幡神社",
+      "summary": "2026年11月22日(日) 開催場所 小山八幡神社 東京都品川区荏原7-5-14 交通アクセス 東急目黒線 西小山駅 徒歩7分 URL 備考 ※状況により内容が変更される場合があります。 マップ イベントカレンダー一覧に戻る 周辺スポット スポット バルピパル 2",
       "url": "https://shinagawa-kanko.or.jp/event/koyama-niname2026/",
       "sourceId": "kanko",
       "source": "しながわ観光協会",
@@ -3791,7 +3791,7 @@ window.SHINAGAWA_EVENTS = {
     {
       "id": "01f012ce60bdd775f861",
       "title": "【終了】第10回 大井蔵王権現神社「ごんげん市」",
-      "summary": "2026年11月29日(日) 12:00~18:00 開催場所 大井蔵王権現神社前 東京都品川区大井1-14-8 交通アクセス JR・東急大井町線・りんかい線 大井町駅西口 徒歩5分 マップ イベントカレンダー一覧に戻る 周辺スポット スポット 品川区民ギャラリー 2018年3月18日 大型スーパー最上階にあるアート",
+      "summary": "2026年11月29日(日) 12:00~18:00 開催場所 大井蔵王権現神社前 東京都品川区大井1-14-8 交通アクセス JR・東急大井町線・りんかい線 大井町駅西口 徒歩5分 マップ イベントカレンダー一覧に戻る 周辺スポット スポット P&A pottery class 2023年4月28日 うつわづくりか",
       "url": "https://shinagawa-kanko.or.jp/event/gongenichi10/",
       "sourceId": "kanko",
       "source": "しながわ観光協会",
@@ -5255,31 +5255,9 @@ window.SHINAGAWA_EVENTS = {
       "endDate": "2026-12-20"
     },
     {
-      "id": "0a07e94b010747ecbf32",
-      "title": "品川女子学院×CAFE & HALL ours「お菓子の袋を使ったアップサイクルポーチ作りワークショップ」",
-      "summary": "2026年12月20日（日）、 CAFE & HALL ours にて、品川女子学院 3年A組の皆さんによる 「お菓子の袋を使ったアップサイクルポーチ作りワークショップ」が開催されます。 普段なら食べ終わったあとに捨ててしまうお菓子の袋が、かわいいポーチに生まれ変わる今回のワークショップ。お子さまから大人まで、どなたでもご参加いただけます。",
-      "url": "https://shinagawa-kanko.or.jp/event/ours20261220",
-      "sourceId": "news",
-      "source": "しながわ観光協会",
-      "category": "地域イベント",
-      "dates": [
-        "2026-12-20"
-      ],
-      "startTime": "",
-      "endTime": "",
-      "timeText": "",
-      "place": "",
-      "application": "",
-      "deadline": "",
-      "confidence": "estimated",
-      "newsId": "274a8021ae31ab79915c",
-      "startDate": "2026-12-20",
-      "endDate": "2026-12-20"
-    },
-    {
-      "id": "f8bd6966893040d9a2d7",
-      "title": "第13回 品川蕪品評会",
-      "summary": "2026年12月20日(日) 10:00~13:00 開催場所 聖蹟公園 品川区北品川2-7-21 交通アクセス 京急新馬場駅 徒歩4分 料金 観覧無料 備考 ※イベント内容は、都合により変更となる場合があります。 ※荒天候の場合のみ中止。 マップ イベントカレンダー一覧に戻る 周辺スポット スポット T・ジョイPR",
+      "id": "c1ae8b26300f8846411f",
+      "title": "【終了】第13回 品川蕪品評会",
+      "summary": "2026年12月20日(日) 10:00~13:00 開催場所 聖蹟公園 品川区北品川2-7-21 交通アクセス 京急新馬場駅 徒歩4分 料金 観覧無料 備考 ※イベント内容は、都合により変更となる場合があります。 ※荒天候の場合のみ中止。 マップ イベントカレンダー一覧に戻る 周辺スポット スポット 丸屋履物店 2",
       "url": "https://shinagawa-kanko.or.jp/event/shinagawakabu13/",
       "sourceId": "kanko",
       "source": "しながわ観光協会",
@@ -5302,6 +5280,28 @@ window.SHINAGAWA_EVENTS = {
           "title": "第13回 品川蕪品評会"
         }
       ],
+      "startDate": "2026-12-20",
+      "endDate": "2026-12-20"
+    },
+    {
+      "id": "0a07e94b010747ecbf32",
+      "title": "品川女子学院×CAFE & HALL ours「お菓子の袋を使ったアップサイクルポーチ作りワークショップ」",
+      "summary": "2026年12月20日（日）、 CAFE & HALL ours にて、品川女子学院 3年A組の皆さんによる 「お菓子の袋を使ったアップサイクルポーチ作りワークショップ」が開催されます。 普段なら食べ終わったあとに捨ててしまうお菓子の袋が、かわいいポーチに生まれ変わる今回のワークショップ。お子さまから大人まで、どなたでもご参加いただけます。",
+      "url": "https://shinagawa-kanko.or.jp/event/ours20261220",
+      "sourceId": "news",
+      "source": "しながわ観光協会",
+      "category": "地域イベント",
+      "dates": [
+        "2026-12-20"
+      ],
+      "startTime": "",
+      "endTime": "",
+      "timeText": "",
+      "place": "",
+      "application": "",
+      "deadline": "",
+      "confidence": "estimated",
+      "newsId": "274a8021ae31ab79915c",
       "startDate": "2026-12-20",
       "endDate": "2026-12-20"
     },
@@ -5371,31 +5371,8 @@ window.SHINAGAWA_EVENTS = {
       "endDate": "2026-12-23"
     },
     {
-      "id": "aa25379a0a6b90991fe8",
-      "title": "品川区特別支援教育推進計画（素案）説明会の開催",
-      "summary": "電話：03-5740-8202 ファクス：03-3490-2007 開庁時間：8時30分から17時 （土曜日・日曜日・祝日および12月29日から1月3日を除く）",
-      "url": "https://www.city.shinagawa.tokyo.jp/kodomo/gakkokyoiku/1007205/1011954.html",
-      "sourceId": "news",
-      "source": "品川区 新着情報",
-      "category": "地域イベント",
-      "dates": [
-        "2026-12-29",
-        "2027-01-03"
-      ],
-      "startTime": "08:30",
-      "endTime": "17:00",
-      "timeText": "",
-      "place": "",
-      "application": "",
-      "deadline": "",
-      "confidence": "estimated",
-      "newsId": "2ee0bece5b4c7c6feec9",
-      "startDate": "2026-12-29",
-      "endDate": "2027-01-03"
-    },
-    {
-      "id": "d1e4d9dcdf7e4cf39b55",
-      "title": "大崎コミックシェルター2026冬",
+      "id": "643c5da8d00fe045ea84",
+      "title": "【終了】大崎コミックシェルター2026冬",
       "summary": "2026年12月29日(火)、30日(水)、31日(木) 12:00~18:00(予定) 開催場所 JR・りんかい線 大崎駅 南改札出口「特設テント」他 交通アクセス JR 大崎駅 徒歩1分 URL 備考 ※イベントの内容は予告なく変更となる場合があります。 マップ イベン",
       "url": "https://shinagawa-kanko.or.jp/event/osakicomic2026fuyu/",
       "sourceId": "kanko",
@@ -5421,6 +5398,29 @@ window.SHINAGAWA_EVENTS = {
       ],
       "startDate": "2026-12-29",
       "endDate": "2026-12-29"
+    },
+    {
+      "id": "aa25379a0a6b90991fe8",
+      "title": "品川区特別支援教育推進計画（素案）説明会の開催",
+      "summary": "電話：03-5740-8202 ファクス：03-3490-2007 開庁時間：8時30分から17時 （土曜日・日曜日・祝日および12月29日から1月3日を除く）",
+      "url": "https://www.city.shinagawa.tokyo.jp/kodomo/gakkokyoiku/1007205/1011954.html",
+      "sourceId": "news",
+      "source": "品川区 新着情報",
+      "category": "地域イベント",
+      "dates": [
+        "2026-12-29",
+        "2027-01-03"
+      ],
+      "startTime": "08:30",
+      "endTime": "17:00",
+      "timeText": "",
+      "place": "",
+      "application": "",
+      "deadline": "",
+      "confidence": "estimated",
+      "newsId": "2ee0bece5b4c7c6feec9",
+      "startDate": "2026-12-29",
+      "endDate": "2027-01-03"
     },
     {
       "id": "fd99ef941b5983fd646e",
